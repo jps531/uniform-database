@@ -3,8 +3,9 @@
 Run the golden suite on golden/fixture/, failing unless everything is ok.
 
 This is what CI runs. It copies the fixture into a temporary project (the
-fixture's artwork plus links to configs/ and scripts/) so nothing it does can
-touch the repository or the real tree, then checks three things:
+fixture's artwork as its assets/, plus links to configs/ and scripts/) so
+nothing it does can touch the repository or the real tree, then checks three
+things:
 
   COMPOSITIONS  golden_run.py --strict on the approved manifest: any defect,
                 any note (1-2px clipping) or any missing result fails.
@@ -47,7 +48,7 @@ except ImportError:
 # Sibling scripts live in scripts/pipeline/ and here in scripts/golden/.
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(SCRIPTS / "pipeline"), str(SCRIPTS / "golden")]
-from common import add_root_arg, load_config, pngs, root_from, slot_dirs, sport_slug, tolerance  # noqa: E402
+from common import add_root_arg, assets_root, load_config, pngs, root_from, slot_dirs, sport_slug, tolerance  # noqa: E402
 from derive_crops import jobs_for  # noqa: E402
 from golden_fixture import SIDES, helmet_eras  # noqa: E402
 
@@ -86,8 +87,8 @@ def run(cmd, cwd: Path) -> subprocess.CompletedProcess:
 
 
 def build_project(root: Path, fixture: Path, tmp: Path) -> None:
-    """A throwaway project: a copy of the fixture's artwork, links to configs/ and scripts/, the golden plan."""
-    shutil.copytree(fixture, tmp, dirs_exist_ok=True)
+    """A throwaway project: a copy of the fixture's artwork as its assets/, links to configs/ and scripts/, the golden plan."""
+    shutil.copytree(fixture, assets_root(tmp), dirs_exist_ok=True)
     for name in ("configs", "scripts"):
         os.symlink(root / name, tmp / name)
     (tmp / "golden").mkdir(exist_ok=True)
@@ -111,12 +112,12 @@ def check_helmets(tmp: Path, cfg: dict) -> list[str]:
     fails, covered = [], {s: set() for s in SIDES}
     tol = tolerance(cfg)
     helmets = slot_dirs(cfg)["helmet"]
-    sources = sorted(p for s in SIDES for p in (tmp / "Marks" / "Football").glob(f"*/{helmets} {s}"))
+    sources = sorted(p for s in SIDES for p in (assets_root(tmp) / "Marks" / "Football").glob(f"*/{helmets} {s}"))
     if not sources:
         return ["helmets: the fixture has no Marks/Football/*/Helmets Left|Right"]
     for src in sources:
         team, side = src.parent.name, src.name.split()[-1]
-        gen = tmp / "Football" / team / src.name
+        gen = assets_root(tmp) / "Football" / team / src.name
         out = gen.with_name(f"{src.name} {REGEN}")
         print(f"  {team} / {src.name}")
         proc = run(
@@ -147,7 +148,7 @@ def check_helmets(tmp: Path, cfg: dict) -> list[str]:
 def check_venues(tmp: Path, cfg: dict) -> list[str]:
     """Derive every cropped venue again and compare with the fixture's cropped copies, for every derived sport."""
     expected = tmp.parent / f"{tmp.name}-expected"
-    venues = tmp / "Venues"
+    venues = assets_root(tmp) / "Venues"
     crops = sorted(venues.glob("*/*/* Cropped")) if venues.is_dir() else []
     for c in crops:
         target = expected / c.relative_to(tmp)

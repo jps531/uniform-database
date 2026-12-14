@@ -65,6 +65,7 @@ except ImportError:
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from common import (  # noqa: E402
     add_root_arg,
+    assets_root,
     content_size,
     known_colorways,
     load_config,
@@ -177,12 +178,14 @@ def build_inventory(root, cfg, sports):
     """Measure every element of the given sports: its year, whether it is a keeper, and per viewpoint
     the era, content size, numbers and file count.
 
+    The sport trees are read from the artwork root (assets/).
+
     Reads one file per element per viewpoint (the unnumbered one when it
     exists). Returns {sport: {team: {slot: {element: record}}}}.
     """
     inv = {}
     for sport in sports:
-        sd = sport_dir(root, sport)
+        sd = sport_dir(assets_root(root), sport)
         if not sd:
             continue
         vocab = load_vocab(root, sport)[0]

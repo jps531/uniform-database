@@ -257,14 +257,18 @@ def test_bad_arguments_print_usage_and_exit_2(monkeypatch, capsys, argv):
     assert "usage:" in capsys.readouterr().err
 
 
-def test_relative_path_is_taken_from_the_root(project, tmp_path, monkeypatch, capsys):
-    """A relative PATH is read from --root (or the project above the cwd), not from the cwd."""
-    art(project / "Football" / "a.png", (4, 4), dpi=(72, 72))
+def test_relative_path_is_taken_from_the_artwork_root(project, assets, tmp_path, monkeypatch, capsys):
+    """A relative PATH is read from the artwork root, assets/, of --root (or the project above the cwd), not from the cwd."""
+    art(assets / "Football" / "a.png", (4, 4), dpi=(72, 72))
+    # a same-named tree at the project root, outside assets/, is never read
+    art(project / "Football" / "b.png", (4, 4), dpi=(150, 150))
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     monkeypatch.chdir(elsewhere)
     main(monkeypatch, fix_dpi, "--root", str(project), "check", "Football")
     assert "1 PNGs under Football" in capsys.readouterr().out
-    monkeypatch.chdir(project / "Football")
+    monkeypatch.chdir(assets / "Football")
     main(monkeypatch, fix_dpi, "check", "Football")
-    assert "72 DPI" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "72 DPI" in out
+    assert "150" not in out

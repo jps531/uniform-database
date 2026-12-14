@@ -5,7 +5,7 @@ import os
 import common
 import nest_elements as ne
 import pytest
-from helpers import REPO, art, main, override_configs
+from helpers import REPO, art, assets_of, main, override_configs
 
 
 @pytest.fixture(scope="module")
@@ -27,8 +27,8 @@ def nest(stem, vocab):
 
 
 def stage(project, rel, seed=0):
-    """Draw a small staged PNG at project/rel."""
-    return art(project / rel, (6, 5), seed=seed)
+    """Draw a small staged PNG at rel under the project's artwork root (assets/)."""
+    return art(assets_of(project) / rel, (6, 5), seed=seed)
 
 
 # --- vocabulary --------------------------------------------------------------
@@ -171,9 +171,9 @@ def test_nothing_left_is_reported(football, stem):
 # --- main --------------------------------------------------------------------
 
 
-def test_dry_run_plans_and_writes_nothing(project, monkeypatch, capsys):
+def test_dry_run_plans_and_writes_nothing(project, assets, monkeypatch, capsys):
     """Without --apply the plan is printed, nothing is written to the destination and the source is untouched."""
-    (project / "Football").mkdir()
+    (assets / "Football").mkdir()
     stage(project, "temp/Football/EMCC/Helmets Right/2014 White A Speedflex.png")
     stage(project, "temp/Football/EMCC/Helmets Right/2014 White B Speedflex.png")
     stage(project, "temp/Football/EMCC/Jerseys Front/2014 White 34 A.png")
@@ -186,13 +186,13 @@ def test_dry_run_plans_and_writes_nothing(project, monkeypatch, capsys):
     assert "-> 2014 White A/   [Speedflex]" in out
     assert "-> 2014 White/   [#34 A]" in out
     assert "DRY RUN" in out
-    assert not any((project / "Football").iterdir())
-    assert len(list((project / "temp").rglob("*.png"))) == 3
+    assert not any((assets / "Football").iterdir())
+    assert len(list((assets / "temp").rglob("*.png"))) == 3
 
 
-def test_apply_copies_into_element_folders_and_keeps_source(project, monkeypatch, capsys):
+def test_apply_copies_into_element_folders_and_keeps_source(project, assets, monkeypatch, capsys):
     """--apply copies every file, unrenamed, into its element folder and leaves the staging tree intact."""
-    (project / "Football").mkdir()
+    (assets / "Football").mkdir()
     names = {
         "Helmets Right/2016 Maroon Speedflex A.png": "2016 Maroon",
         "Helmets Right/2016 Maroon Speedflex B.png": "2016 Maroon",
@@ -208,22 +208,22 @@ def test_apply_copies_into_element_folders_and_keeps_source(project, monkeypatch
     assert "Copied 4 files. Source tree left intact." in out
     for rel, el in names.items():
         view, name = rel.split("/")
-        dest = project / "Football" / "Mississippi State" / view / el / name
+        dest = assets / "Football" / "Mississippi State" / view / el / name
         assert dest.read_bytes() == srcs[rel].read_bytes()
         assert srcs[rel].exists()
-    assert not list((project / "Football").rglob(".*.png"))
+    assert not list((assets / "Football").rglob(".*.png"))
 
 
-def test_staging_without_sport_level_falls_back_to_temp(project, monkeypatch, capsys):
+def test_staging_without_sport_level_falls_back_to_temp(project, assets, monkeypatch, capsys):
     """With no temp/{Sport}/, staging is read from temp/{Team}/ directly."""
-    (project / "Football").mkdir()
+    (assets / "Football").mkdir()
     stage(project, "temp/Jones/Helmets Left/2019 Black Cats.png")
     main(monkeypatch, ne, "--sport", "football", "--apply")
     assert "source: temp  ->  dest: Football" in capsys.readouterr().out
-    assert (project / "Football/Jones/Helmets Left/2019 Black/2019 Black Cats.png").is_file()
+    assert (assets / "Football/Jones/Helmets Left/2019 Black/2019 Black Cats.png").is_file()
 
 
-def test_explicit_src_dest_root_and_team_filter(project, tmp_path, monkeypatch, capsys):
+def test_explicit_src_dest_root_and_team_filter(project, assets, tmp_path, monkeypatch, capsys):
     """--src/--dest/--root pick the trees and --team limits the plan to one team."""
     stage(project, "stage/Baseball/Mississippi State/Jerseys Front/2014 White 85s 18 Girodo.png")
     stage(project, "stage/Baseball/Southern Miss/Jerseys Front/2014 Gold 5.png")
@@ -247,14 +247,14 @@ def test_explicit_src_dest_root_and_team_filter(project, tmp_path, monkeypatch, 
     assert "1 files -> 1 element folders" in out
     assert "player Girodo" in out
     assert (
-        project / "out/Baseball/Mississippi State/Jerseys Front/2014 White 85s/2014 White 85s 18 Girodo.png"
+        assets / "out/Baseball/Mississippi State/Jerseys Front/2014 White 85s/2014 White 85s 18 Girodo.png"
     ).is_file()
-    assert not (project / "out/Baseball/Southern Miss").exists()
+    assert not (assets / "out/Baseball/Southern Miss").exists()
 
 
-def test_unassignable_file_is_reported_and_blocks_apply(project, monkeypatch, capsys):
+def test_unassignable_file_is_reported_and_blocks_apply(project, assets, monkeypatch, capsys):
     """A file that strips to nothing is listed as unassigned, and --apply then refuses to copy anything."""
-    (project / "Football").mkdir()
+    (assets / "Football").mkdir()
     stage(project, "temp/Football/EMCC/Jerseys Front/ 12.png")
     stage(project, "temp/Football/EMCC/Jerseys Front/2014 White 12.png")
     with pytest.raises(SystemExit, match="Refusing to apply"):
@@ -262,14 +262,14 @@ def test_unassignable_file_is_reported_and_blocks_apply(project, monkeypatch, ca
     out = capsys.readouterr().out
     assert "!! 1 files could not be assigned" in out
     assert "EMCC/Jerseys Front/ 12.png  (nothing left)" in out
-    assert not any((project / "Football").iterdir())
+    assert not any((assets / "Football").iterdir())
 
 
-def test_collision_is_reported_and_blocks_apply(project, monkeypatch, capsys):
+def test_collision_is_reported_and_blocks_apply(project, assets, monkeypatch, capsys):
     """Two sources planned onto one destination are listed as a collision and --apply refuses."""
-    (project / "Football").mkdir()
+    (assets / "Football").mkdir()
     a = stage(project, "temp/Football/EMCC/Jerseys Front/2014 White 12.png")
-    dest = project / "Football/EMCC/Jerseys Front/2014 White/2014 White 12.png"
+    dest = assets / "Football/EMCC/Jerseys Front/2014 White/2014 White 12.png"
     monkeypatch.setattr(ne, "build_plan", lambda *a_, **k: ([(a, dest, []), (a, dest, [])], []))
     with pytest.raises(SystemExit, match="Refusing to apply"):
         main(monkeypatch, ne, "--apply")
@@ -277,7 +277,7 @@ def test_collision_is_reported_and_blocks_apply(project, monkeypatch, capsys):
     assert not dest.exists()
 
 
-def test_existing_different_destination_blocks_apply(project, monkeypatch, capsys):
+def test_existing_different_destination_blocks_apply(project, assets, monkeypatch, capsys):
     """A file already at the destination with different bytes is listed and --apply refuses, leaving it untouched."""
     stage(project, "temp/Football/EMCC/Jerseys Front/2014 White 12.png", seed=1)
     other = stage(project, "temp/Football/EMCC/Jerseys Front/2014 White 13.png", seed=2)
@@ -290,14 +290,14 @@ def test_existing_different_destination_blocks_apply(project, monkeypatch, capsy
     with pytest.raises(SystemExit, match="Refusing to apply"):
         main(monkeypatch, ne, "--apply")
     assert there.read_bytes() == before
-    assert not (project / "Football/EMCC/Jerseys Front/2014 White" / other.name).exists()
+    assert not (assets / "Football/EMCC/Jerseys Front/2014 White" / other.name).exists()
 
 
-def test_identical_destination_is_a_reported_no_op(project, monkeypatch, capsys):
+def test_identical_destination_is_a_reported_no_op(project, assets, monkeypatch, capsys):
     """A file already at the destination byte for byte is reported as in place and not copied again."""
     src = stage(project, "temp/Football/EMCC/Jerseys Front/2014 White 12.png", seed=1)
     stage(project, "temp/Football/EMCC/Jerseys Front/2014 White 13.png", seed=2)
-    there = project / "Football/EMCC/Jerseys Front/2014 White/2014 White 12.png"
+    there = assets / "Football/EMCC/Jerseys Front/2014 White/2014 White 12.png"
     there.parent.mkdir(parents=True)
     there.write_bytes(src.read_bytes())
     os.utime(there, (0, 0))
@@ -309,23 +309,23 @@ def test_identical_destination_is_a_reported_no_op(project, monkeypatch, capsys)
     assert (there.parent / "2014 White 13.png").read_bytes() == (src.parent / "2014 White 13.png").read_bytes()
 
 
-def test_default_destination_matches_the_sport_slug(project, monkeypatch, capsys):
+def test_default_destination_matches_the_sport_slug(project, assets, monkeypatch, capsys):
     """mens_basketball resolves to Men's Basketball, for staging and destination."""
-    (project / "Men's Basketball").mkdir()
+    (assets / "Men's Basketball").mkdir()
     src = stage(project, "temp/Men's Basketball/Mississippi State/Jerseys Front/2019 White 23.png")
     main(monkeypatch, ne, "--sport", "mens_basketball", "--apply")
     assert "source: temp/Men's Basketball  ->  dest: Men's Basketball" in capsys.readouterr().out
-    dest = project / "Men's Basketball/Mississippi State/Jerseys Front/2019 White/2019 White 23.png"
+    dest = assets / "Men's Basketball/Mississippi State/Jerseys Front/2019 White/2019 White 23.png"
     assert dest.read_bytes() == src.read_bytes()
-    assert not (project / "Mens Basketball").exists()
+    assert not (assets / "Mens Basketball").exists()
 
 
-def test_no_sport_directory_requires_dest(project, monkeypatch):
+def test_no_sport_directory_requires_dest(project, assets, monkeypatch):
     """With no directory matching the sport slug, main() exits asking for --dest rather than inventing a name."""
     stage(project, "temp/EMCC/Helmets Right/2014 White A.png")
     with pytest.raises(SystemExit, match="No directory for sport 'football'.*--dest"):
         main(monkeypatch, ne, "--sport", "football", "--apply")
-    assert not (project / "Football").exists()
+    assert not (assets / "Football").exists()
 
 
 def test_missing_source_exits(project, monkeypatch):
@@ -334,11 +334,11 @@ def test_missing_source_exits(project, monkeypatch):
         main(monkeypatch, ne, "--src", "nowhere")
 
 
-def test_source_without_pngs_exits(project, monkeypatch):
+def test_source_without_pngs_exits(assets, monkeypatch):
     """A source tree with no PNGs exits rather than printing an empty plan."""
-    (project / "Football").mkdir()
-    (project / "temp/Football/EMCC/Helmets Right").mkdir(parents=True)
-    (project / "temp/Football/notes.txt").write_text("not a team")
+    (assets / "Football").mkdir()
+    (assets / "temp/Football/EMCC/Helmets Right").mkdir(parents=True)
+    (assets / "temp/Football/notes.txt").write_text("not a team")
     with pytest.raises(SystemExit, match="No PNGs under"):
         main(monkeypatch, ne)
 
@@ -354,9 +354,9 @@ def test_find_root_walks_up_and_fails_cleanly(project, tmp_path):
         common.find_root(lone)
 
 
-def test_default_sport_is_football(project, monkeypatch):
+def test_default_sport_is_football(project, assets, monkeypatch):
     """With no --sport, main() nests football from temp/Football into Football/."""
-    (project / "Football").mkdir()
+    (assets / "Football").mkdir()
     stage(project, "temp/Football/EMCC/Helmets Right/2014 White A.png")
     out = main(monkeypatch, ne)
     assert "source: temp/Football  ->  dest: Football" in out

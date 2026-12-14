@@ -44,7 +44,7 @@ try:
 except ImportError:
     sys.exit("Missing dependencies: run `uv sync`")
 
-from common import DPI, MARKER, add_root_arg, load_config, open_rgba, pngs, root_from, slot_dirs, sport_dir
+from common import DPI, MARKER, add_root_arg, assets_root, load_config, open_rgba, pngs, root_from, slot_dirs, sport_dir
 
 
 def jobs_for(cfg, sport_filter):
@@ -113,6 +113,7 @@ def main():
     args = ap.parse_args()
 
     root = root_from(args)
+    assets = assets_root(root)
     cfg = load_config(root)
     dir_for_slot = slot_dirs(cfg)
 
@@ -132,9 +133,10 @@ def main():
         if not sdir:
             problems.append((f"{sport}/{slot}", "slot missing from directory_slots"))
             continue
-        # Playing surfaces live under Venues/; uniforms under the sport root.
-        # Matched by slug, so a sport directory need not be its title-cased slug.
-        tree = sport_dir(root / "Venues", sport) or sport_dir(root, sport)
+        # Playing surfaces live under assets/Venues/; uniforms under the
+        # sport tree in assets/. Matched by slug, so a sport directory need
+        # not be its title-cased slug.
+        tree = sport_dir(assets / "Venues", sport) or sport_dir(assets, sport)
         cw, ch = cdst["width"], cdst["height"]
         sw, sh = csrc["width"], csrc["height"]
         dst_name = cfg["assignments"][sport][slot][dst_vp]
@@ -161,7 +163,7 @@ def main():
                 if held:
                     problems.append(
                         (
-                            str(dst.relative_to(root)),
+                            str(dst.relative_to(assets)),
                             f"holds {held} PNGs but no {MARKER} marker, so it looks like AUTHORED artwork",
                         )
                     )
@@ -174,7 +176,7 @@ def main():
                     if size != (sw, sh):
                         problems.append(
                             (
-                                str(f.relative_to(root)),
+                                str(f.relative_to(assets)),
                                 f"{size[0]}x{size[1]}, expected {sw}x{sh}",
                             )
                         )

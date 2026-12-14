@@ -32,6 +32,7 @@ from helpers import (
     REPO,
     TEAM,
     art,
+    assets_of,
     canvas_size,
     era,
     main,
@@ -63,14 +64,14 @@ def base(tmp_path_factory) -> Path:
     for vp in ("front", "back"):
         w, h = era(cfg, f"football-helmet-{vp}", "F")["size"]
         art(
-            root / "Football" / TEAM / f"Helmets {vp.title()}/2020 Maroon/2020 Maroon.png",
+            assets_of(root) / "Football" / TEAM / f"Helmets {vp.title()}/2020 Maroon/2020 Maroon.png",
             canvas_size(cfg, "football_helmet_face"),
             (w, h),
         )
     for i, (sport, sdir, canvas) in enumerate(VENUES):
         for j, el in enumerate(("2020 A", "2021 B")):
             art(
-                root / "Venues" / sport / TEAM / f"{sdir} Full/{el}/{el}.png",
+                assets_of(root) / "Venues" / sport / TEAM / f"{sdir} Full/{el}/{el}.png",
                 canvas_size(cfg, f"{canvas}_full"),
                 seed=10 * i + j,
             )
@@ -212,6 +213,17 @@ def test_main_finds_root_from_cwd(project, monkeypatch, capsys):
 # --- one check at a time ---------------------------------------------------------
 
 
+def test_build_project_puts_the_fixture_under_assets(ci, tmp):
+    """The throwaway project holds the fixture as its artwork root, assets/, with the fixture's own layout unchanged."""
+    fixture = ci / "golden/fixture"
+    assert golden_ci.png_set(common.assets_root(tmp)) == golden_ci.png_set(fixture)
+    assert (fixture / "Marks").is_dir()
+    assert not (fixture / "assets").exists()
+    for tree in ("Football", "Marks", "Venues"):
+        assert (assets_of(tmp) / tree).is_dir()
+        assert not (tmp / tree).exists()
+
+
 def test_composition_check_without_a_run_fails(ci, tmp):
     """When golden_run.py writes no run at all (no manifest), the composition check fails and nothing is copied back."""
     (tmp / "golden/manifest.yaml").unlink()
@@ -223,7 +235,7 @@ def test_composition_check_without_a_run_fails(ci, tmp):
 def test_changed_pixel_in_generated_helmet_fails(tmp, ci_cfg):
     """One pixel changed in a fixture's generated helmet fails the helmet check for that file, and only that."""
     rel = Path(ELEMENTS["A"]) / f"{ELEMENTS['A']}.png"
-    nudge_first_pixel(tmp / "Football" / TEAM / "Helmets Left" / rel)
+    nudge_first_pixel(assets_of(tmp) / "Football" / TEAM / "Helmets Left" / rel)
     assert golden_ci.check_helmets(tmp, ci_cfg) == [f"helmets {TEAM} Left: pixels differ: {rel}"]
 
 
@@ -231,26 +243,26 @@ def test_missing_helmet_era_fails(tmp, ci_cfg):
     """A fixture with no mark of one era fails the coverage check for that era and side only."""
     el = ELEMENTS["C"]
     for tree in ("Football", "Marks/Football"):
-        shutil.rmtree(tmp / tree / TEAM / "Helmets Right" / el)
+        shutil.rmtree(assets_of(tmp) / tree / TEAM / "Helmets Right" / el)
     assert golden_ci.check_helmets(tmp, ci_cfg) == ["helmets: no right mark of era C in the fixture"]
 
 
 def test_fixture_without_helmet_marks_fails(tmp, ci_cfg):
     """A fixture with no Marks helmet folders fails the helmet check."""
-    shutil.rmtree(tmp / "Marks")
+    shutil.rmtree(assets_of(tmp) / "Marks")
     assert golden_ci.check_helmets(tmp, ci_cfg) == ["helmets: the fixture has no Marks/Football/*/Helmets Left|Right"]
 
 
 def test_pad_refusal_fails(tmp, ci_cfg):
     """A Marks helmet folder that standardize.py refuses to pad is reported as a failure."""
-    (tmp / "Marks" / "Football" / "Other" / "Helmets Left").mkdir(parents=True)
+    (assets_of(tmp) / "Marks" / "Football" / "Other" / "Helmets Left").mkdir(parents=True)
     assert "helmets: pad refused Other / Helmets Left" in golden_ci.check_helmets(tmp, ci_cfg)
 
 
 def test_different_crop_fails(tmp, ci_cfg):
     """A cropped venue that no longer matches its re-derived crop fails the venue check for that file."""
     rel = Path("2021 B/2021 B.png")
-    f = tmp / "Venues" / "Baseball" / TEAM / "Fields Cropped" / rel
+    f = assets_of(tmp) / "Venues" / "Baseball" / TEAM / "Fields Cropped" / rel
     with Image.open(f) as im:
         size = im.size
     art(f, size, seed=99)
@@ -259,13 +271,13 @@ def test_different_crop_fails(tmp, ci_cfg):
 
 def test_derived_sport_without_venue_fails(tmp, ci_cfg):
     """A sport whose canvases have derived_from but no venue in the fixture fails the venue check for that sport only."""
-    shutil.rmtree(tmp / "Venues" / "Basketball")
+    shutil.rmtree(assets_of(tmp) / "Venues" / "Basketball")
     assert golden_ci.check_venues(tmp, ci_cfg) == ["venues: the fixture has no cropped venue for basketball"]
 
 
 def test_derive_crops_refusal_fails(tmp, ci_cfg):
     """A Full venue that derive_crops.py refuses (off its canvas) is reported as a failure."""
-    art(tmp / "Venues" / "Football" / TEAM / "Fields Full" / "2030 X" / "2030 X.png", (5, 5))
+    art(assets_of(tmp) / "Venues" / "Football" / TEAM / "Fields Full" / "2030 X" / "2030 X.png", (5, 5))
     assert golden_ci.check_venues(tmp, ci_cfg) == ["venues: derive_crops.py refused"]
 
 

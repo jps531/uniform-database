@@ -50,6 +50,7 @@ from common import (
     FORM_KINDS,
     add_root_arg,
     alpha_box,
+    assets_root,
     load_config,
     load_vocabulary,
     load_yaml,
@@ -201,12 +202,12 @@ def resolve(
 ):
     """Return (path, how) or (None, reason).
 
-    The sport's directory is matched by slug (common.sport_dir), so
-    mens_basketball finds "Men's Basketball"; the slot's directory word comes
-    from `directory_slots`.
+    The sport's directory under the artwork root (assets/) is matched by
+    slug (common.sport_dir), so mens_basketball finds "Men's Basketball";
+    the slot's directory word comes from `directory_slots`.
     """
     view_dir = f"{slot_dirs(load_config(root))[slot]} {viewpoint.title()}"
-    sd = sport_dir(root, sport)
+    sd = sport_dir(assets_root(root), sport)
     if sd is None:
         return None, f"no file under {view_dir}/{element} (no directory for sport '{sport}')"
     base = sd / team / view_dir

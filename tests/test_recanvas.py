@@ -26,29 +26,29 @@ def test_find_root(project, tmp_path):
         common.find_root(lone)
 
 
-def test_dry_run_reports_and_writes_nothing(project, cfg, monkeypatch, capsys):
+def test_dry_run_reports_and_writes_nothing(assets, cfg, monkeypatch, capsys):
     """Without --apply, recanvas prints the plan and writes nothing."""
     W, H = canvas_size(cfg, "football_helmet_face")
     b = era(cfg, "football-helmet-front", "B")["size"]
-    art(project / "old" / "x" / "h.png", (W + 40, H + 40), b)
+    art(assets / "old" / "x" / "h.png", (W + 40, H + 40), b)
     main(monkeypatch, recanvas, "old", DEST)
     out = capsys.readouterr().out
     assert f"canvas football_helmet_face = {W} x {H}, anchor top-center" in out
     assert "1 files, 1 distinct content sizes:" in out
     assert f"-> placed at ({(W - b[0]) // 2}, 0)" in out
     assert "DRY RUN — nothing written." in out
-    assert not (project / DEST).exists()
+    assert not (assets / DEST).exists()
 
 
-def test_apply_moves_content_without_rescaling(project, cfg, monkeypatch, capsys):
+def test_apply_moves_content_without_rescaling(assets, cfg, monkeypatch, capsys):
     """--apply crops to content and places it top-centre, pixel-for-pixel, even for a scaled era's output."""
     W, H = canvas_size(cfg, "football_helmet_profile")
     post = scaled(era(cfg, "football-helmet-left", "A"))
-    src = art(project / "old" / "1960 White" / "h.png", (W + 30, H + 20), post, top=7, seed=2)
-    art(project / "old" / "1960 White" / ".hidden.png", (5, 5))
+    src = art(assets / "old" / "1960 White" / "h.png", (W + 30, H + 20), post, top=7, seed=2)
+    art(assets / "old" / "1960 White" / ".hidden.png", (5, 5))
     before = src.read_bytes()
     main(monkeypatch, recanvas, "old", DEST_LEFT, "--apply")
-    out_file = project / DEST_LEFT / "1960 White" / "h.png"
+    out_file = assets / DEST_LEFT / "1960 White" / "h.png"
     x = (W - post[0]) // 2
     with Image.open(src) as s, Image.open(out_file) as o:
         sx = ((W + 30) - post[0]) // 2
@@ -58,28 +58,28 @@ def test_apply_moves_content_without_rescaling(project, cfg, monkeypatch, capsys
         assert o.info["dpi"] == pytest.approx((300, 300), abs=0.01)
     assert np.array_equal(o_px[: post[1], x : x + post[0]], s_px)
     assert o_px[:, :, 3].sum() == s_px[:, :, 3].sum()
-    assert not (project / DEST_LEFT / "1960 White" / ".hidden.png").exists()
+    assert not (assets / DEST_LEFT / "1960 White" / ".hidden.png").exists()
     assert src.read_bytes() == before
     assert "Wrote 1 files. Source left intact." in capsys.readouterr().out
 
 
-def test_apply_keeps_blank_file_blank(project, cfg, monkeypatch):
+def test_apply_keeps_blank_file_blank(assets, cfg, monkeypatch):
     """A fully transparent file is written as a blank canvas."""
     W, H = canvas_size(cfg, "football_helmet_face")
-    blank(project / "old" / "x" / "blank.png", (20, 20))
+    blank(assets / "old" / "x" / "blank.png", (20, 20))
     main(monkeypatch, recanvas, "old", DEST, "--apply")
-    with Image.open(project / DEST / "x" / "blank.png") as o:
+    with Image.open(assets / DEST / "x" / "blank.png") as o:
         assert o.size == (W, H)
         assert o.getchannel("A").getbbox() is None
 
 
-def test_too_big_is_listed_and_blocks_apply(project, cfg, monkeypatch, capsys):
+def test_too_big_is_listed_and_blocks_apply(assets, cfg, monkeypatch, capsys):
     """Content larger than the canvas is listed in a dry run and refuses --apply, writing nothing."""
     W, H = canvas_size(cfg, "football_helmet_face")
     b = era(cfg, "football-helmet-front", "B")["size"]
-    art(project / "old" / "big" / "h.png", (W + 1, 10))
-    art(project / "old" / "tall" / "h.png", (10, H + 1))
-    art(project / "old" / "ok" / "h.png", b)
+    art(assets / "old" / "big" / "h.png", (W + 1, 10))
+    art(assets / "old" / "tall" / "h.png", (10, H + 1))
+    art(assets / "old" / "ok" / "h.png", b)
     main(monkeypatch, recanvas, "old", DEST)
     out = capsys.readouterr().out
     assert "!! 2 files are LARGER than the canvas:" in out
@@ -87,15 +87,15 @@ def test_too_big_is_listed_and_blocks_apply(project, cfg, monkeypatch, capsys):
     assert f"10x{H + 1}  tall/h.png" in out
     with pytest.raises(SystemExit, match=r"Refusing to apply while files exceed the canvas\."):
         main(monkeypatch, recanvas, "old", DEST, "--apply")
-    assert not (project / DEST).exists()
+    assert not (assets / DEST).exists()
 
 
-def test_canvas_override_and_marks_prefix(project, cfg, monkeypatch, capsys):
+def test_canvas_override_and_marks_prefix(assets, cfg, monkeypatch, capsys):
     """--canvas names the canvas directly; Marks/ paths resolve like sport trees."""
     W, H = canvas_size(cfg, "football_helmet_profile")
-    art(project / "old" / "x" / "h.png", (30, 20))
+    art(assets / "old" / "x" / "h.png", (30, 20))
     main(monkeypatch, recanvas, "old", "out/anything", "--canvas", "football_helmet_profile", "--apply")
-    with Image.open(project / "out/anything/x/h.png") as o:
+    with Image.open(assets / "out/anything/x/h.png") as o:
         assert o.size == (W, H)
         assert o.getchannel("A").getbbox() == ((W - 30) // 2, 0, (W - 30) // 2 + 30, 20)
     capsys.readouterr()
@@ -103,9 +103,9 @@ def test_canvas_override_and_marks_prefix(project, cfg, monkeypatch, capsys):
     assert f"canvas football_helmet_profile = {W} x {H}" in capsys.readouterr().out
 
 
-def test_explicit_root(project, monkeypatch, tmp_path, capsys):
+def test_explicit_root(project, assets, monkeypatch, tmp_path, capsys):
     """--root lets recanvas run from outside the project."""
-    art(project / "old" / "x.png", (5, 5))
+    art(assets / "old" / "x.png", (5, 5))
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     monkeypatch.chdir(elsewhere)
@@ -122,43 +122,44 @@ def test_explicit_root(project, monkeypatch, tmp_path, capsys):
         ("old", "Curling/T/Jerseys Front", "No canvas assigned for Curling/T/Jerseys Front"),
     ],
 )
-def test_refusals(project, monkeypatch, src, dest, msg):
+def test_refusals(assets, monkeypatch, src, dest, msg):
     """recanvas exits on a missing source, an unparseable destination, and one with no canvas."""
-    art(project / "old" / "x.png", (5, 5))
+    art(assets / "old" / "x.png", (5, 5))
     with pytest.raises(SystemExit, match=re.escape(msg)):
         main(monkeypatch, recanvas, src, dest)
 
 
 @pytest.mark.parametrize("dest", ["old", "old/", "./old", "x/../old"])
-def test_refuses_destination_equal_to_source(project, monkeypatch, dest):
+def test_refuses_destination_equal_to_source(assets, monkeypatch, dest):
     """A destination that resolves to the source is refused before anything is read or written."""
-    src = art(project / "old" / "x" / "h.png", (5, 5))
+    src = art(assets / "old" / "x" / "h.png", (5, 5))
     before = src.read_bytes()
     with pytest.raises(SystemExit, match=r"Destination must differ from source\."):
         main(monkeypatch, recanvas, "old", dest, "--canvas", "football_helmet_face", "--apply")
     assert src.read_bytes() == before
 
 
-def test_std_sibling_resolves_its_canvas(project, cfg, monkeypatch, capsys):
+def test_std_sibling_resolves_its_canvas(assets, cfg, monkeypatch, capsys):
     """A "… STD" sibling (the recommended destination) resolves the same canvas as the folder it shadows."""
     W, H = canvas_size(cfg, "football_jersey")
-    art(project / "old" / "x" / "j.png", (10, 10))
+    art(assets / "old" / "x" / "j.png", (10, 10))
     main(monkeypatch, recanvas, "old", "Football/T/Jerseys Front STD")
     assert f"canvas football_jersey = {W} x {H}, anchor top-center" in capsys.readouterr().out
 
 
-def test_destination_outside_the_project_is_unreadable(project, monkeypatch, tmp_path):
-    """A destination outside the project root cannot name a canvas, and exits cleanly."""
-    art(project / "old" / "x.png", (5, 5))
-    with pytest.raises(SystemExit, match="Cannot read sport/slot/viewpoint from"):
-        main(monkeypatch, recanvas, "old", str(tmp_path / "elsewhere" / "Football/T/Jerseys Front"))
+def test_destination_outside_the_project_is_unreadable(project, assets, monkeypatch, tmp_path):
+    """A destination outside the artwork root, even in the project beside assets/, cannot name a canvas, and exits cleanly."""
+    art(assets / "old" / "x.png", (5, 5))
+    for dest in (tmp_path / "elsewhere", project):
+        with pytest.raises(SystemExit, match="Cannot read sport/slot/viewpoint from"):
+            main(monkeypatch, recanvas, "old", str(dest / "Football/T/Jerseys Front"))
 
 
 @pytest.mark.parametrize("flags", [(), ("--apply",)], ids=["dry run", "apply"])
-def test_refuses_an_authored_destination(project, monkeypatch, flags):
+def test_refuses_an_authored_destination(assets, monkeypatch, flags):
     """A destination holding PNGs without a .generated marker is authored artwork: refused, dry run or not."""
-    art(project / "old" / "x" / "h.png", (10, 10))
-    authored = art(project / DEST / "x" / "h.png", (7, 7), seed=4)
+    art(assets / "old" / "x" / "h.png", (10, 10))
+    authored = art(assets / DEST / "x" / "h.png", (7, 7), seed=4)
     before = authored.read_bytes()
     with pytest.raises(SystemExit, match="REFUSING to write to") as e:
         main(monkeypatch, recanvas, "old", DEST, *flags)
@@ -166,26 +167,26 @@ def test_refuses_an_authored_destination(project, monkeypatch, flags):
     assert authored.read_bytes() == before
 
 
-def test_writes_a_marker_and_may_rewrite_its_own_output(project, cfg, monkeypatch, capsys):
+def test_writes_a_marker_and_may_rewrite_its_own_output(assets, cfg, monkeypatch, capsys):
     """--apply writes a .generated marker naming source and canvas, so a second run into it is allowed."""
     W, H = canvas_size(cfg, "football_helmet_face")
-    art(project / "old" / "x" / "h.png", (10, 10))
-    (project / DEST).mkdir(parents=True)
-    (project / DEST / "notes.txt").write_text("")
+    art(assets / "old" / "x" / "h.png", (10, 10))
+    (assets / DEST).mkdir(parents=True)
+    (assets / DEST / "notes.txt").write_text("")
     main(monkeypatch, recanvas, "old", DEST, "--apply")
     main(monkeypatch, recanvas, "old", DEST, "--apply")
     assert capsys.readouterr().out.count("Wrote 1 files.") == 2
-    marker = json.loads((project / DEST / ".generated").read_text())
+    marker = json.loads((assets / DEST / ".generated").read_text())
     assert marker["generated_by"] == "scripts/migration/recanvas.py"
-    assert marker["source"] == str(project / "old")
+    assert marker["source"] == str(assets / "old")
     assert marker["canvas"] == f"{W}x{H}"
     assert marker["canvas_name"] == "football_helmet_face"
     assert marker["files_written"] == 1
 
 
-def test_nothing_to_write_leaves_no_marker(project, monkeypatch, capsys):
+def test_nothing_to_write_leaves_no_marker(assets, monkeypatch, capsys):
     """A source with no PNGs writes nothing, so no destination or marker is created."""
-    (project / "old").mkdir()
+    (assets / "old").mkdir()
     main(monkeypatch, recanvas, "old", DEST, "--apply")
     assert "Wrote 0 files." in capsys.readouterr().out
-    assert not (project / DEST).exists()
+    assert not (assets / DEST).exists()

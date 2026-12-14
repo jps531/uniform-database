@@ -6,7 +6,7 @@ import common
 import compose
 import numpy as np
 import pytest
-from helpers import REPO, art, blank, canvas_size, main, override_configs, pixels
+from helpers import REPO, art, assets_of, blank, canvas_size, main, override_configs, pixels
 from PIL import Image
 
 SCRIPT = str(REPO / "scripts" / "pipeline" / "compose.py")
@@ -27,8 +27,8 @@ def bvocab():
 
 
 def put(root, slot, vp, element, name, size=(40, 30), content=None, sport="Football", team=MSU, seed=0, top=0):
-    """Draw element artwork at {sport}/{team}/{Slot} {Viewpoint}/{element}/{name}.png."""
-    path = root / sport / team / f"{SLOT_DIR[slot]} {vp.title()}" / element / f"{name}.png"
+    """Draw element artwork at {sport}/{team}/{Slot} {Viewpoint}/{element}/{name}.png under the project's assets/."""
+    path = assets_of(root) / sport / team / f"{SLOT_DIR[slot]} {vp.title()}" / element / f"{name}.png"
     return art(path, size, content, top=top, seed=seed)
 
 
@@ -256,6 +256,17 @@ def test_resolve_reports_how_and_has_no_generic_fallback(project, fvocab):
     path, how = compose.resolve(project, MSU, "football", "pants", "front", "2024 Black", None, set(), fvocab)
     assert path is None
     assert how == "no file under Pants Front/2024 Black"
+
+
+def test_resolve_reads_artwork_from_assets_not_the_project_root(project, fvocab):
+    """resolve() looks in the artwork root, assets/: a sport tree beside configs/ at the project root is never read."""
+    art(project / "Football" / MSU / "Pants Front" / "2025 Black" / "2025 Black.png", (40, 30))
+    path, how = compose.resolve(project, MSU, "football", "pants", "front", "2025 Black", None, set(), fvocab)
+    assert path is None
+    assert how == "no file under Pants Front/2025 Black (no directory for sport 'football')"
+    put(project, "pants", "front", "2025 Black", "2025 Black")
+    path, _ = compose.resolve(project, MSU, "football", "pants", "front", "2025 Black", None, set(), fvocab)
+    assert path == assets_of(project) / "Football" / MSU / "Pants Front" / "2025 Black" / "2025 Black.png"
 
 
 # --- main: placements -------------------------------------------------------------
@@ -558,10 +569,10 @@ def test_clipping_is_judged_on_artwork_not_padding(project, monkeypatch, capsys)
     assert "CLIPPED L10,B10" in capsys.readouterr().out
 
 
-def test_fully_transparent_artwork_is_placed_without_bbox(project, monkeypatch):
+def test_fully_transparent_artwork_is_placed_without_bbox(project, assets, monkeypatch):
     """An element with no opaque pixels is placed with an empty artwork bbox and no clipping."""
     mini(project, tpl("edge", [{"slot": "helmet", "viewpoint": "front", "x": 50, "y": 0}]))
-    blank(project / "Football" / MSU / "Helmets Front" / "Blank" / "Blank.png", (30, 30))
+    blank(assets / "Football" / MSU / "Helmets Front" / "Blank" / "Blank.png", (30, 30))
     res, _ = compose_json(project, monkeypatch, "--view", "edge", "--helmet", "Blank")
     p = by_label(res)["helmet/front"]
     assert p["status"] == "placed"
@@ -570,10 +581,10 @@ def test_fully_transparent_artwork_is_placed_without_bbox(project, monkeypatch):
 
 
 @pytest.mark.parametrize("key", ["rotation", "rotate"])
-def test_rotation_pivots_on_the_top_centre_anchor(project, monkeypatch, capsys, key):
+def test_rotation_pivots_on_the_top_centre_anchor(project, assets, monkeypatch, capsys, key):
     """A clockwise rotation swings the element about its top-centre anchor, which stays on the placement point."""
     mini(project, tpl("spin", [{"slot": "pants", "viewpoint": "left", "x": 100, "y": 60, key: 90}], w=200, h=200))
-    path = project / "Football" / MSU / "Pants Left" / "2025 Black" / "2025 Black.png"
+    path = assets / "Football" / MSU / "Pants Left" / "2025 Black" / "2025 Black.png"
     path.parent.mkdir(parents=True)
     a = np.zeros((60, 30, 4), np.uint8)
     a[:, :] = (0, 0, 255, 255)

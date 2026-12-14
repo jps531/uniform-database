@@ -5,6 +5,8 @@ Nest flat staged files into element folders, driven by the token vocabulary.
 Source:  temp/[{Sport}/]{Team}/{Slot} {Viewpoint}/{filename}.png
 Dest:    {Sport}/{Team}/{Slot} {Viewpoint}/{Element}/{filename}.png
 
+Both are under the artwork root, assets/, as are --src and --dest.
+
 Filenames are NOT changed — only the folder they sit in.
 
 {Sport} is found by matching the --sport slug against existing directories
@@ -60,7 +62,7 @@ from pathlib import Path
 # The vocabulary loader and slug -> directory matching are shared: they live
 # in scripts/pipeline/common.py.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-from common import FORM_KINDS, add_root_arg, load_vocabulary, longest_first, pngs, root_from, sport_dir  # noqa: E402
+from common import FORM_KINDS, add_root_arg, assets_root, load_vocabulary, longest_first, pngs, root_from, sport_dir  # noqa: E402
 
 
 def load_vocab(root: Path, sport: str):
@@ -211,10 +213,11 @@ def main():
     # Match directories on the sport slug, never `.title()` the slug: that
     # turns mens_basketball into "Mens Basketball" and nests a whole sport
     # into a new, wrongly named tree beside "Men's Basketball".
-    temp = root / "temp"
+    assets = assets_root(root)
+    temp = assets / "temp"
     staged = sport_dir(temp, args.sport)
     if args.src:
-        src_root = root / args.src
+        src_root = assets / args.src
     elif staged:
         src_root = staged
     else:
@@ -222,12 +225,12 @@ def main():
     if not src_root.is_dir():
         sys.exit(f"Source not found: {src_root}")
     if args.dest:
-        dest_root = root / args.dest
+        dest_root = assets / args.dest
     else:
-        dest_root = sport_dir(root, args.sport)
+        dest_root = sport_dir(assets, args.sport)
         if dest_root is None:
             sys.exit(
-                f"No directory for sport '{args.sport}' under {root}. "
+                f"No directory for sport '{args.sport}' under {assets}. "
                 "Pass --dest to name it rather than have one guessed."
             )
 
@@ -236,7 +239,7 @@ def main():
         f"vocabulary: {len(vocab[0])} strippable, {len(vocab[1])} design, "
         f"{len(vocab[2])} shell/cut, {len(vocab[3])} sequence"
     )
-    print(f"source: {src_root.relative_to(root)}  ->  dest: {dest_root.relative_to(root)}\n")
+    print(f"source: {src_root.relative_to(assets)}  ->  dest: {dest_root.relative_to(assets)}\n")
 
     moves, problems = build_plan(src_root, dest_root, vocab, args.team)
     if not moves and not problems:

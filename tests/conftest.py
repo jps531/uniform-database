@@ -2,9 +2,10 @@
 
 Tests never touch the repository's own tree or the iCloud artwork. Each one
 that needs files gets `project`: a temporary directory holding a COPY of the
-real configs/ and a link to scripts/, where it draws whatever artwork it
-needs with `helpers.art()`. Sizes come from the real configs (`cfg`), so a
-test exercises the same canvases, profiles and eras the pipeline does.
+real configs/ and a link to scripts/, and draws whatever artwork it needs
+with `helpers.art()` under that project's artwork root, `assets` (its
+assets/ folder). Sizes come from the real configs (`cfg`), so a test
+exercises the same canvases, profiles and eras the pipeline does.
 
 Plain helpers (artwork, lookups, config overrides) are in helpers.py; this
 file holds fixtures only.
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-from helpers import REPO, make_project, small_configs
+from helpers import REPO, assets_of, make_project, small_configs
 
 
 @pytest.fixture(scope="session")
@@ -35,6 +36,12 @@ def project(tmp_path, monkeypatch) -> Path:
     root = make_project(tmp_path / "project")
     monkeypatch.chdir(root)
     return root
+
+
+@pytest.fixture
+def assets(project) -> Path:
+    """The throwaway project's artwork root, assets/ (helpers.assets_of): sport trees, Marks/, Venues/ and temp/ go here."""
+    return assets_of(project)
 
 
 @pytest.fixture

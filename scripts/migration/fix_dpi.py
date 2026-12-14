@@ -13,9 +13,9 @@ files. Tagging everything 300 DPI makes placement 1:1.
     uv run scripts/migration/fix_dpi.py set   "Football/Mississippi State" 300
     uv run scripts/migration/fix_dpi.py set   "Football/Mississippi State" 300 --apply
 
-A relative PATH is taken from the project root (`--root`, default: found
-above the current directory), as in every other script; an absolute one
-works anywhere.
+A relative PATH is taken from the artwork root, assets/ in the project
+root (`--root`, default: found above the current directory), as in every
+other script; an absolute one works anywhere.
 
 `check` is read-only. Run it first. `set` is a DRY RUN until `--apply`: it
 reports how many files it would retag, and from which tags.
@@ -44,7 +44,7 @@ except ImportError:
     sys.exit("Missing dependencies: run `uv sync`")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-from common import add_root_arg, pngs, resolve, root_from  # noqa: E402
+from common import add_root_arg, assets_root, pngs, resolve, root_from  # noqa: E402
 
 ORIENTATION = 0x0112  # the EXIF tag Finder's "rotate" writes instead of rotating pixels
 
@@ -187,10 +187,10 @@ def main(argv=None):
     s.add_argument("dpi", type=positive_int)
     s.add_argument("--apply", action="store_true", help="write the files (default: report only)")
     args = ap.parse_args(argv)
-    # Relative paths are taken from the project root, as in every script;
-    # an absolute one needs no project around it.
+    # Relative paths are taken from the artwork root (assets/), as in every
+    # script; an absolute one needs no project around it.
     p = Path(args.path).expanduser()
-    root = p.resolve() if p.is_absolute() else resolve(args.path, root_from(args))
+    root = p.resolve() if p.is_absolute() else resolve(args.path, assets_root(root_from(args)))
     if args.cmd == "check":
         cmd_check(root)
     else:
