@@ -86,12 +86,14 @@ Uniform Database/
 │   view_templates.yaml       composition layouts (48)
 │   slots_global.yaml         slots, viewpoints, 31 colorways
 │   slots_hailstateunis.yaml  what a combination picks from, per sport
+│   teams.yaml                every team folder name, and its old spellings
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
 ├── scripts/                  see "Commands" below
 │   pipeline/                 standardize, compose, derive_crops;
 │                             common.py, the helpers every script shares
 │   migration/                bringing artwork in: fix_dpi, nest_elements,
-│                             migrate_marks; recanvas, classify, offsize
+│                             migrate_marks; recanvas, classify, offsize;
+│                             inventory, audit, rename_team
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
@@ -107,6 +109,10 @@ Uniform Database/
 
 Artwork paths in this file and in `docs/` are relative to `assets/`
 unless they say otherwise: `Football/…` is `assets/Football/…`.
+
+Team folder names are keys shared with the playoff engine: every one is
+listed in `configs/teams.yaml`, and `audit.py` fails one that isn't
+(`docs/reference.md`, "Team names", has the rules).
 
 Sport sits ABOVE team because canvases are scoped per sport: one
 `football_jersey` serves every football program. Sport directory names are
@@ -219,6 +225,8 @@ migration/  fix_dpi.py check PATH                 always first; every file is 30
             inventory.py [--check] [--full] [--out FILE]  list assets/ to inventory.tsv
             audit.py [--inventory FILE] [--all] [--warnings-as-errors]
                                                   check inventory.tsv against the configs
+            rename_team.py OLD NEW [OLD NEW …] [--apply]
+                                                  rename Marks/ and Venues/ team folders
 golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.yaml
             golden_run.py [--sport S] [--only ID] [--strict]
             golden_fixture.py [--apply]           sync golden/fixture/ from the last full run
@@ -244,7 +252,9 @@ import it, and `standardize`/`compose`, by adding the sibling folder to
 `golden_fixture` and `fix_dpi set` dry-run until `--apply` and copy rather
 than move; `nest_elements` and `migrate_marks` never overwrite an existing
 destination file (a different one blocks `--apply`, an identical one is
-skipped). **`pad` writes immediately**, and exits 1 if any file was not
+skipped). `rename_team` also dry-runs until `--apply`, but MOVES (a copy
+would leave the old folder for the audit to fail), merging file by file
+and refusing any differing file. **`pad` writes immediately**, and exits 1 if any file was not
 written (no era, or off the canvas) — so `pad … && rm` can't lose the
 unwritten ones — into the destination you name: for
 an authored tree pad into a `… STD` sibling, check it, then rename over the

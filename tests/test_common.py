@@ -272,3 +272,23 @@ def test_pngs_skips_hidden_parts_below_the_root_only(tmp_path):
     assert [p.relative_to(root).as_posix() for p in common.pngs(root)] == ["a/1.png", "b/2.png", "top.png"]
     assert [p.name for p in common.pngs(root / "a", recursive=False)] == ["1.png"]
     assert common.pngs(tmp_path / "missing") == []
+
+
+def test_load_teams(project):
+    """The registry gives every team its aliases and engine spelling, empty for a null entry."""
+    override_configs(
+        project, {"teams.yaml": "teams:\n  Alabama:\n  Bay: { aliases: [Bay Saint Louis], engine: Bay }\n"}
+    )
+    assert common.load_teams(project) == {
+        "Alabama": {"aliases": [], "engine": None},
+        "Bay": {"aliases": ["Bay Saint Louis"], "engine": "Bay"},
+    }
+    override_configs(project, {"teams.yaml": ""})
+    assert common.load_teams(project) == {}
+
+
+def test_load_teams_missing(project):
+    """A project with no registry exits naming the file."""
+    override_configs(project, {"teams.yaml": None})
+    with pytest.raises(SystemExit, match="No configs/teams.yaml"):
+        common.load_teams(project)

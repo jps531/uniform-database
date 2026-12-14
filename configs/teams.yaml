@@ -1,0 +1,386 @@
+# Every team folder name in the artwork trees: {Sport}/{Team}, Marks/{Sport}/{Team},
+# Venues/{Sport}/{Team}, and (once logos move in) Marks/Logos/{Team}.
+#
+# The folder name IS the key, here and in the playoff engine's `schools`
+# table, so it is spelled one way everywhere. scripts/migration/audit.py
+# fails any team folder not listed here; scripts/migration/rename_team.py
+# renames one listed under `aliases` to its name here.
+#
+# Rules (docs/reference.md, "Team names"):
+#   - A Mississippi high school takes the playoff engine's name exactly
+#     ("Madison St. Joseph", "D'Iberville"), with a straight apostrophe.
+#     `engine:` records the engine's spelling only where it still differs.
+#   - Any other team whose name an engine high school uses adds its mascot
+#     ("Louisville Cardinals" beside the high school "Louisville").
+#   - Everyone else keeps the name already used by Marks/Football; a team
+#     with no helmets keeps the name its first artwork came in under.
+#   - "St." with a period, never "St" or "Saint".
+#
+#   aliases   other spellings this team has been filed under: old folder
+#             names and logo file names, so tools can map them here. Not
+#             a lookup of last resort: an alias may be another team's name
+#             (Louisville, Columbia), so a tool that maps one says so.
+#   engine    the playoff engine's spelling, where it differs from the key.
+
+teams:
+  Abilene Christian:
+  Air Force:
+  Alabama:
+  Alabama State:
+  Alcorn:
+  Amory:
+  Appalachian State: { aliases: [App State] }
+  Arizona:
+  Arizona State:
+  Arizona Western:
+  Arkansas:
+  Arkansas State: { aliases: [Arkanas State] }
+  Army:
+  Auburn:
+  Austin Peay:
+  Bailey Magnet:
+  Ball State:
+  Bassfield:
+  Bay: { aliases: [Bay Saint Louis] }
+  Bay Springs:
+  Baylor:
+  Belmont Bruins: { aliases: [Belmont] }
+  Bethune Cookman:
+  Biggersville:
+  Binghamton: { aliases: [Binghampton] }
+  Blinn:
+  Bogue Chitto:
+  Boise State:
+  Booneville:
+  Bowling Green:
+  Bradley:
+  Brandon:
+  Brookhaven:
+  Bruce:
+  Buffalo:
+  Butler:
+  BYU:
+  Cal Poly:
+  Cal State Fullerton: { aliases: [Fullerton] }
+  Calhoun City:
+  California: { aliases: [Cal] }
+  Campbell:
+  Central Arkansas:
+  Central Michigan:
+  Charleston Southern:
+  Charlotte:
+  Chicago State:
+  Choctaw Central:
+  Choctaw County:
+  Chowan:
+  Cincinnati:
+  Clarkdale:
+  Clemson:
+  Co-Lin:
+  Coahoma:
+  Coastal Carolina: { aliases: [Coastal] }
+  Collins:
+  Colorado:
+  Colorado State:
+  Columbia: { aliases: [Colubmia] }
+  Columbia Lions: { aliases: [Columbia] }
+  Corpus Christi:
+  Crystal Springs:
+  "D'Iberville": { aliases: [DIberville] }
+  Davidson:
+  Delaware:
+  Delaware State:
+  Delta State:
+  Duke:
+  Duquesne: { aliases: [Duquense] }
+  East Carolina: { aliases: [ECU] }
+  East Central Warriors: { aliases: [East Central] }
+  East Marion:
+  East Union:
+  East Webster:
+  Eastern Arizona:
+  Eastern Kentucky:
+  EMCC:
+  Enterprise Clarke:
+  Enterprise Lincoln:
+  Erskine:
+  Ethel:
+  ETSU:
+  Eupora:
+  Evansville:
+  FAU:
+  FIU:
+  Florida:
+  Florida State:
+  Forest:
+  French Camp:
+  Fresno State:
+  Garden City:
+  Gardner Webb:
+  Georgetown:
+  Georgia:
+  Georgia Military: { aliases: [Gerogia Military] }
+  Georgia Southern:
+  Georgia State:
+  Georgia Tech:
+  Grambling:
+  Greene County:
+  Gulfport:
+  Hamilton:
+  Hattiesburg:
+  Hawaii:
+  Hazlehurst:
+  Heidelberg:
+  Heritage:
+  Hinds:
+  Hofstra:
+  Holmes:
+  Houston Cougars: { aliases: [Houston] }
+  Hutchinson:
+  Idaho State:
+  Illinois:
+  Indiana:
+  Indiana State:
+  Iowa:
+  Iowa State:
+  Iowa Western:
+  Itawamba:
+  IUPUI:
+  Jackson Prep:
+  Jackson State:
+  Jacksonville:
+  Jacksonville State:
+  James Madison:
+  Jefferson County:
+  Jefferson Davis County: { aliases: [JDC] }
+  Jones:
+  Kansas:
+  Kansas State:
+  Kemper County:
+  Kennesaw State:
+  Kentucky:
+  Kilgore:
+  Kosciusko:
+  Lackawanna:
+  Lafayette Leopards: { aliases: [Lafayette] }
+  Lake:
+  Lawrence County:
+  Leake County:
+  Liberty:
+  Lipscomb:
+  Little Rock:
+  Long Beach Dirtbags: { aliases: [Long Beach] }
+  Louisiana:
+  Louisiana Tech: { aliases: [La Tech] }
+  Louisville: { aliases: [Louisville Wildcats] }
+  Louisville Cardinals: { aliases: [Louisville] }
+  Loyd Star:
+  LSU:
+  Lumberton:
+  Madison LA:
+  Madison St. Joseph: { aliases: [Madison St Joe] }
+  Magee:
+  Maine:
+  Manhattan:
+  Marist:
+  Marshall:
+  Maryland Eastern Shore:
+  McLaurin:
+  McNeese State: { aliases: [McNeese] }
+  Memphis:
+  Mendenhall:
+  Mercer:
+  MGCCC:
+  Miami: { aliases: [Miami FL] }
+  Miami OH:
+  Michigan:
+  Michigan State:
+  Middle Tennessee:
+  Minnesota:
+  Mississippi College:
+  Mississippi State:
+  Missouri:
+  Missouri State:
+  Mize:
+  Morton:
+  Mount Olive:
+  "Mount St. Mary's": { aliases: [Mount St Marys] }
+  MRA:
+  MS Delta:
+  MS Valley State:
+  Murray State:
+  Nanih Waiya:
+  Navy:
+  NC State:
+  Nebraska:
+  Nevada:
+  New Mexico:
+  New Mexico Military:
+  New Mexico State:
+  New Orleans:
+  Newton:
+  Newton County:
+  Nicholls:
+  North Alabama:
+  North Forrest:
+  North Greenville:
+  North Texas:
+  Northeast:
+  Northeast Jones:
+  Northeast Lauderdale:
+  Northeastern:
+  Northeastern State:
+  Northern Illinois: { aliases: [NIU] }
+  Northern Kentucky:
+  Northside:
+  Northwest:
+  Northwestern:
+  Northwestern State:
+  Notre Dame:
+  Noxubee County:
+  Oak Grove:
+  Ohio:
+  Ohio State:
+  Oklahoma:
+  Oklahoma State:
+  Okolona:
+  Old Dominion:
+  Ole Miss:
+  Oral Roberts:
+  Oregon:
+  Oregon State:
+  Oxford:
+  Pass Christian:
+  Pearl River: { aliases: [PRCC] }
+  Pelahatchie:
+  Penn:
+  Penn State:
+  Perry Central:
+  Philadelphia:
+  Picayune:
+  Pine Bluff:
+  Pisgah:
+  Pitt:
+  Poplarville:
+  Prairie View: { aliases: [Prarie View] }
+  Prentiss:
+  Presbyterian Christian: { aliases: [PCS] }
+  Princeton:
+  Providence:
+  Puckett:
+  Purdue:
+  Queens:
+  Quitman:
+  Raleigh:
+  Resurrection: { aliases: [Ressurection] }
+  Rhode Island:
+  Rice:
+  Richton:
+  Rochester:
+  Rutgers:
+  Salem:
+  Sam Houston:
+  Samford:
+  San Jose State:
+  Savannah State:
+  Scott Central:
+  SE Louisiana: { aliases: [SELA] }
+  Seminary:
+  SEMO:
+  SFA:
+  Shorter:
+  Simmons:
+  Simpson Academy: { aliases: [Simpson] }
+  SMU:
+  South Alabama:
+  South Carolina:
+  South Carolina State:
+  South Delta:
+  South Jones:
+  South Panola:
+  Southeast Lauderdale: { aliases: [SE Lauderdale] }
+  Southern:
+  Southern Illinois:
+  Southern Miss:
+  Southwest:
+  "St. Andrew's": { aliases: [Saint Andrews, "St Andrew's"], engine: "St. Andrew’s" }
+  "St. John's": { aliases: [St Johns] }
+  "St. Mary's": { aliases: [Saint Marys] }
+  St. Patrick: { aliases: [St Patrick] }
+  St. Stanislaus: { aliases: [St Stanislaus] }
+  Stanford:
+  Stone:
+  Stringer:
+  Syracuse:
+  Taylorsville:
+  TCU:
+  Tennessee:
+  Tennessee State:
+  Tennessee Tech:
+  Texas:
+  "Texas A&M": { aliases: [Texas AM] }
+  "Texas A&M Kingsville":
+  Texas State:
+  Texas Tech:
+  Toledo: { aliases: [Toldeo] }
+  Tri County:
+  Trinity Valley:
+  Troy:
+  Tulane:
+  Tulsa:
+  Tupelo:
+  Tylertown:
+  UAB:
+  UC Davis:
+  UC San Diego:
+  UCF:
+  UCLA:
+  UConn:
+  UCSB:
+  ULM: { aliases: [UL Monroe] }
+  UMass:
+  UNC: { aliases: [North Carolina] }
+  UNCW:
+  Union:
+  UNLV:
+  USC:
+  USF:
+  UT Arlington:
+  UT Chattanooga:
+  UT Martin:
+  Utah:
+  UTEP:
+  UTRGV:
+  UTSA:
+  Valdosta State:
+  Vanderbilt:
+  Vardaman:
+  VCU:
+  Velma Jackson:
+  Virginia:
+  Virginia Tech:
+  Wake Forest:
+  Warren Central:
+  Washington:
+  Washington State:
+  Wesson:
+  West Alabama:
+  West Bolivar:
+  West Florida:
+  West Georgia:
+  West Jones:
+  West Lauderdale:
+  West Lincoln:
+  West Lowndes:
+  West Marion:
+  West Point:
+  West Union:
+  West Virginia:
+  Western Kentucky: { aliases: [WKU] }
+  Western Michigan:
+  Wichita State: { aliases: [Witchita State] }
+  Wilkinson County:
+  Winona:
+  Wisconsin:
+  Wofford:
+  Yazoo County:

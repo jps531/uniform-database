@@ -1,5 +1,7 @@
 """Cross-config checks: every sport the configs name has the vocabulary its scripts load."""
 
+import re
+
 import common
 import compose
 import nest_elements
@@ -111,3 +113,37 @@ def test_tolerance_is_below_the_closest_era_gap():
     ]
     gap, key, a, b = min(gaps)
     assert cfg["tolerance"] < gap, f"tolerance {cfg['tolerance']} reaches {key} {a} vs {b}, {gap}px apart"
+
+
+# --- the team registry -------------------------------------------------------
+
+
+def test_team_names_are_unique_keys():
+    """No team is listed twice: PyYAML would silently keep only the last of two equal keys."""
+    names = [
+        ln.split(":")[0].strip().strip('"')
+        for ln in (CONFIGS / "teams.yaml").read_text().splitlines()
+        if ln.startswith("  ") and not ln.startswith("   ")
+    ]
+    assert len(names) == len(set(names))
+    assert set(names) == set(common.load_teams(REPO))
+
+
+def test_team_names_follow_the_rules():
+    """Names are trimmed, fit in a folder, write "St." with its period and use straight apostrophes."""
+    for name in common.load_teams(REPO):
+        assert name == name.strip() and "  " not in name and "/" not in name, name
+        assert not re.search(r"\bSt\b(?!\.)|\bSaint\b", name), f"{name}: write St. with a period"
+        assert "’" not in name, f"{name}: straight apostrophe"
+
+
+def test_aliases_are_unambiguous():
+    """An alias belongs to one team, is never the team's own name, and the engine spelling differs from the key."""
+    teams = common.load_teams(REPO)
+    seen = {}
+    for name, t in teams.items():
+        assert name not in t["aliases"], name
+        assert t["engine"] != name, name
+        for a in t["aliases"]:
+            assert a not in seen, f"{a!r} is an alias of both {seen[a]!r} and {name!r}"
+            seen[a] = name

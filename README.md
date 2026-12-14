@@ -239,6 +239,16 @@ gaps, edge loss, stale eras) are listed. `--all` prints every finding.
 uv run scripts/migration/audit.py
 ```
 
+**Team names.** Every team folder must be listed in `configs/teams.yaml`
+([docs/reference.md, "Team names"](docs/reference.md#team-names) has the
+rules). To rename one, add the old name to the team's `aliases`, then:
+
+```
+uv run scripts/migration/rename_team.py "OLD" "NEW"            # dry run
+uv run scripts/migration/rename_team.py "OLD" "NEW" --apply    # move the folders
+uv run scripts/migration/inventory.py                          # and commit the inventory
+```
+
 ## Before you change artwork
 
 Two rules that have cost artwork when broken

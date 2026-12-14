@@ -101,6 +101,35 @@ Token kinds, in `modifiers_{sport}.yaml`:
   colorways behind the sport files once; cross-sport colour search depends on
   the global list. `tests/test_configs.py` now checks it.
 
+## Team names
+
+`configs/teams.yaml` lists every team folder name, in every tree: sport
+trees, `Marks/` and `Venues/`. The folder name is the team's key, here and
+in the playoff engine's `schools` table, so it is spelled one way
+everywhere. `audit.py` fails any team folder not listed, and says when it
+is an old spelling (`aliases`) of a listed team.
+
+- **A Mississippi high school takes the playoff engine's name exactly**:
+  `Madison St. Joseph`, `D'Iberville`, `Bay`. The engine is the source for
+  them. The one difference is the apostrophe: folders use a straight `'`,
+  and `engine:` records the engine's curly `St. Andrew’s` until the engine
+  changes to match.
+- **Any other team whose name an engine high school uses adds its
+  mascot**: `Louisville Cardinals` beside the high school `Louisville`,
+  `Columbia Lions`, `Houston Cougars`, `East Central Warriors`. The high
+  school keeps the plain name.
+- **Everyone else keeps the name already used by `Marks/Football`**
+  (`Appalachian State`, `Miami`, `SE Louisiana`, `ULM`); a team with no
+  helmets keeps the name its first artwork came in under.
+- **`St.` with a period**, never `St` or `Saint`.
+
+To rename: add the old name to the team's `aliases`, then run
+`scripts/migration/rename_team.py OLD NEW` (dry run first). It moves every
+`Marks/{Sport}/{OLD}` and `Venues/{Sport}/{OLD}`, merging into an existing
+folder file by file. It refuses a team with uniform data: that rename also
+touches the golden suite, so do it by hand. `tests/test_configs.py` checks
+the registry itself: unique names, the `St.` rule, unambiguous aliases.
+
 ## Invariants
 
 **Element identity is the FOLDER; variants are the FILES.**
