@@ -21,10 +21,10 @@ tokens:
     kind: modifier
     theme: special
     note: >
-      A human DISAMBIGUATOR, not a cut declaration. Sleeve length is already
-      identified by content size (see soccer_jersey_ls), so this appears only
-      where a name would otherwise be ambiguous: 2018 Green Long Sleeve
-      Keeper was worn interchangeably with the short-sleeved 2017 Green
-      Keeper. 2019 Blue Keeper and 2022 Green Keeper are also long-sleeved
-      and correctly carry NO token, having no counterpart to distinguish
-      them from. Same pattern as the baseball hat Classic/Modern tokens.
+      Names a long-sleeved keeper kit. Every long-sleeve keeper carries it,
+      by decision: 2018 Green, 2019 Blue and 2022 Green Long Sleeve Keeper.
+      It labels the cut for people; the cut itself is still identified by
+      content size (era ls, canvas soccer_jersey_ls), so the token is not
+      what puts a file on the long-sleeve canvas. (It used to appear only
+      on 2018 Green, as a disambiguator from the short-sleeved 2017 Green
+      Keeper; the baseball hat Classic/Modern tokens still work that way.)

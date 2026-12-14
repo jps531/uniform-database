@@ -128,10 +128,12 @@ were replaced by explicit duplicates because a fallback branch can mask a
 real gap. Don't reintroduce one.
 
 **A disambiguator appears only where a name would otherwise be ambiguous.**
-One of three long-sleeve soccer keepers carries `Long Sleeve` — the only one
-worn alongside a short-sleeve twin. `Classic`/`Modern` appear on 2 of 54
-hats. Don't "fix" these by adding the token everywhere; the cut is already
-identified by content size.
+`Classic`/`Modern` appear on 2 of 54 hats. Don't "fix" this by adding the
+token everywhere; the cut is already identified by content size. **Soccer
+keepers are the deliberate exception:** every long-sleeve keeper carries
+`Long Sleeve` (2018 Green, 2019 Blue and 2022 Green Long Sleeve Keeper),
+naming the cut for people. Content size still decides the canvas, so the
+token is never what makes a keeper long-sleeved.
 
 **`viewpoints` ≠ `symmetric`.** One is what artwork exists; the other is
 whether the left view adds information.

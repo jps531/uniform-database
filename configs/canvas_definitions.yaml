@@ -363,17 +363,17 @@ canvases:
       first template change on either side would unpick it.
 
       Three elements so far, all
-      KEEPER kits — 2018 Green Long Sleeve Keeper, 2019 Blue Keeper,
-      2022 Green Keeper. Keeper alone does NOT predict the cut: 2017 Green
-      Keeper and 2026 Pink Keeper are short-sleeved.
+      KEEPER kits — 2018 Green Long Sleeve Keeper, 2019 Blue Long Sleeve
+      Keeper, 2022 Green Long Sleeve Keeper. Keeper alone does NOT predict
+      the cut: 2017 Green Keeper and 2026 Pink Keeper are short-sleeved.
 
-      Only ONE of the three carries a `Long Sleeve` token, which is correct:
-      the cut is identified by content size, and the token is a human
-      DISAMBIGUATOR used only where a name would otherwise be ambiguous.
-      2018 Green was worn interchangeably with the short-sleeved 2017 Green
-      Keeper, so sleeve length is the only thing telling them apart; the
-      other two have no counterpart. Same pattern as the baseball hat
-      Classic/Modern tokens, which appear on 2 of 54 files.
+      All three carry the `Long Sleeve` token, by decision: every
+      long-sleeve keeper is named as one. The canvas still comes from
+      CONTENT SIZE (era ls), not from the token, so a long-sleeved file
+      without it would land on this canvas all the same. (Until this was
+      decided, only 2018 Green carried it, as a disambiguator from the
+      short-sleeved 2017 Green Keeper it was worn alongside. The baseball
+      hat Classic/Modern tokens still follow that disambiguator-only rule.)
 
   soccer_shorts:
     width: 780
