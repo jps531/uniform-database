@@ -67,6 +67,8 @@ checkout without the iCloud folder — a cloud session, say — can run
 tree in `assets/`: a checkout or reset would overwrite or delete artwork.
 `assets/inventory.tsv` is the committed listing of every artwork file —
 regenerate it with `inventory.py` and commit it with any artwork change.
+CI audits it against the configs (`audit.py`), so a config change is
+checked against every real file.
 
 ## Layout
 
@@ -215,6 +217,8 @@ migration/  fix_dpi.py check PATH                 always first; every file is 30
             classify.py PATH [--sport S]          provenance and scale state
             offsize.py PATH [--csv FILE]          within tolerance but not exact
             inventory.py [--check] [--full] [--out FILE]  list assets/ to inventory.tsv
+            audit.py [--inventory FILE] [--all] [--warnings-as-errors]
+                                                  check inventory.tsv against the configs
 golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.yaml
             golden_run.py [--sport S] [--only ID] [--strict]
             golden_fixture.py [--apply]           sync golden/fixture/ from the last full run

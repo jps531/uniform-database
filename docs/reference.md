@@ -351,10 +351,12 @@ source, then verify output by checking each file equals its canvas.
 
 ## Known gaps
 
-Near-misses: an early `offsize.py` run listed ~100 football files 1–3px
-off their profile — within tolerance, so they standardize fine. 17 are the
-Nike/Adidas jersey-back overlap above. That list is stale; re-run
-`offsize.py` on the authored source for the current one (see Gotchas).
+The current list of every gap below is `uv run scripts/migration/audit.py`
+(warnings; `--all` for every file), not counts kept here.
+
+Near-misses: files a few px off their profile — within tolerance, so they
+standardize fine; some are the Nike/Adidas jersey-back overlap above.
+`offsize.py` measures authored source (see Gotchas).
 
 Squared edges, accepted: until the fix, `pad` pasted each file with itself
 as the mask, which squared the alpha of every anti-aliased pixel (128 -> 64).
@@ -362,9 +364,10 @@ Every tree standardized in place before then keeps those edges; its
 unsquared originals exist only in the Phase 0 backups. Generated helmets
 are rebuilt from native Marks, so re-padding them restores theirs.
 
-Coverage, not correctness: Ole Miss `1979 Navy` helmet has no icon; five
-Southern Miss pants (1987 Black/Gold/White, 1988 Gold, 1997 White) have an
-icon but no Front or Left.
+Coverage, not correctness: some icons have no element, or the reverse.
+Southern Miss jerseys and pants drawn only as icons, and Southern Miss and
+Ole Miss helmets with an icon but only generated Left/Right views (no Front
+or Back), are accepted.
 
 The Southern Miss bumper token was renamed `Eagle` → `EagleHead` in config;
 its artwork files are renamed by hand, outside the repository.
