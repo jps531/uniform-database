@@ -29,6 +29,8 @@ cut larger than the slot canvas is reported as too big rather than placed.
                                 "Football/Mississippi State/Jerseys Front STD"
     uv run scripts/migration/recanvas.py SRC DEST --apply
 
+SRC and DEST may be absolute, or relative to the artwork root, assets/.
+
 COPIES, never moves. Refuses:
   - a DEST that resolves to SRC (it would rewrite the source in place);
   - a DEST holding PNGs without a .generated marker, which is treated as
@@ -53,7 +55,7 @@ except ImportError:
 
 # Path parsing and the canvas lookup are `pad`'s, in scripts/pipeline/.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-from common import DPI, MARKER, add_root_arg, alpha_box, load_config, open_rgba, pngs, resolve, root_from  # noqa: E402
+from common import DPI, MARKER, add_root_arg, alpha_box, assets_root, load_config, open_rgba, pngs, resolve, root_from  # noqa: E402
 from standardize import lookup, parse_dest  # noqa: E402
 
 
@@ -73,7 +75,8 @@ def main():
     args = ap.parse_args()
 
     root = root_from(args)
-    src, dest = resolve(args.src, root), resolve(args.dest, root)
+    assets = assets_root(root)
+    src, dest = resolve(args.src, assets), resolve(args.dest, assets)
     if not src.is_dir():
         sys.exit(f"Source not found: {src}")
     # Writing into the source rewrites every file in place: nothing would be
@@ -87,7 +90,7 @@ def main():
         cname = args.canvas
         cv = cfg["canvases"][cname]
     else:
-        parsed = parse_dest(dest, root, cfg)
+        parsed = parse_dest(dest, assets, cfg)
         if parsed is None:
             sys.exit(f"Cannot read sport/slot/viewpoint from {args.dest}")
         sport, _team, slot, viewpoint = parsed

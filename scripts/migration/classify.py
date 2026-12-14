@@ -28,7 +28,8 @@ within TOL px.
 The slot and viewpoint come from the viewpoint folder, parsed as `pad`
 parses it, so a "… STD" sibling ("Helmets Left STD") reads as its slot and
 viewpoint. The sport is the first folder above it named for a sport; a tree
-without one, like temp/{Team}/…, needs `--sport`.
+without one, like temp/{Team}/…, needs `--sport`. PATHs are relative to
+the artwork root, assets/.
 
     uv run scripts/migration/classify.py Football temp
     uv run scripts/migration/classify.py temp --sport Football
@@ -42,6 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from common import (  # noqa: E402
     add_root_arg,
+    assets_root,
     content_box,
     load_config,
     match_era,
@@ -85,18 +87,21 @@ def near(a, b, tol=TOL):
 def main():
     """Classify every PNG under the given paths and print counts per team and viewpoint.
 
-    Arguments are paths relative to the project root (default: all of it);
+    Arguments are paths relative to the artwork root, assets/ (default: all of it);
     `--sport S` supplies the sport for trees like temp/{Team}/… that lack one.
     Files whose content already carries an era's scale are flagged CANNOT
     RE-PAD.
     """
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("paths", nargs="*", metavar="PATH", help="relative to the project root (default: all of it)")
+    ap.add_argument(
+        "paths", nargs="*", metavar="PATH", help="relative to the artwork root, assets/ (default: all of it)"
+    )
     ap.add_argument("--sport", help="the sport for trees with no sport folder, e.g. temp/{Team}/…")
     add_root_arg(ap)
     args = ap.parse_args()
 
     root = root_from(args)
+    assets = assets_root(root)
     cfg = load_config(root)
     C, A = cfg["canvases"], cfg["assignments"]
     tol = tolerance(cfg)
@@ -107,8 +112,8 @@ def main():
 
     groups = defaultdict(Counter)
     for base in targets:
-        for f in pngs(root / base):
-            parts = f.relative_to(root).parts
+        for f in pngs(assets / base):
+            parts = f.relative_to(assets).parts
             # temp/{Sport}/... and temp/{Team}/... both occur; find the
             # viewpoint directory by looking for a known slot word.
             vp_i = next(

@@ -17,6 +17,9 @@ signal alongside content size.
     uv run scripts/migration/migrate_marks.py            # dry run — prints the plan
     uv run scripts/migration/migrate_marks.py --apply    # copies files
 
+Source, destination, --src and --dest are all under the artwork root,
+assets/.
+
 COPIES, never moves. The source tree stays intact until you have verified.
 Never overwrites either: a file already at its destination blocks --apply
 unless it is byte-identical to the source, in which case it is reported and
@@ -38,6 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from common import (
     add_root_arg,
+    assets_root,
     content_size,
     known_colorways,
     load_config,
@@ -175,7 +179,7 @@ def plan_nested(src_root: Path, dest_root: Path, team: str, root: Path):
         # the same parse `pad` uses, so the sport comes from the path rather
         # than being assumed. Leaving it out gave `helmet-left`, which is not
         # a key, and every viewpoint was skipped as having no profile.
-        parsed = parse_dest(dest_root / team / view_dir.name, root, cfg)
+        parsed = parse_dest(dest_root / team / view_dir.name, assets_root(root), cfg)
         if parsed is None:
             skipped_dirs.append((view_dir.name, f"dest {dest_root} is not a sport tree"))
             continue
@@ -339,7 +343,7 @@ def main():
     args = ap.parse_args()
 
     root = root_from(args)
-    src_root, dest_root = root / args.src, root / args.dest
+    src_root, dest_root = assets_root(root) / args.src, assets_root(root) / args.dest
     if not src_root.is_dir():
         sys.exit(f"Source not found: {src_root}")
 

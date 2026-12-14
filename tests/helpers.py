@@ -126,8 +126,13 @@ def scaled(e: dict) -> tuple:
 # --- projects and configs ----------------------------------------------------
 
 
+def assets_of(root: Path) -> Path:
+    """The artwork root (assets/) of the project at `root`, where tests draw sport trees, Marks/, Venues/ and temp/."""
+    return root / "assets"
+
+
 def make_project(root: Path) -> Path:
-    """A throwaway project at `root`: a COPY of the real configs/, a link to scripts/, an empty golden/.
+    """A throwaway project at `root`: a COPY of the real configs/, a link to scripts/, an empty golden/ and assets/.
 
     configs/ is copied, never linked, so a test that writes a config file
     changes only its own copy and never the repository's tracked config.
@@ -136,6 +141,7 @@ def make_project(root: Path) -> Path:
     shutil.copytree(REPO / "configs", root / "configs")
     os.symlink(REPO / "scripts", root / "scripts")
     (root / "golden").mkdir()
+    assets_of(root).mkdir()
     return root
 
 
@@ -191,9 +197,9 @@ def write_manifest(root: Path, examples: list) -> None:
 
 
 def mark(root: Path, cfg: dict, side: str, element: str, era_name: str, team=TEAM, name=None, seed=0) -> Path:
-    """Draw a Marks helmet file whose content is exactly the pre-scale size of `era_name` on `side`."""
+    """Draw a Marks helmet file in the project at `root` whose content is exactly the pre-scale size of `era_name` on `side`."""
     w, h = era(cfg, f"football-helmet-{side.lower()}", era_name)["size"]
-    f = root / "Marks" / "Football" / team / f"Helmets {side}" / element / f"{name or element}.png"
+    f = assets_of(root) / "Marks" / "Football" / team / f"Helmets {side}" / element / f"{name or element}.png"
     return art(f, (w + 4, h + 4), (w, h), top=2, seed=seed)
 
 
@@ -203,9 +209,9 @@ def venue_dirs(sport: str) -> tuple:
 
 
 def venue(root: Path, cfg: dict, sport: str, element: str, seed=0, size=None, team=TEAM, tree="Venues") -> Path:
-    """Draw one Full playing surface for `sport` under root/tree on its canvas (or `size`); returns the path."""
+    """Draw one Full playing surface for `sport` under assets/{tree} of the project at `root`, on its canvas (or `size`)."""
     slot, sdir = venue_dirs(sport)
-    path = root / tree / sport.title() / team / f"{sdir} Full" / element / f"{element}.png"
+    path = assets_of(root) / tree / sport.title() / team / f"{sdir} Full" / element / f"{element}.png"
     return art(path, size or canvas_size(cfg, f"{sport}_{slot}_full"), seed=seed)
 
 

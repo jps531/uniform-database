@@ -30,12 +30,13 @@ kept separately, for matchup graphics later.
 ## What's in the repository
 
 Code and configuration, plus one copy of artwork for testing. The working
-copy lives in iCloud Drive, with the artwork folders inside it alongside the
-code, and git ignores them. The exception is `golden/fixture/`, a copy of
-just the artwork the golden suite uses, so CI can run it.
+copy lives in iCloud Drive, with the artwork inside it in `assets/`, which
+git ignores. The exception is `golden/fixture/`, a copy of just the artwork
+the golden suite uses, so CI can run it.
 
 | Path | What it is |
 |---|---|
+| `assets/` | The artwork, not tracked: see below |
 | `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 48 view templates, slots and colorways, and each sport's token vocabulary |
 | `scripts/` | The Python asset pipeline, in three folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |
@@ -44,15 +45,17 @@ just the artwork the golden suite uses, so CI can run it.
 | `pyproject.toml`, `uv.lock` | Dependencies, managed with uv, and the ruff config |
 | `CLAUDE.md` | The rules AI agents working here must follow, and the full command list. It points into `docs/reference.md` for detail |
 
-Not tracked, but expected in the same folder when you run anything:
+Not tracked, but expected in `assets/` when you run anything:
 `{Sport}/{Team}/…` (uniform elements), `Marks/` (opponent helmets and hats),
-`Venues/` (fields and courts), `temp/` (staging) and `surveys/` (one-off
-listings).
+`Venues/` (fields and courts) and `temp/` (staging). Artwork paths given to
+a script, like the ones below, are read from `assets/`, wherever you run it
+from: `"Football/Mississippi State/Helmets Left"` means
+`assets/Football/Mississippi State/Helmets Left`.
 
 ## Setup
 
 Install [uv](https://docs.astral.sh/uv/). Then, once, from the project
-folder (the one holding `configs/` and the artwork):
+folder (the one holding `configs/` and `assets/`):
 
 ```
 uv sync          # Python 3.13 (required) and every dependency, into .venv
@@ -129,9 +132,9 @@ These flags change the pick:
 
 ## Generate helmet Left and Right views from Marks
 
-The football side helmets in `Football/{Team}/Helmets Left|Right` are
+The football side helmets in `assets/Football/{Team}/Helmets Left|Right` are
 **generated**. Their source is the native-scale artwork in
-`Marks/Football/{Team}/Helmets Left|Right`. `standardize.py pad` rebuilds
+`assets/Marks/Football/{Team}/Helmets Left|Right`. `standardize.py pad` rebuilds
 them: it crops each mark, applies its era's scale and pads it onto the
 helmet canvas.
 
@@ -143,12 +146,13 @@ uv run scripts/pipeline/standardize.py pad "Marks/Football/Mississippi State/Hel
 ```
 
 Every team with uniform data. Marks for teams without a `Football/` folder
-are skipped, because they have no uniforms catalogued:
+are skipped, because they have no uniforms catalogued. Run it from the
+project folder; the script's own paths are read from `assets/`:
 
 ```
-for d in Marks/Football/*/; do
+for d in assets/Marks/Football/*/; do
   team=$(basename "$d")
-  [ -d "Football/$team" ] || continue
+  [ -d "assets/Football/$team" ] || continue
   for side in Left Right; do
     uv run scripts/pipeline/standardize.py pad "Marks/Football/$team/Helmets $side" "Football/$team/Helmets $side"
   done
@@ -175,7 +179,7 @@ Things to know:
 
 ## Generate the cropped venue views
 
-`Venues/{Sport}/{Team}/Fields Cropped` and `Courts Cropped` are
+`assets/Venues/{Sport}/{Team}/Fields Cropped` and `Courts Cropped` are
 **generated** from the matching `… Full` folder. Each crop box is configured
 per sport in `configs/canvas_definitions.yaml` (`derived_from`).
 `derive_crops.py` does a dry run until you pass `--apply`:
@@ -222,8 +226,8 @@ Two rules that have cost artwork when broken
 
 - **Never re-pad standardized output.** `standardize.py pad` is for authored
   source only; use `recanvas.py` to move standardized files to a new canvas.
-- **Generated trees are marked.** `Football/*/Helmets Left|Right` and every
-  `Venues/…/… Cropped` folder are rebuilt from a source, and carry a
+- **Generated trees are marked.** `assets/Football/*/Helmets Left|Right` and
+  every `assets/Venues/…/… Cropped` folder are rebuilt from a source, and carry a
   `.generated` file. Everything else is authored. Never add a marker to an
   authored folder.
 

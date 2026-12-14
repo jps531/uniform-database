@@ -2,10 +2,11 @@
 """
 Sync golden/fixture/: the copy of the artwork that CI runs the golden suite on.
 
-The real artwork lives in iCloud and isn't in git. CI gets a COPY of just the
-files the golden suite needs, at the same relative paths, under
-golden/fixture/. This script builds that copy from a full golden run on the
-Mac, so run the suite first:
+The real artwork lives in iCloud, under assets/, and isn't in git. CI gets a
+COPY of just the files the golden suite needs, at the same paths relative to
+assets/, under golden/fixture/: assets/Marks/… is golden/fixture/Marks/….
+This script builds that copy from a full golden run on the Mac, so run the
+suite first:
 
     uv run scripts/golden/golden_run.py                  # full run, on the real tree
     uv run scripts/golden/golden_fixture.py              # dry run: what would change
@@ -43,6 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from common import (  # noqa: E402
     add_root_arg,
+    assets_root,
     content_size,
     load_config,
     load_yaml,
@@ -96,8 +98,9 @@ def helmet_eras(folder: Path, profile, tol) -> set:
 
 
 def plan(root: Path) -> tuple[set, list]:
-    """Every source file the fixture needs, as paths relative to the root, and any errors."""
+    """Every source file the fixture needs, as paths relative to the artwork root (assets/), and any errors."""
     cfg = load_config(root)
+    assets = assets_root(root)
     tol = tolerance(cfg)
     helmets = slot_dirs(cfg)["helmet"]
     manifest = load_yaml(root / "golden" / "manifest.yaml") or []
@@ -124,41 +127,41 @@ def plan(root: Path) -> tuple[set, list]:
                 continue
             file = Path(p["file"])
             try:
-                rel = file.relative_to(root)
+                rel = file.relative_to(assets)
             except ValueError:
-                errors.append(f"{ex['id']}: {file} is outside the project")
+                errors.append(f"{ex['id']}: {file} is outside the artwork root, assets/")
                 continue
             if p["slot"] == "helmet" and p["viewpoint"] in ("left", "right") and ex["sport"] == "football":
                 helmet_dirs.add((rel.parts[1], p["viewpoint"].title(), p["element"]))
             else:
-                need.update(f.relative_to(root) for f in composition_files(p, vocab[ex["sport"]]))
+                need.update(f.relative_to(assets) for f in composition_files(p, vocab[ex["sport"]]))
 
     # Helmets: every generated folder used, whole, plus its Marks source.
     covered = {s: set() for s in SIDES}
     for team, side, element in sorted(helmet_dirs):
         gen = Path("Football") / team / f"{helmets} {side}" / element
         src = Path("Marks") / gen
-        if not (root / src).is_dir():
+        if not (assets / src).is_dir():
             errors.append(f"{gen} has no source in Marks ({src})")
             continue
-        need.update(f.relative_to(root) for f in pngs(root / gen, recursive=False))
-        need.update(f.relative_to(root) for f in pngs(root / src, recursive=False))
-        covered[side] |= helmet_eras(root / src, cfg["profiles"][f"football-helmet-{side.lower()}"], tol)
+        need.update(f.relative_to(assets) for f in pngs(assets / gen, recursive=False))
+        need.update(f.relative_to(assets) for f in pngs(assets / src, recursive=False))
+        covered[side] |= helmet_eras(assets / src, cfg["profiles"][f"football-helmet-{side.lower()}"], tol)
 
     # Any helmet era no example reached: add one element that has it.
     for side in SIDES:
         profile = cfg["profiles"][f"football-helmet-{side.lower()}"]
         missing = {e["era"] for e in profile} - covered[side]
-        teams = sorted(d.name for d in (root / "Football").iterdir() if d.is_dir()) if missing else []
+        teams = sorted(d.name for d in (assets / "Football").iterdir() if d.is_dir()) if missing else []
         for team in teams:
             if not missing:
                 break
-            marks = root / "Marks" / "Football" / team / f"{helmets} {side}"
+            marks = assets / "Marks" / "Football" / team / f"{helmets} {side}"
             for el in sorted(d for d in marks.iterdir() if d.is_dir()) if marks.is_dir() else []:
                 got = helmet_eras(el, profile, tol) & missing
-                gen = root / "Football" / team / f"{helmets} {side}" / el.name
+                gen = assets / "Football" / team / f"{helmets} {side}" / el.name
                 if got and gen.is_dir():
-                    need.update(f.relative_to(root) for f in pngs(el, recursive=False) + pngs(gen, recursive=False))
+                    need.update(f.relative_to(assets) for f in pngs(el, recursive=False) + pngs(gen, recursive=False))
                     missing -= got
                     if not missing:
                         break
@@ -166,7 +169,7 @@ def plan(root: Path) -> tuple[set, list]:
             errors.append(f"no tracked team has a {side.lower()} helmet mark of era {era}")
 
     # Venues: first and last of every Full folder that has a Cropped sibling.
-    venues = root / "Venues"
+    venues = assets / "Venues"
     for full in sorted(venues.glob("*/*/* Full")) if venues.is_dir() else []:
         cropped = full.with_name(full.name.removesuffix(" Full") + " Cropped")
         files = pngs(full)
@@ -175,12 +178,12 @@ def plan(root: Path) -> tuple[set, list]:
         for f in {files[0], files[-1]}:
             c = cropped / f.relative_to(full)
             if not c.is_file():
-                errors.append(f"{f.relative_to(root)} has no cropped copy at {c.relative_to(root)}")
+                errors.append(f"{f.relative_to(assets)} has no cropped copy at {c.relative_to(assets)}")
                 continue
-            need.update({f.relative_to(root), c.relative_to(root)})
+            need.update({f.relative_to(assets), c.relative_to(assets)})
 
     for rel in sorted(need):
-        if evicted(root / rel):
+        if evicted(assets / rel):
             errors.append(f"{rel} is in iCloud only: run brctl download on it first")
     return need, errors
 
@@ -198,6 +201,7 @@ def main():
         sys.exit(f"Refusing: fixture path {dest} is outside golden/")
 
     need, errors = plan(root)
+    assets = assets_root(root)
     if errors:
         print(f"!! {len(errors)} problems:")
         for e in errors[:30]:
@@ -206,9 +210,9 @@ def main():
 
     have = {f.relative_to(dest) for f in dest.rglob("*") if f.is_file()} if dest.is_dir() else set()
     add = sorted(need - have)
-    update = sorted(r for r in need & have if not filecmp.cmp(root / r, dest / r, shallow=False))
+    update = sorted(r for r in need & have if not filecmp.cmp(assets / r, dest / r, shallow=False))
     remove = sorted(have - need)
-    size = sum((root / r).stat().st_size for r in need)
+    size = sum((assets / r).stat().st_size for r in need)
 
     by_tree = {}
     for r in need:
@@ -230,7 +234,7 @@ def main():
         return
     for r in add + update:
         (dest / r).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(root / r, dest / r)
+        shutil.copy2(assets / r, dest / r)
     for r in remove:
         (dest / r).unlink()
     for d in sorted((p for p in dest.rglob("*") if p.is_dir()), reverse=True):

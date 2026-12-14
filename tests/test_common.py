@@ -32,11 +32,27 @@ def test_root_from_uses_root_flag_else_the_cwd(project, tmp_path, monkeypatch):
     assert "canvas_definitions.yaml" in ap.format_help()
 
 
-def test_resolve_takes_relative_paths_from_the_root(project, tmp_path, monkeypatch):
-    """A relative path argument is read from the project root, not the cwd; an absolute one is kept."""
+def test_assets_root_is_the_assets_folder_of_the_project(project, assets):
+    """assets_root() is <project>/assets: the artwork root, beside configs/ and scripts/, not the project root itself."""
+    assert common.ASSETS == "assets"
+    assert common.assets_root(project) == project / "assets" == assets
+    assert common.assets_root(project) != project
+
+
+def test_resolve_takes_relative_paths_from_the_base(project, tmp_path, monkeypatch):
+    """A relative path argument is read from the base given, not the cwd; an absolute one is kept."""
     monkeypatch.chdir(tmp_path)
-    assert common.resolve("Football/T", project) == project / "Football" / "T"
+    assert common.resolve("configs/x.yaml", project) == project / "configs" / "x.yaml"
     assert common.resolve(str(tmp_path / "x"), project) == tmp_path / "x"
+
+
+def test_relative_artwork_path_resolves_against_assets(project, assets, tmp_path, monkeypatch):
+    """An artwork path like "Football/T" or "Marks/…" resolved from assets_root() lands under assets/, whatever the cwd."""
+    for cwd in (tmp_path, project, assets):
+        monkeypatch.chdir(cwd)
+        assert common.resolve("Football/T", common.assets_root(project)) == assets / "Football" / "T"
+        assert common.resolve("Marks/Football/T", common.assets_root(project)) == assets / "Marks" / "Football" / "T"
+    assert common.resolve(str(tmp_path / "x"), common.assets_root(project)) == tmp_path / "x"
 
 
 def test_load_yaml_and_config(tmp_path):

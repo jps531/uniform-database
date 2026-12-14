@@ -11,7 +11,8 @@ This reports them so the source artwork can be corrected instead.
     uv run scripts/migration/offsize.py "Football/Southern Miss/Pants Front"
     uv run scripts/migration/offsize.py "Football" --csv offsize.csv
 
-Walks any directory: a whole tree, one team, or one viewpoint. Read-only.
+Walks any directory: a whole tree, one team, or one viewpoint. PATH is
+relative to the artwork root, assets/. Read-only.
 Each file is compared with the CLOSEST era within the config's `tolerance`
 (smallest |dw| + |dh|), as every script matches eras.
 
@@ -34,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from common import (
     add_root_arg,
+    assets_root,
     content_box,
     load_config,
     match_era,
@@ -58,7 +60,8 @@ def main():
     args = ap.parse_args()
 
     root = root_from(args)
-    target = (root / args.path).resolve()
+    assets = assets_root(root)
+    target = (assets / args.path).resolve()
     if not target.is_dir():
         sys.exit(f"Not a directory: {target}")
 
@@ -78,13 +81,13 @@ def main():
 
     rows, unmatched, checked = [], [], 0
     for f in pngs(target):
-        rel = f.relative_to(root)
+        rel = f.relative_to(assets)
         if any(g in f.parents for g in generated):
             skipped_generated += 1
             continue
         # {Sport}/{Team}/{Slot} {Viewpoint}/…, with Marks/ and Venues/
         # resolving like sport trees — the same parse `pad` uses.
-        parsed = parse_dest(f.parent, root, cfg)
+        parsed = parse_dest(f.parent, assets, cfg)
         if parsed is None:
             unparsed[Path(*rel.parts[:3])] += 1
             continue
@@ -127,7 +130,7 @@ def main():
                 )
             )
 
-    print(f"checked {checked} files under {target.relative_to(root)}")
+    print(f"checked {checked} files under {target.relative_to(assets)}")
     if skipped_generated:
         print(f"skipped {skipped_generated} files in {len(generated)} generated directories")
     if skipped_standardized:

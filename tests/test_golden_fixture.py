@@ -12,6 +12,7 @@ from helpers import (
     ERAS,
     TEAM,
     art,
+    assets_of,
     blank,
     canvas_size,
     cropped_of,
@@ -25,19 +26,19 @@ from helpers import (
 
 
 def generated(root: Path, side: str, element: str, team=TEAM, name=None) -> Path:
-    """Draw a stand-in generated helmet file in Football/<team>/Helmets <side>/<element>/."""
-    f = root / "Football" / team / f"Helmets {side}" / element / f"{name or element}.png"
+    """Draw a stand-in generated helmet file in assets/Football/<team>/Helmets <side>/<element>/."""
+    f = assets_of(root) / "Football" / team / f"Helmets {side}" / element / f"{name or element}.png"
     return art(f, (8, 8), (4, 4))
 
 
 def venue_pair(root: Path, cfg: dict, sport: str, element: str, cropped=True, seed=0) -> tuple:
-    """Draw a Full venue file (and, if asked, a stand-in cropped copy); returns the two relative paths."""
+    """Draw a Full venue file (and, if asked, a stand-in cropped copy); returns the two paths relative to assets/."""
     slot, _ = venue_dirs(sport)
     full = venue(root, cfg, sport, element, seed=seed)
     crop = cropped_of(full)
     if cropped:
         art(crop, canvas_size(cfg, f"{sport}_{slot}_cropped"), seed=seed)
-    return full.relative_to(root), crop.relative_to(root)
+    return full.relative_to(assets_of(root)), crop.relative_to(assets_of(root))
 
 
 def write_result(root: Path, ex: dict, placements: list) -> Path:
@@ -49,37 +50,40 @@ def write_result(root: Path, ex: dict, placements: list) -> Path:
 
 
 def scene(root: Path, cfg: dict) -> dict:
-    """Build a consistent synthetic tree and run results; returns the relative paths the fixture should hold."""
+    """Build a consistent synthetic tree and run results; returns the paths, relative to assets/, the fixture should hold."""
+    art_root = assets_of(root)
     want = set()
-    jf = root / "Football" / TEAM / "Jerseys Front" / "2020 White"
+    jf = art_root / "Football" / TEAM / "Jerseys Front" / "2020 White"
     for n in ("2020 White", "2020 White 12", "2020 White Grad", "2020 White 34"):
         art(jf / f"{n}.png", (8, 8))
-    want |= {(jf / f"{n}.png").relative_to(root) for n in ("2020 White", "2020 White 12", "2020 White Grad")}
-    jb = root / "Football" / TEAM / "Jerseys Back" / "2020 White"
-    want.add(art(jb / "2020 White 5.png", (8, 8)).relative_to(root))
+    want |= {(jf / f"{n}.png").relative_to(art_root) for n in ("2020 White", "2020 White 12", "2020 White Grad")}
+    jb = art_root / "Football" / TEAM / "Jerseys Back" / "2020 White"
+    want.add(art(jb / "2020 White 5.png", (8, 8)).relative_to(art_root))
     art(jb / "2020 White 7.png", (8, 8))  # another number: never a candidate for 5
 
     # The placed helmet: right side carries all six eras, left only F.
     for i, e in enumerate(ERAS):
-        want.add(mark(root, cfg, "Right", "2020 Maroon", e, name=f"2020 Maroon {e}", seed=i).relative_to(root))
-        want.add(generated(root, "Right", "2020 Maroon", name=f"2020 Maroon {e}").relative_to(root))
-    want.add(mark(root, cfg, "Left", "2020 Maroon", "F").relative_to(root))
-    want.add(generated(root, "Left", "2020 Maroon").relative_to(root))
-    hf = root / "Football" / TEAM / "Helmets Front" / "2020 Maroon" / "2020 Maroon.png"
-    want.add(art(hf, (8, 8)).relative_to(root))
+        want.add(mark(root, cfg, "Right", "2020 Maroon", e, name=f"2020 Maroon {e}", seed=i).relative_to(art_root))
+        want.add(generated(root, "Right", "2020 Maroon", name=f"2020 Maroon {e}").relative_to(art_root))
+    want.add(mark(root, cfg, "Left", "2020 Maroon", "F").relative_to(art_root))
+    want.add(generated(root, "Left", "2020 Maroon").relative_to(art_root))
+    hf = art_root / "Football" / TEAM / "Helmets Front" / "2020 Maroon" / "2020 Maroon.png"
+    want.add(art(hf, (8, 8)).relative_to(art_root))
 
     # Left-side top-up across teams: Aardvark has no marks; Alpha gives A and an
     # empty file; its B has no generated copy; Beta finishes B-E; Gamma is never reached.
     generated(root, "Left", "x", team="Aardvark")
-    want.add(mark(root, cfg, "Left", "1950 White", "A", team="Alpha").relative_to(root))
+    want.add(mark(root, cfg, "Left", "1950 White", "A", team="Alpha").relative_to(art_root))
     want.add(
-        blank(root / "Marks/Football/Alpha/Helmets Left/1950 White/1950 White Empty.png", (8, 8)).relative_to(root)
+        blank(art_root / "Marks/Football/Alpha/Helmets Left/1950 White/1950 White Empty.png", (8, 8)).relative_to(
+            art_root
+        )
     )
-    want.add(generated(root, "Left", "1950 White", team="Alpha").relative_to(root))
+    want.add(generated(root, "Left", "1950 White", team="Alpha").relative_to(art_root))
     mark(root, cfg, "Left", "1960 White", "B", team="Alpha")
     for el, e in (("1960 Navy", "B"), ("1970 Navy", "C"), ("1980 Navy", "D"), ("1990 Navy", "E")):
-        want.add(mark(root, cfg, "Left", el, e, team="Beta").relative_to(root))
-        want.add(generated(root, "Left", el, team="Beta").relative_to(root))
+        want.add(mark(root, cfg, "Left", el, e, team="Beta").relative_to(art_root))
+        want.add(generated(root, "Left", el, team="Beta").relative_to(art_root))
     mark(root, cfg, "Left", "1999 Gold", "A", team="Gamma")
     generated(root, "Left", "1999 Gold", team="Gamma")
 
@@ -90,8 +94,8 @@ def scene(root: Path, cfg: dict) -> dict:
     c = venue_pair(root, cfg, "football", "2022 Grass", seed=2)
     want |= {*a, *c}
     venue_pair(root, cfg, "baseball", "2020 Dirt", cropped=False)
-    (root / "Venues/Basketball" / TEAM / "Courts Full").mkdir(parents=True)
-    (root / "Venues/Basketball" / TEAM / "Courts Cropped").mkdir(parents=True)
+    (art_root / "Venues/Basketball" / TEAM / "Courts Full").mkdir(parents=True)
+    (art_root / "Venues/Basketball" / TEAM / "Courts Cropped").mkdir(parents=True)
 
     ex1 = {"id": "f--jersey--01", "sport": "football", "view": "jersey-full", "team": TEAM}
     ex2 = {"id": "f--helmets--01", "sport": "football", "view": "helmets-4", "team": TEAM}
@@ -106,8 +110,8 @@ def scene(root: Path, cfg: dict) -> dict:
             placed(None, "jersey", "left", "2020 White", status="skipped"),
         ],
     )
-    hr = root / "Football" / TEAM / "Helmets Right" / "2020 Maroon" / "2020 Maroon F.png"
-    hl = root / "Football" / TEAM / "Helmets Left" / "2020 Maroon" / "2020 Maroon.png"
+    hr = art_root / "Football" / TEAM / "Helmets Right" / "2020 Maroon" / "2020 Maroon F.png"
+    hl = art_root / "Football" / TEAM / "Helmets Left" / "2020 Maroon" / "2020 Maroon.png"
     write_result(
         root,
         ex2,
@@ -128,9 +132,9 @@ def test_plan_copies_candidates_whole_helmets_era_top_up_and_venue_ends(project,
     assert need == s["want"]
 
 
-def test_composition_files_never_keeps_another_number(project):
+def test_composition_files_never_keeps_another_number(project, assets):
     """With a number requested, files carrying any other number are left out, as compose never picks them."""
-    folder = project / "Football" / TEAM / "Jerseys Back" / "2020 White"
+    folder = assets / "Football" / TEAM / "Jerseys Back" / "2020 White"
     files = [art(folder / f"2020 White {n}.png", (4, 4)) for n in ("5", "7")]
     vocab = {0: gf.load_vocab(project, "football")[0]}
     p = placed(files[1], "jersey", "back", "2020 White", "7")
@@ -143,9 +147,9 @@ def test_composition_files_never_keeps_another_number(project):
     assert gf.composition_files(p, vocab) == [files[0], plain]
 
 
-def test_composition_files_without_a_number_keeps_unnumbered_else_the_whole_folder(project):
+def test_composition_files_without_a_number_keeps_unnumbered_else_the_whole_folder(project, assets):
     """With no number requested, the unnumbered files are kept if any exist, else every file, as compose ranks them."""
-    folder = project / "Football" / TEAM / "Jerseys Back" / "2020 White"
+    folder = assets / "Football" / TEAM / "Jerseys Back" / "2020 White"
     files = [art(folder / f"2020 White {n}.png", (4, 4)) for n in ("5", "7")]
     vocab = {0: gf.load_vocab(project, "football")[0]}
     p = placed(files[0], "jersey", "back", "2020 White")
@@ -154,11 +158,11 @@ def test_composition_files_without_a_number_keeps_unnumbered_else_the_whole_fold
     assert gf.composition_files(placed(plain, "jersey", "back", "2020 White"), vocab) == [plain]
 
 
-def test_helmet_eras_matches_marks_and_ignores_empty_files(project, small):
+def test_helmet_eras_matches_marks_and_ignores_empty_files(project, assets, small):
     """helmet_eras() names the profile era of each file by content size and skips fully transparent files."""
     mark(project, small, "Left", "1950 White", "A")
     mark(project, small, "Left", "1950 White", "D", name="1950 White D")
-    folder = project / "Marks/Football" / TEAM / "Helmets Left/1950 White"
+    folder = assets / "Marks/Football" / TEAM / "Helmets Left/1950 White"
     blank(folder / "blank.png", (8, 8))
     art(folder / ".hidden.png", (8, 8))
     assert gf.helmet_eras(folder, small["profiles"]["football-helmet-left"], 5) == {"A", "D"}
@@ -176,48 +180,49 @@ def test_plan_refuses_missing_and_stale_results(project, small):
     assert f"{ex2['id']}: result is older than manifest.yaml, re-run scripts/golden/golden_run.py" in errors
 
 
-def test_plan_refuses_placements_outside_the_project(project, small, tmp_path):
-    """A placed file outside the project root is an error."""
+@pytest.mark.parametrize("where", ["elsewhere", "project root"])
+def test_plan_refuses_placements_outside_the_artwork_root(project, small, tmp_path, where):
+    """A placed file outside assets/, whether outside the project or beside configs/ at its root, is an error."""
     s = scene(project, small)
-    outside = tmp_path / "elsewhere.png"
+    outside = (tmp_path if where == "elsewhere" else project) / "Football" / "x.png"
     write_result(project, s["ex"][0], [placed(outside, "jersey", "front", "2020 White")])
     _, errors = gf.plan(project)
-    assert f"{s['ex'][0]['id']}: {outside} is outside the project" in errors
+    assert f"{s['ex'][0]['id']}: {outside} is outside the artwork root, assets/" in errors
 
 
-def test_plan_refuses_generated_helmet_without_marks_source(project, small):
+def test_plan_refuses_generated_helmet_without_marks_source(project, assets, small):
     """A placed generated helmet with no Marks folder is an error."""
     scene(project, small)
-    shutil.rmtree(project / "Marks/Football" / TEAM / "Helmets Left/2020 Maroon")
+    shutil.rmtree(assets / "Marks/Football" / TEAM / "Helmets Left/2020 Maroon")
     _, errors = gf.plan(project)
     gen = Path("Football") / TEAM / "Helmets Left/2020 Maroon"
     assert f"{gen} has no source in Marks ({Path('Marks') / gen})" in errors
 
 
-def test_plan_refuses_an_era_no_team_has(project, small):
+def test_plan_refuses_an_era_no_team_has(project, assets, small):
     """An era with no mark on any tracked team is reported per side."""
     scene(project, small)
-    shutil.rmtree(project / "Marks/Football/Beta/Helmets Left/1990 Navy")
+    shutil.rmtree(assets / "Marks/Football/Beta/Helmets Left/1990 Navy")
     _, errors = gf.plan(project)
     assert errors == ["no tracked team has a left helmet mark of era E"]
 
 
-def test_plan_refuses_venue_without_cropped_copy(project, small):
+def test_plan_refuses_venue_without_cropped_copy(project, assets, small):
     """A first or last Full venue file with no cropped copy is an error."""
     scene(project, small)
     crop = Path("Venues/Football") / TEAM / "Fields Cropped/2022 Grass/2022 Grass.png"
-    (project / crop).unlink()
+    (assets / crop).unlink()
     _, errors = gf.plan(project)
     full = Path("Venues/Football") / TEAM / "Fields Full/2022 Grass/2022 Grass.png"
     assert errors == [f"{full} has no cropped copy at {crop}"]
 
 
-def test_plan_refuses_icloud_placeholders(project, small):
+def test_plan_refuses_icloud_placeholders(project, assets, small):
     """A needed file that iCloud has evicted to a .name.icloud placeholder is an error."""
     scene(project, small)
     rel = Path("Football") / TEAM / "Jerseys Front/2020 White/2020 White 12.png"
-    (project / rel.parent / f".{rel.name}.icloud").write_text("")
-    assert gf.evicted(project / rel)
+    (assets / rel.parent / f".{rel.name}.icloud").write_text("")
+    assert gf.evicted(assets / rel)
     _, errors = gf.plan(project)
     assert errors == [f"{rel} is in iCloud only: run brctl download on it first"]
 
@@ -243,7 +248,7 @@ def test_main_dry_run_writes_nothing(project, small, monkeypatch, capsys):
     assert not (project / "golden/fixture").exists()
 
 
-def test_main_apply_adds_updates_removes_and_prunes(project, small, monkeypatch, capsys):
+def test_main_apply_adds_updates_removes_and_prunes(project, assets, small, monkeypatch, capsys):
     """--apply copies the plan, then updates changed files, removes stale ones and prunes empty folders."""
     s = scene(project, small)
     dest = project / "golden/fixture"
@@ -256,7 +261,7 @@ def test_main_apply_adds_updates_removes_and_prunes(project, small, monkeypatch,
     stale.parent.mkdir(parents=True)
     stale.write_text("x")
     changed = Path("Football") / TEAM / "Jerseys Front/2020 White/2020 White.png"
-    art(project / changed, (8, 8), seed=9)
+    art(assets / changed, (8, 8), seed=9)
     capsys.readouterr()
     main(monkeypatch, gf, "--root", str(project), "--apply")
     out = capsys.readouterr().out
@@ -265,7 +270,7 @@ def test_main_apply_adds_updates_removes_and_prunes(project, small, monkeypatch,
     assert "- Old/Deep/stale.png" in out
     assert "Wrote 1 files, removed 1." in out
     assert not (dest / "Old").exists()
-    assert (dest / changed).read_bytes() == (project / changed).read_bytes()
+    assert (dest / changed).read_bytes() == (assets / changed).read_bytes()
 
 
 def test_main_warns_over_size_limit(project, small, monkeypatch, capsys):
@@ -297,10 +302,10 @@ def test_main_refuses_fixture_outside_golden(project, small, monkeypatch, tmp_pa
     assert list(outside.iterdir()) == []
 
 
-def test_main_finds_root_from_cwd(project, small, monkeypatch):
+def test_main_finds_root_from_cwd(project, assets, small, monkeypatch):
     """Without --root, main() finds the project from the working directory."""
     scene(project, small)
-    monkeypatch.chdir(project / "Football")
+    monkeypatch.chdir(assets / "Football")
     assert "DRY RUN" in main(monkeypatch, gf)
 
 

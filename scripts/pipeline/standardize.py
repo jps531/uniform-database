@@ -20,10 +20,11 @@ so this script holds no per-era knowledge of its own.
         "Marks/Football/Mississippi State/Helmets Right" \\
         "Football/Mississippi State/Helmets Right"
 
-Paths may be absolute, or relative to the project root (the directory
-containing configs/). The DESTINATION path determines which canvas and
-profile apply: "Football/<Team>/Jerseys Front" -> sport=football,
-slot=jersey, viewpoint=front.
+Paths may be absolute, or relative to the artwork root: the assets/ folder
+in the project root (the directory containing configs/). The DESTINATION
+path determines which canvas and profile apply:
+"Football/<Team>/Jerseys Front" -> sport=football, slot=jersey,
+viewpoint=front.
 
 Overrides for a slot not yet in the config (profiles are keyed
 {sport}-{slot}-{viewpoint}):
@@ -62,6 +63,7 @@ from common import (
     MARKER,
     add_root_arg,
     alpha_box,
+    assets_root,
     load_config,
     match_era,
     open_rgba,
@@ -77,15 +79,16 @@ from common import (
 # ---------------------------------------------------------------- config
 
 
-def parse_dest(dest: Path, root: Path, cfg: dict):
-    """'Football/<Team>/Jerseys Front' -> (sport, team, slot, viewpoint).
+def parse_dest(dest: Path, assets: Path, cfg: dict):
+    """'Football/<Team>/Jerseys Front' under the artwork root `assets` -> (sport, team, slot, viewpoint).
 
-    Trailing words are ignored, so 'Jerseys Front STD' still resolves to
-    (jersey, front). The viewpoint is matched against the viewpoints declared
-    for that sport+slot in `assignments`, not taken positionally.
+    None for a path outside `assets`. Trailing words are ignored, so
+    'Jerseys Front STD' still resolves to (jersey, front). The viewpoint is
+    matched against the viewpoints declared for that sport+slot in
+    `assignments`, not taken positionally.
     """
     try:
-        parts = dest.relative_to(root).parts
+        parts = dest.relative_to(assets).parts
     except ValueError:
         return None
     # Marks/ and Venues/ carry an extra leading segment before the usual
@@ -226,7 +229,7 @@ def cmd_survey(args, root, cfg):
     Use it to write or check a profile; with --elements, or when no profile
     exists yet, it also lists which elements sit at each size.
     """
-    src = resolve(args.path, root)
+    src = resolve(args.path, assets_root(root))
     if not src.is_dir():
         sys.exit(f"Not a directory: {src}")
     files = list(pngs(src))
@@ -253,7 +256,7 @@ def cmd_survey(args, root, cfg):
         # largest-content line would call max() on an empty list.
         print(f"No file has opaque content: all {len(files)} PNGs are fully transparent.")
         return
-    parsed = parse_dest(src, root, cfg)
+    parsed = parse_dest(src, assets_root(root), cfg)
     canvas, profile = None, None
     if getattr(args, "profile", None):
         profile = cfg.get("profiles", {}).get(args.profile)
@@ -366,8 +369,8 @@ def cmd_pad(args, root, cfg):
     outside its canvas), after reporting everything, so `pad && rm -rf SRC`
     cannot lose artwork.
     """
-    src = resolve(args.src, root)
-    dest = resolve(args.dest, root)
+    src = resolve(args.src, assets_root(root))
+    dest = resolve(args.dest, assets_root(root))
     if not src.is_dir():
         sys.exit(f"Not a directory: {src}")
     if dest == src:
@@ -375,7 +378,7 @@ def cmd_pad(args, root, cfg):
 
     tol = tolerance(cfg)
     canvas = profile = cn = None
-    parsed = parse_dest(dest, root, cfg)
+    parsed = parse_dest(dest, assets_root(root), cfg)
     if parsed:
         sport, _team, slot, viewpoint = parsed
         canvas, profile, (cn, pn) = lookup(cfg, sport, slot, viewpoint)

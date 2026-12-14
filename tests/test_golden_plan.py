@@ -7,7 +7,7 @@ import common
 import golden_plan as gp
 import pytest
 import yaml
-from helpers import REPO, art, blank, canvas_size, era, main, override_configs, scaled
+from helpers import REPO, art, assets_of, blank, canvas_size, era, main, override_configs, scaled
 
 # --------------------------------------------------------------------------
 # helpers
@@ -485,7 +485,7 @@ def test_reference_without_jersey_and_yearless(cfg):
 def draw_wbk(project, cfg, team="Mississippi State"):
     """Draw women's basketball shorts on their canvas: one era-a element (numbered too) and one era-b."""
     W = canvas_size(cfg, "wbk_shorts")
-    base = project / "Women's Basketball" / team
+    base = assets_of(project) / "Women's Basketball" / team
     a, b = (
         era(cfg, "womens_basketball-shorts-front", "a")["size"],
         era(cfg, "womens_basketball-shorts-front", "b")["size"],
@@ -524,7 +524,7 @@ def test_build_inventory_measures_one_file_per_view(project, cfg):
 
 def test_build_inventory_reads_numbers_past_patch_tokens(project, cfg):
     """A baseball jersey whose only patched file is CWS21 has no numbers, so the planner requests none."""
-    d = project / "Baseball" / "Mississippi State" / "Jerseys Back" / "2021 White"
+    d = assets_of(project) / "Baseball" / "Mississippi State" / "Jerseys Back" / "2021 White"
     art(d / "2021 White.png", (40, 40))
     art(d / "2021 White CWS21.png", (40, 40))
     inv = gp.build_inventory(project, cfg, ["baseball"])
@@ -785,7 +785,12 @@ def draw_football_jerseys(project, cfg):
     for vp in ("front", "back"):
         size = era(cfg, f"football-jersey-{vp}", "N3")["size"]
         art(
-            project / "Football" / "Mississippi State" / f"Jerseys {vp.title()}" / "2016 White" / "2016 White.png",
+            assets_of(project)
+            / "Football"
+            / "Mississippi State"
+            / f"Jerseys {vp.title()}"
+            / "2016 White"
+            / "2016 White.png",
             W,
             size,
         )

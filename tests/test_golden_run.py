@@ -7,7 +7,7 @@ from pathlib import Path
 import golden_run as gr
 import pytest
 import yaml
-from helpers import REPO, art, blank, canvas_size, era, main, placed
+from helpers import REPO, art, assets_of, blank, canvas_size, era, main, placed
 from PIL import Image, ImageFont
 
 MSU = "Mississippi State"
@@ -286,7 +286,7 @@ def test_find_root_and_missing_manifest(tmp_path, project, monkeypatch):
 def draw_icons(project, cfg):
     """Draw MSU football helmet, jersey and pants icons on the icon canvas."""
     W = canvas_size(cfg, "football_icon")
-    base = project / "Football" / MSU
+    base = assets_of(project) / "Football" / MSU
     for slot in ("Helmets", "Jerseys", "Pants"):
         art(base / f"{slot} Icon" / "2020 Maroon" / "2020 Maroon.png", W)
 

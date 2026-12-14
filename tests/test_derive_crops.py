@@ -77,7 +77,7 @@ def test_apply_crops_every_sport_at_its_geometry_and_writes_markers(project, mon
     assert not (cropped_of(sources[0]).parent / ".hidden.png").exists()
 
 
-def test_refuses_to_apply_while_a_source_is_off_canvas(project, monkeypatch, capsys):
+def test_refuses_to_apply_while_a_source_is_off_canvas(project, assets, monkeypatch, capsys):
     """A Full file not on its canvas is listed as a problem; the dry run continues and --apply refuses."""
     cfg = small_configs(project)
     good = full(project, cfg)
@@ -85,7 +85,7 @@ def test_refuses_to_apply_while_a_source_is_off_canvas(project, monkeypatch, cap
     main(monkeypatch, dc, "--root", str(project), "--sport", "football")
     out = capsys.readouterr().out
     W, H = canvas_size(cfg, "football_field_full")
-    assert f"{bad.relative_to(project)}  (7x9, expected {W}x{H})" in out
+    assert f"{bad.relative_to(assets)}  (7x9, expected {W}x{H})" in out
     assert "DRY RUN — 1 files would be written." in out
     with pytest.raises(SystemExit, match=r"^Refusing to apply while problems remain\.$"):
         main(monkeypatch, dc, "--root", str(project), "--sport", "football", "--apply")
@@ -140,21 +140,21 @@ def test_exits_when_no_canvas_is_derived(project, monkeypatch):
         main(monkeypatch, dc, "--root", str(project))
 
 
-def test_sport_tree_fallback_and_teams_without_source(project, monkeypatch):
+def test_sport_tree_fallback_and_teams_without_source(project, assets, monkeypatch):
     """Without Venues/<Sport>, the uniform tree is searched; teams without the source viewpoint are skipped."""
     cfg = small_configs(project)
     f = full(project, cfg, tree=".", team="Alpha")
-    (project / "Football/Beta/Jerseys Front").mkdir(parents=True)
-    (project / "Football/stray.txt").write_text("")
+    (assets / "Football/Beta/Jerseys Front").mkdir(parents=True)
+    (assets / "Football/stray.txt").write_text("")
     main(monkeypatch, dc, "--root", str(project), "--sport", "football", "--apply")
     assert cropped_of(f).is_file()
-    assert not (project / "Football/Beta/Fields Cropped").exists()
+    assert not (assets / "Football/Beta/Fields Cropped").exists()
 
 
-def test_empty_source_writes_no_marker(project, monkeypatch, capsys):
+def test_empty_source_writes_no_marker(project, assets, monkeypatch, capsys):
     """A Full folder holding no files produces no derived folder or marker; a missing sport tree finds nothing."""
     small_configs(project)
-    src = project / "Venues/Football" / TEAM / "Fields Full"
+    src = assets / "Venues/Football" / TEAM / "Fields Full"
     src.mkdir(parents=True)
     main(monkeypatch, dc, "--root", str(project), "--apply")
     assert "Wrote 0 files." in capsys.readouterr().out
@@ -172,12 +172,12 @@ def test_find_root_exits_without_configs(tmp_path):
         common.find_root(tmp_path)
 
 
-def test_markers_count_each_teams_own_files(project, monkeypatch, capsys):
+def test_markers_count_each_teams_own_files(project, assets, monkeypatch, capsys):
     """Each team's marker counts that team's files; a later team with nothing written gets no marker."""
     cfg = small_configs(project)
     a = full(project, cfg, team="Alpha", seed=1)
     b = full(project, cfg, team="Beta", seed=2)
-    empty = project / "Venues/Football/Gamma/Fields Full"
+    empty = assets / "Venues/Football/Gamma/Fields Full"
     empty.mkdir(parents=True)
     main(monkeypatch, dc, "--root", str(project), "--sport", "football", "--apply")
     assert "Wrote 2 files." in capsys.readouterr().out
@@ -186,7 +186,7 @@ def test_markers_count_each_teams_own_files(project, monkeypatch, capsys):
     assert not (empty.parent / "Fields Cropped").exists()
 
 
-def test_a_rotated_file_is_reported_off_canvas(project, monkeypatch, capsys):
+def test_a_rotated_file_is_reported_off_canvas(project, assets, monkeypatch, capsys):
     """A file stored at canvas size but tagged EXIF orientation 6 is checked as rotated, and blocks --apply."""
     cfg = small_configs(project)
     W, H = canvas_size(cfg, "football_field_full")
@@ -197,11 +197,11 @@ def test_a_rotated_file_is_reported_off_canvas(project, monkeypatch, capsys):
         im.save(f, exif=exif, dpi=(300, 300))
     with pytest.raises(SystemExit, match=r"^Refusing to apply while problems remain\.$"):
         main(monkeypatch, dc, "--root", str(project), "--sport", "football", "--apply")
-    assert f"{f.relative_to(project)}  ({H}x{W}, expected {W}x{H})" in capsys.readouterr().out
+    assert f"{f.relative_to(assets)}  ({H}x{W}, expected {W}x{H})" in capsys.readouterr().out
     assert not cropped_of(f).exists()
 
 
-def test_refuses_to_apply_into_an_authored_cropped_folder(project, monkeypatch, capsys):
+def test_refuses_to_apply_into_an_authored_cropped_folder(project, assets, monkeypatch, capsys):
     """A Cropped folder holding PNGs but no .generated marker is a problem, and --apply leaves it untouched."""
     cfg = small_configs(project)
     f = full(project, cfg)
@@ -209,7 +209,7 @@ def test_refuses_to_apply_into_an_authored_cropped_folder(project, monkeypatch, 
     before = authored.read_bytes()
     main(monkeypatch, dc, "--root", str(project), "--sport", "football")
     dst = cropped_of(f).parents[1]
-    assert f"{dst.relative_to(project)}  (holds 1 PNGs but no .generated marker" in capsys.readouterr().out
+    assert f"{dst.relative_to(assets)}  (holds 1 PNGs but no .generated marker" in capsys.readouterr().out
     with pytest.raises(SystemExit, match=r"^Refusing to apply while problems remain\.$"):
         main(monkeypatch, dc, "--root", str(project), "--sport", "football", "--apply")
     assert authored.read_bytes() == before
@@ -243,11 +243,11 @@ def test_marker_records_source_and_crop_canvas(project, monkeypatch):
     assert marker["crop_at"] == list(c["derived_from"]["crop_at"])
 
 
-def test_venue_directory_is_matched_by_slug(project, monkeypatch):
+def test_venue_directory_is_matched_by_slug(project, assets, monkeypatch):
     """A Venues sport folder is found by its slug, so "football" (not the title-cased "Football") is cropped too."""
     cfg = small_configs(project)
     src = full(project, cfg)
-    lower = project / "Venues" / "football"
-    (project / "Venues" / "Football").rename(lower)
+    lower = assets / "Venues" / "football"
+    (assets / "Venues" / "Football").rename(lower)
     main(monkeypatch, dc, "--root", str(project), "--sport", "football", "--apply")
-    assert cropped_of(lower / src.relative_to(project / "Venues" / "Football")).is_file()
+    assert cropped_of(lower / src.relative_to(assets / "Venues" / "Football")).is_file()

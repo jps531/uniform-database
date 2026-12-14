@@ -38,6 +38,9 @@ MARKER = ".generated"
 FORM_KINDS = ("shell", "cut", "style")
 # The file whose presence marks the project root.
 ROOT_MARKER = Path("configs") / "canvas_definitions.yaml"
+# The artwork root, under the project root: the sport trees, Marks/, Venues/
+# and the staging temp/ all live in it, apart from configs/ and scripts/.
+ASSETS = "assets"
 
 
 # ---------------------------------------------------------------- the project
@@ -66,10 +69,23 @@ def root_from(args: argparse.Namespace) -> Path:
     return Path(args.root).expanduser().resolve() if args.root else find_root(Path.cwd().resolve())
 
 
-def resolve(path_arg: str, root: Path) -> Path:
-    """A path argument as an absolute path; relative ones are taken from the project root, not the cwd."""
+def assets_root(root: Path) -> Path:
+    """The artwork root of the project at `root`: its assets/ folder, holding the sport trees, Marks/, Venues/ and temp/.
+
+    Every artwork path is built from this, never from the project root, so
+    a relative artwork path given on the command line ("Football/…",
+    "Marks/…") is read from here.
+    """
+    return root / ASSETS
+
+
+def resolve(path_arg: str, base: Path) -> Path:
+    """A path argument as an absolute path; relative ones are taken from `base`, not the cwd.
+
+    For an artwork path, `base` is the artwork root (`assets_root`).
+    """
     p = Path(path_arg).expanduser()
-    return p.resolve() if p.is_absolute() else (root / p).resolve()
+    return p.resolve() if p.is_absolute() else (base / p).resolve()
 
 
 def load_yaml(path: Path):
@@ -113,7 +129,7 @@ def sport_dir(root: Path, slug: str) -> Path | None:
 
     Matched on the slug, never by title-casing it: `.title()` turns
     mens_basketball into "Mens Basketball" and never finds "Men's
-    Basketball". Works for any parent — the project root, temp/, or
+    Basketball". Works for any parent — the artwork root, temp/, or
     Venues/, where basketball is the ungendered "Basketball".
     """
     if not root.is_dir():

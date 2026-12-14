@@ -56,14 +56,15 @@ CONTRIBUTING.md has the checks CI runs and what must change together.
 Site: Next.js, Node, Postgres with Drizzle, Cloudflare R2 for images. Assets
 live in iCloud Drive.
 
-**Git holds code and config, plus `golden/fixture/`.** The artwork trees
-(`{Sport}/`, `Marks/`, `Venues/`), `temp/`, `surveys/` and the golden suite's
-renders are gitignored. `golden/fixture/` is a COPY, at the same relative
-paths, of just the artwork the golden suite uses; `golden_fixture.py` builds
-it from a full run. A checkout without the iCloud folder — a cloud session,
-say — can run `golden_ci.py` on the fixture, but not the pipeline or a full
-golden run. Say so rather than guessing at results. Never track the real
-tree: a checkout or reset would overwrite or delete artwork.
+**Git holds code and config, plus `golden/fixture/`.** The artwork lives
+under `assets/` — the trees `{Sport}/`, `Marks/`, `Venues/` and staging
+`temp/` — which is gitignored, as are the golden suite's renders.
+`golden/fixture/` is a COPY, at the same paths relative to `assets/`
+(`assets/Marks/…` is `golden/fixture/Marks/…`), of just the artwork the
+golden suite uses; `golden_fixture.py` builds it from a full run. A
+checkout without the iCloud folder — a cloud session, say — can run
+`golden_ci.py` on the fixture, but not the pipeline or a full golden run. Say so rather than guessing at results. Never track the real
+tree in `assets/`: a checkout or reset would overwrite or delete artwork.
 
 ## Layout
 
@@ -90,15 +91,18 @@ Uniform Database/
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
-├── {Sport}/{Team}/{Slot} {Viewpoint}/{Element}/{file}.png
-├── Marks/Football/{Team}/Helmets {Left|Right}/…   native scale, 258 teams
-├── Marks/Baseball/{Team}/Hats Front/…             on canvas, 41 teams
-├── Venues/{Sport}/{Team}/{Fields|Courts} {Full|Cropped}/…
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
 │                             fixture/ (tracked copy of the artwork it uses)
-├── surveys/                  point-in-time listings; local only, not in git
-└── temp/                     staging; cleared after nesting
+└── assets/                   the artwork root; not in git
+    ├── {Sport}/{Team}/{Slot} {Viewpoint}/{Element}/{file}.png
+    ├── Marks/Football/{Team}/Helmets {Left|Right}/…   native scale, 258 teams
+    ├── Marks/Baseball/{Team}/Hats Front/…             on canvas, 41 teams
+    ├── Venues/{Sport}/{Team}/{Fields|Courts} {Full|Cropped}/…
+    └── temp/                 staging; cleared after nesting
 ```
+
+Artwork paths in this file and in `docs/` are relative to `assets/`
+unless they say otherwise: `Football/…` is `assets/Football/…`.
 
 Sport sits ABOVE team because canvases are scoped per sport: one
 `football_jersey` serves every football program. Sport directory names are
@@ -134,7 +138,7 @@ soccer, volleyball — Mississippi State.
   `standardize.py pad` is for authored source only; `recanvas.py` moves
   standardized files to a new canvas; `classify.py` tells you which a file
   is. Detail: `docs/reference.md`, "Never re-pad standardized output".
-- **Never track the real artwork tree in git** (see Stack).
+- **Never track the real artwork tree, `assets/`, in git** (see Stack).
 - **Numbers are opaque strings.** `03` ≠ `3`, `00` ≠ `0`. Never `int()` them.
 - **No generic fallback.** Every element names its own artwork; a fallback
   branch masks a real gap. Don't reintroduce one.
@@ -181,8 +185,12 @@ refreshed and committed after any re-plan or change to artwork it copies:
 
 Run as `uv run scripts/{folder}/{script}.py …`. Every script prints its
 options with `--help` and takes `--root` (default: the nearest directory
-above the current one holding `configs/canvas_definitions.yaml`); relative
-paths are read from the root, not the current directory.
+above the current one holding `configs/canvas_definitions.yaml`). Relative
+artwork paths (SRC, DEST, PATH, `--src`, `--dest`) are read from the
+artwork root, `assets/` under the project root, never from the current
+directory or the project root; absolute paths work as given. `compose.py
+--out` is not artwork and is not read from `assets/`: it is taken from the
+current directory, as before (`out/` is gitignored at the root).
 
 ```
 pipeline/   standardize.py survey PATH [--profile P] [--elements]
@@ -213,12 +221,13 @@ golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.ya
 `--sport`, `--only`, `--with`, `--with2` and `--element` repeat.
 
 **Shared helpers live in `scripts/pipeline/common.py`**: the root and
-`--root`, config and `tolerance` (no default: a config without it exits),
-sport slugs and sport directories (matched by slug, never `.title()`), the
-merged vocabulary (`extends` followed, colorways merged), era matching
-(closest within tolerance, ties to the first listed, `post_scale` for
-standardized files), content measurement (EXIF applied; a fully transparent
-file is None), the PNG walker (hidden judged below its root), `DPI` and
+`--root`, the artwork root (`assets_root`: build every artwork path from
+it, never from the project root), config and `tolerance` (no default: a
+config without it exits), sport slugs and sport directories (matched by
+slug, never `.title()`), the merged vocabulary (`extends` followed,
+colorways merged), era matching (closest within tolerance, ties to the
+first listed, `post_scale` for standardized files), content measurement
+(EXIF applied; a fully transparent file is None), the PNG walker (hidden judged below its root), `DPI` and
 `MARKER`. Use them; never write a local copy. Scripts outside `pipeline/`
 import it, and `standardize`/`compose`, by adding the sibling folder to
 `sys.path`. Tests get all three folders via `pythonpath` in
@@ -235,9 +244,9 @@ an authored tree pad into a `… STD` sibling, check it, then rename over the
 source; a `.generated` tree is padded into directly. Paths beginning
 `Marks/` or `Venues/` resolve exactly like sport trees.
 
-Before any scan of the iCloud tree, download evicted files:
-`find . -name "*.icloud" -exec brctl download {} \;` (more in
-`docs/reference.md`, "Gotchas").
+Before any scan of the iCloud tree, download evicted files. From the
+project root: `find assets -name "*.icloud" -exec brctl download {} \;`
+(more in `docs/reference.md`, "Gotchas").
 
 ## Where to look
 
