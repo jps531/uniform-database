@@ -734,14 +734,14 @@ def test_pad_fill_canvas_source_cropped_to_content_is_padded_not_refused(project
 
 
 def test_pad_takes_the_closest_era_where_windows_overlap(project, cfg, monkeypatch):
-    """A width within tolerance of helmet back E and E2 but nearer E2 is filed as E2, not as E, the first listed."""
-    (e, h), (e2, _) = era(cfg, "football-helmet-back", "E")["size"], era(cfg, "football-helmet-back", "E2")["size"]
-    w = e2 - 3
-    assert w - e <= cfg["tolerance"] and e2 - w < w - e
-    art(project / "src" / "2010 White" / "h.png", (w, h))
-    out = main(monkeypatch, standardize, "pad", "src", "Football/T/Helmets Back")
+    """A width within tolerance of jersey back D and E but nearer E is filed as E, not as D, the first listed."""
+    (e, h), (d, _) = era(cfg, "football-jersey-back", "E")["size"], era(cfg, "football-jersey-back", "D")["size"]
+    w = d - cfg["tolerance"]
+    assert w - e < d - w
+    art(project / "src" / "2010 White" / "j.png", (w, h))
+    out = main(monkeypatch, standardize, "pad", "src", "Football/T/Jerseys Back")
     rows = [line.split() for line in out.splitlines()]
-    assert ["E2", str(w), "x", str(h)] in [r[:4] for r in rows]
+    assert ["E", str(w), "x", str(h)] in [r[:4] for r in rows]
 
 
 @pytest.mark.parametrize("argv", [("survey", "src"), ("pad", "src", HELMET_FRONT)], ids=["survey", "pad"])

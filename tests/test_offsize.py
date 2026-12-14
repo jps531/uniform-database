@@ -159,8 +159,10 @@ def test_standard_canvases_mirror_pad(cfg):
 
 
 def test_offsize_compares_with_the_closest_era(project, cfg, monkeypatch):
-    """A width in both the helmet back E and E2 windows but nearer E2 is measured against E2, the closer one."""
-    e2 = era(cfg, "football-helmet-back", "E2")["size"]
-    art(project / "Football/T/Helmets Back/x/h.png", (e2[0] - 3, e2[1]))
+    """A width in both the jersey back D and E windows but nearer E is measured against E, the closer one, not D, the first listed."""
+    (e, h), (d, _) = era(cfg, "football-jersey-back", "E")["size"], era(cfg, "football-jersey-back", "D")["size"]
+    w = d - cfg["tolerance"]
+    assert w - e < d - w
+    art(project / "Football/T/Jerseys Back/x/j.png", (w, h))
     out = main(monkeypatch, offsize, "Football")
-    assert f"football-helmet-back era E2: {e2[0] - 3}x{e2[1]} should be {e2[0]}x{e2[1]}  (-3, +0)" in out
+    assert f"football-jersey-back era E: {w}x{h} should be {e}x{h}  ({w - e:+d}, +0)" in out

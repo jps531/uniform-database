@@ -41,11 +41,12 @@ directory_slots:
 # EXPLICITLY so a genuinely new silhouette surfaces as unmatched rather than
 # being folded into a neighbour.
 #
-# The closest distinct pair in any profile is football helmet back era E
-# (667x774) against era E2 (674x774): 7px. Keep tolerance BELOW that gap.
-# At 5 their windows overlap for content 669-672px wide; a size there is
-# given the CLOSEST era, not the first one listed. (Next closest: 8px,
-# jersey-back D 1414 vs E 1406 and jersey-front D 2039 vs N1 2031 tall.)
+# The closest distinct pairs in any profile are 8px apart: football
+# jersey-back D (1414 wide) vs E (1406), and jersey-front D (2039 tall) vs
+# N1 (2031). Keep tolerance BELOW that gap. At 5 their windows still overlap
+# (1409-1411 wide; 2034-2036 tall); a size there is given the CLOSEST era, a
+# tie the first one listed. (The helmet back's E2, 7px from E, was the
+# closest pair until it was found to be era E plus stray pixels and removed.)
 tolerance: 5
 
 canvases:
@@ -130,13 +131,15 @@ canvases:
     height: 808
     fills: pad
     note: >
-      CONFIRMED. Serves helmet front AND back. The widest content is 674
-      (era E2, the wide speed back) and the tallest 808 (era E, the speed
-      front), so this canvas carries 2px each side horizontally and none
-      vertically: 1px more each side than the canvas rule, matching the
-      676px width the E2 back entry once recorded. Top-CENTRE anchored, like
-      every canvas; it carries no headroom (that approach, and corner
-      anchoring, were both reversed).
+      CONFIRMED. Serves helmet front AND back. The widest content is 667
+      (era E, the speed back) and the tallest 808 (era E, the speed front),
+      so this canvas is wider than the canvas rule needs (669): it carries
+      5px left and 6px right of the widest content, and none vertically.
+      It was sized for a 674px "speed wide" back era (E2) that turned out to
+      be era E plus stray pixels; it stays 678 by decision, because resizing
+      would mean re-placing every helmet front and back. Top-CENTRE
+      anchored, like every canvas; it carries no headroom (that approach,
+      and corner anchoring, were both reversed).
 
       No era here carries a scale. The leather era used to be drawn at
       830x935 and reduced by 716/935; that reduction is now PERMANENT — era A
@@ -627,13 +630,14 @@ profiles:
   football-helmet-back:
     - { era: A,   label: leather,                     size: [636, 716] }
     - { era: BCD, label: plastic/double bar/classic,  size: [611, 716] }
-    # Speed backs come in TWO sizes. 667x774 is the norm (80 elements across
-    # eight teams). 674x774 is three: MSU 2011 Maroon and its Egg Bowl
-    # alternate, and EMCC 2018 Chrome. This entry used to read 676x775,
-    # describing only the three, so every other Speed back reported NO ERA
-    # MATCH until the golden suite traced them to era E by their front view.
-    - { era: E,  label: speed,      size: [667, 774] }
-    - { era: E2, label: speed wide, size: [674, 774] }
+    # Every Speed back is 667x774. There was a second, "speed wide" era E2 at
+    # 674x774 (six files: MSU 2011 Maroon and its Egg Bowl alternate, EMCC
+    # 2018 Chrome, three Southern Miss backs), but its extra 7px were stray
+    # pixels outside the outline. With them cleaned off, all six measure as
+    # era E and E2 is gone. (Earlier still, this entry read 676x775 and
+    # described only those files, so every other Speed back reported NO ERA
+    # MATCH until the golden suite traced them to era E by their front view.)
+    - { era: E,   label: speed,                       size: [667, 774] }
     - { era: F,   label: speedflex,                   size: [643, 775] }
 
 

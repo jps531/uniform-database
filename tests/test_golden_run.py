@@ -115,13 +115,13 @@ def test_check_wrong_era(tmp_path, cfg):
     assert gr.check(ex, P(b), None, cfg, []) == (["WRONG ERA shorts/left: planned a, placed b"], [])
     assert gr.check(ex, P(odd), None, cfg, [])[0] == ["WRONG ERA shorts/left: planned a, placed unrecognised size"]
     assert gr.check(ex, P(blank), None, cfg, [])[0] == ["WRONG ERA shorts/left: planned a, placed unrecognised size"]
-    # the nearest of two eras inside tolerance wins: helmet back E's width plus 3 is nearer E than E2
-    e = era(cfg, "football-helmet-back", "E")["size"]
-    e2 = era(cfg, "football-helmet-back", "E2")["size"]
-    assert abs(e2[0] - (e[0] + 3)) <= cfg["tolerance"]
-    near = art(tmp_path / "e" / "2000 White.png", canvas_size(cfg, "football_helmet_face"), (e[0] + 3, e[1]))
-    hb = {"sport": "football", "expect_eras": {"1/helmet/back": "E"}}
-    assert gr.check(hb, {"placements": [placed(near, "helmet", "back", "2000 White")]}, None, cfg, []) == ([], [])
+    # the nearest of two eras inside tolerance wins: jersey back E's width plus 3 is nearer E than D
+    e = era(cfg, "football-jersey-back", "E")["size"]
+    d = era(cfg, "football-jersey-back", "D")["size"]
+    assert abs(d[0] - (e[0] + 3)) <= cfg["tolerance"]
+    near = art(tmp_path / "e" / "2000 White.png", canvas_size(cfg, "football_jersey"), (e[0] + 3, e[1]))
+    jb = {"sport": "football", "expect_eras": {"1/jersey/back": "E"}}
+    assert gr.check(jb, {"placements": [placed(near, "jersey", "back", "2000 White")]}, None, cfg, []) == ([], [])
     # a viewpoint whose expected era is empty is not checked
     r = {"placements": [placed(odd, "shorts", "right", "2000 White")]}
     assert gr.check(ex, r, None, cfg, []) == ([], [])

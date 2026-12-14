@@ -158,16 +158,19 @@ def test_known_colorways_reads_keys_tokens_and_labels(project):
 
 
 def test_closest_era_wins_inside_overlapping_windows(cfg):
-    """Helmet backs E and E2 (7px apart) overlap within tolerance: each width between goes to the nearer era."""
-    profile = cfg["profiles"]["football-helmet-back"]
+    """Jersey backs E and D (8px apart) overlap within tolerance: each width between goes to the nearer era, a tie to the first listed."""
+    key = "football-jersey-back"
+    profile = cfg["profiles"][key]
     tol = common.tolerance(cfg)
-    (e, h), (e2, _) = era(cfg, "football-helmet-back", "E")["size"], era(cfg, "football-helmet-back", "E2")["size"]
-    assert e < e2 <= e + 2 * tol, "E and E2 no longer overlap; pick another pair"
-    mid = (e + e2) / 2
-    for w in range(e2 - tol, e + tol + 1):  # inside both windows
-        assert common.match_era(profile, (w, h), tol)["era"] == ("E" if w <= mid else "E2"), w
-    assert common.match_era(profile, (e2 + tol, h), tol)["era"] == "E2"
-    assert common.match_era(profile, (e2 + tol + 1, h), tol) is None
+    (lo, h), (hi, h2) = era(cfg, key, "E")["size"], era(cfg, key, "D")["size"]
+    assert h == h2 and lo < hi <= lo + 2 * tol, "E and D no longer overlap; pick another pair"
+    first = next(e["era"] for e in profile if e["era"] in ("D", "E"))
+    for w in range(hi - tol, lo + tol + 1):  # inside both windows
+        dl, dh = w - lo, hi - w
+        want = "E" if dl < dh else "D" if dh < dl else first
+        assert common.match_era(profile, (w, h), tol)["era"] == want, w
+    assert common.match_era(profile, (hi + tol, h), tol)["era"] == "D"
+    assert common.match_era(profile, (hi + tol + 1, h), tol) is None
 
 
 def test_ties_go_to_the_first_listed_era():
