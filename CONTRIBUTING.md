@@ -164,6 +164,7 @@ command line.
 | A helper in `scripts/pipeline/common.py` | `tests/test_common.py`, and every script that calls it: a change there changes all of them. |
 | How the pipeline behaves (resolution, ranking, nesting rules) | The section of docs/reference.md that describes it (and CLAUDE.md if it touches a safety rule), and "Tried and reversed" if it undoes an earlier choice. |
 | A token string, scope or colorway in any config | `uv run pytest tests/test_configs.py`: no token at both folder and file level, every colorway global. |
+| Any file under `assets/` (added, removed, edited, renamed) | Run `scripts/migration/inventory.py` and commit `assets/inventory.tsv` in the same PR. |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
 
 ## Branches

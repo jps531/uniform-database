@@ -13,7 +13,7 @@ golden/inventory.json
 # the artwork root: sport trees, Marks/, Venues/ and staging temp/, all in
 # iCloud and never tracked (a checkout or reset would overwrite or delete them)
 /assets/*
-# ...except a committed listing of what is in it (added in a later change)
+# ...except the committed listing of every artwork file (scripts/migration/inventory.py)
 !/assets/inventory.tsv
 
 # python tooling

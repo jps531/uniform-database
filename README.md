@@ -219,6 +219,17 @@ Every script has unit tests in `tests/` (`uv run pytest -n auto`).
 [CONTRIBUTING.md](CONTRIBUTING.md) has the checks CI runs, the tools, and
 what must change together.
 
+## Inventory
+
+`assets/inventory.tsv` lists every file in `assets/` (path, size, hash,
+image size, DPI, content box and era), and is the one file in `assets/`
+that git tracks. After any artwork change, regenerate it and commit it:
+
+```
+uv run scripts/migration/inventory.py            # rewrite assets/inventory.tsv
+uv run scripts/migration/inventory.py --check    # exit 1 if it is out of date
+```
+
 ## Before you change artwork
 
 Two rules that have cost artwork when broken

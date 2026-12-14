@@ -65,6 +65,8 @@ golden suite uses; `golden_fixture.py` builds it from a full run. A
 checkout without the iCloud folder — a cloud session, say — can run
 `golden_ci.py` on the fixture, but not the pipeline or a full golden run. Say so rather than guessing at results. Never track the real
 tree in `assets/`: a checkout or reset would overwrite or delete artwork.
+`assets/inventory.tsv` is the committed listing of every artwork file —
+regenerate it with `inventory.py` and commit it with any artwork change.
 
 ## Layout
 
@@ -212,6 +214,7 @@ migration/  fix_dpi.py check PATH                 always first; every file is 30
             recanvas.py SRC DEST [--canvas NAME] [--apply]
             classify.py PATH [--sport S]          provenance and scale state
             offsize.py PATH [--csv FILE]          within tolerance but not exact
+            inventory.py [--check] [--full] [--out FILE]  list assets/ to inventory.tsv
 golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.yaml
             golden_run.py [--sport S] [--only ID] [--strict]
             golden_fixture.py [--apply]           sync golden/fixture/ from the last full run
