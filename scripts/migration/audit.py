@@ -41,7 +41,10 @@ ERRORS (exit 1):
 
 WARNINGS (exit 0 unless --warnings-as-errors):
   icons      a football element with no icon for its slot, or an icon with
-             no element (generated helmet views are not elements)
+             no element (an element drawn only as generated helmet views
+             still counts)
+  views      a helmet drawn only as generated Left/Right views, with no
+             authored front or back
   numbers    a number one numbered viewpoint of an element has and another
              numbered viewpoint lacks
   anchor     content not where `pad` puts it on a padded canvas
@@ -99,6 +102,7 @@ CHECKS = (
     ("naming", "ERROR", "Naming and depth"),
     ("numbering", "ERROR", "Numbered and unnumbered files mixed in one discriminator set"),
     ("icons", "WARNING", "Icons and elements that don't match"),
+    ("views", "WARNING", "Helmets with generated side views only, no front or back"),
     ("numbers", "WARNING", "A number in one numbered viewpoint, missing from another"),
     ("anchor", "WARNING", "Content not at its anchor on a padded canvas"),
     ("near-miss", "WARNING", "Content within tolerance of its era, not exact"),
@@ -434,23 +438,27 @@ def check_icons(pngs: dict, cfg: dict, out: list) -> None:
 
     Icons are nested like elements, {Slot} Icon/{element}/{file}. An icon
     folder covers an element when its name equals the element or starts with
-    the element and a space (an icon named for a number or patch). Generated
-    helmet views are not elements.
+    the element and a space (an icon named for a number or patch). A helmet
+    drawn only as generated Left/Right views is still an element (it has an
+    icon, or should); that it has no authored front or back is reported
+    separately, as a `views` warning.
     """
     with_icons = {
         (s, sl) for s, slots in cfg.get("assignments", {}).items() for sl, vps in slots.items() if "icon" in vps
     }
-    elements, icons = defaultdict(set), defaultdict(set)
+    elements, icons, authored = defaultdict(set), defaultdict(set), defaultdict(set)
     for path, p in pngs.items():
         rel = Path(path)
         rest = rel.parts[p.vi + 1 :]
-        if p.tree != "sport" or (p.sport, p.slot) not in with_icons or len(rest) != 2 or is_helmet_copy(p):
+        if p.tree != "sport" or (p.sport, p.slot) not in with_icons or len(rest) != 2:
             continue
         key = (rel.parts[0], p.team, slot_dirs(cfg)[p.slot])
         if p.viewpoint == "icon":
             icons[key].add(rest[0])
         else:
             elements[key].add(rest[0])
+            if not is_helmet_copy(p):
+                authored[key].add(rest[0])
 
     def covers(icon: str, element: str) -> bool:
         """True if `icon` names `element`, possibly with a number or patch after it."""
@@ -463,6 +471,8 @@ def check_icons(pngs: dict, cfg: dict, out: list) -> None:
                 out.append(Finding("icons", f"{where}/{el}", "element with no icon"))
         for i in sorted(i for i in icons[key] if not any(covers(i, el) for el in elements[key])):
             out.append(Finding("icons", f"{where} Icon/{i}", "icon with no element"))
+        for el in sorted(elements[key] - authored[key]):
+            out.append(Finding("views", f"{where}/{el}", "generated side views only: no front or back"))
 
 
 # ---------------------------------------------------------------- the audit

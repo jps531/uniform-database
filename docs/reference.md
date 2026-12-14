@@ -364,10 +364,11 @@ Every tree standardized in place before then keeps those edges; its
 unsquared originals exist only in the Phase 0 backups. Generated helmets
 are rebuilt from native Marks, so re-padding them restores theirs.
 
-Coverage, not correctness: some icons have no element, or the reverse.
-Southern Miss jerseys and pants drawn only as icons, and Southern Miss and
-Ole Miss helmets with an icon but only generated Left/Right views (no Front
-or Back), are accepted.
+Coverage, not correctness, all accepted: Southern Miss jerseys and pants
+drawn only as icons (`icons` warnings, icon with no element); Ole Miss and
+Southern Miss helmets drawn only as generated Left/Right views, with no
+authored front or back (`views` warnings); and Ole Miss `1979 Navy`, one of
+those helmets, which also has no icon.
 
 The Southern Miss bumper token was renamed `Eagle` → `EagleHead` in config;
 its artwork files are renamed by hand, outside the repository.

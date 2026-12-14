@@ -304,10 +304,18 @@ def test_icons(cfg, clean):
     ]
 
 
-def test_generated_helmets_are_not_elements(cfg, clean):
-    """A helmet icon whose element has only generated Left/Right views is an icon with no element."""
+def test_a_helmet_with_only_generated_views_is_an_element(cfg, clean):
+    """A helmet drawn only as generated Left/Right views is still an element: its icon covers it, and the missing front/back is its own warning."""
     rows = replace(clean, HF, None)
-    assert ("icons", f"Football/{T}/Helmets Icon/2020 Maroon", "icon with no element") in run(rows)
+    found = run(rows)
+    assert not [f for f in found if f[0] == "icons"]
+    assert ("views", f"Football/{T}/Helmets/2020 Maroon", "generated side views only: no front or back") in found
+
+
+def test_a_helmet_with_only_generated_views_and_no_icon(cfg, clean):
+    """A helmet with only generated Left/Right views and no icon is an element with no icon."""
+    rows = replace(replace(clean, HF, None), HI, None)
+    assert ("icons", f"Football/{T}/Helmets/2020 Maroon", "element with no icon") in run(rows)
 
 
 def test_anchor_and_near_miss(cfg, clean):
