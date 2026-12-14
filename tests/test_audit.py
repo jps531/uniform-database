@@ -3,7 +3,8 @@
 import audit
 import inventory
 import pytest
-from common import era_size, load_config
+import yaml
+from common import era_size, load_config, load_teams
 from helpers import REPO, era, main
 from standardize import placement
 
@@ -24,6 +25,28 @@ BCROP = f"Venues/Baseball/{T}/Fields Cropped/2020.png"
 HL_MARK = f"Football/{T}/Helmets Left/.generated"
 CROP_MARK = f"Venues/Football/{T}/Fields Cropped/.generated"
 BCROP_MARK = f"Venues/Baseball/{T}/Fields Cropped/.generated"
+
+
+# The synthetic teams these tests draw, added to the real registry.
+TEST_TEAMS = {"Testers": None, "Rivals": None}
+
+
+def registry() -> dict:
+    """The real team registry plus the synthetic teams."""
+    teams = load_teams(REPO)
+    teams.update({t: {"aliases": [], "engine": None} for t in TEST_TEAMS})
+    return teams
+
+
+@pytest.fixture(autouse=True)
+def project_registry(request):
+    """In a test with a throwaway project, add the synthetic teams to the project's copy of configs/teams.yaml."""
+    if "project" not in request.fixturenames:
+        return
+    path = request.getfixturevalue("project") / "configs" / "teams.yaml"
+    data = yaml.safe_load(path.read_text())
+    data["teams"].update(TEST_TEAMS)
+    path.write_text(yaml.safe_dump(data, allow_unicode=True))
 
 
 def png(cfg: dict, path: str, key: str, era_name: str, native: bool = False, **kw) -> dict:
@@ -80,7 +103,7 @@ def clean(cfg) -> list:
 
 def run(rows: list) -> list:
     """The audit's findings for `rows` against the real configs, as (check, path, detail) tuples."""
-    return [(f.check, f.path, f.detail) for f in audit.audit(rows, REPO, load_config(REPO))]
+    return [(f.check, f.path, f.detail) for f in audit.audit(rows, REPO, load_config(REPO), registry())]
 
 
 def checks(rows: list) -> set:
@@ -326,7 +349,7 @@ def test_anchor_and_near_miss(cfg, clean):
     found = run(rows)
     assert ("near-miss", JF, f"content {w - 1}x{h}, era D {w}x{h}") in found
     assert ("anchor", JF) in {(c, p) for c, p, _ in found}
-    findings = audit.audit(rows, REPO, cfg)
+    findings = audit.audit(rows, REPO, cfg, registry())
     assert {f.check: f.group for f in findings} == {
         "near-miss": "football-jersey-front era D -1x+0",
         "anchor": "football-jersey-front era D +0,+1",
@@ -451,3 +474,32 @@ def test_malformed_row(project, monkeypatch):
     (project / "assets" / "inventory.tsv").write_text(inventory.HEADER + "\nFootball/x.png\tpng\n")
     with pytest.raises(SystemExit, match="line 2: 2 cells"):
         main(monkeypatch, audit)
+
+
+# ---------------------------------------------------------------- teams
+
+
+def test_teams_not_in_registry(cfg, clean):
+    """A team folder not in the registry is a teams error, once per folder; an alias names its team; temp/ is ignored."""
+    hat = "Marks/Baseball/Coastal/Hats Front/Teal/Teal.png"
+    rows = [
+        *clean,
+        png(cfg, HL.replace(T, "Nobody"), "football-helmet-left", "F"),
+        png(cfg, JF.replace(T, "Nobody"), "football-jersey-front", "D"),
+        png(cfg, hat, "baseball-hat-front", "modern"),
+        other("Football/Nobody", "other"),
+    ]
+    found = [f for f in run(rows) if f[0] == "teams"]
+    assert found == [
+        ("teams", "Football/Nobody", "'Nobody' is not in configs/teams.yaml"),
+        (
+            "teams",
+            "Marks/Baseball/Coastal",
+            "'Coastal' is not in configs/teams.yaml: an alias of 'Coastal Carolina', rename it with rename_team.py",
+        ),
+    ]
+
+
+def test_registry_read_from_the_project(project, clean):
+    """Without an explicit registry, audit() reads the project's configs/teams.yaml (here with the test teams added)."""
+    assert audit.audit(clean, project, load_config(project)) == []

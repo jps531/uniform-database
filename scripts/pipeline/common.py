@@ -99,6 +99,25 @@ def load_config(root: Path) -> dict:
     return load_yaml(root / ROOT_MARKER)
 
 
+TEAMS = Path("configs/teams.yaml")
+
+
+def load_teams(root: Path) -> dict:
+    """The team registry, configs/teams.yaml: {folder name: {"aliases": [...], "engine": str | None}}.
+
+    Every team folder in the artwork trees is a key here (audit.py checks).
+    An entry with nothing to add is null in the file and gets empty values.
+    """
+    path = root / TEAMS
+    if not path.is_file():
+        sys.exit(f"No {TEAMS.as_posix()} under {root}: the team registry is missing.")
+    data = load_yaml(path) or {}
+    return {
+        name: {"aliases": list((entry or {}).get("aliases", [])), "engine": (entry or {}).get("engine")}
+        for name, entry in (data.get("teams") or {}).items()
+    }
+
+
 def tolerance(cfg: dict) -> int:
     """The px tolerance for matching content to an era, from the config; exits if the config has none.
 

@@ -38,6 +38,9 @@ ERRORS (exit 1):
              start with its element folder's
   numbering  within one (team, viewpoint, element, form, sequence letter),
              some files numbered and some not
+  teams      a team folder ({Sport}/{Team}, Marks/{Sport}/{Team},
+             Venues/{Sport}/{Team}) not named in configs/teams.yaml; one
+             that is another team's alias says so, for rename_team.py
 
 WARNINGS (exit 0 unless --warnings-as-errors):
   icons      a football element with no icon for its slot, or an icon with
@@ -73,6 +76,7 @@ from common import (  # noqa: E402
     assets_root,
     era_size,
     load_config,
+    load_teams,
     match_era,
     resolve,
     root_from,
@@ -101,6 +105,7 @@ CHECKS = (
     ("provenance", "ERROR", "Provenance: generated trees, their sources and markers"),
     ("naming", "ERROR", "Naming and depth"),
     ("numbering", "ERROR", "Numbered and unnumbered files mixed in one discriminator set"),
+    ("teams", "ERROR", "Team folders not in configs/teams.yaml"),
     ("icons", "WARNING", "Icons and elements that don't match"),
     ("views", "WARNING", "Helmets with generated side views only, no front or back"),
     ("numbers", "WARNING", "A number in one numbered viewpoint, missing from another"),
@@ -475,20 +480,45 @@ def check_icons(pngs: dict, cfg: dict, out: list) -> None:
             out.append(Finding("views", f"{where}/{el}", "generated side views only: no front or back"))
 
 
+def team_folder(rel: Path, p: Place):
+    """The team folder a path sits under ("Football/Ole Miss", "Marks/Football/Ole Miss") and its team name; None if it is not that deep."""
+    ti = p.vi - 1
+    if len(rel.parts) <= ti + 1:
+        return None
+    return "/".join(rel.parts[: ti + 1]), rel.parts[ti]
+
+
+def check_teams(folders: dict, teams: dict, out: list) -> None:
+    """Team folders whose name is not in the registry; one that is another team's alias names the team to rename it to."""
+    owner = {a: name for name, t in teams.items() for a in t["aliases"]}
+    for folder, team in sorted(folders.items()):
+        if team in teams:
+            continue
+        hint = f": an alias of {owner[team]!r}, rename it with rename_team.py" if team in owner else ""
+        out.append(Finding("teams", folder, f"{team!r} is not in configs/teams.yaml{hint}"))
+
+
 # ---------------------------------------------------------------- the audit
 
 
-def audit(rows: list, root: Path, cfg: dict) -> list:
-    """Every finding for the inventory's rows, against the configs at `root`."""
+def audit(rows: list, root: Path, cfg: dict, teams: dict | None = None) -> list:
+    """Every finding for the inventory's rows, against the configs at `root`.
+
+    `teams` is the team registry (common.load_teams); by default it is read
+    from `root`.
+    """
     assets = assets_root(root)
     tol = tolerance(cfg)
-    out, pngs, markers = [], {}, set()
+    teams = load_teams(root) if teams is None else teams
+    out, pngs, markers, folders = [], {}, set(), {}
     for row in rows:
         path, kind = row["path"], row["kind"]
         rel = Path(path)
         p = place_of(rel, assets, cfg)
         if p is None:
             continue
+        if isinstance(p, Place) and (tf := team_folder(rel, p)):
+            folders[tf[0]] = tf[1]
         if kind == "marker":
             markers.add(path)
             continue
@@ -513,6 +543,7 @@ def audit(rows: list, root: Path, cfg: dict) -> list:
             check_naming(rel, p, cfg, out)
             if p.slot:
                 pngs[path] = p
+    check_teams(folders, teams, out)
     check_provenance(pngs, markers, cfg, out)
     numbers = check_numbering(pngs, root, out)
     check_numbers(numbers, out)
