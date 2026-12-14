@@ -128,10 +128,12 @@ were replaced by explicit duplicates because a fallback branch can mask a
 real gap. Don't reintroduce one.
 
 **A disambiguator appears only where a name would otherwise be ambiguous.**
-One of three long-sleeve soccer keepers carries `Long Sleeve` — the only one
-worn alongside a short-sleeve twin. `Classic`/`Modern` appear on 2 of 54
-hats. Don't "fix" these by adding the token everywhere; the cut is already
-identified by content size.
+`Classic`/`Modern` appear on 2 of 54 hats. Don't "fix" this by adding the
+token everywhere; the cut is already identified by content size. **Soccer
+keepers are the deliberate exception:** every long-sleeve keeper carries
+`Long Sleeve` (2018 Green, 2019 Blue and 2022 Green Long Sleeve Keeper),
+naming the cut for people. Content size still decides the canvas, so the
+token is never what makes a keeper long-sleeved.
 
 **`viewpoints` ≠ `symmetric`.** One is what artwork exists; the other is
 whether the left view adds information.
@@ -146,9 +148,12 @@ Profiles live in `configs/canvas_definitions.yaml`, keyed
 unmatched.
 
 - **Eras match on CONTENT size**, within a 5px tolerance. The closest
-  distinct pair is 7px (football helmet back E 667 vs E2 674), so keep
-  tolerance below that. At 5 the two windows overlap for content 669–672px
-  wide; a size there takes the CLOSEST era.
+  distinct pairs are 8px apart (football jersey back D 1414 vs E 1406 wide;
+  jersey front D 2039 vs N1 2031 tall), so keep tolerance below that. At 5
+  their windows still overlap by a few pixels; a size there takes the
+  CLOSEST era. (Helmet back E2, 674 wide and 7px from E, was the closest
+  pair until it proved to be era E plus stray pixels outside the outline;
+  cleaned, all six files measure as E and the era was removed.)
 - **Eras are shared across teams and manufacturers.** Football jerseys carry
   A–E (Adidas), N1–N3 (Nike), UA1 (Under Armour) — parallel tracks, not a
   sequence. Women's basketball shorts and volleyball's cuts are parallel too.
@@ -178,8 +183,10 @@ the config, every padded canvas follows that except two:
 
 - `football_helmet_profile` is exactly its content, 940x854, with no margin
   at all (940 wide from era F, 854 tall from era D).
-- `football_helmet_face` is 678 wide against 674 of content (era E2), 2px
-  each side — it matches the 676 the E2 back entry once recorded.
+- `football_helmet_face` is 678 wide against 667 of content (era E back),
+  5px left and 6px right — wider than the rule's 669 because it was sized
+  for the removed 674px era E2. It stays 678 by decision: resizing would
+  re-place every helmet front and back for nothing visible.
 
 Padding puts every era at one placement and bakes in scale — it is NOT
 headroom. A file that would fall outside its canvas is skipped by `pad`,
@@ -327,12 +334,13 @@ source, then verify output by checking each file equals its canvas.
   keys without the sport, miss every lookup and still report "exact". Files
   standardized in place sit on their padded canvas (the slot's, or an
   era's own) and are skipped, so run it on authored or raw source.
-- Inside overlapping tolerance windows (helmet back E/E2, 669–672px — see
-  `canvas_definitions.yaml`), every script picks the CLOSEST era (smallest
+- Inside overlapping tolerance windows (e.g. jersey back D/E, 1409–1411px
+  wide — see `canvas_definitions.yaml`), every script picks the CLOSEST era (smallest
   |dw| + |dh|, ties to the first listed): one matcher, `common.match_era`,
   serves `pad`, `survey`, `offsize`, `migrate_marks`, `classify` and the
   golden suite. `pad`, `offsize` and `migrate_marks` used to take the first
-  listed, so 671px was E there and E2 everywhere else. Tolerance comes only
+  listed, so a size between two eras could read differently in different
+  scripts. Tolerance comes only
   from the config; a config without `tolerance` exits.
 - Exporting from Numbers: CSV cells keep their displayed decimal places, so
   set them before exporting or scales round to integers.

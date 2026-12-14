@@ -209,9 +209,9 @@ def match_era(profile, size, tol: int, post_scale: bool = False):
 
     Ties go to the first listed. With `post_scale`, each era's size after its
     scale correction is compared instead, for standardized files whose
-    correction is baked in. Closest, not first: helmet back eras E (667) and
-    E2 (674) are 7px apart, so at tolerance 5 their windows overlap for
-    content 669-672 wide, and first-match gave all of it to E.
+    correction is baked in. Closest, not first: football jersey back eras D
+    (1414) and E (1406) are 8px apart, so at tolerance 5 their windows
+    overlap for content 1409-1411 wide, and first-match gave all of it to D.
     """
     best = None
     for entry in profile or []:

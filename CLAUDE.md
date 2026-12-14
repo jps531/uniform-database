@@ -149,13 +149,14 @@ soccer, volleyball — Mississippi State.
 ## Canvases in one paragraph
 
 Profiles are keyed `{sport}-{slot}-{viewpoint}`; eras match on content size
-within `tolerance` (5px, below the closest 7px pair: helmet back E 667 vs E2
-674; where windows overlap, the closest era wins, in every script, through
-`common.match_era`). A `fills: pad` canvas is
+within `tolerance` (5px, below the closest 8px pairs: jersey back D 1414 vs
+E 1406, jersey front D 2039 vs N1 2031; where windows overlap, the closest
+era wins, in every script, through `common.match_era`). A `fills: pad` canvas is
 the widest post-scale content plus 1px each side, and exactly the tallest
 content high (top-centre anchoring needs no vertical margin); the
 exceptions are `football_helmet_profile` (no margin) and
-`football_helmet_face` (2px each side). `fills: fill` canvases equal their
+`football_helmet_face` (678: 5px left and 6px right, wider than needed by
+decision). `fills: fill` canvases equal their
 content. Detail: `docs/reference.md`, "Eras, canvases and profiles".
 
 ## Golden suite

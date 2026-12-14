@@ -87,12 +87,12 @@ def test_era_for_uses_post_scale_size(cfg):
 
 
 def test_era_for_tolerance_and_nearest(cfg):
-    """Within `tolerance` matches, one px more does not, and the closest of two candidates wins (E vs E2 helmet backs)."""
-    e = post(cfg, "football-helmet-back", "E")
-    e2 = post(cfg, "football-helmet-back", "E2")
-    assert gp.era_for(cfg, "football", "helmet", "back", [e[0] + 1, e[1]]) == "E"
-    assert gp.era_for(cfg, "football", "helmet", "back", [e2[0] - 1, e2[1]]) == "E2"
-    assert gp.era_for(cfg, "football", "helmet", "back", [e[0] + 3, e[1]]) == "E"
+    """Within `tolerance` matches, one px more does not, and the closest of two candidates wins (E vs D jersey backs)."""
+    e = post(cfg, "football-jersey-back", "E")
+    d = post(cfg, "football-jersey-back", "D")
+    assert gp.era_for(cfg, "football", "jersey", "back", [e[0] + 1, e[1]]) == "E"
+    assert gp.era_for(cfg, "football", "jersey", "back", [d[0] - 1, d[1]]) == "D"
+    assert gp.era_for(cfg, "football", "jersey", "back", [e[0] + 3, e[1]]) == "E"
     w = post(cfg, "football-pants-left", "all")
     tol = cfg["tolerance"]
     assert gp.era_for(cfg, "football", "pants", "left", [w[0] + tol, w[1]]) == "all"

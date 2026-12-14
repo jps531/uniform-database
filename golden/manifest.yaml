@@ -461,35 +461,6 @@
   view: full
   team: Mississippi State
   uniform1:
-    jersey: 2011 Maroon Egg Bowl
-    helmet: 2011 Maroon Egg Bowl
-    pants: 2011 Maroon Egg Bowl
-  number: '14'
-  expect_eras:
-    1/jersey/front: D
-    1/jersey/back: D
-    1/jersey/left: all
-    1/helmet/front: E
-    1/helmet/right: E
-    1/helmet/back: E2
-    1/helmet/left: E
-    1/pants/front: all
-    1/pants/left: all
-  covers:
-  - '#1 helmet/back E2'
-  - '#1 helmet/front E'
-  - '#1 helmet/right E'
-  - '#1 jersey/back D'
-  - '#1 jersey/front D'
-  - '#1 jersey/left all'
-  - '#1 pants/front all'
-  - '#1 pants/left all'
-- id: football--full--05
-  approved: true
-  sport: football
-  view: full
-  team: Mississippi State
-  uniform1:
     jersey: 2025 Black
     helmet: 2025 Black
     pants: 2025 Black
@@ -513,7 +484,7 @@
   - '#1 jersey/left all'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--06
+- id: football--full--05
   approved: true
   sport: football
   view: full
@@ -540,7 +511,7 @@
   - '#1 jersey/front A'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--07
+- id: football--full--06
   approved: true
   sport: football
   view: full
@@ -567,7 +538,7 @@
   - '#1 jersey/front A'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--08
+- id: football--full--07
   approved: true
   sport: football
   view: full
@@ -594,7 +565,7 @@
   - '#1 jersey/front B'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--09
+- id: football--full--08
   approved: true
   sport: football
   view: full
@@ -623,7 +594,7 @@
   - '#1 jersey/left all'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--10
+- id: football--full--09
   approved: true
   sport: football
   view: full
@@ -652,7 +623,7 @@
   - '#1 jersey/left all'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--11
+- id: football--full--10
   approved: true
   sport: football
   view: full
@@ -681,7 +652,7 @@
   - '#1 jersey/left all'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--12
+- id: football--full--11
   approved: true
   sport: football
   view: full
@@ -710,7 +681,7 @@
   - '#1 jersey/left all'
   - '#1 pants/front all'
   - '#1 pants/left all'
-- id: football--full--13
+- id: football--full--12
   approved: true
   sport: football
   view: full
@@ -1011,22 +982,6 @@
   view: helmets-3
   team: Mississippi State
   uniform1:
-    helmet: 2011 Maroon
-  number: null
-  expect_eras:
-    1/helmet/front: E
-    1/helmet/right: E
-    1/helmet/back: E2
-  covers:
-  - '#1 helmet/back E2'
-  - '#1 helmet/front E'
-  - '#1 helmet/right E'
-- id: football--helmets-3--05
-  approved: true
-  sport: football
-  view: helmets-3
-  team: Mississippi State
-  uniform1:
     helmet: 2025 Black
   number: null
   expect_eras:
@@ -1037,7 +992,7 @@
   - '#1 helmet/back F'
   - '#1 helmet/front F'
   - '#1 helmet/right F'
-- id: football--helmets-3--06
+- id: football--helmets-3--05
   approved: true
   sport: football
   view: helmets-3
@@ -1053,7 +1008,7 @@
   - '#1 helmet/back BCD'
   - '#1 helmet/front B'
   - '#1 helmet/right B'
-- id: football--helmets-3--07
+- id: football--helmets-3--06
   approved: true
   sport: football
   view: helmets-3
@@ -1129,24 +1084,6 @@
   view: helmets-4
   team: Mississippi State
   uniform1:
-    helmet: 2011 Maroon
-  number: null
-  expect_eras:
-    1/helmet/front: E
-    1/helmet/right: E
-    1/helmet/back: E2
-    1/helmet/left: E
-  covers:
-  - '#1 helmet/back E2'
-  - '#1 helmet/front E'
-  - '#1 helmet/left E'
-  - '#1 helmet/right E'
-- id: football--helmets-4--05
-  approved: true
-  sport: football
-  view: helmets-4
-  team: Mississippi State
-  uniform1:
     helmet: 2025 Black
   number: null
   expect_eras:
@@ -1159,7 +1096,7 @@
   - '#1 helmet/front F'
   - '#1 helmet/left F'
   - '#1 helmet/right F'
-- id: football--helmets-4--06
+- id: football--helmets-4--05
   approved: true
   sport: football
   view: helmets-4
@@ -1177,7 +1114,7 @@
   - '#1 helmet/front B'
   - '#1 helmet/left B'
   - '#1 helmet/right B'
-- id: football--helmets-4--07
+- id: football--helmets-4--06
   approved: true
   sport: football
   view: helmets-4
@@ -1761,7 +1698,7 @@
   view: soccer-jersey-ls
   team: Mississippi State
   uniform1:
-    jersey: 2022 Green Keeper
+    jersey: 2022 Green Long Sleeve Keeper
   number: '1'
   expect_eras:
     1/jersey/front: ls
@@ -2197,7 +2134,7 @@
     2/jersey/front: ss
   uniform2:
     jersey: 2025 White
-  number2: '4'
+  number2: '3'
   covers:
   - '#1 jersey/front ss'
   - '#2 jersey/front ss'
@@ -2258,8 +2195,8 @@
   view: wbk-jersey
   team: Mississippi State
   uniform1:
-    jersey: 2025 Black
-  number: '15'
+    jersey: 2027 Black
+  number: '27'
   expect_eras:
     1/jersey/front: all
     1/jersey/back: all
@@ -2300,7 +2237,7 @@
   view: wbk-shorts
   team: Mississippi State
   uniform1:
-    shorts: 2025 Black
+    shorts: 2027 Black
   number: null
   expect_eras:
     1/shorts/front: c
@@ -2314,9 +2251,9 @@
   view: wbk-full
   team: Mississippi State
   uniform1:
-    jersey: 2025 Black
-    shorts: 2025 Black
-  number: '15'
+    jersey: 2027 Black
+    shorts: 2027 Black
+  number: '27'
   expect_eras:
     1/jersey/front: all
     1/jersey/back: all
@@ -2371,9 +2308,9 @@
   view: wbk-condensed
   team: Mississippi State
   uniform1:
-    jersey: 2025 Black
-    shorts: 2025 Black
-  number: '15'
+    jersey: 2027 Black
+    shorts: 2027 Black
+  number: '27'
   expect_eras:
     1/jersey/front: all
     1/shorts/front: c
@@ -2416,9 +2353,9 @@
   view: wbk-tall
   team: Mississippi State
   uniform1:
-    jersey: 2025 Black
-    shorts: 2025 Black
-  number: '15'
+    jersey: 2027 Black
+    shorts: 2027 Black
+  number: '27'
   expect_eras:
     1/jersey/front: all
     1/jersey/back: all
@@ -2473,9 +2410,9 @@
   view: wbk-tall-condensed
   team: Mississippi State
   uniform1:
-    jersey: 2025 Black
-    shorts: 2025 Black
-  number: '15'
+    jersey: 2027 Black
+    shorts: 2027 Black
+  number: '27'
   expect_eras:
     1/jersey/front: all
     1/shorts/front: c
