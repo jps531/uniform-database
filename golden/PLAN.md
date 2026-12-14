@@ -1,6 +1,6 @@
 # Golden example suite — plan
 
-**137 examples across 48 templates and 7 sports.** Every era of every viewpoint each template places appears in at least one example, drawn from real elements.
+**134 examples across 48 templates and 7 sports.** Every era of every viewpoint each template places appears in at least one example, drawn from real elements.
 
 Review this, edit `golden/manifest.yaml` (set `approved: false` to skip an example, or change any element), then run:
 
@@ -81,22 +81,21 @@ _Constraint: uniform 1: jersey tq only_
 
 ## Football
 
-### `full` — 12 examples + 1 explicit
+### `full` — 11 examples + 1 explicit
 | # | team | elements | eras covered |
 |---|---|---|---|
 | 1 | Mississippi State | helmet: 1939 Maroon<br>jersey: 1939 Maroon **4**<br>pants: 1939 Maroon | helmet back **A**, helmet front **A**, helmet right **A**, jersey back **A**, jersey front **A**, pants front **all**, pants left **all** |
 | 2 | Mississippi State | helmet: 2004 White<br>jersey: 2004 White **12**<br>pants: 2004 White | helmet back **BCD**, helmet front **D**, helmet right **D**, jersey back **C**, jersey front **C**, jersey left **all**, pants front **all**, pants left **all** |
 | 3 | Mississippi State | helmet: 2012 Maroon<br>jersey: 2012 Maroon **15**<br>pants: 2012 Maroon | helmet back **E**, helmet front **E**, helmet right **E**, jersey back **D**, jersey front **D**, jersey left **all**, pants front **all**, pants left **all** |
-| 4 | Mississippi State | helmet: 2011 Maroon Egg Bowl<br>jersey: 2011 Maroon Egg Bowl **14**<br>pants: 2011 Maroon Egg Bowl | helmet back **E2**, helmet front **E**, helmet right **E**, jersey back **D**, jersey front **D**, jersey left **all**, pants front **all**, pants left **all** |
-| 5 | Mississippi State | helmet: 2025 Black<br>jersey: 2025 Black **0**<br>pants: 2025 Black | helmet back **F**, helmet front **F**, helmet right **F**, jersey back **E**, jersey front **E**, jersey left **all**, pants front **all**, pants left **all** |
-| 6 | Mississippi State | helmet: 1949 White<br>jersey: 1949 White **12**<br>pants: 1949 White | helmet back **BCD**, helmet front **B**, helmet right **B**, jersey back **A**, jersey front **A**, pants front **all**, pants left **all** |
-| 7 | Mississippi State | helmet: 1958 White<br>jersey: 1958 White **12**<br>pants: 1953 Maroon | helmet back **BCD**, helmet front **C**, helmet right **C**, jersey back **A**, jersey front **A**, pants front **all**, pants left **all** |
-| 8 | Raleigh | helmet: 1995 Maroon<br>jersey: 1995 Maroon **4**<br>pants: 1995 Maroon | helmet back **BCD**, helmet front **D**, helmet right **D**, jersey back **B**, jersey front **B**, pants front **all**, pants left **all** |
-| 9 | MGCCC | helmet: 2025 White<br>jersey: 2025 White **1**<br>pants: 2025 White | helmet back **F**, helmet front **F**, helmet right **F**, jersey back **N2**, jersey front **N2**, jersey left **all**, pants front **all**, pants left **all** |
-| 10 | Northwest | helmet: 2015 Navy<br>jersey: 2015 Gray **1**<br>pants: 2016 Gray | helmet back **E**, helmet front **E**, helmet right **E**, jersey back **N3**, jersey front **N3**, jersey left **all**, pants front **all**, pants left **all** |
-| 11 | Jones | helmet: 2017 Cardinal<br>jersey: 2017 Cardinal **1**<br>pants: 2017 Gold | helmet back **E**, helmet front **E**, helmet right **E**, jersey back **UA1**, jersey front **UA1**, jersey left **all**, pants front **all**, pants left **all** |
-| 12 | MGCCC | helmet: 2015 White<br>jersey: 2015 White **1**<br>pants: 2015 White | helmet back **E**, helmet front **E**, helmet right **E**, jersey back **D**, jersey front **N1**, jersey left **all**, pants front **all**, pants left **all** |
-| 13 | Mississippi State | helmet: 1939 Maroon<br>jersey: 1939 Maroon **4**<br>pants: 1939 Maroon | _explicit: helmet/left_ |
+| 4 | Mississippi State | helmet: 2025 Black<br>jersey: 2025 Black **0**<br>pants: 2025 Black | helmet back **F**, helmet front **F**, helmet right **F**, jersey back **E**, jersey front **E**, jersey left **all**, pants front **all**, pants left **all** |
+| 5 | Mississippi State | helmet: 1949 White<br>jersey: 1949 White **12**<br>pants: 1949 White | helmet back **BCD**, helmet front **B**, helmet right **B**, jersey back **A**, jersey front **A**, pants front **all**, pants left **all** |
+| 6 | Mississippi State | helmet: 1958 White<br>jersey: 1958 White **12**<br>pants: 1953 Maroon | helmet back **BCD**, helmet front **C**, helmet right **C**, jersey back **A**, jersey front **A**, pants front **all**, pants left **all** |
+| 7 | Raleigh | helmet: 1995 Maroon<br>jersey: 1995 Maroon **4**<br>pants: 1995 Maroon | helmet back **BCD**, helmet front **D**, helmet right **D**, jersey back **B**, jersey front **B**, pants front **all**, pants left **all** |
+| 8 | MGCCC | helmet: 2025 White<br>jersey: 2025 White **1**<br>pants: 2025 White | helmet back **F**, helmet front **F**, helmet right **F**, jersey back **N2**, jersey front **N2**, jersey left **all**, pants front **all**, pants left **all** |
+| 9 | Northwest | helmet: 2015 Navy<br>jersey: 2015 Gray **1**<br>pants: 2016 Gray | helmet back **E**, helmet front **E**, helmet right **E**, jersey back **N3**, jersey front **N3**, jersey left **all**, pants front **all**, pants left **all** |
+| 10 | Jones | helmet: 2017 Cardinal<br>jersey: 2017 Cardinal **1**<br>pants: 2017 Gold | helmet back **E**, helmet front **E**, helmet right **E**, jersey back **UA1**, jersey front **UA1**, jersey left **all**, pants front **all**, pants left **all** |
+| 11 | MGCCC | helmet: 2015 White<br>jersey: 2015 White **1**<br>pants: 2015 White | helmet back **E**, helmet front **E**, helmet right **E**, jersey back **D**, jersey front **N1**, jersey left **all**, pants front **all**, pants left **all** |
+| 12 | Mississippi State | helmet: 1939 Maroon<br>jersey: 1939 Maroon **4**<br>pants: 1939 Maroon | _explicit: helmet/left_ |
 
 ### `condensed` — 11 examples + 1 explicit
 | # | team | elements | eras covered |
@@ -114,27 +113,25 @@ _Constraint: uniform 1: jersey tq only_
 | 11 | Jones | helmet: 2017 Cardinal<br>jersey: 2017 Cardinal **1**<br>pants: 2017 Gold | helmet right **E**, jersey front **UA1**, pants left **all** |
 | 12 | Mississippi State | helmet: 1939 Maroon<br>jersey: 1939 Maroon **4**<br>pants: 1939 Maroon | _explicit: helmet/left_ |
 
-### `helmets-3` — 7 examples
+### `helmets-3` — 6 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
 | 1 | Mississippi State | helmet: 1939 Maroon | helmet back **A**, helmet front **A**, helmet right **A** |
 | 2 | Mississippi State | helmet: 2008 White BCA | helmet back **BCD**, helmet front **D**, helmet right **D** |
 | 3 | Mississippi State | helmet: 2014 Maroon DWS100 | helmet back **E**, helmet front **E**, helmet right **E** |
-| 4 | Mississippi State | helmet: 2011 Maroon | helmet back **E2**, helmet front **E**, helmet right **E** |
-| 5 | Mississippi State | helmet: 2025 Black | helmet back **F**, helmet front **F**, helmet right **F** |
-| 6 | Mississippi State | helmet: 1949 White | helmet back **BCD**, helmet front **B**, helmet right **B** |
-| 7 | Mississippi State | helmet: 1972 White | helmet back **BCD**, helmet front **C**, helmet right **C** |
+| 4 | Mississippi State | helmet: 2025 Black | helmet back **F**, helmet front **F**, helmet right **F** |
+| 5 | Mississippi State | helmet: 1949 White | helmet back **BCD**, helmet front **B**, helmet right **B** |
+| 6 | Mississippi State | helmet: 1972 White | helmet back **BCD**, helmet front **C**, helmet right **C** |
 
-### `helmets-4` — 7 examples
+### `helmets-4` — 6 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
 | 1 | Mississippi State | helmet: 1939 Maroon | helmet back **A**, helmet front **A**, helmet left **A**, helmet right **A** |
 | 2 | Mississippi State | helmet: 2008 White BCA | helmet back **BCD**, helmet front **D**, helmet left **D**, helmet right **D** |
 | 3 | Mississippi State | helmet: 2014 Maroon DWS100 | helmet back **E**, helmet front **E**, helmet left **E**, helmet right **E** |
-| 4 | Mississippi State | helmet: 2011 Maroon | helmet back **E2**, helmet front **E**, helmet left **E**, helmet right **E** |
-| 5 | Mississippi State | helmet: 2025 Black | helmet back **F**, helmet front **F**, helmet left **F**, helmet right **F** |
-| 6 | Mississippi State | helmet: 1949 White | helmet back **BCD**, helmet front **B**, helmet left **B**, helmet right **B** |
-| 7 | Mississippi State | helmet: 1972 White | helmet back **BCD**, helmet front **C**, helmet left **C**, helmet right **C** |
+| 4 | Mississippi State | helmet: 2025 Black | helmet back **F**, helmet front **F**, helmet left **F**, helmet right **F** |
+| 5 | Mississippi State | helmet: 1949 White | helmet back **BCD**, helmet front **B**, helmet left **B**, helmet right **B** |
+| 6 | Mississippi State | helmet: 1972 White | helmet back **BCD**, helmet front **C**, helmet left **C**, helmet right **C** |
 
 ### `jersey-full` — 9 examples
 | # | team | elements | eras covered |
@@ -228,7 +225,7 @@ _Constraint: uniform 1: jersey ls only_
 
 | # | team | elements | eras covered |
 |---|---|---|---|
-| 1 | Mississippi State | jersey: 2022 Green Keeper **1** | jersey back **ls**, jersey front **ls** |
+| 1 | Mississippi State | jersey: 2022 Green Long Sleeve Keeper **1** | jersey back **ls**, jersey front **ls** |
 
 ### `soccer-shorts` — 1 example
 | # | team | elements | eras covered |
@@ -333,7 +330,7 @@ _Constraint: uniform 1: jersey ss only; uniform 2: jersey ss only_
 
 | # | team | elements | eras covered |
 |---|---|---|---|
-| 1 | Mississippi State | jersey: 2026 Maroon **1**<br>#2 jersey: 2025 White **4** | jersey front **ss**, #2 jersey front **ss** |
+| 1 | Mississippi State | jersey: 2026 Maroon **1**<br>#2 jersey: 2025 White **3** | jersey front **ss**, #2 jersey front **ss** |
 
 ### `volleyball-condensed-combo-ss-ls` — 1 example
 _Constraint: uniform 1: jersey ss only; uniform 2: jersey ls only_
@@ -362,40 +359,40 @@ _Constraint: uniform 1: jersey ls only; uniform 2: jersey ls only_
 ### `wbk-jersey` — 1 example
 | # | team | elements | eras covered |
 |---|---|---|---|
-| 1 | Mississippi State | jersey: 2025 Black **15** | jersey back **all**, jersey front **all** |
+| 1 | Mississippi State | jersey: 2027 Black **27** | jersey back **all**, jersey front **all** |
 
 ### `wbk-shorts` — 3 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
 | 1 | Mississippi State | shorts: 2025 Maroon | shorts back **a**, shorts front **a** |
 | 2 | Mississippi State | shorts: 2025 White Pink | shorts back **b**, shorts front **b** |
-| 3 | Mississippi State | shorts: 2025 Black | shorts back **c**, shorts front **c** |
+| 3 | Mississippi State | shorts: 2027 Black | shorts back **c**, shorts front **c** |
 
 ### `wbk-full` — 3 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
-| 1 | Mississippi State | jersey: 2025 Black **15**<br>shorts: 2025 Black | jersey back **all**, jersey front **all**, shorts back **c**, shorts front **c** |
+| 1 | Mississippi State | jersey: 2027 Black **27**<br>shorts: 2027 Black | jersey back **all**, jersey front **all**, shorts back **c**, shorts front **c** |
 | 2 | Mississippi State | jersey: 2025 Maroon **2**<br>shorts: 2025 Maroon | jersey back **all**, jersey front **all**, shorts back **a**, shorts front **a** |
 | 3 | Mississippi State | jersey: 2025 White Pink **21**<br>shorts: 2025 White Pink | jersey back **all**, jersey front **all**, shorts back **b**, shorts front **b** |
 
 ### `wbk-condensed` — 3 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
-| 1 | Mississippi State | jersey: 2025 Black **15**<br>shorts: 2025 Black | jersey front **all**, shorts front **c** |
+| 1 | Mississippi State | jersey: 2027 Black **27**<br>shorts: 2027 Black | jersey front **all**, shorts front **c** |
 | 2 | Mississippi State | jersey: 2025 Maroon **2**<br>shorts: 2025 Maroon | jersey front **all**, shorts front **a** |
 | 3 | Mississippi State | jersey: 2025 White Pink **21**<br>shorts: 2025 White Pink | jersey front **all**, shorts front **b** |
 
 ### `wbk-tall` — 3 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
-| 1 | Mississippi State | jersey: 2025 Black **15**<br>shorts: 2025 Black | jersey back **all**, jersey front **all**, shorts back **c**, shorts front **c** |
+| 1 | Mississippi State | jersey: 2027 Black **27**<br>shorts: 2027 Black | jersey back **all**, jersey front **all**, shorts back **c**, shorts front **c** |
 | 2 | Mississippi State | jersey: 2025 Maroon **2**<br>shorts: 2025 Maroon | jersey back **all**, jersey front **all**, shorts back **a**, shorts front **a** |
 | 3 | Mississippi State | jersey: 2025 White Pink **21**<br>shorts: 2025 White Pink | jersey back **all**, jersey front **all**, shorts back **b**, shorts front **b** |
 
 ### `wbk-tall-condensed` — 3 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
-| 1 | Mississippi State | jersey: 2025 Black **15**<br>shorts: 2025 Black | jersey front **all**, shorts front **c** |
+| 1 | Mississippi State | jersey: 2027 Black **27**<br>shorts: 2027 Black | jersey front **all**, shorts front **c** |
 | 2 | Mississippi State | jersey: 2025 Maroon **2**<br>shorts: 2025 Maroon | jersey front **all**, shorts front **a** |
 | 3 | Mississippi State | jersey: 2025 White Pink **21**<br>shorts: 2025 White Pink | jersey front **all**, shorts front **b** |
 
