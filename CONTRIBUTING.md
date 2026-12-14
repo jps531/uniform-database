@@ -30,7 +30,7 @@ whatever its size:
   its own PR.
 - **CI must be green** before merging (`.github/workflows/ci.yml`). Two
   jobs: `checks` (lint, formatting, docstrings, every config file parses,
-  the unit tests, and 95% coverage of every script) and `golden` (the golden
+  the unit tests, the inventory audit, and 95% coverage of every script) and `golden` (the golden
   suite on `golden/fixture/`). Run the same locally first:
 
   ```
@@ -39,6 +39,7 @@ whatever its size:
   uv run docstr-coverage scripts tests --skip-magic --skip-init
   uv run pytest -n auto --cov
   uv run python tests/coverage_gate.py
+  uv run scripts/migration/audit.py
   uv run scripts/golden/golden_ci.py
   ```
 
@@ -164,6 +165,7 @@ command line.
 | A helper in `scripts/pipeline/common.py` | `tests/test_common.py`, and every script that calls it: a change there changes all of them. |
 | How the pipeline behaves (resolution, ranking, nesting rules) | The section of docs/reference.md that describes it (and CLAUDE.md if it touches a safety rule), and "Tried and reversed" if it undoes an earlier choice. |
 | A token string, scope or colorway in any config | `uv run pytest tests/test_configs.py`: no token at both folder and file level, every colorway global. |
+| `configs/canvas_definitions.yaml` (profiles, canvases, `tolerance`) | Nothing more by hand: CI audits it against every real file through `assets/inventory.tsv` (`audit.py`). If the audit says the era column is stale, regenerate the inventory on the Mac and commit it. |
 | Any file under `assets/` (added, removed, edited, renamed) | Run `scripts/migration/inventory.py` and commit `assets/inventory.tsv` in the same PR. |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
 

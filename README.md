@@ -230,6 +230,15 @@ uv run scripts/migration/inventory.py            # rewrite assets/inventory.tsv
 uv run scripts/migration/inventory.py --check    # exit 1 if it is out of date
 ```
 
+**Audit.** `audit.py` checks the inventory against the current configs —
+eras, canvases, DPI, provenance, naming, numbering — without opening any
+artwork, so CI runs it on every pull request. Errors fail; warnings (icon
+gaps, edge loss, stale eras) are listed. `--all` prints every finding.
+
+```
+uv run scripts/migration/audit.py
+```
+
 ## Before you change artwork
 
 Two rules that have cost artwork when broken

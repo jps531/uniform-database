@@ -1,6 +1,7 @@
 # Checks every pull request (Dependabot's included) and every push to main.
 #
-# Two jobs. `checks`: lint, formatting, docstrings, the unit tests and the
+# Two jobs. `checks`: lint, formatting, docstrings, the unit tests, the
+# audit of the committed artwork inventory against the configs, the
 # per-script coverage gate, and that every YAML file parses. `golden`: the
 # golden suite on golden/fixture/, the tracked copy of exactly the artwork
 # the suite uses (docs/golden_suite.md, section 3).
@@ -47,6 +48,8 @@ jobs:
         run: uv run --frozen docstr-coverage scripts tests --skip-magic --skip-init --fail-under 100
       - name: Unit tests
         run: uv run --frozen pytest -n auto --cov
+      - name: Audit the artwork inventory
+        run: uv run --frozen scripts/migration/audit.py
       - name: Coverage (95% or more for every script)
         run: uv run --frozen python tests/coverage_gate.py
       - name: Config parses
