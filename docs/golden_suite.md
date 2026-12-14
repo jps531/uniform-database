@@ -162,8 +162,10 @@ This section is the one description of the fixture and CI workflow; the
 README, CONTRIBUTING.md and CLAUDE.md point here.
 
 CI can't see the iCloud tree, so it runs the suite on `golden/fixture/`: a
-copy, at the same relative paths, of exactly the artwork the suite uses.
-`golden/fixture/` is the only artwork in git.
+copy, at the same paths relative to the artwork root `assets/`, of exactly
+the artwork the suite uses — `assets/Marks/Football/…` is
+`golden/fixture/Marks/Football/…`. `golden/fixture/` is the only artwork in
+git.
 
 ```
 uv run scripts/golden/golden_run.py                 # full run on the Mac first
@@ -186,8 +188,8 @@ It refuses while any approved example has no result, or a result older than
 the manifest, or a needed file is still in iCloud only. It writes and deletes
 only inside `golden/fixture/`.
 
-`golden_ci.py` copies the fixture into a temporary project and fails on any
-of these:
+`golden_ci.py` copies the fixture into a temporary project, as that
+project's `assets/`, and fails on any of these:
 
 | Check | Fails when |
 |---|---|

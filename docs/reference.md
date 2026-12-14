@@ -25,7 +25,9 @@ Contents:
 
 ## Provenance — authored vs generated
 
-Getting this wrong loses artwork.
+Getting this wrong loses artwork. Every artwork path in this file is
+relative to the artwork root, `assets/` in the project root: `Football/…`
+is `assets/Football/…`. Scripts read relative artwork paths from there too.
 
 | Tree | Status |
 |---|---|
@@ -39,8 +41,9 @@ Generated directories carry a `.generated` marker recording their source.
 holding PNGs without one, and write one when they write files; `recanvas`
 also refuses a destination equal to its source.
 
-    find . -name .generated | sort   # 2 per football team (Left, Right),
-                                     # plus each Venues "… Cropped"
+    find assets -name .generated | sort   # from the project root: 2 per
+                                          # football team (Left, Right), plus
+                                          # each Venues "… Cropped"
 
 - **A marker is provenance, not a switch.** Never add one to an authored
   tree. `--force` writes one — so forcing a pad into an authored tree
@@ -313,8 +316,9 @@ source, then verify output by checking each file equals its canvas.
 
 ## Gotchas
 
-- iCloud evicts files to `.name.png.icloud`. Run
-  `find . -name "*.icloud" -exec brctl download {} \;` before any scan.
+- iCloud evicts files to `.name.png.icloud`. From the project root, run
+  `find assets -name "*.icloud" -exec brctl download {} \;` before any
+  scan.
 - Finder "rotate" writes an EXIF tag rather than rotating pixels. Every
   script opens artwork through `common.open_rgba`, which applies
   `exif_transpose`, but on a SQUARE image a wrong orientation is invisible
