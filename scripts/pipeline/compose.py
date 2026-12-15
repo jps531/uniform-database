@@ -26,7 +26,13 @@ RESOLUTION per placement, when a number is requested:
     2. {element}/{element} … .png              else an unnumbered file
     3. otherwise FAIL — a file carrying ANOTHER number is never used
 With no number requested, any file in the folder is a candidate, unnumbered
-ones first. Within each tier, files rank as candidates() describes.
+ones first.
+
+SHELLS: with --season, a high school (an `mshs` team in configs/teams.yaml)
+shows the shell its level's `shell_rules` name for that season
+(modifiers_football.yaml), or the nearest shell the element has, the earlier
+on a tie. Without --season, or for any other team, the `default: true`
+shell (Speedflex) wins. --with naming a shell overrides both. Within each tier, files rank as candidates() describes.
 Failing: `required` errors (exit 1), `if_available` skips, `explicit` skips.
 
 There is NO generic fallback. Generic pants were replaced by explicit
@@ -52,12 +58,16 @@ from common import (
     alpha_box,
     assets_root,
     load_config,
+    load_shell_rules,
+    load_teams,
     load_vocabulary,
     load_yaml,
     longest_first,
+    nearest_shell,
     open_rgba,
     pngs,
     root_from,
+    season_shell,
     slot_dirs,
     sport_dir,
     token_name,
@@ -188,6 +198,31 @@ def candidates(folder: Path, element: str, number, want, vocab, player=None):
     return [f for _, f in scored]
 
 
+def shell_order(root: Path, sport: str) -> list:
+    """The sport's shell labels, oldest first: its `kind: shell` tokens in the order they are declared."""
+    return [token_name(v) for v in load_vocabulary(root, sport).tokens.values() if v.get("kind") == "shell"]
+
+
+def rule_shell(root: Path, sport: str, team: str, season) -> str | None:
+    """The shell the team's level's rule names for `season`; None without a season, a level or a rule.
+
+    The level comes from the team registry: an `mshs` team is high_school.
+    """
+    if season is None:
+        return None
+    level = "high_school" if load_teams(root).get(team, {}).get("mshs") else None
+    steps = load_shell_rules(root, sport).get(level) if level else None
+    return season_shell(steps, season) if steps else None
+
+
+def pick_shell(folder: Path, element: str, vocab, target, order: list):
+    """The shell to ask for in this element folder: `target`, else the nearest one its files carry; None if they carry none."""
+    if target is None:
+        return None
+    have = {t for f in pngs(folder, recursive=False) for t in split_tail(f.stem, element, vocab[0])[0]}
+    return nearest_shell(target, have & set(order), order)
+
+
 def resolve(
     root: Path,
     team: str,
@@ -199,18 +234,26 @@ def resolve(
     want,
     vocab,
     player=None,
+    shell=None,
 ):
     """Return (path, how) or (None, reason).
 
     The sport's directory under the artwork root (assets/) is matched by
     slug (common.sport_dir), so mens_basketball finds "Men's Basketball";
-    the slot's directory word comes from `directory_slots`.
+    the slot's directory word comes from `directory_slots`. `shell` is the
+    season rule's shell (rule_shell): unless `want` already names a shell,
+    the element's file in that shell, or the nearest it has, is asked for.
     """
     view_dir = f"{slot_dirs(load_config(root))[slot]} {viewpoint.title()}"
     sd = sport_dir(assets_root(root), sport)
     if sd is None:
         return None, f"no file under {view_dir}/{element} (no directory for sport '{sport}')"
     base = sd / team / view_dir
+
+    order = shell_order(root, sport) if shell else []
+    if shell and not set(want or ()) & set(order):
+        chosen = pick_shell(base / element, element, vocab, shell, order)
+        want = set(want or ()) | ({chosen} if chosen else set())
 
     hits = candidates(base / element, element, number, want, vocab, player)
     if hits:
@@ -292,6 +335,13 @@ def main():
         metavar="TOKEN",
         help="require a token, e.g. --with Grad --with Classic. Without it the PLAINEST matching file wins.",
     )
+    ap.add_argument(
+        "--season",
+        type=int,
+        metavar="YEAR",
+        help="the season shown: a high school's helmet takes the shell its rule names "
+        "for it (modifiers_football.yaml, shell_rules); without it the default shell",
+    )
     ap.add_argument("--number", help="jersey number, as a STRING ('03' != '3')")
     ap.add_argument("--number2", help="jersey number for the SECOND uniform")
     ap.add_argument(
@@ -330,6 +380,7 @@ def main():
 
     tpl = load_template(root, args.sport, args.view)
     vocab = load_vocab(root, args.sport)
+    shell = rule_shell(root, args.sport, args.team, args.season)
     W, H = tpl["output"]["width"], tpl["output"]["height"]
     elements = {
         1: {s: getattr(args, s) for s in SLOTS if getattr(args, s)},
@@ -375,6 +426,7 @@ def main():
     two = any(p.get("uniform", 1) == 2 for p in tpl["placements"])
     print(
         f"{W} x {H}  team={args.team}  number={args.number or '-'}"
+        + (f"  season={args.season} ({shell or 'no shell rule'})" if args.season is not None else "")
         + (f"  |  uniform 2 number={number[2] or '-'}" if two else "")
         + "\n"
     )
@@ -407,6 +459,7 @@ def main():
             want[u],
             vocab,
             player[u],
+            shell,
         )
         if path is None:
             if req == "required":
@@ -503,6 +556,8 @@ def main():
                     "sport": args.sport,
                     "view": args.view,
                     "team": args.team,
+                    "season": args.season,
+                    "shell_rule": shell,
                     "canvas": [W, H],
                     "output": str(args.out) if written else None,
                     "missing": [{"label": label, "reason": reason} for label, reason in missing],
