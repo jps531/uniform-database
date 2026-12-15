@@ -111,9 +111,13 @@ is an old spelling (`aliases`) of a listed team.
 
 - **A Mississippi high school takes the playoff engine's name exactly**:
   `Madison St. Joseph`, `D'Iberville`, `Bay`. The engine is the source for
-  them. The one difference is the apostrophe: folders use a straight `'`,
-  and `engine:` records the engine's curly `St. Andrew’s` until the engine
-  changes to match.
+  them. `mshs: true` marks one in the registry, and `engine: false` one
+  the engine doesn't have yet: private (MAIS) schools such as `MRA` and
+  `Jackson Prep`, and closed ones such as `Bailey Magnet`. An out-of-state
+  high school (`Madison LA`) is not `mshs`. `engine_names.py` checks both
+  against the engine's region files, and CI runs it: an `mshs` name the
+  engine lacks, an `engine: false` name it now has, or an unmarked name it
+  uses all fail.
 - **Any other team whose name an engine high school uses adds its
   mascot**: `Louisville Cardinals` beside the high school `Louisville`,
   `Columbia Lions`, `Houston Cougars`, `East Central Warriors`. The high

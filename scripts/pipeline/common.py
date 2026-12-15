@@ -103,17 +103,23 @@ TEAMS = Path("configs/teams.yaml")
 
 
 def load_teams(root: Path) -> dict:
-    """The team registry, configs/teams.yaml: {folder name: {"aliases": [...], "engine": str | None}}.
+    """The team registry, configs/teams.yaml: {folder name: {"aliases": [...], "mshs": bool, "engine": bool}}.
 
     Every team folder in the artwork trees is a key here (audit.py checks).
-    An entry with nothing to add is null in the file and gets empty values.
+    An entry with nothing to add is null in the file and gets the defaults:
+    no aliases, not a Mississippi high school (`mshs`), and `engine` true,
+    which only means something for an mshs team (engine_names.py checks).
     """
     path = root / TEAMS
     if not path.is_file():
         sys.exit(f"No {TEAMS.as_posix()} under {root}: the team registry is missing.")
     data = load_yaml(path) or {}
     return {
-        name: {"aliases": list((entry or {}).get("aliases", [])), "engine": (entry or {}).get("engine")}
+        name: {
+            "aliases": list((entry or {}).get("aliases", [])),
+            "mshs": bool((entry or {}).get("mshs", False)),
+            "engine": bool((entry or {}).get("engine", True)),
+        }
         for name, entry in (data.get("teams") or {}).items()
     }
 

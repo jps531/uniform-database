@@ -275,13 +275,17 @@ def test_pngs_skips_hidden_parts_below_the_root_only(tmp_path):
 
 
 def test_load_teams(project):
-    """The registry gives every team its aliases and engine spelling, empty for a null entry."""
+    """The registry gives every team its aliases, mshs and engine flags, the defaults for a null entry."""
     override_configs(
-        project, {"teams.yaml": "teams:\n  Alabama:\n  Bay: { aliases: [Bay Saint Louis], engine: Bay }\n"}
+        project,
+        {
+            "teams.yaml": "teams:\n  Alabama:\n  Bay: { mshs: true, aliases: [Bay Saint Louis] }\n  MRA: { mshs: true, engine: false }\n"
+        },
     )
     assert common.load_teams(project) == {
-        "Alabama": {"aliases": [], "engine": None},
-        "Bay": {"aliases": ["Bay Saint Louis"], "engine": "Bay"},
+        "Alabama": {"aliases": [], "mshs": False, "engine": True},
+        "Bay": {"aliases": ["Bay Saint Louis"], "mshs": True, "engine": True},
+        "MRA": {"aliases": [], "mshs": True, "engine": False},
     }
     override_configs(project, {"teams.yaml": ""})
     assert common.load_teams(project) == {}
