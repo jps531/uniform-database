@@ -239,6 +239,18 @@ gaps, edge loss, stale eras) are listed. `--all` prints every finding.
 uv run scripts/migration/audit.py
 ```
 
+**Logos and graphics.** School logos live in
+`assets/Marks/Logos/{Team}/Logos {Standard|Inverse}/`, and hand-made
+graphics such as the Egg Bowl matchups in `assets/Graphics/{Set}/`
+([docs/reference.md, "Logos and graphics"](docs/reference.md#logos-and-graphics)).
+To bring in new logos from a staging folder:
+
+```
+uv run scripts/migration/migrate_logos.py plan --src temp/Logos   # writes logos_plan.tsv: review and edit it
+uv run scripts/migration/migrate_logos.py apply logos_plan.tsv    # dry run; add --apply to copy
+uv run scripts/migration/fix_dpi.py set Marks/Logos 300 --apply
+```
+
 **Team names.** Every team folder must be listed in `configs/teams.yaml`
 ([docs/reference.md, "Team names"](docs/reference.md#team-names) has the
 rules). To rename one, add the old name to the team's `aliases`, then:

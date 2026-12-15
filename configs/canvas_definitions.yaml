@@ -1,12 +1,15 @@
 # Canvas definitions and standardization profiles.
 #
-# THREE SECTIONS
+# THREE SECTIONS (plus two for non-uniform artwork)
 #   canvases    — named output canvases, declared once, referenced by many
 #                 (sport, slot, viewpoint) combinations
 #   profiles    — per (sport, slot, viewpoint) era tables telling
 #                 standardize.py how to correct each source size. Keyed
 #                 `{sport}-{slot}-{viewpoint}`.
 #   assignments — which canvas each (sport, slot, viewpoint) uses
+#
+# and, at the end, `logos` and `graphics`: artwork that is not a uniform
+# element, on canvases of its own, with no profiles.
 #
 # Profiles are separate from canvases because jersey fronts and backs SHARE a
 # canvas but have DIFFERENT source dimensions (19px apart in eras B and C).
@@ -408,6 +411,27 @@ canvases:
       two jersey canvases: a long-sleeve jersey is genuinely taller as well
       as wider, so matching them would be artificial padding.
 
+  # Not uniform elements: no profile, no eras, never padded. audit.py checks
+  # them against the `logos` and `graphics` sections at the end of this file.
+  logo:
+    width: 1000
+    height: 1000
+    fills: free
+    note: >
+      School logos, Marks/Logos/{Team}/Logos {Standard|Inverse}/. Every logo
+      sits on this square with transparent margins; the mark's size and
+      placement vary by design (longest side 980-1000 when they arrived) and
+      are left as drawn, off-centre ones included. `free`: only the canvas
+      is checked, never an era or an anchor.
+  egg_bowl:
+    width: 1286
+    height: 2034
+    fills: fill
+    note: >
+      Hand-made Egg Bowl uniform matchup graphics, Graphics/Egg Bowl/, one
+      per game since 1969 (two for 1986 and 1988, one per half). Authored
+      whole, not composed.
+
 
 # PROFILE KEYS ARE `{sport}-{slot}-{viewpoint}`.
 #
@@ -681,3 +705,29 @@ assignments:
 
   volleyball:
     jersey: { front: volleyball_jersey, back: volleyball_jersey }
+
+
+# ---------------------------------------------------------------------------
+# Artwork that is not a uniform element. No profiles or eras: audit.py checks
+# the canvas, DPI and names.
+
+# Marks/Logos/{Team}/Logos {View}/{element}/{element}.png, where
+#   element = [{first year}] {program} {role} [{sequence}]
+# A logo is one element drawn in up to two views, like a helmet's left and
+# right: Standard, and Inverse for dark backgrounds (often without the white
+# keyline, deliberately). The year is optional until known. Retirement,
+# level and keyline belong in the database, not the name.
+logos:
+  canvas: logo
+  views: [Standard, Inverse]
+  # Athletics is the school-wide mark; the rest are the sport directory names.
+  programs: [Athletics, Football, Baseball, Softball, Men's Basketball,
+             Women's Basketball, Soccer, Volleyball]
+  roles: [Primary, Secondary, Tertiary]
+
+# Graphics/{Set}/{name}.png: hand-made graphics, one canvas per set, file
+# names matching `names` (a regular expression for the whole stem).
+graphics:
+  Egg Bowl:
+    canvas: egg_bowl
+    names: '\d{4}( (First|Second) Half)?'
