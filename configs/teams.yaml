@@ -19,7 +19,7 @@
 #
 #   mshs      true for a Mississippi high school.
 #   engine    false for an mshs team the playoff engine does not have (yet):
-#             the private (MAIS) schools. Leave it out otherwise.
+#             private (MAIS) schools and closed ones. Leave it out otherwise.
 #   aliases   other spellings this team has been filed under: old folder
 #             names and logo file names, so tools can map them here. Not
 #             a lookup of last resort: an alias may be another team's name
@@ -41,7 +41,7 @@ teams:
   Army:
   Auburn:
   Austin Peay:
-  Bailey Magnet:
+  Bailey Magnet: { mshs: true, engine: false }
   Ball State:
   Bassfield: { mshs: true }
   Bay: { mshs: true, aliases: [Bay Saint Louis] }
@@ -134,7 +134,7 @@ teams:
   Hawaii:
   Hazlehurst: { mshs: true }
   Heidelberg: { mshs: true }
-  Heritage:
+  Heritage: { mshs: true, engine: false }
   Hinds:
   Hofstra:
   Holmes:
@@ -149,7 +149,7 @@ teams:
   Iowa Western:
   Itawamba:
   IUPUI:
-  Jackson Prep:
+  Jackson Prep: { mshs: true, engine: false }
   Jackson State:
   Jacksonville:
   Jacksonville State:
