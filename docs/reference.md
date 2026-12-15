@@ -130,6 +130,46 @@ folder file by file. It refuses a team with uniform data: that rename also
 touches the golden suite, so do it by hand. `tests/test_configs.py` checks
 the registry itself: unique names, the `St.` rule, unambiguous aliases.
 
+## Logos and graphics
+
+Neither is a uniform element: no profile, no eras, never padded, and the
+era, anchor, provenance and numbering checks never see them. Each has a
+canvas in `canvas_definitions.yaml` and a section at its end saying what a
+name may be; `audit.py` checks the canvas, DPI and names.
+
+**Logos** follow the helmet marks:
+
+```
+Marks/Logos/{Team}/Logos {Standard|Inverse}/{element}/{element}.png
+element = [{first year}] {program} {role} [{sequence}]
+```
+
+- **One logo, two views.** Standard, and Inverse for dark backgrounds,
+  which often drops the white keyline on purpose. The same logo keeps the
+  same element name in both views, like a helmet's left and right.
+- **Program** is `Athletics` (the school-wide mark) or a sport's directory
+  name (`Baseball`, `Men's Basketball`). **Role** is `Primary`,
+  `Secondary` or `Tertiary`, the playoff engine's three logo slots.
+  **Sequence** (`A`, `B`) tells apart logos sharing year, program and role.
+- **The year is optional** until known, and adding one later is the one
+  rename a logo gets.
+- **Not in the name:** level (FBS, HS, …: it changes, as Jacksonville
+  State's did), retirement (a year span in the database, so a name never
+  changes when a logo retires) and the keyline.
+- **Canvas `logo`, 1000x1000, `fills: free`:** only the size is checked.
+  Logos keep their margins and placement as drawn, off-centre ones too.
+
+New logos arrive through `migrate_logos.py`: `plan` writes a TSV guessing
+each file's team, program, role, view and sequence from its staging
+folders (an `Alternate` folder is Secondary, `Inverse` the Inverse view,
+`Archive` noted for the database); edit it, then `apply` copies.
+
+**Graphics** are hand-made pieces in named sets, one canvas per set:
+`Graphics/Egg Bowl/{year}.png`, one per game since 1969, with `1986` and
+`1988` split into `First Half` and `Second Half`. They may be composed one
+day; for now each is authored whole. A new set needs a canvas and an entry
+under `graphics`.
+
 ## Invariants
 
 **Element identity is the FOLDER; variants are the FILES.**

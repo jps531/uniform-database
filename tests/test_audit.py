@@ -503,3 +503,106 @@ def test_teams_not_in_registry(cfg, clean):
 def test_registry_read_from_the_project(project, clean):
     """Without an explicit registry, audit() reads the project's configs/teams.yaml (here with the test teams added)."""
     assert audit.audit(clean, project, load_config(project)) == []
+
+
+# ---------------------------------------------------------------- logos and graphics
+
+LOGO = f"Marks/Logos/{T}/Logos Standard/Athletics Primary/Athletics Primary.png"
+EGG = "Graphics/Egg Bowl/1986 First Half.png"
+
+
+def flat(path: str, w: int, h: int, **kw) -> dict:
+    """An inventory row for a PNG with no era: a logo or a graphic, `w`x`h`, content inside it."""
+    row = other(path, "png", width=str(w), height=str(h), mode="RGBA", dpi="300x300", bytes="1", sha256="0" * 16)
+    row.update(content_w=str(w - 20), content_h=str(h - 20), content_x="10", content_y="10")
+    row.update({k: str(v) for k, v in kw.items()})
+    return row
+
+
+def test_logos_and_graphics_pass(clean):
+    """Well-formed logos (with year and sequence) and Egg Bowl graphics give no findings."""
+    rows = [
+        *clean,
+        flat(LOGO, 1000, 1000),
+        flat(
+            f"Marks/Logos/{T}/Logos Inverse/2009 Men's Basketball Secondary B/2009 Men's Basketball Secondary B.png",
+            1000,
+            1000,
+        ),
+        flat(EGG, 1286, 2034),
+        flat("Graphics/Egg Bowl/1969.png", 1286, 2034),
+        other("Graphics/Egg Bowl/Template.psd", "psd"),
+    ]
+    assert run(rows) == [("non-png", "Graphics/Egg Bowl/Template.psd", "PSD in an artwork tree")]
+
+
+def test_logo_findings(clean):
+    """Canvas, blank content, depth, view folder, element grammar, file name, DPI and team are all checked."""
+    base = f"Marks/Logos/{T}"
+    rows = [
+        *clean,
+        flat(LOGO, 999, 1000, dpi="72x72"),
+        flat(f"{base}/Logos Standard/Athletics Primary B/Athletics Primary B.png", 1000, 1000, content_w="blank"),
+        flat(f"{base}/Logos Standard/Athletics Primary.png", 1000, 1000),
+        flat(f"{base}/Logos Dark/Athletics Primary/Athletics Primary.png", 1000, 1000),
+        flat(f"{base}/Logos/Athletics Primary/Athletics Primary.png", 1000, 1000),
+        flat(f"{base}/Logos Standard/Hockey Primary/Hockey Primary.png", 1000, 1000),
+        flat(f"{base}/Logos Standard/Athletics Secondary/Athletics Secondary 2.png", 1000, 1000),
+        flat("Marks/Logos/Nobody/Logos Standard/Athletics Primary/Athletics Primary.png", 1000, 1000),
+    ]
+    found = set(run(rows))
+    assert ("logos", LOGO, "999x1000, expected 1000x1000 (logo)") in found
+    assert ("dpi", LOGO, "dpi 72x72") in found
+    assert ("logos", f"{base}/Logos Standard/Athletics Primary B/Athletics Primary B.png", "fully transparent") in found
+    assert (
+        "logos",
+        f"{base}/Logos Standard/Athletics Primary.png",
+        "unexpected depth: Marks/Logos/{Team}/Logos {View}/{element}/{element}.png",
+    ) in found
+    for view in ("Dark", ""):
+        p = f"{base}/Logos{' ' + view if view else ''}/Athletics Primary/Athletics Primary.png"
+        assert ("logos", p, f"view folder {p.split('/')[3]!r} is not 'Logos' and one of Standard, Inverse") in found
+    assert (
+        "logos",
+        f"{base}/Logos Standard/Hockey Primary/Hockey Primary.png",
+        "element 'Hockey Primary' is not [{year}] {program} {role} [{sequence}]",
+    ) in found
+    assert (
+        "logos",
+        f"{base}/Logos Standard/Athletics Secondary/Athletics Secondary 2.png",
+        "file name is not its element folder's, 'Athletics Secondary'",
+    ) in found
+    assert ("teams", "Marks/Logos/Nobody", "'Nobody' is not in configs/teams.yaml") in found
+    assert not {c for c, *_ in found} & {"era", "naming", "stale", "anchor"}
+
+
+def test_graphic_findings(clean):
+    """A graphic off its canvas, blank, misnamed, in an unknown set or at the wrong depth is a graphics error."""
+    rows = [
+        *clean,
+        flat(EGG, 1287, 2035),
+        flat("Graphics/Egg Bowl/1987.png", 1286, 2034, content_w="blank"),
+        flat("Graphics/Egg Bowl/69 Egg Bowl.png", 1286, 2034),
+        flat("Graphics/Apple Cup/2020.png", 1286, 2034),
+        flat("Graphics/2020.png", 1286, 2034),
+    ]
+    found = set(run(rows))
+    assert found == {
+        ("graphics", EGG, "1287x2035, expected 1286x2034 (egg_bowl)"),
+        ("graphics", "Graphics/Egg Bowl/1987.png", "fully transparent"),
+        (
+            "graphics",
+            "Graphics/Egg Bowl/69 Egg Bowl.png",
+            "name '69 Egg Bowl' does not match '\\\\d{4}( (First|Second) Half)?'",
+        ),
+        ("graphics", "Graphics/Apple Cup/2020.png", "no graphics set 'Apple Cup' in canvas_definitions.yaml"),
+        ("graphics", "Graphics/2020.png", "unexpected depth: Graphics/{Set}/{name}.png"),
+    }
+
+
+def test_no_graphics_section(project, clean):
+    """A config with no `graphics` section knows no sets."""
+    cfg = load_config(project)
+    del cfg["graphics"]
+    found = {(f.check, f.detail) for f in audit.audit([*clean, flat(EGG, 1286, 2034)], project, cfg)}
+    assert found == {("graphics", "no graphics set 'Egg Bowl' in canvas_definitions.yaml")}

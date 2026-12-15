@@ -14,7 +14,9 @@ request, which checks a config change against every real file.
 
 Everything is recomputed from the CURRENT configs; the inventory's own era
 column is only compared, to say when it is stale. temp/, the staging area,
-is ignored. Paths are relative to assets/.
+is ignored. Paths are relative to assets/. Logos and graphics are not
+uniform elements: they have no profile, so the era, anchor, provenance and
+numbering checks never see them.
 
 ERRORS (exit 1):
   era        a PNG's content matches no era of its profile (closest within
@@ -38,6 +40,13 @@ ERRORS (exit 1):
              start with its element folder's
   numbering  within one (team, viewpoint, element, form, sequence letter),
              some files numbered and some not
+  logos      a logo (Marks/Logos/{Team}/Logos {View}/{element}/{element}.png)
+             off the `logos` canvas, blank, at the wrong depth, in a view
+             folder not named "Logos {View}", or with an element name not
+             [{year}] {program} {role} [{sequence}] from the config's lists
+  graphics   a graphic (Graphics/{Set}/{name}.png) in a set the config's
+             `graphics` does not list, off its canvas, blank, or with a name
+             not matching the set's `names`
   teams      a team folder ({Sport}/{Team}, Marks/{Sport}/{Team},
              Venues/{Sport}/{Team}) not named in configs/teams.yaml; one
              that is another team's alias says so, for rename_team.py
@@ -106,6 +115,8 @@ CHECKS = (
     ("naming", "ERROR", "Naming and depth"),
     ("numbering", "ERROR", "Numbered and unnumbered files mixed in one discriminator set"),
     ("teams", "ERROR", "Team folders not in configs/teams.yaml"),
+    ("logos", "ERROR", "Logos: canvas, depth and names"),
+    ("graphics", "ERROR", "Graphics: set, canvas and names"),
     ("icons", "WARNING", "Icons and elements that don't match"),
     ("views", "WARNING", "Helmets with generated side views only, no front or back"),
     ("numbers", "WARNING", "A number in one numbered viewpoint, missing from another"),
@@ -185,6 +196,10 @@ def place_of(rel: Path, assets: Path, cfg: dict):
     top = rel.parts[0]
     if top == "temp":
         return None
+    if rel.parts[:2] == ("Marks", "Logos"):
+        return Place("logos", 3)
+    if top == "Graphics":
+        return Place("graphics", 1)
     if top in TREES:
         tree, vi = top, 3
     elif len(rel.parts) > 1 and sport_slug(top) in cfg.get("assignments", {}):
@@ -234,13 +249,18 @@ def size_of(row: dict):
     return int(row["content_w"]), int(row["content_h"])
 
 
-def check_png(row: dict, rel: Path, p: Place, cfg: dict, tol: int, out: list) -> None:
-    """Era, canvas, DPI, mode, anchor, near-miss and stale-era findings for one PNG row."""
-    path = row["path"]
+def check_png_basics(row: dict, path: str, out: list) -> None:
+    """DPI and mode findings, which every PNG in an artwork tree gets."""
     if row["dpi"] != DPI_TAG:
         out.append(Finding("dpi", path, f"dpi {row['dpi']}"))
     if row["mode"] != "RGBA":
         out.append(Finding("mode", path, f"mode {row['mode']}"))
+
+
+def check_png(row: dict, rel: Path, p: Place, cfg: dict, tol: int, out: list) -> None:
+    """Era, canvas, DPI, mode, anchor, near-miss and stale-era findings for one PNG row."""
+    path = row["path"]
+    check_png_basics(row, path, out)
     profile = canvas = None
     names = (None, None)
     if p.slot:
@@ -480,6 +500,61 @@ def check_icons(pngs: dict, cfg: dict, out: list) -> None:
             out.append(Finding("views", f"{where}/{el}", "generated side views only: no front or back"))
 
 
+# ---------------------------------------------------------------- logos and graphics
+
+
+def logo_pattern(spec: dict) -> re.Pattern:
+    """The element grammar of the config's `logos` section: [{year}] {program} {role} [{sequence}]."""
+
+    def alts(words):
+        """A regex alternation matching any of `words` exactly."""
+        return "|".join(re.escape(w) for w in words)
+
+    return re.compile(rf"(?:\d{{4}} )?(?:{alts(spec['programs'])}) (?:{alts(spec['roles'])})(?: [A-Z])?")
+
+
+def check_canvas_of(row: dict, path: str, check: str, canvas: dict, name: str, out: list) -> None:
+    """A `check` finding if the file is not exactly the size of `canvas`, or is fully transparent."""
+    w, h = int(row["width"]), int(row["height"])
+    if (w, h) != (canvas["width"], canvas["height"]):
+        out.append(Finding(check, path, f"{w}x{h}, expected {canvas['width']}x{canvas['height']} ({name})"))
+    if row["content_w"] in ("", "blank"):
+        out.append(Finding(check, path, "fully transparent"))
+
+
+def check_logo(row: dict, rel: Path, cfg: dict, out: list) -> None:
+    """Canvas, depth, view folder and element-name findings for one logo PNG."""
+    path, spec = rel.as_posix(), cfg["logos"]
+    check_canvas_of(row, path, "logos", cfg["canvases"][spec["canvas"]], spec["canvas"], out)
+    if len(rel.parts) != 6:
+        out.append(Finding("logos", path, "unexpected depth: Marks/Logos/{Team}/Logos {View}/{element}/{element}.png"))
+        return
+    _, _, _, view, element, _ = rel.parts
+    words = view.split(" ", 1)
+    if words[0] != "Logos" or len(words) < 2 or words[1] not in spec["views"]:
+        out.append(Finding("logos", path, f"view folder {view!r} is not 'Logos' and one of {', '.join(spec['views'])}"))
+    if not logo_pattern(spec).fullmatch(element):
+        out.append(Finding("logos", path, f"element {element!r} is not [{{year}}] {{program}} {{role}} [{{sequence}}]"))
+    if rel.stem != element:
+        out.append(Finding("logos", path, f"file name is not its element folder's, {element!r}"))
+
+
+def check_graphic(row: dict, rel: Path, cfg: dict, out: list) -> None:
+    """Set, canvas and name findings for one graphic PNG."""
+    path = rel.as_posix()
+    sets = cfg.get("graphics") or {}
+    if len(rel.parts) != 3:
+        out.append(Finding("graphics", path, "unexpected depth: Graphics/{Set}/{name}.png"))
+        return
+    spec = sets.get(rel.parts[1])
+    if spec is None:
+        out.append(Finding("graphics", path, f"no graphics set {rel.parts[1]!r} in canvas_definitions.yaml"))
+        return
+    check_canvas_of(row, path, "graphics", cfg["canvases"][spec["canvas"]], spec["canvas"], out)
+    if not re.fullmatch(spec["names"], rel.stem):
+        out.append(Finding("graphics", path, f"name {rel.stem!r} does not match {spec['names']!r}"))
+
+
 def team_folder(rel: Path, p: Place):
     """The team folder a path sits under ("Football/Ole Miss", "Marks/Football/Ole Miss") and its team name; None if it is not that deep."""
     ti = p.vi - 1
@@ -517,7 +592,7 @@ def audit(rows: list, root: Path, cfg: dict, teams: dict | None = None) -> list:
         p = place_of(rel, assets, cfg)
         if p is None:
             continue
-        if isinstance(p, Place) and (tf := team_folder(rel, p)):
+        if isinstance(p, Place) and p.tree != "graphics" and (tf := team_folder(rel, p)):
             folders[tf[0]] = tf[1]
         if kind == "marker":
             markers.add(path)
@@ -538,6 +613,12 @@ def audit(rows: list, root: Path, cfg: dict, teams: dict | None = None) -> list:
             out.append(Finding("non-png", path, "PSD in an artwork tree"))
         elif kind != "png":
             out.append(Finding("kinds", path, f"unknown kind {kind!r}"))
+        elif p.tree == "logos":
+            check_png_basics(row, path, out)
+            check_logo(row, rel, cfg, out)
+        elif p.tree == "graphics":
+            check_png_basics(row, path, out)
+            check_graphic(row, rel, cfg, out)
         else:
             check_png(row, rel, p, cfg, tol, out)
             check_naming(rel, p, cfg, out)

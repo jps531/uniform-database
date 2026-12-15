@@ -93,7 +93,7 @@ Uniform Database/
 │                             common.py, the helpers every script shares
 │   migration/                bringing artwork in: fix_dpi, nest_elements,
 │                             migrate_marks; recanvas, classify, offsize;
-│                             inventory, audit, rename_team
+│                             inventory, audit, rename_team, migrate_logos
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
@@ -103,12 +103,19 @@ Uniform Database/
     ├── {Sport}/{Team}/{Slot} {Viewpoint}/{Element}/{file}.png
     ├── Marks/Football/{Team}/Helmets {Left|Right}/…   native scale, 258 teams
     ├── Marks/Baseball/{Team}/Hats Front/…             on canvas, 41 teams
+    ├── Marks/Logos/{Team}/Logos {Standard|Inverse}/…  school logos, 1000x1000
+    ├── Graphics/Egg Bowl/{year}[ {First|Second} Half].png  hand-made matchups
     ├── Venues/{Sport}/{Team}/{Fields|Courts} {Full|Cropped}/…
     └── temp/                 staging; cleared after nesting
 ```
 
 Artwork paths in this file and in `docs/` are relative to `assets/`
 unless they say otherwise: `Football/…` is `assets/Football/…`.
+
+Logos (`Marks/Logos/`) and graphics (`Graphics/`) are not uniform
+elements: no profile, no eras, never padded. Their canvases and name rules
+are the `logos` and `graphics` sections of `canvas_definitions.yaml`
+(`docs/reference.md`, "Logos and graphics").
 
 Team folder names are keys shared with the playoff engine: every one is
 listed in `configs/teams.yaml`, and `audit.py` fails one that isn't
@@ -227,6 +234,8 @@ migration/  fix_dpi.py check PATH                 always first; every file is 30
                                                   check inventory.tsv against the configs
             rename_team.py OLD NEW [OLD NEW …] [--apply]
                                                   rename Marks/ and Venues/ team folders
+            migrate_logos.py plan [--src temp/Logos] [--out FILE]
+            migrate_logos.py apply PLAN [--apply] staged logos to Marks/Logos via a reviewed plan
 golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.yaml
             golden_run.py [--sport S] [--only ID] [--strict]
             golden_fixture.py [--apply]           sync golden/fixture/ from the last full run
@@ -249,7 +258,7 @@ import it, and `standardize`/`compose`, by adding the sibling folder to
 `pyproject.toml`.
 
 `nest_elements`, `recanvas`, `derive_crops`, `migrate_marks`,
-`golden_fixture` and `fix_dpi set` dry-run until `--apply` and copy rather
+`migrate_logos apply`, `golden_fixture` and `fix_dpi set` dry-run until `--apply` and copy rather
 than move; `nest_elements` and `migrate_marks` never overwrite an existing
 destination file (a different one blocks `--apply`, an identical one is
 skipped). `rename_team` also dry-runs until `--apply`, but MOVES (a copy

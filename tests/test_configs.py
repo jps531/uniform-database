@@ -147,3 +147,17 @@ def test_aliases_are_unambiguous():
         for a in t["aliases"]:
             assert a not in seen, f"{a!r} is an alias of both {seen[a]!r} and {name!r}"
             seen[a] = name
+
+
+# --- logos and graphics ------------------------------------------------------
+
+
+def test_logos_and_graphics_name_real_canvases():
+    """The `logos` and `graphics` sections point at declared canvases, and logo programs are sports or Athletics."""
+    cfg = load("canvas_definitions.yaml")
+    assert cfg["logos"]["canvas"] in cfg["canvases"]
+    for name, spec in cfg["graphics"].items():
+        assert spec["canvas"] in cfg["canvases"], name
+        re.compile(spec["names"])
+    slugs = {common.sport_slug(p) for p in cfg["logos"]["programs"]} - {"athletics"}
+    assert slugs <= set(cfg["assignments"]), slugs - set(cfg["assignments"])
