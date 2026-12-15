@@ -34,7 +34,7 @@ TEST_TEAMS = {"Testers": None, "Rivals": None}
 def registry() -> dict:
     """The real team registry plus the synthetic teams."""
     teams = load_teams(REPO)
-    teams.update({t: {"aliases": [], "engine": None} for t in TEST_TEAMS})
+    teams.update({t: {"aliases": [], "mshs": False, "engine": True} for t in TEST_TEAMS})
     return teams
 
 

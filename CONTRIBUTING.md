@@ -30,7 +30,7 @@ whatever its size:
   its own PR.
 - **CI must be green** before merging (`.github/workflows/ci.yml`). Two
   jobs: `checks` (lint, formatting, docstrings, every config file parses,
-  the unit tests, the inventory audit, and 95% coverage of every script) and `golden` (the golden
+  the unit tests, the inventory audit, the team names against the playoff engine, and 95% coverage of every script) and `golden` (the golden
   suite on `golden/fixture/`). Run the same locally first:
 
   ```
@@ -40,6 +40,7 @@ whatever its size:
   uv run pytest -n auto --cov
   uv run python tests/coverage_gate.py
   uv run scripts/migration/audit.py
+  uv run scripts/migration/engine_names.py
   uv run scripts/golden/golden_ci.py
   ```
 
@@ -167,7 +168,7 @@ command line.
 | A token string, scope or colorway in any config | `uv run pytest tests/test_configs.py`: no token at both folder and file level, every colorway global. |
 | `configs/canvas_definitions.yaml` (profiles, canvases, `tolerance`) | Nothing more by hand: CI audits it against every real file through `assets/inventory.tsv` (`audit.py`). If the audit says the era column is stale, regenerate the inventory on the Mac and commit it. |
 | A logo or graphic | Logos come in through `migrate_logos.py` (plan, review, apply), then `fix_dpi.py set … 300 --apply`. A new graphics set needs a canvas and an entry under `graphics` in `canvas_definitions.yaml`. Then the inventory, as for any artwork. |
-| A team folder (new team, or a rename) | `configs/teams.yaml`: the audit fails a team folder not listed there. Rename with `rename_team.py`, after adding the old name to the team's `aliases`. docs/reference.md, "Team names", has the naming rules. |
+| A team folder (new team, or a rename) | `configs/teams.yaml`: the audit fails a team folder not listed there. Rename with `rename_team.py`, after adding the old name to the team's `aliases`. A Mississippi high school gets `mshs: true` (and `engine: false` if the playoff engine doesn't have it); `engine_names.py` checks those against the engine. docs/reference.md, "Team names", has the naming rules. |
 | Any file under `assets/` (added, removed, edited, renamed) | Run `scripts/migration/inventory.py` and commit `assets/inventory.tsv` in the same PR. |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
 

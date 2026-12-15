@@ -138,12 +138,12 @@ def test_team_names_follow_the_rules():
 
 
 def test_aliases_are_unambiguous():
-    """An alias belongs to one team, is never the team's own name, and the engine spelling differs from the key."""
+    """An alias belongs to one team and is never the team's own name; only an mshs team says engine: false."""
     teams = common.load_teams(REPO)
     seen = {}
     for name, t in teams.items():
         assert name not in t["aliases"], name
-        assert t["engine"] != name, name
+        assert t["engine"] or t["mshs"], f"{name}: engine: false only means something for an mshs team"
         for a in t["aliases"]:
             assert a not in seen, f"{a!r} is an alias of both {seen[a]!r} and {name!r}"
             seen[a] = name

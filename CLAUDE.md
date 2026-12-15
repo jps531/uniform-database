@@ -93,7 +93,8 @@ Uniform Database/
 │                             common.py, the helpers every script shares
 │   migration/                bringing artwork in: fix_dpi, nest_elements,
 │                             migrate_marks; recanvas, classify, offsize;
-│                             inventory, audit, rename_team, migrate_logos
+│                             inventory, audit, rename_team, migrate_logos,
+│                             engine_names
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
@@ -118,8 +119,10 @@ are the `logos` and `graphics` sections of `canvas_definitions.yaml`
 (`docs/reference.md`, "Logos and graphics").
 
 Team folder names are keys shared with the playoff engine: every one is
-listed in `configs/teams.yaml`, and `audit.py` fails one that isn't
-(`docs/reference.md`, "Team names", has the rules).
+listed in `configs/teams.yaml`, and `audit.py` fails one that isn't. A
+Mississippi high school is marked `mshs: true` and takes the engine's name
+exactly; `engine_names.py` checks that in CI (`docs/reference.md`, "Team
+names", has the rules).
 
 Sport sits ABOVE team because canvases are scoped per sport: one
 `football_jersey` serves every football program. Sport directory names are
@@ -234,6 +237,7 @@ migration/  fix_dpi.py check PATH                 always first; every file is 30
                                                   check inventory.tsv against the configs
             rename_team.py OLD NEW [OLD NEW …] [--apply]
                                                   rename Marks/ and Venues/ team folders
+            engine_names.py [--regions DIR]       mshs teams against the playoff engine's names
             migrate_logos.py plan [--src temp/Logos] [--out FILE]
             migrate_logos.py apply PLAN [--apply] staged logos to Marks/Logos via a reviewed plan
 golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.yaml

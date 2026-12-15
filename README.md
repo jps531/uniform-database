@@ -253,7 +253,10 @@ uv run scripts/migration/fix_dpi.py set Marks/Logos 300 --apply
 
 **Team names.** Every team folder must be listed in `configs/teams.yaml`
 ([docs/reference.md, "Team names"](docs/reference.md#team-names) has the
-rules). To rename one, add the old name to the team's `aliases`, then:
+rules). A Mississippi high school is marked `mshs: true` and must use the
+playoff engine's name; CI checks it with
+`uv run scripts/migration/engine_names.py`, which clones the engine's
+region files. To rename one, add the old name to the team's `aliases`, then:
 
 ```
 uv run scripts/migration/rename_team.py "OLD" "NEW"            # dry run
