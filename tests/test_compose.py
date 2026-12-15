@@ -1,6 +1,7 @@
 """Tests for scripts/pipeline/compose.py: candidate ranking, placement resolution, pasting, --json and --diff."""
 
 import json
+from pathlib import Path
 
 import common
 import compose
@@ -765,3 +766,76 @@ def test_slot_flags_are_the_slots_templates_place(project, monkeypatch):
         assert slot in out
     assert "--field" not in out
     assert "--court" not in out
+
+
+# ---------------------------------------------------------------- the season shell rule
+
+R = "Raleigh"  # an mshs team in the real registry
+
+
+def shells(project, team=R):
+    """A 2004 Maroon helmet front drawn in Classic and Speedflex only, for `team`."""
+    for i, s in enumerate(("Classic", "Speedflex")):
+        put(project, "helmet", "front", "2004 Maroon", f"2004 Maroon {s}", team=team, seed=i)
+
+
+def chosen(project, monkeypatch, *argv, team=R):
+    """The file compose picks for MINI's helmet/front, and the run's JSON result."""
+    res, _ = compose_json(project, monkeypatch, "--view", "mini", "--team", team, "--helmet", "2004 Maroon", *argv)
+    return Path(by_label(res)["helmet/front"]["file"]).name, res
+
+
+def test_season_picks_the_rule_shell(project, monkeypatch, capsys):
+    """A high school's season picks its rule's shell; without --season the default shell wins."""
+    mini(project, MINI)
+    shells(project)
+    assert chosen(project, monkeypatch)[0] == "2004 Maroon Speedflex.png"
+    name, res = chosen(project, monkeypatch, "--season", "2008")
+    assert name == "2004 Maroon Classic.png"
+    assert res["season"] == 2008 and res["shell_rule"] == "Classic"
+    assert "season=2008 (Classic)" in capsys.readouterr().out
+    assert chosen(project, monkeypatch, "--season", "2019")[0] == "2004 Maroon Speedflex.png"
+
+
+def test_season_falls_back_to_the_nearest_shell_earlier_on_a_tie(project, monkeypatch):
+    """2009–2018 is Speed; with only Classic and Speedflex, equally near, the earlier (Classic) wins."""
+    mini(project, MINI)
+    shells(project)
+    assert chosen(project, monkeypatch, "--season", "2009")[0] == "2004 Maroon Classic.png"
+    assert chosen(project, monkeypatch, "--season", "2018")[0] == "2004 Maroon Classic.png"
+
+
+def test_season_with_a_shell_asked_for(project, monkeypatch):
+    """--with naming a shell overrides the season rule."""
+    mini(project, MINI)
+    shells(project)
+    assert chosen(project, monkeypatch, "--season", "2008", "--with", "Speedflex")[0] == "2004 Maroon Speedflex.png"
+
+
+def test_season_for_a_team_with_no_rule(project, monkeypatch, capsys):
+    """A team that is not a high school has no rule: the default shell wins and the run says so."""
+    mini(project, MINI)
+    shells(project, team=MSU)
+    name, res = chosen(project, monkeypatch, "--season", "2008", team=MSU)
+    assert name == "2004 Maroon Speedflex.png" and res["shell_rule"] is None
+    assert "season=2008 (no shell rule)" in capsys.readouterr().out
+
+
+def test_season_with_no_shell_in_the_folder(project, monkeypatch):
+    """Files carrying no shell are ranked as before."""
+    mini(project, MINI)
+    put(project, "helmet", "front", "2004 Maroon", "2004 Maroon", team=R)
+    assert chosen(project, monkeypatch, "--season", "2008")[0] == "2004 Maroon.png"
+
+
+def test_shell_order_is_the_vocabulary_order():
+    """Shells oldest first, as modifiers_football.yaml declares them."""
+    assert compose.shell_order(REPO, "football") == [
+        "Leather",
+        "Plastic",
+        "Double Bar",
+        "Classic",
+        "Speed",
+        "Speedflex",
+    ]
+    assert compose.pick_shell(Path("/nonexistent"), "x", None, None, []) is None

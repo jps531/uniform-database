@@ -228,6 +228,24 @@ tokens:
   blank:           { label: Blank,           scope: variation, kind: modifier, teams: [Southern Miss] }
 
 
+# ======================================================================
+# shell_rules — which shell a helmet shows for a SEASON, by level.
+# ======================================================================
+# A design drawn in more than one shell shows the one its level's rule
+# names for the season (common.season_shell); a design without that shell
+# shows the nearest shell it has, in the order the shells are declared
+# above, the earlier on a tie (common.nearest_shell). Each step holds
+# through its `through` season; the last has none. A level is chosen by the
+# team registry: `mshs` teams are high_school. College levels come later;
+# a team with no level keeps the `default: true` shell. The playoff engine
+# (mshsfootball.com) applies the same rule.
+shell_rules:
+  high_school:
+    - { through: 2008, shell: Classic }
+    - { through: 2018, shell: Speed }
+    - { shell: Speedflex }
+
+
 colorways: [maroon, white, black, gray, dark gray, light gray, red, crimson,
             cardinal, garnet, navy, powder, blue, green, orange, purple,
             yellow, cream, beige, silver, gold, vegas gold, chrome, gunmetal,

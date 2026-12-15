@@ -161,3 +161,15 @@ def test_logos_and_graphics_name_real_canvases():
         re.compile(spec["names"])
     slugs = {common.sport_slug(p) for p in cfg["logos"]["programs"]} - {"athletics"}
     assert slugs <= set(cfg["assignments"]), slugs - set(cfg["assignments"])
+
+
+@pytest.mark.parametrize("sport", sports())
+def test_shell_rules_name_real_shells_in_order(sport):
+    """Every shell rule names the sport's own shells, with `through` seasons rising and only the last step open."""
+    order = compose.shell_order(REPO, sport)
+    for level, steps in common.load_shell_rules(REPO, sport).items():
+        assert steps, level
+        assert all(shell in order for _, shell in steps), (level, steps)
+        throughs = [t for t, _ in steps]
+        assert throughs[-1] is None and None not in throughs[:-1], (level, steps)
+        assert throughs[:-1] == sorted(throughs[:-1]) and len(set(throughs[:-1])) == len(throughs) - 1, (level, steps)

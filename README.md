@@ -124,6 +124,7 @@ These flags change the pick:
 | `--number 03` | the jersey number. It's a string: `03` and `3` are different files. |
 | `--with TOKEN` | require a patch, variation or form, e.g. `--with Grad`, `--with Classic`. Repeatable. |
 | `--player SURNAME` | pick between files sharing a number (baseball's `18 Girodo` and `18 Heck`) |
+| `--season YEAR` | football: a high school's helmet takes the shell its season calls for (Classic through 2008, Speed through 2018, then Speedflex), or the nearest one drawn. Without it, Speedflex. |
 | `--with2`, `--player2` | the same, for the second uniform in a combo |
 | `--element SLOT=NAME` | any slot without its own flag, e.g. `--element sock="2019 White"` |
 | `--helmet-left` | football: add the left-helmet inset, for helmets whose two sides differ |

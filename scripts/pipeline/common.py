@@ -204,6 +204,43 @@ def load_vocabulary(root: Path, name: str) -> Vocabulary:
     return Vocabulary(tokens, colorways)
 
 
+def load_shell_rules(root: Path, sport: str) -> dict:
+    """The `shell_rules` of configs/modifiers_{sport}.yaml: {level: [(through or None, shell label), …]}.
+
+    Read from the sport's own file only, not its `extends` chain. Empty when
+    the file or the section is missing. Exits on a step without a `shell`.
+    """
+    p = root / "configs" / f"modifiers_{sport}.yaml"
+    data = (load_yaml(p) or {}) if p.is_file() else {}
+    rules = {}
+    for level, steps in (data.get("shell_rules") or {}).items():
+        if any(not isinstance(s, dict) or not s.get("shell") for s in steps or []):
+            sys.exit(f"configs/modifiers_{sport}.yaml: every shell_rules.{level} step needs a `shell`.")
+        rules[level] = [(s.get("through"), s["shell"]) for s in steps]
+    return rules
+
+
+def season_shell(steps: list, season: int):
+    """The shell a level's rule names for `season`: the first step whose `through` is at or after it, else the open last step; None if no step covers it."""
+    for through, shell in steps:
+        if through is None or season <= through:
+            return shell
+    return None
+
+
+def nearest_shell(target: str, available, order: list):
+    """`target` if available, else the available shell nearest it in `order`, the earlier on a tie; None if none is available.
+
+    Shells not in `order` are never chosen. Ties go to the earlier shell
+    (Classic before Speedflex when the rule says Speed and both are one away).
+    """
+    have = [s for s in order if s in set(available)]
+    if not have or target not in order:
+        return None
+    i = order.index(target)
+    return min(have, key=lambda s: (abs(order.index(s) - i), order.index(s)))
+
+
 def token_name(entry: dict):
     """A token's string as it appears in filenames: its `token`, else its `label`; None if it has neither."""
     return entry.get("token") or entry.get("label")

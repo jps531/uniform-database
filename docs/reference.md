@@ -84,6 +84,13 @@ Token kinds, in `modifiers_{sport}.yaml`:
   the key or the label (`Powder` / "Powder Blue").
 - **`default: true`** on a form token makes it win unasked: Speedflex for
   football helmets, Modern for baseball hats.
+- **`shell_rules`** (football) say which shell a helmet shows for a
+  season, by level. High school (an `mshs` team in `teams.yaml`): Classic
+  through 2008, Speed 2009–2018, Speedflex from 2019. A design not drawn in
+  that shell shows the nearest shell it has, in the order the shells are
+  declared, the earlier on a tie. College levels will get their own
+  rules; until then, and whenever no season is given, the `default` shell
+  wins. The playoff engine applies the same rule.
 - **Vocabularies extend one another.** `modifiers_shared.yaml` holds tokens
   used by more than one sport — conference, postseason, commemorative and
   university marks. They're shared because they're institutional, not
@@ -302,11 +309,13 @@ minus everything that isn't design:
 `compose.py` takes one optional flag per slot (`--helmet`, `--jersey`,
 `--hat`…) plus a `2` form for combo views (`--jersey2`, `--number2`); the
 template decides which it needs. `--with TOKEN` requires a token,
-`--player SURNAME` picks between same-number files, `--json` writes a
-structured result.
+`--player SURNAME` picks between same-number files, `--season YEAR` applies
+the team's shell rule, `--json` writes a structured result.
 
 **Candidate ranking:** requested number → every `--with` token → requested
-player → FEWEST unrequested tokens → `default` form → filename. Ranking on
+player → FEWEST unrequested tokens → `default` form → filename. With
+`--season`, the rule's shell (or the nearest one the element has) counts as
+requested, unless `--with` names a shell. Ranking on
 number alone once picked `… Grad NCAA.png` over the plain file because a space
 sorts before a period.
 

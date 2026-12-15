@@ -296,3 +296,43 @@ def test_load_teams_missing(project):
     override_configs(project, {"teams.yaml": None})
     with pytest.raises(SystemExit, match="No configs/teams.yaml"):
         common.load_teams(project)
+
+
+def test_load_shell_rules(project):
+    """Each level's steps as (through, shell); none for a sport without the section or the file."""
+    assert common.load_shell_rules(project, "football")["high_school"] == [
+        (2008, "Classic"),
+        (2018, "Speed"),
+        (None, "Speedflex"),
+    ]
+    assert common.load_shell_rules(project, "baseball") == {}
+    assert common.load_shell_rules(project, "no_such_sport") == {}
+    override_configs(project, {"modifiers_football.yaml": {"shell_rules": {"high_school": [{"through": 2008}]}}})
+    with pytest.raises(SystemExit, match="needs a `shell`"):
+        common.load_shell_rules(project, "football")
+
+
+def test_season_shell():
+    """Each step holds through its season; the last is open; nothing covers a season past a closed last step."""
+    steps = [(2008, "Classic"), (2018, "Speed"), (None, "Speedflex")]
+    assert [common.season_shell(steps, y) for y in (1990, 2008, 2009, 2018, 2019, 2030)] == [
+        "Classic",
+        "Classic",
+        "Speed",
+        "Speed",
+        "Speedflex",
+        "Speedflex",
+    ]
+    assert common.season_shell([(2008, "Classic")], 2009) is None
+
+
+def test_nearest_shell():
+    """The target if there, else the nearest in order, the earlier on a tie; None with nothing usable."""
+    order = ["Leather", "Plastic", "Double Bar", "Classic", "Speed", "Speedflex"]
+    assert common.nearest_shell("Speed", {"Speed", "Classic"}, order) == "Speed"
+    assert common.nearest_shell("Speed", {"Classic", "Speedflex"}, order) == "Classic"
+    assert common.nearest_shell("Classic", {"Speedflex", "Plastic"}, order) == "Plastic"
+    assert common.nearest_shell("Speedflex", {"Classic"}, order) == "Classic"
+    assert common.nearest_shell("Speed", set(), order) is None
+    assert common.nearest_shell("Speed", {"Unknown"}, order) is None
+    assert common.nearest_shell("Unknown", {"Speed"}, order) is None

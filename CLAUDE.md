@@ -222,7 +222,7 @@ pipeline/   standardize.py survey PATH [--profile P] [--elements]
                        --{slot} ELEMENT … [--{slot}2 ELEMENT …]
                        [--element SLOT=NAME] [--number N] [--number2 N]
                        [--with TOKEN] [--with2 TOKEN] [--player S] [--player2 S]
-                       [--helmet-left] [--out out/composed.png] [--json PATH]
+                       [--season YEAR] [--helmet-left] [--out out/composed.png] [--json PATH]
                        [--diff COMPOSITE]
 migration/  fix_dpi.py check PATH                 always first; every file is 300 DPI
             fix_dpi.py set PATH DPI [--apply]     dry run until --apply
