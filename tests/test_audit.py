@@ -278,6 +278,34 @@ def test_naming(cfg, clean):
     assert ("naming", deep, "unexpected depth") in found and ("naming", flat, "unexpected depth") in found
 
 
+def test_form_in_element_folder(cfg, clean):
+    """A form token in an element folder is a naming error, in a Marks tree and a sport tree alike."""
+    shell = f"Marks/Football/{T}/Helmets Right/2004 Navy Speedflex/2004 Navy Speedflex.png"
+    jersey = f"Football/{T}/Jerseys Front/2020 Maroon Classic/2020 Maroon Classic.png"
+    rows = [
+        *clean,
+        png(cfg, shell, "football-helmet-right", "F", native=True),
+        png(cfg, jersey, "football-jersey-front", "D"),
+    ]
+    found = run(rows)
+    assert (
+        "naming",
+        shell,
+        "element folder '2004 Navy Speedflex' names the form 'Speedflex': it belongs in the file name",
+    ) in found
+    assert any(c == "naming" and p == jersey and "names the form 'Classic'" in d for c, p, d in found)
+    assert not [f for f in run(clean) if f[0] == "naming"]
+
+
+def test_form_in():
+    """Whole words only, longest form first."""
+    forms = {"Speed", "Speedflex", "Vest"}
+    assert audit.form_in("2004 Navy Speedflex", forms) == "Speedflex"
+    assert audit.form_in("2004 Navy Speed", forms) == "Speed"
+    assert audit.form_in("2004 Speedy Navy", forms) is None
+    assert audit.form_in("2020 Vestige", forms) is None
+
+
 def test_yearless_hats_and_flat_venues_pass(cfg, clean):
     """Marks hats need no year and baseball venues sit directly in their viewpoint folder; neither is a naming error."""
     assert not [f for f in run(clean) if f[0] == "naming"]
