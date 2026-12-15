@@ -177,7 +177,10 @@ under `graphics`.
 **Scope is structural.** Folder-level tokens are designs, file-level ones are
 patches or variations. No token appears at both levels within one sport's
 vocabulary (`tests/test_configs.py` checks it; Southern Miss's `Eagle` bumper
-became `EagleHead` because `Eagle` is also a design).
+became `EagleHead` because `Eagle` is also a design). The artwork is held
+to it too: `audit.py` fails an element folder that names a form (a shell,
+cut or style), so `2004 Navy Speedflex/` is `2004 Navy/`, with the shell
+only in the file name.
 
 **Era is a property of the element, never the year.** Derive it from content
 size. Two designs debuted a season early; 1947 Maroon looks leather-era by

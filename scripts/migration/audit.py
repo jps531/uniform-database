@@ -36,8 +36,10 @@ ERRORS (exit 1):
              anywhere else
   naming     unexpected depth; a viewpoint folder not named "{Slot}
              {Viewpoint}"; an element folder not starting with a 4-digit
-             year (Marks/Baseball hats excepted); a file whose name does not
-             start with its element folder's
+             year (Marks/Baseball hats excepted); an element folder naming a
+             form (a shell, cut or style: `Speedflex`, `Vest`), which belongs
+             in the file name; a file whose name does not start with its
+             element folder's
   numbering  within one (team, viewpoint, element, form, sequence letter),
              some files numbered and some not
   logos      a logo (Marks/Logos/{Team}/Logos {View}/{element}/{element}.png)
@@ -317,8 +319,20 @@ def check_png(row: dict, rel: Path, p: Place, cfg: dict, tol: int, out: list) ->
         )
 
 
-def check_naming(rel: Path, p: Place, cfg: dict, out: list) -> None:
-    """Depth, viewpoint folder, element folder year and file-name findings for one PNG under an artwork tree."""
+def form_in(element: str, forms: set):
+    """The first form token (longest first) that `element` names as a whole word, or None."""
+    for t in sorted(forms, key=lambda t: (-len(t), t)):
+        if re.search(rf"(?:^|\s){re.escape(t)}(?:\s|$)", element):
+            return t
+    return None
+
+
+def check_naming(rel: Path, p: Place, cfg: dict, out: list, forms: set = frozenset()) -> None:
+    """Depth, viewpoint folder, element folder year, form-in-folder and file-name findings for one PNG under an artwork tree.
+
+    `forms` is the sport's form tokens (compose.load_vocab): a form names a
+    file, never an element folder.
+    """
     path = rel.as_posix()
     rest = rel.parts[p.vi + 1 :]
     if p.slot and rel.parts[p.vi] != view_folder(cfg, p.slot, p.viewpoint):
@@ -333,6 +347,10 @@ def check_naming(rel: Path, p: Place, cfg: dict, out: list) -> None:
     else:
         out.append(Finding("naming", path, "unexpected depth"))
         return
+    if len(rest) == 2 and (form := form_in(element, forms)):
+        out.append(
+            Finding("naming", path, f"element folder {element!r} names the form {form!r}: it belongs in the file name")
+        )
     hats = p.tree == "Marks" and p.sport == "baseball" and p.slot == "hat"
     if not hats and not YEAR.match(element):
         out.append(Finding("naming", path, f"element {element!r} does not start with a 4-digit year"))
@@ -585,7 +603,7 @@ def audit(rows: list, root: Path, cfg: dict, teams: dict | None = None) -> list:
     assets = assets_root(root)
     tol = tolerance(cfg)
     teams = load_teams(root) if teams is None else teams
-    out, pngs, markers, folders = [], {}, set(), {}
+    out, pngs, markers, folders, forms = [], {}, set(), {}, {}
     for row in rows:
         path, kind = row["path"], row["kind"]
         rel = Path(path)
@@ -621,7 +639,9 @@ def audit(rows: list, root: Path, cfg: dict, teams: dict | None = None) -> list:
             check_graphic(row, rel, cfg, out)
         else:
             check_png(row, rel, p, cfg, tol, out)
-            check_naming(rel, p, cfg, out)
+            if p.sport and p.sport not in forms:
+                forms[p.sport] = load_vocab(root, p.sport)[1]
+            check_naming(rel, p, cfg, out, forms.get(p.sport, frozenset()))
             if p.slot:
                 pngs[path] = p
     check_teams(folders, teams, out)
