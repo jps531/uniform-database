@@ -38,7 +38,7 @@ the golden suite uses, so CI can run it.
 |---|---|
 | `assets/` | The artwork, not tracked: see below |
 | `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 48 view templates, slots and colorways, and each sport's token vocabulary |
-| `scripts/` | The Python asset pipeline, in three folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite) |
+| `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |
 | `tests/` | Unit tests for every script (pytest), on synthetic artwork |
 | `docs/` | [reference.md](docs/reference.md), the full pipeline reference: naming grammar, invariants, eras and canvases, composition, and the mistakes not to repeat. [golden_suite.md](docs/golden_suite.md), the golden suite and its CI |
@@ -264,6 +264,27 @@ uv run scripts/migration/rename_team.py "OLD" "NEW"            # dry run
 uv run scripts/migration/rename_team.py "OLD" "NEW" --apply    # move the folders
 uv run scripts/migration/inventory.py                          # and commit the inventory
 ```
+
+## Publish images
+
+`publish.py` uploads artwork to the image bucket (Cloudflare R2) and writes
+the export the playoff engine reads. For now it publishes the football
+helmet marks and logos of the Mississippi high schools. Run it on the Mac,
+after the inventory is regenerated, audited and committed: it refuses any
+file that differs from the inventory.
+
+```
+uv run scripts/publish/publish.py --store out/bucket            # dry run against a local stand-in
+uv run scripts/publish/publish.py --store out/bucket --apply    # write the stand-in, to look at
+uv run scripts/publish/publish.py                               # dry run against R2
+uv run scripts/publish/publish.py --apply                       # publish
+```
+
+Publishing to R2 needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
+`R2_SECRET_ACCESS_KEY` and `R2_BUCKET` in the environment. Keep the key in
+the keychain or an untracked file, never in the repository.
+[docs/reference.md, "Publishing"](docs/reference.md#publishing) has the
+key layout, sizes, the export and the 90-day sweep.
 
 ## Before you change artwork
 

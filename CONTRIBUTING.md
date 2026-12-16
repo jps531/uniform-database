@@ -170,6 +170,7 @@ command line.
 | A logo or graphic | Logos come in through `migrate_logos.py` (plan, review, apply), then `fix_dpi.py set … 300 --apply`. A new graphics set needs a canvas and an entry under `graphics` in `canvas_definitions.yaml`. Then the inventory, as for any artwork. |
 | A team folder (new team, or a rename) | `configs/teams.yaml`: the audit fails a team folder not listed there. Rename with `rename_team.py`, after adding the old name to the team's `aliases`. A Mississippi high school gets `mshs: true` (and `engine: false` if the playoff engine doesn't have it); `engine_names.py` checks those against the engine. docs/reference.md, "Team names", has the naming rules. |
 | Any file under `assets/` (added, removed, edited, renamed) | Run `scripts/migration/inventory.py` and commit `assets/inventory.tsv` in the same PR. |
+| The publish key layout, sizes or export fields | The playoff engine reads them: agree a change with it first, bump the export's `v1` path for anything that breaks a reader, and update docs/reference.md, "Publishing". |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
 
 ## Branches
