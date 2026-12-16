@@ -77,6 +77,7 @@ ARCHIVE = "archive/"
 EXPORT = "archive/export/v1/"
 STATE = "archive/state/unreferenced.json"
 SWEEP_DAYS = 90
+PROGRESS = 50  # a progress line every this many files uploaded, and after the last
 VERSION = 1
 # (file name, longest side or None for the original, WebP options or None for the PNG as drawn)
 SIZES = (
@@ -470,11 +471,13 @@ def publish(root: Path, store, inventory: Path, apply: bool, now: dt.datetime) -
     if not apply:
         print("DRY RUN: nothing written. Re-run with --apply.")
         return counts
-    for r in todo:
+    for i, r in enumerate(todo, 1):
         prefix = prefix_of(r["path"], r["sha256"])
         for name, data in renditions(files[r["path"]]).items():
             if prefix + name not in stored:
                 store.put(prefix + name, data, IMMUTABLE)
+        if i % PROGRESS == 0 or i == len(todo):
+            print(f"Uploaded {i} of {len(todo)} files.", flush=True)
     store.put(export_key, json.dumps(export, indent=1, ensure_ascii=False).encode(), SHORT)
     for k in delete:
         store.delete(k)

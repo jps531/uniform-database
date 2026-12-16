@@ -378,6 +378,17 @@ def test_publish_then_republish(site, tmp_path, cli):
     assert json.loads(store.get("archive/export/v1/football.json"))["helmet_designs"] == export["helmet_designs"]
 
 
+def test_progress_lines(site, tmp_path, cli, monkeypatch):
+    """--apply prints a progress line every PROGRESS files and after the last; a run with nothing to upload prints none."""
+    monkeypatch.setattr(publish, "PROGRESS", 3)
+    out = cli(site, tmp_path / "bucket", "--apply")
+    lines = [ln for ln in out.splitlines() if ln.startswith("Uploaded")]
+    assert lines == ["Uploaded 3 of 8 files.", "Uploaded 6 of 8 files.", "Uploaded 8 of 8 files."]
+    assert out.index("Uploaded 8 of 8") < out.index("Published.")
+    again = cli(site, tmp_path / "bucket", "--apply")
+    assert "Uploaded" not in again
+
+
 def test_redrawn_file_is_swept_after_90_days(site, tmp_path, cli, monkeypatch):
     """A redrawn file gets a new prefix; the old one waits 90 days, then goes."""
     bucket = tmp_path / "bucket"

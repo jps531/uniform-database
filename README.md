@@ -280,6 +280,10 @@ uv run scripts/publish/publish.py                               # dry run agains
 uv run scripts/publish/publish.py --apply                       # publish
 ```
 
+With `--apply` it prints a line every 50 files uploaded, and after the
+last, then `Published.` once the export is written. Stopped partway, it
+can simply be run again: files already in the bucket are skipped.
+
 Publishing to R2 needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
 `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` in the environment. Keep the key in
 the keychain or an untracked file, never in the repository.
