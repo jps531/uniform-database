@@ -408,7 +408,11 @@ source, then verify output by checking each file equals its canvas.
 ## Publishing
 
 `scripts/publish/publish.py` puts artwork in the image bucket (Cloudflare
-R2), one bucket shared with the playoff engine (mshsfootball.com). The
+R2), one bucket shared with the playoff engine (mshsfootball.com), served
+at `https://images.unisdatabase.com/{key}`. unisdatabase.com is the
+site's top-level domain and holds anything shared; team and league
+domains (HailStateUnis.com, ToTheTopUnis.com, mshsunis.com, msfbunis.com)
+will route to pages of the site. The
 `archive/` prefix is written only from here; the engine writes only under
 `engine/`. Each site has its own key.
 

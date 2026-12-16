@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Publish artwork to the image bucket (Cloudflare R2) and write the export both sites read.
+Publish artwork to the image bucket (Cloudflare R2, served at images.unisdatabase.com) and write the export both sites read.
 
     uv run scripts/publish/publish.py --store DIR            # dry run against a local stand-in bucket
     uv run scripts/publish/publish.py --store DIR --apply    # write to it
