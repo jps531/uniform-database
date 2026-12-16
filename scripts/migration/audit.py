@@ -39,7 +39,10 @@ ERRORS (exit 1):
              year (Marks/Baseball hats excepted); an element folder naming a
              form (a shell, cut or style: `Speedflex`, `Vest`), which belongs
              in the file name; a file whose name does not start with its
-             element folder's
+             element folder's; outside jerseys (where a player's surname may
+             end the name), a word after the element that is not a token of
+             the sport's vocabulary, a number or a sequence letter
+             (`Speedlfex`)
   numbering  within one (team, viewpoint, element, form, sequence letter),
              some files numbered and some not
   logos      a logo (Marks/Logos/{Team}/Logos {View}/{element}/{element}.png)
@@ -327,12 +330,20 @@ def form_in(element: str, forms: set):
     return None
 
 
-def check_naming(rel: Path, p: Place, cfg: dict, out: list, forms: set = frozenset()) -> None:
-    """Depth, viewpoint folder, element folder year, form-in-folder and file-name findings for one PNG under an artwork tree.
+def unknown_words(stem: str, element: str, tokens: list) -> list:
+    """Words of a file name after its element that are not a vocabulary token, a number or a sequence letter."""
+    return [w for w in split_tail(stem, element, tokens)[2] if not SEQUENCE.fullmatch(w)]
 
-    `forms` is the sport's form tokens (compose.load_vocab): a form names a
-    file, never an element folder.
+
+def check_naming(rel: Path, p: Place, cfg: dict, out: list, vocab: tuple = ((), frozenset(), frozenset())) -> None:
+    """Depth, viewpoint folder, element folder year, form-in-folder, file-name and unknown-word findings for one PNG.
+
+    `vocab` is the sport's (tokens, forms, defaults) from compose.load_vocab:
+    a form names a file, never an element folder; and outside jerseys, whose
+    files may end in a player's surname, every word of a file name after its
+    element is a token, a number or a sequence letter.
     """
+    tokens, forms = vocab[0], vocab[1]
     path = rel.as_posix()
     rest = rel.parts[p.vi + 1 :]
     if p.slot and rel.parts[p.vi] != view_folder(cfg, p.slot, p.viewpoint):
@@ -342,6 +353,14 @@ def check_naming(rel: Path, p: Place, cfg: dict, out: list, forms: set = frozens
         stem = Path(rest[1]).stem
         if stem != element and not stem.startswith(element + " "):
             out.append(Finding("naming", path, f"file name does not start with its element folder {element!r}"))
+        elif p.slot and p.slot != "jersey" and (words := unknown_words(stem, element, tokens)):
+            out.append(
+                Finding(
+                    "naming",
+                    path,
+                    f"{' '.join(words)!r} is not a token, number or sequence letter: a misspelling, or a token to add",
+                )
+            )
     elif len(rest) == 1 and p.tree == "Venues":
         element = Path(rest[0]).stem
     else:
@@ -639,9 +658,14 @@ def audit(rows: list, root: Path, cfg: dict, teams: dict | None = None) -> list:
             check_graphic(row, rel, cfg, out)
         else:
             check_png(row, rel, p, cfg, tol, out)
-            if p.sport and p.sport not in forms:
-                forms[p.sport] = load_vocab(root, p.sport)[1]
-            check_naming(rel, p, cfg, out, forms.get(p.sport, frozenset()))
+            # Courts have their own vocabulary (modifiers_courts.yaml); everything else its sport's.
+            name = "courts" if p.slot == "court" else p.sport
+            if name and name not in forms:
+                forms[name] = load_vocab(root, name)
+            if name:
+                check_naming(rel, p, cfg, out, forms[name])
+            else:
+                check_naming(rel, p, cfg, out)
             if p.slot:
                 pngs[path] = p
     check_teams(folders, teams, out)

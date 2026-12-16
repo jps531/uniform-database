@@ -191,7 +191,12 @@ vocabulary (`tests/test_configs.py` checks it; Southern Miss's `Eagle` bumper
 became `EagleHead` because `Eagle` is also a design). The artwork is held
 to it too: `audit.py` fails an element folder that names a form (a shell,
 cut or style), so `2004 Navy Speedflex/` is `2004 Navy/`, with the shell
-only in the file name.
+only in the file name. It also fails a word in a file name, after the
+element, that is not a token of the sport's vocabulary (courts: of
+`modifiers_courts.yaml`), a number or a sequence letter, which catches
+misspellings like `Speedlfex`. Jerseys are excepted, since their file names
+may end in a player's surname (`2025 Black 1 Jones`), so a misspelled token
+on a jersey still reads as a surname.
 
 **Era is a property of the element, never the year.** Derive it from content
 size. Two designs debuted a season early; 1947 Maroon looks leather-era by
