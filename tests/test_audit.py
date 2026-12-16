@@ -297,6 +297,33 @@ def test_form_in_element_folder(cfg, clean):
     assert not [f for f in run(clean) if f[0] == "naming"]
 
 
+def test_unknown_word_in_a_file_name(cfg, clean):
+    """A misspelled shell is a naming error; sequence letters, numbers and a jersey's surname are not."""
+    typo = f"Marks/Football/{T}/Helmets Right/2022 Gray/2022 Gray Speedlfex.png"
+    seq = f"Marks/Football/{T}/Helmets Right/2022 Gray/2022 Gray Speedflex A 12.png"
+    surname = f"Football/{T}/Jerseys Front/2020 Maroon/2020 Maroon 1 Jones.png"
+    rows = [
+        *clean,
+        png(cfg, typo, "football-helmet-right", "F", native=True),
+        png(cfg, seq, "football-helmet-right", "F", native=True),
+        png(cfg, surname, "football-jersey-front", "D"),
+    ]
+    found = run(rows)
+    assert (
+        "naming",
+        typo,
+        "'Speedlfex' is not a token, number or sequence letter: a misspelling, or a token to add",
+    ) in found
+    assert not [f for f in found if f[0] == "naming" and f[1] in (seq, surname)]
+
+
+def test_unknown_words():
+    """Tokens, the number and single capitals are known; anything else is returned in order."""
+    tokens = ["Speedflex", "Speed", "NCAA"]
+    assert audit.unknown_words("2022 Gray Speedflex A 12 NCAA", "2022 Gray", tokens) == []
+    assert audit.unknown_words("2022 Gray Speedlfex Grad", "2022 Gray", tokens) == ["Speedlfex", "Grad"]
+
+
 def test_form_in():
     """Whole words only, longest form first."""
     forms = {"Speed", "Speedflex", "Vest"}
