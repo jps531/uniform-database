@@ -96,6 +96,8 @@ Uniform Database/
 │                             inventory, audit, rename_team, migrate_logos,
 │                             engine_names
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
+│   publish/                  publish: artwork to the R2 image bucket, and
+│                             the export the playoff engine reads
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
@@ -244,6 +246,9 @@ golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.ya
             golden_run.py [--sport S] [--only ID] [--strict]
             golden_fixture.py [--apply]           sync golden/fixture/ from the last full run
             golden_ci.py [--keep]                 what CI runs: the suite on the fixture
+publish/    publish.py [--store DIR] [--inventory FILE] [--apply]
+                                                  artwork to R2 (or a local stand-in), and
+                                                  archive/export/v1/football.json
 ```
 
 `--sport`, `--only`, `--with`, `--with2` and `--element` repeat.
@@ -258,8 +263,15 @@ first listed, `post_scale` for standardized files), content measurement
 (EXIF applied; a fully transparent file is None), the PNG walker (hidden judged below its root), `DPI` and
 `MARKER`. Use them; never write a local copy. Scripts outside `pipeline/`
 import it, and `standardize`/`compose`, by adding the sibling folder to
-`sys.path`. Tests get all three folders via `pythonpath` in
+`sys.path`. Tests get every folder via `pythonpath` in
 `pyproject.toml`.
+
+**Publishing** (`docs/reference.md`, "Publishing"): `publish.py` uploads
+only files whose sha256 matches the committed inventory, so regenerate,
+audit and commit the inventory first. Keys mirror artwork paths, slugged,
+plus a hash, so a key never changes content. It runs on the Mac (the art is
+only there), dry-runs until `--apply`, and takes R2 credentials from the
+environment, never from a tracked file.
 
 `nest_elements`, `recanvas`, `derive_crops`, `migrate_marks`,
 `migrate_logos apply`, `golden_fixture` and `fix_dpi set` dry-run until `--apply` and copy rather

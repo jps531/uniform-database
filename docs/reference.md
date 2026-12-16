@@ -20,6 +20,7 @@ Contents:
   - [Icons](#icons)
   - [Never re-pad standardized output](#never-re-pad-standardized-output)
   - [Tried and reversed — don't re-derive](#tried-and-reversed--dont-re-derive)
+  - [Publishing](#publishing)
   - [Gotchas](#gotchas)
   - [Known gaps](#known-gaps)
 
@@ -403,6 +404,41 @@ source, then verify output by checking each file equals its canvas.
 - **Generic fallback artwork.** See Invariants. The one-off
   `expand_generics.py` that replaced it was applied and then deleted; it's in
   git history if ever needed.
+
+## Publishing
+
+`scripts/publish/publish.py` puts artwork in the image bucket (Cloudflare
+R2), one bucket shared with the playoff engine (mshsfootball.com). The
+`archive/` prefix is written only from here; the engine writes only under
+`engine/`. Each site has its own key.
+
+- **What, for now:** `Marks/Football/{Team}/Helmets Left|Right` and
+  `Marks/Logos/{Team}` of every `mshs` team. The rest of the archive follows
+  once the schema exists.
+- **Only audited artwork.** The committed inventory picks the files, and a
+  file whose sha256 differs from its row (the first 16 hex), or is missing,
+  stops the run before anything is written.
+- **Keys mirror artwork paths.** Every segment slugged (lowercase;
+  apostrophes, periods and anything but letters, digits and spaces
+  dropped; spaces to underscores), `.png` dropped, then the first 8 hex of
+  the sha256 and the size:
+  `archive/marks/football/raleigh/helmets_left/2004_maroon/2004_maroon_speed/{hash}/512.webp`.
+  `St. Andrew's` is `st_andrews`, `Texas A&M` `texas_am`, `Co-Lin` `colin`;
+  two paths slugging alike stop the run.
+- **Sizes:** `original.png` as drawn; `512.webp` lossless (the engine draws
+  share images from it); `320`, `192`, `160` and `96` `.webp` lossy at
+  quality 90. Each number is the longest side; nothing is enlarged.
+  Images are cached as immutable: a redrawn file gets a new hash, so a new
+  key.
+- **The export,** `archive/export/v1/football.json`, cached for five
+  minutes: `teams`; `helmet_designs`, each with year, colorway, finish,
+  sequence and modifier parsed from its element name and a `shells` list
+  of `{shell, number, left, right}`; and `logos`, one per treatment, with
+  program and role as codes. Each file is `{prefix, file, hash}`. An entry
+  keeps its `updated_at` until it changes. Consumers never parse a key.
+- **The sweep:** an image no export in `archive/export/v1/` points to is
+  deleted 90 days after it was first found unreferenced;
+  `archive/state/unreferenced.json` records when.
 
 ## Gotchas
 

@@ -7,6 +7,7 @@ dependencies = [
     "pillow>=10",
     "pyyaml>=6.0",
     "numpy>=1.24",  # only compose.py --diff
+    "boto3>=1.45.1",
 ]
 
 [dependency-groups]
@@ -24,7 +25,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["scripts/pipeline", "scripts/migration", "scripts/golden", "tests"]
+pythonpath = ["scripts/pipeline", "scripts/migration", "scripts/golden", "scripts/publish", "tests"]
 # Coverage runs only when asked for with --cov (CI and the documented full
 # run: `uv run pytest -n auto --cov`), so a one-file run never overwrites
 # coverage.json with partial data; the reports below apply when it does run.
