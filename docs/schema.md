@@ -35,7 +35,8 @@ loaded from them and never edited by hand where they already say something:
   to one.
 - `seasons` and `season_coaches`: a program's season. `year_start` is the
   year it began (2019 for 2019-20), and `label` is how it is shown. Coaches
-  are a separate table, in order, so a season can have two.
+  are a separate table, in order, so a season can have two. A season holds
+  no record: wins and losses are always derived from its games.
 
 **Artwork.**
 - `elements`: one element FOLDER (`2004 Maroon`) in a program and slot,
@@ -48,7 +49,9 @@ loaded from them and never edited by hand where they already say something:
   `uniform` for the sport tree and `mark` for native-scale `Marks/`, since
   a helmet has a file in each. Numbers are text and stay text.
 - `element_file_tokens`: the patches and variations a file names.
-- `tokens`: the vocabulary, one row per sport per token.
+- `tokens`: the vocabulary, one row per sport per token. A patch or
+  variation has an `operation`: `adds`, or `removes` where the vocabulary
+  says `operation: removes` (`Empty Shoulders`).
 - `logos`: `Marks/Logos`, which are not uniform elements but are published
   beside helmets.
 
@@ -84,17 +87,21 @@ loaded from them and never edited by hand where they already say something:
   event and round.
 - **Results are not stored.** They come from the two scores. Legacy `CNLD`
   and `SUSP` become the status `cancelled` and `suspended`.
+- **Season records are never stored.** Wins and losses, overall and in
+  conference, are always derived from the games. The old database's stored
+  records are not imported; the import compares them with the derived ones
+  and lists every season where they differ, so missing games can be found.
+  Many old seasons record only some games, often just the postseason (1936
+  football is stored as 7-3, with only its Orange Bowl among the games), so
+  a derived record is complete only once the season's full schedule is in.
+  A game can be entered without uniform data for that.
 - **Conference is per season,** not per team, because teams change
   conferences.
 
 ## Open questions
 
-- **Patch operation.** Most patches and variations add something, but some
-  take something away (`Empty Shoulders`). `tokens.operation` holds
-  `adds` or `removes`; which tokens are which still needs deciding.
-- **Season records.** The old database stores wins and losses alongside
-  the games. Keep them as entered, or compute them from the games? Old
-  seasons may be missing games, so for now they are stored.
+- **Which other tokens remove something.** `Empty Shoulders` is the one
+  marked so far.
 
 ## Checked
 

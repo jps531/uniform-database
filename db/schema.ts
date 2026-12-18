@@ -59,9 +59,10 @@ export const tokenScope = pgEnum("token_scope", ["design", "patch", "variation"]
 export const tokenKind = pgEnum("token_kind", ["modifier", "finish", "sequence", "shell", "cut", "style"]);
 
 /**
- * What a patch or variation does to its design. OPEN QUESTION carried from
- * the design work: most add something (a bowl patch); some take something
- * away (`Empty Shoulders`). Decide before the importer sets it.
+ * What a patch or variation does to its design: most add something (a bowl
+ * patch); some take something away (`Empty Shoulders`: the 2015 jerseys
+ * before shoulder numbers were sewn on). Set by `operation: removes` in the
+ * vocabulary, `adds` otherwise; null for designs, finishes, sequences and forms.
  */
 export const tokenOperation = pgEnum("token_operation", ["adds", "removes"]);
 
@@ -136,7 +137,8 @@ export const programs = pgTable(
 
 /**
  * One season of a program. `yearStart` is the calendar year it began
- * (2019 for basketball's 2019-20); `label` is how it is shown.
+ * (2019 for basketball's 2019-20); `label` is how it is shown. A season's
+ * record is never stored: it is always derived from its games.
  */
 export const seasons = pgTable(
   "seasons",
@@ -149,11 +151,6 @@ export const seasons = pgTable(
     label: text().notNull(),
     /** The conference that season (SEC, C-USA, a high school region). */
     conference: text(),
-    wins: smallint(),
-    losses: smallint(),
-    ties: smallint(),
-    conferenceWins: smallint(),
-    conferenceLosses: smallint(),
   },
   (t) => [unique().on(t.programId, t.yearStart)],
 );
@@ -196,7 +193,13 @@ export const tokens = pgTable(
     /** A form that wins unasked (Speedflex, Modern). */
     isDefault: boolean().notNull().default(false),
   },
-  (t) => [unique().on(t.sport, t.token)],
+  (t) => [
+    unique().on(t.sport, t.token),
+    check(
+      "operation_on_patches_and_variations",
+      sql`(${t.scope} IN ('patch', 'variation')) = (${t.operation} IS NOT NULL)`,
+    ),
+  ],
 );
 
 /**

@@ -150,11 +150,6 @@ CREATE TABLE "seasons" (
 	"year_start" smallint NOT NULL,
 	"label" text NOT NULL,
 	"conference" text,
-	"wins" smallint,
-	"losses" smallint,
-	"ties" smallint,
-	"conference_wins" smallint,
-	"conference_losses" smallint,
 	CONSTRAINT "seasons_programId_yearStart_unique" UNIQUE("program_id","year_start")
 );
 --> statement-breakpoint
@@ -194,7 +189,8 @@ CREATE TABLE "tokens" (
 	"operation" "token_operation",
 	"theme" text,
 	"is_default" boolean DEFAULT false NOT NULL,
-	CONSTRAINT "tokens_sport_token_unique" UNIQUE("sport","token")
+	CONSTRAINT "tokens_sport_token_unique" UNIQUE("sport","token"),
+	CONSTRAINT "operation_on_patches_and_variations" CHECK (("tokens"."scope" IN ('patch', 'variation')) = ("tokens"."operation" IS NOT NULL))
 );
 --> statement-breakpoint
 ALTER TABLE "appearances" ADD CONSTRAINT "appearances_game_id_games_id_fk" FOREIGN KEY ("game_id") REFERENCES "public"."games"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint

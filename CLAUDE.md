@@ -28,8 +28,9 @@ sports without structural change.
 **Next, in order:**
 
 1. **Postgres schema** (Drizzle), in draft: `db/schema.ts`, explained in
-   `docs/schema.md`. Open questions there: patch operations, including
-   SUBTRACTIVE variants (`tokens.operation`), and stored season records.
+   `docs/schema.md`. Patch operations are settled: a SUBTRACTIVE variant
+   says `operation: removes` in its vocabulary (`Empty Shoulders`). Season
+   records are never stored, always derived from games.
 2. **Import the MySQL dump.** Its game-by-game appearances are the "worn
    together" data the golden planner currently guesses at from filenames.
    Once imported, `golden/pairings.yaml` should go away and the suite should

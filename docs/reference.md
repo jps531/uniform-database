@@ -85,6 +85,11 @@ Token kinds, in `modifiers_{sport}.yaml`:
   the key or the label (`Powder` / "Powder Blue").
 - **`default: true`** on a form token makes it win unasked: Speedflex for
   football helmets, Modern for baseball hats.
+- **`operation: removes`** on a patch or variation marks it SUBTRACTIVE:
+  it takes something away from the design rather than adding it.
+  `Empty Shoulders` is the 2015 Mississippi State jerseys before shoulder
+  numbers were sewn on. Left out, a patch or variation adds. Only patches
+  and variations take it (`tests/test_configs.py` checks).
 - **`shell_rules`** (football) say which shell a helmet shows for a
   season, by level. High school (an `mshs` team in `teams.yaml`): Classic
   through 2008, Speed 2009–2018, Speedflex from 2019. A design not drawn in

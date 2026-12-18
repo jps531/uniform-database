@@ -21,6 +21,10 @@
 # `kind` — which FIELD the token populates:
 #     modifier · finish · shell · sequence
 #
+# `operation` — on a patch or variation only: `removes` when it takes
+#   something away from the design (Empty Shoulders), else left out, meaning
+#   `adds`. The database's `tokens.operation` (docs/schema.md).
+#
 # PARSE ORDER MATTERS. Match this vocabulary by LONGEST MATCH *before*
 # stripping shell, sequence letter or number. Two designs end in a single
 # capital — `Flying M` and `M over S` — and a naive sequence-letter strip
@@ -207,8 +211,11 @@ tokens:
     label: Empty Shoulders
     scope: variation
     kind: modifier
+    operation: removes
     teams: [Mississippi State]
-    note: Shoulder numbers not sewn on.
+    note: >-
+      Shoulder numbers not sewn on: 2015, the first three games. They were
+      added for the fourth game and kept for the rest of that design.
   noname:
     token: NoName
     label: No Name

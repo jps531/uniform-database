@@ -1,5 +1,5 @@
 {
-  "id": "fe1ed058-4ca6-45dd-bd85-a96af8acc983",
+  "id": "50e36981-05eb-470c-9569-22a3caf51108",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -1310,36 +1310,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
-        },
-        "wins": {
-          "name": "wins",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "losses": {
-          "name": "losses",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ties": {
-          "name": "ties",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "conference_wins": {
-          "name": "conference_wins",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "conference_losses": {
-          "name": "conference_losses",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {},
@@ -1667,7 +1637,12 @@
         }
       },
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "operation_on_patches_and_variations": {
+          "name": "operation_on_patches_and_variations",
+          "value": "(\"tokens\".\"scope\" IN ('patch', 'variation')) = (\"tokens\".\"operation\" IS NOT NULL)"
+        }
+      },
       "isRLSEnabled": false
     }
   },
