@@ -145,7 +145,9 @@ To rename: add the old name to the team's `aliases`, then run
 `scripts/migration/rename_team.py OLD NEW` (dry run first). It moves every
 `Marks/{Sport}/{OLD}` and `Venues/{Sport}/{OLD}`, merging into an existing
 folder file by file. It refuses a team with uniform data: that rename also
-touches the golden suite, so do it by hand. `tests/test_configs.py` checks
+touches the golden suite, so do it by hand. The database loaders
+(`scripts/database/`) then rename the team's row in place, keeping its
+games and elements, because the old name is its alias. `tests/test_configs.py` checks
 the registry itself: unique names, the `St.` rule, unambiguous aliases.
 
 ## Logos and graphics

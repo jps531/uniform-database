@@ -5,10 +5,11 @@ migrations are generated into `db/migrations/`. This page explains the
 tables and the decisions behind them; the schema file has a comment on
 every table and on the columns that need one.
 
-**Status:** the first import writes to it: Raleigh's and Taylorsville's
-football games (`scripts/database/hs_games.py`, below). The other legacy
-programs and the loaders from the configs and inventory come next, in
-their own PRs.
+**Status:** two loaders write to it: every element and artwork file from
+the inventory (`scripts/database/elements.py`), and Raleigh's and
+Taylorsville's football games (`scripts/database/hs_games.py`), both
+below. The legacy uniform rows, the other legacy programs and logos come
+next, in their own PRs.
 
 ## Where the data comes from
 
@@ -21,7 +22,8 @@ say something:
 | `sports` | the sport directories (`canvas_definitions.yaml`) |
 | `teams`, `team_aliases` | `configs/teams.yaml` |
 | `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
-| `elements`, `element_files`, `element_file_tokens`, `logos` | `assets/inventory.tsv` |
+| `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
+| `logos` | `assets/inventory.tsv`, in a later loader |
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
 | `conferences`, `conference_memberships` | a conference history, source still to be chosen |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
@@ -183,6 +185,23 @@ server needs a swap file. If it still doesn't fit, the site moves to its
 own Lightsail server and connects to the database there.
 
 ## Imports
+
+**Elements and their files** (`scripts/database/elements.py`), from the
+committed inventory, so it runs anywhere a checkout does. Every PNG in a
+sport tree or a `Marks/` helmet or hat tree: its element folder becomes an
+`elements` row of the team's program, the file an `element_files` row, and
+the patches and variations it names `element_file_tokens` rows, in name
+order. Each sport's vocabulary becomes its `tokens`. The folder name gives
+the first year, the colorway (stored as its `slots_global.yaml` key:
+`Dark Gray` is `dark_gray`), a finish, a final sequence letter, and the
+rest as the design, as written. The file name gives the form, sequence
+letters (any single capital, as `audit.py` has it), a number kept as text,
+patches and variations, and, on a jersey, a surname. A name that doesn't
+parse stops the load; CI runs `elements.py check` on every pull request.
+A file gone from the inventory is deleted, and an element left with no
+files, unless something points at it: then the load stops and says so.
+It loads 2,352 elements and 8,295 files, in one transaction, dry-run
+until `--apply`, and can run again.
 
 **Raleigh and Taylorsville football** (`scripts/database/hs_games.py`,
 configured by `configs/imports/hs_football.yaml`). Every season the old

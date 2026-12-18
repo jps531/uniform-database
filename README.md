@@ -39,7 +39,7 @@ the golden suite uses, so CI can run it.
 | `assets/` | The artwork, not tracked: see below |
 | `db/` | The Postgres schema (Drizzle) and its migrations: [docs/schema.md](docs/schema.md) |
 | `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 48 view templates, slots and colorways, and each sport's token vocabulary |
-| `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket), `database/` (importing games into Postgres) |
+| `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket), `database/` (loading elements and importing games into Postgres) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |
 | `tests/` | Unit tests for every script (pytest), on synthetic artwork |
 | `docs/` | [reference.md](docs/reference.md), the full pipeline reference: naming grammar, invariants, eras and canvases, composition, and the mistakes not to repeat. [golden_suite.md](docs/golden_suite.md), the golden suite and its CI |
@@ -290,6 +290,19 @@ Publishing to R2 needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
 the keychain or an untracked file, never in the repository.
 [docs/reference.md, "Publishing"](docs/reference.md#publishing) has the
 key layout, sizes, the export and the 90-day sweep.
+
+## Load elements
+
+`elements.py` loads every element and artwork file in the committed
+inventory into Postgres, with each sport's tokens. It reads only
+`assets/inventory.tsv`, so it runs anywhere; regenerate and commit the
+inventory first after an artwork change.
+
+```
+uv run scripts/database/elements.py check            # parse every name; writes nothing
+uv run scripts/database/elements.py load             # dry run against DATABASE_URL
+uv run scripts/database/elements.py load --apply     # write
+```
 
 ## Import games
 
