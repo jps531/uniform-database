@@ -42,7 +42,7 @@ ERRORS (exit 1):
              element folder's; outside jerseys (where a player's surname may
              end the name), a word after the element that is not a token of
              the sport's vocabulary, a number or a sequence letter
-             (`Speedlfex`)
+             (`Speedlfex`); two sequence letters side by side (`C D`)
   numbering  within one (team, viewpoint, element, form, sequence letter),
              some files numbered and some not
   logos      a logo (Marks/Logos/{Team}/Logos {View}/{element}/{element}.png)
@@ -335,6 +335,23 @@ def unknown_words(stem: str, element: str, tokens: list) -> list:
     return [w for w in split_tail(stem, element, tokens)[2] if not SEQUENCE.fullmatch(w)]
 
 
+def adjacent_letters(stem: str, element: str, tokens: list) -> list:
+    """Pairs of sequence letters side by side in a file name after its element (`C D`), with its tokens set aside first.
+
+    A name takes one letter in a place: one after its form or number, and
+    one after a patch for a variant of it (`34 A NCAA B` is fine). Two in a
+    row is a typo. Tokens are blanked out first, so a patch with a capital
+    in it (`Beef O Bradys Bowl`) is never read as letters.
+    """
+    tail = " " + stem[len(element) :] + " "
+    for t in tokens:
+        tail = re.sub(rf"(?<=\s){re.escape(t)}(?=\s)", "·", tail)
+    words = tail.split()
+    return [
+        f"{a} {b}" for a, b in zip(words, words[1:], strict=False) if SEQUENCE.fullmatch(a) and SEQUENCE.fullmatch(b)
+    ]
+
+
 def check_naming(rel: Path, p: Place, cfg: dict, out: list, vocab: tuple = ((), frozenset(), frozenset())) -> None:
     """Depth, viewpoint folder, element folder year, form-in-folder, file-name and unknown-word findings for one PNG.
 
@@ -353,6 +370,12 @@ def check_naming(rel: Path, p: Place, cfg: dict, out: list, vocab: tuple = ((), 
         stem = Path(rest[1]).stem
         if stem != element and not stem.startswith(element + " "):
             out.append(Finding("naming", path, f"file name does not start with its element folder {element!r}"))
+        elif pairs := adjacent_letters(stem, element, tokens):
+            out.append(
+                Finding(
+                    "naming", path, f"{pairs[0]!r}: two sequence letters in a row, where a name takes one (a typo?)"
+                )
+            )
         elif p.slot and p.slot != "jersey" and (words := unknown_words(stem, element, tokens)):
             out.append(
                 Finding(
