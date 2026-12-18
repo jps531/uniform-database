@@ -1,0 +1,88 @@
+# The Raleigh and Taylorsville football import: what scripts/database/hs_games.py
+# loads, and how each difference between the two sources was settled.
+#
+# SOURCES. AHSFHS (ahsfhs.org) is the source for every game through `through`,
+# for every season the legacy database (hailstateunisdatabase.com) has
+# uniforms for. The legacy database's own games are matched to AHSFHS's;
+# where the two disagree, a decision below says which to keep. From 2025 on
+# the playoff engine is the source, and a later import loads it.
+#
+# A difference with no decision stops the import, and so does a decision
+# that matches no difference: when either source changes, the import says
+# so rather than guess. Run `hs_games.py check --dump DIR` to list them.
+#
+# Opponent names are configs/teams.yaml names (an alias is accepted): the
+# playoff engine's name first, AHSFHS's where the engine has none.
+
+sport: football
+through: 2024
+
+programs:
+  - team: Raleigh
+    schema: raleightabledata
+  - team: Taylorsville
+    schema: taylorsvilletabledata
+
+# One per difference. `date` is the legacy database's date for the game;
+# `field` is score, date, side or missing (a legacy game AHSFHS doesn't
+# have); `keep` is legacy or ahsfhs. A game between Raleigh and Taylorsville
+# needs one decision, named from either side.
+decisions:
+  - { team: Raleigh, date: 2011-08-19, opponent: Puckett, field: score, keep: ahsfhs }
+  - { team: Raleigh, date: 2012-09-14, opponent: Mize, field: score, keep: ahsfhs }
+  - { team: Raleigh, date: 2013-10-18, opponent: Forest, field: score, keep: ahsfhs }
+  - { team: Raleigh, date: 2014-11-07, opponent: Hazlehurst, field: score, keep: ahsfhs }
+  - { team: Raleigh, date: 2016-08-26, opponent: Newton, field: score, keep: ahsfhs }
+  - { team: Raleigh, date: 2017-10-20, opponent: "St. Andrew's", field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2011-10-07, opponent: Mize, field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2011-10-21, opponent: Enterprise Clarke, field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2011-10-28, opponent: Bay Springs, field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2012-10-26, opponent: Bay Springs, field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2012-11-09, opponent: Lumberton, field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2015-09-04, opponent: Madison-Ridgeland Academy, field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2019-10-18, opponent: Enterprise Clarke, field: score, keep: ahsfhs }
+  - { team: Taylorsville, date: 2020-11-06, opponent: Enterprise Lincoln, field: score, keep: legacy }
+
+  - { team: Raleigh, date: 1995-12-02, opponent: Amory, field: date, keep: legacy }
+  - { team: Raleigh, date: 2014-09-22, opponent: Poplarville, field: date, keep: ahsfhs }
+  - { team: Raleigh, date: 2016-09-08, opponent: Taylorsville, field: date, keep: legacy }
+  - { team: Taylorsville, date: 2016-10-06, opponent: Mize, field: date, keep: legacy }
+  - { team: Raleigh, date: 2017-10-26, opponent: Velma Jackson, field: date, keep: legacy }
+  - { team: Taylorsville, date: 2017-09-28, opponent: Bay Springs, field: date, keep: legacy }
+  - { team: Taylorsville, date: 2019-09-05, opponent: Jefferson Davis County, field: date, keep: legacy }
+  # AHSFHS gives this title game the semifinal's date, Nov. 24.
+  - { team: Taylorsville, date: 2017-12-01, opponent: Winona, field: date, keep: legacy }
+  - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: date, keep: legacy }
+  - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: score, keep: legacy }
+
+  # Neutral in the legacy database, home on AHSFHS: played at Wayne County
+  # (below). AHSFHS's home team stays the designated home team.
+  - { team: Raleigh, date: 2022-08-26, opponent: Bay Springs, field: side, keep: legacy }
+  - { team: Taylorsville, date: 2022-08-26, opponent: Magee, field: side, keep: legacy }
+  - { team: Taylorsville, date: 2016-08-18, opponent: Bay Springs, field: side, keep: legacy }
+
+# Venues a `games` entry names, with the playoff engine's details where it
+# has the venue (`engine_location` is its locations.id). A venue named for a
+# team, like Wayne County, is that team's home ground and needs no entry.
+venues:
+  Mississippi Veterans Memorial Stadium:
+    city: Jackson
+    state: MS
+    latitude: 32.329567
+    longitude: -90.17987
+    home_team: Jackson State
+    engine_location: 4
+
+# What neither source has, by the date as decided.
+games:
+  - { team: Raleigh, date: 2022-08-26, opponent: Bay Springs, venue: Wayne County }
+  - { team: Taylorsville, date: 2022-08-26, opponent: Magee, venue: Wayne County }
+  # Taylorsville's 2020 title game; AHSFHS gives the site as "Jackson".
+  - { team: Taylorsville, date: 2020-12-05, opponent: Calhoun City, venue: Mississippi Veterans Memorial Stadium }
+  # Forfeits. A game played and later forfeited keeps the score it was won
+  # by on the field: Raleigh beat Morton 34-29 on 2015-10-30, and Morton
+  # then forfeited it for an ineligible player. A game never played is
+  # scored 12-0, as MHSAA scores a forfeit for its playoff tiebreakers;
+  # AHSFHS shows these two as 1-0.
+  - { team: Taylorsville, date: 2020-10-08, opponent: Heidelberg, score: [12, 0] }
+  - { team: Taylorsville, date: 2020-10-30, opponent: Mize, score: [12, 0] }

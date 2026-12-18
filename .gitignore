@@ -38,3 +38,5 @@ htmlcov/
 
 # VS Code
 .vscode/
+# Pages and API responses fetched for imports: not ours to republish (docs/schema.md, "Fetched data").
+cache/

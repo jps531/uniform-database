@@ -450,8 +450,15 @@ export const games = pgTable(
     neutralSite: boolean().notNull().default(false),
     /** Where it was played, when known: Wayne County for Raleigh's and Taylorsville's 2022 openers. */
     venueId: integer().references(() => venues.id),
-    /** Won or lost by forfeit, not played. Scored as MHSAA scores a forfeit: 12-0. */
+    /**
+     * Won or lost by forfeit. The score is the one played on the field (Raleigh 34, Morton 29 in 2015,
+     * forfeited later), or 12-0 for a game never played. Tiebreakers count every forfeit as 12-0, as MHSAA does.
+     */
     forfeit: boolean().notNull().default(false),
+    /** A conference or region game, counted in the conference record; null where the source doesn't say. */
+    conferenceGame: boolean(),
+    /** Overtime periods played: 0 for none, 2 for double overtime; null where the source doesn't say. */
+    overtimes: smallint(),
     /** The event, if any: `Orange Bowl`, `NCAA Tournament`, `MHSAA Playoffs`, `SEC Tournament`. */
     event: text(),
     /** The part of the event, if it has parts: `Starkville Regional`, `South State`. */
@@ -471,6 +478,7 @@ export const games = pgTable(
     index().on(t.playedOn),
     check("game_of_day", sql`${t.gameOfDay} IN (1, 2)`),
     check("forfeit_is_final", sql`NOT ${t.forfeit} OR ${t.status} = 'final'`),
+    check("overtimes_not_negative", sql`${t.overtimes} >= 0`),
   ],
 );
 

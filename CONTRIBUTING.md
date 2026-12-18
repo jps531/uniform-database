@@ -31,7 +31,7 @@ whatever its size:
 - **CI must be green** before merging (`.github/workflows/ci.yml`). Three
   jobs: `schema` (the Drizzle schema typechecks and its migration is
   current), `checks` (lint, formatting, docstrings, every config file parses,
-  the unit tests, the inventory audit, the team names against the playoff engine, and 95% coverage of every script) and `golden` (the golden
+  the unit tests, against a Postgres service, the inventory audit, the team names against the playoff engine, and 95% coverage of every script) and `golden` (the golden
   suite on `golden/fixture/`). Run the same locally first:
 
   ```
@@ -119,6 +119,12 @@ uv run pytest -n auto --cov            # every test, in parallel, with coverage
 uv run pytest tests/test_compose.py    # one script's tests (no coverage)
 uv run python tests/coverage_gate.py   # 95% or more for every script
 ```
+
+The import's load tests (`tests/test_hs_games.py`) need a Postgres server:
+set `TEST_DATABASE_URL` to one you can create databases on (CI runs one).
+Each test makes its own database, applies `db/migrations`, and drops it.
+Without the variable they skip, and the coverage gate fails, so set it
+before a full run.
 
 Coverage counts lines and branches together, and it includes scripts run
 as subprocesses (`golden_ci.py` runs others). coverage.py's own threshold

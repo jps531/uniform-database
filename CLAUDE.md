@@ -27,15 +27,21 @@ sports without structural change.
 
 **Next, in order:**
 
-1. **Postgres schema** (Drizzle), in draft: `db/schema.ts`, explained in
-   `docs/schema.md`. Patch operations are settled: a SUBTRACTIVE variant
-   says `operation: removes` in its vocabulary (`Empty Shoulders`). A season
-   with its full schedule derives its record from games and never stores
-   one; a season without (`schedule_complete` false) stores it by hand.
-2. **Import the MySQL dump.** Its game-by-game appearances are the "worn
-   together" data the golden planner currently guesses at from filenames.
-   Once imported, `golden/pairings.yaml` should go away and the suite should
-   draw its examples from real games.
+1. **Postgres schema** (Drizzle), done: `db/schema.ts`, explained in
+   `docs/schema.md`. A SUBTRACTIVE variant says `operation: removes` in its
+   vocabulary (`Empty Shoulders`). A season with its full schedule derives
+   its record from games and never stores one; a season without
+   (`schedule_complete` false) stores it by hand. A schema change after
+   merge is a NEW migration (`npm run generate -- --name …`), never an
+   edit to one already merged.
+2. **Import the MySQL dump**, under way. Raleigh and Taylorsville football
+   are done (`scripts/database/hs_games.py`): AHSFHS schedules, checked
+   against the dump, every difference settled in
+   `configs/imports/hs_football.yaml`. Next: the other programs, and the
+   dump's uniform rows mapped to elements. Its game-by-game appearances are
+   the "worn together" data the golden planner currently guesses at from
+   filenames. Once imported, `golden/pairings.yaml` should go away and the
+   suite should draw its examples from real games.
 3. **Upload assets to Cloudflare R2**, with keys decided by the schema.
 4. **Next.js front end** joining database and showcase views.
 5. **Migrate and retire** both legacy sites, folding in the crawled Weebly
@@ -104,6 +110,8 @@ Uniform Database/
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
 │   publish/                  publish: artwork to the R2 image bucket, and
 │                             the export the playoff engine reads
+│   database/                 imports into Postgres: hs_games, with
+│                             legacy_dump (the MySQL dump) and ahsfhs
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
@@ -255,7 +263,15 @@ golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.ya
 publish/    publish.py [--store DIR] [--inventory FILE] [--apply]
                                                   artwork to R2 (or a local stand-in), and
                                                   archive/export/v1/football.json
+database/   hs_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
+                                                  Raleigh and Taylorsville games: AHSFHS
+                                                  against the legacy dump, into Postgres
 ```
+
+**Fetched data stays out of git.** AHSFHS pages and API responses go in
+`cache/` (gitignored; CI fails if any is tracked), at least 10 seconds
+apart for AHSFHS, never fetched twice. API keys come from the keychain or
+the environment, never a tracked file. The legacy dump stays on the Mac.
 
 `--sport`, `--only`, `--with`, `--with2` and `--element` repeat.
 

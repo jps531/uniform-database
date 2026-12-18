@@ -2,7 +2,8 @@
 #
 # Three jobs. `schema`: the Drizzle schema in db/ typechecks, and its
 # committed migration is exactly what drizzle-kit generates from it.
-# `checks`: lint, formatting, docstrings, the unit tests, the
+# `checks`: lint, formatting, docstrings, the unit tests (the import's
+# load tests against a Postgres service, migrations applied), the
 # audit of the committed artwork inventory against the configs, the team
 # registry against the playoff engine's school names, the
 # per-script coverage gate, and that every YAML file parses. `golden`: the
@@ -54,6 +55,19 @@ jobs:
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # The import's load tests (tests/test_hs_games.py) make a database per
+    # test on this server, apply db/migrations, and drop it.
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
       # Actions are pinned to commits (tags can be moved); Dependabot updates them.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,13 +92,16 @@ jobs:
       # renames fails here until configs/teams.yaml follows.
       - name: Team names against the playoff engine
         run: uv run --frozen scripts/migration/engine_names.py
+      # Fetched pages and API data are cached locally, never committed (docs/schema.md, "Fetched data").
+      - name: Nothing fetched is committed
+        run: test -z "$(git ls-files cache)"
       - name: Coverage (95% or more for every script)
         run: uv run --frozen python tests/coverage_gate.py
       - name: Config parses
         run: |
           uv run --frozen python - <<'PY'
           import pathlib, yaml
-          files = sorted(pathlib.Path("configs").glob("*.yaml")) + sorted(pathlib.Path("golden").glob("*.yaml"))
+          files = sorted(pathlib.Path("configs").rglob("*.yaml")) + sorted(pathlib.Path("golden").glob("*.yaml"))
           for f in files:
               yaml.safe_load(f.read_text())
           print(f"{len(files)} YAML files parse")
