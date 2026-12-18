@@ -4463,8 +4463,8 @@ Marks/Football/BYU/Helmets Left/2009 White B/2009 White B Speedflex.png	png	9775
 Marks/Football/BYU/Helmets Right/1999 Navy/1999 Navy Classic.png	png	112126	cc11891f1a96e16d	886	909	RGBA	300x300		886	909	0	0	D
 Marks/Football/BYU/Helmets Right/2005 White A/2005 White A Speedflex.png	png	929899	790d4ae153bedb45	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
 Marks/Football/BYU/Helmets Right/2009 White B/2009 White B Speedflex.png	png	925869	33fcfddd36ce06ff	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
-Marks/Football/Bailey Magnet/Helmets Left/2011 Silver/2011 Silver Speed.png	png	650965	47c26b89d1dba313	2250	2014	RGBA	300x300		2250	2014	0	0	E
-Marks/Football/Bailey Magnet/Helmets Right/2011 Silver/2011 Silver Speed.png	png	649734	16b2d949abb0c524	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Bailey/Helmets Left/2011 Silver/2011 Silver Speed.png	png	650965	47c26b89d1dba313	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Bailey/Helmets Right/2011 Silver/2011 Silver Speed.png	png	649734	16b2d949abb0c524	2250	2014	RGBA	300x300		2250	2014	0	0	E
 Marks/Football/Ball State/Helmets Left/2020 Black/2020 Black Speedflex.png	png	2503377	1ed85b3b33c1e63c	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
 Marks/Football/Ball State/Helmets Left/2020 White A/2020 White A Speedflex.png	png	743373	66d06f011906316e	2238	1904	RGBA	300x300		2238	1904	0	0	F
 Marks/Football/Ball State/Helmets Left/2020 White B/2020 White B Speedflex.png	png	1048732	b7e1d95f5a3e92cb	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
@@ -5295,14 +5295,6 @@ Marks/Football/MGCCC/Helmets Right/2024 Silver/2024 Silver Speedflex.png	png	758
 Marks/Football/MGCCC/Helmets Right/2024 White/2024 White Speedflex.png	png	785028	d87683985f44f300	2238	1904	RGBA	300x300		2238	1904	0	0	F
 Marks/Football/MGCCC/Helmets Right/2025 White/2025 White Speedflex.png	png	1236105	559fb25396456d5a	2238	1904	RGBA	300x300		2238	1904	0	0	F
 Marks/Football/MGCCC/Helmets Right/2026 White/2026 White Speedflex.png	png	1244925	4472424409a002c5	2238	1904	RGBA	300x300		2238	1904	0	0	F
-Marks/Football/MRA/Helmets Left/2013 Navy/2013 Navy Speed.png	png	1065361	4d44be6c51f6434e	2250	2014	RGBA	300x300		2250	2014	0	0	E
-Marks/Football/MRA/Helmets Left/2014 White/2014 White Speed.png	png	1091858	a796a237e4562a08	2250	2014	RGBA	300x300		2250	2014	0	0	E
-Marks/Football/MRA/Helmets Left/2016 White/2016 White Speed.png	png	1338964	8170eb29e43ac90b	2250	2014	RGBA	300x300		2250	2014	0	0	E
-Marks/Football/MRA/Helmets Left/2016 White/2016 White Speedflex.png	png	1377889	e5954347d7b3bef9	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
-Marks/Football/MRA/Helmets Right/2013 Navy/2013 Navy Speed.png	png	1057330	0840d186cda86279	2250	2014	RGBA	300x300		2250	2014	0	0	E
-Marks/Football/MRA/Helmets Right/2014 White/2014 White Speed.png	png	1106768	a0c2108427c9b629	2250	2014	RGBA	300x300		2250	2014	0	0	E
-Marks/Football/MRA/Helmets Right/2016 White/2016 White Speed.png	png	1436611	299b40da7b610ebd	2250	2014	RGBA	300x300		2250	2014	0	0	E
-Marks/Football/MRA/Helmets Right/2016 White/2016 White Speedflex.png	png	1279817	7a7c6379c63bb6da	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
 Marks/Football/MS Delta/Helmets Left/2010 Red/2010 Red Speed.png	png	1098460	d439c76685eabacd	2250	2014	RGBA	300x300		2250	2014	0	0	E
 Marks/Football/MS Delta/Helmets Left/2013 Red A/2013 Red A Speed.png	png	943856	afc6ea97d59dea7e	2250	2014	RGBA	300x300		2250	2014	0	0	E
 Marks/Football/MS Delta/Helmets Left/2013 Red B/2013 Red B Speed.png	png	1058154	285a9f3a7467c835	2250	2014	RGBA	300x300		2250	2014	0	0	E
@@ -5341,6 +5333,14 @@ Marks/Football/Madison LA/Helmets Left/2012 Blue/2012 Blue Speed.png	png	1008449
 Marks/Football/Madison LA/Helmets Right/2012 Blue/2012 Blue Speed.png	png	1006731	d9df680d0eaf90bc	2250	2014	RGBA	300x300		2250	2014	0	0	E
 Marks/Football/Madison St. Joseph/Helmets Left/2014 Navy/2014 Navy Speed.png	png	931677	bb803fcd5c699117	2250	2014	RGBA	300x300		2250	2014	0	0	E
 Marks/Football/Madison St. Joseph/Helmets Right/2014 Navy/2014 Navy Speed.png	png	932327	19c0a69777c82f23	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Madison-Ridgeland Academy/Helmets Left/2013 Navy/2013 Navy Speed.png	png	1065361	4d44be6c51f6434e	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Madison-Ridgeland Academy/Helmets Left/2014 White/2014 White Speed.png	png	1091858	a796a237e4562a08	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Madison-Ridgeland Academy/Helmets Left/2016 White/2016 White Speed.png	png	1338964	8170eb29e43ac90b	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Madison-Ridgeland Academy/Helmets Left/2016 White/2016 White Speedflex.png	png	1377889	e5954347d7b3bef9	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
+Marks/Football/Madison-Ridgeland Academy/Helmets Right/2013 Navy/2013 Navy Speed.png	png	1057330	0840d186cda86279	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Madison-Ridgeland Academy/Helmets Right/2014 White/2014 White Speed.png	png	1106768	a0c2108427c9b629	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Madison-Ridgeland Academy/Helmets Right/2016 White/2016 White Speed.png	png	1436611	299b40da7b610ebd	2250	2014	RGBA	300x300		2250	2014	0	0	E
+Marks/Football/Madison-Ridgeland Academy/Helmets Right/2016 White/2016 White Speedflex.png	png	1279817	7a7c6379c63bb6da	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
 Marks/Football/Magee/Helmets Left/2016 Silver/2016 Silver Speed.png	png	1059108	088e0f99240c3c9d	2250	2014	RGBA	300x300	1	2250	2014	0	0	E
 Marks/Football/Magee/Helmets Left/2017 Silver/2017 Silver Speed.png	png	1382478	8dab53be656faf7e	2250	2014	RGBA	300x300	1	2250	2014	0	0	E
 Marks/Football/Magee/Helmets Left/2018 Silver/2018 Silver Speed.png	png	1118632	5d4501cf4e8a356b	2250	2014	RGBA	300x300	1	2250	2014	0	0	E
@@ -6449,10 +6449,10 @@ Marks/Football/Texas/Helmets Right/1977 White/1977 White Classic.png	png	82780	b
 Marks/Football/Texas/Helmets Right/1977 White/1977 White Speedflex.png	png	1018751	a7c7100417798c6d	2238	1904	RGBA	300x300	1	2238	1904	0	0	F
 Marks/Football/Toledo/Helmets Left/2022 Navy/2022 Navy Speedflex.png	png	2559211	ccaaaa6c09c217d1	2238	1904	RGBA	300x300		2238	1904	0	0	F
 Marks/Football/Toledo/Helmets Right/2022 Navy/2022 Navy Speedflex.png	png	2561075	fb0476ff6f515c34	2238	1904	RGBA	300x300		2238	1904	0	0	F
-Marks/Football/Tri County/Helmets Left/2019 Navy/2019 Navy Speedflex.png	png	1522649	1ac22fa2f192142b	2238	1904	RGBA	300x300		2238	1904	0	0	F
-Marks/Football/Tri County/Helmets Left/2023 Navy/2023 Navy Speedflex.png	png	1559725	542bacc6821c74cc	2238	1904	RGBA	300x300		2238	1904	0	0	F
-Marks/Football/Tri County/Helmets Right/2019 Navy/2019 Navy Speedflex.png	png	1547513	c4074dddcc55d8a8	2238	1904	RGBA	300x300		2238	1904	0	0	F
-Marks/Football/Tri County/Helmets Right/2023 Navy/2023 Navy Speedflex.png	png	1567389	ed01ceee571bc3fb	2238	1904	RGBA	300x300		2238	1904	0	0	F
+Marks/Football/Tri-County Academy/Helmets Left/2019 Navy/2019 Navy Speedflex.png	png	1522649	1ac22fa2f192142b	2238	1904	RGBA	300x300		2238	1904	0	0	F
+Marks/Football/Tri-County Academy/Helmets Left/2023 Navy/2023 Navy Speedflex.png	png	1559725	542bacc6821c74cc	2238	1904	RGBA	300x300		2238	1904	0	0	F
+Marks/Football/Tri-County Academy/Helmets Right/2019 Navy/2019 Navy Speedflex.png	png	1547513	c4074dddcc55d8a8	2238	1904	RGBA	300x300		2238	1904	0	0	F
+Marks/Football/Tri-County Academy/Helmets Right/2023 Navy/2023 Navy Speedflex.png	png	1567389	ed01ceee571bc3fb	2238	1904	RGBA	300x300		2238	1904	0	0	F
 Marks/Football/Troy/Helmets Left/1999 Black/1999 Black Classic.png	png	145203	ae03a511146de312	886	909	RGBA	300x300		886	909	0	0	D
 Marks/Football/Troy/Helmets Left/2004 Red/2004 Red Classic.png	png	183359	2affe64fc76a130c	886	909	RGBA	300x300		886	909	0	0	D
 Marks/Football/Troy/Helmets Left/2004 Red/2004 Red Speed.png	png	1423654	37ba0c8fc4e7807f	2250	2014	RGBA	300x300	1	2250	2014	0	0	E
@@ -6957,9 +6957,9 @@ Marks/Logos/Loyd Star/Logos Standard/Athletics Primary/Athletics Primary.png	png
 Marks/Logos/Lumberton/Logos Standard/Athletics Primary/Athletics Primary.png	png	213593	0a1c96c81e7106b1	1000	1000	RGBA	300x300		993	584	4	208	
 Marks/Logos/MGCCC/Logos Inverse/Athletics Primary/Athletics Primary.png	png	38170	94a72d65416dc8ac	1000	1000	RGBA	300x300		954	677	23	156	
 Marks/Logos/MGCCC/Logos Standard/Athletics Primary/Athletics Primary.png	png	118879	390519132d07fd88	1000	1000	RGBA	300x300		989	722	6	139	
-Marks/Logos/MRA/Logos Standard/Athletics Primary/Athletics Primary.png	png	71016	a2fa49deff39ed75	1000	1000	RGBA	300x300		980	462	12	269	
 Marks/Logos/MS Delta/Logos Standard/Athletics Primary/Athletics Primary.png	png	85769	f6c11d1ae67b3ce3	1000	1000	RGBA	300x300		979	774	11	113	
 Marks/Logos/MS Valley State/Logos Standard/Athletics Primary/Athletics Primary.png	png	92778	347300c2a711add0	1000	1000	RGBA	300x300		862	972	69	14	
+Marks/Logos/Madison-Ridgeland Academy/Logos Standard/Athletics Primary/Athletics Primary.png	png	71016	a2fa49deff39ed75	1000	1000	RGBA	300x300		980	462	12	269	
 Marks/Logos/Magee/Logos Standard/Athletics Primary/Athletics Primary.png	png	223377	c1b665cd86cd437c	1000	1000	RGBA	300x300		974	644	13	178	
 Marks/Logos/Manhattan/Logos Standard/Athletics Primary/Athletics Primary.png	png	98815	39751ab8f4ef0621	1000	1000	RGBA	300x300		978	826	11	89	
 Marks/Logos/Marist/Logos Standard/Athletics Primary/Athletics Primary.png	png	422443	ebae5a2621b9353f	1000	1000	RGBA	300x300		976	894	12	53	
@@ -7128,8 +7128,8 @@ Marks/Logos/Texas/Logos Inverse/Baseball Primary/Baseball Primary.png	png	9817	0
 Marks/Logos/Texas/Logos Standard/Athletics Primary/Athletics Primary.png	png	37827	c08c88c420d0e182	1000	1000	RGBA	300x300		994	518	3	241	
 Marks/Logos/Texas/Logos Standard/Baseball Primary/Baseball Primary.png	png	10750	383576d25a3b08c5	1000	1000	RGBA	300x300		970	996	15	3	
 Marks/Logos/Toledo/Logos Standard/Athletics Primary/Athletics Primary.png	png	175686	2cf8effe85e1218a	1000	1000	RGBA	300x300		980	588	10	206	
-Marks/Logos/Tri County/Logos Standard/Athletics Primary/Athletics Primary.png	png	80311	683c609526a3f892	1000	1000	RGBA	300x300		971	831	15	85	
-Marks/Logos/Tri County/Logos Standard/Athletics Secondary/Athletics Secondary.png	png	295165	d1582a823e76f451	1000	1000	RGBA	300x300		998	650	1	175	
+Marks/Logos/Tri-County Academy/Logos Standard/Athletics Primary/Athletics Primary.png	png	80311	683c609526a3f892	1000	1000	RGBA	300x300		971	831	15	85	
+Marks/Logos/Tri-County Academy/Logos Standard/Athletics Secondary/Athletics Secondary.png	png	295165	d1582a823e76f451	1000	1000	RGBA	300x300		998	650	1	175	
 Marks/Logos/Trinity Valley/Logos Standard/Athletics Primary/Athletics Primary.png	png	128271	8a781be695130965	1000	1000	RGBA	300x300		934	988	33	6	
 Marks/Logos/Troy/Logos Standard/Athletics Primary/Athletics Primary.png	png	43350	36e5cb55277eef60	1000	1000	RGBA	300x300		882	998	58	1	
 Marks/Logos/Tulane/Logos Standard/Athletics Primary/Athletics Primary.png	png	260425	67478b8e3f24c0a9	1000	1000	RGBA	300x300		992	722	4	139	

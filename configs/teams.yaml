@@ -42,7 +42,7 @@ teams:
   Army:
   Auburn:
   Austin Peay:
-  Bailey Magnet: { mshs: true, engine: false, aliases: [Bailey] }
+  Bailey: { mshs: true, engine: false, aliases: [Bailey Magnet] }
   Ball State:
   Bassfield: { mshs: true }
   Bay: { mshs: true, aliases: [Bay Saint Louis, Bay St. Louis] }
@@ -213,7 +213,7 @@ teams:
   Morton: { mshs: true }
   Mount Olive: { mshs: true }
   "Mount St. Mary's": { aliases: [Mount St Marys] }
-  MRA: { mshs: true, engine: false, aliases: [Madison-Ridgeland Academy] }
+  Madison-Ridgeland Academy: { mshs: true, engine: false, aliases: [MRA] }
   MS Delta:
   MS Valley State:
   Murray State:
@@ -333,7 +333,7 @@ teams:
   Texas State:
   Texas Tech:
   Toledo: { aliases: [Toldeo] }
-  Tri County: { mshs: true, engine: false, aliases: [Tri-County, Tri-County Academy] }
+  Tri-County Academy: { mshs: true, engine: false, aliases: [Tri County, Tri-County] }
   Trinity Valley:
   Troy:
   Tulane:
