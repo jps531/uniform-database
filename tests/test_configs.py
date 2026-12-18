@@ -166,6 +166,28 @@ def test_aliases_are_unambiguous():
             seen[a] = name
 
 
+def test_uniform_mapping_names_real_elements():
+    """Every element configs/imports/hs_uniforms.yaml maps a legacy row to is that team's element in the inventory.
+
+    hs_uniforms.py checks this and more, but needs the legacy dump, which
+    stays on the Mac; this catches a renamed element folder in CI.
+    """
+    import elements
+    import hs_uniforms
+
+    cfg = hs_uniforms.load_config(REPO)
+    found = elements.build(REPO, REPO / elements.INVENTORY)["elements"]
+    missing = [
+        f"{p['team']} {slot} {i}: {name}"
+        for p in cfg["programs"]
+        for slot in hs_uniforms.LEGACY
+        for i, names in p[slot].items()
+        for name in names
+        if (p["team"], cfg["sport"], slot, name) not in found
+    ]
+    assert missing == []
+
+
 # --- logos and graphics ------------------------------------------------------
 
 

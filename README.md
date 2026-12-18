@@ -39,7 +39,7 @@ the golden suite uses, so CI can run it.
 | `assets/` | The artwork, not tracked: see below |
 | `db/` | The Postgres schema (Drizzle) and its migrations: [docs/schema.md](docs/schema.md) |
 | `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 48 view templates, slots and colorways, and each sport's token vocabulary |
-| `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket), `database/` (loading elements and importing games into Postgres) |
+| `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket), `database/` (loading elements, and importing games and what was worn in them, into Postgres) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |
 | `tests/` | Unit tests for every script (pytest), on synthetic artwork |
 | `docs/` | [reference.md](docs/reference.md), the full pipeline reference: naming grammar, invariants, eras and canvases, composition, and the mistakes not to repeat. [golden_suite.md](docs/golden_suite.md), the golden suite and its CI |
@@ -322,6 +322,19 @@ uv run scripts/database/hs_games.py load --dump DIR --apply     # write
 
 Fetched pages stay in `cache/`, which git ignores:
 [docs/schema.md, "Fetched data"](docs/schema.md#fetched-data).
+
+`hs_uniforms.py` then records what Raleigh and Taylorsville wore in each
+of those games. The old database gives each game a helmet, jersey and
+pants row; `configs/imports/hs_uniforms.yaml` maps each row to the element
+(or, where the old site used one picture for a piece later redrawn, the
+elements) it stands for. Run it after `elements.py load` and
+`hs_games.py load`.
+
+```
+uv run scripts/database/hs_uniforms.py check --dump DIR            # map every game; writes nothing
+uv run scripts/database/hs_uniforms.py load --dump DIR             # dry run against DATABASE_URL
+uv run scripts/database/hs_uniforms.py load --dump DIR --apply     # write
+```
 
 ## Before you change artwork
 
