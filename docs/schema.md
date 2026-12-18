@@ -60,8 +60,9 @@ loaded from them and never edited by hand where they already say something:
 - `games`: one row per game, however many tracked teams played in it.
   Raleigh against Taylorsville is one game with two appearances, not two
   games. It has the date, sport, status (final, suspended, cancelled), a
-  neutral-site flag, the event (`Orange Bowl`, `NCAA Starkville Regional`)
-  and its round, a doubleheader number, and the playoff engine's `game_id`.
+  neutral-site flag and the site's name, the event (`Orange Bowl`, `NCAA
+  Starkville Regional`) and its round, a doubleheader number, a forfeit
+  flag, and the playoff engine's `game_id`.
 - `appearances`: a team in a game, with its side, score and combination.
   Every game has exactly two, one per side.
 - `combinations` and `combination_elements`: what a team wore, one element
@@ -102,8 +103,24 @@ loaded from them and never edited by hand where they already say something:
   import compares each with the games and lists the differences. Many old
   seasons hold only some games (1936 football is stored as 7-3, with only
   its Orange Bowl among the games).
+- **A forfeit is a final game with `forfeit` set,** scored 12-0, as MHSAA
+  counts a forfeit for its playoff tiebreakers. The flag keeps it apart
+  from a game that was played. (Taylorsville's three 2020 forfeit wins are
+  the first.)
+- **A neutral site is named when it is known,** in `site`: Raleigh's and
+  Taylorsville's 2022 openers were played at Wayne County.
 - **Conference is per season,** not per team, because teams change
   conferences.
+
+## Where it runs
+
+On AWS Lightsail, as its own database (`unisdatabase`, with its own roles)
+in the playoff engine's Postgres 17, with a nightly dump copied off the
+server. The new site goes on the engine's server too if it fits: the
+server has 3.7 GiB of memory and no swap, so the site must be built in
+GitHub Actions rather than on the server, run with a memory limit, and the
+server needs a swap file. If it still doesn't fit, the site moves to its
+own Lightsail server and connects to the database there.
 
 ## Open questions
 

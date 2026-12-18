@@ -371,6 +371,10 @@ export const games = pgTable(
     status: gameStatus().notNull().default("final"),
     /** Played at neither team's home. */
     neutralSite: boolean().notNull().default(false),
+    /** Where it was played, when that is worth saying: `Wayne County` for a neutral-site game. */
+    site: text(),
+    /** Won or lost by forfeit, not played. Scored as MHSAA scores a forfeit: 12-0. */
+    forfeit: boolean().notNull().default(false),
     /** The event, if any: `Orange Bowl`, `NCAA Starkville Regional`, `MHSAA Playoffs`. */
     event: text(),
     /** The round within it: `Championship Game`, `Second Round`, `SEC Game 2`. */
@@ -378,7 +382,11 @@ export const games = pgTable(
     /** The playoff engine's game_id, for a game it also has. */
     engineGameId: text().unique(),
   },
-  (t) => [index().on(t.playedOn), check("game_of_day", sql`${t.gameOfDay} IN (1, 2)`)],
+  (t) => [
+    index().on(t.playedOn),
+    check("game_of_day", sql`${t.gameOfDay} IN (1, 2)`),
+    check("forfeit_is_final", sql`NOT ${t.forfeit} OR ${t.status} = 'final'`),
+  ],
 );
 
 /**

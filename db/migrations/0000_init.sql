@@ -92,11 +92,14 @@ CREATE TABLE "games" (
 	"game_of_day" smallint,
 	"status" "game_status" DEFAULT 'final' NOT NULL,
 	"neutral_site" boolean DEFAULT false NOT NULL,
+	"site" text,
+	"forfeit" boolean DEFAULT false NOT NULL,
 	"event" text,
 	"round" text,
 	"engine_game_id" text,
 	CONSTRAINT "games_engineGameId_unique" UNIQUE("engine_game_id"),
-	CONSTRAINT "game_of_day" CHECK ("games"."game_of_day" IN (1, 2))
+	CONSTRAINT "game_of_day" CHECK ("games"."game_of_day" IN (1, 2)),
+	CONSTRAINT "forfeit_is_final" CHECK (NOT "games"."forfeit" OR "games"."status" = 'final')
 );
 --> statement-breakpoint
 CREATE TABLE "legacy_rows" (

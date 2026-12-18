@@ -1,5 +1,5 @@
 {
-  "id": "fcbcf81b-4fd9-4f81-b8a2-227b8d84ff56",
+  "id": "d88123b6-06ce-4723-85ce-5d4ea94c2969",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -788,6 +788,19 @@
           "notNull": true,
           "default": false
         },
+        "site": {
+          "name": "site",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "forfeit": {
+          "name": "forfeit",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
         "event": {
           "name": "event",
           "type": "text",
@@ -854,6 +867,10 @@
         "game_of_day": {
           "name": "game_of_day",
           "value": "\"games\".\"game_of_day\" IN (1, 2)"
+        },
+        "forfeit_is_final": {
+          "name": "forfeit_is_final",
+          "value": "NOT \"games\".\"forfeit\" OR \"games\".\"status\" = 'final'"
         }
       },
       "isRLSEnabled": false
