@@ -26,7 +26,9 @@ LOAD. One transaction: the sport, every team in configs/teams.yaml with its
 aliases, the programs, coaches, seasons, venues, games and appearances, and
 a `legacy_rows` row for every legacy game. A game already in the database
 (same sport, date and teams) is updated, not duplicated, so the load can run
-again. Without --apply the transaction is rolled back after the counts are
+again; its two appearances are updated in place, keeping what hs_uniforms.py
+recorded they wore. A game whose home and away teams have swapped since it
+was written stops the load, to be put right by hand. Without --apply the transaction is rolled back after the counts are
 printed. The database is DATABASE_URL, or --database-url.
 
 The dump folder (`--dump`) is the legacy database's mysqldump files, which
@@ -501,12 +503,22 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                     "conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, source = %s WHERE id = %s",
                     (*fields, gid),
                 )
-                cur.execute("DELETE FROM appearances WHERE game_id = %s", (gid,))
+                swapped = one(
+                    cur,
+                    "SELECT count(*) FROM appearances WHERE game_id = %s AND side::text <> CASE team_id WHEN %s THEN 'home' ELSE 'away' END",
+                    (gid, team_ids[g["home"]]),
+                )
+                if swapped:
+                    raise Problems(
+                        [f"{g['date']} {g['away']} at {g['home']}: the database has the home and away teams the other way round. "
+                         "Swap the two appearances' sides by hand, then load again."]
+                    )  # fmt: skip
                 counts["games updated"] += 1
             for side, team, score in (("home", g["home"], g["home_score"]), ("away", g["away"], g["away_score"])):
                 season = next((season_ids[s] for s in g["seasons"] if s[0] == team), None)
                 cur.execute(
-                    "INSERT INTO appearances (game_id, team_id, side, score, season_id) VALUES (%s, %s, %s, %s, %s)",
+                    "INSERT INTO appearances (game_id, team_id, side, score, season_id) VALUES (%s, %s, %s, %s, %s) "
+                    "ON CONFLICT (game_id, team_id) DO UPDATE SET score = EXCLUDED.score, season_id = EXCLUDED.season_id",
                     (gid, team_ids[team], side, score, season),
                 )
             for schema, legacy_id, name in g["legacy"]:
@@ -584,7 +596,14 @@ def main(argv=None, connector=connect) -> int:
     if args.command == "check":
         return 0
     with connector(database_url(args)) as conn:
-        counts = load(conn, root, result, cfg["sport"])
+        try:
+            counts = load(conn, root, result, cfg["sport"])
+        except Problems as e:
+            conn.rollback()
+            print(f"{len(e.lines)} problem(s) in the database; nothing written:")
+            for line in e.lines:
+                print(f"  {line}")
+            return 1
         for k, v in counts.items():
             print(f"  {k}: {v}")
         if args.apply:

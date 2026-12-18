@@ -394,3 +394,36 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
         ("Wayne County", None, None, None, None, "Wayne County", None),
     ]
     assert helpers.rows(database, "SELECT alias FROM team_aliases ORDER BY 1") == [("Bailey",), ("Mize HS",)]
+
+
+def test_a_rerun_keeps_what_each_team_wore_and_stops_on_swapped_sides(site, database, capsys):
+    """Appearances are updated in place, keeping their combinations; a game whose sides have swapped stops the load."""
+    assert run(site, "load", "--apply") == 0
+    worn = "SELECT count(*) FROM appearances WHERE combination_id IS NOT NULL"
+    with helpers.psycopg_connect(database) as conn:
+        raleigh = conn.execute("SELECT id FROM teams WHERE name = 'Raleigh'").fetchone()[0]
+        program = conn.execute("SELECT id FROM programs WHERE team_id = %s", (raleigh,)).fetchone()[0]
+        combo = conn.execute("INSERT INTO combinations (program_id) VALUES (%s) RETURNING id", (program,)).fetchone()[0]
+        conn.execute("UPDATE appearances SET combination_id = %s WHERE team_id = %s", (combo, raleigh))
+    before = helpers.rows(database, worn)
+    assert before[0][0] > 0
+    assert run(site, "load", "--apply") == 0
+    assert helpers.rows(database, worn) == before
+    with helpers.psycopg_connect(database) as conn:
+        game, team, side, score = conn.execute(
+            "SELECT game_id, team_id, side, score FROM appearances WHERE team_id = %s AND side = 'away' LIMIT 1",
+            (raleigh,),
+        ).fetchone()
+        other = conn.execute(
+            "SELECT team_id, score FROM appearances WHERE game_id = %s AND team_id <> %s", (game, team)
+        ).fetchone()
+        conn.execute("DELETE FROM appearances WHERE game_id = %s", (game,))
+        conn.execute(
+            "INSERT INTO appearances (game_id, team_id, side, score) VALUES (%s, %s, 'home', %s), (%s, %s, 'away', %s)",
+            (game, team, score, game, other[0], other[1]),
+        )
+    capsys.readouterr()
+    assert run(site, "load", "--apply") == 1
+    out = capsys.readouterr().out
+    assert "1 problem(s) in the database; nothing written:" in out
+    assert "the database has the home and away teams the other way round" in out

@@ -1,0 +1,100 @@
+# What Raleigh and Taylorsville wore: the legacy database's helmet, jersey
+# and pants rows (hailstateunisdatabase.com), mapped to elements, for
+# scripts/database/hs_uniforms.py.
+#
+# Each legacy row lists the elements it stands for. A row usually stands for
+# one; where the old site used one picture for a piece that was redrawn
+# later (Raleigh's maroon pants, 1995 to 2020), it lists each, and a game
+# takes the one with the latest first year no later than its season. Names
+# are the artwork's element folders, whatever year the old name gave.
+#
+# The import checks the mapping against the inventory: every element must
+# exist, every one listed must be worn in some game, and no game may take an
+# element when a newer one of the same colorway and design was out by its
+# season. Anything off stops the import and is listed. Reviewed row by row in
+# December 2026; the comment on each line is the legacy row's own name.
+
+sport: football
+reviewed_by: jps531
+
+programs:
+  - team: Raleigh
+    schema: raleightabledata
+    helmet:
+      1: [1995 Maroon]               # 1995 maroon rhs helmet
+      2: [2004 Maroon]               # 2011 maroon rhs helmet
+      3: [2012 Maroon]               # 2012 maroon lion helmet
+      4: [2014 Maroon]               # 2014 maroon number helmet
+      5: [2017 Maroon]               # 2017 maroon lion helmet
+      6: [2020 Maroon]               # 2020 maroon rhs helmet
+      7: [2022 Maroon, 2025 Maroon]  # 2022 maroon rhs helmet
+      8: [2024 White]                # 2024 white rhs helmet
+      9: [2025 White]                # 2025 white walking lion helmet
+      10: [2026 White]               # 2026 white walking lion helmet
+    jersey:
+      1: [1995 Maroon]                # 1995 maroon jersey
+      2: [2011 Maroon]                # 2011 maroon jersey
+      3: [2011 White]                 # 2011 white jersey
+      4: [2013 Gray]                  # 2013 dark gray jersey
+      5: [2013 White, 2015 White]     # 2013 white jersey
+      6: [2015 Maroon]                # 2015 maroon jersey
+      7: [2018 Maroon]                # 2018 maroon jersey
+      8: [2018 White]                 # 2018 white jersey
+      9: [2018 Black]                 # 2018 black jersey
+      10: [2021 Maroon, 2023 Maroon]  # 2021 maroon jersey
+      11: [2021 White]                # 2021 white jersey
+      12: [2022 Gray]                 # 2022 dark gray jersey
+      13: [2022 White]                # 2022 white jersey
+      14: [2024 Maroon]               # 2024 maroon jersey
+      15: [2024 Black]                # 2024 black jersey
+      16: [2025 White]                # 2025 white jersey
+    pants:
+      1: [1995 Maroon, 2011 Maroon, 2018 Maroon]  # maroon pants
+      2: [2011 White]                             # white pants
+      3: [2013 Dark Gray]                         # dark gray pants
+      4: [2018 Light Gray]                        # light gray pants
+      5: [2020 White]                             # 2020 white pants
+      6: [2021 Maroon]                            # 2021 maroon pants
+      7: [2022 Dark Gray]                         # 2022 dark gray pants
+      8: [2022 White]                             # 2022 white pants
+      9: [2024 Black]                             # 2024 black pants
+      10: [2025 White]                            # 2025 white pants
+      11: [2025 Maroon]                           # 2025 maroon pants
+  - team: Taylorsville
+    schema: taylorsvilletabledata
+    helmet:
+      1: [2020 Black]            # 2020 black helmet
+      2: [2012 Gold, 2021 Gold]  # 2012 gold helmet
+      3: [2008 Gold]             # 2008 gold helmet
+      4: [2004 Gold]             # 2003 gold helmet
+      5: [1993 Gold]             # 1993 gold helmet
+      6: [1991 Gold]             # 1991 gold helmet
+      7: [2024 Gold]             # 2024 gold helmet
+      8: [2024 Black]            # 2024 black helmet
+      9: [2025 Black]            # 2025 black helmet
+      10: [2026 Gold]            # 2026 gold helmet
+    jersey:
+      1: [2019 Gold]                           # 2019 gold jerseys
+      2: [2019 Black]                          # 2019 black jerseys
+      3: [2017 Gray]                           # 2017 gray jerseys
+      4: [2013 Green, 2019 Green, 2025 Green]  # 2013 green jerseys
+      5: [2012 White, 2019 White, 2025 White]  # 2012 white jerseys
+      6: [2012 Gold]                           # 2012 gold jerseys
+      7: [2008 Green]                          # 2011 green jerseys
+      8: [2008 White]                          # 2011 white jerseys
+      9: [2004 Green]                          # 2007 green jerseys
+      10: [1999 Gold]                          # 2002 gold jerseys
+      11: [1995 White]                         # 1998 white jerseys
+      12: [1990 Green]                         # 1993 green jerseys
+      13: [1990 White]                         # 1994 white jerseys
+    pants:
+      1: [1990 Gold]    # 2002 gold pants
+      2: [2004 Green]   # 2007 green pants
+      3: [2011 White]   # 2011 white pants
+      4: [2008 Gold]    # 2011 gold pants
+      5: [2013 White]   # 2013 white pants
+      6: [2014 Green]   # 2014 green pants
+      7: [2015 Gold]    # 2015 gold pants
+      8: [2017 Gray]    # 2017 gray pants
+      9: [2019 Black]   # 2019 black pants
+      10: [2022 White]  # 2022 white pants

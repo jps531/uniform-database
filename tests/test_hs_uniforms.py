@@ -1,0 +1,280 @@
+"""Tests for hs_uniforms.py: mapping the legacy database's uniform rows to elements, and loading the combinations.
+
+Synthetic throughout: an inventory of a few Raleigh elements (test_elements'
+writer), a mapping config and a dump file written here. The load tests need
+a Postgres server (TEST_DATABASE_URL; see conftest.database) and skip
+without one; they load the elements with elements.py and write the games
+the legacy rows point at directly.
+"""
+
+from pathlib import Path
+
+import elements
+import helpers
+import hs_uniforms
+import pytest
+import yaml
+from test_elements import write
+from test_hs_games import sql_value
+
+INVENTORY = [
+    "Football/Raleigh/Helmets Front/2012 Maroon/2012 Maroon.png",
+    "Football/Raleigh/Helmets Front/2014 White/2014 White.png",
+    "Football/Raleigh/Jerseys Front/2015 White/2015 White.png",
+    "Football/Raleigh/Jerseys Front/2018 White/2018 White.png",
+    "Football/Raleigh/Jerseys Front/2018 White Egg Bowl/2018 White Egg Bowl.png",
+    "Football/Raleigh/Pants Front/2011 Maroon/2011 Maroon.png",
+    "Football/Raleigh/Pants Front/2018 Maroon/2018 Maroon.png",
+]
+
+MAPPING = {
+    "sport": "football",
+    "reviewed_by": "reviewer",
+    "programs": [
+        {
+            "team": "Raleigh",
+            "schema": "raleightabledata",
+            "helmet": {1: ["2012 Maroon"], 2: ["2014 White"]},
+            "jersey": {1: ["2015 White", "2018 White"]},
+            "pants": {1: ["2011 Maroon", "2018 Maroon"]},
+        }
+    ],
+}
+
+# legacy tables: (columns, rows)
+TABLES = {
+    "helmet": (["helmetID", "hColor", "hName", "hImage"], [(1, "maroon", "2012 maroon helmet", "h1.png"), (2, "white", "2014 white helmet", "h2.png")]),
+    "jersey": (["jerseyID", "jColor", "jName", "jImage"], [(1, "white", "2015 white jersey", "j1.png")]),
+    "pants": (["pantsID", "pColor", "pName", "pImage"], [(1, "maroon", "maroon pants", "p1.png")]),
+    "combination": (
+        ["comboID", "helmetID", "jerseyID", "pantsID", "cName", "cImage", "cThumb"],
+        [(1, 1, 1, 1, "maroon/white/maroon", "c1.png", "t1.png"), (2, 2, 1, 1, "maroon/white/maroon", "c2.png", "t2.png"),
+         (3, 2, 1, 1, "unworn", "c3.png", "t3.png")],
+    ),
+    "game": (
+        ["gameID", "yr", "gameday", "opponentName", "comboID"],
+        [(1, 2015, "2015-09-04", "Mize", 1), (2, 2016, "2016-09-02", "Mize", 2), (3, 2018, "2018-09-07", "Mize", 2),
+         (4, 2019, "2019-09-06", "Mize", 2), (5, 2025, "2025-09-05", "Mize", 2)],
+    ),
+}  # fmt: skip
+
+
+def dump_tables(folder: Path, schema: str, tables: dict) -> None:
+    """Write one schema's dump file with every table of `tables`."""
+    parts = []
+    for table, (cols, rows) in tables.items():
+        body = ",\n".join(f"  `{c}` text" for c in cols)
+        parts.append(f"CREATE TABLE `{table}` (\n{body}\n) ENGINE=InnoDB;")
+        if rows:
+            values = ",".join("(" + ",".join(sql_value(v) for v in r) + ")" for r in rows)
+            parts.append(f"INSERT INTO `{table}` VALUES {values};")
+    (folder / f"dump-{schema}-202612171821.sql").write_text("\n".join(parts) + "\n")
+
+
+@pytest.fixture
+def site(project, tmp_path) -> dict:
+    """A project with the inventory, the mapping config and a dump folder."""
+    write(project, INVENTORY)
+    (project / "configs" / "imports").mkdir(exist_ok=True)
+    (project / hs_uniforms.CONFIG).write_text(yaml.safe_dump(MAPPING))
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    dump_tables(dump, "raleightabledata", TABLES)
+    return {"root": project, "dump": dump}
+
+
+def build(site) -> dict:
+    """hs_uniforms.build on the site."""
+    return hs_uniforms.build(site["root"], site["dump"], site["root"] / elements.INVENTORY)
+
+
+def with_tables(site, **changes) -> None:
+    """Rewrite the dump with some tables' rows replaced."""
+    dump_tables(site["dump"], "raleightabledata", {t: (c, changes.get(t, r)) for t, (c, r) in TABLES.items()})
+
+
+def with_mapping(site, **slots) -> None:
+    """Rewrite the config with some slots' maps replaced."""
+    program = {**MAPPING["programs"][0], **slots}
+    (site["root"] / hs_uniforms.CONFIG).write_text(yaml.safe_dump({**MAPPING, "programs": [program]}))
+
+
+def test_build_maps_every_game(site, capsys):
+    """Each game takes the latest listed element out by its season; combinations are its elements, once each."""
+    result = build(site)
+    (p,) = result["programs"]
+    assert [g["elements"] for g in p["games"]] == [
+        ("2012 Maroon", "2015 White", "2011 Maroon"),
+        ("2014 White", "2015 White", "2011 Maroon"),
+        ("2014 White", "2018 White", "2018 Maroon"),
+        ("2014 White", "2018 White", "2018 Maroon"),
+        ("2014 White", "2018 White", "2018 Maroon"),
+    ]
+    assert len(p["combinations"]) == 3
+    rows = {(r["table"], r["id"]): r for r in p["legacy_rows"]}
+    assert rows[("pants", 1)]["spans"] == [("2011 Maroon", 2015, 2016, 2), ("2018 Maroon", 2018, 2025, 3)]
+    assert (
+        hs_uniforms.split_note(rows[("pants", 1)]) == "Split by season: 2011 Maroon 2015–2016; 2018 Maroon 2018–2025."
+    )
+    assert hs_uniforms.split_note(rows[("helmet", 1)]) is None
+    assert hs_uniforms.split_note(rows[("combination", 2)]) == (
+        "Split by season: 2014 White / 2015 White / 2011 Maroon 2016; 2014 White / 2018 White / 2018 Maroon 2018–2025."
+    )
+    assert rows[("combination", 3)]["spans"] == []
+    assert result["reviewed_by"] == "reviewer"
+    hs_uniforms.report(result)
+    out = capsys.readouterr().out
+    assert "Raleigh: 5 games, 3 combinations, from 3 legacy combinations." in out
+    assert "  pants 1 ('maroon pants'): Split by season" in out
+    assert "  1 legacy row(s) no game wears: combination 3" in out
+
+
+def test_row_problems_are_listed_together(site):
+    """An unmapped row, a mapped row the dump lacks and an element not in the inventory are all listed."""
+    with_mapping(site, helmet={1: ["2012 Maroon"], 9: ["2014 White"]}, pants={1: ["2011 Maroon", "2011 Plaid"]})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build(site)
+    assert e.value.lines == [
+        "raleightabledata helmet 2 ('2014 white helmet') is not mapped.",
+        "raleightabledata helmet 9 is mapped, but the legacy database has no such row.",
+        "raleightabledata pants 1: '2011 Plaid' is not a Raleigh pants element in the inventory.",
+    ]
+
+
+def test_game_problems_are_listed_together(site):
+    """A missing combination, an unmapped piece, no element out yet, a newer one passed over, and an unworn listing."""
+    with_mapping(site, jersey={1: ["2015 White"]}, helmet={1: ["2012 Maroon"], 2: ["2014 White", "2012 Maroon"]})
+    with_tables(
+        site,
+        combination=TABLES["combination"][1] + [(4, 7, 1, 1, "odd", "c4.png", "t4.png")],
+        game=[*TABLES["game"][1], (6, 2014, "2014-09-05", "Mize", 1), (7, 2015, "2015-09-11", "Mize", 4),
+              (8, 2015, "2015-09-18", "Mize", 9)],
+    )  # fmt: skip
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build(site)
+    assert e.value.lines == [
+        "raleightabledata game 6 (2014): no element of jersey 1 ('2015 white jersey') was out by then.",
+        "raleightabledata combination 4: helmet 7 is not mapped.",
+        "raleightabledata game 8: combination 9 is not in the dump.",
+        "raleightabledata game 3 (2018): jersey 1 takes '2015 White', but '2018 White' was out by then.",
+        "raleightabledata game 4 (2019): jersey 1 takes '2015 White', but '2018 White' was out by then.",
+        "raleightabledata game 5 (2025): jersey 1 takes '2015 White', but '2018 White' was out by then.",
+        "raleightabledata helmet 2: '2012 Maroon' is listed, but no game takes it.",
+    ]
+
+
+def test_a_bad_mapping_is_refused(site):
+    """A slot map must be {legacy id: [element name, …]}."""
+    with_mapping(site, helmet={1: "2012 Maroon"})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build(site)
+    assert e.value.lines == ["raleightabledata helmet 1: map a legacy id to a list of element names."]
+
+
+def run(site, *args, **kw) -> int:
+    """hs_uniforms.main with --root and --dump."""
+    return hs_uniforms.main([*args, "--dump", str(site["dump"]), "--root", str(site["root"])], **kw)
+
+
+def test_main_check_and_problems(site, capsys):
+    """check prints the summary; problems are listed and exit 1."""
+    assert run(site, "check") == 0
+    assert "Raleigh: 5 games" in capsys.readouterr().out
+    with_mapping(site, pants={})
+    assert run(site, "check") == 1
+    assert "1 problem(s) to settle in configs/imports/hs_uniforms.yaml:" in capsys.readouterr().out
+
+
+def test_load_needs_a_database(site, monkeypatch):
+    """load without DATABASE_URL or --database-url exits with a message."""
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with pytest.raises(SystemExit, match="DATABASE_URL"):
+        run(site, "load")
+
+
+# ------------------------------------------------------------------ Postgres
+
+
+def games(database: str) -> None:
+    """Raleigh's legacy games 1 to 4 in the database, as hs_games.py leaves them; game 5 (2025) is not loaded."""
+    with helpers.psycopg_connect(database) as conn:
+        mize = conn.execute("SELECT id FROM teams WHERE name = 'Mize'").fetchone()[0]
+        raleigh = conn.execute("SELECT id FROM teams WHERE name = 'Raleigh'").fetchone()[0]
+        for legacy_id, _, day, _, _ in TABLES["game"][1][:4]:
+            game = conn.execute(
+                "INSERT INTO games (sport, played_on, source) VALUES ('football', %s, 'ahsfhs') RETURNING id", (day,)
+            ).fetchone()[0]
+            conn.execute(
+                "INSERT INTO appearances (game_id, team_id, side) VALUES (%s, %s, 'home'), (%s, %s, 'away')",
+                (game, raleigh, game, mize),
+            )
+            conn.execute(
+                "INSERT INTO legacy_rows (schema, \"table\", legacy_id, game_id) VALUES ('raleightabledata', 'game', %s, %s)",
+                (str(legacy_id), game),
+            )
+
+
+WORN = """
+SELECT g.played_on, t.name, string_agg(e.name, ' / ' ORDER BY ce.slot)
+FROM appearances a JOIN games g ON g.id = a.game_id JOIN teams t ON t.id = a.team_id
+LEFT JOIN combination_elements ce ON ce.combination_id = a.combination_id LEFT JOIN elements e ON e.id = ce.element_id
+GROUP BY a.id, g.played_on, t.name ORDER BY 1, 2
+"""
+
+LEGACY = """
+SELECT l."table", l.legacy_id, e.name, l.combination_id IS NOT NULL, l.reviewed_by, l.notes, l.image_url
+FROM legacy_rows l LEFT JOIN elements e ON e.id = l.element_id WHERE l."table" <> 'game' ORDER BY 1, 2
+"""
+
+
+def test_load_dry_run_then_apply_twice(site, database, capsys):
+    """A dry run writes nothing; --apply writes; again matches the same combinations; an unused one is deleted."""
+    assert run(site, "load") == 1
+    assert "Raleigh football has no program: run hs_games.py load first." in capsys.readouterr().out
+    assert elements.main(["load", "--apply", "--root", str(site["root"])]) == 0
+    games(database)
+    assert run(site, "load") == 0
+    assert "Dry run" in capsys.readouterr().out
+    assert helpers.rows(database, "SELECT count(*) FROM combinations") == [(0,)]
+    assert run(site, "load", "--apply") == 0
+    out = capsys.readouterr().out
+    assert "combinations inserted: 3" in out and "appearances given a combination: 4" in out
+    assert "legacy games not in the database: 1" in out and "combinations deleted: 0" in out
+    first = helpers.rows(database, WORN)
+    assert [(str(r[0]), r[2]) for r in first if r[1] == "Raleigh"] == [
+        ("2015-09-04", "2012 Maroon / 2015 White / 2011 Maroon"),
+        ("2016-09-02", "2014 White / 2015 White / 2011 Maroon"),
+        ("2018-09-07", "2014 White / 2018 White / 2018 Maroon"),
+        ("2019-09-06", "2014 White / 2018 White / 2018 Maroon"),
+    ]
+    assert {r[1:] for r in first if r[1] == "Mize"} == {("Mize", None)}
+    legacy = helpers.rows(database, LEGACY)
+    assert legacy == [
+        ("combination", "1", None, True, "reviewer", None, "c1.png"),
+        ("combination", "2", None, True, "reviewer", legacy[1][5], "c2.png"),
+        ("combination", "3", None, False, "reviewer", "No game wears it.", "c3.png"),
+        ("helmet", "1", "2012 Maroon", False, "reviewer", None, "h1.png"),
+        ("helmet", "2", "2014 White", False, "reviewer", None, "h2.png"),
+        ("jersey", "1", "2015 White", False, "reviewer", legacy[5][5], "j1.png"),
+        ("pants", "1", "2011 Maroon", False, "reviewer", legacy[6][5], "p1.png"),
+    ]
+    assert legacy[6][5] == "Split by season: 2011 Maroon 2015–2016; 2018 Maroon 2018–2025."
+    assert run(site, "load", "--apply") == 0
+    out = capsys.readouterr().out
+    assert "combinations inserted: 0" in out and "appearances given a combination: 4" in out
+    assert helpers.rows(database, WORN) == first
+    # Game 1 moved to 2018 wears 2018 White and 2018 Maroon: its old combination is left unused.
+    with_tables(site, game=[(1, 2018, "2015-09-04", "Mize", 1), *TABLES["game"][1][1:]])
+    assert run(site, "load", "--apply") == 0
+    assert "combinations deleted: 1" in capsys.readouterr().out
+    assert helpers.rows(database, "SELECT count(*) FROM combinations") == [(3,)]
+
+
+def test_an_element_not_loaded_stops_the_load(site, database, capsys):
+    """An element in the inventory but not yet in the database: load elements.py first."""
+    write(site["root"], [p for p in INVENTORY if "2018 Maroon" not in p])
+    assert elements.main(["load", "--apply", "--root", str(site["root"])]) == 0
+    write(site["root"], INVENTORY)
+    assert run(site, "load", "--apply") == 1
+    assert "Raleigh pants '2018 Maroon' is not in the database: run elements.py load first." in capsys.readouterr().out
+    assert helpers.rows(database, "SELECT count(*) FROM combinations") == [(0,)]

@@ -5,11 +5,11 @@ migrations are generated into `db/migrations/`. This page explains the
 tables and the decisions behind them; the schema file has a comment on
 every table and on the columns that need one.
 
-**Status:** two loaders write to it: every element and artwork file from
-the inventory (`scripts/database/elements.py`), and Raleigh's and
-Taylorsville's football games (`scripts/database/hs_games.py`), both
-below. The legacy uniform rows, the other legacy programs and logos come
-next, in their own PRs.
+**Status:** three loaders write to it: every element and artwork file
+from the inventory (`scripts/database/elements.py`), Raleigh's and
+Taylorsville's football games (`scripts/database/hs_games.py`), and what
+those two teams wore in each game (`scripts/database/hs_uniforms.py`), all
+below. The other legacy programs and logos come next, in their own PRs.
 
 ## Where the data comes from
 
@@ -233,7 +233,41 @@ gives one (`South State`).
 Every old game gets a `legacy_rows` row: the game it became, or none, with
 a note, when a decision left it out. The load runs in one transaction,
 dry-run until `--apply`, and finds an existing game by sport, date and
-teams, so it can run again without duplicating anything.
+teams, so it can run again without duplicating anything. A rerun updates
+a game's two appearances in place, so what `hs_uniforms.py` recorded they
+wore stays; a game whose home and away teams have swapped since stops the
+load, to be put right by hand.
+
+**What Raleigh and Taylorsville wore** (`scripts/database/hs_uniforms.py`,
+configured by `configs/imports/hs_uniforms.yaml`). The old database gives
+each game a combination of a helmet, a jersey and a pants row. The config
+maps each of those rows to the elements it stands for, by the artwork's
+folder names (`2011 maroon rhs helmet` is the element `2004 Maroon`).
+Usually that's one element. Where the old site used one picture for a
+piece that was later redrawn, it lists each: Raleigh's maroon pants are
+`1995 Maroon`, `2011 Maroon` and `2018 Maroon`. A game takes the listed
+element with the latest first year no later than its season. Its three
+elements are its combination: one `combinations` row per program and set
+of elements, shared by every game that wore it, whichever old combination
+it came from. The mapping was reviewed row by row; seven old rows are
+split this way.
+
+The import stops, listing every problem, on: an old row left unmapped, or
+mapped but not in the dump; an element not in the inventory, or listed and
+never taken; a game with no element out by its season; and a game taking
+an element when a newer one of the same colorway, finish, design and
+sequence was out by then. CI can't run it, since the dump stays on the
+Mac, but `tests/test_configs.py` checks every element the config names
+against the inventory.
+
+Each old game's tracked team gets its combination, through the game's
+`legacy_rows` row. Old games not in the database (2025 and 2026, which a
+later engine import loads) are counted but not written. Every old
+helmet, jersey, pants and combination row gets a `legacy_rows` row
+pointing at its element or combination, the earliest where it was split,
+with the split in its notes. A combination of these programs that nothing
+points at any more is deleted. One transaction, dry-run until `--apply`;
+combinations are matched by their elements, so it can run again.
 
 ## Fetched data
 
