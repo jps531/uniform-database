@@ -34,7 +34,6 @@ stay on the Mac; AHSFHS pages are cached in cache/ahsfhs/, gitignored.
 """
 
 import argparse
-import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -45,6 +44,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
 import ahsfhs  # noqa: E402
 import common  # noqa: E402
 import legacy_dump  # noqa: E402
+import pg  # noqa: E402
+from pg import Problems, connect, database_url, one  # noqa: E402
 from publish import slug  # noqa: E402
 
 CONFIG = Path("configs/imports/hs_football.yaml")
@@ -61,15 +62,6 @@ ROUNDS = {
 SUB_EVENTS = {"playoffsSouthState": "South State", "playoffsNorthState": "North State"}
 VENUE_KEYS = {"city", "state", "latitude", "longitude", "home_team", "engine_location"}
 FIELDS = ("score", "date", "side", "missing")
-
-
-class Problems(Exception):
-    """Everything that stops an import, listed together rather than one at a time."""
-
-    def __init__(self, lines: list):
-        """Keep the list of problems."""
-        super().__init__(f"{len(lines)} problem(s)")
-        self.lines = lines
 
 
 # ------------------------------------------------------------------ names
@@ -442,58 +434,17 @@ def report(result: dict, log=print) -> None:
 # ------------------------------------------------------------------ load
 
 
-def database_url(args: argparse.Namespace) -> str:
-    """--database-url, else DATABASE_URL; exits if neither is set."""
-    url = args.database_url or os.environ.get("DATABASE_URL")
-    if not url:
-        sys.exit("Set DATABASE_URL, or pass --database-url.")
-    return url
-
-
-def one(cur, sql: str, params: tuple):
-    """The first column of the first row a query returns, or None."""
-    cur.execute(sql, params)
-    row = cur.fetchone()
-    return row[0] if row else None
-
-
 def load(conn, root: Path, result: dict, sport: str) -> dict:
     """Write `result` in the caller's transaction; returns counts of what was inserted and updated."""
     counts = {"games inserted": 0, "games updated": 0}
-    teams = common.load_teams(root)
     with conn.cursor() as cur:
-        directory = sport.title()
-        cur.execute(
-            "INSERT INTO sports (slug, directory, label) VALUES (%s, %s, %s) ON CONFLICT (slug) DO NOTHING",
-            (sport, directory, directory),
-        )
-        team_ids = {}
-        for name, t in teams.items():
-            team_ids[name] = one(
-                cur,
-                "INSERT INTO teams (name, slug, level, mshs, in_engine) VALUES (%s, %s, %s, %s, %s) "
-                "ON CONFLICT (name) DO UPDATE SET slug = EXCLUDED.slug, level = COALESCE(teams.level, EXCLUDED.level), "
-                "mshs = EXCLUDED.mshs, in_engine = EXCLUDED.in_engine RETURNING id",
-                (name, slug(name), "high_school" if t["mshs"] else None, t["mshs"], t["engine"] or not t["mshs"]),
-            )
-            for alias in t["aliases"]:
-                cur.execute(
-                    "INSERT INTO team_aliases (team_id, alias) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-                    (team_ids[name], alias),
-                )
-        programs = {}
+        pg.write_sport(cur, sport, sport.title())
+        team_ids = pg.write_teams(cur, root)
+        programs = pg.Programs(cur, team_ids)
 
         def program(team: str) -> int:
-            """The program id of `team` in this sport, made if missing."""
-            if team not in programs:
-                cur.execute(
-                    "INSERT INTO programs (team_id, sport) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-                    (team_ids[team], sport),
-                )
-                programs[team] = one(
-                    cur, "SELECT id FROM programs WHERE team_id = %s AND sport = %s", (team_ids[team], sport)
-                )
-            return programs[team]
+            """The program id of `team` in this sport."""
+            return programs.id(team, sport)
 
         season_ids = {}
         for s in result["seasons"]:
@@ -598,13 +549,6 @@ def venue_id(cur, name: str, details: dict, team_ids: dict) -> int:
         (*values, found),
     )
     return found
-
-
-def connect(url: str):
-    """A psycopg connection to `url` (psycopg imported here, so `check` runs without it)."""
-    import psycopg
-
-    return psycopg.connect(url)
 
 
 # ------------------------------------------------------------------ main

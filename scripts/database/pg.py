@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""
+What every import into Postgres shares: the database URL, a connection, one-value queries, and the sport, team and program rows.
+
+The imports (hs_games.py, elements.py) each write in one transaction they
+are handed, and commit only with --apply. psycopg is imported only when a
+connection is made, so a script's checks run without it.
+"""
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
+
+import common  # noqa: E402
+from publish import slug  # noqa: E402
+
+
+class Problems(Exception):
+    """Everything that stops an import, listed together rather than one at a time."""
+
+    def __init__(self, lines: list):
+        """Keep the list of problems."""
+        super().__init__(f"{len(lines)} problem(s)")
+        self.lines = lines
+
+
+def database_url(args: argparse.Namespace) -> str:
+    """--database-url, else DATABASE_URL; exits if neither is set."""
+    url = args.database_url or os.environ.get("DATABASE_URL")
+    if not url:
+        sys.exit("Set DATABASE_URL, or pass --database-url.")
+    return url
+
+
+def connect(url: str):
+    """A psycopg connection to `url` (psycopg imported here, so checks run without it)."""
+    import psycopg
+
+    return psycopg.connect(url)
+
+
+def one(cur, sql: str, params: tuple):
+    """The first column of the first row a query returns, or None."""
+    cur.execute(sql, params)
+    row = cur.fetchone()
+    return row[0] if row else None
+
+
+def write_sport(cur, sport: str, directory: str) -> None:
+    """The sport's row, keyed by slug, with its artwork directory as its label; an existing row is kept."""
+    cur.execute(
+        "INSERT INTO sports (slug, directory, label) VALUES (%s, %s, %s) ON CONFLICT (slug) DO NOTHING",
+        (sport, directory, directory),
+    )
+
+
+def write_teams(cur, root: Path) -> dict:
+    """Every team in configs/teams.yaml, with its aliases: {name: id}. A Mississippi high school is level high_school.
+
+    A team stored under one of its aliases, its name before a rename, is
+    renamed in place, so its programs, games and elements stay its own.
+    """
+    ids = {}
+    for name, t in common.load_teams(root).items():
+        if t["aliases"]:
+            cur.execute(
+                "UPDATE teams SET name = %s WHERE name = ANY(%s) AND NOT EXISTS (SELECT 1 FROM teams WHERE name = %s)",
+                (name, t["aliases"], name),
+            )
+        ids[name] = one(
+            cur,
+            "INSERT INTO teams (name, slug, level, mshs, in_engine) VALUES (%s, %s, %s, %s, %s) "
+            "ON CONFLICT (name) DO UPDATE SET slug = EXCLUDED.slug, level = COALESCE(teams.level, EXCLUDED.level), "
+            "mshs = EXCLUDED.mshs, in_engine = EXCLUDED.in_engine RETURNING id",
+            (name, slug(name), "high_school" if t["mshs"] else None, t["mshs"], t["engine"] or not t["mshs"]),
+        )
+        for alias in t["aliases"]:
+            cur.execute(
+                "INSERT INTO team_aliases (team_id, alias) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                (ids[name], alias),
+            )
+    return ids
+
+
+class Programs:
+    """Program ids by (team, sport), each made the first time it is asked for."""
+
+    def __init__(self, cur, team_ids: dict):
+        """Keep the cursor and the team ids to make programs with."""
+        self.cur, self.team_ids, self.ids = cur, team_ids, {}
+
+    def id(self, team: str, sport: str) -> int:
+        """The id of `team`'s program in `sport`, made if missing."""
+        if (team, sport) not in self.ids:
+            self.cur.execute(
+                "INSERT INTO programs (team_id, sport) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                (self.team_ids[team], sport),
+            )
+            self.ids[(team, sport)] = one(
+                self.cur,
+                "SELECT id FROM programs WHERE team_id = %s AND sport = %s",
+                (self.team_ids[team], sport),
+            )
+        return self.ids[(team, sport)]

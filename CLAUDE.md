@@ -37,8 +37,9 @@ sports without structural change.
 2. **Import the MySQL dump**, under way. Raleigh and Taylorsville football
    are done (`scripts/database/hs_games.py`): AHSFHS schedules, checked
    against the dump, every difference settled in
-   `configs/imports/hs_football.yaml`. Next: the other programs, and the
-   dump's uniform rows mapped to elements. Its game-by-game appearances are
+   `configs/imports/hs_football.yaml`. Elements and their files load from
+   the inventory (`scripts/database/elements.py`). Next: the dump's
+   uniform rows mapped to elements, then the other programs. Its game-by-game appearances are
    the "worn together" data the golden planner currently guesses at from
    filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -110,8 +111,9 @@ Uniform Database/
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
 │   publish/                  publish: artwork to the R2 image bucket, and
 │                             the export the playoff engine reads
-│   database/                 imports into Postgres: hs_games, with
-│                             legacy_dump (the MySQL dump) and ahsfhs
+│   database/                 imports into Postgres: elements, hs_games,
+│                             with pg (shared), legacy_dump (the MySQL
+│                             dump) and ahsfhs
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
@@ -263,7 +265,10 @@ golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.ya
 publish/    publish.py [--store DIR] [--inventory FILE] [--apply]
                                                   artwork to R2 (or a local stand-in), and
                                                   archive/export/v1/football.json
-database/   hs_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
+database/   elements.py check|load [--inventory FILE] [--database-url URL] [--apply]
+                                                  every element and file of the inventory,
+                                                  into Postgres
+            hs_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
                                                   Raleigh and Taylorsville games: AHSFHS
                                                   against the legacy dump, into Postgres
 ```

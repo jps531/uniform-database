@@ -88,6 +88,8 @@ jobs:
         run: uv run --frozen pytest -n auto --cov
       - name: Audit the artwork inventory
         run: uv run --frozen scripts/migration/audit.py
+      - name: Every element and file name parses for the database
+        run: uv run --frozen scripts/database/elements.py check
       # Clones the playoff engine's region files (a public repo), so a school it
       # renames fails here until configs/teams.yaml follows.
       - name: Team names against the playoff engine
