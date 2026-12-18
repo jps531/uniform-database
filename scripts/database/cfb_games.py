@@ -27,7 +27,15 @@ DATABASE: the event. Its `location` is `home`, `road`, or a key the config's
 `events` names (`hawaiiBowl` is the Hawaii Bowl). A CFBD postseason game with
 no event, or a legacy key the config doesn't name, stops the import. The
 config's `games` entries add what neither source has (a venue, a score, an
-event) and correct CFBD's `conference_game` where it is wrong. A game CFBD lists but hasn't completed is left out, with a note.
+event), and can set `conference_game` outright. A game CFBD lists but hasn't
+completed is left out, with a note.
+
+CONFERENCE GAMES. A game counts in the conference record only if CFBD
+calls it a conference game, both teams were in the same conference that
+season (by CFBD's conference for each), and it is a regular-season game
+at no event: never a bowl or a conference championship. Where CFBD's flag
+fails that, the game is not a conference game, with a note; a game
+between conference members that CFBD doesn't flag gets a note only.
 
 LOAD. hs_games.load writes it all, in one transaction, dry-run until
 --apply; a rerun updates the same games and keeps what was worn in them.
@@ -157,6 +165,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         "forfeit": False,
         "overtimes": w["overtimes"],
         "conference_game": w["conference_game"],
+        "conferences": (w["conference"], w["opponent_conference"]),
         "postseason": w["postseason"],
         "event": None,
         "sub_event": None,
@@ -207,6 +216,7 @@ def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, droppe
         "forfeit": False,
         "overtimes": None,
         "conference_game": None,
+        "conferences": (None, None),
         "postseason": False,
         "event": g["event"],
         "sub_event": None,
@@ -251,11 +261,15 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
             out_seasons.append({"team": team, "year": year, "coach": s["head_coach"], "legacy": s})
     games = merge(views, problems)
     apply_extras(games, cfg["games"], cfg["venues"], index, problems)
+    entries = []
     for e in cfg["games"]:
         game = games.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
-        for key in ("event", "conference_game"):
-            if game is not None and key in e:
-                game[key] = e[key]
+        if game is not None:
+            game["event"] = e.get("event", game["event"])
+            entries.append((game, e))
+    notes += conference_games(games.values())
+    for game, e in entries:
+        game["conference_game"] = e.get("conference_game", game["conference_game"])
     for s in out_seasons:
         notes += record_notes(
             s["team"], s.pop("legacy"), [g for g in games.values() if (s["team"], s["year"]) in g["seasons"]]
@@ -284,6 +298,29 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
         "notes": notes,
         "source": "CFBD",
     }
+
+
+def conference_games(games) -> list:
+    """Clear `conference_game` where CFBD's flag breaks the rule (same conference, regular season, no event); returns notes.
+
+    A game between members of one conference that CFBD doesn't flag is noted
+    and left alone: two members can play outside the conference schedule.
+    """
+    notes = []
+    for g in games:
+        ours, theirs = g["conferences"]
+        same = ours is not None and ours == theirs
+        league = g["event"] is None and not g["postseason"]
+        where = f"{g['date']} {g['away']} at {g['home']}"
+        if g["conference_game"] and not (same and league):
+            why = f"is between {ours} and {theirs}"
+            if same:
+                why = f"is the {g['event']}" if g["event"] else "is a postseason game"
+            notes.append(f"{where}: CFBD calls it a conference game, but it {why}; not counted as one.")
+            g["conference_game"] = False
+        elif g["conference_game"] is False and same and league:
+            notes.append(f"{where}: both teams are in {ours}, but CFBD doesn't call it a conference game.")
+    return notes
 
 
 def record(team: str, games: list) -> tuple:

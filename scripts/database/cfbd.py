@@ -105,7 +105,8 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
     Each game: id, date (local, see the module docstring), side (`home` or
     `away`; at a neutral site, the designated side), neutral, opponent (CFBD's
     name), points_for, points_against, overtimes, periods, conference_game,
-    postseason (CFBD's seasonType), notes (CFBD's, often a sponsor's bowl
+    conference and opponent_conference (each team's conference that season,
+    or None), postseason (CFBD's seasonType), notes (CFBD's, often a sponsor's bowl
     name), venue (CFBD's name for it, or None) and completed (False for a
     game not yet played, whose points are None).
 
@@ -132,6 +133,8 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
                 "periods": periods,
                 "overtimes": None if periods is None else max(periods - 4, 0),
                 "conference_game": bool(g["conferenceGame"]),
+                "conference": g.get("homeConference" if home else "awayConference"),
+                "opponent_conference": g.get("awayConference" if home else "homeConference"),
                 "postseason": g["seasonType"] == "postseason",
                 "notes": g.get("notes"),
                 "venue": g.get("venue"),

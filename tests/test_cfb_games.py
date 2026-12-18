@@ -52,7 +52,7 @@ CONFIG = {
         {"team": "Southern Miss", "date": date(2011, 11, 12), "opponent": "Troy", "field": "missing", "keep": "cfbd"},
     ],
     "games": [
-        {"team": "Southern Miss", "date": date(2011, 12, 3), "opponent": "Houston", "conference_game": False},
+        {"team": "Southern Miss", "date": date(2011, 11, 19), "opponent": "FIU", "conference_game": True},
         {"team": "Southern Miss", "date": date(2011, 9, 10), "opponent": "Rice", "venue": "Rice Stadium"},
         {"team": "Southern Miss", "date": date(2011, 11, 19), "opponent": "FIU", "event": "Shreveport Classic"},
     ],
@@ -76,13 +76,13 @@ LEGACY_GAMES = [
 ]
 
 CFBD_2011 = [
-    game("2011-09-10T19:30:00.000Z", "Rice", "Southern Miss", 0, 30, conference=True),
+    game("2011-09-10T19:30:00.000Z", "Rice", "Southern Miss", 0, 30),
     game("2011-10-02T23:00:00.000Z", "Southern Miss", "Memphis", 44, 7, conference=True),
-    game("2011-10-15T23:00:00.000Z", "Southern Miss", "UAB", 31, 3, conference=True),
+    game("2011-10-15T23:00:00.000Z", "Southern Miss", "UAB", 31, 3, conference=True, away_conference="Sun Belt"),
     game("2011-11-19T23:00:00.000Z", "Southern Miss", "FIU", 7, 6),
     game("2011-12-03T17:00:00.000Z", "Houston", "Southern Miss", 28, 49, venue=None, conference=True, lines=3),
     game("2011-12-25T01:00:00.000Z", "Southern Miss", "Nevada", 24, 17, venue=2, neutral=True,
-         season_type="postseason", lines=5),
+         season_type="postseason", lines=5, conference=True),
     game("2011-12-31T01:00:00.000Z", "Southern Miss", "Tulane", None, None, completed=False, lines=0),
 ]  # fmt: skip
 
@@ -177,7 +177,29 @@ def test_build_settles_every_difference(site):
     assert "Southern Miss 2011-12-30 vs. Tulane: not completed on CFBD; not loaded." in notes
     assert "vs. Houston Cougars: CFBD's line score has 3 periods." in notes
     assert "Southern Miss 2011: the legacy database stored 9-2; the games give 7-0." in notes
-    assert "the legacy database stored cusa 9-9; the conference games give 3-0." in notes
+    assert "the legacy database stored cusa 9-9; the conference games give 2-0." in notes
+
+
+def test_conference_games_follow_the_rule(site):
+    """Only CFBD conference games between members, in the regular season at no event, count; the config has the last word."""
+    games = by_opponent(build(site))
+    counted = sorted(name for name, g in games.items() if g["conference_game"])
+    assert counted == ["FIU", "Memphis"]
+    notes = "\n".join(build(site)["notes"])
+    assert (
+        "2011-10-15 UAB at Southern Miss: CFBD calls it a conference game, but it is between Conference USA and Sun Belt"
+        in notes
+    )
+    assert (
+        "2011-12-03 Southern Miss at Houston Cougars: CFBD calls it a conference game, but it is the Conference USA Championship"
+        in notes
+    )
+    assert "2011-12-24 Nevada at Southern Miss: CFBD calls it a conference game, but it is the Hawaii Bowl" in notes
+    assert (
+        "2011-09-10 Southern Miss at Rice: both teams are in Conference USA, but CFBD doesn't call it a conference game."
+        in notes
+    )
+    assert "FIU at Southern Miss: both teams" not in notes
 
 
 def test_problems_are_listed_together(site):

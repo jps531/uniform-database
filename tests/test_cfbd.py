@@ -22,6 +22,8 @@ def game(start: str, home: str, away: str, hp: int | None, ap: int | None, venue
         "awayLineScores": [0] * lines,
         "neutralSite": kw.pop("neutral", False),
         "conferenceGame": kw.pop("conference", False),
+        "homeConference": kw.pop("home_conference", "Conference USA"),
+        "awayConference": kw.pop("away_conference", "Conference USA"),
         "seasonType": kw.pop("season_type", "regular"),
         "notes": kw.pop("notes", None),
         "venue": kw.pop("venue_name", "Stadium"),
@@ -40,7 +42,8 @@ def test_parse_dates_sides_and_overtime():
             game("2011-12-25T01:00:00.000Z", "Southern Miss", "Nevada", 24, 17, venue=2, neutral=True,
                  season_type="postseason", notes="SHERATON HAWAII BOWL"),
             game("2011-09-04T02:00:00.000Z", "Southern Miss", "Louisiana Tech", 19, 17, conference=True),
-            game("2011-12-03T17:00:00.000Z", "Houston", "Southern Miss", 28, 49, venue=None, lines=6),
+            game("2011-12-03T17:00:00.000Z", "Houston", "Southern Miss", 28, 49, venue=None, lines=6,
+                 home_conference="American"),
             game("2011-09-10T19:30:00.000Z", "Marshall", "Rice", 1, 0),
             game("2026-12-20T02:00:00.000Z", "Southern Miss", "Tulane", None, None, venue=3, completed=False,
                  lines=0),
@@ -56,7 +59,9 @@ def test_parse_dates_sides_and_overtime():
     ]
     first, title, bowl, later = games
     assert (first["conference_game"], first["overtimes"], first["periods"], first["postseason"]) == (True, 0, 4, False)
+    assert (first["conference"], first["opponent_conference"]) == ("Conference USA", "Conference USA")
     assert (title["overtimes"], title["periods"], title["venue"]) == (2, 6, "Stadium")
+    assert (title["conference"], title["opponent_conference"]) == ("Conference USA", "American")
     assert (bowl["neutral"], bowl["postseason"], bowl["notes"]) == (True, True, "SHERATON HAWAII BOWL")
     assert (later["completed"], later["overtimes"], later["periods"]) == (False, None, None)
 
