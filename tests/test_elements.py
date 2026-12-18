@@ -210,3 +210,13 @@ def test_a_team_stored_under_an_old_name_is_renamed(project, database):
     assert helpers.rows(database, "SELECT id, name FROM teams WHERE name IN ('Bailey', 'Bailey Magnet')") == [
         (old[0], "Bailey")
     ]
+
+
+def test_an_alias_that_is_another_teams_name_is_not_a_rename(project, database):
+    """Columbia Lions' alias `Columbia` is the Mississippi school's name: loading twice keeps both teams, and their ids."""
+    write(project, ROWS)
+    assert run(project, "load", "--apply") == 0
+    first = helpers.rows(database, "SELECT id, name FROM teams WHERE name LIKE 'Columbia%' ORDER BY name")
+    assert [name for _, name in first] == ["Columbia", "Columbia Lions"]
+    assert run(project, "load", "--apply") == 0
+    assert helpers.rows(database, "SELECT id, name FROM teams WHERE name LIKE 'Columbia%' ORDER BY name") == first

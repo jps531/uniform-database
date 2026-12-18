@@ -62,14 +62,17 @@ def write_teams(cur, root: Path) -> dict:
     """Every team in configs/teams.yaml, with its aliases: {name: id}. A Mississippi high school is level high_school.
 
     A team stored under one of its aliases, its name before a rename, is
-    renamed in place, so its programs, games and elements stay its own.
+    renamed in place, so its programs, games and elements stay its own. An
+    alias that is another team's name (Columbia Lions' `Columbia`) is never
+    taken for an old name: that row is the other team.
     """
     ids = {}
-    for name, t in common.load_teams(root).items():
-        if t["aliases"]:
+    teams = common.load_teams(root)
+    for name, t in teams.items():
+        if old := [a for a in t["aliases"] if a not in teams]:
             cur.execute(
                 "UPDATE teams SET name = %s WHERE name = ANY(%s) AND NOT EXISTS (SELECT 1 FROM teams WHERE name = %s)",
-                (name, t["aliases"], name),
+                (name, old, name),
             )
         ids[name] = one(
             cur,
