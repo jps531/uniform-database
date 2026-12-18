@@ -8,16 +8,14 @@ test gets a new database with db/migrations applied, dropped afterwards.
 Without TEST_DATABASE_URL those tests skip, and the coverage gate notices.
 """
 
-import os
-import uuid
 from datetime import date
 from pathlib import Path
 
 import ahsfhs
+import helpers
 import hs_games
 import pytest
 import yaml
-from helpers import REPO
 from test_ahsfhs import PLAYOFFS, page, row
 
 TEAMS = {
@@ -337,39 +335,6 @@ def test_load_needs_a_database(site, monkeypatch):
 # ------------------------------------------------------------------ Postgres
 
 
-@pytest.fixture
-def database(monkeypatch):
-    """A new database on TEST_DATABASE_URL's server with every migration applied; yields its URL and drops it."""
-    server = os.environ.get("TEST_DATABASE_URL")
-    if not server:
-        pytest.skip("TEST_DATABASE_URL is not set")
-    import psycopg
-    from psycopg.conninfo import conninfo_to_dict, make_conninfo
-
-    name = f"test_{uuid.uuid4().hex[:12]}"
-    with psycopg.connect(server, autocommit=True) as admin:
-        admin.execute(f'CREATE DATABASE "{name}"')
-    url = make_conninfo(**{**conninfo_to_dict(server), "dbname": name})
-    journal = yaml.safe_load((REPO / "db" / "migrations" / "meta" / "_journal.json").read_text())
-    with psycopg.connect(url, autocommit=True) as conn:
-        for entry in journal["entries"]:
-            sql = (REPO / "db" / "migrations" / f"{entry['tag']}.sql").read_text()
-            for statement in sql.split("--> statement-breakpoint"):
-                conn.execute(statement)
-    monkeypatch.setenv("DATABASE_URL", url)
-    yield url
-    with psycopg.connect(server, autocommit=True) as admin:
-        admin.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
-
-
-def rows(url: str, sql: str) -> list:
-    """Every row a query returns."""
-    import psycopg
-
-    with psycopg.connect(url) as conn:
-        return conn.execute(sql).fetchall()
-
-
 GAMES = """
 SELECT g.played_on, th.name, h.score, ta.name, a.score, g.neutral_site, v.name, g.forfeit, g.overtimes,
        g.event, g.sub_event, g.round, g.source, hs.year_start, aws.year_start
@@ -386,14 +351,14 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
     """A dry run writes nothing; --apply writes; a second --apply updates the same games."""
     assert run(site, "load") == 0
     assert "Dry run" in capsys.readouterr().out
-    assert rows(database, "SELECT count(*) FROM games") == [(0,)]
+    assert helpers.rows(database, "SELECT count(*) FROM games") == [(0,)]
     assert run(site, "load", "--apply") == 0
     assert "games inserted: 8" in capsys.readouterr().out
-    first = rows(database, GAMES)
+    first = helpers.rows(database, GAMES)
     assert run(site, "load", "--apply") == 0
     out = capsys.readouterr().out
     assert "games inserted: 0" in out and "games updated: 8" in out
-    assert rows(database, GAMES) == first
+    assert helpers.rows(database, GAMES) == first
     assert first[1] == (
         date(2019, 8, 29),
         "Raleigh",
@@ -413,12 +378,14 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
     )
     assert first[3][:9] == (date(2019, 9, 12), "Raleigh", 7, "Bay Springs", 6, True, "Wayne County", False, 1)
     assert first[7][9:13] == ("MHSAA Playoffs", "South State", "First Round", "ahsfhs")
-    assert rows(database, "SELECT count(*) FROM teams") == [(len(TEAMS["teams"]),)]
-    assert rows(database, "SELECT count(*), count(game_id) FROM legacy_rows WHERE \"table\" = 'game'") == [(9, 8)]
-    assert rows(database, "SELECT t.name, s.schedule_complete, c.name FROM seasons s JOIN programs p ON p.id = s.program_id "
+    assert helpers.rows(database, "SELECT count(*) FROM teams") == [(len(TEAMS["teams"]),)]
+    assert helpers.rows(database, "SELECT count(*), count(game_id) FROM legacy_rows WHERE \"table\" = 'game'") == [
+        (9, 8)
+    ]
+    assert helpers.rows(database, "SELECT t.name, s.schedule_complete, c.name FROM seasons s JOIN programs p ON p.id = s.program_id "
                 "JOIN teams t ON t.id = p.team_id LEFT JOIN season_coaches sc ON sc.season_id = s.id "
                 "LEFT JOIN coaches c ON c.id = sc.coach_id ORDER BY 1") == [("Raleigh", True, "Coach R"), ("Taylorsville", True, None)]  # fmt: skip
-    assert rows(
+    assert helpers.rows(
         database,
         "SELECT v.name, v.city, v.state, v.latitude, v.longitude, t.name, v.engine_location_id "
         "FROM venues v JOIN teams t ON t.id = v.home_team_id ORDER BY 1",
@@ -426,4 +393,4 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
         ("Amory Stadium", "Amory", "MS", 34.0, -88.5, "Amory", 7),
         ("Wayne County", None, None, None, None, "Wayne County", None),
     ]
-    assert rows(database, "SELECT alias FROM team_aliases ORDER BY 1") == [("Bailey",), ("Mize HS",)]
+    assert helpers.rows(database, "SELECT alias FROM team_aliases ORDER BY 1") == [("Bailey",), ("Mize HS",)]

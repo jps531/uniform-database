@@ -238,3 +238,21 @@ def placed(file, slot="jersey", vp="icon", element="2020 Maroon", number=None, s
     }
     p.update(kw)
     return p
+
+
+# --- Postgres ----------------------------------------------------------------
+
+
+def rows(url: str, sql: str) -> list:
+    """Every row a query returns."""
+    import psycopg
+
+    with psycopg.connect(url) as conn:
+        return conn.execute(sql).fetchall()
+
+
+def psycopg_connect(url: str):
+    """An autocommit psycopg connection to `url`, for a test to set rows up directly."""
+    import psycopg
+
+    return psycopg.connect(url, autocommit=True)
