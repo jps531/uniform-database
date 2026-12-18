@@ -147,7 +147,9 @@ To rename: add the old name to the team's `aliases`, then run
 folder file by file. It refuses a team with uniform data: that rename also
 touches the golden suite, so do it by hand. The database loaders
 (`scripts/database/`) then rename the team's row in place, keeping its
-games and elements, because the old name is its alias. `tests/test_configs.py` checks
+games and elements, because the old name is its alias (an alias that is
+another team's name, like Columbia Lions' `Columbia`, is never taken for an
+old name). `tests/test_configs.py` checks
 the registry itself: unique names, the `St.` rule, unambiguous aliases.
 
 ## Logos and graphics
