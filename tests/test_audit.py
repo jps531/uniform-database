@@ -317,6 +317,29 @@ def test_unknown_word_in_a_file_name(cfg, clean):
     assert not [f for f in found if f[0] == "naming" and f[1] in (seq, surname)]
 
 
+def test_two_sequence_letters_in_a_row(cfg, clean):
+    """Two letters side by side are a naming error; a letter after the number and another after a patch are not."""
+    typo = f"Marks/Football/{T}/Helmets Right/2000 White/2000 White Speedflex C D 26.png"
+    variant = f"Football/{T}/Jerseys Front/2024 Gold/2024 Gold 34 A NCAA B.png"
+    rows = [
+        *clean,
+        png(cfg, typo, "football-helmet-right", "F", native=True),
+        png(cfg, variant, "football-jersey-front", "D"),
+    ]
+    found = run(rows)
+    assert ("naming", typo, "'C D': two sequence letters in a row, where a name takes one (a typo?)") in found
+    assert not [f for f in found if f[0] == "naming" and f[1] == variant]
+
+
+def test_adjacent_letters():
+    """Tokens are set aside first, so a capital inside a patch is never a letter."""
+    tokens = ["Beef O Bradys Bowl", "Speedflex", "NCAA"]
+    assert audit.adjacent_letters("2000 White Speedflex C D 26", "2000 White", tokens) == ["C D"]
+    assert audit.adjacent_letters("2024 Gold 34 A NCAA B", "2024 Gold", tokens) == []
+    assert audit.adjacent_letters("2009 Maroon A Beef O Bradys Bowl", "2009 Maroon", tokens) == []
+    assert audit.adjacent_letters("2009 Maroon A O B", "2009 Maroon", tokens) == ["A O", "O B"]
+
+
 def test_unknown_words():
     """Tokens, the number and single capitals are known; anything else is returned in order."""
     tokens = ["Speedflex", "Speed", "NCAA"]
