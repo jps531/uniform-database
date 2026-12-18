@@ -155,12 +155,16 @@ sources write to them:
   import compares each with the games and lists the differences. Many old
   seasons hold only some games (1936 football is stored as 7-3, with only
   its Orange Bowl among the games).
-- **A forfeit is a final game with `forfeit` set,** scored 12-0, as MHSAA
-  counts a forfeit for its playoff tiebreakers. The flag keeps it apart
-  from a game that was played. (Taylorsville's three 2020 forfeit wins are
-  the first.)
+- **A forfeit is a final game with `forfeit` set.** A game played and
+  later forfeited keeps its score from the field: Raleigh beat Morton
+  34-29 in 2015, and Morton forfeited it for an ineligible player. A game
+  never played is scored 12-0 (Taylorsville's three 2020 forfeit wins).
+  Either way, anything ranking teams counts a forfeit as 12-0, as MHSAA
+  does for its playoff tiebreakers, not by the score shown.
 - **A game's venue is set when it is known,** neutral sites first:
-  Raleigh's and Taylorsville's 2022 openers were played at Wayne County.
+  Raleigh's and Taylorsville's 2022 openers were played at Wayne County,
+  and Taylorsville's 2020 title game at Mississippi Veterans Memorial
+  Stadium.
 - **Conferences are kept as history, by program.** Realignment means a
   team's conference depends on the season, and a school's sports can be
   in different conferences, so memberships run over spans of seasons for
@@ -194,7 +198,11 @@ have, needs a decision in the config (`keep: legacy` or `keep: ahsfhs`).
 An unsettled difference, a decision that matches nothing, or an opponent
 missing from `configs/teams.yaml` stops the import and is listed. The
 config's `games` entries add what neither source has: a venue, or a
-forfeit's 12-0 score where AHSFHS shows 1-0.
+forfeit's 12-0 score where AHSFHS shows 1-0 for a game never played. Its
+`venues` give a venue's city, coordinates, home team and the playoff
+engine's location id: Taylorsville's 2020 title game, which AHSFHS places
+in "Jackson", was at Mississippi Veterans Memorial Stadium, the engine's
+location 4. A site AHSFHS gives with no venue loaded is listed as a note.
 
 AHSFHS details: `@` is away, `vs.` home, neither a neutral site; `*` marks
 a district (region) game, which becomes `conference_game`; `W (2OT)` is a

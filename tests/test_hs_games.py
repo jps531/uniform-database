@@ -55,7 +55,18 @@ CONFIG = {
         {"team": "Taylorsville", "date": date(2019, 10, 2), "opponent": "Heidelberg", "score": [12, 0]},
         {"team": "Taylorsville", "date": date(2019, 10, 9), "opponent": "Mize", "venue": "Wayne County"},
         {"team": "Bailey Magnet", "date": date(2019, 8, 1), "opponent": "Taylorsville", "score": [0, 12]},
+        {"team": "Raleigh", "date": date(2019, 11, 8), "opponent": "Amory", "venue": "Amory Stadium"},
     ],
+    "venues": {
+        "Amory Stadium": {
+            "city": "Amory",
+            "state": "MS",
+            "latitude": 34.0,
+            "longitude": -88.5,
+            "home_team": "Amory",
+            "engine_location": 7,
+        }
+    },
 }
 
 GAME_COLUMNS = [
@@ -134,7 +145,7 @@ def site(project, tmp_path) -> dict:
             row("Fri., Sep. 6", "@", "Mize", 21, 14, "W", star=True),
             row("Fri., Sep. 13", "vs.", "Bay Springs", 7, 6, "W (OT)"),
             PLAYOFFS,
-            row("Fri., Nov. 8", "@", "Amory", 0, 42, "L", note="1st Round Playoffs"),
+            row("Fri., Nov. 8", "@", "Amory", 0, 42, "L", site="Amory", note="1st Round Playoffs"),
         )
     )
     ahsfhs.page_path(cache, "Taylorsville", 2019).write_text(
@@ -142,7 +153,7 @@ def site(project, tmp_path) -> dict:
             2019,
             row("Thu., Aug. 1", "vs.", "Bailey", 30, 0, "#Won"),
             row("Thu., Aug. 29", "@", "Raleigh", 36, 8, "W"),
-            row("Wed., Oct. 2", "vs.", "Heidelberg", 1, 0, "#Won", star=True),
+            row("Wed., Oct. 2", "vs.", "Heidelberg", 1, 0, "#Won", site="Laurel", star=True),
             row("Wed., Oct. 9", "@", "Mize", 7, 0, "W", star=True),
         )
     )
@@ -182,6 +193,8 @@ def test_build_settles_every_difference(site):
     assert (alone["source"], alone["neutral"], alone["home"], alone["playoffs"]) == ("legacy", True, "Amory", False)
     playoff = games[date(2019, 11, 8)]
     assert (playoff["round"], playoff["sub_event"], playoff["playoffs"]) == ("First Round", "South State", True)
+    assert (playoff["site"], playoff["venue"]) == ("Amory", "Amory Stadium")
+    assert result["venues"]["Amory Stadium"]["engine_location"] == 7
     bailey = games[date(2019, 8, 1)]
     assert (bailey["home_score"], bailey["away"], bailey["away_score"], bailey["legacy"][0][2]) == (
         12,
@@ -193,13 +206,17 @@ def test_build_settles_every_difference(site):
         {"team": "Raleigh", "year": 2019, "coach": "Coach R"},
         {"team": "Taylorsville", "year": 2019, "coach": None},
     ]
-    assert result["notes"] == ["Raleigh 2019: the legacy database stored 3-1; the games give 2-2."]
+    assert result["notes"] == [
+        "Raleigh 2019: the legacy database stored 3-1; the games give 2-2.",
+        "2019-10-02 Heidelberg at Taylorsville: AHSFHS gives the site as Laurel; no venue is loaded.",
+    ]
 
 
 def test_unsettled_problems_are_listed_together(site):
     """Without decisions, every difference is listed, plus unknown names, rounds, a missing page and stale entries."""
     cfg = dict(CONFIG, decisions=[CONFIG["decisions"][0], {**CONFIG["decisions"][0], "date": date(2019, 1, 1)}])
     cfg["games"] = CONFIG["games"] + [{"team": "Raleigh", "date": date(2019, 1, 1), "opponent": "Mize", "venue": "X"}]
+    cfg["venues"] = {**CONFIG["venues"], "Nowhere Field": {"home_team": "Nowhere High"}, "Plain Field": None}
     cfg["programs"] = CONFIG["programs"] + [{"team": "Mize", "schema": "mizetabledata"}]
     (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump(cfg))
     dump_file(
@@ -227,6 +244,8 @@ def test_unsettled_problems_are_listed_together(site):
     assert "Raleigh 2019-11-08 vs. Amory: in the legacy database, not on AHSFHS." in lines
     assert "Decision for Raleigh 2019-01-01 vs. Mize HS (score) matched no difference." in lines
     assert "Game entry for Raleigh 2019-01-01 vs. Mize matches no game." in lines
+    assert "Game entry for Raleigh 2019-01-01: venue 'X' is not in `venues` or configs/teams.yaml." in lines
+    assert "Venue Nowhere Field: home team is not in configs/teams.yaml." in lines
 
 
 def test_unknown_legacy_opponent(site):
@@ -270,6 +289,17 @@ def test_bad_decision_is_refused(site):
     (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump(cfg))
     with pytest.raises(hs_games.Problems, match="1 problem"):
         hs_games.load_config(site["root"])
+
+
+def test_bad_venue_is_refused(site):
+    """A venue with a key the load doesn't know is a problem before anything else runs."""
+    cfg = dict(CONFIG, venues={"Somewhere": {"capacity": 9000}})
+    (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump(cfg))
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.load_config(site["root"])
+    assert e.value.lines == [
+        "Venue Somewhere: keys must be among city, engine_location, home_team, latitude, longitude, state."
+    ]
 
 
 def run(site, *args, **kw) -> int:
@@ -388,7 +418,12 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
     assert rows(database, "SELECT t.name, s.schedule_complete, c.name FROM seasons s JOIN programs p ON p.id = s.program_id "
                 "JOIN teams t ON t.id = p.team_id LEFT JOIN season_coaches sc ON sc.season_id = s.id "
                 "LEFT JOIN coaches c ON c.id = sc.coach_id ORDER BY 1") == [("Raleigh", True, "Coach R"), ("Taylorsville", True, None)]  # fmt: skip
-    assert rows(database, "SELECT v.name, t.name FROM venues v JOIN teams t ON t.id = v.home_team_id") == [
-        ("Wayne County", "Wayne County")
+    assert rows(
+        database,
+        "SELECT v.name, v.city, v.state, v.latitude, v.longitude, t.name, v.engine_location_id "
+        "FROM venues v JOIN teams t ON t.id = v.home_team_id ORDER BY 1",
+    ) == [
+        ("Amory Stadium", "Amory", "MS", 34.0, -88.5, "Amory", 7),
+        ("Wayne County", None, None, None, None, "Wayne County", None),
     ]
     assert rows(database, "SELECT alias FROM team_aliases ORDER BY 1") == [("Bailey",), ("Mize HS",)]

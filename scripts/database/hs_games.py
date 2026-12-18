@@ -59,6 +59,7 @@ ROUNDS = {
     "Championship Game": "Championship Game",
 }
 SUB_EVENTS = {"playoffsSouthState": "South State", "playoffsNorthState": "North State"}
+VENUE_KEYS = {"city", "state", "latitude", "longitude", "home_team", "engine_location"}
 FIELDS = ("score", "date", "side", "missing")
 
 
@@ -103,6 +104,10 @@ def load_config(root: Path) -> dict:
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or ahsfhs."])
     cfg.setdefault("decisions", [])
     cfg.setdefault("games", [])
+    cfg["venues"] = cfg.get("venues") or {}
+    for name, details in cfg["venues"].items():
+        if not set(details or {}) <= VENUE_KEYS:
+            raise Problems([f"Venue {name}: keys must be among {', '.join(sorted(VENUE_KEYS))}."])
     return cfg
 
 
@@ -358,12 +363,25 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                     f"{team} {year}: the legacy database stored {stored[0]}-{stored[1]}; the games give {derived[0]}-{derived[1]}."
                 )
     games = merge(views, problems)
-    apply_extras(games, cfg["games"], index, problems)
+    apply_extras(games, cfg["games"], cfg["venues"], index, problems)
+    venues = {}
+    for name, details in cfg["venues"].items():
+        details = dict(details or {})
+        if "home_team" in details:
+            details["home_team"] = resolve(index, details["home_team"])
+            if details["home_team"] is None:
+                problems.append(f"Venue {name}: home team is not in configs/teams.yaml.")
+        venues[name] = details
     problems += decisions.unused()
     if problems:
         raise Problems(problems)
     ordered = sorted(games.values(), key=lambda g: (g["date"], g["home"]))
-    return {"seasons": seasons, "games": ordered, "dropped": sorted(dropped), "notes": notes}
+    notes += [
+        f"{g['date']} {g['away']} at {g['home']}: AHSFHS gives the site as {g['site']}; no venue is loaded."
+        for g in ordered
+        if g["site"] and not g["venue"]
+    ]
+    return {"seasons": seasons, "games": ordered, "venues": venues, "dropped": sorted(dropped), "notes": notes}
 
 
 def won(view: dict) -> bool | None:
@@ -387,9 +405,16 @@ def merge(views: dict, problems: list) -> dict:
     return games
 
 
-def apply_extras(games: dict, extras: list, index: dict, problems: list) -> None:
-    """The config's `games` entries: a venue or a score that neither source has."""
+def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems: list) -> None:
+    """The config's `games` entries: a venue or a score that neither source has.
+
+    A venue is one of the config's `venues`, or a team's name for its home ground.
+    """
     for e in extras:
+        if "venue" in e and e["venue"] not in venues and resolve(index, e["venue"]) is None:
+            problems.append(
+                f"Game entry for {e['team']} {e['date']}: venue {e['venue']!r} is not in `venues` or configs/teams.yaml."
+            )
         team, opponent = resolve(index, e["team"]), resolve(index, e["opponent"])
         game = games.get((e["date"], frozenset((team, opponent))))
         if game is None:
@@ -499,11 +524,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             venue = None
             if g["venue"]:
                 if g["venue"] not in venues:
-                    venues[g["venue"]] = one(cur, "SELECT id FROM venues WHERE name = %s", (g["venue"],)) or one(
-                        cur,
-                        "INSERT INTO venues (name, home_team_id) VALUES (%s, %s) RETURNING id",
-                        (g["venue"], team_ids.get(g["venue"])),
-                    )
+                    venues[g["venue"]] = venue_id(cur, g["venue"], result["venues"].get(g["venue"], {}), team_ids)
                 venue = venues[g["venue"]]
             fields = (
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["conference_game"], g["overtimes"],
@@ -551,6 +572,32 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             )
     counts["seasons"] = len(season_ids)
     return counts
+
+
+def venue_id(cur, name: str, details: dict, team_ids: dict) -> int:
+    """The venue's id, inserted or updated with the config's details; a team's name alone is that team's home ground."""
+    values = (
+        details.get("city"),
+        details.get("state"),
+        details.get("latitude"),
+        details.get("longitude"),
+        team_ids.get(details.get("home_team", name)),
+        details.get("engine_location"),
+    )
+    found = one(cur, "SELECT id FROM venues WHERE name = %s", (name,))
+    if found is None:
+        return one(
+            cur,
+            "INSERT INTO venues (name, city, state, latitude, longitude, home_team_id, engine_location_id) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id",
+            (name, *values),
+        )
+    cur.execute(
+        "UPDATE venues SET city = %s, state = %s, latitude = %s, longitude = %s, home_team_id = %s, "
+        "engine_location_id = %s WHERE id = %s",
+        (*values, found),
+    )
+    return found
 
 
 def connect(url: str):
