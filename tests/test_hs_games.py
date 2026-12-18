@@ -1,0 +1,394 @@
+"""Tests for hs_games.py: matching legacy games to AHSFHS's, settling differences, and loading Postgres.
+
+Synthetic throughout: a small teams.yaml and import config in a throwaway
+project, dump files written here, and AHSFHS pages built by test_ahsfhs's
+helpers. The load tests need a Postgres server: TEST_DATABASE_URL names one
+(CI runs a service; locally, any server you can create databases on). Each
+test gets a new database with db/migrations applied, dropped afterwards.
+Without TEST_DATABASE_URL those tests skip, and the coverage gate notices.
+"""
+
+import os
+import uuid
+from datetime import date
+from pathlib import Path
+
+import ahsfhs
+import hs_games
+import pytest
+import yaml
+from helpers import REPO
+from test_ahsfhs import PLAYOFFS, page, row
+
+TEAMS = {
+    "teams": {
+        "Raleigh": {"mshs": True},
+        "Taylorsville": {"mshs": True},
+        "Mize": {"mshs": True, "aliases": ["Mize HS"]},
+        "Amory": {"mshs": True},
+        "Bay Springs": {"mshs": True},
+        "Heidelberg": {"mshs": True},
+        "Wayne County": {"mshs": True},
+        "Bailey Magnet": {"mshs": True, "engine": False, "aliases": ["Bailey"]},
+        "Alabama": None,
+    }
+}
+
+CONFIG = {
+    "sport": "football",
+    "through": 2024,
+    "programs": [
+        {"team": "Raleigh", "schema": "raleightabledata"},
+        {"team": "Taylorsville", "schema": "taylorsvilletabledata"},
+    ],
+    "decisions": [
+        {"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize HS", "field": "score", "keep": "legacy"},
+        {"team": "Raleigh", "date": date(2019, 9, 12), "opponent": "Bay Springs", "field": "date", "keep": "legacy"},
+        {"team": "Raleigh", "date": date(2019, 9, 12), "opponent": "Bay Springs", "field": "side", "keep": "legacy"},
+        {"team": "Taylorsville", "date": date(2019, 10, 9), "opponent": "Mize", "field": "side", "keep": "legacy"},
+        {"team": "Taylorsville", "date": date(2019, 10, 20), "opponent": "Amory", "field": "missing", "keep": "legacy"},
+        {"team": "Taylorsville", "date": date(2019, 11, 1), "opponent": "Mize", "field": "missing", "keep": "ahsfhs"},
+        {"team": "Taylorsville", "date": date(2019, 8, 2), "opponent": "Bailey", "field": "date", "keep": "ahsfhs"},
+    ],
+    "games": [
+        {"team": "Raleigh", "date": date(2019, 9, 12), "opponent": "Bay Springs", "venue": "Wayne County"},
+        {"team": "Taylorsville", "date": date(2019, 10, 2), "opponent": "Heidelberg", "score": [12, 0]},
+        {"team": "Taylorsville", "date": date(2019, 10, 9), "opponent": "Mize", "venue": "Wayne County"},
+        {"team": "Bailey Magnet", "date": date(2019, 8, 1), "opponent": "Taylorsville", "score": [0, 12]},
+    ],
+}
+
+GAME_COLUMNS = [
+    "gameID",
+    "yr",
+    "gameday",
+    "opponentName",
+    "result",
+    "points_for",
+    "points_against",
+    "location",
+    "comboID",
+]
+
+
+def sql_value(v) -> str:
+    """One Python value as mysqldump writes it."""
+    if v is None:
+        return "NULL"
+    if isinstance(v, str):
+        return "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
+    return str(v)
+
+
+def dump_file(folder: Path, schema: str, seasons: list, games: list) -> None:
+    """Write one schema's dump file with its season and game tables."""
+    season_cols = ["yr", "head_coach", "wins", "losses"]
+    parts = []
+    for table, cols, rows in (("season", season_cols, seasons), ("game", GAME_COLUMNS, games)):
+        body = ",\n".join(f"  `{c}` text" for c in cols)
+        parts.append(f"CREATE TABLE `{table}` (\n{body}\n) ENGINE=InnoDB;")
+        if rows:
+            values = ",".join("(" + ",".join(sql_value(v) for v in r) + ")" for r in rows)
+            parts.append(f"INSERT INTO `{table}` VALUES {values};")
+    (folder / f"dump-{schema}-202612171821.sql").write_text("\n".join(parts) + "\n")
+
+
+@pytest.fixture
+def site(project, tmp_path) -> dict:
+    """A project with the small registry and import config, a dump folder and cached AHSFHS pages."""
+    (project / "configs" / "teams.yaml").write_text(yaml.safe_dump(TEAMS))
+    (project / "configs" / "imports").mkdir(exist_ok=True)
+    (project / hs_games.CONFIG).write_text(yaml.safe_dump(CONFIG))
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    dump_file(
+        dump,
+        "raleightabledata",
+        [(2019, "Coach R", 3, 1), (2025, "Coach R", 0, 0)],
+        [
+            (1, 2019, "2019-08-29", "Taylorsville", "Loss", 8, 36, "home", 1),
+            (2, 2019, "2019-09-06", "Mize HS", "Win", 21, 10, "road", 1),
+            (3, 2019, "2019-09-12", "Bay Springs", "Win", 7, 6, "neutral", 1),
+            (4, 2019, "2019-11-08", "Amory", "Loss", 0, 42, "playoffsSouthState", 1),
+            (5, 2025, "2025-08-29", "Amory", "Win", 1, 0, "home", 1),
+        ],
+    )
+    dump_file(
+        dump,
+        "taylorsvilletabledata",
+        [(2019, None, 5, 0)],
+        [
+            (1, 2019, "2019-08-29", "Raleigh", "Win", 36, 8, "road", 1),
+            (2, 2019, "2019-10-09", "Mize", "Win", 7, 0, "home", 1),
+            (3, 2019, "2019-10-20", "Amory", "Win", 14, 7, "playoffsThirdRound", 1),
+            (4, 2019, "2019-11-01", "Mize", "Win", 3, 0, "road", 1),
+            (5, 2019, "2019-08-02", "Bailey", "Win", 30, 0, "home", 1),
+        ],
+    )
+    cache = project / ahsfhs.CACHE
+    cache.mkdir(parents=True)
+    ahsfhs.page_path(cache, "Raleigh", 2019).write_text(
+        page(
+            2019,
+            row("Thu., Aug. 29", "vs.", "Taylorsville", 8, 36, "L"),
+            row("Fri., Sep. 6", "@", "Mize", 21, 14, "W", star=True),
+            row("Fri., Sep. 13", "vs.", "Bay Springs", 7, 6, "W (OT)"),
+            PLAYOFFS,
+            row("Fri., Nov. 8", "@", "Amory", 0, 42, "L", note="1st Round Playoffs"),
+        )
+    )
+    ahsfhs.page_path(cache, "Taylorsville", 2019).write_text(
+        page(
+            2019,
+            row("Thu., Aug. 1", "vs.", "Bailey", 30, 0, "#Won"),
+            row("Thu., Aug. 29", "@", "Raleigh", 36, 8, "W"),
+            row("Wed., Oct. 2", "vs.", "Heidelberg", 1, 0, "#Won", star=True),
+            row("Wed., Oct. 9", "@", "Mize", 7, 0, "W", star=True),
+        )
+    )
+    return {"root": project, "dump": dump, "cache": cache}
+
+
+def by_date(result: dict) -> dict:
+    """The built games keyed by date."""
+    return {g["date"]: g for g in result["games"]}
+
+
+def test_build_settles_every_difference(site):
+    """Matched games take AHSFHS's facts except where a decision keeps the legacy one; extras apply; 2025 is skipped."""
+    result = hs_games.build(site["root"], site["dump"], site["cache"])
+    games = by_date(result)
+    assert sorted(games) == [
+        date(2019, 8, 1), date(2019, 8, 29), date(2019, 9, 6), date(2019, 9, 12),
+        date(2019, 10, 2), date(2019, 10, 9), date(2019, 10, 20), date(2019, 11, 8),
+    ]  # fmt: skip
+    shared = games[date(2019, 8, 29)]
+    assert (shared["home"], shared["home_score"], shared["away"], shared["away_score"]) == (
+        "Raleigh",
+        8,
+        "Taylorsville",
+        36,
+    )
+    assert shared["legacy"] == [("raleightabledata", 1, "Taylorsville"), ("taylorsvilletabledata", 1, "Raleigh")]
+    assert shared["seasons"] == [("Raleigh", 2019), ("Taylorsville", 2019)]
+    mize = games[date(2019, 9, 6)]
+    assert (mize["home"], mize["home_score"], mize["away_score"], mize["conference_game"]) == ("Mize", 10, 21, True)
+    bay = games[date(2019, 9, 12)]
+    assert (bay["home"], bay["neutral"], bay["venue"], bay["overtimes"]) == ("Raleigh", True, "Wayne County", 1)
+    forfeit = games[date(2019, 10, 2)]
+    assert (forfeit["forfeit"], forfeit["home_score"], forfeit["away_score"]) == (True, 12, 0)
+    assert games[date(2019, 10, 9)]["home"] == "Taylorsville"
+    alone = games[date(2019, 10, 20)]
+    assert (alone["source"], alone["neutral"], alone["home"], alone["playoffs"]) == ("legacy", True, "Amory", False)
+    playoff = games[date(2019, 11, 8)]
+    assert (playoff["round"], playoff["sub_event"], playoff["playoffs"]) == ("First Round", "South State", True)
+    bailey = games[date(2019, 8, 1)]
+    assert (bailey["home_score"], bailey["away"], bailey["away_score"], bailey["legacy"][0][2]) == (
+        12,
+        "Bailey Magnet",
+        0,
+        "Bailey",
+    )
+    assert result["seasons"] == [
+        {"team": "Raleigh", "year": 2019, "coach": "Coach R"},
+        {"team": "Taylorsville", "year": 2019, "coach": None},
+    ]
+    assert result["notes"] == ["Raleigh 2019: the legacy database stored 3-1; the games give 2-2."]
+
+
+def test_unsettled_problems_are_listed_together(site):
+    """Without decisions, every difference is listed, plus unknown names, rounds, a missing page and stale entries."""
+    cfg = dict(CONFIG, decisions=[CONFIG["decisions"][0], {**CONFIG["decisions"][0], "date": date(2019, 1, 1)}])
+    cfg["games"] = CONFIG["games"] + [{"team": "Raleigh", "date": date(2019, 1, 1), "opponent": "Mize", "venue": "X"}]
+    cfg["programs"] = CONFIG["programs"] + [{"team": "Mize", "schema": "mizetabledata"}]
+    (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump(cfg))
+    dump_file(
+        site["dump"],
+        "mizetabledata",
+        [(2019, None, 0, 0)],
+        [(1, 2019, "2019-09-06", "Nowhere High", "Loss", 0, 1, "home", 1)],
+    )
+    text = ahsfhs.page_path(site["cache"], "Raleigh", 2019).read_text()
+    text = text.replace(">Amory<", ">Unknown U<").replace("Team=Amory", "Team=Unknown U")
+    text = text.replace("Fri., Nov. 8", "Fri., Nov. 15").replace(
+        PLAYOFFS, PLAYOFFS + row("Fri., Nov. 8", "@", "Amory", 0, 42, "L", note="Bowl Game")
+    )
+    ahsfhs.page_path(site["cache"], "Raleigh", 2019).write_text(text)
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(site["root"], site["dump"], site["cache"])
+    lines = e.value.lines
+    assert "AHSFHS Raleigh 2019: opponent 'Unknown U' is not in configs/teams.yaml." in lines
+    assert "AHSFHS Raleigh 2019: unknown round 'Bowl Game'." in lines
+    assert "No AHSFHS page for Mize 2019: run `hs_games.py fetch` first." in lines
+    assert (
+        "Raleigh 2019-09-12 vs. Bay Springs: date is 2019-09-12 in the legacy database, 2019-09-13 on AHSFHS." in lines
+    )
+    assert "Raleigh 2019-09-12 vs. Bay Springs: side is neutral in the legacy database, home on AHSFHS." in lines
+    assert "Raleigh 2019-11-08 vs. Amory: in the legacy database, not on AHSFHS." in lines
+    assert "Decision for Raleigh 2019-01-01 vs. Mize HS (score) matched no difference." in lines
+    assert "Game entry for Raleigh 2019-01-01 vs. Mize matches no game." in lines
+
+
+def test_unknown_legacy_opponent(site):
+    """A legacy opponent missing from teams.yaml is a problem, named with its schema and id."""
+    teams = {"teams": {k: v for k, v in TEAMS["teams"].items() if k != "Heidelberg"}}
+    (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump(teams))
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(site["root"], site["dump"], site["cache"])
+    assert "AHSFHS Taylorsville 2019: opponent 'Heidelberg' is not in configs/teams.yaml." in e.value.lines
+    dump_file(
+        site["dump"],
+        "taylorsvilletabledata",
+        [(2019, None, 0, 0)],
+        [(9, 2019, "2019-10-02", "Heidelberg", "Win", 1, 0, "home", 1)],
+    )
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(site["root"], site["dump"], site["cache"])
+    assert "taylorsvilletabledata game 9: opponent 'Heidelberg' is not in configs/teams.yaml." in e.value.lines
+
+
+def test_tracked_teams_must_agree(site):
+    """The two pages of a game between tracked teams must tell the same story."""
+    path = ahsfhs.page_path(site["cache"], "Taylorsville", 2019)
+    path.write_text(path.read_text().replace("&nbsp;36&nbsp;", "&nbsp;35&nbsp;"))
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(site["root"], site["dump"], site["cache"])
+    assert "Raleigh and Taylorsville disagree about their game of 2019-08-29." in e.value.lines
+
+
+def test_pair_falls_back_to_the_score():
+    """Far apart dates still match on the same opponent and score; otherwise the legacy game is unmatched."""
+    g = {"date": date(2014, 9, 22), "opponent": "Poplarville", "score": (6, 31)}
+    w = {"date": date(2014, 8, 22), "opponent": "Poplarville", "points_for": 6, "points_against": 31}
+    assert hs_games.pair([g], [w]) == ([(g, w)], [])
+    assert hs_games.pair([g], [{**w, "points_for": 7}]) == ([], [g])
+
+
+def test_bad_decision_is_refused(site):
+    """A decision with an unknown field or keep is a problem before anything else runs."""
+    cfg = dict(CONFIG, decisions=[{**CONFIG["decisions"][0], "keep": "both"}])
+    (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump(cfg))
+    with pytest.raises(hs_games.Problems, match="1 problem"):
+        hs_games.load_config(site["root"])
+
+
+def run(site, *args, **kw) -> int:
+    """hs_games.main with --root and --dump."""
+    return hs_games.main([*args, "--dump", str(site["dump"]), "--root", str(site["root"])], **kw)
+
+
+def test_main_check_and_problems(site, capsys):
+    """check prints the summary; problems are listed and exit 1."""
+    assert run(site, "check") == 0
+    out = capsys.readouterr().out
+    assert "2 seasons and 8 games." in out and "note: Raleigh 2019" in out
+    cfg = dict(CONFIG, decisions=[{**CONFIG["decisions"][0], "keep": "both"}])
+    (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump(cfg))
+    assert run(site, "check") == 1
+    assert "1 problem(s) to settle" in capsys.readouterr().out
+
+
+def test_main_fetch(site, monkeypatch, capsys):
+    """fetch asks for every legacy season through `through`, from each program's dump."""
+    asked = []
+    monkeypatch.setattr(ahsfhs, "fetch", lambda cache, pages: asked.extend(pages) or 1)
+    assert run(site, "fetch") == 0
+    assert asked == [("Raleigh", 2019), ("Taylorsville", 2019)]
+    assert "Fetched 1 page(s)" in capsys.readouterr().out
+
+
+def test_load_needs_a_database(site, monkeypatch):
+    """load without DATABASE_URL or --database-url exits with a message."""
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with pytest.raises(SystemExit, match="DATABASE_URL"):
+        run(site, "load")
+
+
+# ------------------------------------------------------------------ Postgres
+
+
+@pytest.fixture
+def database(monkeypatch):
+    """A new database on TEST_DATABASE_URL's server with every migration applied; yields its URL and drops it."""
+    server = os.environ.get("TEST_DATABASE_URL")
+    if not server:
+        pytest.skip("TEST_DATABASE_URL is not set")
+    import psycopg
+    from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+    name = f"test_{uuid.uuid4().hex[:12]}"
+    with psycopg.connect(server, autocommit=True) as admin:
+        admin.execute(f'CREATE DATABASE "{name}"')
+    url = make_conninfo(**{**conninfo_to_dict(server), "dbname": name})
+    journal = yaml.safe_load((REPO / "db" / "migrations" / "meta" / "_journal.json").read_text())
+    with psycopg.connect(url, autocommit=True) as conn:
+        for entry in journal["entries"]:
+            sql = (REPO / "db" / "migrations" / f"{entry['tag']}.sql").read_text()
+            for statement in sql.split("--> statement-breakpoint"):
+                conn.execute(statement)
+    monkeypatch.setenv("DATABASE_URL", url)
+    yield url
+    with psycopg.connect(server, autocommit=True) as admin:
+        admin.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
+
+
+def rows(url: str, sql: str) -> list:
+    """Every row a query returns."""
+    import psycopg
+
+    with psycopg.connect(url) as conn:
+        return conn.execute(sql).fetchall()
+
+
+GAMES = """
+SELECT g.played_on, th.name, h.score, ta.name, a.score, g.neutral_site, v.name, g.forfeit, g.overtimes,
+       g.event, g.sub_event, g.round, g.source, hs.year_start, aws.year_start
+FROM games g
+JOIN appearances h ON h.game_id = g.id AND h.side = 'home' JOIN teams th ON th.id = h.team_id
+JOIN appearances a ON a.game_id = g.id AND a.side = 'away' JOIN teams ta ON ta.id = a.team_id
+LEFT JOIN venues v ON v.id = g.venue_id
+LEFT JOIN seasons hs ON hs.id = h.season_id LEFT JOIN seasons aws ON aws.id = a.season_id
+ORDER BY g.played_on
+"""
+
+
+def test_load_dry_run_then_apply_twice(site, database, capsys):
+    """A dry run writes nothing; --apply writes; a second --apply updates the same games."""
+    assert run(site, "load") == 0
+    assert "Dry run" in capsys.readouterr().out
+    assert rows(database, "SELECT count(*) FROM games") == [(0,)]
+    assert run(site, "load", "--apply") == 0
+    assert "games inserted: 8" in capsys.readouterr().out
+    first = rows(database, GAMES)
+    assert run(site, "load", "--apply") == 0
+    out = capsys.readouterr().out
+    assert "games inserted: 0" in out and "games updated: 8" in out
+    assert rows(database, GAMES) == first
+    assert first[1] == (
+        date(2019, 8, 29),
+        "Raleigh",
+        8,
+        "Taylorsville",
+        36,
+        False,
+        None,
+        False,
+        0,
+        None,
+        None,
+        None,
+        "ahsfhs",
+        2019,
+        2019,
+    )
+    assert first[3][:9] == (date(2019, 9, 12), "Raleigh", 7, "Bay Springs", 6, True, "Wayne County", False, 1)
+    assert first[7][9:13] == ("MHSAA Playoffs", "South State", "First Round", "ahsfhs")
+    assert rows(database, "SELECT count(*) FROM teams") == [(len(TEAMS["teams"]),)]
+    assert rows(database, "SELECT count(*), count(game_id) FROM legacy_rows WHERE \"table\" = 'game'") == [(9, 8)]
+    assert rows(database, "SELECT t.name, s.schedule_complete, c.name FROM seasons s JOIN programs p ON p.id = s.program_id "
+                "JOIN teams t ON t.id = p.team_id LEFT JOIN season_coaches sc ON sc.season_id = s.id "
+                "LEFT JOIN coaches c ON c.id = sc.coach_id ORDER BY 1") == [("Raleigh", True, "Coach R"), ("Taylorsville", True, None)]  # fmt: skip
+    assert rows(database, "SELECT v.name, t.name FROM venues v JOIN teams t ON t.id = v.home_team_id") == [
+        ("Wayne County", "Wayne County")
+    ]
+    assert rows(database, "SELECT alias FROM team_aliases ORDER BY 1") == [("Bailey",), ("Mize HS",)]

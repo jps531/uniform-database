@@ -15,8 +15,8 @@ history, Weebly).
 |---|---|
 | Rescue the legacy sites (MySQL dump, Weebly prose, PNG/PSD sources) | done |
 | Asset pipeline: 7 sports standardized, 48 composition templates, golden suite clean | done |
-| Postgres schema (Drizzle) | draft: [docs/schema.md](docs/schema.md) |
-| Import the MySQL game-by-game data | next |
+| Postgres schema (Drizzle) | done: [docs/schema.md](docs/schema.md) |
+| Import the MySQL game-by-game data | under way: Raleigh and Taylorsville football first |
 | Upload assets to Cloudflare R2 | planned |
 | Next.js site | planned |
 | Migrate and retire both legacy sites | planned |
@@ -39,7 +39,7 @@ the golden suite uses, so CI can run it.
 | `assets/` | The artwork, not tracked: see below |
 | `db/` | The Postgres schema (Drizzle) and its migrations: [docs/schema.md](docs/schema.md) |
 | `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 48 view templates, slots and colorways, and each sport's token vocabulary |
-| `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket) |
+| `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket), `database/` (importing games into Postgres) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |
 | `tests/` | Unit tests for every script (pytest), on synthetic artwork |
 | `docs/` | [reference.md](docs/reference.md), the full pipeline reference: naming grammar, invariants, eras and canvases, composition, and the mistakes not to repeat. [golden_suite.md](docs/golden_suite.md), the golden suite and its CI |
@@ -290,6 +290,25 @@ Publishing to R2 needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
 the keychain or an untracked file, never in the repository.
 [docs/reference.md, "Publishing"](docs/reference.md#publishing) has the
 key layout, sizes, the export and the 90-day sweep.
+
+## Import games
+
+`hs_games.py` imports Raleigh's and Taylorsville's football games: every
+season the old database has, through 2024, with its full schedule from
+AHSFHS (ahsfhs.org), checked game by game against the old database. Each
+difference is settled in `configs/imports/hs_football.yaml`; one that isn't
+stops the import and is listed. The old database's dump files stay on the
+Mac and are passed with `--dump`.
+
+```
+uv run scripts/database/hs_games.py fetch --dump DIR            # AHSFHS pages into cache/ (10+ seconds apart)
+uv run scripts/database/hs_games.py check --dump DIR            # match, settle, report
+uv run scripts/database/hs_games.py load --dump DIR             # dry run against DATABASE_URL
+uv run scripts/database/hs_games.py load --dump DIR --apply     # write
+```
+
+Fetched pages stay in `cache/`, which git ignores:
+[docs/schema.md, "Fetched data"](docs/schema.md#fetched-data).
 
 ## Before you change artwork
 

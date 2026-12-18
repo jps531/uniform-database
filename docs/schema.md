@@ -5,9 +5,10 @@ migrations are generated into `db/migrations/`. This page explains the
 tables and the decisions behind them; the schema file has a comment on
 every table and on the columns that need one.
 
-**Status: draft.** Nothing reads or writes the database yet. The legacy
-import and the loaders from the configs and inventory come next, in their
-own PRs.
+**Status:** the first import writes to it: Raleigh's and Taylorsville's
+football games (`scripts/database/hs_games.py`, below). The other legacy
+programs and the loaders from the configs and inventory come next, in
+their own PRs.
 
 ## Where the data comes from
 
@@ -86,8 +87,9 @@ sources write to them:
   Raleigh against Taylorsville is one game with two appearances, not two
   games. It has the date, sport, status (final, suspended, cancelled), a
   neutral-site flag and the venue, the event, sub-event and round, a
-  doubleheader number, a forfeit flag, its source, and the playoff
-  engine's `game_id`.
+  doubleheader number, a forfeit flag, whether it was a conference or
+  region game, how many overtimes, its source, and the playoff engine's
+  `game_id`.
 - `venues`: where games are played, with coordinates for maps. A
   Mississippi high school venue carries the playoff engine's location id,
   and its coordinates are copied from the engine, so both sites put it in
@@ -176,6 +178,46 @@ GitHub Actions rather than on the server, run with a memory limit, and the
 server needs a swap file. If it still doesn't fit, the site moves to its
 own Lightsail server and connects to the database there.
 
+## Imports
+
+**Raleigh and Taylorsville football** (`scripts/database/hs_games.py`,
+configured by `configs/imports/hs_football.yaml`). Every season the old
+database has, through 2024, is imported with its full schedule from
+AHSFHS, so `schedule_complete` is true and the record is derived. The
+head coach comes from the old database. From 2025 on the playoff engine is
+the source, in a later import.
+
+Each old game is matched to an AHSFHS game of the same season and
+opponent: the same date, else the nearest within a week, else the same
+score. A difference in date, score or side, or an old game AHSFHS doesn't
+have, needs a decision in the config (`keep: legacy` or `keep: ahsfhs`).
+An unsettled difference, a decision that matches nothing, or an opponent
+missing from `configs/teams.yaml` stops the import and is listed. The
+config's `games` entries add what neither source has: a venue, or a
+forfeit's 12-0 score where AHSFHS shows 1-0.
+
+AHSFHS details: `@` is away, `vs.` home, neither a neutral site; `*` marks
+a district (region) game, which becomes `conference_game`; `W (2OT)` is a
+win in double overtime; `#Won` is a forfeit. A neutral-site game with no
+designated home team takes the opponent as home. Playoff games get event
+`MHSAA Playoffs`, AHSFHS's round, and the old database's sub-event where it
+gives one (`South State`).
+
+Every old game gets a `legacy_rows` row: the game it became, or none, with
+a note, when a decision left it out. The load runs in one transaction,
+dry-run until `--apply`, and finds an existing game by sport, date and
+teams, so it can run again without duplicating anything.
+
+## Fetched data
+
+Pages and API responses fetched for an import are kept in `cache/` at the
+project root, which git ignores; CI fails if anything under it is tracked.
+They are the sources' data, not ours to republish, and the
+CollegeFootballData and CollegeBasketballData terms forbid publishing their
+data as a dataset or putting a key in a public repository. AHSFHS pages
+are fetched at least 10 seconds apart and never twice. API keys come from
+the keychain or the environment. The old database's dump stays on the Mac.
+
 ## Open questions
 
 - **A source for conference history** for every D1 program, not just the
@@ -184,7 +226,8 @@ own Lightsail server and connects to the database there.
 
 ## Checked
 
-The draft migration was applied to a scratch Postgres 16 and loaded with:
+The first draft migration was applied to a scratch Postgres 16 and loaded
+with:
 
 - every team in `teams.yaml`;
 - every uniform and `Marks/` file in the inventory: 2,352 elements and
@@ -197,13 +240,15 @@ Both old schemas agree on every score and side, and they also agree on the
 
 ## Changing the schema
 
-Edit `db/schema.ts`, then regenerate the migration from `db/`:
+Edit `db/schema.ts`, then generate a new migration from `db/`, named for
+the change:
 
 ```
 npm ci
 npm run typecheck
-npm run generate
+npm run generate -- --name what_changed
 ```
 
-Commit the schema and the migration together. CI regenerates the migration
-and fails if it differs from the committed one.
+Commit the schema and the migration together. Never edit a migration
+already merged: each change is a new one. CI regenerates and fails if the
+schema has a change no migration covers.

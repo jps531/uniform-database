@@ -452,6 +452,10 @@ export const games = pgTable(
     venueId: integer().references(() => venues.id),
     /** Won or lost by forfeit, not played. Scored as MHSAA scores a forfeit: 12-0. */
     forfeit: boolean().notNull().default(false),
+    /** A conference or region game, counted in the conference record; null where the source doesn't say. */
+    conferenceGame: boolean(),
+    /** Overtime periods played: 0 for none, 2 for double overtime; null where the source doesn't say. */
+    overtimes: smallint(),
     /** The event, if any: `Orange Bowl`, `NCAA Tournament`, `MHSAA Playoffs`, `SEC Tournament`. */
     event: text(),
     /** The part of the event, if it has parts: `Starkville Regional`, `South State`. */
@@ -471,6 +475,7 @@ export const games = pgTable(
     index().on(t.playedOn),
     check("game_of_day", sql`${t.gameOfDay} IN (1, 2)`),
     check("forfeit_is_final", sql`NOT ${t.forfeit} OR ${t.status} = 'final'`),
+    check("overtimes_not_negative", sql`${t.overtimes} >= 0`),
   ],
 );
 
