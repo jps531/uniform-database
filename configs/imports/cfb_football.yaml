@@ -1,0 +1,62 @@
+# The college football import: what scripts/database/cfb_games.py loads, and
+# how each difference between the two sources was settled.
+#
+# SOURCES. CollegeFootballData (CFBD, api.collegefootballdata.com) is the
+# source for every game of every season the legacy database
+# (hailstateunisdatabase.com) has a uniform for. The legacy database's own
+# games are matched to CFBD's; where the two disagree, a decision below says
+# which to keep. CFBD's responses stay in cache/cfbd/, out of git.
+#
+# A difference with no decision stops the import, and so does a decision
+# that matches no difference: when either source changes, the import says
+# so rather than guess. Run `cfb_games.py check --dump DIR` to list them.
+#
+# Opponent names are configs/teams.yaml names (an alias is accepted), for
+# CFBD's names and the legacy database's alike.
+
+sport: football
+
+# `cfbd` is CFBD's name for the team, where it isn't the teams.yaml name.
+programs:
+  - team: Southern Miss
+    schema: usmtabledata
+
+# The legacy database's `location` keys for games at an event, and the
+# event each becomes: a bowl by its name that season, as its patches have it.
+# A game at one is at a neutral site unless CFBD says otherwise (a
+# conference championship at the higher seed's stadium).
+events:
+  cusaChampionship: Conference USA Championship
+  libertyBowl: Liberty Bowl
+  newOrleansBowl: New Orleans Bowl
+  gmacBowl: GMAC Bowl
+  papaJohnsBowl: PapaJohns.com Bowl
+  beefOBradysBowl: "Beef 'O' Brady's Bowl"
+  hawaiiBowl: Hawaii Bowl
+  heartOfDallasBowl: Heart of Dallas Bowl
+  independenceBowl: Independence Bowl
+  armedForcesBowl: Armed Forces Bowl
+  lendingTreeBowl: LendingTree Bowl
+
+# One per difference. `date` is the legacy database's date for the game;
+# `field` is score, date, side or missing (a legacy game CFBD doesn't have);
+# `keep` is legacy or cfbd.
+decisions:
+  # The legacy totals are typos (32 for 23); CFBD's line scores add up to its own.
+  - { team: Southern Miss, date: 2003-09-13, opponent: Memphis, field: score, keep: cfbd }
+  - { team: Southern Miss, date: 2004-10-02, opponent: South Florida, field: score, keep: cfbd }
+  - { team: Southern Miss, date: 2006-10-21, opponent: Virginia Tech, field: score, keep: cfbd }
+
+  # A day off in the legacy database; CFBD's dates are right (2016: Friday,
+  # Nov. 25; 2024: Saturday, Nov. 16; 2026: Saturday, Nov. 28).
+  - { team: Southern Miss, date: 2016-11-26, opponent: Louisiana Tech, field: date, keep: cfbd }
+  - { team: Southern Miss, date: 2024-11-15, opponent: Texas State, field: date, keep: cfbd }
+  - { team: Southern Miss, date: 2026-11-27, opponent: Old Dominion, field: date, keep: cfbd }
+
+# Venues a `games` entry names (see hs_football.yaml).
+venues: {}
+
+# What neither source has, by the date as decided: a venue, a score or an
+# event; and `conference_game`, set outright, for what the import's rule
+# (same conference, regular season, no event) can't see.
+games: []

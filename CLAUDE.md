@@ -41,7 +41,10 @@ sports without structural change.
    the inventory (`scripts/database/elements.py`), and what Raleigh and
    Taylorsville wore in each game from the dump's uniform rows, mapped to
    elements in `configs/imports/hs_uniforms.yaml`
-   (`scripts/database/hs_uniforms.py`). Next: the other programs. Their
+   (`scripts/database/hs_uniforms.py`). Southern Miss football's games
+   are done the same way from CollegeFootballData
+   (`scripts/database/cfb_games.py`, `configs/imports/cfb_football.yaml`);
+   its uniforms come next. Then the other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -114,8 +117,8 @@ Uniform Database/
 │   publish/                  publish: artwork to the R2 image bucket, and
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
-│                             hs_uniforms, with pg (shared), legacy_dump
-│                             (the MySQL dump) and ahsfhs
+│                             hs_uniforms, cfb_games, with pg (shared),
+│                             legacy_dump (the MySQL dump), ahsfhs and cfbd
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
@@ -273,6 +276,10 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             hs_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
                                                   Raleigh and Taylorsville games: AHSFHS
                                                   against the legacy dump, into Postgres
+            cfb_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
+                                                  college games (Southern Miss): CFBD
+                                                  against the legacy dump, into Postgres;
+                                                  fetch takes the key from CFBD_API_KEY
             hs_uniforms.py check|load --dump DIR [--inventory FILE] [--database-url URL] [--apply]
                                                   what they wore in each game: the dump's
                                                   uniform rows as combinations of elements

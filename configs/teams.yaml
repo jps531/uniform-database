@@ -33,7 +33,7 @@ teams:
   Alabama State:
   Alcorn State: { aliases: [Alcorn] }
   Amory: { mshs: true }
-  Appalachian State: { aliases: [App State] }
+  Appalachian State: { aliases: [App State, Appalachian St.] }
   Arizona:
   Arizona State:
   Arizona Western:
@@ -113,8 +113,8 @@ teams:
   ETSU:
   Eupora: { mshs: true }
   Evansville:
-  FAU:
-  FIU:
+  FAU: { aliases: [Florida Atlantic] }
+  FIU: { aliases: [Florida International] }
   Florida:
   Florida State:
   Forest: { mshs: true }
@@ -194,7 +194,7 @@ teams:
   Marshall:
   Maryland Eastern Shore:
   McLaurin: { mshs: true }
-  McNeese State: { aliases: [McNeese] }
+  McNeese State: { aliases: [McNeese, McNeese St.] }
   Memphis:
   Mendenhall: { mshs: true }
   Mercer:
@@ -243,7 +243,7 @@ teams:
   Northside: { mshs: true }
   Northwest:
   Northwestern:
-  Northwestern State:
+  Northwestern State: { aliases: [Northwestern St.] }
   Notre Dame:
   Noxubee County: { mshs: true }
   Oak Grove: { mshs: true }
@@ -270,7 +270,7 @@ teams:
   Pisgah: { mshs: true }
   Pitt:
   Poplarville: { mshs: true }
-  Prairie View: { aliases: [Prarie View] }
+  Prairie View: { aliases: [Prarie View, Prairie View A&M] }
   Prentiss: { mshs: true }
   Presbyterian Christian: { mshs: true, aliases: [PCS] }
   Princeton:
@@ -290,7 +290,7 @@ teams:
   Sam Houston:
   Samford:
   San Jose State:
-  Savannah State:
+  Savannah State: { aliases: [Savannah St.] }
   Scott Central: { mshs: true }
   SE Louisiana: { aliases: [SELA] }
   Seminary: { mshs: true }
@@ -345,7 +345,7 @@ teams:
   UC San Diego:
   UCF:
   UCLA:
-  UConn:
+  UConn: { aliases: [Connecticut] }
   UCSB:
   ULM: { aliases: [UL Monroe] }
   UMass:
@@ -354,7 +354,7 @@ teams:
   Union: { mshs: true }
   UNLV:
   USC:
-  USF:
+  USF: { aliases: [South Florida] }
   UT Arlington:
   UT Chattanooga:
   UT Martin:

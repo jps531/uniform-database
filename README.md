@@ -320,7 +320,20 @@ uv run scripts/database/hs_games.py load --dump DIR             # dry run agains
 uv run scripts/database/hs_games.py load --dump DIR --apply     # write
 ```
 
-Fetched pages stay in `cache/`, which git ignores:
+`cfb_games.py` does the same for college football, from
+CollegeFootballData (CFBD) instead of AHSFHS: Southern Miss, every season
+the old database has a uniform for, settled in
+`configs/imports/cfb_football.yaml`. `fetch` needs a CFBD API key in
+`CFBD_API_KEY`; take it from the keychain, never a file.
+
+```
+export CFBD_API_KEY=…                                           # from the keychain
+uv run scripts/database/cfb_games.py fetch --dump DIR           # CFBD responses into cache/, once each
+uv run scripts/database/cfb_games.py check --dump DIR           # match, settle, report
+uv run scripts/database/cfb_games.py load --dump DIR --apply    # write (without --apply: dry run)
+```
+
+Fetched pages and responses stay in `cache/`, which git ignores:
 [docs/schema.md, "Fetched data"](docs/schema.md#fetched-data).
 
 `hs_uniforms.py` then records what Raleigh and Taylorsville wore in each

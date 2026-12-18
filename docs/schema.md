@@ -5,10 +5,11 @@ migrations are generated into `db/migrations/`. This page explains the
 tables and the decisions behind them; the schema file has a comment on
 every table and on the columns that need one.
 
-**Status:** three loaders write to it: every element and artwork file
+**Status:** four loaders write to it: every element and artwork file
 from the inventory (`scripts/database/elements.py`), Raleigh's and
-Taylorsville's football games (`scripts/database/hs_games.py`), and what
-those two teams wore in each game (`scripts/database/hs_uniforms.py`), all
+Taylorsville's football games (`scripts/database/hs_games.py`), what
+those two teams wore in each game (`scripts/database/hs_uniforms.py`), and
+Southern Miss's football games (`scripts/database/cfb_games.py`), all
 below. The other legacy programs and logos come next, in their own PRs.
 
 ## Where the data comes from
@@ -268,6 +269,38 @@ pointing at its element or combination, the earliest where it was split,
 with the split in its notes. A combination of these programs that nothing
 points at any more is deleted. One transaction, dry-run until `--apply`;
 combinations are matched by their elements, so it can run again.
+
+**Southern Miss football** (`scripts/database/cfb_games.py`, configured
+by `configs/imports/cfb_football.yaml`). The same import as Raleigh's and
+Taylorsville's, with CollegeFootballData (CFBD) as the schedule source:
+every season the old database has a uniform for (all 24, 2003 to 2026)
+with its full schedule, matched game by game to the old one, each
+difference settled by a decision (`keep: legacy` or `keep: cfbd`), and
+written by `hs_games.load`, so it reruns the same way. All 301 old games
+match a CFBD game; three scores and three dates were typos in the old
+database, settled for CFBD.
+
+From CFBD come the date, the side (at a neutral site, CFBD's designated
+home team), the neutral-site flag, both scores, whether it was a
+conference game, and overtimes, counted from the line score (six periods
+is double overtime). CFBD gives kickoffs in UTC, so each date is taken in
+the venue's time zone (Central where CFBD has no venue): a 9 pm kickoff on
+Sept. 3 is Sept. 4 in UTC. The event comes from the old database: its
+`location` is `home`, `road`, or a key the config's `events` names, as the
+bowl was called that season (`gmacBowl` is the GMAC Bowl). A CFBD
+postseason game with no event stops the import.
+
+A game counts in the conference record only if CFBD calls it a
+conference game, both teams were in the same conference that season (by
+CFBD's conference for each), and it is a regular-season game at no event.
+Bowls and conference championships never count, whatever CFBD says: it
+flags all three Southern Miss C-USA title games, the 2003 Liberty Bowl and
+two games against California (Pac-10) as conference games. Each game the
+rule overrules is listed as a note, and so is one between members that
+CFBD doesn't flag. A config `games` entry can still set `conference_game`
+outright. The old database's stored records, overall and in conference
+(`cusa_wins`), are compared with the games: with the rule, every C-USA
+record it stored agrees except 2006, where it counted the title game.
 
 ## Fetched data
 
