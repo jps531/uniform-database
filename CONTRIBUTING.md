@@ -28,8 +28,9 @@ whatever its size:
 
 - **One topic per PR.** A fix you find along the way that's off topic gets
   its own PR.
-- **CI must be green** before merging (`.github/workflows/ci.yml`). Two
-  jobs: `checks` (lint, formatting, docstrings, every config file parses,
+- **CI must be green** before merging (`.github/workflows/ci.yml`). Three
+  jobs: `schema` (the Drizzle schema typechecks and its migration is
+  current), `checks` (lint, formatting, docstrings, every config file parses,
   the unit tests, the inventory audit, the team names against the playoff engine, and 95% coverage of every script) and `golden` (the golden
   suite on `golden/fixture/`). Run the same locally first:
 
@@ -42,6 +43,7 @@ whatever its size:
   uv run scripts/migration/audit.py
   uv run scripts/migration/engine_names.py
   uv run scripts/golden/golden_ci.py
+  (cd db && npm ci && npm run typecheck && npm run generate)  # then: no change in db/migrations
   ```
 
   When `golden` fails, the job summary lists why, and the run's

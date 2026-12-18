@@ -1,0 +1,209 @@
+# The database schema
+
+The site's Postgres database, defined with Drizzle in `db/schema.ts`. Its
+migrations are generated into `db/migrations/`. This page explains the
+tables and the decisions behind them; the schema file has a comment on
+every table and on the columns that need one.
+
+**Status: draft.** Nothing reads or writes the database yet. The legacy
+import and the loaders from the configs and inventory come next, in their
+own PRs.
+
+## Where the data comes from
+
+The configs and the artwork stay the source of truth for the artwork. The
+database is loaded from them and never edited by hand where they already
+say something:
+
+| Tables | Loaded from |
+|---|---|
+| `sports` | the sport directories (`canvas_definitions.yaml`) |
+| `teams`, `team_aliases` | `configs/teams.yaml` |
+| `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
+| `elements`, `element_files`, `element_file_tokens`, `logos` | `assets/inventory.tsv` |
+| `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
+| `conferences`, `conference_memberships` | a conference history, source still to be chosen |
+| `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
+| `tags`, `game_tags` | by hand, and by rules in the loader |
+| `legacy_rows` | the legacy MySQL database |
+
+Games don't stay frozen at the import. Once the site is live, two more
+sources write to them:
+
+- **Importers** from the APIs: CollegeFootballData and
+  CollegeBasketballData for college schedules and scores, and the playoff
+  engine for Mississippi high school games from 2025 on. Each game records
+  where it came from in `games.source`.
+- **Submitted corrections,** reviewed and approved before they change
+  anything, as the playoff engine's overrides are. Their table comes with
+  the site; an approved one sets `source` to `override`.
+
+## The tables
+
+**Who and what.**
+- `sports`: keyed by slug (`mens_basketball`), with the artwork directory name.
+- `teams`: every team in `teams.yaml`, tracked or opponent. `name` is the
+  folder name, which is also the key shared with the playoff engine.
+  `display_name` is a shorter one for where the full name won't fit or
+  look right (`Ole Miss`, `MRA`).
+- `team_aliases`: other spellings. An alias can be another team's name, so
+  it is never unique.
+- `programs`: a team in a sport. Seasons, elements and combinations belong
+  to one.
+- `conferences` and `conference_memberships`: a program's conference over
+  a span of seasons, as the playoff engine keeps regions. By program, not
+  team, since a school's baseball can be in a different conference from
+  its football. A season's conference is the membership that covers it.
+- `coaches`: a coach as a person, once, so one coach's seasons at every
+  school they led can be listed together.
+- `seasons` and `season_coaches`: a program's season. `year_start` is the
+  year it began (2019 for 2019-20), and `label` is how it is shown.
+  `season_coaches` links a season to its coaches, in order, so a season can
+  have two or more, each with a note (`Interim`). Each of a team's games names its coach (below).
+  A season with its full schedule (`schedule_complete`) holds no record: it
+  is derived from its games. One without stores its record, entered by
+  hand.
+
+**Artwork.**
+- `elements`: one element FOLDER (`2004 Maroon`) in a program and slot,
+  with its first year, colorway, finish, design and sequence. Opponent
+  helmets and hats from `Marks/` are elements of the opponent's program.
+  `first_year` is null where the folder has none (`Marks/Baseball` hats
+  like `Camo`).
+- `element_files`: one artwork FILE, keyed by its path, with tree, viewpoint,
+  form, sequence, number, surname, era and the inventory hash. `tree` is
+  `uniform` for the sport tree and `mark` for native-scale `Marks/`, since
+  a helmet has a file in each. Numbers are text and stay text.
+- `element_file_tokens`: the patches and variations a file names.
+- `tokens`: the vocabulary, one row per sport per token. A patch or
+  variation has an `operation`: `adds`, or `removes` where the vocabulary
+  says `operation: removes` (`Empty Shoulders`).
+- `logos`: `Marks/Logos`, which are not uniform elements but are published
+  beside helmets.
+
+**Games.**
+- `games`: one row per game, however many tracked teams played in it.
+  Raleigh against Taylorsville is one game with two appearances, not two
+  games. It has the date, sport, status (final, suspended, cancelled), a
+  neutral-site flag and the venue, the event, sub-event and round, a
+  doubleheader number, a forfeit flag, its source, and the playoff
+  engine's `game_id`.
+- `venues`: where games are played, with coordinates for maps. A
+  Mississippi high school venue carries the playoff engine's location id,
+  and its coordinates are copied from the engine, so both sites put it in
+  the same place.
+- `appearances`: a team in a game, with its side, score and combination.
+  Every game has exactly two, one per side. A tracked team's appearance
+  also names its season and, when the season had more than one coach, which
+  coach coached that game.
+- `appearance_files`: which file to show for one game in place of the
+  combination's: a player's number and name on the day he had a memorable
+  game, or a one-game patch or sticker. A file is one drawn image, so it
+  shows a number and a patch together only if a file was drawn with both.
+- `appearance_tokens`: the patches and variations worn in one game but not
+  in the combination's other games (a memorial sticker, a one-game patch).
+  This is the record of what was worn, whatever file is shown; where no
+  file is chosen, the loader picks one carrying these tokens, as
+  `compose.py --with` does.
+- `tags` and `game_tags`: labels for games. Some are added by hand
+  (`Homecoming`, `Super Bulldog Weekend`); others by rules in the loader
+  (`Opening Weekend`, `Thanksgiving Day`). Each tag on a game records
+  which.
+- `combinations` and `combination_elements`: what a team wore, one element
+  per slot, shared by every game it was worn in. A combination can hold a
+  single slot: an opponent seen only by its helmet. `file_id` is set when
+  one file is meant, such as a number or a shell.
+- `articles` and `game_articles`: write-ups linked to games.
+
+**Legacy.**
+- `legacy_rows`: every row imported from the old MySQL database, keyed by
+  schema, table and old id, with what it became (element, team, combination
+  or game). It is the review list for the import, and it lets the import
+  run again without duplicating anything. It stays after the import, so
+  every old record can be traced to what it became.
+
+## Decisions
+
+- **Scores live on appearances, not on the game.** There is no "points for"
+  or "points against": each side has its own score, so the game reads the
+  same from both teams.
+- **The old `location` column splits into three:** each team's side, a
+  neutral-site flag, and the event. A side is `home` or `away`, and every
+  game has one of each: at a neutral site the designated home team is
+  `home`. For example, `orangeBowl` becomes a neutral-site game with event
+  `Orange Bowl`.
+- **An event has three levels:** event, sub-event and round. A regional
+  final in Starkville is event `NCAA Tournament`, sub-event `Starkville
+  Regional`, round `Game 7`; a Mississippi high school playoff game is event
+  `MHSAA Playoffs`, sub-event `South State`, round `Championship`. The old
+  `type` column (`SEC Game 2`, `NCAA Round of 64`) becomes these too.
+- **Results are not stored.** They come from the two scores. Legacy `CNLD`
+  and `SUSP` become the status `cancelled` and `suspended`.
+- **A season's record is derived when its full schedule is in, and stored
+  only when it isn't.** `seasons.schedule_complete` says which. A complete
+  season's wins, losses and ties, overall and in conference, come from its
+  games and can't be stored (a check enforces it). An incomplete one stores
+  its record, entered by hand.
+- **Which seasons get full schedules.** Every season with at least one
+  uniform recorded, and for Mississippi State football every season from
+  1936 on. Where only some games have uniform data and the rest are not
+  wanted (Mississippi State baseball before 2011, which records only the
+  postseason), the season keeps just those games and stores its record.
+- **The old database's season records** are checked, not trusted: the
+  import compares each with the games and lists the differences. Many old
+  seasons hold only some games (1936 football is stored as 7-3, with only
+  its Orange Bowl among the games).
+- **A forfeit is a final game with `forfeit` set,** scored 12-0, as MHSAA
+  counts a forfeit for its playoff tiebreakers. The flag keeps it apart
+  from a game that was played. (Taylorsville's three 2020 forfeit wins are
+  the first.)
+- **A game's venue is set when it is known,** neutral sites first:
+  Raleigh's and Taylorsville's 2022 openers were played at Wayne County.
+- **Conferences are kept as history, by program.** Realignment means a
+  team's conference depends on the season, and a school's sports can be
+  in different conferences, so memberships run over spans of seasons for
+  each program, the way the playoff engine stores regions.
+- **A season's games count by `appearances.season_id`,** not by date, so a
+  January bowl counts in the season before.
+
+## Where it runs
+
+On AWS Lightsail, as its own database (`unisdatabase`, with its own roles)
+in the playoff engine's Postgres 17, with a nightly dump copied off the
+server. The new site goes on the engine's server too if it fits: the
+server has 3.7 GiB of memory and no swap, so the site must be built in
+GitHub Actions rather than on the server, run with a memory limit, and the
+server needs a swap file. If it still doesn't fit, the site moves to its
+own Lightsail server and connects to the database there.
+
+## Open questions
+
+- **A source for conference history** for every D1 program, not just the
+  tracked ones. To check: whether CollegeFootballData and
+  CollegeBasketballData give a team's conference by season.
+
+## Checked
+
+The draft migration was applied to a scratch Postgres 16 and loaded with:
+
+- every team in `teams.yaml`;
+- every uniform and `Marks/` file in the inventory: 2,352 elements and
+  8,295 files in all 7 sports;
+- the legacy Raleigh and Taylorsville seasons and games.
+
+The two schools' 15 games against each other merge into single games.
+Both old schemas agree on every score and side, and they also agree on the
+5 Mississippi State–Southern Miss games recorded in both.
+
+## Changing the schema
+
+Edit `db/schema.ts`, then regenerate the migration from `db/`:
+
+```
+npm ci
+npm run typecheck
+npm run generate
+```
+
+Commit the schema and the migration together. CI regenerates the migration
+and fails if it differs from the committed one.

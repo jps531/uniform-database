@@ -16,6 +16,9 @@ golden/inventory.json
 # ...except the committed listing of every artwork file (scripts/migration/inventory.py)
 !/assets/inventory.tsv
 
+# node tooling (db/)
+node_modules/
+
 # python tooling
 .venv/
 .ruff_cache/

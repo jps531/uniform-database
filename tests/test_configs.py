@@ -75,6 +75,23 @@ def test_no_token_at_both_folder_and_file_scope(name):
     assert not both, f"tokens at both levels (folder keys, file keys): {both}"
 
 
+@pytest.mark.parametrize("name", vocabularies())
+def test_operation_only_on_patches_and_variations(name):
+    """`operation` is `removes` or `adds`, and only a patch or variation has one (the tokens table's check)."""
+    tokens = common.load_vocabulary(REPO, name).tokens
+    bad = {
+        key: (v.get("scope"), v["operation"])
+        for key, v in tokens.items()
+        if "operation" in v and (v["operation"] not in ("adds", "removes") or v.get("scope") not in FILE_SCOPES)
+    }
+    assert not bad, f"operation on a token that isn't a patch or variation, or not adds/removes: {bad}"
+
+
+def test_empty_shoulders_removes():
+    """The one subtractive variation so far says so."""
+    assert common.load_vocabulary(REPO, "football").tokens["empty_shoulders"]["operation"] == "removes"
+
+
 def test_every_colorway_is_global():
     """Every colorway any modifiers file lists is in slots_global.yaml, by key, token or label."""
     known = set()
