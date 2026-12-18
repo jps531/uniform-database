@@ -1,6 +1,8 @@
 # Checks every pull request (Dependabot's included) and every push to main.
 #
-# Two jobs. `checks`: lint, formatting, docstrings, the unit tests, the
+# Three jobs. `schema`: the Drizzle schema in db/ typechecks, and its
+# committed migration is exactly what drizzle-kit generates from it.
+# `checks`: lint, formatting, docstrings, the unit tests, the
 # audit of the committed artwork inventory against the configs, the team
 # registry against the playoff engine's school names, the
 # per-script coverage gate, and that every YAML file parses. `golden`: the
@@ -28,6 +30,27 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # The Postgres schema (docs/schema.md). Uses the runner's own Node.
+  schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: db
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install (exactly as locked)
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Migration matches the schema
+        run: |
+          npm run generate
+          git status --porcelain -- migrations
+          test -z "$(git status --porcelain -- migrations)"
+
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

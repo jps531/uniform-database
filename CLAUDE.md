@@ -27,9 +27,9 @@ sports without structural change.
 
 **Next, in order:**
 
-1. **Postgres schema** (Drizzle). The element model above is settled enough
-   to become tables. Open question carried from earlier design work: patch
-   operations, including SUBTRACTIVE variants (`patch.operation`).
+1. **Postgres schema** (Drizzle), in draft: `db/schema.ts`, explained in
+   `docs/schema.md`. Open questions there: patch operations, including
+   SUBTRACTIVE variants (`tokens.operation`), and stored season records.
 2. **Import the MySQL dump.** Its game-by-game appearances are the "worn
    together" data the golden planner currently guesses at from filenames.
    Once imported, `golden/pairings.yaml` should go away and the suite should
@@ -53,8 +53,10 @@ line-and-branch coverage (`tests/coverage_gate.py`); they draw synthetic
 artwork against the real configs and never touch the real tree.
 `tests/test_configs.py` checks invariants across the config files.
 CONTRIBUTING.md has the checks CI runs and what must change together.
-Site: Next.js, Node, Postgres with Drizzle, Cloudflare R2 for images. Assets
-live in iCloud Drive.
+Site: Next.js, Node, Postgres with Drizzle, Cloudflare R2 for images. The
+schema is `db/` (npm; `npm ci` there): edit `db/schema.ts`, regenerate the
+migration with `npm run generate`, and commit both (CI fails a stale one).
+Assets live in iCloud Drive.
 
 **Git holds code and config, plus `golden/fixture/`.** The artwork lives
 under `assets/` — the trees `{Sport}/`, `Marks/`, `Venues/` and staging
@@ -81,6 +83,8 @@ Uniform Database/
 ├── pyproject.toml, uv.lock   dependencies and ruff config
 ├── docs/reference.md         the pipeline reference (moved out of this file)
 ├── docs/golden_suite.md      the golden suite, and the fixture/CI workflow
+├── docs/schema.md            the database tables and the decisions behind them
+├── db/                       the Postgres schema (Drizzle) and its migrations
 ├── configs/
 │   canvas_definitions.yaml   canvases, era profiles, assignments
 │   view_templates.yaml       composition layouts (48)
@@ -299,6 +303,8 @@ every session. Read them when the task needs them.
   canvases, nesting, composition and ranking, venues, icons, the re-pad
   incident, tried and reversed, gotchas, known gaps
 - `docs/golden_suite.md` — the golden suite workflow, fixture and CI
+- `docs/schema.md` — the database tables, where each is loaded from, and
+  the open questions
 - `configs/canvas_definitions.yaml` — canvases, profiles, assignments; its
   inline notes explain each canvas's sizing and history
 - `configs/view_templates.yaml` — every composition layout

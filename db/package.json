@@ -1,0 +1,19 @@
+{
+  "name": "uniform-database-db",
+  "private": true,
+  "type": "module",
+  "description": "The Postgres schema (Drizzle) and its migrations",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "generate": "drizzle-kit generate",
+    "check": "drizzle-kit check"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "drizzle-kit": "0.31.11",
+    "typescript": "7.1.2"
+  }
+}

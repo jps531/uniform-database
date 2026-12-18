@@ -15,8 +15,8 @@ history, Weebly).
 |---|---|
 | Rescue the legacy sites (MySQL dump, Weebly prose, PNG/PSD sources) | done |
 | Asset pipeline: 7 sports standardized, 48 composition templates, golden suite clean | done |
-| Postgres schema (Drizzle) | next |
-| Import the MySQL game-by-game data | planned |
+| Postgres schema (Drizzle) | draft: [docs/schema.md](docs/schema.md) |
+| Import the MySQL game-by-game data | next |
 | Upload assets to Cloudflare R2 | planned |
 | Next.js site | planned |
 | Migrate and retire both legacy sites | planned |
@@ -37,6 +37,7 @@ the golden suite uses, so CI can run it.
 | Path | What it is |
 |---|---|
 | `assets/` | The artwork, not tracked: see below |
+| `db/` | The Postgres schema (Drizzle) and its migrations: [docs/schema.md](docs/schema.md) |
 | `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 48 view templates, slots and colorways, and each sport's token vocabulary |
 | `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |
