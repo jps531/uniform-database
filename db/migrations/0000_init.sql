@@ -3,11 +3,19 @@ CREATE TYPE "public"."level" AS ENUM('college', 'juco', 'high_school');--> state
 CREATE TYPE "public"."logo_treatment" AS ENUM('standard', 'inverse');--> statement-breakpoint
 CREATE TYPE "public"."side" AS ENUM('home', 'away');--> statement-breakpoint
 CREATE TYPE "public"."slot" AS ENUM('helmet', 'hat', 'jersey', 'pants', 'shorts', 'socks');--> statement-breakpoint
+CREATE TYPE "public"."tag_source" AS ENUM('manual', 'rule');--> statement-breakpoint
 CREATE TYPE "public"."token_kind" AS ENUM('modifier', 'finish', 'sequence', 'shell', 'cut', 'style');--> statement-breakpoint
 CREATE TYPE "public"."token_operation" AS ENUM('adds', 'removes');--> statement-breakpoint
 CREATE TYPE "public"."token_scope" AS ENUM('design', 'patch', 'variation');--> statement-breakpoint
 CREATE TYPE "public"."tree" AS ENUM('uniform', 'mark');--> statement-breakpoint
 CREATE TYPE "public"."viewpoint" AS ENUM('front', 'back', 'left', 'right', 'icon');--> statement-breakpoint
+CREATE TABLE "appearance_files" (
+	"appearance_id" integer NOT NULL,
+	"slot" "slot" NOT NULL,
+	"file_id" integer NOT NULL,
+	CONSTRAINT "appearance_files_appearance_id_slot_pk" PRIMARY KEY("appearance_id","slot")
+);
+--> statement-breakpoint
 CREATE TABLE "appearances" (
 	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "appearances_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
 	"game_id" integer NOT NULL,
@@ -15,8 +23,11 @@ CREATE TABLE "appearances" (
 	"side" "side" NOT NULL,
 	"score" smallint,
 	"combination_id" integer,
+	"season_id" integer,
+	"coach_ordinal" smallint,
 	CONSTRAINT "appearances_gameId_teamId_unique" UNIQUE("game_id","team_id"),
-	CONSTRAINT "appearances_gameId_side_unique" UNIQUE("game_id","side")
+	CONSTRAINT "appearances_gameId_side_unique" UNIQUE("game_id","side"),
+	CONSTRAINT "coach_needs_season" CHECK ("appearances"."coach_ordinal" IS NULL OR "appearances"."season_id" IS NOT NULL)
 );
 --> statement-breakpoint
 CREATE TABLE "articles" (
@@ -38,6 +49,23 @@ CREATE TABLE "combinations" (
 	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "combinations_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
 	"program_id" integer NOT NULL,
 	"name" text
+);
+--> statement-breakpoint
+CREATE TABLE "conference_memberships" (
+	"program_id" integer NOT NULL,
+	"conference_id" integer NOT NULL,
+	"year_start" smallint NOT NULL,
+	"year_end" smallint,
+	"division" text,
+	CONSTRAINT "conference_memberships_program_id_year_start_pk" PRIMARY KEY("program_id","year_start"),
+	CONSTRAINT "membership_span" CHECK ("conference_memberships"."year_end" IS NULL OR "conference_memberships"."year_end" >= "conference_memberships"."year_start")
+);
+--> statement-breakpoint
+CREATE TABLE "conferences" (
+	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "conferences_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+	"name" text NOT NULL,
+	"short_name" text,
+	CONSTRAINT "conferences_name_unique" UNIQUE("name")
 );
 --> statement-breakpoint
 CREATE TABLE "element_file_tokens" (
@@ -85,6 +113,13 @@ CREATE TABLE "game_articles" (
 	CONSTRAINT "game_articles_game_id_article_id_pk" PRIMARY KEY("game_id","article_id")
 );
 --> statement-breakpoint
+CREATE TABLE "game_tags" (
+	"game_id" integer NOT NULL,
+	"tag_id" integer NOT NULL,
+	"source" "tag_source" NOT NULL,
+	CONSTRAINT "game_tags_game_id_tag_id_pk" PRIMARY KEY("game_id","tag_id")
+);
+--> statement-breakpoint
 CREATE TABLE "games" (
 	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "games_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
 	"sport" text NOT NULL,
@@ -92,10 +127,12 @@ CREATE TABLE "games" (
 	"game_of_day" smallint,
 	"status" "game_status" DEFAULT 'final' NOT NULL,
 	"neutral_site" boolean DEFAULT false NOT NULL,
-	"site" text,
+	"venue_id" integer,
 	"forfeit" boolean DEFAULT false NOT NULL,
 	"event" text,
+	"sub_event" text,
 	"round" text,
+	"source" text NOT NULL,
 	"engine_game_id" text,
 	CONSTRAINT "games_engineGameId_unique" UNIQUE("engine_game_id"),
 	CONSTRAINT "game_of_day" CHECK ("games"."game_of_day" IN (1, 2)),
@@ -144,6 +181,7 @@ CREATE TABLE "season_coaches" (
 	"season_id" integer NOT NULL,
 	"ordinal" smallint DEFAULT 1 NOT NULL,
 	"name" text NOT NULL,
+	"note" text,
 	CONSTRAINT "season_coaches_season_id_ordinal_pk" PRIMARY KEY("season_id","ordinal")
 );
 --> statement-breakpoint
@@ -152,7 +190,6 @@ CREATE TABLE "seasons" (
 	"program_id" integer NOT NULL,
 	"year_start" smallint NOT NULL,
 	"label" text NOT NULL,
-	"conference" text,
 	"schedule_complete" boolean DEFAULT false NOT NULL,
 	"wins" smallint,
 	"losses" smallint,
@@ -171,6 +208,14 @@ CREATE TABLE "sports" (
 	CONSTRAINT "sports_directory_unique" UNIQUE("directory")
 );
 --> statement-breakpoint
+CREATE TABLE "tags" (
+	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "tags_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+	"slug" text NOT NULL,
+	"label" text NOT NULL,
+	"description" text,
+	CONSTRAINT "tags_slug_unique" UNIQUE("slug")
+);
+--> statement-breakpoint
 CREATE TABLE "team_aliases" (
 	"team_id" integer NOT NULL,
 	"alias" text NOT NULL,
@@ -184,6 +229,7 @@ CREATE TABLE "teams" (
 	"level" "level",
 	"mshs" boolean DEFAULT false NOT NULL,
 	"in_engine" boolean DEFAULT true NOT NULL,
+	"display_name" text,
 	"primary_color" text,
 	"secondary_color" text,
 	CONSTRAINT "teams_name_unique" UNIQUE("name"),
@@ -204,20 +250,41 @@ CREATE TABLE "tokens" (
 	CONSTRAINT "operation_on_patches_and_variations" CHECK (("tokens"."scope" IN ('patch', 'variation')) = ("tokens"."operation" IS NOT NULL))
 );
 --> statement-breakpoint
+CREATE TABLE "venues" (
+	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "venues_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+	"name" text NOT NULL,
+	"city" text,
+	"state" text,
+	"latitude" double precision,
+	"longitude" double precision,
+	"home_team_id" integer,
+	"engine_location_id" integer,
+	CONSTRAINT "venues_engineLocationId_unique" UNIQUE("engine_location_id")
+);
+--> statement-breakpoint
+ALTER TABLE "appearance_files" ADD CONSTRAINT "appearance_files_appearance_id_appearances_id_fk" FOREIGN KEY ("appearance_id") REFERENCES "public"."appearances"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "appearance_files" ADD CONSTRAINT "appearance_files_file_id_element_files_id_fk" FOREIGN KEY ("file_id") REFERENCES "public"."element_files"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "appearances" ADD CONSTRAINT "appearances_game_id_games_id_fk" FOREIGN KEY ("game_id") REFERENCES "public"."games"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "appearances" ADD CONSTRAINT "appearances_team_id_teams_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."teams"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "appearances" ADD CONSTRAINT "appearances_combination_id_combinations_id_fk" FOREIGN KEY ("combination_id") REFERENCES "public"."combinations"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "appearances" ADD CONSTRAINT "appearances_season_id_seasons_id_fk" FOREIGN KEY ("season_id") REFERENCES "public"."seasons"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "appearances" ADD CONSTRAINT "appearances_coach_fk" FOREIGN KEY ("season_id","coach_ordinal") REFERENCES "public"."season_coaches"("season_id","ordinal") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "combination_elements" ADD CONSTRAINT "combination_elements_combination_id_combinations_id_fk" FOREIGN KEY ("combination_id") REFERENCES "public"."combinations"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "combination_elements" ADD CONSTRAINT "combination_elements_element_id_elements_id_fk" FOREIGN KEY ("element_id") REFERENCES "public"."elements"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "combination_elements" ADD CONSTRAINT "combination_elements_file_id_element_files_id_fk" FOREIGN KEY ("file_id") REFERENCES "public"."element_files"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "combinations" ADD CONSTRAINT "combinations_program_id_programs_id_fk" FOREIGN KEY ("program_id") REFERENCES "public"."programs"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "conference_memberships" ADD CONSTRAINT "conference_memberships_program_id_programs_id_fk" FOREIGN KEY ("program_id") REFERENCES "public"."programs"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "conference_memberships" ADD CONSTRAINT "conference_memberships_conference_id_conferences_id_fk" FOREIGN KEY ("conference_id") REFERENCES "public"."conferences"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "element_file_tokens" ADD CONSTRAINT "element_file_tokens_file_id_element_files_id_fk" FOREIGN KEY ("file_id") REFERENCES "public"."element_files"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "element_file_tokens" ADD CONSTRAINT "element_file_tokens_token_id_tokens_id_fk" FOREIGN KEY ("token_id") REFERENCES "public"."tokens"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "element_files" ADD CONSTRAINT "element_files_element_id_elements_id_fk" FOREIGN KEY ("element_id") REFERENCES "public"."elements"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "elements" ADD CONSTRAINT "elements_program_id_programs_id_fk" FOREIGN KEY ("program_id") REFERENCES "public"."programs"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "game_articles" ADD CONSTRAINT "game_articles_game_id_games_id_fk" FOREIGN KEY ("game_id") REFERENCES "public"."games"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "game_articles" ADD CONSTRAINT "game_articles_article_id_articles_id_fk" FOREIGN KEY ("article_id") REFERENCES "public"."articles"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "game_tags" ADD CONSTRAINT "game_tags_game_id_games_id_fk" FOREIGN KEY ("game_id") REFERENCES "public"."games"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "game_tags" ADD CONSTRAINT "game_tags_tag_id_tags_id_fk" FOREIGN KEY ("tag_id") REFERENCES "public"."tags"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "games" ADD CONSTRAINT "games_sport_sports_slug_fk" FOREIGN KEY ("sport") REFERENCES "public"."sports"("slug") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "games" ADD CONSTRAINT "games_venue_id_venues_id_fk" FOREIGN KEY ("venue_id") REFERENCES "public"."venues"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "legacy_rows" ADD CONSTRAINT "legacy_rows_element_id_elements_id_fk" FOREIGN KEY ("element_id") REFERENCES "public"."elements"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "legacy_rows" ADD CONSTRAINT "legacy_rows_team_id_teams_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."teams"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "legacy_rows" ADD CONSTRAINT "legacy_rows_combination_id_combinations_id_fk" FOREIGN KEY ("combination_id") REFERENCES "public"."combinations"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
@@ -230,8 +297,11 @@ ALTER TABLE "season_coaches" ADD CONSTRAINT "season_coaches_season_id_seasons_id
 ALTER TABLE "seasons" ADD CONSTRAINT "seasons_program_id_programs_id_fk" FOREIGN KEY ("program_id") REFERENCES "public"."programs"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "team_aliases" ADD CONSTRAINT "team_aliases_team_id_teams_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."teams"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "tokens" ADD CONSTRAINT "tokens_sport_sports_slug_fk" FOREIGN KEY ("sport") REFERENCES "public"."sports"("slug") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "venues" ADD CONSTRAINT "venues_home_team_id_teams_id_fk" FOREIGN KEY ("home_team_id") REFERENCES "public"."teams"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "appearances_combination_id_index" ON "appearances" USING btree ("combination_id");--> statement-breakpoint
+CREATE INDEX "appearances_season_id_index" ON "appearances" USING btree ("season_id");--> statement-breakpoint
 CREATE INDEX "combination_elements_element_id_index" ON "combination_elements" USING btree ("element_id");--> statement-breakpoint
 CREATE INDEX "element_files_element_id_viewpoint_index" ON "element_files" USING btree ("element_id","viewpoint");--> statement-breakpoint
+CREATE INDEX "game_tags_tag_id_index" ON "game_tags" USING btree ("tag_id");--> statement-breakpoint
 CREATE INDEX "games_played_on_index" ON "games" USING btree ("played_on");--> statement-breakpoint
 CREATE INDEX "team_aliases_alias_index" ON "team_aliases" USING btree ("alias");

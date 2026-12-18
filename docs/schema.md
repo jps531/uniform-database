@@ -11,8 +11,9 @@ own PRs.
 
 ## Where the data comes from
 
-The configs and the artwork stay the source of truth. The database is
-loaded from them and never edited by hand where they already say something:
+The configs and the artwork stay the source of truth for the artwork. The
+database is loaded from them and never edited by hand where they already
+say something:
 
 | Tables | Loaded from |
 |---|---|
@@ -20,8 +21,22 @@ loaded from them and never edited by hand where they already say something:
 | `teams`, `team_aliases` | `configs/teams.yaml` |
 | `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
 | `elements`, `element_files`, `element_file_tokens`, `logos` | `assets/inventory.tsv` |
-| `programs`, `seasons`, `season_coaches`, `games`, `appearances`, `combinations`, `articles` | the legacy MySQL database first; after that, the site |
+| `programs`, `seasons`, `season_coaches`, `games`, `appearances`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
+| `conferences`, `conference_memberships` | a conference history, source still to be chosen |
+| `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
+| `tags`, `game_tags` | by hand, and by rules in the loader |
 | `legacy_rows` | the legacy MySQL database |
+
+Games don't stay frozen at the import. Once the site is live, two more
+sources write to them:
+
+- **Importers** from the APIs: CollegeFootballData and
+  CollegeBasketballData for college schedules and scores, and the playoff
+  engine for Mississippi high school games from 2025 on. Each game records
+  where it came from in `games.source`.
+- **Submitted corrections,** reviewed and approved before they change
+  anything, as the playoff engine's overrides are. Their table comes with
+  the site; an approved one sets `source` to `override`.
 
 ## The tables
 
@@ -29,15 +44,23 @@ loaded from them and never edited by hand where they already say something:
 - `sports`: keyed by slug (`mens_basketball`), with the artwork directory name.
 - `teams`: every team in `teams.yaml`, tracked or opponent. `name` is the
   folder name, which is also the key shared with the playoff engine.
+  `display_name` is a shorter one for where the full name won't fit or
+  look right (`Ole Miss`, `MRA`).
 - `team_aliases`: other spellings. An alias can be another team's name, so
   it is never unique.
 - `programs`: a team in a sport. Seasons, elements and combinations belong
   to one.
+- `conferences` and `conference_memberships`: a program's conference over
+  a span of seasons, as the playoff engine keeps regions. By program, not
+  team, since a school's baseball can be in a different conference from
+  its football. A season's conference is the membership that covers it.
 - `seasons` and `season_coaches`: a program's season. `year_start` is the
   year it began (2019 for 2019-20), and `label` is how it is shown. Coaches
-  are a separate table, in order, so a season can have two. A season with
-  its full schedule (`schedule_complete`) holds no record: it is derived
-  from its games. One without stores its record, entered by hand.
+  are a separate table, in order, so a season can have two or more, each
+  with a note (`Interim`). Each of a team's games names its coach (below).
+  A season with its full schedule (`schedule_complete`) holds no record: it
+  is derived from its games. One without stores its record, entered by
+  hand.
 
 **Artwork.**
 - `elements`: one element FOLDER (`2004 Maroon`) in a program and slot,
@@ -60,11 +83,24 @@ loaded from them and never edited by hand where they already say something:
 - `games`: one row per game, however many tracked teams played in it.
   Raleigh against Taylorsville is one game with two appearances, not two
   games. It has the date, sport, status (final, suspended, cancelled), a
-  neutral-site flag and the site's name, the event (`Orange Bowl`, `NCAA
-  Starkville Regional`) and its round, a doubleheader number, a forfeit
-  flag, and the playoff engine's `game_id`.
+  neutral-site flag and the venue, the event, sub-event and round, a
+  doubleheader number, a forfeit flag, its source, and the playoff
+  engine's `game_id`.
+- `venues`: where games are played, with coordinates for maps. A
+  Mississippi high school venue carries the playoff engine's location id,
+  and its coordinates are copied from the engine, so both sites put it in
+  the same place.
 - `appearances`: a team in a game, with its side, score and combination.
-  Every game has exactly two, one per side.
+  Every game has exactly two, one per side. A tracked team's appearance
+  also names its season and, when the season had more than one coach, which
+  coach coached that game.
+- `appearance_files`: which file to show for one game in place of the
+  combination's: a player's number and name on the day he had a memorable
+  game.
+- `tags` and `game_tags`: labels for games. Some are added by hand
+  (`Homecoming`, `Super Bulldog Weekend`); others by rules in the loader
+  (`Opening Weekend`, `Thanksgiving Day`). Each tag on a game records
+  which.
 - `combinations` and `combination_elements`: what a team wore, one element
   per slot, shared by every game it was worn in. A combination can hold a
   single slot: an opponent seen only by its helmet. `file_id` is set when
@@ -75,18 +111,24 @@ loaded from them and never edited by hand where they already say something:
 - `legacy_rows`: every row imported from the old MySQL database, keyed by
   schema, table and old id, with what it became (element, team, combination
   or game). It is the review list for the import, and it lets the import
-  run again without duplicating anything.
+  run again without duplicating anything. It stays after the import, so
+  every old record can be traced to what it became.
 
 ## Decisions
 
 - **Scores live on appearances, not on the game.** There is no "points for"
   or "points against": each side has its own score, so the game reads the
   same from both teams.
-- **The old `location` column splits into three:** the side
-  (`appearances.side`), a neutral-site flag, and the event and round. For
-  example, `orangeBowl` becomes a neutral-site game with event `Orange Bowl`.
-- **The old `type` column** (`SEC Game 2`, `NCAA Round of 64`) becomes the
-  event and round.
+- **The old `location` column splits into three:** each team's side, a
+  neutral-site flag, and the event. A side is `home` or `away`, and every
+  game has one of each: at a neutral site the designated home team is
+  `home`. For example, `orangeBowl` becomes a neutral-site game with event
+  `Orange Bowl`.
+- **An event has three levels:** event, sub-event and round. A regional
+  final in Starkville is event `NCAA Tournament`, sub-event `Starkville
+  Regional`, round `Game 7`; a Mississippi high school playoff game is event
+  `MHSAA Playoffs`, sub-event `South State`, round `Championship`. The old
+  `type` column (`SEC Game 2`, `NCAA Round of 64`) becomes these too.
 - **Results are not stored.** They come from the two scores. Legacy `CNLD`
   and `SUSP` become the status `cancelled` and `suspended`.
 - **A season's record is derived when its full schedule is in, and stored
@@ -107,10 +149,14 @@ loaded from them and never edited by hand where they already say something:
   counts a forfeit for its playoff tiebreakers. The flag keeps it apart
   from a game that was played. (Taylorsville's three 2020 forfeit wins are
   the first.)
-- **A neutral site is named when it is known,** in `site`: Raleigh's and
-  Taylorsville's 2022 openers were played at Wayne County.
-- **Conference is per season,** not per team, because teams change
-  conferences.
+- **A game's venue is set when it is known,** neutral sites first:
+  Raleigh's and Taylorsville's 2022 openers were played at Wayne County.
+- **Conferences are kept as history, by program.** Realignment means a
+  team's conference depends on the season, and a school's sports can be
+  in different conferences, so memberships run over spans of seasons for
+  each program, the way the playoff engine stores regions.
+- **A season's games count by `appearances.season_id`,** not by date, so a
+  January bowl counts in the season before.
 
 ## Where it runs
 
@@ -124,8 +170,12 @@ own Lightsail server and connects to the database there.
 
 ## Open questions
 
-- **Which other tokens remove something.** `Empty Shoulders` is the one
-  marked so far.
+- **A source for conference history** for every D1 program, not just the
+  tracked ones. To check: whether CollegeFootballData and
+  CollegeBasketballData give a team's conference by season.
+- **Coaches as people.** A coach is a name on a season for now. A coaches
+  table would let one coach's seasons, at more than one school, be listed
+  together.
 
 ## Checked
 

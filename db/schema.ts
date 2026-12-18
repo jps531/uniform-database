@@ -6,14 +6,15 @@
  *
  * Three groups of tables:
  *
- *   1. Who and what: sports, teams, programs, seasons and coaches.
+ *   1. Who and what: sports, teams, programs, conferences, seasons and
+ *      coaches.
  *   2. Artwork: elements (the folders) and their files (the variants),
  *      loaded from assets/inventory.tsv, plus the token vocabulary and logos.
  *      The configs and the inventory stay the source of truth; these tables
  *      are loaded from them, never edited by hand.
- *   3. Games: games, appearances (a team in a game), combinations (what it
- *      wore), articles, and legacy_rows, which records where every imported
- *      row came from in the old MySQL database.
+ *   3. Games: games, venues, tags, appearances (a team in a game),
+ *      combinations (what it wore), articles, and legacy_rows, which records
+ *      where every imported row came from in the old MySQL database.
  *
  * Column names are camelCase here and snake_case in Postgres
  * (`casing: "snake_case"` in drizzle.config.ts).
@@ -23,6 +24,8 @@ import {
   boolean,
   check,
   date,
+  doublePrecision,
+  foreignKey,
   index,
   integer,
   pgEnum,
@@ -69,11 +72,18 @@ export const tokenOperation = pgEnum("token_operation", ["adds", "removes"]);
 /** A logo's treatment: the Logos Standard and Logos Inverse folders. */
 export const logoTreatment = pgEnum("logo_treatment", ["standard", "inverse"]);
 
-/** Where a team played a game. */
+/**
+ * A team's side of a game: the home team or the visitors. A neutral-site
+ * game still has one of each (the designated home team), which is how the
+ * old database's `home` and `road` read.
+ */
 export const side = pgEnum("side", ["home", "away"]);
 
 /** Whether a game happened. Legacy CNLD is cancelled; SUSP is suspended. */
 export const gameStatus = pgEnum("game_status", ["scheduled", "final", "suspended", "cancelled"]);
+
+/** How a tag reaches a game: by hand (Homecoming), or by a rule in the loader (Thanksgiving Day). */
+export const tagSource = pgEnum("tag_source", ["manual", "rule"]);
 
 // ------------------------------------------------------- who and what
 
@@ -100,6 +110,8 @@ export const teams = pgTable("teams", {
   mshs: boolean().notNull().default(false),
   /** False for an mshs team the playoff engine does not have. */
   inEngine: boolean().notNull().default(true),
+  /** A shorter name for where the full one won't fit: `Ole Miss`, `MRA`. Null uses `name`. */
+  displayName: text(),
   primaryColor: text(),
   secondaryColor: text(),
 });
@@ -135,6 +147,42 @@ export const programs = pgTable(
   (t) => [unique().on(t.teamId, t.sport)],
 );
 
+/** A conference, or a high school region: `SEC`, `Conference USA`, `Region 4-3A`. */
+export const conferences = pgTable("conferences", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  name: text().notNull().unique(),
+  /** As shown where space is short: `C-USA`. */
+  shortName: text(),
+});
+
+/**
+ * A program's conference over a span of seasons, like the playoff engine's
+ * region files. By program, not team: a school's baseball can play in a
+ * different conference from its football. A season's conference is the
+ * membership whose span holds its `year_start`.
+ */
+export const conferenceMemberships = pgTable(
+  "conference_memberships",
+  {
+    programId: integer()
+      .notNull()
+      .references(() => programs.id, { onDelete: "cascade" }),
+    conferenceId: integer()
+      .notNull()
+      .references(() => conferences.id),
+    /** The first season in it. */
+    yearStart: smallint().notNull(),
+    /** The last season in it; null while it still is. */
+    yearEnd: smallint(),
+    /** A division within it, where it had them: `West`. */
+    division: text(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.programId, t.yearStart] }),
+    check("membership_span", sql`${t.yearEnd} IS NULL OR ${t.yearEnd} >= ${t.yearStart}`),
+  ],
+);
+
 /**
  * One season of a program. `yearStart` is the calendar year it began
  * (2019 for basketball's 2019-20); `label` is how it is shown.
@@ -153,8 +201,6 @@ export const seasons = pgTable(
       .references(() => programs.id),
     yearStart: smallint().notNull(),
     label: text().notNull(),
-    /** The conference that season (SEC, C-USA, a high school region). */
-    conference: text(),
     /** Every game of the season is in `games`, so its record is derived. */
     scheduleComplete: boolean().notNull().default(false),
     /** Stored only for a season without its full schedule; null otherwise. */
@@ -183,6 +229,8 @@ export const seasonCoaches = pgTable(
       .references(() => seasons.id, { onDelete: "cascade" }),
     ordinal: smallint().notNull().default(1),
     name: text().notNull(),
+    /** Interim, co-head coach: shown beside the name. */
+    note: text(),
   },
   (t) => [primaryKey({ columns: [t.seasonId, t.ordinal] })],
 );
@@ -354,6 +402,25 @@ export const combinationElements = pgTable(
 );
 
 /**
+ * Where games are played. Mississippi high school venues carry the playoff
+ * engine's location id, and their coordinates are copied from it, so a map
+ * shows the same place on both sites.
+ */
+export const venues = pgTable("venues", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  /** `Davis Wade Stadium`, `Wayne County`. */
+  name: text().notNull(),
+  city: text(),
+  state: text(),
+  latitude: doublePrecision(),
+  longitude: doublePrecision(),
+  /** The team that calls it home, if one does. */
+  homeTeamId: integer().references(() => teams.id),
+  /** The playoff engine's `locations.id`, for a venue it also has. */
+  engineLocationId: integer().unique(),
+});
+
+/**
  * A game, once, however many tracked teams played in it: Raleigh against
  * Taylorsville is one row with two appearances. Scores belong to the sides
  * through `appearances`.
@@ -371,14 +438,22 @@ export const games = pgTable(
     status: gameStatus().notNull().default("final"),
     /** Played at neither team's home. */
     neutralSite: boolean().notNull().default(false),
-    /** Where it was played, when that is worth saying: `Wayne County` for a neutral-site game. */
-    site: text(),
+    /** Where it was played, when known: Wayne County for Raleigh's and Taylorsville's 2022 openers. */
+    venueId: integer().references(() => venues.id),
     /** Won or lost by forfeit, not played. Scored as MHSAA scores a forfeit: 12-0. */
     forfeit: boolean().notNull().default(false),
-    /** The event, if any: `Orange Bowl`, `NCAA Starkville Regional`, `MHSAA Playoffs`. */
+    /** The event, if any: `Orange Bowl`, `NCAA Tournament`, `MHSAA Playoffs`, `SEC Tournament`. */
     event: text(),
-    /** The round within it: `Championship Game`, `Second Round`, `SEC Game 2`. */
+    /** The part of the event, if it has parts: `Starkville Regional`, `South State`. */
+    subEvent: text(),
+    /** The round within it: `Championship Game`, `Game 7`, `Second Round`. */
     round: text(),
+    /**
+     * Where the game's data came from: `legacy`, `ahsfhs`, `cfbd`, `cbbd`,
+     * `engine`, `csv` (hand entry), or `override` once an approved
+     * correction has changed it.
+     */
+    source: text().notNull(),
     /** The playoff engine's game_id, for a game it also has. */
     engineGameId: text().unique(),
   },
@@ -391,7 +466,10 @@ export const games = pgTable(
 
 /**
  * A team in a game: its side, score and what it wore. Every game has two;
- * an opponent's appearance may have no combination, or only a helmet.
+ * an opponent's appearance may have no combination, or only a helmet. A
+ * tracked team's appearance names its season (a January bowl counts in the
+ * season before) and, where the season had more than one coach, which
+ * coach; a null `coachOrdinal` means the season's only coach.
  */
 export const appearances = pgTable(
   "appearances",
@@ -406,8 +484,65 @@ export const appearances = pgTable(
     side: side().notNull(),
     score: smallint(),
     combinationId: integer().references(() => combinations.id),
+    seasonId: integer().references(() => seasons.id),
+    coachOrdinal: smallint(),
   },
-  (t) => [unique().on(t.gameId, t.teamId), unique().on(t.gameId, t.side), index().on(t.combinationId)],
+  (t) => [
+    unique().on(t.gameId, t.teamId),
+    unique().on(t.gameId, t.side),
+    index().on(t.combinationId),
+    index().on(t.seasonId),
+    foreignKey({
+      columns: [t.seasonId, t.coachOrdinal],
+      foreignColumns: [seasonCoaches.seasonId, seasonCoaches.ordinal],
+      name: "appearances_coach_fk",
+    }),
+    check("coach_needs_season", sql`${t.coachOrdinal} IS NULL OR ${t.seasonId} IS NOT NULL`),
+  ],
+);
+
+/**
+ * Which file to show for an appearance, in place of the combination's
+ * choice: a player's number and name on the day he had a memorable game.
+ * The file must be one of the element the combination wore in that slot;
+ * the loader checks that.
+ */
+export const appearanceFiles = pgTable(
+  "appearance_files",
+  {
+    appearanceId: integer()
+      .notNull()
+      .references(() => appearances.id, { onDelete: "cascade" }),
+    slot: slot().notNull(),
+    fileId: integer()
+      .notNull()
+      .references(() => elementFiles.id),
+  },
+  (t) => [primaryKey({ columns: [t.appearanceId, t.slot] })],
+);
+
+/** A label for games: `Homecoming`, `Super Bulldog Weekend`, `Thanksgiving Day`, `Opening Weekend`. */
+export const tags = pgTable("tags", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  slug: text().notNull().unique(),
+  label: text().notNull(),
+  /** What it means, and for a rule-applied tag, the rule. */
+  description: text(),
+});
+
+/** A tag on a game, and how it got there. */
+export const gameTags = pgTable(
+  "game_tags",
+  {
+    gameId: integer()
+      .notNull()
+      .references(() => games.id, { onDelete: "cascade" }),
+    tagId: integer()
+      .notNull()
+      .references(() => tags.id, { onDelete: "cascade" }),
+    source: tagSource().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.gameId, t.tagId] }), index().on(t.tagId)],
 );
 
 /** A write-up about uniforms, on hailstateunis.com or elsewhere. */
@@ -438,7 +573,8 @@ export const gameArticles = pgTable(
  * and what it became. It is the review list for the import: a legacy helmet,
  * jersey, pants, hat or uniform row points at its element; an opponent at its
  * team; a combination at its combination; a game at its game. It also lets
- * the import re-run without duplicating anything.
+ * the import re-run without duplicating anything. Kept after the import,
+ * so every old record can be traced to what it became.
  */
 export const legacyRows = pgTable(
   "legacy_rows",
