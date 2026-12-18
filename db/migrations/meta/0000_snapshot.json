@@ -1,5 +1,5 @@
 {
-  "id": "50e36981-05eb-470c-9569-22a3caf51108",
+  "id": "fcbcf81b-4fd9-4f81-b8a2-227b8d84ff56",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -1310,6 +1310,49 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "schedule_complete": {
+          "name": "schedule_complete",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "wins": {
+          "name": "wins",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "losses": {
+          "name": "losses",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ties": {
+          "name": "ties",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "conference_wins": {
+          "name": "conference_wins",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "conference_losses": {
+          "name": "conference_losses",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "conference_ties": {
+          "name": "conference_ties",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
@@ -1340,7 +1383,12 @@
         }
       },
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "record_stored_only_without_full_schedule": {
+          "name": "record_stored_only_without_full_schedule",
+          "value": "NOT \"seasons\".\"schedule_complete\" OR num_nonnulls(\"seasons\".\"wins\", \"seasons\".\"losses\", \"seasons\".\"ties\", \"seasons\".\"conference_wins\", \"seasons\".\"conference_losses\", \"seasons\".\"conference_ties\") = 0"
+        }
+      },
       "isRLSEnabled": false
     },
     "public.sports": {

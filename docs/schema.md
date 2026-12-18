@@ -35,8 +35,9 @@ loaded from them and never edited by hand where they already say something:
   to one.
 - `seasons` and `season_coaches`: a program's season. `year_start` is the
   year it began (2019 for 2019-20), and `label` is how it is shown. Coaches
-  are a separate table, in order, so a season can have two. A season holds
-  no record: wins and losses are always derived from its games.
+  are a separate table, in order, so a season can have two. A season with
+  its full schedule (`schedule_complete`) holds no record: it is derived
+  from its games. One without stores its record, entered by hand.
 
 **Artwork.**
 - `elements`: one element FOLDER (`2004 Maroon`) in a program and slot,
@@ -87,14 +88,20 @@ loaded from them and never edited by hand where they already say something:
   event and round.
 - **Results are not stored.** They come from the two scores. Legacy `CNLD`
   and `SUSP` become the status `cancelled` and `suspended`.
-- **Season records are never stored.** Wins and losses, overall and in
-  conference, are always derived from the games. The old database's stored
-  records are not imported; the import compares them with the derived ones
-  and lists every season where they differ, so missing games can be found.
-  Many old seasons record only some games, often just the postseason (1936
-  football is stored as 7-3, with only its Orange Bowl among the games), so
-  a derived record is complete only once the season's full schedule is in.
-  A game can be entered without uniform data for that.
+- **A season's record is derived when its full schedule is in, and stored
+  only when it isn't.** `seasons.schedule_complete` says which. A complete
+  season's wins, losses and ties, overall and in conference, come from its
+  games and can't be stored (a check enforces it). An incomplete one stores
+  its record, entered by hand.
+- **Which seasons get full schedules.** Every season with at least one
+  uniform recorded, and for Mississippi State football every season from
+  1936 on. Where only some games have uniform data and the rest are not
+  wanted (Mississippi State baseball before 2011, which records only the
+  postseason), the season keeps just those games and stores its record.
+- **The old database's season records** are checked, not trusted: the
+  import compares each with the games and lists the differences. Many old
+  seasons hold only some games (1936 football is stored as 7-3, with only
+  its Orange Bowl among the games).
 - **Conference is per season,** not per team, because teams change
   conferences.
 

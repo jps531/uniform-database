@@ -29,8 +29,9 @@ sports without structural change.
 
 1. **Postgres schema** (Drizzle), in draft: `db/schema.ts`, explained in
    `docs/schema.md`. Patch operations are settled: a SUBTRACTIVE variant
-   says `operation: removes` in its vocabulary (`Empty Shoulders`). Season
-   records are never stored, always derived from games.
+   says `operation: removes` in its vocabulary (`Empty Shoulders`). A season
+   with its full schedule derives its record from games and never stores
+   one; a season without (`schedule_complete` false) stores it by hand.
 2. **Import the MySQL dump.** Its game-by-game appearances are the "worn
    together" data the golden planner currently guesses at from filenames.
    Once imported, `golden/pairings.yaml` should go away and the suite should

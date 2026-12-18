@@ -150,7 +150,15 @@ CREATE TABLE "seasons" (
 	"year_start" smallint NOT NULL,
 	"label" text NOT NULL,
 	"conference" text,
-	CONSTRAINT "seasons_programId_yearStart_unique" UNIQUE("program_id","year_start")
+	"schedule_complete" boolean DEFAULT false NOT NULL,
+	"wins" smallint,
+	"losses" smallint,
+	"ties" smallint,
+	"conference_wins" smallint,
+	"conference_losses" smallint,
+	"conference_ties" smallint,
+	CONSTRAINT "seasons_programId_yearStart_unique" UNIQUE("program_id","year_start"),
+	CONSTRAINT "record_stored_only_without_full_schedule" CHECK (NOT "seasons"."schedule_complete" OR num_nonnulls("seasons"."wins", "seasons"."losses", "seasons"."ties", "seasons"."conference_wins", "seasons"."conference_losses", "seasons"."conference_ties") = 0)
 );
 --> statement-breakpoint
 CREATE TABLE "sports" (

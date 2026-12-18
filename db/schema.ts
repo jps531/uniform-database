@@ -137,8 +137,12 @@ export const programs = pgTable(
 
 /**
  * One season of a program. `yearStart` is the calendar year it began
- * (2019 for basketball's 2019-20); `label` is how it is shown. A season's
- * record is never stored: it is always derived from its games.
+ * (2019 for basketball's 2019-20); `label` is how it is shown.
+ *
+ * A season with its full schedule in `games` (`scheduleComplete`) has its
+ * record derived from them, never stored. A season with only some games
+ * (MSU baseball before 2011 keeps only games with uniform data) stores its
+ * record here instead, entered by hand; the check enforces one or the other.
  */
 export const seasons = pgTable(
   "seasons",
@@ -151,8 +155,23 @@ export const seasons = pgTable(
     label: text().notNull(),
     /** The conference that season (SEC, C-USA, a high school region). */
     conference: text(),
+    /** Every game of the season is in `games`, so its record is derived. */
+    scheduleComplete: boolean().notNull().default(false),
+    /** Stored only for a season without its full schedule; null otherwise. */
+    wins: smallint(),
+    losses: smallint(),
+    ties: smallint(),
+    conferenceWins: smallint(),
+    conferenceLosses: smallint(),
+    conferenceTies: smallint(),
   },
-  (t) => [unique().on(t.programId, t.yearStart)],
+  (t) => [
+    unique().on(t.programId, t.yearStart),
+    check(
+      "record_stored_only_without_full_schedule",
+      sql`NOT ${t.scheduleComplete} OR num_nonnulls(${t.wins}, ${t.losses}, ${t.ties}, ${t.conferenceWins}, ${t.conferenceLosses}, ${t.conferenceTies}) = 0`,
+    ),
+  ],
 );
 
 /** A season's head coach, or coaches in order when one took over mid-season. */
