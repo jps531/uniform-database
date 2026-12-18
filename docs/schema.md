@@ -21,7 +21,7 @@ say something:
 | `teams`, `team_aliases` | `configs/teams.yaml` |
 | `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
 | `elements`, `element_files`, `element_file_tokens`, `logos` | `assets/inventory.tsv` |
-| `programs`, `seasons`, `season_coaches`, `games`, `appearances`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
+| `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
 | `conferences`, `conference_memberships` | a conference history, source still to be chosen |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
 | `tags`, `game_tags` | by hand, and by rules in the loader |
@@ -54,10 +54,12 @@ sources write to them:
   a span of seasons, as the playoff engine keeps regions. By program, not
   team, since a school's baseball can be in a different conference from
   its football. A season's conference is the membership that covers it.
+- `coaches`: a coach as a person, once, so one coach's seasons at every
+  school they led can be listed together.
 - `seasons` and `season_coaches`: a program's season. `year_start` is the
-  year it began (2019 for 2019-20), and `label` is how it is shown. Coaches
-  are a separate table, in order, so a season can have two or more, each
-  with a note (`Interim`). Each of a team's games names its coach (below).
+  year it began (2019 for 2019-20), and `label` is how it is shown.
+  `season_coaches` links a season to its coaches, in order, so a season can
+  have two or more, each with a note (`Interim`). Each of a team's games names its coach (below).
   A season with its full schedule (`schedule_complete`) holds no record: it
   is derived from its games. One without stores its record, entered by
   hand.
@@ -96,7 +98,13 @@ sources write to them:
   coach coached that game.
 - `appearance_files`: which file to show for one game in place of the
   combination's: a player's number and name on the day he had a memorable
-  game.
+  game, or a one-game patch or sticker. A file is one drawn image, so it
+  shows a number and a patch together only if a file was drawn with both.
+- `appearance_tokens`: the patches and variations worn in one game but not
+  in the combination's other games (a memorial sticker, a one-game patch).
+  This is the record of what was worn, whatever file is shown; where no
+  file is chosen, the loader picks one carrying these tokens, as
+  `compose.py --with` does.
 - `tags` and `game_tags`: labels for games. Some are added by hand
   (`Homecoming`, `Super Bulldog Weekend`); others by rules in the loader
   (`Opening Weekend`, `Thanksgiving Day`). Each tag on a game records
@@ -173,9 +181,6 @@ own Lightsail server and connects to the database there.
 - **A source for conference history** for every D1 program, not just the
   tracked ones. To check: whether CollegeFootballData and
   CollegeBasketballData give a team's conference by season.
-- **Coaches as people.** A coach is a name on a season for now. A coaches
-  table would let one coach's seasons, at more than one school, be listed
-  together.
 
 ## Checked
 

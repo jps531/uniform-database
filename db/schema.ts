@@ -7,7 +7,7 @@
  * Three groups of tables:
  *
  *   1. Who and what: sports, teams, programs, conferences, seasons and
- *      coaches.
+ *      coaches (people, linked to seasons).
  *   2. Artwork: elements (the folders) and their files (the variants),
  *      loaded from assets/inventory.tsv, plus the token vocabulary and logos.
  *      The configs and the inventory stay the source of truth; these tables
@@ -220,6 +220,14 @@ export const seasons = pgTable(
   ],
 );
 
+/** A coach, once, however many seasons and schools: a person, not a name on a season. */
+export const coaches = pgTable("coaches", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  name: text().notNull(),
+  /** For a page of their own: `jackie_sherrill`. Unique, so two coaches of one name differ here. */
+  slug: text().notNull().unique(),
+});
+
 /** A season's head coach, or coaches in order when one took over mid-season. */
 export const seasonCoaches = pgTable(
   "season_coaches",
@@ -228,11 +236,13 @@ export const seasonCoaches = pgTable(
       .notNull()
       .references(() => seasons.id, { onDelete: "cascade" }),
     ordinal: smallint().notNull().default(1),
-    name: text().notNull(),
+    coachId: integer()
+      .notNull()
+      .references(() => coaches.id),
     /** Interim, co-head coach: shown beside the name. */
     note: text(),
   },
-  (t) => [primaryKey({ columns: [t.seasonId, t.ordinal] })],
+  (t) => [primaryKey({ columns: [t.seasonId, t.ordinal] }), unique().on(t.seasonId, t.coachId), index().on(t.coachId)],
 );
 
 // ----------------------------------------------------------------- artwork
@@ -519,6 +529,26 @@ export const appearanceFiles = pgTable(
       .references(() => elementFiles.id),
   },
   (t) => [primaryKey({ columns: [t.appearanceId, t.slot] })],
+);
+
+/**
+ * A patch or variation worn in one game and not in the combination's other
+ * games: a memorial sticker, a one-game patch. This records what was worn;
+ * `appearance_files` says which drawn file to show, and the loader picks a
+ * file carrying these tokens where one exists.
+ */
+export const appearanceTokens = pgTable(
+  "appearance_tokens",
+  {
+    appearanceId: integer()
+      .notNull()
+      .references(() => appearances.id, { onDelete: "cascade" }),
+    slot: slot().notNull(),
+    tokenId: integer()
+      .notNull()
+      .references(() => tokens.id),
+  },
+  (t) => [primaryKey({ columns: [t.appearanceId, t.slot, t.tokenId] }), index().on(t.tokenId)],
 );
 
 /** A label for games: `Homecoming`, `Super Bulldog Weekend`, `Thanksgiving Day`, `Opening Weekend`. */

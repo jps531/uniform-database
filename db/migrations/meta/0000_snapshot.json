@@ -1,5 +1,5 @@
 {
-  "id": "8d897d06-4186-4257-b8fc-ed37be464216",
+  "id": "79fa2f59-d821-49f7-b4c5-0f95efd3286f",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -63,6 +63,90 @@
           "columns": [
             "appearance_id",
             "slot"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.appearance_tokens": {
+      "name": "appearance_tokens",
+      "schema": "",
+      "columns": {
+        "appearance_id": {
+          "name": "appearance_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slot": {
+          "name": "slot",
+          "type": "slot",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_id": {
+          "name": "token_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "appearance_tokens_token_id_index": {
+          "name": "appearance_tokens_token_id_index",
+          "columns": [
+            {
+              "expression": "token_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "appearance_tokens_appearance_id_appearances_id_fk": {
+          "name": "appearance_tokens_appearance_id_appearances_id_fk",
+          "tableFrom": "appearance_tokens",
+          "tableTo": "appearances",
+          "columnsFrom": [
+            "appearance_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "appearance_tokens_token_id_tokens_id_fk": {
+          "name": "appearance_tokens_token_id_tokens_id_fk",
+          "tableFrom": "appearance_tokens",
+          "tableTo": "tokens",
+          "columnsFrom": [
+            "token_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "appearance_tokens_appearance_id_slot_token_id_pk": {
+          "name": "appearance_tokens_appearance_id_slot_token_id_pk",
+          "columns": [
+            "appearance_id",
+            "slot",
+            "token_id"
           ]
         }
       },
@@ -308,6 +392,56 @@
           "nullsNotDistinct": false,
           "columns": [
             "url"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.coaches": {
+      "name": "coaches",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "coaches_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "coaches_slug_unique": {
+          "name": "coaches_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
           ]
         }
       },
@@ -1614,9 +1748,9 @@
           "notNull": true,
           "default": 1
         },
-        "name": {
-          "name": "name",
-          "type": "text",
+        "coach_id": {
+          "name": "coach_id",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
@@ -1627,7 +1761,23 @@
           "notNull": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "season_coaches_coach_id_index": {
+          "name": "season_coaches_coach_id_index",
+          "columns": [
+            {
+              "expression": "coach_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
       "foreignKeys": {
         "season_coaches_season_id_seasons_id_fk": {
           "name": "season_coaches_season_id_seasons_id_fk",
@@ -1641,6 +1791,19 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
+        },
+        "season_coaches_coach_id_coaches_id_fk": {
+          "name": "season_coaches_coach_id_coaches_id_fk",
+          "tableFrom": "season_coaches",
+          "tableTo": "coaches",
+          "columnsFrom": [
+            "coach_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1652,7 +1815,16 @@
           ]
         }
       },
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "season_coaches_seasonId_coachId_unique": {
+          "name": "season_coaches_seasonId_coachId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "season_id",
+            "coach_id"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
