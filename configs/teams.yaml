@@ -114,7 +114,7 @@ teams:
   Eupora: { mshs: true }
   Evansville:
   FAU: { aliases: [Florida Atlantic] }
-  FIU:
+  FIU: { aliases: [Florida International] }
   Florida:
   Florida State:
   Forest: { mshs: true }
@@ -270,7 +270,7 @@ teams:
   Pisgah: { mshs: true }
   Pitt:
   Poplarville: { mshs: true }
-  Prairie View: { aliases: [Prarie View] }
+  Prairie View: { aliases: [Prarie View, Prairie View A&M] }
   Prentiss: { mshs: true }
   Presbyterian Christian: { mshs: true, aliases: [PCS] }
   Princeton:

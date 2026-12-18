@@ -1,0 +1,141 @@
+"""
+CollegeFootballData (api.collegefootballdata.com): fetch a team's seasons once into a local cache, and read their games.
+
+Two requests are used:
+
+    /games?year={year}&team={team}&seasonType=both   one team's season, regular and postseason
+    /venues                                          every venue, with its time zone
+
+A game gives its kickoff (`startDate`) in UTC, the home and away teams (the
+designated home team at a neutral site), both scores, `neutralSite`,
+`conferenceGame`, `seasonType` and a venue id. `parse` turns a season into
+games as one team played them, dated in the venue's time zone (a 9 pm kickoff
+on Sept. 3 is `2011-09-04T02:00Z`); a game with no venue, or a venue with
+no time zone, is dated in DEFAULT_ZONE, Central time, where every tracked
+program plays.
+
+KEY. CFBD needs an API key, sent as `Authorization: Bearer {key}`. It comes
+from the environment (KEY_VARIABLE), never a tracked file; on the Mac,
+export it from the keychain. Where a proxy adds the key (a cloud session),
+set the variable to any placeholder: the proxy replaces the header.
+
+CACHE. Responses go in cache/cfbd/ under the project root, gitignored: CFBD's
+terms forbid republishing their data. A response already cached is never
+fetched again, and a failed request stops the run.
+"""
+
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+API = "https://api.collegefootballdata.com"
+CACHE = Path("cache/cfbd")
+KEY_VARIABLE = "CFBD_API_KEY"
+INTERVAL = 1  # seconds between requests
+DEFAULT_ZONE = "America/Chicago"
+
+
+def games_path(cache: Path, team_slug: str, year: int) -> Path:
+    """Where one team-season response is cached: `{cache}/games/{team slug}-{year}.json`."""
+    return cache / "games" / f"{team_slug}-{year}.json"
+
+
+def venues_path(cache: Path) -> Path:
+    """Where the venues response is cached."""
+    return cache / "venues.json"
+
+
+def requests(cache: Path, seasons: list) -> list:
+    """(cache path, URL) for the venues and each (team, team slug, year) in `seasons`."""
+    out = [(venues_path(cache), f"{API}/venues")]
+    for team, team_slug, year in seasons:
+        query = urllib.parse.urlencode({"year": year, "team": team, "seasonType": "both"})
+        out.append((games_path(cache, team_slug, year), f"{API}/games?{query}"))
+    return out
+
+
+def fetch(
+    cache: Path, seasons: list, opener=urllib.request.urlopen, sleep=time.sleep, log=print, env=os.environ
+) -> int:
+    """Fetch the venues and each season not already cached, INTERVAL seconds apart; returns how many were fetched.
+
+    Exits when there is something to fetch and no key in KEY_VARIABLE.
+    """
+    todo = [(path, url) for path, url in requests(cache, seasons) if not (path.is_file() and path.stat().st_size)]
+    if todo and not env.get(KEY_VARIABLE):
+        raise SystemExit(f"Set {KEY_VARIABLE} to a CollegeFootballData API key (from the keychain, never a file).")
+    fetched = 0
+    for path, url in todo:
+        if fetched:
+            sleep(INTERVAL)
+        request = urllib.request.Request(url, headers={"Authorization": f"Bearer {env[KEY_VARIABLE]}"})
+        with opener(request, timeout=60) as response:
+            body = response.read()
+        json.loads(body)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(body)
+        fetched += 1
+        log(f"Fetched {url.removeprefix(API)} ({len(body):,} bytes).")
+    return fetched
+
+
+def read(path: Path):
+    """A cached response, parsed."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def zones(venues: list) -> dict:
+    """{venue id: time zone name} for every venue that gives one."""
+    return {v["id"]: v["timezone"] for v in venues if v.get("timezone")}
+
+
+def local_date(start: str, zone: str) -> date:
+    """The date of a UTC kickoff (`2011-09-04T02:00:00.000Z`) in time zone `zone`."""
+    return datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(ZoneInfo(zone)).date()
+
+
+def parse(games: list, team: str, venue_zones: dict) -> list:
+    """One team's games from a season response, in kickoff order, as dicts.
+
+    Each game: id, date (local, see the module docstring), side (`home` or
+    `away`; at a neutral site, the designated side), neutral, opponent (CFBD's
+    name), points_for, points_against, overtimes, periods, conference_game,
+    postseason (CFBD's seasonType), notes (CFBD's, often a sponsor's bowl
+    name), venue (CFBD's name for it, or None) and completed (False for a
+    game not yet played, whose points are None).
+
+    `periods` is how many the line score has, and `overtimes` those past
+    the fourth: 6 periods is double overtime. With no line score, both are
+    None.
+    """
+    out = []
+    for g in sorted(games, key=lambda g: g["startDate"]):
+        if team not in (g["homeTeam"], g["awayTeam"]):
+            continue
+        home = g["homeTeam"] == team
+        us, them = (g["homePoints"], g["awayPoints"]) if home else (g["awayPoints"], g["homePoints"])
+        periods = len(g.get("homeLineScores") or []) or None
+        out.append(
+            {
+                "id": g["id"],
+                "date": local_date(g["startDate"], venue_zones.get(g["venueId"], DEFAULT_ZONE)),
+                "side": "home" if home else "away",
+                "neutral": bool(g["neutralSite"]),
+                "opponent": g["awayTeam"] if home else g["homeTeam"],
+                "points_for": us,
+                "points_against": them,
+                "periods": periods,
+                "overtimes": None if periods is None else max(periods - 4, 0),
+                "conference_game": bool(g["conferenceGame"]),
+                "postseason": g["seasonType"] == "postseason",
+                "notes": g.get("notes"),
+                "venue": g.get("venue"),
+                "completed": bool(g["completed"]),
+            }
+        )
+    return out

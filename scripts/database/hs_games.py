@@ -64,6 +64,7 @@ ROUNDS = {
 SUB_EVENTS = {"playoffsSouthState": "South State", "playoffsNorthState": "North State"}
 VENUE_KEYS = {"city", "state", "latitude", "longitude", "home_team", "engine_location"}
 FIELDS = ("score", "date", "side", "missing")
+EVENT = "MHSAA Playoffs"
 
 
 # ------------------------------------------------------------------ names
@@ -237,6 +238,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         "overtimes": w["overtimes"],
         "conference_game": w["district"],
         "playoffs": w["playoffs"],
+        "event": EVENT if w["playoffs"] else None,
         "round": ROUNDS.get(w["round"]) if w["round"] else None,
         "site": w["site"],
         "sub_event": None,
@@ -286,6 +288,7 @@ def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, droppe
         "overtimes": None,
         "conference_game": None,
         "playoffs": g["sub_event"] is not None,
+        "event": EVENT if g["sub_event"] is not None else None,
         "round": None,
         "site": None,
         "sub_event": g["sub_event"],
@@ -375,7 +378,14 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
         for g in ordered
         if g["site"] and not g["venue"]
     ]
-    return {"seasons": seasons, "games": ordered, "venues": venues, "dropped": sorted(dropped), "notes": notes}
+    return {
+        "seasons": seasons,
+        "games": ordered,
+        "venues": venues,
+        "dropped": sorted(dropped),
+        "notes": notes,
+        "source": "AHSFHS",
+    }
 
 
 def won(view: dict) -> bool | None:
@@ -437,7 +447,12 @@ def report(result: dict, log=print) -> None:
 
 
 def load(conn, root: Path, result: dict, sport: str) -> dict:
-    """Write `result` in the caller's transaction; returns counts of what was inserted and updated."""
+    """Write `result` in the caller's transaction; returns counts of what was inserted and updated.
+
+    cfb_games.py writes its games through this too: each game carries its
+    own event, and `result["source"]` names the schedule source in the note
+    on a legacy game left out.
+    """
     counts = {"games inserted": 0, "games updated": 0}
     with conn.cursor() as cur:
         pg.write_sport(cur, sport, sport.title())
@@ -481,7 +496,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 venue = venues[g["venue"]]
             fields = (
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["conference_game"], g["overtimes"],
-                "MHSAA Playoffs" if g["playoffs"] else None, g["sub_event"], g["round"], g["source"],
+                g["event"], g["sub_event"], g["round"], g["source"],
             )  # fmt: skip
             gid = one(
                 cur,
@@ -531,7 +546,13 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             cur.execute(
                 'INSERT INTO legacy_rows (schema, "table", legacy_id, name, game_id, notes) VALUES (%s, %s, %s, %s, NULL, %s) '
                 'ON CONFLICT (schema, "table", legacy_id) DO UPDATE SET game_id = NULL, notes = EXCLUDED.notes',
-                (schema, "game", str(legacy_id), name, "Not imported: not on AHSFHS, and left out by decision."),
+                (
+                    schema,
+                    "game",
+                    str(legacy_id),
+                    name,
+                    f"Not imported: not on {result['source']}, and left out by decision.",
+                ),
             )
     counts["seasons"] = len(season_ids)
     return counts
