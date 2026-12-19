@@ -43,8 +43,10 @@ sports without structural change.
    elements in `configs/imports/hs_uniforms.yaml`
    (`scripts/database/hs_uniforms.py`). Southern Miss football's games
    are done the same way from CollegeFootballData
-   (`scripts/database/cfb_games.py`, `configs/imports/cfb_football.yaml`);
-   its uniforms come next. Then the other programs. Their
+   (`scripts/database/cfb_games.py`, `configs/imports/cfb_football.yaml`),
+   and its uniforms through `hs_uniforms.py --config
+   configs/imports/cfb_uniforms.yaml`, with held rows, a numbered file and
+   bowl and season patches. Then the other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -280,9 +282,11 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   college games (Southern Miss): CFBD
                                                   against the legacy dump, into Postgres;
                                                   fetch takes the key from CFBD_API_KEY
-            hs_uniforms.py check|load --dump DIR [--inventory FILE] [--database-url URL] [--apply]
+            hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]
+                                     [--database-url URL] [--apply]
                                                   what they wore in each game: the dump's
-                                                  uniform rows as combinations of elements
+                                                  uniform rows as combinations of elements;
+                                                  --config cfb_uniforms.yaml for Southern Miss
 ```
 
 **Fetched data stays out of git.** AHSFHS pages and API responses go in

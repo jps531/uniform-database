@@ -182,8 +182,12 @@ def test_stale_rows_still_referenced_stop_the_load(project, database, capsys):
             "INSERT INTO combinations (program_id) SELECT program_id FROM elements WHERE name = '2013 Dark Gray'"
         )
         conn.execute(
-            "INSERT INTO combination_elements (combination_id, slot, element_id, file_id) "
-            "SELECT c.id, 'pants', e.id, f.id FROM combinations c, elements e JOIN element_files f ON f.element_id = e.id "
+            "INSERT INTO combination_elements (combination_id, slot, element_id) "
+            "SELECT c.id, 'pants', e.id FROM combinations c, elements e WHERE e.name = '2013 Dark Gray'"
+        )
+        conn.execute(
+            "INSERT INTO combination_files (combination_id, slot, viewpoint, file_id) "
+            "SELECT c.id, 'pants', f.viewpoint, f.id FROM combinations c, elements e JOIN element_files f ON f.element_id = e.id "
             "WHERE e.name = '2013 Dark Gray'"
         )
         conn.execute(

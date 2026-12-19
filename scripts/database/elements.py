@@ -222,7 +222,7 @@ def report(result: dict, log=print) -> None:
 # ------------------------------------------------------------------ load
 
 STALE_FILES = """
-SELECT f.id, f.path, EXISTS (SELECT 1 FROM combination_elements c WHERE c.file_id = f.id)
+SELECT f.id, f.path, EXISTS (SELECT 1 FROM combination_files c WHERE c.file_id = f.id)
                   OR EXISTS (SELECT 1 FROM appearance_files a WHERE a.file_id = f.id)
 FROM element_files f WHERE NOT (f.path = ANY(%s))
 """

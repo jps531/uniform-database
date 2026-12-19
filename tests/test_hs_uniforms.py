@@ -168,7 +168,9 @@ def test_a_bad_mapping_is_refused(site):
     with_mapping(site, helmet={1: "2012 Maroon"})
     with pytest.raises(hs_uniforms.Problems) as e:
         build(site)
-    assert e.value.lines == ["raleightabledata helmet 1: map a legacy id to a list of element names."]
+    assert e.value.lines == [
+        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, number, file}."
+    ]
 
 
 def run(site, *args, **kw) -> int:
@@ -277,4 +279,314 @@ def test_an_element_not_loaded_stops_the_load(site, database, capsys):
     write(site["root"], INVENTORY)
     assert run(site, "load", "--apply") == 1
     assert "Raleigh pants '2018 Maroon' is not in the database: run elements.py load first." in capsys.readouterr().out
+    assert helpers.rows(database, "SELECT count(*) FROM combinations") == [(0,)]
+
+
+# ------------------------------------------------------------------ held rows, numbers, files and patches
+
+EXTRA = [
+    "Football/Raleigh/Helmets Front/2012 Maroon/2012 Maroon.png",
+    "Football/Raleigh/Helmets Back/2012 Maroon/2012 Maroon 44.png",
+    "Football/Raleigh/Helmets Front/2016 Maroon/2016 Maroon.png",
+    "Football/Raleigh/Jerseys Front/2015 White/2015 White 9.png",
+    "Football/Raleigh/Jerseys Front/2015 White/2015 White 44.png",
+    "Football/Raleigh/Jerseys Back/2015 White/2015 White 44.png",
+    "Football/Raleigh/Jerseys Left/2015 White/2015 White 44.png",
+    "Football/Raleigh/Jerseys Left/2015 White/2015 White A 44.png",
+    "Football/Raleigh/Jerseys Front/2015 White/2015 White 44 SBC.png",
+    "Football/Raleigh/Jerseys Front/2015 White/2015 White 9 SBC.png",
+    "Football/Raleigh/Jerseys Front/2015 White/2015 White 9 Liberty Bowl A.png",
+    "Football/Raleigh/Jerseys Icon/2015 White/2015 White 9 Liberty Bowl A.png",
+    "Football/Raleigh/Jerseys Front/2015 White/2015 White 9 Liberty Bowl B.png",
+    "Football/Raleigh/Jerseys Front/2018 White/2018 White.png",
+    "Football/Raleigh/Pants Front/2011 Maroon/2011 Maroon.png",
+]
+
+EXTRA_MAPPING = {
+    "sport": "football",
+    "reviewed_by": "reviewer",
+    "programs": [
+        {
+            "team": "Raleigh",
+            "schema": "raleightabledata",
+            "event_patches": "jersey",
+            "patches": [
+                {"token": "SBC", "seasons": [2015, 2016], "drawn": True},
+                {"token": "CFB150", "seasons": [2019, 2019]},
+            ],
+            "helmet": {1: ["2012 Maroon"], 2: {"elements": ["2012 Maroon"], "held": True}},
+            "jersey": {
+                1: {"elements": ["2015 White"], "number": "44"},
+                2: {"elements": ["2015 White"], "file": "2015 White 9 Liberty Bowl A"},
+                3: ["2018 White"],
+            },
+            "pants": {1: ["2011 Maroon"]},
+        }
+    ],
+}
+
+EXTRA_TABLES = {
+    "helmet": (["helmetID", "hColor", "hName", "hImage"], [(1, "maroon", "2012 maroon helmet", "h1.png"), (2, "maroon", "throwback helmet", "h2.png")]),
+    "jersey": (["jerseyID", "jColor", "jName", "jImage"], [(0, None, None, None), (1, "white", "2015 white 44 jersey", "j1.png"),
+               (2, "white", "2015 white jersey (liberty bowl)", "j2.png"), (3, "white", "2018 white jersey", "j3.png")]),
+    "pants": (["pantsID", "pColor", "pName", "pImage"], [(1, "maroon", "maroon pants", "p1.png")]),
+    "combination": (
+        ["comboID", "helmetID", "jerseyID", "pantsID", "cName", "cImage", "cThumb"],
+        [(1, 1, 1, 1, "a", "c1.png", "t1.png"), (2, 2, 2, 1, "b", "c2.png", "t2.png"), (3, 2, 3, 1, "c", "c3.png", "t3.png")],
+    ),
+    "game": (
+        ["gameID", "yr", "gameday", "opponentName", "comboID"],
+        [(1, 2015, "2015-09-04", "Mize", 1), (2, 2016, "2016-12-30", "Mize", 2), (3, 2019, "2019-09-06", "Mize", 3)],
+    ),
+}  # fmt: skip
+
+EXTRA_CONFIG = Path("configs/imports/extra.yaml")
+R = "Football/Raleigh/"
+
+
+@pytest.fixture
+def extra(project, tmp_path) -> dict:
+    """A project with the extra inventory and mapping (at EXTRA_CONFIG) and a dump folder."""
+    write(project, EXTRA)
+    (project / "configs" / "imports").mkdir(exist_ok=True)
+    (project / EXTRA_CONFIG).write_text(yaml.safe_dump(EXTRA_MAPPING))
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    dump_tables(dump, "raleightabledata", EXTRA_TABLES)
+    return {"root": project, "dump": dump}
+
+
+def extra_mapping(extra, **changes) -> None:
+    """Rewrite the extra config with some program keys replaced."""
+    program = {**EXTRA_MAPPING["programs"][0], **changes}
+    (extra["root"] / EXTRA_CONFIG).write_text(yaml.safe_dump({**EXTRA_MAPPING, "programs": [program]}))
+
+
+def build_extra(extra) -> dict:
+    """hs_uniforms.build on the extra site."""
+    return hs_uniforms.build(extra["root"], extra["dump"], extra["root"] / elements.INVENTORY, EXTRA_CONFIG)
+
+
+def test_held_rows_numbers_files_and_patches(extra, capsys):
+    """A held row may wear an outdated element; a number shows in every view of every slot drawn with it; a file in every view."""
+    result = build_extra(extra)
+    (p,) = result["programs"]
+    assert [(g["elements"], g["number"], g["patches"], g["files"]) for g in p["games"]] == [
+        (("2012 Maroon", "2015 White", "2011 Maroon"), "44", [("jersey", "SBC")], []),
+        (("2012 Maroon", "2015 White", "2011 Maroon"), None, [("jersey", "SBC")],
+         [("jersey", "front", R + "Jerseys Front/2015 White/2015 White 9 Liberty Bowl A.png"),
+          ("jersey", "icon", R + "Jerseys Icon/2015 White/2015 White 9 Liberty Bowl A.png")]),
+        (("2012 Maroon", "2018 White", "2011 Maroon"), None, [("jersey", "CFB150")], []),
+    ]  # fmt: skip
+    # The left view has two plain files numbered 44, so it takes neither; a file with a patch never counts.
+    assert p["combination_files"] == {
+        (("2012 Maroon", "2015 White", "2011 Maroon"), "44"): [
+            ("helmet", "back", R + "Helmets Back/2012 Maroon/2012 Maroon 44.png"),
+            ("jersey", "back", R + "Jerseys Back/2015 White/2015 White 44.png"),
+            ("jersey", "front", R + "Jerseys Front/2015 White/2015 White 44.png"),
+        ]
+    }
+    assert p["combinations"][0] == (("2012 Maroon", "2015 White", "2011 Maroon"), None)
+    assert p["event_patches"] == "jersey"
+    rows = {(r["table"], r["id"]): r for r in p["legacy_rows"]}
+    assert rows[("jersey", 0)]["spans"] == [] and hs_uniforms.row_note(rows[("jersey", 0)]) == "No game wears it."
+    assert hs_uniforms.row_note(rows[("helmet", 2)]) == "Held: worn after a newer element of its kind was out."
+    assert hs_uniforms.row_note(rows[("helmet", 1)]) is None
+    assert hs_uniforms.label((("a", "b"), "44")) == "a / b, no. 44"
+    hs_uniforms.report(result)
+    out = capsys.readouterr().out
+    assert "held (worn after a newer element of its kind): helmet 2" in out
+    assert "season patches: CFB150 on 1 game(s), SBC on 2 game(s)" in out
+    assert "1 game(s) show a chosen file: 2015 White 9 Liberty Bowl A" in out
+    assert (
+        "2012 Maroon / 2015 White / 2011 Maroon, no. 44 shows its number in helmet back, jersey back, jersey front."
+        in out
+    )
+    assert "wears that event's patch on its jersey" in out
+
+
+def test_drawn_patches_skip_undrawn_jerseys(extra):
+    """With `drawn`, a patch lands only on games whose element in that slot has a file drawn with it."""
+    extra_mapping(extra, patches=[{"token": "SBC", "seasons": [2015, 2019], "drawn": True}])
+    (p,) = build_extra(extra)["programs"]
+    assert [g["patches"] for g in p["games"]] == [[("jersey", "SBC")], [("jersey", "SBC")], []]
+
+
+def test_extra_problems_are_listed_together(extra):
+    """Undrawn numbers and files, unknown or unworn patches, two numbers in one game, and a held row's element worn unheld."""
+    extra_mapping(
+        extra,
+        patches=[{"token": "Nope", "seasons": [2015, 2015]}],
+        helmet={1: ["2012 Maroon"], 2: ["2012 Maroon"]},
+        jersey={1: {"elements": ["2015 White"], "number": "45"}, 2: {"elements": ["2015 White"], "file": "Nothing"}, 3: ["2018 White"]},
+    )  # fmt: skip
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_extra(extra)
+    assert e.value.lines == [
+        "raleightabledata jersey 1: '2015 White' has no file numbered '45'.",
+        "raleightabledata jersey 2: no element it lists has a file 'Nothing'.",
+        "raleightabledata patch 'Nope' is not a football patch in the vocabulary.",
+    ]
+    extra_mapping(
+        extra,
+        patches=[{"token": "SBC", "seasons": [1990, 1990]}],
+        helmet={1: {"elements": ["2012 Maroon"], "number": "44"}, 2: ["2012 Maroon"]},
+        jersey={1: {"elements": ["2015 White"], "number": "9"}, 2: {"elements": ["2015 White", "2018 White"], "file": "2015 White 9 Liberty Bowl A"}, 3: ["2018 White"]},
+    )  # fmt: skip
+    dump_tables(extra["dump"], "raleightabledata", {**EXTRA_TABLES, "game": (EXTRA_TABLES["game"][0], [*EXTRA_TABLES["game"][1], (4, 2018, "2018-12-30", "Mize", 2)])})  # fmt: skip
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_extra(extra)
+    assert e.value.lines == [
+        "raleightabledata game 1 (2015): its rows name numbers 44, 9.",
+        "raleightabledata game 2 (2016): helmet 2 takes '2012 Maroon', but '2016 Maroon' was out by then.",
+        "raleightabledata game 4 (2018): helmet 2 takes '2012 Maroon', but '2016 Maroon' was out by then.",
+        "raleightabledata game 4 (2018): '2018 White' has no file '2015 White 9 Liberty Bowl A'.",
+        "raleightabledata game 3 (2019): helmet 2 takes '2012 Maroon', but '2016 Maroon' was out by then.",
+        "raleightabledata patch 'SBC' (1990–1990) is on no game.",
+    ]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"patches": [{"token": "SBC", "seasons": [2015]}]},
+        {"patches": [{"token": "SBC", "seasons": [2015, 2016], "slot": "hat"}]},
+        {"event_patches": "socks"},
+        {"jersey": {1: {"elements": ["2015 White"], "number": 44}}},
+        {"jersey": {1: {"elements": ["2015 White"], "colour": "white"}}},
+        {"jersey": {1: {"elements": [], "held": True}}},
+    ],
+)
+def test_malformed_extras_are_refused(extra, changes):
+    """A patch needs a token and [first, last]; event_patches names a slot; a row's dict keys are checked."""
+    extra_mapping(extra, **changes)
+    with pytest.raises(hs_uniforms.Problems):
+        build_extra(extra)
+
+
+def test_main_reads_another_config(extra, capsys):
+    """--config names the mapping, from the project root; its problems name it too."""
+    argv = ["check", "--dump", str(extra["dump"]), "--root", str(extra["root"]), "--config", str(EXTRA_CONFIG)]
+    assert hs_uniforms.main(argv) == 0
+    assert "Raleigh: 3 games" in capsys.readouterr().out
+    extra_mapping(extra, pants={})
+    assert hs_uniforms.main(argv) == 1
+    assert "problem(s) to settle in configs/imports/extra.yaml:" in capsys.readouterr().out
+
+
+PATCHES = """
+SELECT g.played_on, t.label FROM appearance_tokens at JOIN tokens t ON t.id = at.token_id
+JOIN appearances a ON a.id = at.appearance_id JOIN games g ON g.id = a.game_id ORDER BY 1, 2
+"""
+COMBINATION_FILES = "SELECT cf.slot::text, cf.viewpoint::text, f.path FROM combination_files cf JOIN element_files f ON f.id = cf.file_id ORDER BY 1, 2"
+APPEARANCE_FILES = (
+    "SELECT af.viewpoint::text, f.path FROM appearance_files af JOIN element_files f ON f.id = af.file_id ORDER BY 1"
+)
+
+
+def extra_games(database: str) -> None:
+    """Raleigh's three extra games in the database, the second at the Liberty Bowl."""
+    with helpers.psycopg_connect(database) as conn:
+        mize = conn.execute("SELECT id FROM teams WHERE name = 'Mize'").fetchone()[0]
+        raleigh = conn.execute("SELECT id FROM teams WHERE name = 'Raleigh'").fetchone()[0]
+        for legacy_id, _, day, _, _ in EXTRA_TABLES["game"][1]:
+            event = "Liberty Bowl" if legacy_id == 2 else None
+            game = conn.execute(
+                "INSERT INTO games (sport, played_on, source, event) VALUES ('football', %s, 'cfbd', %s) RETURNING id",
+                (day, event),
+            ).fetchone()[0]
+            conn.execute(
+                "INSERT INTO appearances (game_id, team_id, side) VALUES (%s, %s, 'home'), (%s, %s, 'away')",
+                (game, raleigh, game, mize),
+            )
+            conn.execute(
+                "INSERT INTO legacy_rows (schema, \"table\", legacy_id, game_id) VALUES ('raleightabledata', 'game', %s, %s)",
+                (str(legacy_id), game),
+            )
+
+
+def test_load_writes_files_and_patches(extra, database, capsys):
+    """The number's files are on its combination, view by view; patches and the chosen files are on their games."""
+    assert elements.main(["load", "--apply", "--root", str(extra["root"])]) == 0
+    extra_games(database)
+    argv = [
+        "load",
+        "--apply",
+        "--dump",
+        str(extra["dump"]),
+        "--root",
+        str(extra["root"]),
+        "--config",
+        str(EXTRA_CONFIG),
+    ]
+    assert hs_uniforms.main(argv) == 0
+    out = capsys.readouterr().out
+    assert "combinations inserted: 3" in out and "patches recorded: 4" in out and "files shown: 2" in out
+    assert "event patches not drawn on the element: 0" in out
+    assert helpers.rows(database, COMBINATION_FILES) == [
+        ("helmet", "back", R + "Helmets Back/2012 Maroon/2012 Maroon 44.png"),
+        ("jersey", "back", R + "Jerseys Back/2015 White/2015 White 44.png"),
+        ("jersey", "front", R + "Jerseys Front/2015 White/2015 White 44.png"),
+    ]
+    first = helpers.rows(database, PATCHES)
+    assert [(str(d), t) for d, t in first] == [
+        ("2015-09-04", "Sun Belt Conference"), ("2016-12-30", "Liberty Bowl"), ("2016-12-30", "Sun Belt Conference"),
+        ("2019-09-06", "CFB 150"),
+    ]  # fmt: skip
+    assert helpers.rows(database, APPEARANCE_FILES) == [
+        ("front", R + "Jerseys Front/2015 White/2015 White 9 Liberty Bowl A.png"),
+        ("icon", R + "Jerseys Icon/2015 White/2015 White 9 Liberty Bowl A.png"),
+    ]
+    # A rerun with B chosen and no CFB150 replaces the patches and files of these appearances.
+    extra_mapping(
+        extra,
+        patches=EXTRA_MAPPING["programs"][0]["patches"][:1],
+        jersey={**EXTRA_MAPPING["programs"][0]["jersey"], 2: {"elements": ["2015 White"], "file": "2015 White 9 Liberty Bowl B"}},
+    )  # fmt: skip
+    assert hs_uniforms.main(argv) == 0
+    assert "combinations inserted: 0" in capsys.readouterr().out
+    assert [t for _, t in helpers.rows(database, PATCHES)] == [
+        "Sun Belt Conference",
+        "Liberty Bowl",
+        "Sun Belt Conference",
+    ]
+    assert helpers.rows(database, APPEARANCE_FILES) == [
+        ("front", R + "Jerseys Front/2015 White/2015 White 9 Liberty Bowl B.png")
+    ]
+    # Without the number, the numbered combination is no longer worn, and is deleted.
+    extra_mapping(extra, jersey={**EXTRA_MAPPING["programs"][0]["jersey"], 1: ["2015 White"]})
+    assert hs_uniforms.main(argv) == 0
+    assert "combinations deleted: 1" in capsys.readouterr().out
+    assert helpers.rows(database, COMBINATION_FILES) == []
+
+
+def test_load_stops_on_missing_tokens_and_files(extra, database, capsys):
+    """A number's file, a shown file or a patch token missing from the database stops the load before anything is written."""
+    write(extra["root"], [p for p in EXTRA if "Jerseys Back" not in p and "Icon" not in p])
+    assert elements.main(["load", "--apply", "--root", str(extra["root"])]) == 0
+    with helpers.psycopg_connect(database) as conn:
+        raleigh = conn.execute("SELECT id FROM teams WHERE name = 'Raleigh'").fetchone()[0]
+        conn.execute("INSERT INTO programs (team_id, sport) VALUES (%s, 'football') ON CONFLICT DO NOTHING", (raleigh,))
+    write(extra["root"], EXTRA)
+    argv = [
+        "load",
+        "--apply",
+        "--dump",
+        str(extra["dump"]),
+        "--root",
+        str(extra["root"]),
+        "--config",
+        str(EXTRA_CONFIG),
+    ]
+    assert hs_uniforms.main(argv) == 1
+    out = capsys.readouterr().out
+    assert f"{R}Jerseys Back/2015 White/2015 White 44.png: not in the database: run elements.py load first." in out
+    assert f"{R}Jerseys Icon/2015 White/2015 White 9 Liberty Bowl A.png: not in the database" in out
+    write(extra["root"], EXTRA)
+    assert elements.main(["load", "--apply", "--root", str(extra["root"])]) == 0
+    with helpers.psycopg_connect(database) as conn:
+        conn.execute("DELETE FROM element_file_tokens WHERE token_id IN (SELECT id FROM tokens WHERE token = 'CFB150')")
+        conn.execute("DELETE FROM tokens WHERE token = 'CFB150'")
+    assert hs_uniforms.main(argv) == 1
+    assert "Token 'CFB150' (football) is not in the database: run elements.py load first." in capsys.readouterr().out
     assert helpers.rows(database, "SELECT count(*) FROM combinations") == [(0,)]

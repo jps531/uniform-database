@@ -1,6 +1,7 @@
 """Cross-config checks: every sport the configs name has the vocabulary its scripts load."""
 
 import re
+from pathlib import Path
 
 import common
 import compose
@@ -166,25 +167,30 @@ def test_aliases_are_unambiguous():
             seen[a] = name
 
 
-def test_uniform_mapping_names_real_elements():
-    """Every element configs/imports/hs_uniforms.yaml maps a legacy row to is that team's element in the inventory.
+@pytest.mark.parametrize("config", ["hs_uniforms.yaml", "cfb_uniforms.yaml"])
+def test_uniform_mapping_names_real_elements(config):
+    """Every element a uniform mapping config names is that team's element in the inventory, with any number or file it names.
 
     hs_uniforms.py checks this and more, but needs the legacy dump, which
-    stays on the Mac; this catches a renamed element folder in CI.
+    stays on the Mac; this catches a renamed element folder or file in CI.
     """
     import elements
     import hs_uniforms
 
-    cfg = hs_uniforms.load_config(REPO)
-    found = elements.build(REPO, REPO / elements.INVENTORY)["elements"]
-    missing = [
-        f"{p['team']} {slot} {i}: {name}"
-        for p in cfg["programs"]
-        for slot in hs_uniforms.LEGACY
-        for i, names in p[slot].items()
-        for name in names
-        if (p["team"], cfg["sport"], slot, name) not in found
-    ]
+    cfg = hs_uniforms.load_config(REPO, Path("configs/imports") / config)
+    inv = elements.build(REPO, REPO / elements.INVENTORY)
+    stems = {f["element"] + (Path(f["path"]).stem,) for f in inv["files"]}
+    numbers = {f["element"] + (f["number"],) for f in inv["files"] if f["number"]}
+    missing = []
+    for p in cfg["programs"]:
+        for slot in hs_uniforms.LEGACY:
+            for i, m in p[slot].items():
+                keys = [(p["team"], cfg["sport"], slot, name) for name in m["elements"]]
+                missing += [f"{p['team']} {slot} {i}: {k[3]}" for k in keys if k not in inv["elements"]]
+                if m["number"] and not any(k + (m["number"],) in numbers for k in keys):
+                    missing.append(f"{p['team']} {slot} {i}: number {m['number']}")
+                if m["file"] and not any(k + (m["file"],) in stems for k in keys):
+                    missing.append(f"{p['team']} {slot} {i}: file {m['file']}")
     assert missing == []
 
 

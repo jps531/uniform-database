@@ -1,0 +1,153 @@
+# What Southern Miss wore: the legacy database's helmet, jersey and pants
+# rows (hailstateunisdatabase.com, schema usmtabledata), mapped to elements,
+# for scripts/database/hs_uniforms.py --config configs/imports/cfb_uniforms.yaml.
+#
+# Each legacy row lists the elements it stands for, as in hs_uniforms.yaml:
+# a game takes the one with the latest first year no later than its season.
+# Names are the artwork's element folders, whatever year the old name gave.
+#
+# `held: true` marks a row whose element was still worn after a newer one of
+# the same colorway, finish, design and sequence was out: a throwback, or a
+# piece kept on. The import lets only these rows do that; any other row that
+# lands on an outdated element stops it. `number` is the number its games'
+# combination shows (text, never a number), in every view of every slot drawn
+# with it: the 2014 game's jersey and its helmet's back. `file` is the file
+# the row's games show in every view drawn with it: which of 2003 White's two
+# New Orleans Bowl drawings.
+#
+# Patches. `patches` records a patch on every game in its seasons
+# ([first, last]); with `drawn: true`, only on games whose element in that
+# slot has a file drawn with it. `event_patches: jersey` gives a game whose
+# event is a patch's label in modifiers_football.yaml (a bowl) that patch on
+# its jersey.
+#
+# Reviewed row by row in December 2026 (the Southern Miss uniform review
+# form); the comment on each line is the legacy row's own name. Jersey row 0
+# is empty in the dump, with no name, image or game, and needs no mapping.
+
+sport: football
+reviewed_by: jps531
+
+programs:
+  - team: Southern Miss
+    schema: usmtabledata
+    event_patches: jersey
+    patches:
+      - { token: USM100, seasons: [2010, 2010] }                   # university centennial
+      - { token: USMFB100, seasons: [2012, 2012], drawn: true }    # football centennial; not on the throwback
+      - { token: CFB150, seasons: [2019, 2019] }
+      - { token: SBC, seasons: [2022, 2025], drawn: true }         # on the 2021 jerseys only
+      - { token: For Life, seasons: [2026, 2026] }                 # drawn into every 2026 jersey
+    helmet:
+      1: [2015 Black]                            # 2015 gloss black helmets
+      2: [2019 Black Monotone]                   # 2019 gloss black WS helmets
+      3: { elements: [2003 Black], held: true }  # 2003 gloss black helmets
+      4: [2018 Black America]                    # 2018 gloss black america helmets
+      5: [2019 Black USM]                        # 1980 gloss black double stripe helmets
+      6: [2018 Black Ghost Single]               # 2018 gloss black 15S helmets
+      7: [2017 Black USM]                        # 1980 gloss black single stripe helmets
+      8: [2018 Black NumberEagle]                # 2018 gloss black NE helmets
+      9: { elements: [1991 Black], held: true }  # 1997 gloss black helmets
+      10: [2017 Black EagleNumber]               # 2017 gloss black NE helmets
+      11: [2017 Black Eagle]                     # 2017 gloss black eagle helmets
+      12: [2017 Black Blackout]                  # 2017 gloss black blackout helmets
+      13: [2017 Black Single]                    # 2017 gloss black 03S helmets
+      14: [2016 Black Matte]                     # 2017 matte black 03S helmets
+      15: [2013 Gold]                            # 2013 gold helmets
+      16: [2012 Gold]                            # 2012 gold helmets
+      17: [2012 Black America]                   # 2012 gloss black america helmets
+      18: [2011 Black A]                         # 2011 matte black A helmets
+      19: [2011 Black B]                         # 2011 matte black B helmets
+      20: [2011 Black C]                         # 2011 matte black C helmets
+      21: [2011 Black D]                         # 2011 matte black D helmets
+      22: [2011 Black E]                         # 2011 matte black E helmets
+      23: [2011 Black F]                         # 2011 matte black F helmets
+      24: [2021 White]                           # 2021 white helmets
+      25: [2022 Black]                           # 2022 gloss black helmets
+      26: [2022 White]                           # 2022 white helmets
+      27: [2021 White Camo]                      # 2021 white military appreciation helmets
+      28: [2022 White Camo]                      # 2022 white military appreciation helmets
+      29: [2024 Black USM]                       # 2024 black 1980 helmets
+      30: [2024 Black Camo]                      # 2024 black military appreciation helmets
+      31: [2026 Black EagleNumber]               # 2026 black NE helmets
+    jersey:
+      1: [2018 Black B]                             # 2018 black B jerseys
+      2: [2019 Gray]                                # 2019 heather gray jerseys
+      3: [2018 Black A]                             # 2018 black A jerseys
+      4: [2018 White]                               # 2018 white jerseys
+      5: [2019 Gold]                                # 2019 gold jerseys
+      6: [2018 White]                               # 2018 white jerseys (2020 armed forces bowl)
+      7: [2017 Gold]                                # 2017 gold jerseys (2017 independence bowl)
+      8: [2015 White]                               # 2015 white jerseys (2016 new orleans bowl)
+      9: [2015 Black]                               # 2015 black jerseys (2015 heart of dallas bowl)
+      10: [2017 Black Throwback]                    # 2017 black 1997 throwback jerseys
+      11: [2017 Gold]                               # 2017 gold jerseys
+      12: [2015 White]                              # 2017 white jerseys
+      13: [2015 Black]                              # 2017 black jerseys
+      14: [2015 White]                              # 2015 white jerseys
+      15: [2015 Black]                              # 2015 black jerseys
+      16: [2013 Gold]                               # 2014 gold jerseys
+      17: [2013 White]                              # 2014 white jerseys
+      18: [2013 Black]                              # 2014 black jerseys
+      19: { elements: [2013 Black], number: "44" }  # 2014 black 44 jerseys
+      20: [2013 Gold]                               # 2013 gold jerseys
+      21: [2013 White]                              # 2013 white jerseys
+      22: [2013 Black]                              # 2013 black jerseys
+      23: [2009 Black]                              # 2010 black jerseys (2011 hawaii bowl)
+      24: [2009 White]                              # 2010 white jerseys (2010 beef o bradys bowl)
+      25: [2009 White]                              # 2009 white jerseys (2009 new orleans bowl)
+      26: [2012 White Throwback]                    # 2012 white throwback jerseys
+      27: [2009 White]                              # 2012 white jerseys
+      28: [2009 Black]                              # 2012 black jerseys
+      29: [2009 White]                              # 2010 white jerseys
+      30: [2009 Black]                              # 2010 black jerseys
+      31: [2009 Gold]                               # 2009 gold jerseys
+      32: [2009 White]                              # 2009 white jerseys
+      33: [2009 Black]                              # 2009 black jerseys
+      34: [2008 Gold]                               # 2008 gold jerseys (2008 new orleans bowl)
+      35: [2003 White]                              # 2006 white jerseys (2007 papajohns bowl)
+      36: [2003 Black]                              # 2006 black jerseys (2006 gmac bowl)
+      37: { elements: [2003 White], file: 2003 White 9 New Orleans Bowl A }  # 2003 white jerseys (2004 new orleans bowl)
+      38: [2003 White]                              # 2003 white jerseys (2003 liberty bowl)
+      39: [2008 Gold]                               # 2008 gold jerseys
+      40: [2003 White]                              # 2006 white jerseys
+      41: [2003 Black]                              # 2006 black jerseys
+      42: [2003 White]                              # 2003 white jerseys
+      43: [2003 Black]                              # 2003 black jerseys
+      44: [2018 Black B]                            # 2020 black B jerseys
+      45: [2018 Black A]                            # 2020 black A jerseys
+      46: [2019 Gray]                               # 2020 heather gray jerseys
+      47: [2019 Gold]                               # 2020 gold jerseys
+      48: [2020 White]                              # 2020 white jerseys
+      49: [2021 Black, 2023 Black]                  # 2021 black jerseys
+      50: [2021 White, 2024 White, 2026 White]      # 2021 white jerseys
+      51: { elements: [2021 Gold], held: true }     # 2021 gold jerseys
+      52: [2021 Black]                              # 2021 black jerseys (2022 lendingtree bowl)
+      53: [2025 Black, 2026 Black]                  # 2025 black jerseys
+      54: [2025 Gold]                               # 2025 gold jerseys
+      55: { elements: [2003 White], file: 2003 White 9 New Orleans Bowl B }  # 2003 white jerseys (2005 new orleans bowl)
+      56: [2025 Black]                              # 2025 black jerseys (2025 new orleans bowl)
+      57: [2026 White]                              # 2026 white jerseys
+    pants:
+      1: [2015 Black, 2018 Black]                 # 2015 black pants
+      2: [2019 Gray]                              # 2019 heather gray pants
+      3: [2018 Gold B]                            # 2019 gold pants
+      4: [2016 White, 2020 White]                 # 2016 white pants
+      5: [2017 Gold, 2018 Gold A]                 # 2017 gold pants
+      6: [2018 White]                             # 2018 white pants
+      7: [2017 Vegas Gold]                        # 2017 old gold pants
+      8: [2013 White]                             # 2013 white pants
+      9: [2013 Black]                             # 2013 black pants
+      10: [2012 Gold]                             # 2012 gold pants
+      11: [2009 White]                            # 2009 white pants
+      12: [2009 Gold]                             # 2009 gold pants
+      13: [2009 Black]                            # 2009 black pants
+      14: [2006 White]                            # 2006 white pants
+      15: [2003 Gold]                             # 2003 gold pants
+      16: [2003 Black]                            # 2003 black pants
+      17: { elements: [2021 Black], held: true }  # 2021 black pants
+      18: [2021 White]                            # 2021 white pants
+      19: [2021 Gold]                             # 2021 gold pants
+      20: [2025 Black]                            # 2025 black pants
+      21: [2025 Gold]                             # 2025 gold pants
+      22: [2026 White]                            # 2026 white pants

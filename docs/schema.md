@@ -102,11 +102,14 @@ sources write to them:
   also names its season and, when the season had more than one coach, which
   coach coached that game.
 - `appearance_files`: which file to show for one game in place of the
-  combination's: a player's number and name on the day he had a memorable
-  game, or a one-game patch or sticker. A file is one drawn image, so it
-  shows a number and a patch together only if a file was drawn with both.
-- `appearance_tokens`: the patches and variations worn in one game but not
-  in the combination's other games (a memorial sticker, a one-game patch).
+  combination's, one per slot and view: a player's number and name on the
+  day he had a memorable game, or one bowl's drawing where an element has
+  two. A file is one drawn image in one view, so each view drawn gets its
+  own row, and a number and a patch show together only where a file was
+  drawn with both.
+- `appearance_tokens`: the patches and variations worn in a game beyond
+  its combination's elements: a bowl patch, a season patch (Southern Miss's
+  CFB150 in 2019), a memorial sticker.
   This is the record of what was worn, whatever file is shown; where no
   file is chosen, the loader picks one carrying these tokens, as
   `compose.py --with` does.
@@ -116,8 +119,12 @@ sources write to them:
   which.
 - `combinations` and `combination_elements`: what a team wore, one element
   per slot, shared by every game it was worn in. A combination can hold a
-  single slot: an opponent seen only by its helmet. `file_id` is set when
-  one file is meant, such as a number or a shell.
+  single slot: an opponent seen only by its helmet.
+- `combination_files`: the file a combination shows in one view of one
+  slot, where one is meant: a number, in every view drawn with it (the
+  2014 "black 44" combination shows `2013 Black 44` in all four jersey
+  views and `2003 Black Speed G 44` on the helmet's back). A view without
+  a row shows the element's usual file.
 - `articles` and `game_articles`: write-ups linked to games.
 
 **Legacy.**
@@ -301,6 +308,42 @@ CFBD doesn't flag. A config `games` entry can still set `conference_game`
 outright. The old database's stored records, overall and in conference
 (`cusa_wins`), are compared with the games: with the rule, every C-USA
 record it stored agrees except 2006, where it counted the title game.
+
+**What Southern Miss wore** (`hs_uniforms.py --config
+configs/imports/cfb_uniforms.yaml`). The same import, reviewed row by row in
+the same way, with four things Raleigh and Taylorsville didn't need:
+
+- **Held rows.** A row marked `held` may wear an element after a newer one
+  of its colorway, finish, design and sequence was out: a throwback (the
+  1997 helmet worn in 2017 is `1991 Black`), or a piece kept on (the 2021
+  gold jersey through 2025). Every other row still stops the import if it
+  lands on an outdated element.
+- **A number.** A row's `number` puts that number on its games'
+  combination, in every view of every slot drawn with it
+  (`combination_files`): the 2014 "black 44" jersey is `2013 Black` with
+  `2013 Black 44` in its front, back, left and icon views, and the game's
+  helmet, `2003 Black`, shows `2003 Black Speed G 44` on its back. A file
+  counts if it carries the number and no patch; a view with two such files
+  takes neither.
+- **A chosen file.** A row's `file` is the file its games show
+  (`appearance_files`), in every view drawn with it: the 2004 and 2005 New
+  Orleans Bowls each show their own of `2003 White`'s two New Orleans Bowl
+  drawings, front and icon.
+- **Patches** (`appearance_tokens`, on the jersey). Season patches, each
+  over its seasons, and with `drawn` only where the game's jersey has a
+  file drawn with it: USM100 (2010), USMFB100 (2012), CFB150 (2019), SBC
+  (2022-2025) and For Life (2026). With `event_patches`, a game whose event
+  is a patch's label gets that patch: each bowl's event name is its
+  patch's label in `modifiers_football.yaml` (whose `token` keeps the file
+  spelling, `Beef O Bradys Bowl` for "Beef 'O' Brady's Bowl").
+
+A bowl jersey's old row is its base element; the patch comes from the game.
+That folds Southern Miss's 171 old combinations into 124. The import owns
+the patches and chosen files of every appearance it gives a combination: a
+rerun replaces them, so a correction to one of those games goes in the
+config. Loaded into a scratch database: 301 appearances, 124 combinations,
+86 patches, 4 chosen files (2 games, 2 views each) and 5 numbered
+views; a second run changed nothing.
 
 ## Fetched data
 

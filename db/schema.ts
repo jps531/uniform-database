@@ -395,7 +395,7 @@ export const combinations = pgTable("combinations", {
   name: text(),
 });
 
-/** The element in each slot of a combination; `fileId` when one file is meant (a number, a shell). */
+/** The element in each slot of a combination. */
 export const combinationElements = pgTable(
   "combination_elements",
   {
@@ -406,9 +406,30 @@ export const combinationElements = pgTable(
     elementId: integer()
       .notNull()
       .references(() => elements.id),
-    fileId: integer().references(() => elementFiles.id),
   },
   (t) => [primaryKey({ columns: [t.combinationId, t.slot] }), index().on(t.elementId)],
+);
+
+/**
+ * The file a combination shows in one view of one slot, where one file is
+ * meant: a number (`2013 Black 44` in each jersey view, and `2003 Black
+ * Speed G 44` on the helmet's back). A view with no row shows the element's
+ * usual file. Each file is the slot's element's, in that view; the loader
+ * checks that.
+ */
+export const combinationFiles = pgTable(
+  "combination_files",
+  {
+    combinationId: integer()
+      .notNull()
+      .references(() => combinations.id, { onDelete: "cascade" }),
+    slot: slot().notNull(),
+    viewpoint: viewpoint().notNull(),
+    fileId: integer()
+      .notNull()
+      .references(() => elementFiles.id),
+  },
+  (t) => [primaryKey({ columns: [t.combinationId, t.slot, t.viewpoint] }), index().on(t.fileId)],
 );
 
 /**
@@ -520,10 +541,11 @@ export const appearances = pgTable(
 );
 
 /**
- * Which file to show for an appearance, in place of the combination's
- * choice: a player's number and name on the day he had a memorable game.
- * The file must be one of the element the combination wore in that slot;
- * the loader checks that.
+ * Which file to show for an appearance in one view of one slot, in place of
+ * the combination's choice: a player's number and name on the day he had a
+ * memorable game, or one bowl's drawing where an element has two. The file
+ * must be one of the element the combination wore in that slot, in that
+ * view; the loader checks that.
  */
 export const appearanceFiles = pgTable(
   "appearance_files",
@@ -532,16 +554,17 @@ export const appearanceFiles = pgTable(
       .notNull()
       .references(() => appearances.id, { onDelete: "cascade" }),
     slot: slot().notNull(),
+    viewpoint: viewpoint().notNull(),
     fileId: integer()
       .notNull()
       .references(() => elementFiles.id),
   },
-  (t) => [primaryKey({ columns: [t.appearanceId, t.slot] })],
+  (t) => [primaryKey({ columns: [t.appearanceId, t.slot, t.viewpoint] })],
 );
 
 /**
- * A patch or variation worn in one game and not in the combination's other
- * games: a memorial sticker, a one-game patch. This records what was worn;
+ * A patch or variation worn in a game beyond its combination's elements: a
+ * bowl patch, a season patch, a memorial sticker. This records what was worn;
  * `appearance_files` says which drawn file to show, and the loader picks a
  * file carrying these tokens where one exists.
  */

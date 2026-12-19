@@ -341,12 +341,15 @@ of those games. The old database gives each game a helmet, jersey and
 pants row; `configs/imports/hs_uniforms.yaml` maps each row to the element
 (or, where the old site used one picture for a piece later redrawn, the
 elements) it stands for. Run it after `elements.py load` and
-`hs_games.py load`.
+`hs_games.py load`. `--config configs/imports/cfb_uniforms.yaml` does the
+same for Southern Miss, after `cfb_games.py load`, with its bowl and
+season patches.
 
 ```
 uv run scripts/database/hs_uniforms.py check --dump DIR            # map every game; writes nothing
 uv run scripts/database/hs_uniforms.py load --dump DIR             # dry run against DATABASE_URL
 uv run scripts/database/hs_uniforms.py load --dump DIR --apply     # write
+uv run scripts/database/hs_uniforms.py load --dump DIR --apply --config configs/imports/cfb_uniforms.yaml
 ```
 
 ## Before you change artwork
