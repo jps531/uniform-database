@@ -39,7 +39,7 @@ teams:
   Arizona Western:
   Arkansas:
   Arkansas State: { aliases: [Arkanas State] }
-  Arkansas-Monticello: { aliases: [Arkansas Monticello] }
+  Arkansas-Monticello: { aliases: [Arkansas Monticello, "Arkansas A&M"] }
   Army:
   Auburn:
   Austin Peay:
@@ -100,7 +100,7 @@ teams:
   Delaware:
   Delaware State:
   Delta State:
-  Detroit Mercy:
+  Detroit Mercy: { aliases: [Detroit] }
   Duke:
   Duquesne: { aliases: [Duquense] }
   East Carolina: { aliases: [ECU] }
@@ -186,7 +186,7 @@ teams:
   Lipscomb:
   Little Rock:
   Long Beach Dirtbags: { aliases: [Long Beach] }
-  Louisiana:
+  Louisiana: { aliases: [Southwestern Louisiana] }
   Louisiana Tech: { aliases: [La Tech] }
   Louisville: { mshs: true, aliases: [Louisville Wildcats] }
   Louisville Cardinals: { aliases: [Louisville] }
@@ -206,11 +206,11 @@ teams:
   Maxwell Field:
   McLaurin: { mshs: true }
   McNeese State: { aliases: [McNeese, McNeese St.] }
-  Memphis:
+  Memphis: { aliases: [Memphis State] }
   Mendenhall: { mshs: true }
   Mercer:
   MGCCC:
-  Miami: { aliases: [Miami FL] }
+  Miami: { aliases: [Miami FL, "Miami (FL)"] }
   Miami OH: { aliases: [Miami (OH)] }
   Michigan:
   Michigan State:
@@ -244,7 +244,7 @@ teams:
   North Alabama:
   North Forrest: { mshs: true }
   North Greenville:
-  North Texas:
+  North Texas: { aliases: [North Texas State] }
   Northeast:
   Northeast Jones: { mshs: true }
   Northeast Lauderdale: { mshs: true }
@@ -294,7 +294,7 @@ teams:
   Raleigh: { mshs: true }
   Resurrection: { mshs: true, aliases: [Ressurection] }
   Rhode Island:
-  Rhodes:
+  Rhodes: { aliases: ["Southwestern (TN)"] }
   Rice:
   Richmond:
   Richton: { mshs: true }
@@ -302,12 +302,12 @@ teams:
   Rutgers:
   Salem: { mshs: true }
   Sam Houston:
-  Samford:
+  Samford: { aliases: ["Howard (AL)"] }
   San Francisco:
   San Jose State:
   Savannah State: { aliases: [Savannah St.] }
   Scott Central: { mshs: true }
-  SE Louisiana: { aliases: [SELA] }
+  SE Louisiana: { aliases: [SELA, Southeastern Louisiana] }
   Seminary: { mshs: true }
   SEMO:
   SFA: { aliases: [Stephen F. Austin] }
@@ -325,7 +325,7 @@ teams:
   Southeast Lauderdale: { mshs: true, aliases: [SE Lauderdale] }
   Southern:
   Southern Illinois:
-  Southern Miss:
+  Southern Miss: { aliases: [Mississippi Southern] }
   Southwest:
   "St. Andrew's": { mshs: true, aliases: [Saint Andrews, "St Andrew's", Saint Andrews Episcopal] }
   St. John: { mshs: true, engine: false, aliases: [Saint John] }
@@ -351,9 +351,9 @@ teams:
   Texas Tech:
   Toledo: { aliases: [Toldeo] }
   Tri-County Academy: { mshs: true, engine: false, aliases: [Tri County, Tri-County] }
-  Trinity: { aliases: [Trinity (Texas)] }
+  Trinity: { aliases: [Trinity (Texas), "Trinity (TX)"] }
   Trinity Valley:
-  Troy:
+  Troy: { aliases: [Troy State] }
   Tulane:
   Tulsa:
   Tupelo: { mshs: true }
@@ -365,7 +365,7 @@ teams:
   UCLA:
   UConn: { aliases: [Connecticut] }
   UCSB:
-  ULM: { aliases: [UL Monroe] }
+  ULM: { aliases: [UL Monroe, Northeast Louisiana, Louisiana-Monroe] }
   UMass: { aliases: [Massachusetts] }
   UNC: { aliases: [North Carolina] }
   UNCW:
@@ -375,8 +375,8 @@ teams:
   USF: { aliases: [South Florida] }
   UT Arlington:
   UT Chattanooga: { aliases: [Chattanooga] }
-  UT Martin:
-  Union Bulldogs: { aliases: [Union (Tennessee)] }
+  UT Martin: { aliases: [Tennessee-Martin] }
+  Union Bulldogs: { aliases: [Union (Tennessee), "Union (TN)"] }
   Utah:
   UTEP:
   UTRGV:
@@ -404,7 +404,7 @@ teams:
   West Lowndes: { mshs: true }
   West Marion: { mshs: true }
   West Point: { mshs: true }
-  "West Texas A&M": { aliases: [West Texas] }
+  "West Texas A&M": { aliases: [West Texas, West Texas State] }
   West Union: { mshs: true, engine: false }
   West Virginia:
   Western Kentucky: { aliases: [WKU] }

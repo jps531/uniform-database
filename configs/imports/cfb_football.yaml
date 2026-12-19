@@ -17,7 +17,11 @@
 sport: football
 
 # `cfbd` is CFBD's name for the team, where it isn't the teams.yaml name;
-# `from`, a first season to import every season from, uniforms or not.
+# `from`, a first season to import every season from, uniforms or not;
+# `wikipedia`, the titles of its Wikipedia season pages, tried in order, for
+# the cross-check (cfb_wikipedia.py); `wikipedia_names`, a name a season page
+# uses that is too vague to be a teams.yaml alias, as the team it means
+# there.
 programs:
   - team: Southern Miss
     schema: usmtabledata
@@ -26,6 +30,14 @@ programs:
   - team: Mississippi State
     schema: footballtabledata
     from: 1936
+    wikipedia:
+      - "{year} Mississippi State Bulldogs football team"
+      - "{year} Mississippi State Maroons football team"
+    wikipedia_names:
+      # 1941-11-01: Southwestern of Memphis, now Rhodes.
+      Southwestern: Rhodes
+      # 1945-10-20: the legacy database and CFBD have Maxwell Field.
+      Eastern Flying Training Command: Maxwell Field
 
 # The legacy database's `location` keys for games at an event, and the
 # event each becomes: a bowl by its name that season. Each bowl's name is its
