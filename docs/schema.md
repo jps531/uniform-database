@@ -90,15 +90,17 @@ sources write to them:
   Raleigh against Taylorsville is one game with two appearances, not two
   games. It has the date, sport, status (final, suspended, cancelled), a
   neutral-site flag and the venue, the event, sub-event and round, a
-  doubleheader number, a forfeit flag, whether it was a conference or
-  region game, how many overtimes, its source, and the playoff engine's
-  `game_id`.
+  doubleheader number, a forfeit flag, whether it was played (a forfeit
+  may not have been), the ruling that changed its result, if one did,
+  whether it was a conference or region game, how many overtimes, its
+  source, and the playoff engine's `game_id`.
 - `venues`: where games are played, with coordinates for maps. A
   Mississippi high school venue carries the playoff engine's location id,
   and its coordinates are copied from the engine, so both sites put it in
   the same place.
-- `appearances`: a team in a game, with its side, score and combination.
-  Every game has exactly two, one per side. A tracked team's appearance
+- `appearances`: a team in a game, with its side, score and combination,
+  and its official result where a ruling changed it. Every game has
+  exactly two, one per side. A tracked team's appearance
   also names its season and, when the season had more than one coach, which
   coach coached that game.
 - `appearance_files`: which file to show for one game in place of the
@@ -165,12 +167,32 @@ sources write to them:
   import compares each with the games and lists the differences. Many old
   seasons hold only some games (1936 football is stored as 7-3, with only
   its Orange Bowl among the games).
-- **A forfeit is a final game with `forfeit` set.** A game played and
-  later forfeited keeps its score from the field: Raleigh beat Morton
-  34-29 in 2015, and Morton forfeited it for an ineligible player. A game
-  never played is scored 12-0 (Taylorsville's three 2020 forfeit wins).
-  Either way, anything ranking teams counts a forfeit as 12-0, as MHSAA
-  does for its playoff tiebreakers, not by the score shown.
+- **Every game has two results: the one on the field and the official
+  one.** The field's comes from the two scores. The official one is the
+  same unless a ruling after the game changed it, and then it is stored
+  on each appearance it changed (`appearances.official_result`), with
+  `games.ruling` saying who ruled and why. A record can be counted either
+  way, so the site can show on-field or official results. Anything that
+  ranks teams, like the playoff engine's tiebreakers, uses the official
+  ones.
+  - **A forfeit** changes the result for both teams. It is a final game
+    with `forfeit` set, and its official result names both teams. Alabama
+    forfeited eight of its 1993 games by NCAA ruling: Mississippi State's
+    25-36 loss there is a loss on the field and an official win, so 1993
+    is 3-6-2 on the field and 4-5-2 official. A forfeit that went to the
+    team that won on the field (Raleigh beat Morton 34-29 in 2015, and
+    Morton forfeited it for an ineligible player) changes nothing, and
+    stores no official result.
+  - **A vacated result** counts for nothing in that team's official
+    record, and only that team's: `vacated` on its appearance, and the
+    opponent's result stands.
+  - **A forfeit never played** is `played` false. It has no result on
+    the field, and on-field records leave it out. It is scored 12-0
+    (Taylorsville's 2020 forfeit wins), so its official result comes from
+    the score, and anything ranking teams counts every forfeit as 12-0,
+    as MHSAA does for its playoff tiebreakers, not by the score shown.
+  - **A stored record** (a season without its full schedule) is the
+    official one, as the sources publish it.
 - **A game's venue is set when it is known,** neutral sites first:
   Raleigh's and Taylorsville's 2022 openers were played at Wayne County,
   and Taylorsville's 2020 title game at Mississippi Veterans Memorial
@@ -331,10 +353,11 @@ two games against California (Pac-10) as conference games. Each game the
 rule overrules is listed as a note, and so is one between members that
 CFBD doesn't flag. A config `games` entry can still set `conference_game`
 outright. The old database's stored records, overall and in conference
-(`cusa_wins`, `sec_wins`), are compared with the games: with the rule,
-every C-USA record it stored agrees except 2006, where it counted the title
-game, and every Mississippi State record except 1993 (stored 4-5, the games
-3-6-2; see "Open questions").
+(`cusa_wins`, `sec_wins`), are compared with the games' official results:
+with the rule, every C-USA record it stored agrees except 2006, where it
+counted the title game, and every Mississippi State record agrees once
+Alabama's 1993 forfeit is entered (a `games` entry with `forfeit`,
+`official` and `ruling`).
 
 **What Southern Miss wore** (`hs_uniforms.py --config
 configs/imports/cfb_uniforms.yaml`). The same import, reviewed row by row in
@@ -383,12 +406,6 @@ are fetched at least 10 seconds apart and never twice. API keys come from
 the keychain or the environment. The old database's dump stays on the Mac.
 
 ## Open questions
-
-- **A forfeit the loser on the field won.** The old database stores
-  Mississippi State's 1993 record as 4-5, one win more than its games
-  give; the difference is the 25-36 loss to Alabama. If Alabama later
-  forfeited that game (recalled, not checked), `games.forfeit` can't say
-  which team it went to, since a forfeit so far has kept its winner.
 
 - **A source for conference history** for every D1 program, not just the
   tracked ones. To check: whether CollegeFootballData and

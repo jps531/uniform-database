@@ -63,7 +63,7 @@ import cfbd  # noqa: E402
 import common  # noqa: E402
 import hs_games  # noqa: E402
 import legacy_dump  # noqa: E402
-from hs_games import Decisions, apply_extras, merge, name_index, pair, resolve, won  # noqa: E402
+from hs_games import Decisions, apply_extras, merge, name_index, pair, resolve, result  # noqa: E402
 from pg import Problems, connect, database_url  # noqa: E402
 from publish import slug  # noqa: E402
 
@@ -366,9 +366,9 @@ def conference_games(games) -> list:
 
 
 def record(team: str, games: list) -> tuple:
-    """`team`'s wins and losses in `games`."""
-    results = [won({"score": (g["home_score"], g["away_score"])[:: 1 if g["home"] == team else -1]}) for g in games]
-    return results.count(True), results.count(False)
+    """`team`'s official wins and losses in `games`: forfeits as ruled, vacated results not counted."""
+    results = [result(g, team) for g in games]
+    return results.count("win"), results.count("loss")
 
 
 def record_notes(team: str, season: dict, games: list) -> list:

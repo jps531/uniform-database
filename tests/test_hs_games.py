@@ -427,3 +427,94 @@ def test_a_rerun_keeps_what_each_team_wore_and_stops_on_swapped_sides(site, data
     out = capsys.readouterr().out
     assert "1 problem(s) in the database; nothing written:" in out
     assert "the database has the home and away teams the other way round" in out
+
+
+# ------------------------------------------------------------------ rulings
+
+RULINGS = [
+    {"team": "Taylorsville", "date": date(2019, 10, 2), "opponent": "Heidelberg", "score": [12, 0], "played": False},
+    {
+        "team": "Taylorsville",
+        "date": date(2019, 10, 9),
+        "opponent": "Mize",
+        "official": {"Taylorsville": "vacated"},
+        "ruling": "MHSAA: Taylorsville vacated its 2019 wins.",
+    },
+    {
+        "team": "Raleigh",
+        "date": date(2019, 9, 6),
+        "opponent": "Mize",
+        "forfeit": True,
+        "official": {"Raleigh": "loss", "Mize": "win"},
+        "ruling": "MHSAA: Raleigh forfeited.",
+    },
+]
+
+
+def with_rulings(site, entries) -> None:
+    """Replace the config's games entries with `entries`."""
+    (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump(dict(CONFIG, games=entries)))
+
+
+def test_rulings_set_official_results(site):
+    """An unplayed forfeit has no result on the field; a vacated win and a forfeit the loser won count officially."""
+    with_rulings(site, RULINGS)
+    games = by_date(hs_games.build(site["root"], site["dump"], site["cache"]))
+    unplayed, vacated, forfeit = games[date(2019, 10, 2)], games[date(2019, 10, 9)], games[date(2019, 9, 6)]
+    assert (unplayed["played"], unplayed["forfeit"], unplayed["official"]) == (False, True, {})
+    assert hs_games.result(unplayed, "Taylorsville") == "win"
+    assert hs_games.result(unplayed, "Taylorsville", official=False) is None
+    assert hs_games.result(vacated, "Taylorsville") == "vacated"
+    assert hs_games.result(vacated, "Taylorsville", official=False) == "win"
+    assert hs_games.result(vacated, "Mize") == "loss"
+    assert (hs_games.result(forfeit, "Raleigh"), hs_games.result(forfeit, "Raleigh", official=False)) == ("loss", "win")
+    assert forfeit["ruling"] == "MHSAA: Raleigh forfeited."
+    tie = {"home": "A", "away": "B", "home_score": 7, "away_score": 7}
+    assert hs_games.result(tie, "B") == "tie"
+
+
+def test_bad_rulings_are_listed(site):
+    """A stranger's result, an unknown result, an unplayed non-forfeit, no ruling, and a one-sided forfeit."""
+    with_rulings(
+        site,
+        [
+            {"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "official": {"Amory": "win"}},
+            {"team": "Taylorsville", "date": date(2019, 10, 9), "opponent": "Mize", "official": {"Mize": "won"}},
+            {"team": "Raleigh", "date": date(2019, 9, 12), "opponent": "Bay Springs", "played": False},
+            {
+                "team": "Taylorsville",
+                "date": date(2019, 8, 29),
+                "opponent": "Raleigh",
+                "forfeit": True,
+                "official": {"Raleigh": "win"},
+            },
+        ],
+    )
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(site["root"], site["dump"], site["cache"])
+    text = "\n".join(e.value.lines)
+    assert "official result for 'Amory', who didn't play in it" in text
+    assert "official result 'won' for Mize" in text
+    assert "a game not played must be a forfeit" in text
+    assert "an official result needs a `ruling`" in text
+    assert "a forfeit's official result names both teams" in text
+
+
+def test_rulings_are_loaded(site, database, capsys):
+    """played, ruling and each appearance's official result are written."""
+    with_rulings(site, RULINGS)
+    assert run(site, "load", "--apply") == 0
+    got = helpers.rows(
+        database,
+        "SELECT g.played_on, t.name, g.played, g.forfeit, g.ruling, a.official_result::text FROM games g "
+        "JOIN appearances a ON a.game_id = g.id JOIN teams t ON t.id = a.team_id "
+        "WHERE g.played_on IN ('2019-09-06', '2019-10-02', '2019-10-09') ORDER BY 1, 2",
+    )
+    assert got == [
+        (date(2019, 9, 6), "Mize", True, True, "MHSAA: Raleigh forfeited.", "win"),
+        (date(2019, 9, 6), "Raleigh", True, True, "MHSAA: Raleigh forfeited.", "loss"),
+        (date(2019, 10, 2), "Heidelberg", False, True, None, None),
+        (date(2019, 10, 2), "Taylorsville", False, True, None, None),
+        (date(2019, 10, 9), "Mize", True, False, "MHSAA: Taylorsville vacated its 2019 wins.", None),
+        (date(2019, 10, 9), "Taylorsville", True, False, "MHSAA: Taylorsville vacated its 2019 wins.", "vacated"),
+    ]
