@@ -188,7 +188,7 @@ sources write to them:
     opponent's result stands.
   - **A forfeit never played** is `played` false. It has no result on
     the field, and on-field records leave it out. It is scored 12-0
-    (Taylorsville's 2020 forfeit wins), so its official result comes from
+    (Taylorsville's three 2020 forfeit wins), so its official result comes from
     the score, and anything ranking teams counts every forfeit as 12-0,
     as MHSAA does for its playoff tiebreakers, not by the score shown.
   - **A stored record** (a season without its full schedule) is the
