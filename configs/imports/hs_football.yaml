@@ -83,7 +83,10 @@ games:
   # by on the field: Raleigh beat Morton 34-29 on 2015-10-30, and Morton
   # then forfeited it for an ineligible player. A game never played is
   # `played: false`, with no result on the field, and scored 12-0, as MHSAA
-  # scores a forfeit for its playoff tiebreakers; AHSFHS shows these two as
-  # 1-0.
+  # scores a forfeit for its playoff tiebreakers; AHSFHS shows Heidelberg
+  # and Mize as 1-0, and Bay Springs as 12-0 already. None of the three has
+  # a legacy row, and Heidelberg falls on the day Taylorsville played West
+  # Jones: never played, by inference.
+  - { team: Taylorsville, date: 2020-10-01, opponent: Bay Springs, played: false }
   - { team: Taylorsville, date: 2020-10-08, opponent: Heidelberg, score: [12, 0], played: false }
   - { team: Taylorsville, date: 2020-10-30, opponent: Mize, score: [12, 0], played: false }
