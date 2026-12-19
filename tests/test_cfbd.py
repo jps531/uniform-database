@@ -112,3 +112,47 @@ def test_fetch_needs_a_key_and_stops_on_a_bad_response(tmp_path):
     with pytest.raises(ValueError):
         cfbd.fetch(tmp_path, [], opener=opener, env={cfbd.KEY_VARIABLE: "k"})
     assert not cfbd.venues_path(tmp_path).exists()
+
+
+def test_a_season_without_kickoff_times_keeps_its_dates():
+    """Every game at midnight UTC is a season of dates alone; a midnight start in any other season is a real kickoff."""
+    dates_only = [game("1980-09-06T00:00:00.000Z", "Mississippi State", "Memphis", 34, 7),
+                  game("1980-09-13T00:00:00.000Z", "Louisiana Tech", "Mississippi State", 7, 20)]  # fmt: skip
+    assert [g["date"] for g in cfbd.parse(dates_only, "Mississippi State", ZONES)] == [
+        date(1980, 9, 6),
+        date(1980, 9, 13),
+    ]
+    mixed = [*dates_only, game("1980-09-20T18:00:00.000Z", "Mississippi State", "Vanderbilt", 1, 0)]
+    assert [g["date"] for g in cfbd.parse(mixed, "Mississippi State", ZONES)][:2] == [
+        date(1980, 9, 5),
+        date(1980, 9, 12),
+    ]
+    assert cfbd.parse([], "Mississippi State", ZONES) == []
+
+
+def test_venue_table_names_each_venue_once():
+    """A name two venues share gets its city; a venue with no name is left out; the parsed game carries its venue id."""
+    table = cfbd.venue_table(
+        [
+            {
+                "id": 1,
+                "name": "War Memorial Stadium",
+                "city": "Little Rock",
+                "state": "AR",
+                "latitude": 34.7,
+                "longitude": -92.3,
+            },
+            {"id": 2, "name": "War Memorial Stadium", "city": "Laramie", "state": "WY"},
+            {"id": 3, "name": "Gillette Stadium", "city": "Foxborough", "state": "MA"},
+            {"id": 4, "name": None},
+        ]
+    )
+    assert table[1] == (
+        "War Memorial Stadium (Little Rock)",
+        {"city": "Little Rock", "state": "AR", "latitude": 34.7, "longitude": -92.3},
+    )
+    assert table[2][0] == "War Memorial Stadium (Laramie)" and table[3][0] == "Gillette Stadium" and 4 not in table
+    (g,) = cfbd.parse(
+        [game("2016-09-24T17:00:00.000Z", "UMass", "Mississippi State", 35, 47, venue=3)], "Mississippi State", ZONES
+    )
+    assert g["venue_id"] == 3
