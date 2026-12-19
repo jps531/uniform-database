@@ -198,7 +198,8 @@ export const conferenceMemberships = pgTable(
  * A season with its full schedule in `games` (`scheduleComplete`) has its
  * record derived from them, never stored. A season with only some games
  * (MSU baseball before 2011 keeps only games with uniform data) stores its
- * record here instead, entered by hand: the official record, as its sources publish it. The check enforces one or the other.
+ * record here instead, entered by hand: the official record, as its
+ * sources publish it. The check enforces one or the other.
  */
 export const seasons = pgTable(
   "seasons",
