@@ -16,10 +16,16 @@
 
 sport: football
 
-# `cfbd` is CFBD's name for the team, where it isn't the teams.yaml name.
+# `cfbd` is CFBD's name for the team, where it isn't the teams.yaml name;
+# `from`, a first season to import every season from, uniforms or not.
 programs:
   - team: Southern Miss
     schema: usmtabledata
+  # Every season from 1936 on, uniforms or not (docs/schema.md, "Which
+  # seasons get full schedules").
+  - team: Mississippi State
+    schema: footballtabledata
+    from: 1936
 
 # The legacy database's `location` keys for games at an event, and the
 # event each becomes: a bowl by its name that season. Each bowl's name is its
@@ -39,6 +45,21 @@ events:
   independenceBowl: Independence Bowl
   armedForcesBowl: Armed Forces Bowl
   lendingTreeBowl: LendingTree Bowl
+  # Mississippi State's
+  orangeBowl: Orange Bowl
+  sunBowl: Sun Bowl
+  hallOfFameBowl: Hall of Fame Bowl
+  peachBowl: Peach Bowl
+  secChampionship: SEC Championship
+  cottonBowl: Cotton Bowl
+  musicCityBowl: Music City Bowl
+  gatorBowl: Gator Bowl                  # 2017's was the TaxSlayer Bowl: see `games`
+  belkBowl: Belk Bowl
+  stPeteBowl: St. Petersburg Bowl
+  outbackBowl: Outback Bowl
+  armedForcesBowl: Armed Forces Bowl
+  reliaQuestBowl: ReliaQuest Bowl
+  dukesMayoBowl: "Duke's Mayo Bowl"
 
 # One per difference. `date` is the legacy database's date for the game;
 # `field` is score, date, side or missing (a legacy game CFBD doesn't have);
@@ -61,4 +82,7 @@ venues: {}
 # What neither source has, by the date as decided: a venue, a score or an
 # event; and `conference_game`, set outright, for what the import's rule
 # (same conference, regular season, no event) can't see.
-games: []
+games:
+  # The legacy database files it as `gatorBowl`; that season it was the
+  # TaxSlayer Bowl, as its patch has it (2017 Maroon 10 TaxSlayer Bowl).
+  - { team: Mississippi State, date: 2017-12-30, opponent: Louisville, event: TaxSlayer Bowl }

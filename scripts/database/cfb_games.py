@@ -63,7 +63,7 @@ from pg import Problems, connect, database_url  # noqa: E402
 from publish import slug  # noqa: E402
 
 CONFIG = Path("configs/imports/cfb_football.yaml")
-SIDES = {"home": "home", "road": "away"}
+SIDES = {"home": "home", "road": "away", "neutral": "neutral"}
 FIELDS = ("score", "date", "side", "missing")
 
 
@@ -83,13 +83,25 @@ def load_config(root: Path) -> dict:
     for name, details in cfg["venues"].items():
         if not set(details or {}) <= hs_games.VENUE_KEYS:
             raise Problems([f"Venue {name}: keys must be among {', '.join(sorted(hs_games.VENUE_KEYS))}."])
+    for program in cfg["programs"]:
+        if not isinstance(program.get("from", 0), int) or isinstance(program.get("from"), bool):
+            raise Problems([f"Program {program['team']}: `from` must be a season (a year)."])
     return cfg
 
 
-def seasons(legacy: dict) -> list:
-    """The legacy seasons to import, in order: each with a game that has a combination (a uniform)."""
+def seasons(legacy: dict, first: int | None = None) -> list:
+    """The seasons to import, in order: each legacy season with a game that has a combination (a uniform).
+
+    With `first` (a program's `from`), also every season from it to the last
+    legacy season; one the legacy database doesn't have comes with no coach
+    and no stored record.
+    """
     worn = {g["yr"] for g in legacy["game"] if g["comboID"]}
-    return sorted((s for s in legacy["season"] if s["yr"] in worn), key=lambda s: s["yr"])
+    rows = {s["yr"]: s for s in legacy["season"]}
+    years = set(worn) & set(rows)
+    if first is not None and rows:
+        years |= set(range(first, max(rows) + 1))
+    return [rows.get(y, {"yr": y, "head_coach": None, "wins": None, "losses": None}) for y in sorted(years)]
 
 
 def wanted(cfg: dict, dump: Path) -> list:
@@ -98,7 +110,7 @@ def wanted(cfg: dict, dump: Path) -> list:
     for program in cfg["programs"]:
         legacy = legacy_dump.read_schema(dump, program["schema"])
         name = program.get("cfbd", program["team"])
-        out += [(name, slug(program["team"]), s["yr"]) for s in seasons(legacy)]
+        out += [(name, slug(program["team"]), s["yr"]) for s in seasons(legacy, program.get("from"))]
     return out
 
 
@@ -179,7 +191,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         return view
     view["legacy"] = [(g["schema"], g["id"], g["name"])]
     view["event"] = g["event"]
-    for field, (old, new) in hs_games.differences(g, w).items():
+    for field, (old, new) in differences(g, w).items():
         keep = decisions.keep(team, g["date"], g["opponent"], field)
         if keep is None:
             problems.append(
@@ -189,9 +201,25 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
             view["date"] = old
         elif keep == "legacy" and field == "score":
             view["score"] = old
+        elif keep == "legacy" and old == "neutral":
+            view["neutral"] = True
         elif keep == "legacy":
-            view["side"] = old
+            view["side"], view["neutral"] = old, False
     return view
+
+
+def differences(g: dict, w: dict) -> dict:
+    """{field: (legacy value, CFBD value)} for each of date, score and side where the two disagree.
+
+    The side compares where the game was played: the legacy `home`, `away`
+    or `neutral` against CFBD's side, or `neutral` where CFBD marks a
+    neutral site. A legacy game at an event has no side and isn't compared.
+    """
+    out = {k: v for k, v in hs_games.differences({**g, "side": None}, w).items() if k != "side"}
+    where = "neutral" if w["neutral"] else w["side"]
+    if g["side"] and g["side"] != where:
+        out["side"] = (g["side"], where)
+    return out
 
 
 def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, dropped: list) -> dict | None:
@@ -210,8 +238,8 @@ def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, droppe
         "team": team,
         "opponent": g["opponent"],
         "date": g["date"],
-        "side": g["side"] or "home",
-        "neutral": g["side"] is None,
+        "side": g["side"] if g["side"] in ("home", "away") else "home",
+        "neutral": g["side"] not in ("home", "away"),
         "score": g["score"],
         "forfeit": False,
         "overtimes": None,
@@ -243,7 +271,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
         team, schema = program["team"], program["schema"]
         name = program.get("cfbd", team)
         legacy = legacy_dump.read_schema(dump, schema)
-        for s in seasons(legacy):
+        for s in seasons(legacy, program.get("from")):
             year = s["yr"]
             path = cfbd.games_path(cache, slug(team), year)
             if not path.is_file():
@@ -255,6 +283,9 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
             matched = {id(w): g for g, w in pairs}
             season_views = [team_view(team, w, matched.get(id(w)), decisions, problems) for w in web]
             season_views += [v for g in unmatched if (v := legacy_only(team, g, decisions, problems, dropped))]
+            if not season_views:
+                notes.append(f"{team} {year}: no games on CFBD or in the legacy database; no season loaded.")
+                continue
             for v in season_views:
                 v["season"] = (team, year)
                 views.setdefault((v["date"], frozenset((team, v["opponent"]))), []).append(v)

@@ -65,7 +65,7 @@ teams:
   Butler:
   BYU:
   Cal Poly:
-  Cal State Fullerton: { aliases: [Fullerton] }
+  Cal State Fullerton: { aliases: [Fullerton, Cal St. Fullerton] }
   Calhoun City: { mshs: true }
   California: { aliases: [Cal] }
   Campbell:
@@ -110,7 +110,7 @@ teams:
   Enterprise Lincoln: { mshs: true }
   Erskine:
   Ethel: { mshs: true }
-  ETSU:
+  ETSU: { aliases: [East Tennessee St., East Tennessee State] }
   Eupora: { mshs: true }
   Evansville:
   FAU: { aliases: [Florida Atlantic] }
@@ -123,7 +123,7 @@ teams:
   French Camp: { mshs: true, aliases: [French Camp Academy] }
   Fresno State:
   Garden City:
-  Gardner Webb:
+  Gardner Webb: { aliases: [Gardner-Webb] }
   Georgetown:
   Georgia:
   Georgia Military: { aliases: [Gerogia Military] }
@@ -200,7 +200,7 @@ teams:
   Mercer:
   MGCCC:
   Miami: { aliases: [Miami FL] }
-  Miami OH:
+  Miami OH: { aliases: [Miami (OH)] }
   Michigan:
   Michigan State:
   Middle Tennessee:
@@ -295,7 +295,7 @@ teams:
   SE Louisiana: { aliases: [SELA] }
   Seminary: { mshs: true }
   SEMO:
-  SFA:
+  SFA: { aliases: [Stephen F. Austin] }
   Shorter:
   Simmons: { mshs: true }
   Simpson Academy: { mshs: true, engine: false, aliases: [Simpson] }
@@ -348,7 +348,7 @@ teams:
   UConn: { aliases: [Connecticut] }
   UCSB:
   ULM: { aliases: [UL Monroe] }
-  UMass:
+  UMass: { aliases: [Massachusetts] }
   UNC: { aliases: [North Carolina] }
   UNCW:
   Union: { mshs: true }
@@ -356,7 +356,7 @@ teams:
   USC:
   USF: { aliases: [South Florida] }
   UT Arlington:
-  UT Chattanooga:
+  UT Chattanooga: { aliases: [Chattanooga] }
   UT Martin:
   Utah:
   UTEP:

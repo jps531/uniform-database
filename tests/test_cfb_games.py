@@ -234,7 +234,8 @@ def test_a_postseason_game_needs_an_event(site):
     with pytest.raises(Problems) as e:
         build(site)
     assert e.value.lines == [
-        "2011-12-24 Nevada at Southern Miss: a CFBD postseason game with no event; give it one in `games`."
+        "Southern Miss 2011-12-24 vs. Nevada: side is home in the legacy database, neutral on CFBD.",
+        "2011-12-24 Nevada at Southern Miss: a CFBD postseason game with no event; give it one in `games`.",
     ]
 
 

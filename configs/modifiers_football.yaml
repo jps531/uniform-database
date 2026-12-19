@@ -126,11 +126,11 @@ tokens:
   gator_bowl:          { label: Gator Bowl,          scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
   taxslayer_bowl:      { label: TaxSlayer Bowl,      scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
   belk_bowl:           { label: Belk Bowl,           scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
-  st_petersburg_bowl:  { label: St Petersburg Bowl,  scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
+  st_petersburg_bowl:  { token: St Petersburg Bowl, label: St. Petersburg Bowl, scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
   outback_bowl:        { label: Outback Bowl,        scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
   reliaquest_bowl:     { label: ReliaQuest Bowl,     scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
   armed_forces_bowl:   { label: Armed Forces Bowl,   scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State, Southern Miss] }
-  mayo_bowl:           { label: Mayo Bowl,           scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
+  mayo_bowl:           { token: Mayo Bowl, label: "Duke's Mayo Bowl", scope: patch, kind: modifier, theme: bowl, teams: [Mississippi State] }
   new_orleans_bowl:    { label: New Orleans Bowl,    scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   mobile_alabama_bowl: { label: Mobile Alabama Bowl, scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   humanitarian_bowl:   { label: Humanitarian Bowl,   scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }

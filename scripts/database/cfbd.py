@@ -12,7 +12,10 @@ designated home team at a neutral site), both scores, `neutralSite`,
 games as one team played them, dated in the venue's time zone (a 9 pm kickoff
 on Sept. 3 is `2011-09-04T02:00Z`); a game with no venue, or a venue with
 no time zone, is dated in DEFAULT_ZONE, Central time, where every tracked
-program plays.
+program plays. Before 2001 CFBD has no kickoff times: every game of such a
+season starts at exactly midnight UTC, which is the date alone. So a season
+whose every game starts at midnight UTC takes each game's UTC date as given;
+in any other season a midnight start is a real 7 pm Central kickoff.
 
 KEY. CFBD needs an API key, sent as `Authorization: Bearer {key}`. It comes
 from the environment (KEY_VARIABLE), never a tracked file; on the Mac,
@@ -102,7 +105,7 @@ def local_date(start: str, zone: str) -> date:
 def parse(games: list, team: str, venue_zones: dict) -> list:
     """One team's games from a season response, in kickoff order, as dicts.
 
-    Each game: id, date (local, see the module docstring), side (`home` or
+    Each game: id, date (local, or the date alone; see the module docstring), side (`home` or
     `away`; at a neutral site, the designated side), neutral, opponent (CFBD's
     name), points_for, points_against, overtimes, periods, conference_game,
     conference and opponent_conference (each team's conference that season,
@@ -115,16 +118,16 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
     None.
     """
     out = []
-    for g in sorted(games, key=lambda g: g["startDate"]):
-        if team not in (g["homeTeam"], g["awayTeam"]):
-            continue
+    ours = [g for g in games if team in (g["homeTeam"], g["awayTeam"])]
+    dates_only = bool(ours) and all(g["startDate"][11:19] == "00:00:00" for g in ours)
+    for g in sorted(ours, key=lambda g: g["startDate"]):
         home = g["homeTeam"] == team
         us, them = (g["homePoints"], g["awayPoints"]) if home else (g["awayPoints"], g["homePoints"])
         periods = len(g.get("homeLineScores") or []) or None
         out.append(
             {
                 "id": g["id"],
-                "date": local_date(g["startDate"], venue_zones.get(g["venueId"], DEFAULT_ZONE)),
+                "date": local_date(g["startDate"], "UTC" if dates_only else venue_zones.get(g["venueId"], DEFAULT_ZONE)),
                 "side": "home" if home else "away",
                 "neutral": bool(g["neutralSite"]),
                 "opponent": g["awayTeam"] if home else g["homeTeam"],
