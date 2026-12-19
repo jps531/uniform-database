@@ -9,9 +9,11 @@
 # `held: true` marks a row whose element was still worn after a newer one of
 # the same colorway, finish, design and sequence was out: a throwback, or a
 # piece kept on. The import lets only these rows do that; any other row that
-# lands on an outdated element stops it. `number` is the number whose front
-# file the combination shows (text, never a number). `file` is the front file
-# the row's games show: which of 2003 White's two New Orleans Bowl drawings.
+# lands on an outdated element stops it. `number` is the number its games'
+# combination shows (text, never a number), in every view of every slot drawn
+# with it: the 2014 game's jersey and its helmet's back. `file` is the file
+# the row's games show in every view drawn with it: which of 2003 White's two
+# New Orleans Bowl drawings.
 #
 # Patches. `patches` records a patch on every game in its seasons
 # ([first, last]); with `drawn: true`, only on games whose element in that

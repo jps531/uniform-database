@@ -179,8 +179,8 @@ def test_uniform_mapping_names_real_elements(config):
 
     cfg = hs_uniforms.load_config(REPO, Path("configs/imports") / config)
     inv = elements.build(REPO, REPO / elements.INVENTORY)
-    stems = {f["element"] + (Path(f["path"]).stem,) for f in inv["files"] if f["viewpoint"] == "front"}
-    numbers = {f["element"] + (f["number"],) for f in inv["files"] if f["viewpoint"] == "front" and f["number"]}
+    stems = {f["element"] + (Path(f["path"]).stem,) for f in inv["files"]}
+    numbers = {f["element"] + (f["number"],) for f in inv["files"] if f["number"]}
     missing = []
     for p in cfg["programs"]:
         for slot in hs_uniforms.LEGACY:

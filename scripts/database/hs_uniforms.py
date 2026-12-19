@@ -13,9 +13,10 @@ configs/imports/hs_uniforms.yaml, Raleigh and Taylorsville;
 cfb_uniforms.yaml is Southern Miss) maps each of those rows to the
 elements it stands for; a game takes, for each, the listed element with
 the latest first year no later than its season. The three elements a game
-ends up with, with a numbered file where a row names a `number`, are its
-combination: one `combinations` row per program and set of elements,
-however many legacy combinations or games it came from.
+ends up with are its combination, with the files of a `number` one of its
+rows names, in every view of every slot drawn with it: one `combinations`
+row per program, set of elements and files, however many legacy
+combinations or games it came from.
 
 A row may also be `held` (a throwback, or a piece kept on after a newer one
 was drawn), name a `file` its games show (`appearance_files`), and a
@@ -79,10 +80,11 @@ def entry(value) -> dict | None:
     """One row's mapping as {"elements", "held", "number", "file"}: from a list of names, or a dict with those keys; None if malformed.
 
     `held` lets a game wear the row's element after a newer one of its kind
-    was out (a throwback, or a piece kept on); `number` is the number whose
-    file the combination shows (opaque text, never a number); `file` is the
-    front file (its name, without .png) each of the row's games shows, as
-    `appearance_files`: one bowl's drawing where an element has two.
+    was out (a throwback, or a piece kept on); `number` is the number its
+    games' combination shows (opaque text, never a number), in every view of
+    every slot drawn with it (`combination_files`); `file` is the file (its
+    name, without .png) each of the row's games shows in every view drawn
+    with it (`appearance_files`): one bowl's drawing where an element has two.
     """
     if isinstance(value, list):
         value = {"elements": value}
@@ -167,8 +169,10 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
     drawn = {}
     for f in inv["files"]:
         drawn.setdefault(f["element"], set()).update(f["patches"])
-    numbered = {f["element"] + (f["number"],) for f in inv["files"] if f["viewpoint"] == "front" and f["number"]}
-    fronts = {f["element"] + (Path(f["path"]).stem,) for f in inv["files"] if f["viewpoint"] == "front"}
+    by_element = {}
+    for f in inv["files"]:
+        if f["tree"] == "uniform":
+            by_element.setdefault(f["element"], []).append(f)
     problems, programs = [], []
     for program in cfg["programs"]:
         team, schema = program["team"], program["schema"]
@@ -190,16 +194,16 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 if name not in known[slot]
             ]
             problems += [
-                f"{schema} {slot} {i}: {name!r} has no front file numbered {m['number']!r}."
+                f"{schema} {slot} {i}: {name!r} has no file numbered {m['number']!r}."
                 for i, m in sorted(mapping.items())
                 if m["number"]
                 for name in m["elements"]
-                if name in known[slot] and (team, sport, slot, name, m["number"]) not in numbered
+                if name in known[slot] and not numbered(by_element, (team, sport, slot, name), m["number"])
             ]
             problems += [
-                f"{schema} {slot} {i}: no element it lists has a front file {m['file']!r}."
+                f"{schema} {slot} {i}: no element it lists has a file {m['file']!r}."
                 for i, m in sorted(mapping.items())
-                if m["file"] and not any((team, sport, slot, n, m["file"]) in fronts for n in m["elements"])
+                if m["file"] and not any(named(by_element, (team, sport, slot, n), m["file"]) for n in m["elements"])
             ]
         problems += [
             f"{schema} patch {rule['token']!r} is not a {sport} patch in the vocabulary."
@@ -209,13 +213,13 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
         if len(problems) > before:
             continue
         combos = {c["comboID"]: c for c in legacy["combination"]}
-        games, worn, used, applied = [], {}, set(), set()
+        games, worn, used, applied, combination_files = [], {}, set(), set(), {}
         for g in sorted(legacy["game"], key=lambda g: (g["gameday"], g["gameID"])):
             combo = combos.get(g["comboID"])
             if combo is None:
                 problems.append(f"{schema} game {g['gameID']}: combination {g['comboID']} is not in the dump.")
                 continue
-            chosen, numbers, shown = {}, {}, []
+            chosen, numbers, shown = {}, set(), []
             for slot, (column, name_column, _) in LEGACY.items():
                 legacy_id = combo[column]
                 if legacy_id not in program[slot]:
@@ -234,17 +238,27 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                         f"{schema} game {g['gameID']} ({g['yr']}): {slot} {legacy_id} takes {name!r}, "
                         f"but {', '.join(map(repr, later))} was out by then."
                     )
-                chosen[slot], numbers[slot] = name, m["number"]
-                if m["file"] and (team, sport, slot, name, m["file"]) not in fronts:
-                    problems.append(
-                        f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no front file {m['file']!r}."
-                    )
-                elif m["file"]:
-                    shown.append((slot, name, m["file"]))
+                chosen[slot] = name
+                if m["number"]:
+                    numbers.add(m["number"])
+                files = named(by_element, (team, sport, slot, name), m["file"]) if m["file"] else []
+                if m["file"] and not files:
+                    problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {m['file']!r}.")
+                shown += [(slot, f["viewpoint"], f["path"]) for f in files]
                 used.add((slot, legacy_id, name))
                 worn.setdefault((slot, legacy_id), []).append((g["yr"], name))
+            if len(numbers) > 1:
+                problems.append(
+                    f"{schema} game {g['gameID']} ({g['yr']}): its rows name numbers {', '.join(sorted(numbers))}."
+                )
             if len(chosen) == len(LEGACY):
-                key = (tuple(chosen[s] for s in LEGACY), tuple(numbers[s] for s in LEGACY))
+                number = next(iter(numbers), None)
+                key = (tuple(chosen[s] for s in LEGACY), number)
+                for s in LEGACY if number else ():
+                    files = numbered(by_element, (team, sport, s, chosen[s]), number)
+                    combination_files[key] = combination_files.get(key, []) + [
+                        (s, f["viewpoint"], f["path"]) for f in files
+                    ]
                 worn.setdefault(("combination", combo["comboID"]), []).append((g["yr"], key))
                 worn_patches = []
                 for n, rule in enumerate(program["patches"]):
@@ -255,8 +269,8 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                         worn_patches.append((slot, rule["token"]))
                         applied.add(n)
                 games.append(
-                    {"id": g["gameID"], "year": g["yr"], "elements": key[0], "numbers": key[1],
-                     "patches": sorted(worn_patches), "files": shown}
+                    {"id": g["gameID"], "year": g["yr"], "elements": key[0], "number": key[1],
+                     "patches": sorted(worn_patches), "files": sorted(shown)}
                 )  # fmt: skip
         problems += [
             f"{schema} {slot} {i}: {name!r} is listed, but no game takes it."
@@ -288,9 +302,8 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 "schema": schema,
                 "event_patches": program.get("event_patches"),
                 "games": games,
-                "combinations": sorted(
-                    {(g["elements"], g["numbers"]) for g in games}, key=lambda k: (k[0], tuple(n or "" for n in k[1]))
-                ),
+                "combinations": sorted({(g["elements"], g["number"]) for g in games}, key=lambda k: (k[0], k[1] or "")),
+                "combination_files": {k: sorted(set(v)) for k, v in combination_files.items()},
                 "legacy_rows": legacy_rows,
             }
         )
@@ -299,11 +312,27 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
     return {"sport": cfg["sport"], "reviewed_by": cfg.get("reviewed_by"), "programs": programs}
 
 
+def numbered(by_element: dict, element: tuple, number: str) -> list:
+    """The element's plain files numbered `number` (no patch), one per view; a view with two takes neither."""
+    return one_per_view([f for f in by_element.get(element, []) if f["number"] == number and not f["patches"]])
+
+
+def named(by_element: dict, element: tuple, stem: str) -> list:
+    """The element's files named `stem` (without .png), one per view."""
+    return one_per_view([f for f in by_element.get(element, []) if Path(f["path"]).stem == stem])
+
+
+def one_per_view(files: list) -> list:
+    """`files` kept only where each is the one of its view, in view order."""
+    views = Counter(f["viewpoint"] for f in files)
+    return sorted((f for f in files if views[f["viewpoint"]] == 1), key=lambda f: f["viewpoint"])
+
+
 def label(key) -> str:
-    """A span's key as text: an element name, or a combination's elements (`2013 Black no. 44`) joined by ' / '."""
+    """A span's key as text: an element name, or a combination's elements joined by ' / ', with its number."""
     if isinstance(key, tuple):
-        names, numbers = key
-        return " / ".join(n + (f" no. {num}" if num else "") for n, num in zip(names, numbers, strict=True))
+        names, number = key
+        return " / ".join(names) + (f", no. {number}" if number else "")
     return key
 
 
@@ -348,8 +377,11 @@ def report(result: dict, log=print) -> None:
         patches = Counter(t for g in p["games"] for _, t in g["patches"])
         if patches:
             log("  season patches: " + ", ".join(f"{t} on {n} game(s)" for t, n in sorted(patches.items())))
-        if shown := [f for g in p["games"] for f in g["files"]]:
-            log(f"  {len(shown)} game(s) show a chosen file: " + ", ".join(sorted({f[2] for f in shown})))
+        if shown := [g for g in p["games"] if g["files"]]:
+            stems = sorted({Path(f[2]).stem for g in shown for f in g["files"]})
+            log(f"  {len(shown)} game(s) show a chosen file: " + ", ".join(stems))
+        for key, files in sorted(p["combination_files"].items()):
+            log(f"  {label(key)} shows its number in " + ", ".join(f"{s} {v}" for s, v, _ in files) + ".")
         if p["event_patches"]:
             log(f"  a game at an event wears that event's patch on its {p['event_patches']}, as the load finds it.")
 
@@ -367,37 +399,37 @@ def element_ids(cur, team: str, sport: str) -> dict:
     return {(slot, name): i for slot, name, i in cur.fetchall()}
 
 
-def combination_id(cur, program: int, chosen: dict, counts: dict) -> int:
-    """The id of `program`'s combination of exactly these {slot: (element id, file id or None)}, inserted if there is none."""
+def combination_id(cur, program: int, chosen: dict, files: dict, counts: dict) -> int:
+    """The id of `program`'s combination of exactly these {slot: element id} and {(slot, view): file id}, inserted if none."""
     found = one(
         cur,
         "SELECT c.id FROM combinations c WHERE c.program_id = %s AND "
-        "(SELECT jsonb_object_agg(ce.slot, jsonb_build_array(ce.element_id, ce.file_id)) FROM combination_elements ce "
-        " WHERE ce.combination_id = c.id) = %s::jsonb ORDER BY c.id LIMIT 1",
-        (program, json.dumps({s: list(v) for s, v in chosen.items()})),
+        "(SELECT jsonb_object_agg(ce.slot, ce.element_id) FROM combination_elements ce WHERE ce.combination_id = c.id) "
+        "= %s::jsonb AND COALESCE((SELECT jsonb_object_agg(cf.slot || ' ' || cf.viewpoint, cf.file_id) "
+        "FROM combination_files cf WHERE cf.combination_id = c.id), '{}'::jsonb) = %s::jsonb ORDER BY c.id LIMIT 1",
+        (program, json.dumps(chosen), json.dumps({f"{s} {v}": f for (s, v), f in files.items()})),
     )
     if found is not None:
         return found
     cid = one(cur, "INSERT INTO combinations (program_id) VALUES (%s) RETURNING id", (program,))
-    for slot, (element, file) in chosen.items():
+    for slot, element in chosen.items():
         cur.execute(
-            "INSERT INTO combination_elements (combination_id, slot, element_id, file_id) VALUES (%s, %s, %s, %s)",
-            (cid, slot, element, file),
+            "INSERT INTO combination_elements (combination_id, slot, element_id) VALUES (%s, %s, %s)",
+            (cid, slot, element),
+        )
+    for (slot, view), file in files.items():
+        cur.execute(
+            "INSERT INTO combination_files (combination_id, slot, viewpoint, file_id) VALUES (%s, %s, %s, %s)",
+            (cid, slot, view, file),
         )
     counts["combinations inserted"] += 1
     return cid
 
 
-def numbered_file(cur, element: int, number: str):
-    """The id of the element's one plain front file numbered `number` (no patch, no sequence), or None."""
-    cur.execute(
-        "SELECT f.id FROM element_files f WHERE f.element_id = %s AND f.number = %s AND f.viewpoint = 'front' "
-        "AND f.tree = 'uniform' AND f.sequence IS NULL "
-        "AND NOT EXISTS (SELECT 1 FROM element_file_tokens ft WHERE ft.file_id = f.id)",
-        (element, number),
-    )
-    found = cur.fetchall()
-    return found[0][0] if len(found) == 1 else None
+def file_ids(cur, paths: set) -> dict:
+    """{artwork path: element_files id} for those of `paths` in the database."""
+    cur.execute("SELECT path, id FROM element_files WHERE path = ANY(%s)", (sorted(paths),))
+    return dict(cur.fetchall())
 
 
 def load(conn, result: dict) -> dict:
@@ -436,32 +468,24 @@ def load(conn, result: dict) -> dict:
                         f"{p['team']} {s} {n!r} is not in the database: run elements.py load first." for s, n in missing
                     ]
                 )
-            combos, problems = {}, []
-            for names, numbers in p["combinations"]:
-                chosen = {}
-                for s, n, num in zip(LEGACY, names, numbers, strict=True):
-                    file = numbered_file(cur, ids[(s, n)], num) if num else None
-                    if num and file is None:
-                        problems.append(
-                            f"{p['team']} {s} {n!r}: no single plain front file numbered {num!r} in the database."
-                        )
-                    chosen[s] = (ids[(s, n)], file)
-                combos[(names, numbers)] = combination_id(cur, program, chosen, counts)
+            paths = {f[2] for fs in p["combination_files"].values() for f in fs}
+            paths |= {f[2] for g in p["games"] for f in g["files"]}
+            files = file_ids(cur, paths)
+            problems = [
+                f"{path}: not in the database: run elements.py load first." for path in sorted(paths - set(files))
+            ]
+            if problems:
+                raise Problems(problems)
+            combos = {}
+            for key in p["combinations"]:
+                chosen = {s: ids[(s, n)] for s, n in zip(LEGACY, key[0], strict=True)}
+                shown = {(s, v): files[path] for s, v, path in p["combination_files"].get(key, [])}
+                combos[key] = combination_id(cur, program, chosen, shown, counts)
             tokens = {}
             for token in sorted({t for g in p["games"] for _, t in g["patches"]}):
                 tokens[token] = one(cur, "SELECT id FROM tokens WHERE sport = %s AND token = %s", (sport, token))
                 if tokens[token] is None:
                     problems.append(f"Token {token!r} ({sport}) is not in the database: run elements.py load first.")
-            shown = {}
-            for slot, name, stem in sorted({f for g in p["games"] for f in g["files"]}):
-                shown[(slot, name, stem)] = one(
-                    cur,
-                    "SELECT id FROM element_files WHERE element_id = %s AND viewpoint = 'front' AND tree = 'uniform' "
-                    "AND path LIKE %s",
-                    (ids[(slot, name)], f"%/{stem}.png"),
-                )
-                if shown[(slot, name, stem)] is None:
-                    problems.append(f"{p['team']} {slot} {name!r}: front file {stem!r} is not in the database.")
             if problems:
                 raise Problems(problems)
             team = one(cur, "SELECT id FROM teams WHERE name = %s", (p["team"],))
@@ -476,7 +500,7 @@ def load(conn, result: dict) -> dict:
                     continue
                 cur.execute(
                     "UPDATE appearances SET combination_id = %s WHERE game_id = %s AND team_id = %s RETURNING id",
-                    (combos[(g["elements"], g["numbers"])], game, team),
+                    (combos[(g["elements"], g["number"])], game, team),
                 )
                 appearance = cur.fetchone()
                 if appearance is None:
@@ -502,11 +526,10 @@ def load(conn, result: dict) -> dict:
                         counts["event patches not drawn on the element"] += not drawn
                 cur.execute("DELETE FROM appearance_tokens WHERE appearance_id = %s", (appearance[0],))
                 cur.execute("DELETE FROM appearance_files WHERE appearance_id = %s", (appearance[0],))
-                for slot, name, stem in g["files"]:
+                for slot, view, path in g["files"]:
                     cur.execute(
-                        "INSERT INTO appearance_files (appearance_id, slot, file_id) VALUES (%s, %s, %s) "
-                        "ON CONFLICT (appearance_id, slot) DO UPDATE SET file_id = EXCLUDED.file_id",
-                        (appearance[0], slot, shown[(slot, name, stem)]),
+                        "INSERT INTO appearance_files (appearance_id, slot, viewpoint, file_id) VALUES (%s, %s, %s, %s)",
+                        (appearance[0], slot, view, files[path]),
                     )
                     counts["files shown"] += 1
                 for slot, token in sorted(set(worn)):
