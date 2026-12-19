@@ -322,6 +322,9 @@ def as_game(view: dict) -> dict:
         "away": away,
         "home_score": scores[home],
         "away_score": scores[away],
+        "played": True,
+        "ruling": None,
+        "official": {},
     }
 
 
@@ -409,10 +412,16 @@ def merge(views: dict, problems: list) -> dict:
     return games
 
 
-def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems: list) -> None:
-    """The config's `games` entries: a venue or a score that neither source has.
+RESULTS = ("win", "loss", "tie", "vacated")
 
-    A venue is one of the config's `venues`, or a team's name for its home ground.
+
+def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems: list) -> None:
+    """The config's `games` entries: a venue, a score or a ruling that neither source has.
+
+    A venue is one of the config's `venues`, or a team's name for its home
+    ground. A ruling is `forfeit`, `played: false` for a forfeit never
+    played, `official` (each team's result as ruled, where it differs from
+    the field's) and `ruling` (who ruled, and why).
     """
     for e in extras:
         if "venue" in e and e["venue"] not in venues and resolve(index, e["venue"]) is None:
@@ -429,6 +438,39 @@ def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems:
         if "score" in e:
             us, them = e["score"]
             game["home_score"], game["away_score"] = (us, them) if game["home"] == team else (them, us)
+        ruled(game, e, index, problems)
+
+
+def ruled(game: dict, e: dict, index: dict, problems: list) -> None:
+    """A games entry's forfeit, `played`, `official` results and `ruling`, checked and set on `game`."""
+    where = f"Game entry for {e['team']} {e['date']} vs. {e['opponent']}"
+    game["forfeit"] = e.get("forfeit", game["forfeit"])
+    game["played"] = e.get("played", game["played"])
+    game["ruling"] = e.get("ruling", game["ruling"])
+    for name, value in (e.get("official") or {}).items():
+        team = resolve(index, name)
+        if team not in (game["home"], game["away"]):
+            problems.append(f"{where}: official result for {name!r}, who didn't play in it.")
+        elif value not in RESULTS:
+            problems.append(f"{where}: official result {value!r} for {name}; it is one of {', '.join(RESULTS)}.")
+        else:
+            game["official"][team] = value
+    if not game["played"] and not game["forfeit"]:
+        problems.append(f"{where}: a game not played must be a forfeit.")
+    if game["official"] and not game["ruling"]:
+        problems.append(f"{where}: an official result needs a `ruling` saying who ruled and why.")
+    if game["forfeit"] and game["official"] and len(game["official"]) != 2:
+        problems.append(f"{where}: a forfeit's official result names both teams.")
+
+
+def result(game: dict, team: str, official: bool = True) -> str | None:
+    """`team`'s result in `game`: win, loss or tie, or `vacated` (official only); None on the field for a game not played."""
+    if official and team in game.get("official", {}):
+        return game["official"][team]
+    if not official and not game.get("played", True):
+        return None
+    us, them = (game["home_score"], game["away_score"])[:: 1 if game["home"] == team else -1]
+    return "tie" if us == them else "win" if us > them else "loss"
 
 
 def report(result: dict, log=print) -> None:
@@ -495,8 +537,8 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                     venues[g["venue"]] = venue_id(cur, g["venue"], result["venues"].get(g["venue"], {}), team_ids)
                 venue = venues[g["venue"]]
             fields = (
-                sport, g["date"], g["neutral"], venue, g["forfeit"], g["conference_game"], g["overtimes"],
-                g["event"], g["sub_event"], g["round"], g["source"],
+                sport, g["date"], g["neutral"], venue, g["forfeit"], g["played"], g["ruling"], g["conference_game"],
+                g["overtimes"], g["event"], g["sub_event"], g["round"], g["source"],
             )  # fmt: skip
             gid = one(
                 cur,
@@ -507,15 +549,16 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             if gid is None:
                 gid = one(
                     cur,
-                    "INSERT INTO games (sport, played_on, neutral_site, venue_id, forfeit, conference_game, overtimes, "
-                    "event, sub_event, round, source) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                    "INSERT INTO games (sport, played_on, neutral_site, venue_id, forfeit, played, ruling, conference_game, "
+                    "overtimes, event, sub_event, round, source) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
+                    "RETURNING id",
                     fields,
                 )
                 counts["games inserted"] += 1
             else:
                 cur.execute(
                     "UPDATE games SET sport = %s, played_on = %s, neutral_site = %s, venue_id = %s, forfeit = %s, "
-                    "conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, source = %s WHERE id = %s",
+                    "played = %s, ruling = %s, conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, source = %s WHERE id = %s",
                     (*fields, gid),
                 )
                 swapped = one(
@@ -532,9 +575,10 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             for side, team, score in (("home", g["home"], g["home_score"]), ("away", g["away"], g["away_score"])):
                 season = next((season_ids[s] for s in g["seasons"] if s[0] == team), None)
                 cur.execute(
-                    "INSERT INTO appearances (game_id, team_id, side, score, season_id) VALUES (%s, %s, %s, %s, %s) "
-                    "ON CONFLICT (game_id, team_id) DO UPDATE SET score = EXCLUDED.score, season_id = EXCLUDED.season_id",
-                    (gid, team_ids[team], side, score, season),
+                    "INSERT INTO appearances (game_id, team_id, side, score, season_id, official_result) "
+                    "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (game_id, team_id) DO UPDATE SET score = EXCLUDED.score, "
+                    "season_id = EXCLUDED.season_id, official_result = EXCLUDED.official_result",
+                    (gid, team_ids[team], side, score, season, g["official"].get(team)),
                 )
             for schema, legacy_id, name in g["legacy"]:
                 cur.execute(

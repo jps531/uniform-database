@@ -79,6 +79,14 @@ export const logoTreatment = pgEnum("logo_treatment", ["standard", "inverse"]);
  */
 export const side = pgEnum("side", ["home", "away"]);
 
+/**
+ * A team's result as ruled after the game, where it differs from the one on
+ * the field: a forfeit gives one side the win and the other the loss; a
+ * vacated result counts as nothing for that team, and its opponent's result
+ * stands.
+ */
+export const officialResult = pgEnum("official_result", ["win", "loss", "tie", "vacated"]);
+
 /** Whether a game happened. Legacy CNLD is cancelled; SUSP is suspended. */
 export const gameStatus = pgEnum("game_status", ["scheduled", "final", "suspended", "cancelled"]);
 
@@ -190,7 +198,8 @@ export const conferenceMemberships = pgTable(
  * A season with its full schedule in `games` (`scheduleComplete`) has its
  * record derived from them, never stored. A season with only some games
  * (MSU baseball before 2011 keeps only games with uniform data) stores its
- * record here instead, entered by hand; the check enforces one or the other.
+ * record here instead, entered by hand: the official record, as its
+ * sources publish it. The check enforces one or the other.
  */
 export const seasons = pgTable(
   "seasons",
@@ -476,6 +485,16 @@ export const games = pgTable(
      * forfeited later), or 12-0 for a game never played. Tiebreakers count every forfeit as 12-0, as MHSAA does.
      */
     forfeit: boolean().notNull().default(false),
+    /**
+     * Played on the field. False only for a forfeit never played (Taylorsville's three 2020 forfeit wins):
+     * it has no result on the field, and its official result comes from its score.
+     */
+    played: boolean().notNull().default(true),
+    /**
+     * Who changed the result after the game, and why: `NCAA: Alabama forfeited eight 1993 games.`
+     * Null when the result on the field stands for both teams.
+     */
+    ruling: text(),
     /** A conference or region game, counted in the conference record; null where the source doesn't say. */
     conferenceGame: boolean(),
     /** Overtime periods played: 0 for none, 2 for double overtime; null where the source doesn't say. */
@@ -499,6 +518,7 @@ export const games = pgTable(
     index().on(t.playedOn),
     check("game_of_day", sql`${t.gameOfDay} IN (1, 2)`),
     check("forfeit_is_final", sql`NOT ${t.forfeit} OR ${t.status} = 'final'`),
+    check("unplayed_is_forfeit", sql`${t.played} OR ${t.forfeit}`),
     check("overtimes_not_negative", sql`${t.overtimes} >= 0`),
   ],
 );
@@ -525,6 +545,13 @@ export const appearances = pgTable(
     combinationId: integer().references(() => combinations.id),
     seasonId: integer().references(() => seasons.id),
     coachOrdinal: smallint(),
+    /**
+     * The result as officially ruled, where it differs from the field's: `win` for Mississippi State's 1993 loss
+     * to Alabama, which Alabama forfeited; `vacated` for a win taken away, the opponent's loss unchanged. Null
+     * when the field's result, from the two scores, stands. A record counts each game by this when set: the
+     * official record always, and the on-field record never.
+     */
+    officialResult: officialResult(),
   },
   (t) => [
     unique().on(t.gameId, t.teamId),
