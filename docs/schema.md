@@ -105,8 +105,9 @@ sources write to them:
   combination's: a player's number and name on the day he had a memorable
   game, or a one-game patch or sticker. A file is one drawn image, so it
   shows a number and a patch together only if a file was drawn with both.
-- `appearance_tokens`: the patches and variations worn in one game but not
-  in the combination's other games (a memorial sticker, a one-game patch).
+- `appearance_tokens`: the patches and variations worn in a game beyond
+  its combination's elements: a bowl patch, a season patch (Southern Miss's
+  CFB150 in 2019), a memorial sticker.
   This is the record of what was worn, whatever file is shown; where no
   file is chosen, the loader picks one carrying these tokens, as
   `compose.py --with` does.
@@ -301,6 +302,38 @@ CFBD doesn't flag. A config `games` entry can still set `conference_game`
 outright. The old database's stored records, overall and in conference
 (`cusa_wins`), are compared with the games: with the rule, every C-USA
 record it stored agrees except 2006, where it counted the title game.
+
+**What Southern Miss wore** (`hs_uniforms.py --config
+configs/imports/cfb_uniforms.yaml`). The same import, reviewed row by row in
+the same way, with four things Raleigh and Taylorsville didn't need:
+
+- **Held rows.** A row marked `held` may wear an element after a newer one
+  of its colorway, finish, design and sequence was out: a throwback (the
+  1997 helmet worn in 2017 is `1991 Black`), or a piece kept on (the 2021
+  gold jersey through 2025). Every other row still stops the import if it
+  lands on an outdated element.
+- **A numbered file.** A row's `number` puts that number's front file on
+  the combination (`combination_elements.file_id`): the 2014 "black 44"
+  jersey is `2013 Black` showing `2013 Black 44`. The column holds one
+  file, the front view's; how the site picks the other views' file of the
+  same number is left to the site.
+- **A chosen file.** A row's `file` is the front file its games show
+  (`appearance_files`): the 2004 and 2005 New Orleans Bowls each show their
+  own of `2003 White`'s two New Orleans Bowl drawings.
+- **Patches** (`appearance_tokens`, on the jersey). Season patches, each
+  over its seasons, and with `drawn` only where the game's jersey has a
+  file drawn with it: USM100 (2010), USMFB100 (2012), CFB150 (2019), SBC
+  (2022-2025) and For Life (2026). With `event_patches`, a game whose event
+  is a patch's label gets that patch: each bowl's event name is its
+  patch's label in `modifiers_football.yaml` (whose `token` keeps the file
+  spelling, `Beef O Bradys Bowl` for "Beef 'O' Brady's Bowl").
+
+A bowl jersey's old row is its base element; the patch comes from the game.
+That folds Southern Miss's 171 old combinations into 124. The import owns
+the patches and chosen files of every appearance it gives a combination: a
+rerun replaces them, so a correction to one of those games goes in the
+config. Loaded into a scratch database: 301 appearances, 124 combinations,
+86 patches, 2 chosen files; a second run changed nothing.
 
 ## Fetched data
 

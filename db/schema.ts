@@ -540,8 +540,8 @@ export const appearanceFiles = pgTable(
 );
 
 /**
- * A patch or variation worn in one game and not in the combination's other
- * games: a memorial sticker, a one-game patch. This records what was worn;
+ * A patch or variation worn in a game beyond its combination's elements: a
+ * bowl patch, a season patch, a memorial sticker. This records what was worn;
  * `appearance_files` says which drawn file to show, and the loader picks a
  * file carrying these tokens where one exists.
  */

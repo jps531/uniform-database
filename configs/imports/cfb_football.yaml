@@ -22,7 +22,9 @@ programs:
     schema: usmtabledata
 
 # The legacy database's `location` keys for games at an event, and the
-# event each becomes: a bowl by its name that season, as its patches have it.
+# event each becomes: a bowl by its name that season. Each bowl's name is its
+# patch's label in modifiers_football.yaml, so hs_uniforms.py gives the game
+# that patch (event_patches in cfb_uniforms.yaml).
 # A game at one is at a neutral site unless CFBD says otherwise (a
 # conference championship at the higher seed's stadium).
 events:

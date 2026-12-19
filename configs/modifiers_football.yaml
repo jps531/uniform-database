@@ -136,9 +136,9 @@ tokens:
   humanitarian_bowl:   { label: Humanitarian Bowl,   scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   houston_bowl:        { label: Houston Bowl,        scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   gmac_bowl:           { label: GMAC Bowl,           scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
-  papa_johns_bowl:     { label: Papa Johns Bowl,     scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
+  papa_johns_bowl:     { token: Papa Johns Bowl, label: PapaJohns.com Bowl, scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   hawaii_bowl:         { label: Hawaii Bowl,         scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
-  beef_o_bradys_bowl:  { label: Beef O Bradys Bowl,  scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
+  beef_o_bradys_bowl:  { token: Beef O Bradys Bowl, label: "Beef 'O' Brady's Bowl", scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   heart_of_dallas_bowl: { label: Heart of Dallas Bowl, scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   all_american_bowl:   { label: All American Bowl,   scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
   lendingtree_bowl:    { label: LendingTree Bowl,    scope: patch, kind: modifier, theme: bowl, teams: [Southern Miss] }
