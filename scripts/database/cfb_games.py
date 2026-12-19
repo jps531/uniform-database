@@ -9,7 +9,8 @@ Import college football games: CollegeFootballData's schedules, checked against 
 
 WHAT. configs/imports/cfb_football.yaml names the programs. Every season
 of a program the legacy database has a uniform for (a game with a
-combination) is imported with its full schedule from CollegeFootballData
+combination), and with `from` every season from that year on, is imported
+with its full schedule from CollegeFootballData
 (so `schedule_complete` is true and the record is derived), its head coach
 from the legacy database, and every game once.
 
@@ -20,14 +21,18 @@ legacy game CFBD doesn't have, needs a decision in the config (`keep:
 legacy` or `keep: cfbd`); an unsettled difference, an unused decision or a
 name missing from configs/teams.yaml stops the import and is listed.
 
-FROM CFBD: the date (in the venue's time zone), the side (at a neutral site,
-CFBD's designated home team), the neutral-site flag, both scores, whether it
-was a conference game, and overtimes (from the line score). FROM THE LEGACY
-DATABASE: the event. Its `location` is `home`, `road`, or a key the config's
+FROM CFBD: the date (in the venue's time zone, or as given in a season
+with no kickoff times), the side (at a neutral site, CFBD's designated home
+team), the neutral-site flag, both scores, whether it was a conference
+game, overtimes (from the line score) and the venue where it has one. The
+legacy `home`, `road` or `neutral` is compared with CFBD's side and
+neutral flag, as a `side` difference. FROM THE LEGACY
+DATABASE: the event. Its `location` is `home`, `road`, `neutral`, or a key the config's
 `events` names (`hawaiiBowl` is the Hawaii Bowl). A CFBD postseason game with
 no event, or a legacy key the config doesn't name, stops the import. The
 config's `games` entries add what neither source has (a venue, a score, an
-event), and can set `conference_game` outright. A game CFBD lists but hasn't
+event), and can set `conference_game` outright; its `venues` give details
+that win over CFBD's. A game CFBD lists but hasn't
 completed is left out, with a note.
 
 CONFERENCE GAMES. A game counts in the conference record only if CFBD
@@ -148,7 +153,9 @@ def legacy_games(rows: list, year: int, index: dict, events: dict, problems: lis
     return out
 
 
-def web_games(response: list, name: str, year: int, zones: dict, index: dict, problems: list, notes: list) -> list:
+def web_games(
+    response: list, name: str, year: int, zones: dict, index: dict, problems: list, notes: list, places=None
+) -> list:
     """One season's CFBD games as `name` played them, the opponent resolved; games not completed are left out."""
     out = []
     for w in cfbd.parse(response, name, zones):
@@ -161,7 +168,8 @@ def web_games(response: list, name: str, year: int, zones: dict, index: dict, pr
             continue
         if w["periods"] is not None and w["periods"] < 4:
             notes.append(f"{name} {w['date']} vs. {opponent}: CFBD's line score has {w['periods']} periods.")
-        out.append({**w, "opponent": opponent})
+        place = (places or {}).get(w["venue_id"])
+        out.append({**w, "opponent": opponent, "venue": place[0] if place else None})
     return out
 
 
@@ -183,7 +191,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         "sub_event": None,
         "round": None,
         "site": None,
-        "venue": None,
+        "venue": w["venue"],
         "legacy": [],
         "source": "cfbd",
     }
@@ -262,9 +270,10 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
     index = name_index(common.load_teams(root))
     decisions = Decisions(cfg["decisions"], index)
     problems, notes, out_seasons, views, dropped = [], [], [], {}, []
-    zones = {}
+    zones, places = {}, {}
     if cfbd.venues_path(cache).is_file():
         zones = cfbd.zones(cfbd.read(cfbd.venues_path(cache)))
+        places = cfbd.venue_table(cfbd.read(cfbd.venues_path(cache)))
     else:
         problems.append("No CFBD venues: run `cfb_games.py fetch` first.")
     for program in cfg["programs"]:
@@ -277,7 +286,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
             if not path.is_file():
                 problems.append(f"No CFBD games for {team} {year}: run `cfb_games.py fetch` first.")
                 continue
-            web = web_games(cfbd.read(path), name, year, zones, index, problems, notes)
+            web = web_games(cfbd.read(path), name, year, zones, index, problems, notes, places)
             old = legacy_games(legacy["game"], year, index, cfg["events"], problems, schema)
             pairs, unmatched = pair(old, web)
             matched = {id(w): g for g, w in pairs}
@@ -291,7 +300,8 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                 views.setdefault((v["date"], frozenset((team, v["opponent"]))), []).append(v)
             out_seasons.append({"team": team, "year": year, "coach": s["head_coach"], "legacy": s})
     games = merge(views, problems)
-    apply_extras(games, cfg["games"], cfg["venues"], index, problems)
+    known = {name: details for name, details in places.values()}
+    apply_extras(games, cfg["games"], {**known, **cfg["venues"]}, index, problems)
     entries = []
     for e in cfg["games"]:
         game = games.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
@@ -310,7 +320,8 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
         for g in games.values()
         if g["postseason"] and not g["event"]
     ]
-    venues = {}
+    used = {g["venue"] for g in games.values() if g["venue"]}
+    venues = {name: dict(details) for name, details in known.items() if name in used}
     for name, details in cfg["venues"].items():
         details = dict(details or {})
         if "home_team" in details:

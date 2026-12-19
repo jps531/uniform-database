@@ -97,6 +97,21 @@ def zones(venues: list) -> dict:
     return {v["id"]: v["timezone"] for v in venues if v.get("timezone")}
 
 
+def venue_table(venues: list) -> dict:
+    """{venue id: (name, {city, state, latitude, longitude})}; a name two venues share gets its city: `Memorial Stadium (Lincoln)`."""
+    count = {}
+    for v in venues:
+        count[v.get("name")] = count.get(v.get("name"), 0) + 1
+    return {
+        v["id"]: (
+            v["name"] if count[v["name"]] == 1 else f"{v['name']} ({v.get('city')})",
+            {k: v.get(k) for k in ("city", "state", "latitude", "longitude")},
+        )
+        for v in venues
+        if v.get("name")
+    }
+
+
 def local_date(start: str, zone: str) -> date:
     """The date of a UTC kickoff (`2011-09-04T02:00:00.000Z`) in time zone `zone`."""
     return datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(ZoneInfo(zone)).date()
@@ -110,7 +125,7 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
     name), points_for, points_against, overtimes, periods, conference_game,
     conference and opponent_conference (each team's conference that season,
     or None), postseason (CFBD's seasonType), notes (CFBD's, often a sponsor's bowl
-    name), venue (CFBD's name for it, or None) and completed (False for a
+    name), venue (CFBD's name for it, or None), venue_id and completed (False for a
     game not yet played, whose points are None).
 
     `periods` is how many the line score has, and `overtimes` those past
@@ -127,7 +142,9 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
         out.append(
             {
                 "id": g["id"],
-                "date": local_date(g["startDate"], "UTC" if dates_only else venue_zones.get(g["venueId"], DEFAULT_ZONE)),
+                "date": local_date(
+                    g["startDate"], "UTC" if dates_only else venue_zones.get(g["venueId"], DEFAULT_ZONE)
+                ),
                 "side": "home" if home else "away",
                 "neutral": bool(g["neutralSite"]),
                 "opponent": g["awayTeam"] if home else g["homeTeam"],
@@ -141,6 +158,7 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
                 "postseason": g["seasonType"] == "postseason",
                 "notes": g.get("notes"),
                 "venue": g.get("venue"),
+                "venue_id": g.get("venueId"),
                 "completed": bool(g["completed"]),
             }
         )

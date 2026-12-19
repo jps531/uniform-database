@@ -39,6 +39,7 @@ teams:
   Arizona Western:
   Arkansas:
   Arkansas State: { aliases: [Arkanas State] }
+  Arkansas-Monticello: { aliases: [Arkansas Monticello] }
   Army:
   Auburn:
   Austin Peay:
@@ -52,6 +53,7 @@ teams:
   Bethune Cookman:
   Biggersville: { mshs: true }
   Binghamton: { aliases: [Binghampton] }
+  Birmingham Southern: { aliases: [Birmingham-Southern] }
   Blinn:
   Bogue Chitto: { mshs: true }
   Boise State:
@@ -65,11 +67,13 @@ teams:
   Butler:
   BYU:
   Cal Poly:
+  Cal Poly Pomona: { aliases: [Cal Poly-Pomona] }
   Cal State Fullerton: { aliases: [Fullerton, Cal St. Fullerton] }
   Calhoun City: { mshs: true }
   California: { aliases: [Cal] }
   Campbell:
   Carthage: { mshs: true, engine: false }
+  Centenary: { aliases: [Centenary (LA)] }
   Central Arkansas:
   Central Michigan:
   Charleston Southern:
@@ -96,6 +100,7 @@ teams:
   Delaware:
   Delaware State:
   Delta State:
+  Detroit Mercy:
   Duke:
   Duquesne: { aliases: [Duquense] }
   East Carolina: { aliases: [ECU] }
@@ -134,6 +139,7 @@ teams:
   Greene County: { mshs: true }
   Gulfport: { mshs: true }
   Hamilton: { mshs: true }
+  Hardin-Simmons: { aliases: [Hardin Simmons] }
   Hattiesburg: { mshs: true }
   Hawaii:
   Hazlehurst: { mshs: true }
@@ -154,6 +160,7 @@ teams:
   Iowa Western:
   Itawamba:
   IUPUI:
+  Jackson Field:
   Jackson Prep: { mshs: true, engine: false }
   Jackson State:
   Jacksonville:
@@ -172,6 +179,7 @@ teams:
   Lackawanna:
   Lafayette Leopards: { aliases: [Lafayette] }
   Lake: { mshs: true }
+  Lamar:
   Lawrence County: { mshs: true }
   Leake County: { mshs: true }
   Liberty:
@@ -184,6 +192,7 @@ teams:
   Louisville Cardinals: { aliases: [Louisville] }
   Loyd Star: { mshs: true }
   LSU:
+  Loyola New Orleans: { aliases: [Loyola (LA)] }
   Lumberton: { mshs: true }
   Madison LA:
   Madison St. Joseph: { mshs: true, aliases: [Madison St Joe, Madison St. Joe, Saint Joseph Madison] }
@@ -192,7 +201,9 @@ teams:
   Manhattan:
   Marist:
   Marshall:
+  Maryland:
   Maryland Eastern Shore:
+  Maxwell Field:
   McLaurin: { mshs: true }
   McNeese State: { aliases: [McNeese, McNeese St.] }
   Memphis:
@@ -204,6 +215,7 @@ teams:
   Michigan:
   Michigan State:
   Middle Tennessee:
+  Millsaps:
   Minnesota:
   Mississippi College:
   Mississippi State:
@@ -282,13 +294,16 @@ teams:
   Raleigh: { mshs: true }
   Resurrection: { mshs: true, aliases: [Ressurection] }
   Rhode Island:
+  Rhodes:
   Rice:
+  Richmond:
   Richton: { mshs: true }
   Rochester:
   Rutgers:
   Salem: { mshs: true }
   Sam Houston:
   Samford:
+  San Francisco:
   San Jose State:
   Savannah State: { aliases: [Savannah St.] }
   Scott Central: { mshs: true }
@@ -296,6 +311,7 @@ teams:
   Seminary: { mshs: true }
   SEMO:
   SFA: { aliases: [Stephen F. Austin] }
+  Sewanee:
   Shorter:
   Simmons: { mshs: true }
   Simpson Academy: { mshs: true, engine: false, aliases: [Simpson] }
@@ -322,6 +338,7 @@ teams:
   Stringer: { mshs: true }
   Sumrall: { mshs: true }
   Syracuse:
+  Tampa:
   Taylorsville: { mshs: true }
   TCU:
   Tennessee:
@@ -334,6 +351,7 @@ teams:
   Texas Tech:
   Toledo: { aliases: [Toldeo] }
   Tri-County Academy: { mshs: true, engine: false, aliases: [Tri County, Tri-County] }
+  Trinity: { aliases: [Trinity (Texas)] }
   Trinity Valley:
   Troy:
   Tulane:
@@ -358,6 +376,7 @@ teams:
   UT Arlington:
   UT Chattanooga: { aliases: [Chattanooga] }
   UT Martin:
+  Union Bulldogs: { aliases: [Union (Tennessee)] }
   Utah:
   UTEP:
   UTRGV:
@@ -385,12 +404,14 @@ teams:
   West Lowndes: { mshs: true }
   West Marion: { mshs: true }
   West Point: { mshs: true }
+  "West Texas A&M": { aliases: [West Texas] }
   West Union: { mshs: true, engine: false }
   West Virginia:
   Western Kentucky: { aliases: [WKU] }
   Western Michigan:
   Wichita State: { aliases: [Witchita State] }
   Wilkinson County: { mshs: true, aliases: [Wilkinson Co.] }
+  "William & Mary":
   Winona: { mshs: true }
   Wisconsin:
   Wofford:

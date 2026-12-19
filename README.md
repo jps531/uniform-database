@@ -322,7 +322,7 @@ uv run scripts/database/hs_games.py load --dump DIR --apply     # write
 
 `cfb_games.py` does the same for college football, from
 CollegeFootballData (CFBD) instead of AHSFHS: Southern Miss, every season
-the old database has a uniform for, settled in
+the old database has a uniform for, and Mississippi State from 1936, settled in
 `configs/imports/cfb_football.yaml`. `fetch` needs a CFBD API key in
 `CFBD_API_KEY`; take it from the keychain, never a file.
 

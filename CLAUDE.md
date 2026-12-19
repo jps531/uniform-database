@@ -41,10 +41,11 @@ sports without structural change.
    the inventory (`scripts/database/elements.py`), and what Raleigh and
    Taylorsville wore in each game from the dump's uniform rows, mapped to
    elements in `configs/imports/hs_uniforms.yaml`
-   (`scripts/database/hs_uniforms.py`). Southern Miss football's games
-   are done the same way from CollegeFootballData
-   (`scripts/database/cfb_games.py`, `configs/imports/cfb_football.yaml`),
-   and its uniforms through `hs_uniforms.py --config
+   (`scripts/database/hs_uniforms.py`). Southern Miss football's games, and
+   Mississippi State's from 1936, are done the same way from
+   CollegeFootballData (`scripts/database/cfb_games.py`,
+   `configs/imports/cfb_football.yaml`), and Southern Miss's uniforms
+   through `hs_uniforms.py --config
    configs/imports/cfb_uniforms.yaml`, with held rows, a numbered file and
    bowl and season patches. Then the other programs. Their
    game-by-game appearances are the "worn together" data the golden
@@ -279,7 +280,7 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   Raleigh and Taylorsville games: AHSFHS
                                                   against the legacy dump, into Postgres
             cfb_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
-                                                  college games (Southern Miss): CFBD
+                                                  college games (Southern Miss, Mississippi State): CFBD
                                                   against the legacy dump, into Postgres;
                                                   fetch takes the key from CFBD_API_KEY
             hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]

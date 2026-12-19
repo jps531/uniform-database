@@ -339,3 +339,84 @@ def test_load_writes_and_reruns(site, database, capsys):
     assert helpers.rows(
         database, "SELECT legacy_id, game_id IS NULL, notes FROM legacy_rows WHERE legacy_id = '5'"
     ) == [("5", True, "Not imported: not on CFBD, and left out by decision.")]
+
+
+# ------------------------------------------------------------------ seasons from a first year, neutral sites, venues
+
+
+def test_seasons_from_a_first_year():
+    """`from` adds every season from it to the last legacy one; a season the legacy database lacks has no coach or record."""
+    legacy = {
+        "season": [
+            {"yr": 2011, "head_coach": "A", "wins": 1, "losses": 0},
+            {"yr": 2013, "head_coach": "B", "wins": 0, "losses": 1},
+        ],
+        "game": [{"yr": 2011, "comboID": 1}, {"yr": 2013, "comboID": None}],
+    }
+    assert [s["yr"] for s in cfb_games.seasons(legacy)] == [2011]
+    assert cfb_games.seasons(legacy, 2010) == [
+        {"yr": 2010, "head_coach": None, "wins": None, "losses": None},
+        legacy["season"][0],
+        {"yr": 2012, "head_coach": None, "wins": None, "losses": None},
+        legacy["season"][1],
+    ]
+    assert cfb_games.seasons({"season": [], "game": []}, 2010) == []
+
+
+VENUES = [
+    {"id": 1, "name": "Roberts Stadium", "city": "Hattiesburg", "state": "MS", "timezone": "America/Chicago", "latitude": 31.3, "longitude": -89.3},
+    {"id": 2, "name": "Aloha Stadium", "city": "Honolulu", "state": "HI", "timezone": "Pacific/Honolulu"},
+    {"id": 7, "name": "Shreveport Field", "city": "Shreveport", "state": "LA"},
+]  # fmt: skip
+
+
+def test_neutral_sites_and_venues(site):
+    """A legacy side that differs from CFBD's site needs a decision; CFBD's venues go on its games, and an entry may name one."""
+    cfbd.venues_path(site["cache"]).write_text(json.dumps(VENUES))
+    response = [{**g, "neutralSite": True} if g["awayTeam"] == "UAB" else g for g in CFBD_2011]
+    cfbd.games_path(site["cache"], "southern_miss", 2011).write_text(json.dumps(response))
+    dump_file(site["dump"], games=[(*g[:7], "neutral", 1) if g[0] == 2 else g for g in LEGACY_GAMES])
+    with pytest.raises(Problems) as e:
+        build(site)
+    assert e.value.lines == ["Southern Miss 2011-10-15 vs. UAB: side is home in the legacy database, neutral on CFBD."]
+    # The config's own decision for Memphis's side (`keep: legacy`) keeps its legacy neutral site.
+    decision = {
+        "team": "Southern Miss",
+        "date": date(2011, 10, 15),
+        "opponent": "UAB",
+        "field": "side",
+        "keep": "legacy",
+    }
+    extra = {"team": "Southern Miss", "date": date(2011, 11, 19), "opponent": "FIU", "venue": "Shreveport Field"}
+    config(site, decisions=[*CONFIG["decisions"], decision], games=[*CONFIG["games"], extra])
+    result = build(site)
+    games = by_opponent(result)
+    assert (games["Memphis"]["neutral"], games["Memphis"]["home"]) == (True, "Southern Miss")
+    assert (games["UAB"]["neutral"], games["UAB"]["home"], games["UAB"]["venue"]) == (
+        False,
+        "Southern Miss",
+        "Roberts Stadium",
+    )
+    assert games["Nevada"]["venue"] == "Aloha Stadium" and games["FIU"]["venue"] == "Shreveport Field"
+    assert result["venues"]["Roberts Stadium"] == {
+        "city": "Hattiesburg",
+        "state": "MS",
+        "latitude": 31.3,
+        "longitude": -89.3,
+    }
+    assert set(result["venues"]) == {"Roberts Stadium", "Aloha Stadium", "Shreveport Field", "Rice Stadium"}
+
+
+def test_a_first_season_and_a_season_with_no_games(site):
+    """With `from`, a season CFBD has no games for loads nothing and is noted; `from` must be a year."""
+    config(site, programs=[{**CONFIG["programs"][0], "from": 2010}])
+    cfbd.games_path(site["cache"], "southern_miss", 2010).write_text("[]")
+    rice = game("2012-09-01T23:00:00.000Z", "Southern Miss", "Rice", 0, 7)
+    cfbd.games_path(site["cache"], "southern_miss", 2012).write_text(json.dumps([rice]))
+    result = build(site)
+    assert [s["year"] for s in result["seasons"]] == [2011, 2012]
+    assert "Southern Miss 2010: no games on CFBD or in the legacy database; no season loaded." in result["notes"]
+    for bad in ("1936", True):
+        config(site, programs=[{**CONFIG["programs"][0], "from": bad}])
+        with pytest.raises(Problems, match="1 problem"):
+            build(site)

@@ -277,7 +277,7 @@ with the split in its notes. A combination of these programs that nothing
 points at any more is deleted. One transaction, dry-run until `--apply`;
 combinations are matched by their elements, so it can run again.
 
-**Southern Miss football** (`scripts/database/cfb_games.py`, configured
+**Southern Miss and Mississippi State football** (`scripts/database/cfb_games.py`, configured
 by `configs/imports/cfb_football.yaml`). The same import as Raleigh's and
 Taylorsville's, with CollegeFootballData (CFBD) as the schedule source:
 every season the old database has a uniform for (all 24, 2003 to 2026)
@@ -287,15 +287,40 @@ written by `hs_games.load`, so it reruns the same way. All 301 old games
 match a CFBD game; three scores and three dates were typos in the old
 database, settled for CFBD.
 
+Mississippi State takes every season from 1936 on (`from: 1936`), uniforms
+or not: 90 seasons (1943 has no games), 993 games, every one of its 566
+old games matched. A season the old database lacks has no head coach. The
+5 games between the two programs that both old schemas record merge into
+one each, and agree. 44 differences were reviewed in the Mississippi State
+games review form and settled in the config, with every new opponent's
+name (21 teams) and the venues CFBD lacks.
+
 From CFBD come the date, the side (at a neutral site, CFBD's designated
 home team), the neutral-site flag, both scores, whether it was a
 conference game, and overtimes, counted from the line score (six periods
 is double overtime). CFBD gives kickoffs in UTC, so each date is taken in
 the venue's time zone (Central where CFBD has no venue): a 9 pm kickoff on
-Sept. 3 is Sept. 4 in UTC. The event comes from the old database: its
-`location` is `home`, `road`, or a key the config's `events` names, as the
-bowl was called that season (`gmacBowl` is the GMAC Bowl). A CFBD
-postseason game with no event stops the import.
+Sept. 3 is Sept. 4 in UTC. Before 2001 CFBD has no kickoff times: every
+game of such a season starts at exactly midnight UTC, the date alone, so a
+season whose every game does takes its dates as given. The event comes from
+the old database: its `location` is `home`, `road`, `neutral`, or a key the
+config's `events` names, as the bowl was called that season (`gmacBowl` is
+the GMAC Bowl); a `games` entry renames one season's (2017's `gatorBowl`
+was the TaxSlayer Bowl). A CFBD postseason game with no event stops the
+import.
+
+The old database's `neutral` is compared with CFBD's neutral flag, and
+`home` or `road` with its side: a difference needs a decision. Before 2010
+CFBD marks no Mississippi State regular-season game neutral, so there the
+old database is the only record of a neutral site (33 games in Jackson,
+1980-1991). Each game takes CFBD's venue where it has one (from 2000 on),
+named as CFBD names it, with its city, state and coordinates; a name two
+CFBD venues share gets its city. A `games` entry names the venue where CFBD
+has none, and a config venue's details win over CFBD's: Mississippi
+Veterans Memorial Stadium is the same row as the high school import's, with
+the playoff engine's location. A bowl renamed over the years is linked by
+its stadium: the Gator and TaxSlayer Bowls at EverBank Stadium, the Outback
+and ReliaQuest Bowls at Raymond James Stadium.
 
 A game counts in the conference record only if CFBD calls it a
 conference game, both teams were in the same conference that season (by
@@ -306,8 +331,10 @@ two games against California (Pac-10) as conference games. Each game the
 rule overrules is listed as a note, and so is one between members that
 CFBD doesn't flag. A config `games` entry can still set `conference_game`
 outright. The old database's stored records, overall and in conference
-(`cusa_wins`), are compared with the games: with the rule, every C-USA
-record it stored agrees except 2006, where it counted the title game.
+(`cusa_wins`, `sec_wins`), are compared with the games: with the rule,
+every C-USA record it stored agrees except 2006, where it counted the title
+game, and every Mississippi State record except 1993 (stored 4-5, the games
+3-6-2; see "Open questions").
 
 **What Southern Miss wore** (`hs_uniforms.py --config
 configs/imports/cfb_uniforms.yaml`). The same import, reviewed row by row in
@@ -356,6 +383,12 @@ are fetched at least 10 seconds apart and never twice. API keys come from
 the keychain or the environment. The old database's dump stays on the Mac.
 
 ## Open questions
+
+- **A forfeit the loser on the field won.** The old database stores
+  Mississippi State's 1993 record as 4-5, one win more than its games
+  give; the difference is the 25-36 loss to Alabama. If Alabama later
+  forfeited that game (recalled, not checked), `games.forfeit` can't say
+  which team it went to, since a forfeit so far has kept its winner.
 
 - **A source for conference history** for every D1 program, not just the
   tracked ones. To check: whether CollegeFootballData and
