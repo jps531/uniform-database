@@ -133,11 +133,17 @@ sources write to them:
 - `combinations` and `combination_elements`: what a team wore, one element
   per slot, shared by every game it was worn in. A combination can hold a
   single slot: an opponent seen only by its helmet.
-- `combination_files`: the file a combination shows in one view of one
-  slot, where one is meant: a number, in every view drawn with it (the
-  2014 "black 44" combination shows `2013 Black 44` in all four jersey
-  views and `2003 Black Speed G 44` on the helmet's back). A view without
-  a row shows the element's usual file.
+- `number_rules`: the uniform number a program's games show, and who wore
+  it. A number picks the drawn file in every slot and view drawn with it:
+  the element's file with that number (and no patch), else its unnumbered
+  one. Each rule has a scope, and a game takes the narrowest that covers
+  it: a game; a combination in a span of seasons; a jersey in a span of
+  seasons; a span of seasons; or the program's default. A player is named
+  on a rule, so a name shows only in that rule's games (Raleigh is #4 by
+  default, and #4 Suntarine Perkins in 2019-2022). The view
+  `appearance_numbers` gives each appearance its rule, number and player.
+  A combination is its elements alone: a number never makes a combination
+  of its own.
 - `articles` and `game_articles`: write-ups linked to games.
 
 **Legacy.**
@@ -293,6 +299,12 @@ of elements, shared by every game that wore it, whichever old combination
 it came from. The mapping was reviewed row by row; seven old rows are
 split this way.
 
+Numbers are the config's `numbers` rules (`number_rules`), as you gave
+them: Raleigh is #4, and #4 Suntarine Perkins in 2019-2022; Taylorsville
+is #8 by default, with #10 in 1990 (player not known), #32 Gary McGill (1991-1994), #12 Mitch Evans
+(1995-1996), #7 Jason Campbell (1997-1999), #2 Kris Thigpen (2002-2004),
+#3 Billy Hamilton (2005-2008) and #8 Ty Keyes (2017-2020).
+
 The import stops, listing every problem, on: an old row left unmapped, or
 mapped but not in the dump; an element not in the inventory, or listed and
 never taken; a game with no element out by its season; and a game taking
@@ -418,13 +430,15 @@ the same way, with four things Raleigh and Taylorsville didn't need:
   1997 helmet worn in 2017 is `1991 Black`), or a piece kept on (the 2021
   gold jersey through 2025). Every other row still stops the import if it
   lands on an outdated element.
-- **A number.** A row's `number` puts that number on its games'
-  combination, in every view of every slot drawn with it
-  (`combination_files`): the 2014 "black 44" jersey is `2013 Black` with
-  `2013 Black 44` in its front, back, left and icon views, and the game's
-  helmet, `2003 Black`, shows `2003 Black Speed G 44` on its back. A file
-  counts if it carries the number and no patch; a view with two such files
-  takes neither.
+- **Numbers.** The program's `numbers` rules (`number_rules`), from the
+  numbers-and-players review: a season rule, with its player, for each of
+  2003 to 2026 (#9 Dustin Almond 2003-2005, #25 Damion Fletcher 2006-2009,
+  through #14 Steven Robinson in 2026), and one game rule. The old "black
+  44" jersey row was the 2014 Rice game, Nick Mullens's #44, so that game
+  shows `2013 Black 44` in each jersey view and `2003 Black Speed G 44` on
+  the helmet's back. Every game takes a number with a file to show: the
+  import's report lists any piece that has neither its game's number drawn
+  nor an unnumbered file, and for Southern Miss there are none.
 - **A chosen file.** A row's `file` is the file its games show
   (`appearance_files`), in every view drawn with it: the 2004 and 2005 New
   Orleans Bowls each show their own of `2003 White`'s two New Orleans Bowl
@@ -438,12 +452,12 @@ the same way, with four things Raleigh and Taylorsville didn't need:
   spelling, `Beef O Bradys Bowl` for "Beef 'O' Brady's Bowl").
 
 A bowl jersey's old row is its base element; the patch comes from the game.
-That folds Southern Miss's 171 old combinations into 124. The import owns
+That folds Southern Miss's 171 old combinations into 123. The import owns
 the patches and chosen files of every appearance it gives a combination: a
 rerun replaces them, so a correction to one of those games goes in the
-config. Loaded into a scratch database: 301 appearances, 124 combinations,
-86 patches, 4 chosen files (2 games, 2 views each) and 5 numbered
-views; a second run changed nothing.
+config, and so does the program's `number_rules`. Loaded into a scratch
+database: 301 appearances, 123 combinations, 86 patches, 4 chosen files (2
+games, 2 views each) and 14 number rules; a second run changed nothing.
 
 ## Fetched data
 

@@ -47,7 +47,8 @@ sports without structural change.
    `configs/imports/cfb_football.yaml`), Mississippi State's checked
    against Wikipedia's season pages (`cfb_wikipedia.py`), and Southern Miss's uniforms
    through `hs_uniforms.py --config
-   configs/imports/cfb_uniforms.yaml`, with held rows, a numbered file and
+   configs/imports/cfb_uniforms.yaml`, with held rows, number rules
+   (game, combination, jersey, seasons, program; each may name a player) and
    bowl and season patches. Then the other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the

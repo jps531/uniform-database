@@ -13,10 +13,15 @@ configs/imports/hs_uniforms.yaml, Raleigh and Taylorsville;
 cfb_uniforms.yaml is Southern Miss) maps each of those rows to the
 elements it stands for; a game takes, for each, the listed element with
 the latest first year no later than its season. The three elements a game
-ends up with are its combination, with the files of a `number` one of its
-rows names, in every view of every slot drawn with it: one `combinations`
-row per program, set of elements and files, however many legacy
-combinations or games it came from.
+ends up with are its combination: one `combinations` row per program and
+set of elements, however many legacy combinations or games it came from.
+
+NUMBERS. A program's `numbers` rules (see hs_uniforms.yaml) give each game
+a number and, where known, its player: the narrowest rule that covers the
+game, of game, combination, jersey, seasons and the program's default. They
+load into `number_rules`, and the view `appearance_numbers` applies them;
+the report lists each rule's games, and any piece that has neither its
+game's number drawn nor an unnumbered file.
 
 A row may also be `held` (a throwback, or a piece kept on after a newer one
 was drawn), name a `file` its games show (`appearance_files`), and a
@@ -25,8 +30,9 @@ patches on games (`appearance_tokens`): see cfb_uniforms.yaml.
 
 CHECKS. Every helmet, jersey and pants row of the dump with a name must be
 mapped, and every mapped row must exist; every element named must be in
-the inventory, and must be taken by some game; a number or file named must
-be drawn; every patch must be a patch in the vocabulary and land on some
+the inventory, and must be taken by some game; a file named must be drawn;
+every game, combination or jersey number rule must give some game its
+number, and no two rules of one scope may cover the same season; every patch must be a patch in the vocabulary and land on some
 game; every game must find an element for each slot; and no game may take
 an element when a newer one of the same colorway, finish, design and
 sequence was out by its season, unless its row is held. Anything off stops
@@ -77,26 +83,70 @@ KIND = ("colorway", "finish", "design", "sequence")
 
 
 def entry(value) -> dict | None:
-    """One row's mapping as {"elements", "held", "number", "file"}: from a list of names, or a dict with those keys; None if malformed.
+    """One row's mapping as {"elements", "held", "file"}: from a list of names, or a dict with those keys; None if malformed.
 
     `held` lets a game wear the row's element after a newer one of its kind
-    was out (a throwback, or a piece kept on); `number` is the number its
-    games' combination shows (opaque text, never a number), in every view of
-    every slot drawn with it (`combination_files`); `file` is the file (its
+    was out (a throwback, or a piece kept on); `file` is the file (its
     name, without .png) each of the row's games shows in every view drawn
     with it (`appearance_files`): one bowl's drawing where an element has two.
+    Numbers are the program's `numbers` rules, not a row's.
     """
     if isinstance(value, list):
         value = {"elements": value}
-    if not isinstance(value, dict) or not set(value) <= {"elements", "held", "number", "file"}:
+    if not isinstance(value, dict) or not set(value) <= {"elements", "held", "file"}:
         return None
-    names, held = value.get("elements"), value.get("held", False)
-    number, file = value.get("number"), value.get("file")
+    names, held, file = value.get("elements"), value.get("held", False), value.get("file")
     if not isinstance(names, list) or not names or not all(isinstance(n, str) for n in names):
         return None
-    if not isinstance(held, bool) or not all(v is None or isinstance(v, str) and v for v in (number, file)):
+    if not isinstance(held, bool) or not (file is None or isinstance(file, str) and file):
         return None
-    return {"elements": names, "held": held, "number": number, "file": file}
+    return {"elements": names, "held": held, "file": file}
+
+
+SCOPES = ("game", "combination", "jersey", "season", "program")
+
+
+def number_rule(value) -> dict | None:
+    """One `numbers` rule, normalized; None if malformed.
+
+    {number, player?, seasons?, jersey? | combination? | game?}: `number` is
+    text (quote it: `"08"`); `seasons` a season or [first, last], either end
+    null for open; `jersey` a jersey element's name; `combination` its
+    [helmet, jersey, pants] element names; `game` the date of one game, with
+    no seasons. Its scope is the narrowest it names: game, combination,
+    jersey, season (seasons alone) or program (nothing).
+    """
+    keys = {"number", "player", "seasons", "jersey", "combination", "game"}
+    if not isinstance(value, dict) or not set(value) <= keys:
+        return None
+    number, player, seasons = value.get("number"), value.get("player"), value.get("seasons")
+    if not isinstance(number, str) or not number or not (player is None or isinstance(player, str) and player):
+        return None
+    if isinstance(seasons, int) and not isinstance(seasons, bool):
+        seasons = [seasons, seasons]
+    if seasons is not None and not (
+        isinstance(seasons, list) and len(seasons) == 2 and all(y is None or isinstance(y, int) for y in seasons)
+    ):
+        return None
+    first, last = seasons or (None, None)
+    if first is not None and last is not None and first > last:
+        return None
+    named = [k for k in ("game", "combination", "jersey") if k in value]
+    if len(named) > 1 or ("game" in value and seasons is not None):
+        return None
+    combination = value.get("combination")
+    if combination is not None and not (
+        isinstance(combination, list) and len(combination) == 3 and all(isinstance(n, str) for n in combination)
+    ):
+        return None
+    if "jersey" in value and not isinstance(value["jersey"], str):
+        return None
+    scope = named[0] if named else ("season" if seasons is not None else "program")
+    return {
+        "number": number, "player": player, "first": first, "last": last, "scope": scope,
+        "jersey": value.get("jersey"), "combination": tuple(combination) if combination else None,
+        "game": str(value["game"]) if "game" in value else None,
+    }  # fmt: skip
 
 
 def load_config(root: Path, path: Path = CONFIG) -> dict:
@@ -110,9 +160,17 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
                 if not isinstance(legacy_id, int) or mapping[legacy_id] is None:
                     raise Problems(
                         [f"{program['schema']} {slot} {legacy_id!r}: map a legacy id to a list of element names, "
-                         "or to {elements, held, number, file}."]
+                         "or to {elements, held, file}."]
                     )  # fmt: skip
             program[slot] = mapping
+        rules = [number_rule(r) for r in program.get("numbers") or []]
+        if bad := [r for r, n in zip(program.get("numbers") or [], rules, strict=True) if n is None]:
+            raise Problems(
+                [f"{program['schema']} number rule {r}: give a quoted number, and optionally a player, seasons "
+                 "(a season or [first, last]), and one of jersey, combination [helmet, jersey, pants] or game (a date, "
+                 "with no seasons)." for r in bad]
+            )  # fmt: skip
+        program["numbers"] = rules
         program["patches"] = program.get("patches") or []
         for rule in program["patches"]:
             seasons = rule.get("seasons")
@@ -194,13 +252,6 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 if name not in known[slot]
             ]
             problems += [
-                f"{schema} {slot} {i}: {name!r} has no file numbered {m['number']!r}."
-                for i, m in sorted(mapping.items())
-                if m["number"]
-                for name in m["elements"]
-                if name in known[slot] and not numbered(by_element, (team, sport, slot, name), m["number"])
-            ]
-            problems += [
                 f"{schema} {slot} {i}: no element it lists has a file {m['file']!r}."
                 for i, m in sorted(mapping.items())
                 if m["file"] and not any(named(by_element, (team, sport, slot, n), m["file"]) for n in m["elements"])
@@ -210,16 +261,21 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
             for rule in program["patches"]
             if rule["token"] not in patches
         ]
+        problems += [
+            f"{schema} number rule {r['number']}: jersey {r['jersey']!r} is not a {team} jersey element."
+            for r in program["numbers"]
+            if r["jersey"] and r["jersey"] not in known["jersey"]
+        ]
         if len(problems) > before:
             continue
         combos = {c["comboID"]: c for c in legacy["combination"]}
-        games, worn, used, applied, combination_files = [], {}, set(), set(), {}
+        games, worn, used, applied = [], {}, set(), set()
         for g in sorted(legacy["game"], key=lambda g: (g["gameday"], g["gameID"])):
             combo = combos.get(g["comboID"])
             if combo is None:
                 problems.append(f"{schema} game {g['gameID']}: combination {g['comboID']} is not in the dump.")
                 continue
-            chosen, numbers, shown = {}, set(), []
+            chosen, shown = {}, []
             for slot, (column, name_column, _) in LEGACY.items():
                 legacy_id = combo[column]
                 if legacy_id not in program[slot]:
@@ -239,26 +295,15 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                         f"but {', '.join(map(repr, later))} was out by then."
                     )
                 chosen[slot] = name
-                if m["number"]:
-                    numbers.add(m["number"])
                 files = named(by_element, (team, sport, slot, name), m["file"]) if m["file"] else []
                 if m["file"] and not files:
                     problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {m['file']!r}.")
                 shown += [(slot, f["viewpoint"], f["path"]) for f in files]
                 used.add((slot, legacy_id, name))
                 worn.setdefault((slot, legacy_id), []).append((g["yr"], name))
-            if len(numbers) > 1:
-                problems.append(
-                    f"{schema} game {g['gameID']} ({g['yr']}): its rows name numbers {', '.join(sorted(numbers))}."
-                )
             if len(chosen) == len(LEGACY):
-                number = next(iter(numbers), None)
-                key = (tuple(chosen[s] for s in LEGACY), number)
-                for s in LEGACY if number else ():
-                    files = numbered(by_element, (team, sport, s, chosen[s]), number)
-                    combination_files[key] = combination_files.get(key, []) + [
-                        (s, f["viewpoint"], f["path"]) for f in files
-                    ]
+                key = tuple(chosen[s] for s in LEGACY)
+                by_rule = number_for(program["numbers"], key, g["yr"], str(g["gameday"]))
                 worn.setdefault(("combination", combo["comboID"]), []).append((g["yr"], key))
                 worn_patches = []
                 for n, rule in enumerate(program["patches"]):
@@ -269,7 +314,9 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                         worn_patches.append((slot, rule["token"]))
                         applied.add(n)
                 games.append(
-                    {"id": g["gameID"], "year": g["yr"], "elements": key[0], "number": key[1],
+                    {"id": g["gameID"], "year": g["yr"], "date": str(g["gameday"]), "elements": key,
+                     "rule": by_rule, "number": program["numbers"][by_rule]["number"] if by_rule is not None else None,
+                     "player": program["numbers"][by_rule]["player"] if by_rule is not None else None,
                      "patches": sorted(worn_patches), "files": sorted(shown)}
                 )  # fmt: skip
         problems += [
@@ -284,6 +331,7 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
             for n, rule in enumerate(program["patches"])
             if n not in applied
         ]
+        problems += rule_problems(schema, program["numbers"], games)
         legacy_rows = []
         for slot, (column, name_column, image_column) in LEGACY.items():
             for i, r in sorted(rows[slot].items()):
@@ -302,8 +350,9 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 "schema": schema,
                 "event_patches": program.get("event_patches"),
                 "games": games,
-                "combinations": sorted({(g["elements"], g["number"]) for g in games}, key=lambda k: (k[0], k[1] or "")),
-                "combination_files": {k: sorted(set(v)) for k, v in combination_files.items()},
+                "combinations": sorted({g["elements"] for g in games}),
+                "numbers": program["numbers"],
+                "unshown": unshown(games, by_element, team, sport),
                 "legacy_rows": legacy_rows,
             }
         )
@@ -312,9 +361,63 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
     return {"sport": cfg["sport"], "reviewed_by": cfg.get("reviewed_by"), "programs": programs}
 
 
-def numbered(by_element: dict, element: tuple, number: str) -> list:
-    """The element's plain files numbered `number` (no patch), one per view; a view with two takes neither."""
-    return one_per_view([f for f in by_element.get(element, []) if f["number"] == number and not f["patches"]])
+def number_for(rules: list, elements: tuple, year: int, day: str) -> int | None:
+    """The index of the rule giving a game its number: the narrowest scope that covers it, the first listed of a scope."""
+
+    def covers(r):
+        """Whether rule `r` covers this game."""
+        if r["scope"] == "game":
+            return r["game"] == day
+        if not ((r["first"] is None or r["first"] <= year) and (r["last"] is None or year <= r["last"])):
+            return False
+        return {"combination": r["combination"] == elements, "jersey": r["jersey"] == elements[1]}.get(r["scope"], True)
+
+    found = [(SCOPES.index(r["scope"]), i) for i, r in enumerate(rules) if covers(r)]
+    return min(found)[1] if found else None
+
+
+def rule_problems(schema: str, rules: list, games: list) -> list:
+    """A game, combination or jersey rule that gives no game its number, and two rules of one scope that overlap.
+
+    A program's or seasons rule may cover no imported game: it records the
+    program's numbers, games or not (Taylorsville's 2004 games aren't in yet).
+    """
+    out = [
+        f"{schema} number rule {r['number']} ({r['scope']}{', ' + r['game'] if r['game'] else ''}) gives no game its number."
+        for i, r in enumerate(rules)
+        if r["scope"] not in ("program", "season") and not any(g["rule"] == i for g in games)
+    ]
+    for i, a in enumerate(rules):
+        for b in rules[i + 1 :]:
+            same = all(a[k] == b[k] for k in ("scope", "jersey", "combination", "game"))
+            apart = (a["last"] is not None and b["first"] is not None and a["last"] < b["first"]) or (
+                b["last"] is not None and a["first"] is not None and b["last"] < a["first"]
+            )
+            if same and not apart:
+                out.append(
+                    f"{schema} number rules {a['number']} and {b['number']} ({a['scope']}) cover the same seasons."
+                )
+    return out
+
+
+def unshown(games: list, by_element: dict, team: str, sport: str) -> list:
+    """[(slot, element, number, seasons)] where a game's number isn't drawn on a piece it wore and the piece has no unnumbered file.
+
+    Such a piece has nothing to show in that view until the number is drawn
+    or the rules change; the report lists them.
+    """
+    out = {}
+    for g in games:
+        for slot, name in zip(LEGACY, g["elements"], strict=True):
+            files = by_element.get((team, sport, slot, name), [])
+            numbers = {f["number"] for f in files if f["number"]}
+            if not numbers or g["number"] in numbers or any(f["number"] is None for f in files):
+                continue
+            out.setdefault((slot, name, g["number"]), set()).add(g["year"])
+    return [
+        (s, n, num, sorted(y))
+        for (s, n, num), y in sorted(out.items(), key=lambda kv: (kv[0][0], kv[0][1], str(kv[0][2])))
+    ]
 
 
 def named(by_element: dict, element: tuple, stem: str) -> list:
@@ -329,11 +432,8 @@ def one_per_view(files: list) -> list:
 
 
 def label(key) -> str:
-    """A span's key as text: an element name, or a combination's elements joined by ' / ', with its number."""
-    if isinstance(key, tuple):
-        names, number = key
-        return " / ".join(names) + (f", no. {number}" if number else "")
-    return key
+    """A span's key as text: an element name, or a combination's elements joined by ' / '."""
+    return " / ".join(key) if isinstance(key, tuple) else key
 
 
 def split_note(row: dict) -> str | None:
@@ -380,8 +480,12 @@ def report(result: dict, log=print) -> None:
         if shown := [g for g in p["games"] if g["files"]]:
             stems = sorted({Path(f[2]).stem for g in shown for f in g["files"]})
             log(f"  {len(shown)} game(s) show a chosen file: " + ", ".join(stems))
-        for key, files in sorted(p["combination_files"].items()):
-            log(f"  {label(key)} shows its number in " + ", ".join(f"{s} {v}" for s, v, _ in files) + ".")
+        for i, r in enumerate(p["numbers"]):
+            n = sum(1 for g in p["games"] if g["rule"] == i)
+            log(f"  number {r['number']}{' (' + r['player'] + ')' if r['player'] else ''}, {r['scope']}: {n} game(s).")
+        for slot, name, number, years in p["unshown"]:
+            what = f"no {number} drawn" if number else "no number set and every file numbered"
+            log(f"  {what} on {slot} {name!r}: nothing to show in " + ", ".join(map(str, years)) + ".")
         if p["event_patches"]:
             log(f"  a game at an event wears that event's patch on its {p['event_patches']}, as the load finds it.")
 
@@ -399,15 +503,14 @@ def element_ids(cur, team: str, sport: str) -> dict:
     return {(slot, name): i for slot, name, i in cur.fetchall()}
 
 
-def combination_id(cur, program: int, chosen: dict, files: dict, counts: dict) -> int:
-    """The id of `program`'s combination of exactly these {slot: element id} and {(slot, view): file id}, inserted if none."""
+def combination_id(cur, program: int, chosen: dict, counts: dict) -> int:
+    """The id of `program`'s combination of exactly these {slot: element id}, inserted if none."""
     found = one(
         cur,
         "SELECT c.id FROM combinations c WHERE c.program_id = %s AND "
         "(SELECT jsonb_object_agg(ce.slot, ce.element_id) FROM combination_elements ce WHERE ce.combination_id = c.id) "
-        "= %s::jsonb AND COALESCE((SELECT jsonb_object_agg(cf.slot || ' ' || cf.viewpoint, cf.file_id) "
-        "FROM combination_files cf WHERE cf.combination_id = c.id), '{}'::jsonb) = %s::jsonb ORDER BY c.id LIMIT 1",
-        (program, json.dumps(chosen), json.dumps({f"{s} {v}": f for (s, v), f in files.items()})),
+        "= %s::jsonb ORDER BY c.id LIMIT 1",
+        (program, json.dumps(chosen)),
     )
     if found is not None:
         return found
@@ -417,13 +520,25 @@ def combination_id(cur, program: int, chosen: dict, files: dict, counts: dict) -
             "INSERT INTO combination_elements (combination_id, slot, element_id) VALUES (%s, %s, %s)",
             (cid, slot, element),
         )
-    for (slot, view), file in files.items():
-        cur.execute(
-            "INSERT INTO combination_files (combination_id, slot, viewpoint, file_id) VALUES (%s, %s, %s, %s)",
-            (cid, slot, view, file),
-        )
     counts["combinations inserted"] += 1
     return cid
+
+
+def write_numbers(cur, program: int, rules: list, ids: dict, combos: dict, appearances: dict, counts: dict) -> None:
+    """Replace the program's number rules with the config's; a game rule whose game isn't in the database is skipped."""
+    cur.execute("DELETE FROM number_rules WHERE program_id = %s", (program,))
+    for r in rules:
+        appearance = appearances.get(r["game"]) if r["game"] else None
+        if r["game"] and appearance is None:
+            counts["number rules for games not in the database"] += 1
+            continue
+        cur.execute(
+            "INSERT INTO number_rules (program_id, first_season, last_season, element_id, combination_id, "
+            "appearance_id, number, player) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+            (program, r["first"], r["last"], ids[("jersey", r["jersey"])] if r["jersey"] else None,
+             combos[r["combination"]] if r["combination"] else None, appearance, r["number"], r["player"]),
+        )  # fmt: skip
+        counts["number rules"] += 1
 
 
 def file_ids(cur, paths: set) -> dict:
@@ -450,6 +565,8 @@ def load(conn, result: dict) -> dict:
         "patches recorded": 0,
         "files shown": 0,
         "event patches not drawn on the element": 0,
+        "number rules": 0,
+        "number rules for games not in the database": 0,
     }
     with conn.cursor() as cur:
         for p in result["programs"]:
@@ -459,7 +576,7 @@ def load(conn, result: dict) -> dict:
                 (p["team"], sport),
             )
             ids = element_ids(cur, p["team"], sport)
-            missing = sorted({(s, n) for names, _ in p["combinations"] for s, n in zip(LEGACY, names, strict=True)} - set(ids))  # fmt: skip
+            missing = sorted({(s, n) for names in p["combinations"] for s, n in zip(LEGACY, names, strict=True)} - set(ids))  # fmt: skip
             if program is None or missing:
                 raise Problems(
                     [f"{p['team']} {sport} has no program: run hs_games.py load first."]
@@ -468,8 +585,7 @@ def load(conn, result: dict) -> dict:
                         f"{p['team']} {s} {n!r} is not in the database: run elements.py load first." for s, n in missing
                     ]
                 )
-            paths = {f[2] for fs in p["combination_files"].values() for f in fs}
-            paths |= {f[2] for g in p["games"] for f in g["files"]}
+            paths = {f[2] for g in p["games"] for f in g["files"]}
             files = file_ids(cur, paths)
             problems = [
                 f"{path}: not in the database: run elements.py load first." for path in sorted(paths - set(files))
@@ -478,9 +594,8 @@ def load(conn, result: dict) -> dict:
                 raise Problems(problems)
             combos = {}
             for key in p["combinations"]:
-                chosen = {s: ids[(s, n)] for s, n in zip(LEGACY, key[0], strict=True)}
-                shown = {(s, v): files[path] for s, v, path in p["combination_files"].get(key, [])}
-                combos[key] = combination_id(cur, program, chosen, shown, counts)
+                chosen = {s: ids[(s, n)] for s, n in zip(LEGACY, key, strict=True)}
+                combos[key] = combination_id(cur, program, chosen, counts)
             tokens = {}
             for token in sorted({t for g in p["games"] for _, t in g["patches"]}):
                 tokens[token] = one(cur, "SELECT id FROM tokens WHERE sport = %s AND token = %s", (sport, token))
@@ -489,6 +604,7 @@ def load(conn, result: dict) -> dict:
             if problems:
                 raise Problems(problems)
             team = one(cur, "SELECT id FROM teams WHERE name = %s", (p["team"],))
+            appearances = {}
             for g in p["games"]:
                 game = one(
                     cur,
@@ -500,12 +616,13 @@ def load(conn, result: dict) -> dict:
                     continue
                 cur.execute(
                     "UPDATE appearances SET combination_id = %s WHERE game_id = %s AND team_id = %s RETURNING id",
-                    (combos[(g["elements"], g["number"])], game, team),
+                    (combos[g["elements"]], game, team),
                 )
                 appearance = cur.fetchone()
                 if appearance is None:
                     continue
                 counts["appearances given a combination"] += 1
+                appearances[g["date"]] = appearance[0]
                 worn = [(s, tokens[t]) for s, t in g["patches"]]
                 if p["event_patches"]:
                     slot = p["event_patches"]
@@ -538,6 +655,7 @@ def load(conn, result: dict) -> dict:
                         (appearance[0], slot, token),
                     )
                     counts["patches recorded"] += 1
+            write_numbers(cur, program, p["numbers"], ids, combos, appearances, counts)
             for r in p["legacy_rows"]:
                 first = r["spans"][0][0] if r["spans"] else None
                 element = ids[(r["table"], first)] if first and r["table"] != "combination" else None
