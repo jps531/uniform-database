@@ -565,3 +565,17 @@ def test_a_moved_game_is_found_at_its_old_date(site, database, capsys):
     assert helpers.rows(database, "SELECT played_on FROM games WHERE played_on IN ('2019-09-06', '2019-09-07')") == [
         (date(2019, 9, 7),)
     ]
+
+
+def test_college_schedules_prefer_a_college_alias():
+    """A high school's own name wins, unless a college team's alias names it and the schedule is a college one."""
+    teams = {
+        "Louisville": {"mshs": True, "aliases": []},
+        "Louisville Cardinals": {"mshs": False, "aliases": ["Louisville"]},
+        "Bay": {"mshs": True, "aliases": []},
+    }
+    assert hs_games.name_index(teams)["Louisville"] == "Louisville"
+    college = hs_games.name_index(teams, college=True)
+    assert (college["Louisville"], college["Bay"], college["Louisville Cardinals"]) == (
+        "Louisville Cardinals", "Bay", "Louisville Cardinals",
+    )  # fmt: skip
