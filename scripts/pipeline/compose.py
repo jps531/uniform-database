@@ -204,14 +204,17 @@ def shell_order(root: Path, sport: str) -> list:
 
 
 def rule_shell(root: Path, sport: str, team: str, season) -> str | None:
-    """The shell the team's level's rule names for `season`; None without a season, a level or a rule.
+    """The shell the team's rule names for `season`: its own, else its level's; None without a season or a rule.
 
-    The level comes from the team registry: an `mshs` team is high_school.
+    A rule keyed by the team's name wins (Mississippi State went to
+    Speedflex in 2015, Southern Miss in 2018); else the level comes from the
+    team registry: an `mshs` team is high_school.
     """
     if season is None:
         return None
+    rules = load_shell_rules(root, sport)
     level = "high_school" if load_teams(root).get(team, {}).get("mshs") else None
-    steps = load_shell_rules(root, sport).get(level) if level else None
+    steps = rules.get(team) or (rules.get(level) if level else None)
     return season_shell(steps, season) if steps else None
 
 

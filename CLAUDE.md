@@ -49,7 +49,9 @@ sports without structural change.
    and Mississippi State's uniforms through `hs_uniforms.py --config
    configs/imports/cfb_uniforms.yaml`, with held rows, number rules
    (game, combination, jersey, seasons, program; each may name a player) and
-   bowl and season patches. Then the other programs. Their
+   bowl and season patches. Their opponents' helmets come from the dump's
+   opponent images, matched to Marks in `configs/imports/opponent_helmets.yaml`
+   (`scripts/database/opponent_helmets.py`). Then the other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -123,7 +125,8 @@ Uniform Database/
 │   publish/                  publish: artwork to the R2 image bucket, and
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
-│                             hs_uniforms, cfb_games, cfb_wikipedia, with
+│                             hs_uniforms, cfb_games, cfb_wikipedia,
+│                             opponent_helmets, with
 │                             pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
@@ -296,6 +299,10 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   uniform rows as combinations of elements;
                                                   --config cfb_uniforms.yaml for Southern Miss
                                                   and Mississippi State
+            opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
+                                     [--database-url URL] [--apply]
+                                                  each opponent's helmet in every tracked
+                                                  game, from the dump's opponent images
 ```
 
 **Fetched data stays out of git.** AHSFHS and Wikipedia pages and API

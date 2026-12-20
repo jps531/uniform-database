@@ -797,6 +797,15 @@ def test_season_picks_the_rule_shell(project, monkeypatch, capsys):
     assert chosen(project, monkeypatch, "--season", "2019")[0] == "2004 Maroon Speedflex.png"
 
 
+def test_a_programs_own_rule_wins(project, monkeypatch):
+    """Mississippi State's own rule (Speed 2009-2014, Speedflex from 2015) gives its season's shell, with no level."""
+    mini(project, MINI)
+    shells(project, team="Mississippi State")
+    assert chosen(project, monkeypatch, "--season", "2015", team="Mississippi State")[1]["shell_rule"] == "Speedflex"
+    name, res = chosen(project, monkeypatch, "--season", "2014", team="Mississippi State")
+    assert res["shell_rule"] == "Speed" and name == "2004 Maroon Classic.png"
+
+
 def test_season_falls_back_to_the_nearest_shell_earlier_on_a_tie(project, monkeypatch):
     """2009–2018 is Speed; with only Classic and Speedflex, equally near, the earlier (Classic) wins."""
     mini(project, MINI)
@@ -813,10 +822,10 @@ def test_season_with_a_shell_asked_for(project, monkeypatch):
 
 
 def test_season_for_a_team_with_no_rule(project, monkeypatch, capsys):
-    """A team that is not a high school has no rule: the default shell wins and the run says so."""
+    """A team with no rule of its own that is not a high school has none: the default shell wins and the run says so."""
     mini(project, MINI)
-    shells(project, team=MSU)
-    name, res = chosen(project, monkeypatch, "--season", "2008", team=MSU)
+    shells(project, team="Alabama")
+    name, res = chosen(project, monkeypatch, "--season", "2008", team="Alabama")
     assert name == "2004 Maroon Speedflex.png" and res["shell_rule"] is None
     assert "season=2008 (no shell rule)" in capsys.readouterr().out
 

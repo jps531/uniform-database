@@ -120,7 +120,7 @@ uv run pytest tests/test_compose.py    # one script's tests (no coverage)
 uv run python tests/coverage_gate.py   # 95% or more for every script
 ```
 
-The database load tests (`tests/test_elements.py`, `tests/test_hs_games.py`, `tests/test_hs_uniforms.py`) need a Postgres server:
+The database load tests (`tests/test_elements.py`, `tests/test_hs_games.py`, `tests/test_hs_uniforms.py`, `tests/test_opponent_helmets.py`) need a Postgres server:
 set `TEST_DATABASE_URL` to one you can create databases on (CI runs one).
 Each test makes its own database, applies `db/migrations`, and drops it.
 Without the variable they skip, and the coverage gate fails, so set it

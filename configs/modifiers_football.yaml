@@ -242,14 +242,25 @@ tokens:
 # names for the season (common.season_shell); a design without that shell
 # shows the nearest shell it has, in the order the shells are declared
 # above, the earlier on a tie (common.nearest_shell). Each step holds
-# through its `through` season; the last has none. A level is chosen by the
-# team registry: `mshs` teams are high_school. College levels come later;
-# a team with no level keeps the `default: true` shell. The playoff engine
-# (mshsfootball.com) applies the same rule.
+# through its `through` season; the last has none. A rule keyed by a team's
+# name (configs/teams.yaml) is that program's, and wins over its level's; a
+# level is chosen by the team registry: `mshs` teams are high_school. A
+# team with neither keeps the `default: true` shell. In a game, BOTH teams'
+# helmets show the tracked program's rule: an opponent in a 2016 Mississippi
+# State game is drawn in Speedflex. The playoff engine (mshsfootball.com)
+# applies the high-school rule.
 shell_rules:
   high_school:
     - { through: 2008, shell: Classic }
     - { through: 2018, shell: Speed }
+    - { shell: Speedflex }
+  Mississippi State:
+    - { through: 2008, shell: Classic }
+    - { through: 2014, shell: Speed }
+    - { shell: Speedflex }
+  Southern Miss:
+    - { through: 2008, shell: Classic }
+    - { through: 2017, shell: Speed }
     - { shell: Speedflex }
 
 
