@@ -275,17 +275,27 @@ def test_pngs_skips_hidden_parts_below_the_root_only(tmp_path):
 
 
 def test_load_teams(project):
-    """The registry gives every team its aliases, mshs and engine flags, the defaults for a null entry."""
+    """The registry gives every team its aliases, former names, mshs and engine flags, the defaults for a null entry."""
     override_configs(
         project,
         {
             "teams.yaml": "teams:\n  Alabama:\n  Bay: { mshs: true, aliases: [Bay Saint Louis] }\n  MRA: { mshs: true, engine: false }\n"
+            "  Memphis: { former_names: [{ name: Memphis State, last: 1993 }, { name: Old, first: 1900, last: 1901 }] }\n"
         },
     )
     assert common.load_teams(project) == {
-        "Alabama": {"aliases": [], "mshs": False, "engine": True},
-        "Bay": {"aliases": ["Bay Saint Louis"], "mshs": True, "engine": True},
-        "MRA": {"aliases": [], "mshs": True, "engine": False},
+        "Alabama": {"aliases": [], "former_names": [], "mshs": False, "engine": True},
+        "Bay": {"aliases": ["Bay Saint Louis"], "former_names": [], "mshs": True, "engine": True},
+        "MRA": {"aliases": [], "former_names": [], "mshs": True, "engine": False},
+        "Memphis": {
+            "aliases": [],
+            "former_names": [
+                {"name": "Memphis State", "first": None, "last": 1993},
+                {"name": "Old", "first": 1900, "last": 1901},
+            ],
+            "mshs": False,
+            "engine": True,
+        },
     }
     override_configs(project, {"teams.yaml": ""})
     assert common.load_teams(project) == {}

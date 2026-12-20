@@ -45,7 +45,7 @@ def check_pairs(pairs: list, teams: dict) -> None:
     for old, new in pairs:
         if new not in teams:
             sys.exit(f"{new!r} is not a team in configs/teams.yaml.")
-        if old not in teams[new]["aliases"]:
+        if old not in teams[new]["aliases"] + [f["name"] for f in teams[new].get("former_names", [])]:
             sys.exit(f"{old!r} is not an alias of {new!r} in configs/teams.yaml: add it there first.")
 
 

@@ -156,15 +156,28 @@ def test_team_names_follow_the_rules():
 
 
 def test_aliases_are_unambiguous():
-    """An alias belongs to one team and is never the team's own name; only an mshs team says engine: false."""
+    """An alias or former name belongs to one team and is never the team's own name; only an mshs team says engine: false."""
     teams = common.load_teams(REPO)
     seen = {}
     for name, t in teams.items():
         assert name not in t["aliases"], name
         assert t["engine"] or t["mshs"], f"{name}: engine: false only means something for an mshs team"
-        for a in t["aliases"]:
-            assert a not in seen, f"{a!r} is an alias of both {seen[a]!r} and {name!r}"
+        for a in t["aliases"] + [f["name"] for f in t["former_names"]]:
+            assert a not in seen, f"{a!r} is an alias or former name of both {seen[a]!r} and {name!r}"
+            assert a != name, f"{name}: its own name can't be an alias or former name"
             seen[a] = name
+
+
+def test_former_names_cover_seasons_once():
+    """A former name covers at least one bounded end, in order, and a team's former names never overlap."""
+    for name, t in common.load_teams(REPO).items():
+        spans = []
+        for f in t["former_names"]:
+            assert f["first"] is not None or f["last"] is not None, f"{name}: {f['name']} needs a first or last season"
+            first, last = f["first"] or 0, f["last"] or 9999
+            assert first <= last, f"{name}: {f['name']} ends before it starts"
+            assert all(last < a or first > b for a, b in spans), f"{name}: former names overlap"
+            spans.append((first, last))
 
 
 @pytest.mark.parametrize("config", ["hs_uniforms.yaml", "cfb_uniforms.yaml"])

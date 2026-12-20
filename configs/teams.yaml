@@ -24,6 +24,12 @@
 #             names and logo file names, so tools can map them here. Not
 #             a lookup of last resort: an alias may be another team's name
 #             (Louisville, Columbia), so a tool that maps one says so.
+#   former_names
+#             names the school really had before a rename, each with the
+#             seasons it covers (`first`, `last`; either may be left open):
+#             a game shows the name the team had that season. A spelling,
+#             short name or disambiguation (Miami (FL)) is an alias instead.
+#             Imports accept a former name as they do an alias.
 
 teams:
   Abilene Christian:
@@ -39,7 +45,7 @@ teams:
   Arizona Western:
   Arkansas:
   Arkansas State: { aliases: [Arkanas State] }
-  Arkansas-Monticello: { aliases: [Arkansas Monticello, "Arkansas A&M"] }
+  Arkansas-Monticello: { aliases: [Arkansas Monticello], former_names: [{ name: "Arkansas A&M", last: 1970 }] }
   Army:
   Auburn:
   Austin Peay:
@@ -100,7 +106,7 @@ teams:
   Delaware:
   Delaware State:
   Delta State:
-  Detroit Mercy: { aliases: [Detroit] }
+  Detroit Mercy: { former_names: [{ name: Detroit, last: 1989 }] }
   Duke:
   Duquesne: { aliases: [Duquense] }
   East Carolina: { aliases: [ECU] }
@@ -186,7 +192,7 @@ teams:
   Lipscomb:
   Little Rock:
   Long Beach Dirtbags: { aliases: [Long Beach] }
-  Louisiana: { aliases: [Southwestern Louisiana] }
+  Louisiana: { former_names: [{ name: Southwestern Louisiana, last: 1998 }, { name: Louisiana-Lafayette, first: 1999, last: 2016 }] }
   Louisiana Tech: { aliases: [La Tech] }
   Louisville: { mshs: true, aliases: [Louisville Wildcats] }
   Louisville Cardinals: { aliases: [Louisville] }
@@ -203,10 +209,10 @@ teams:
   Marshall:
   Maryland:
   Maryland Eastern Shore:
-  Maxwell Field:
+  Maxwell Field: { former_names: [{ name: Eastern Flying Training Command, first: 1945, last: 1945 }] }
   McLaurin: { mshs: true }
   McNeese State: { aliases: [McNeese, McNeese St.] }
-  Memphis: { aliases: [Memphis State] }
+  Memphis: { former_names: [{ name: Memphis State, last: 1993 }] }
   Mendenhall: { mshs: true }
   Mercer:
   MGCCC:
@@ -244,7 +250,7 @@ teams:
   North Alabama:
   North Forrest: { mshs: true }
   North Greenville:
-  North Texas: { aliases: [North Texas State] }
+  North Texas: { former_names: [{ name: North Texas State, last: 1987 }] }
   Northeast:
   Northeast Jones: { mshs: true }
   Northeast Lauderdale: { mshs: true }
@@ -294,7 +300,7 @@ teams:
   Raleigh: { mshs: true }
   Resurrection: { mshs: true, aliases: [Ressurection] }
   Rhode Island:
-  Rhodes: { aliases: ["Southwestern (TN)"] }
+  Rhodes: { aliases: ["Southwestern (TN)"], former_names: [{ name: Southwestern, last: 1983 }] }
   Rice:
   Richmond:
   Richton: { mshs: true }
@@ -302,7 +308,7 @@ teams:
   Rutgers:
   Salem: { mshs: true }
   Sam Houston:
-  Samford: { aliases: ["Howard (AL)"] }
+  Samford: { aliases: ["Howard (AL)"], former_names: [{ name: Howard, last: 1964 }] }
   San Francisco:
   San Jose State:
   Savannah State: { aliases: [Savannah St.] }
@@ -325,7 +331,7 @@ teams:
   Southeast Lauderdale: { mshs: true, aliases: [SE Lauderdale] }
   Southern:
   Southern Illinois:
-  Southern Miss: { aliases: [Mississippi Southern] }
+  Southern Miss: { former_names: [{ name: Mississippi Southern, last: 1961 }] }
   Southwest:
   "St. Andrew's": { mshs: true, aliases: [Saint Andrews, "St Andrew's", Saint Andrews Episcopal] }
   St. John: { mshs: true, engine: false, aliases: [Saint John] }
@@ -353,7 +359,7 @@ teams:
   Tri-County Academy: { mshs: true, engine: false, aliases: [Tri County, Tri-County] }
   Trinity: { aliases: [Trinity (Texas), "Trinity (TX)"] }
   Trinity Valley:
-  Troy: { aliases: [Troy State] }
+  Troy: { former_names: [{ name: Troy State, last: 2004 }] }
   Tulane:
   Tulsa:
   Tupelo: { mshs: true }
@@ -365,7 +371,7 @@ teams:
   UCLA:
   UConn: { aliases: [Connecticut] }
   UCSB:
-  ULM: { aliases: [UL Monroe, Northeast Louisiana, Louisiana-Monroe] }
+  ULM: { aliases: [UL Monroe, Louisiana-Monroe], former_names: [{ name: Northeast Louisiana, last: 1998 }] }
   UMass: { aliases: [Massachusetts] }
   UNC: { aliases: [North Carolina] }
   UNCW:
@@ -374,7 +380,7 @@ teams:
   USC:
   USF: { aliases: [South Florida] }
   UT Arlington:
-  UT Chattanooga: { aliases: [Chattanooga] }
+  UT Chattanooga: { former_names: [{ name: Chattanooga, last: 1968 }] }
   UT Martin: { aliases: [Tennessee-Martin] }
   Union Bulldogs: { aliases: [Union (Tennessee), "Union (TN)"] }
   Utah:
@@ -404,7 +410,7 @@ teams:
   West Lowndes: { mshs: true }
   West Marion: { mshs: true }
   West Point: { mshs: true }
-  "West Texas A&M": { aliases: [West Texas, West Texas State] }
+  "West Texas A&M": { aliases: [West Texas], former_names: [{ name: West Texas State, last: 1992 }] }
   West Union: { mshs: true, engine: false }
   West Virginia:
   Western Kentucky: { aliases: [WKU] }

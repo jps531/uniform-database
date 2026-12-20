@@ -150,7 +150,17 @@ touches the golden suite, so do it by hand. The database loaders
 games and elements, because the old name is its alias (an alias that is
 another team's name, like Columbia Lions' `Columbia`, is never taken for an
 old name). `tests/test_configs.py` checks
-the registry itself: unique names, the `St.` rule, unambiguous aliases.
+the registry itself: unique names, the `St.` rule, unambiguous aliases and
+former names, and former names that never overlap.
+
+A school's real earlier name is a **former name**, not an alias:
+`former_names` gives it with the seasons it covers (Memphis: Memphis State
+through 1993; Louisiana: Southwestern Louisiana through 1998, then
+Louisiana-Lafayette 1999-2016), and the database shows it for games in
+those seasons (`team_names` and the view `appearance_names`;
+`docs/schema.md`). The folder keeps the current name. An alias is only
+another way of writing the same name: a short form, a spelling, a
+disambiguation (`Miami (FL)`, `Howard (AL)`).
 
 ## Logos and graphics
 

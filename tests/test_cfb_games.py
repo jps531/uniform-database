@@ -341,6 +341,27 @@ def test_load_writes_and_reruns(site, database, capsys):
     ) == [("5", True, "Not imported: not on CFBD, and left out by decision.")]
 
 
+def test_former_names_are_shown_for_their_seasons(site, database, capsys):
+    """A former name is loaded and shown for games in its seasons; an alias the registry drops is dropped."""
+    teams = {"teams": {**TEAMS["teams"], "Rice": {"aliases": ["Rice Owls"], "former_names": [{"name": "Rice Institute", "last": 2011}]},
+                       "Nevada": {"former_names": [{"name": "Nevada-Reno", "first": 2012}]}}}  # fmt: skip
+    (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump(teams))
+    assert run(site, "load", "--apply") == 0
+    names = "SELECT t.name, n.name FROM appearance_names n JOIN teams t ON t.id = n.team_id WHERE t.name IN ('Rice', 'Nevada')"
+    assert sorted(helpers.rows(database, names)) == [("Nevada", "Nevada"), ("Rice", "Rice Institute")]
+    assert helpers.rows(database, "SELECT name, first_season, last_season FROM team_names ORDER BY 1") == [
+        ("Nevada-Reno", 2012, None),
+        ("Rice Institute", None, 2011),
+    ]
+    teams["teams"]["Rice"] = None
+    (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump(teams))
+    assert run(site, "load", "--apply") == 0
+    assert helpers.rows(
+        database, "SELECT count(*) FROM team_aliases a JOIN teams t ON t.id = a.team_id WHERE t.name = 'Rice'"
+    ) == [(0,)]
+    assert sorted(helpers.rows(database, names)) == [("Nevada", "Nevada"), ("Rice", "Rice")]
+
+
 # ------------------------------------------------------------------ seasons from a first year, neutral sites, venues
 
 

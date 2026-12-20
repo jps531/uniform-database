@@ -68,7 +68,7 @@ def match_team(stem: str, teams: dict, hs: bool) -> tuple:
     owner, unless `hs`, when the name wins. (None, stem) if nothing matches.
     """
     names = {n: n for n in teams}
-    aliases = {a: n for n, t in teams.items() for a in t["aliases"]}
+    aliases = {a: n for n, t in teams.items() for a in [*t["aliases"], *(f["name"] for f in t.get("former_names", []))]}
     best = None
     for prefix in sorted(set(names) | set(aliases), key=len, reverse=True):
         if stem == prefix or stem.startswith(prefix + " "):

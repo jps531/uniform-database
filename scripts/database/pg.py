@@ -59,7 +59,10 @@ def write_sport(cur, sport: str, directory: str) -> None:
 
 
 def write_teams(cur, root: Path) -> dict:
-    """Every team in configs/teams.yaml, with its aliases: {name: id}. A Mississippi high school is level high_school.
+    """Every team in configs/teams.yaml, with its aliases and former names: {name: id}. A Mississippi high school is level high_school.
+
+    The aliases and former names written are exactly the registry's: one
+    removed from it is removed here.
 
     A team stored under one of its aliases, its name before a rename, is
     renamed in place, so its programs, games and elements stay its own. An
@@ -81,10 +84,17 @@ def write_teams(cur, root: Path) -> dict:
             "mshs = EXCLUDED.mshs, in_engine = EXCLUDED.in_engine RETURNING id",
             (name, slug(name), "high_school" if t["mshs"] else None, t["mshs"], t["engine"] or not t["mshs"]),
         )
+        cur.execute("DELETE FROM team_aliases WHERE team_id = %s AND alias <> ALL(%s)", (ids[name], t["aliases"]))
         for alias in t["aliases"]:
             cur.execute(
                 "INSERT INTO team_aliases (team_id, alias) VALUES (%s, %s) ON CONFLICT DO NOTHING",
                 (ids[name], alias),
+            )
+        cur.execute("DELETE FROM team_names WHERE team_id = %s", (ids[name],))
+        for f in t.get("former_names", []):
+            cur.execute(
+                "INSERT INTO team_names (team_id, name, first_season, last_season) VALUES (%s, %s, %s, %s)",
+                (ids[name], f["name"], f["first"], f["last"]),
             )
     return ids
 

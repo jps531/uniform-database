@@ -625,7 +625,9 @@ def team_folder(rel: Path, p: Place):
 
 def check_teams(folders: dict, teams: dict, out: list) -> None:
     """Team folders whose name is not in the registry; one that is another team's alias names the team to rename it to."""
-    owner = {a: name for name, t in teams.items() for a in t["aliases"]}
+    owner = {
+        a: name for name, t in teams.items() for a in [*t["aliases"], *(f["name"] for f in t.get("former_names", []))]
+    }
     for folder, team in sorted(folders.items()):
         if team in teams:
             continue
