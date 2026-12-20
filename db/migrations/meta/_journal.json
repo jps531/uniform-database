@@ -22,6 +22,13 @@
       "when": 1797645366244,
       "tag": "0002_per_view_files",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797715165786,
+      "tag": "0003_forfeits_and_vacated",
+      "breakpoints": true
     }
   ]
 }

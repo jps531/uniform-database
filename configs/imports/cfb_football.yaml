@@ -141,6 +141,15 @@ games:
   # The legacy database files it as `gatorBowl`; that season it was the
   # TaxSlayer Bowl, as its patch has it (2017 Maroon 10 TaxSlayer Bowl).
   - { team: Mississippi State, date: 2017-12-30, opponent: Louisville, event: TaxSlayer Bowl }
+  # Results ruled after the game. A forfeit names both teams' official
+  # results; a vacated result names only the team that lost it, and its
+  # opponent's stands. `ruling` says who ruled and why.
+  - team: Mississippi State
+    date: 1993-11-13
+    opponent: Alabama
+    forfeit: true
+    official: { Mississippi State: win, Alabama: loss }
+    ruling: "NCAA: Alabama forfeited eight of its 1993 games."
   # The same game, renamed, at the same stadium: CFBD names it for 2017's but
   # has no venue for these two, so they're placed by hand to link the three.
   - { team: Mississippi State, date: 2011-01-01, opponent: Michigan, venue: EverBank Stadium }
