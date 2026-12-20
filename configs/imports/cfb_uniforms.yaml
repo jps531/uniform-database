@@ -9,7 +9,9 @@
 # `held: true` marks a row whose element was still worn after a newer one of
 # the same colorway, finish, design and sequence was out: a throwback, or a
 # piece kept on. The import lets only these rows do that; any other row that
-# lands on an outdated element stops it. `file` is the file
+# lands on an outdated element stops it. `by_game` gives a game (by date) one
+# of the row's listed elements other than the newest by its season: an older
+# piece back in any later game. `file` is the file
 # the row's games show in every view drawn with it: which of 2003 White's two
 # New Orleans Bowl drawings.
 #
@@ -17,7 +19,7 @@
 # ([first, last]); with `drawn: true`, only on games whose element in that
 # slot has a file drawn with it. `event_patches: jersey` gives a game whose
 # event is a patch's label in modifiers_football.yaml (a bowl) that patch on
-# its jersey.
+# its jersey; with `event_patches_from`, only from that season on.
 #
 # Reviewed row by row in December 2026 (the Southern Miss uniform review
 # form); the comment on each line is the legacy row's own name. Jersey row 0
@@ -165,3 +167,257 @@ programs:
       20: [2025 Black]                            # 2025 black pants
       21: [2025 Gold]                             # 2025 gold pants
       22: [2026 White]                            # 2026 white pants
+
+  # Mississippi State (footballtabledata), reviewed row by row in December 2026
+  # (the Mississippi State uniform review form). A bowl jersey's old row is
+  # its base jersey; the bowl's patch comes from the game's event. Matte
+  # helmets with no matte drawing are the plain element.
+  - team: Mississippi State
+    schema: footballtabledata
+    event_patches: jersey
+    # Bowls through 1980 and the SEC Championship wore no patch; the 1981
+    # Hall of Fame Bowl's is drawn. (The vocabulary has no SEC Championship,
+    # Orange Bowl or Sun Bowl patch; the 2014 Orange Bowl's is part of the
+    # 2014 White DWS100 jersey's drawing.)
+    event_patches_from: 1981
+    numbers:
+      - { number: "1" }  # program default
+      - { number: "10", player: Pee Wee Armstrong, seasons: 1936 }
+      - { number: "47", player: Bernie Ward, seasons: 1937 }
+      - { number: "33", player: Jack Nix, seasons: 1938 }
+      - { number: "29", player: Hunter Corhern, seasons: [1939, 1940] }
+      - { number: "16", player: Bill Arnold, seasons: 1941 }
+      - { number: "4", player: Charlie Yancey, seasons: 1942 }
+      - { number: "41", player: Shorty McWilliams, seasons: 1944 }
+      - { number: "41", player: Billy Howard, seasons: 1945 }
+      - { number: "41", player: Shorty McWilliams, seasons: [1946, 1948] }
+      - { number: "31", player: Jim Pittman, seasons: 1949 }
+      - { number: "21", player: Wally Beech, seasons: [1950, 1951] }
+      - { number: "12", player: Jackie Parker, seasons: 1952 }
+      - { number: "22", player: Art Davis, seasons: [1953, 1955] }
+      - { number: "12", player: Billy Stacy, seasons: [1956, 1958] }
+      - { number: "21", player: Lee Welch, seasons: [1959, 1961] }
+      - { number: "44", player: Ode Burrell, seasons: [1962, 1963] }
+      - { number: "43", player: Marcus Rhoden, seasons: [1964, 1966] }
+      - { number: "17", player: Tommy Pharr, seasons: [1967, 1969] }
+      - { number: "11", player: David Smith, seasons: 1970 }
+      - { number: "16", player: Hal Chealander, seasons: 1971 }
+      - { number: "18", player: Rockey Felker, seasons: [1972, 1974] }
+      - { number: "40", player: Walter Packer, seasons: [1975, 1976] }
+      - { number: "88", player: Mardye McDole, seasons: [1977, 1979] }
+      - { number: "13", player: John Bond, seasons: [1980, 1983] }
+      - { number: "15", player: Don Smith, seasons: [1984, 1986] }
+      - { number: "25", player: Fred Hadley, seasons: [1987, 1988] }
+      - { number: "19", player: Tony Shell, seasons: [1989, 1990] }
+      - { number: "15", player: Sleepy Robinson, seasons: 1991 }
+      - { number: "37", player: Michael Davis, seasons: 1992 }
+      - { number: "14", player: Todd Jordan, seasons: 1993 }
+      - { number: "1", player: Eric Moulds, seasons: [1994, 1995] }
+      - { number: "7", player: Matt Wyatt, seasons: [1996, 1997] }
+      - { number: "9", player: Wayne Madkin, seasons: [1998, 2001] }
+      - { number: "12", player: Jerious Norwood, seasons: [2002, 2005] }
+      - { number: "24", player: Anthony Dixon, seasons: [2006, 2009] }
+      - { number: "14", player: Chris Relf, seasons: [2010, 2011] }
+      - { number: "17", player: Tyler Russell, seasons: 2012 }
+      - { number: "15", player: Dak Prescott, seasons: [2013, 2015] }
+      - { number: "8", player: Fred Ross, seasons: 2016 }
+      - { number: "7", player: Nick Fitzgerald, seasons: [2017, 2018] }
+      - { number: "8", player: Kylin Hill, seasons: 2019 }
+      - { number: "40", player: Erroll Thompson, seasons: 2020 }
+      - { number: "2", player: Will Rogers, seasons: [2021, 2022] }
+      - { number: "14", player: Bookie Watson, seasons: 2023 }
+      - { number: "3", player: Kevin Coleman Jr., seasons: 2024 }
+      - { number: "0", player: Brenen Thompson, seasons: 2025 }
+      - { number: "1", player: Kamario Taylor, seasons: 2026 }  # through the Alabama game
+      - { number: "36", player: Chris Relf, game: 2011-01-01 }  # Gator Bowl
+      - { number: "10", player: Keytaon Thompson, game: 2017-12-30 }  # TaxSlayer Bowl
+      - { number: "10", player: Keytaon Thompson, game: 2018-09-01 }  # Stephen F. Austin
+      - { number: "3", player: KJ Costello, game: 2020-09-26 }  # LSU
+      # 2026 from the LSU game on: #1 Kelley Jones.
+      - { number: "1", player: Kelley Jones, game: 2026-10-17 }  # LSU
+      - { number: "1", player: Kelley Jones, game: 2026-10-24 }  # Oklahoma
+      - { number: "1", player: Kelley Jones, game: 2026-10-31 }  # Texas
+      - { number: "1", player: Kelley Jones, game: 2026-11-07 }  # Vanderbilt
+      - { number: "1", player: Kelley Jones, game: 2026-11-14 }  # Auburn
+      - { number: "1", player: Kelley Jones, game: 2026-11-21 }  # Tennessee Tech
+      - { number: "1", player: Kelley Jones, game: 2026-11-27 }  # Ole Miss
+    helmet:
+      1: [2019 Maroon Egg Bowl]                             # 2019 m-state egg bowl gloss maroon helmets
+      2: [2019 Maroon Matte]                                # 2019 m-state matte maroon helmets
+      3: [2018 Maroon Matte, 2019 Maroon Matte]             # 2018 m-state matte maroon helmets
+      4: [2018 Silver Statesman]                            # 2018 statesman silver helmets
+      5: [2018 Maroon]                                      # 2018 m-state gloss maroon helmets
+      6: [2016 Silver]                                      # 2016 m-state silver helmets
+      7: [2015 Maroon B]                                    # 2015 m-state gloss maroon helmets
+      8: [2015 Maroon Matte]                                # 2015 m-state matte maroon helmets
+      9: [2015 Maroon A]                                    # 2015 m-state early gloss maroon helmets
+      10: [2014 Maroon Egg Bowl]                            # 2014 m-state egg bowl gloss maroon helmets
+      11: [2013 Gold Egg Bowl]                              # 2013 m-state egg bowl chrome gold helmets
+      12: [2012 Maroon Egg Bowl]                            # 2012 m-state egg bowl matte maroon helmets
+      13: [2011 Maroon Egg Bowl]                            # 2011 m-state egg bowl gloss maroon helmets
+      14: { elements: [2011 Maroon Matte B, 2012 Maroon Matte B], held: true, by_game: { 2014-12-31: 2011 Maroon Matte B } }  # 2011 m-state  music city bowl matte maroon helmets
+      15: [2014 Maroon DWS100]                              # 2014 m-state dws 100 gloss maroon helmets
+      16: [2012 Maroon Matte A]                             # 2012 m-state matte maroon helmets
+      17: [2012 Maroon]                                     # 2012 m-state gloss maroon helmets
+      18: [2011 Maroon Matte A]                             # 2011 m-state matte maroon helmets
+      19: [2011 Maroon]                                     # 2011 m-state gloss maroon helmets
+      20: [2009 Maroon]                                     # 2009 m-state gloss maroon helmets
+      21: [2013 Maroon Bulldog]                             # 2013 bulldog matte maroon helmets
+      22: [2012 White Bulldog]                              # 2012 bulldog matte white helmets
+      23: [2008 White BCA]                                  # 2008 m-state bca white helmets
+      24: [2004 White]                                      # 2004 m-state white helmets
+      25: [2003 White Egg Bowl]                             # 2003 number white helmets
+      26: { elements: [2000 White], held: true }            # 2000 interlocking white helmets
+      27: [1998 Maroon]                                     # 1996 interlocking gloss maroon helmets
+      28: [1989 Maroon]                                     # 1989 gloss maroon helmets
+      29: [1986 Maroon]                                     # 1986 gloss maroon helmets
+      30: [1979 Maroon]                                     # 1979 gloss maroon helmets
+      31: [1973 Maroon]                                     # 1973 gloss maroon helmets
+      32: [1963 Maroon]                                     # 1963 bulldog gloss maroon helmets
+      33: [1939 Maroon]                                     # 1941 maroon helmets
+      34: [1936 White]                                      # 1937 white helmets
+      35: [2015 White]                                      # 2015 m-state matte white helmets
+      36: [2020 White Flying M]                             # 2020 flying m matte white helmets
+      37: [2020 Black]                                      # 2020 m-state matte black helmets
+      38: [2020 White]                                      # 2020 m-state matte white helmets
+      39: [2021 White]                                      # 2021 m-state matte white helmets
+      40: [2021 Maroon M over S]                            # 2021 m over s gloss maroon helmets
+      41: [2022 White MS]                                   # 2022 MS white helmets
+      42: [2022 White Script]                               # 2022 state script white helmets
+      43: [2022 Maroon Script]                              # 2022 state script maroon helmets
+      44: [2022 White]                                      # 2022 m-state white helmets
+      45: [2022 Maroon Leach]                               # 2023 m-state maroon leach pirate flag helmets
+      46: { elements: [1996 Maroon], held: true }           # 2023 maroon interlocking msu helmets
+      47: [2024 White Whiteout]                             # 2024 white whiteout state script helmets
+      48: [2025 Black]                                      # 2025 state script black helmets
+      49: [2025 Black Interlocking]                         # 2025 interlocking msu black helmets
+    jersey:
+      1: [2019 Maroon Egg Bowl]                             # 2019 egg bowl maroon jerseys
+      2: [2019 Black]                                       # 2019 black jerseys
+      3: [2016 White]                                       # 2016 white jerseys
+      4: [2017 Maroon]                                      # 2017 maroon jerseys
+      5: [2018 White]                                       # 2018 white jerseys (2019 outback bowl)
+      6: [2018 Gray Statesman]                              # 2018 statesman gray jerseys
+      7: [2017 Maroon]                                      # 2017 maroon jerseys (2017 taxslayer bowl)
+      8: [2015 Maroon]                                      # 2015 maroon jerseys
+      9: [2015 Maroon]                                      # 2015 maroon jerseys (2015 belk bowl)
+      10: [2015 Maroon]                                     # 2015 maroon jerseys (2016 st. petersburg bowl)
+      11: [2015 White]                                      # 2015 white jerseys
+      12: [2014 White DWS100]                               # 2014 orange bowl white jerseys
+      13: [2017 Maroon Veterans]                            # 2017 veterans day maroon jerseys
+      14: [2015 Black, 2016 Black]                          # 2015 black jerseys
+      15: [2016 Black]                                      # 2016 black jerseys
+      16: [2016 White Patriots]                             # 2016 patriots white jerseys
+      17: [2014 Maroon DWS100]                              # 2014 dws 100 maroon jerseys
+      18: [2012 Maroon]                                     # 2012 maroon jerseys (2013 liberty bowl)
+      19: [2012 White Snow Bowl]                            # 2012 snow bowl white jerseys (2013 gator bowl)
+      20: [2012 White Snow Bowl]                            # 2012 snow bowl white jerseys
+      21: [2012 White]                                      # 2012 white jerseys
+      22: [2012 Maroon]                                     # 2012 maroon jerseys
+      23: [2014 White Egg Bowl]                             # 2014 egg bowl white jerseys
+      24: [2013 Maroon Egg Bowl]                            # 2013 egg bowl maroon jerseys
+      25: [2012 White Egg Bowl]                             # 2012 egg bowl white jerseys
+      26: [2011 Maroon Egg Bowl]                            # 2011 egg bowl maroon jerseys
+      27: [2009 White]                                      # 2009 white jerseys (2011 gator bowl)
+      28: [2009 White]                                      # 2009 white jerseys (2011 music city bowl)
+      29: [2009 Black]                                      # 2009 black jerseys
+      30: [2009 White]                                      # 2009 white jerseys
+      31: [2009 Maroon]                                     # 2009 maroon jerseys
+      32: [2004 Maroon]                                     # 2004 maroon jerseys (2007 liberty bowl)
+      33: [2004 White]                                      # 2004 white jerseys
+      34: [2004 Maroon]                                     # 2004 maroon jerseys
+      35: [1996 White]                                      # 1996 white jerseys (2000 independence bowl)
+      36: [1996 Maroon]                                     # 1996 maroon jerseys (1999 peach bowl)
+      37: [1996 White]                                      # 1996 white jerseys (1999 cotton bowl)
+      38: [1996 White]                                      # 1996 white jerseys
+      39: [1996 Maroon]                                     # 1996 maroon jerseys
+      40: [1995 White]                                      # 1995 white jerseys
+      41: [1995 Maroon]                                     # 1995 maroon jerseys
+      42: [1991 White]                                      # 1991 white jerseys (1993/1995 peach bowl)
+      43: [1991 Maroon]                                     # 1991 maroon jerseys (1991 liberty bowl)
+      44: [1991 White]                                      # 1991 white jerseys
+      45: [1991 Maroon]                                     # 1991 maroon jerseys
+      46: [1989 White]                                      # 1990 white jerseys
+      47: [1989 Maroon]                                     # 1990 maroon jerseys
+      48: [1989 White]                                      # 1989 white jerseys
+      49: [1989 Maroon]                                     # 1989 maroon jerseys
+      50: [1986 White]                                      # 1986 white jerseys
+      51: [1986 Maroon]                                     # 1986 maroon jerseys
+      52: [1984 White]                                      # 1984 white jerseys
+      53: [1984 Maroon]                                     # 1984 maroon jerseys
+      54: [1973 White]                                      # 1983 white jerseys
+      55: [1973 Maroon]                                     # 1983 maroon jerseys
+      56: [1973 White]                                      # 1982 white jerseys
+      57: [1973 Maroon]                                     # 1982 maroon jerseys
+      58: [1973 White]                                      # 1981 white jerseys
+      59: [1973 Maroon]                                     # 1981 maroon jerseys
+      60: [1973 Maroon]                                     # 1981 maroon jerseys (1981 hall of fame bowl)
+      61: [1973 White]                                      # 1980 white jerseys
+      62: [1973 Maroon]                                     # 1980 maroon jerseys
+      63: [1973 Maroon]                                     # 1974 maroon jerseys
+      64: [1963 Maroon]                                     # 1963 maroon jerseys
+      65: [1939 Maroon]                                     # 1941 maroon jerseys
+      66: [1935 Maroon]                                     # 1937 maroon jerseys
+      67: [2019 White]                                      # 2018 white jerseys (2019 music city bowl)
+      68: [2020 Maroon Flying M]                            # 2020 flying m maroon jerseys
+      69: [2020 Black]                                      # 2020 black jerseys
+      70: [2019 Maroon]                                     # 2018 maroon jerseys (2020 armed forces bowl)
+      71: [2018 Maroon, 2019 Maroon]                        # 2018 maroon jerseys
+      72: [2018 White, 2019 White]                          # 2018 white jerseys
+      73: [2021 Gray]                                       # 2021 concrete gray jerseys
+      74: [2019 Maroon]                                     # 2018 maroon jerseys (2021 liberty bowl)
+      75: [2022 Maroon Dowsing Bell]                        # 2022 dowsing bell maroon jerseys
+      76: [2019 Maroon]                                     # 2018 maroon jerseys (2023 reliaquest bowl)
+      77: [2023 Maroon, 2025 Maroon]                        # 2023 maroon jerseys
+      78: [2023 White, 2025 White]                          # 2023 white jerseys
+      79: [2023 Maroon Interlocking]                        # 2023 maroon interlocking msu jerseys
+      80: [2024 White Whiteout]                             # 2024 white whiteout jerseys
+      81: [2025 Black]                                      # 2025 black jerseys
+      82: [2025 Black]                                      # 2025 black jerseys (2026 dukes mayo bowl)
+    pants:
+      0: [2018 White]                                       # 2018 white pants
+      1: [2019 Maroon Egg Bowl]                             # 2019 egg bowl maroon pants
+      2: [2019 Black]                                       # 2019 black pants
+      3: [2018 Gray, 2021 Gray]                             # 2018 gray pants
+      4: [2018 Maroon]                                      # 2018 maroon pants
+      5: [2018 Gray Statesman]                              # 2018 statesman gray pants
+      6: [2015 Gray]                                        # 2015 gray pants
+      7: [2016 White]                                       # 2016 white pants
+      8: [2016 Maroon]                                      # 2016 maroon pants
+      9: [2016 Maroon Patriots]                             # 2016 patriots maroon pants
+      10: [2016 Black]                                      # 2016 black pants
+      11: [2017 Maroon Veterans]                            # 2017 veterans day maroon pants
+      12: [2015 Black, 2016 Black]                          # 2015 black pants
+      13: [2015 Maroon]                                     # 2015 maroon pants
+      14: [2015 White]                                      # 2015 white pants
+      15: [2014 White]                                      # 2014 white pants
+      16: [1984 White, 2012 White]                          # solid white pants
+      17: [1935 Maroon, 1984 Maroon, 2009 Maroon]           # solid maroon pants
+      18: [2012 Maroon]                                     # 2012 maroon pants
+      19: [2012 White, 2014 White]                          # 2012 white pants
+      20: [2012 White Snow Bowl]                            # 2012 snow bowl white pants
+      21: [2012 Gray]                                       # 2012 gray pants
+      22: [2013 Maroon Egg Bowl]                            # 2013 egg bowl maroon pants
+      23: [2010 Black]                                      # 2010 black pants
+      24: [2009 Maroon]                                     # 2009 maroon pants
+      25: [2009 White]                                      # 2009 white pants
+      26: [2006 Maroon]                                     # 2006 maroon pants
+      27: [2004 White]                                      # 2004 white pants
+      28: [1997 Maroon]                                     # 1997 maroon pants
+      29: [1997 White, 2023 White Interlocking]             # 1997 white pants
+      30: [1992 Maroon, 1993 Maroon, 1995 Maroon]           # 1992 maroon pants
+      31: [1991 White, 1993 White, 1995 White, 1996 White]  # 1991 white pants
+      32: [1987 White]                                      # 1989 white pants
+      33: [1986 Silver]                                     # 1986 silver pants
+      34: [1953 White, 1987 White]                          # 1980 white pants
+      35: [1939 Maroon]                                     # 1941 maroon pants
+      36: [2020 White Flying M]                             # 2020 flying m white pants
+      37: [2020 Black]                                      # 2020 black pants
+      38: [2021 Gray]                                       # 2021 concrete gray pants
+      39: [2023 Maroon]                                     # 2023 maroon pants
+      40: [2023 White]                                      # 2023 white pants
+      41: [2024 White Whiteout]                             # 2024 whiteout white pants
+      42: [2024 Gray]                                       # 2024 gray pants
+      43: [2025 White]                                      # 2025 white pants
+      44: [2025 Maroon]                                     # 2025 maroon pants
+      45: [2025 Black]                                      # 2025 black pants

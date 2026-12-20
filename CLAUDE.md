@@ -45,8 +45,8 @@ sports without structural change.
    Mississippi State's from 1936, are done the same way from
    CollegeFootballData (`scripts/database/cfb_games.py`,
    `configs/imports/cfb_football.yaml`), Mississippi State's checked
-   against Wikipedia's season pages (`cfb_wikipedia.py`), and Southern Miss's uniforms
-   through `hs_uniforms.py --config
+   against Wikipedia's season pages (`cfb_wikipedia.py`), and Southern Miss's
+   and Mississippi State's uniforms through `hs_uniforms.py --config
    configs/imports/cfb_uniforms.yaml`, with held rows, number rules
    (game, combination, jersey, seasons, program; each may name a player) and
    bowl and season patches. Then the other programs. Their
@@ -295,6 +295,7 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   what they wore in each game: the dump's
                                                   uniform rows as combinations of elements;
                                                   --config cfb_uniforms.yaml for Southern Miss
+                                                  and Mississippi State
 ```
 
 **Fetched data stays out of git.** AHSFHS and Wikipedia pages and API
