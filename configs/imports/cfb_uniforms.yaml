@@ -19,7 +19,7 @@
 # ([first, last]); with `drawn: true`, only on games whose element in that
 # slot has a file drawn with it. `event_patches: jersey` gives a game whose
 # event is a patch's label in modifiers_football.yaml (a bowl) that patch on
-# its jersey.
+# its jersey; with `event_patches_from`, only from that season on.
 #
 # Reviewed row by row in December 2026 (the Southern Miss uniform review
 # form); the comment on each line is the legacy row's own name. Jersey row 0
@@ -175,6 +175,11 @@ programs:
   - team: Mississippi State
     schema: footballtabledata
     event_patches: jersey
+    # Bowls through 1980 and the SEC Championship wore no patch; the 1981
+    # Hall of Fame Bowl's is drawn. (The vocabulary has no SEC Championship,
+    # Orange Bowl or Sun Bowl patch; the 2014 Orange Bowl's is part of the
+    # 2014 White DWS100 jersey's drawing.)
+    event_patches_from: 1981
     numbers:
       - { number: "1" }  # program default
       - { number: "10", player: Pee Wee Armstrong, seasons: 1936 }

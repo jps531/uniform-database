@@ -478,8 +478,11 @@ rows, mapped to the drawn elements, with:
   back in any later game.
 - **Bowls.** A bowl jersey's old row is its base jersey, and the patch
   comes from the game's event, as for Southern Miss. The 2014 Orange
-  Bowl's jersey is `2014 White DWS100`. Six bowl games get no patch: the
-  vocabulary has no Orange Bowl, Sun Bowl or SEC Championship patch.
+  Bowl's jersey is `2014 White DWS100`, whose drawing carries the Orange
+  Bowl patch. Bowls through 1980 and the SEC Championship wore none, so
+  with `event_patches_from: 1981` the 1963 Liberty Bowl gets no patch, and
+  neither do the Orange Bowls, Sun Bowls or SEC Championship (the
+  vocabulary has no such patch).
 - **Numbers and players** from the numbers-and-players review: #1 by
   default, a season rule for every season from 1936 to 2026 (1945 is #41
   Billy Howard, between Shorty McWilliams's 1944 and 1946-1948), and
@@ -489,7 +492,7 @@ rows, mapped to the drawn elements, with:
   (Kamario Taylor before).
 
 Loaded into a scratch database: 566 appearances, 161 combinations (from
-242 old ones), 22 bowl patches and 73 number rules, every appearance
+242 old ones), 21 bowl patches and 73 number rules, every appearance
 numbered with its player (31 players); a second run changed nothing.
 
 ## Fetched data
