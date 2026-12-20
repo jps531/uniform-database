@@ -278,7 +278,7 @@ def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, droppe
 def build(root: Path, dump: Path, cache: Path) -> dict:
     """Everything the load writes, as hs_games.build returns it; raises Problems if anything is unsettled."""
     cfg = load_config(root)
-    index = name_index(common.load_teams(root))
+    index = name_index(common.load_teams(root), college=True)
     decisions = Decisions(cfg["decisions"], index)
     problems, notes, out_seasons, views, dropped = [], [], [], {}, []
     zones, places = {}, {}
@@ -504,6 +504,32 @@ def wikipedia_venues(
                     g["venue"] = found
 
 
+def rehome(conn, root: Path, cfg: dict) -> int:
+    """Move a college game's opponent appearance from a Mississippi high school to the college team of that name.
+
+    Before college schedules preferred a college team's alias, "Louisville"
+    in a Mississippi State game was recorded as the high school Louisville;
+    each such appearance moves to the Louisville Cardinals, so the load
+    finds the game. Returns how many moved.
+    """
+    teams = common.load_teams(root)
+    index = name_index(teams, college=True)
+    pairs = [(name, index[name]) for name, entry in teams.items() if entry["mshs"] and index[name] != name]
+    tracked = [p["team"] for p in cfg["programs"]]
+    moved = 0
+    with conn.cursor() as cur:
+        for school, college in pairs:
+            cur.execute(
+                "UPDATE appearances a SET team_id = (SELECT id FROM teams WHERE name = %s) "
+                "FROM teams t WHERE t.id = a.team_id AND t.name = %s AND (SELECT id FROM teams WHERE name = %s) IS NOT NULL "
+                "AND EXISTS (SELECT 1 FROM appearances x JOIN teams xt ON xt.id = x.team_id "
+                "WHERE x.game_id = a.game_id AND xt.name = ANY(%s))",
+                (college, school, college, tracked),
+            )
+            moved += cur.rowcount
+    return moved
+
+
 def report(result: dict, log=print) -> None:
     """Print what an import would write, and the notes."""
     hs_games.report(result, log)
@@ -545,7 +571,8 @@ def main(argv=None, connector=connect) -> int:
         return 0
     with connector(database_url(args)) as conn:
         try:
-            counts = hs_games.load(conn, root, result, cfg["sport"])
+            counts = {"appearances moved off a high school": rehome(conn, root, cfg)}
+            counts |= hs_games.load(conn, root, result, cfg["sport"])
         except Problems as e:
             conn.rollback()
             print(f"{len(e.lines)} problem(s) in the database; nothing written:")

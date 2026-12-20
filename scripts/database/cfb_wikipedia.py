@@ -76,7 +76,7 @@ def venue_differs(venue: str | None, w: dict, names: dict) -> bool:
 def compare(root: Path, dump: Path, cache: Path) -> dict:
     """Every difference, by kind: {"seasons", "games", "coaches", "missing_pages", "unknown", "vacated"}."""
     cfg = cfb_games.load_config(root)
-    index = name_index(common.load_teams(root))
+    index = name_index(common.load_teams(root), college=True)
     built = cfb_games.build(root, dump, root / cfbd.CACHE)
     out = {"games": [], "coaches": [], "missing_pages": [], "unknown": [], "seasons": 0}
     for program in cfg["programs"]:
@@ -233,7 +233,7 @@ def main(argv=None) -> int:
                 years.setdefault(s["team"], []).append(s["year"])
             cfg = cfb_games.load_config(root)
             n = fetch(cfg, cache, years)
-            index = name_index(common.load_teams(root))
+            index = name_index(common.load_teams(root), college=True)
             pages = [v["season_page"] for v in vacated(cache, built["games"], index, cfg) if v["confirmed"] is None]
             n += wikipedia.fetch(cache, pages)
             print(f"Fetched {n} page(s); the rest were already cached in {wikipedia.CACHE.as_posix()}/.")

@@ -72,13 +72,20 @@ EVENT = "MHSAA Playoffs"
 # ------------------------------------------------------------------ names
 
 
-def name_index(teams: dict) -> dict:
-    """{name or alias: teams.yaml name}; a team's own name wins over another's alias."""
+def name_index(teams: dict, college: bool = False) -> dict:
+    """{name or alias: teams.yaml name}; a team's own name wins over another's alias.
+
+    With `college`, for college schedules, a Mississippi high school's name
+    loses to a college team's alias of it: "Louisville" is the Louisville
+    Cardinals, not the high school.
+    """
     index = {}
     for name, entry in teams.items():
         for alias in [*entry["aliases"], *(f["name"] for f in entry.get("former_names", []))]:
             index.setdefault(alias, name)
-    index.update({name: name for name in teams})
+    for name, entry in teams.items():
+        if not (college and entry.get("mshs") and name in index and not teams[index[name]].get("mshs")):
+            index[name] = name
     return index
 
 

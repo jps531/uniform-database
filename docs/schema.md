@@ -382,6 +382,13 @@ counted the title game, and every Mississippi State record agrees once
 Alabama's 1993 forfeit is entered (a `games` entry with `forfeit`,
 `official` and `ruling`), except 2018, whose wins were later vacated.
 
+A college schedule names opponents as college teams first: where a
+Mississippi high school and a college team share a name ("Louisville"),
+the college import takes the college team's alias over the high school's
+own name. Nine Mississippi State and Southern Miss games were first written
+against the high school Louisville; the load now moves each such
+appearance to the Louisville Cardinals before it writes the games.
+
 **Mississippi State against Wikipedia** (`cfb_wikipedia.py`). Every
 imported season, 1936 to 2026, is compared with its Wikipedia season page
 (cached in `cache/wikipedia/`, fetched once each): dates, scores, results,
