@@ -1,0 +1,292 @@
+"""Wikipedia's college football season pages: fetched once each into `cache/`, and read.
+
+A season page's schedule is a run of `{{CFB schedule entry}}` templates,
+one per game: its date, result, side, opponent, site and score. Its
+infobox names the head coach. The list of games the NCAA ordered vacated
+is a table of team seasons.
+
+Pages are fetched as raw wikitext (`index.php?action=raw`), at least
+INTERVAL seconds apart, and never twice: a page that doesn't exist is
+recorded as a `.missing` file beside the others. A redirect is followed.
+The cache is gitignored; nothing fetched is committed.
+"""
+
+from __future__ import annotations
+
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+CACHE = Path("cache") / "wikipedia"
+URL = "https://en.wikipedia.org/w/index.php?title={title}&action=raw"
+AGENT = "uniform-database-import/0.1 (one-off season research)"
+INTERVAL = 15
+BACKOFF = 120
+TRIES = 5
+INFOBOXES = ("Infobox college sports team season", "Infobox NCAA team season", "Infobox NCAA football school season")
+VACATED = "List of vacated games in NCAA Division I FBS football"
+MONTHS = {
+    m: i + 1
+    for i, m in enumerate(
+        ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October")
+        + ("November", "December")
+    )
+}
+
+
+def page_path(cache: Path, title: str) -> Path:
+    """Where a page's wikitext is cached: its title, spaces to underscores, slashes dropped."""
+    return cache / (title.replace(" ", "_").replace("/", "") + ".wiki")
+
+
+def missing_path(cache: Path, title: str) -> Path:
+    """The marker that a page doesn't exist, so it isn't asked for again."""
+    return page_path(cache, title).with_suffix(".missing")
+
+
+class RateLimited(Exception):
+    """Wikipedia answered 429: wait `wait` seconds and ask again."""
+
+    def __init__(self, wait: int):
+        """Hold how long to wait."""
+        super().__init__(f"rate limited; retry in {wait}s")
+        self.wait = wait
+
+
+def download(title: str) -> str | None:
+    """A page's raw wikitext, or None if Wikipedia has no such page; raises RateLimited on a 429."""
+    request = urllib.request.Request(URL.format(title=urllib.parse.quote(title.replace(" ", "_"))))
+    request.add_header("User-Agent", AGENT)
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        if e.code == 429:
+            after = (e.headers or {}).get("Retry-After", "")
+            raise RateLimited(int(after) if after.isdigit() else BACKOFF) from e
+        raise
+
+
+def patiently(get, title: str, sleep, log):
+    """`get(title)`, waiting out up to TRIES rate limits; the last one is raised."""
+    for attempt in range(TRIES):
+        try:
+            return get(title)
+        except RateLimited as e:
+            if attempt == TRIES - 1:
+                raise
+            log(f"  rate limited; waiting {e.wait}s")
+            sleep(e.wait)
+
+
+PACE = {"asked": False}
+
+
+def fetch(cache: Path, titles: list, get=download, sleep=time.sleep, log=print) -> int:
+    """Fetch every page of `titles` not already cached, following redirects; returns how many were fetched.
+
+    Every request after the first in this process waits INTERVAL seconds,
+    across calls (PACE), so fetching one title at a time keeps the pace.
+    """
+    cache.mkdir(parents=True, exist_ok=True)
+    fetched = 0
+    for title in titles:
+        for _ in range(3):
+            if page_path(cache, title).is_file() or missing_path(cache, title).is_file():
+                break
+            if PACE["asked"]:
+                sleep(INTERVAL)
+            PACE["asked"] = True
+            text = patiently(get, title, sleep, log)
+            fetched += 1
+            if text is None:
+                missing_path(cache, title).write_text("")
+                log(f"  no page: {title}")
+                break
+            page_path(cache, title).write_text(text)
+            target = redirect(text)
+            if target is None:
+                break
+            title = target
+    return fetched
+
+
+def redirect(text: str) -> str | None:
+    """The target of a `#REDIRECT [[…]]` page, or None for a real page."""
+    m = re.match(r"\s*#REDIRECT\s*\[\[([^\]|#]+)", text, re.IGNORECASE)
+    return m.group(1).strip() if m else None
+
+
+def read(cache: Path, title: str) -> str | None:
+    """A cached page's wikitext, with redirects followed; None if it doesn't exist or isn't fetched."""
+    for _ in range(3):
+        path = page_path(cache, title)
+        if not path.is_file():
+            return None
+        text = path.read_text()
+        target = redirect(text)
+        if target is None:
+            return text
+        title = target
+    return None
+
+
+def templates(text: str, name: str) -> list:
+    """Every `{{name …}}` template in `text` (name matched without case), as a dict of its named parameters."""
+    out = []
+    pattern = re.compile(r"\{\{\s*" + re.escape(name) + r"\s*\|", re.IGNORECASE)
+    for m in pattern.finditer(text):
+        depth, i = 0, m.start()
+        while i < len(text):
+            if text.startswith("{{", i) or text.startswith("[[", i):
+                depth += 1
+                i += 2
+            elif text.startswith("}}", i) or text.startswith("]]", i):
+                depth -= 1
+                i += 2
+                if depth == 0:
+                    break
+            else:
+                i += 1
+        out.append(parameters(text[m.end() : i - 2]))
+    return out
+
+
+def parameters(body: str) -> dict:
+    """A template body's named parameters, split on the `|` that aren't inside links, templates or tags."""
+    parts, depth, start, i = [], 0, 0, 0
+    while i < len(body):
+        if body.startswith(("{{", "[["), i):
+            depth += 1
+            i += 2
+        elif body.startswith(("}}", "]]"), i):
+            depth -= 1
+            i += 2
+        else:
+            if body[i] == "|" and depth == 0:
+                parts.append(body[start:i])
+                start = i + 1
+            i += 1
+    parts.append(body[start:])
+    out = {}
+    for part in parts:
+        if "=" in part:
+            key, value = part.split("=", 1)
+            out[key.strip().lower()] = value.strip()
+    return out
+
+
+def plain(value: str) -> str:
+    """Wikitext as plain text: references, comments and tags dropped, links and `cfb link`s as their text."""
+    value = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->", "", value, flags=re.DOTALL)
+    value = re.sub(r"\{\{\s*cfb link\s*\|[^{}]*?title\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
+    value = re.sub(r"\{\{\s*cfb link\s*\|[^{}]*?team\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
+    value = re.sub(r"\{\{\s*(?:tooltip|abbr|nowrap)\s*\|([^|{}]*)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
+    value = re.sub(r"\{\{[^{}]*\}\}", "", value)
+    value = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", value)
+    value = re.sub(r"<[^>]+>", "", value)
+    return re.sub(r"\s+", " ", value).replace("&nbsp;", " ").strip()
+
+
+def link(value: str) -> str | None:
+    """The first wiki link's target: `[[Davis Wade Stadium|Scott Field]]` is `Davis Wade Stadium`."""
+    m = re.search(r"\[\[([^\]|#]+)", value)
+    return m.group(1).strip() if m else None
+
+
+def game_date(text: str, year: int) -> date | None:
+    """`September 26` in a season that began in `year`; a January or February date is in the next year."""
+    m = re.search(r"(" + "|".join(MONTHS) + r")\s+(\d{1,2})", plain(text))
+    if not m:
+        return None
+    month = MONTHS[m.group(1)]
+    return date(year + 1 if month <= 2 else year, month, int(m.group(2)))
+
+
+def score(text: str) -> tuple:
+    """(our points, theirs, the rest of the cell): `25–36 (Alabama forfeit)` is (25, 36, "(Alabama forfeit)")."""
+    text = plain(text)
+    m = re.search(r"(\d+)\s*[–—-]\s*(\d+)", text)
+    if not m:
+        return None, None, text
+    return int(m.group(1)), int(m.group(2)), (text[: m.start()] + text[m.end() :]).strip()
+
+
+def schedule(text: str, year: int) -> list:
+    """A season page's games, in page order, as dicts of what the schedule entry says.
+
+    A stadium linked once on the page keeps its link where the page names
+    it again unlinked (`Scott Field` after `[[Davis Wade Stadium|Scott Field]]`).
+    """
+    out, links = [], {}
+    for e in templates(text, "CFB schedule entry"):
+        ours, theirs, rest = score(e.get("score", ""))
+        side = "neutral" if e.get("neutral") else "away" if e.get("away") else "home"
+        stadium, target = plain(e.get("site_stadium", "")) or None, link(e.get("site_stadium", ""))
+        if target:
+            links.setdefault(stadium, target)
+        out.append(
+            {
+                "date": game_date(e.get("date", ""), year),
+                "result": (e.get("w/l") or "").strip().lower() or None,
+                "side": side,
+                "opponent": plain(e.get("opponent", "")),
+                "stadium": stadium,
+                "stadium_link": target,
+                "city": plain(e.get("site_cityst", "")) or None,
+                "points_for": ours,
+                "points_against": theirs,
+                "score_note": rest or None,
+                "game": plain(e.get("gamename", "")) or None,
+                "nonconference": bool(e.get("nonconf")),
+            }
+        )
+    for g in out:
+        g["stadium_link"] = g["stadium_link"] or links.get(g["stadium"])
+    return out
+
+
+def head_coach(text: str) -> str | None:
+    """The season infobox's head coach, as plain text."""
+    boxes = [b for name in INFOBOXES for b in templates(text, name)]
+    for box in boxes:
+        if box.get("head_coach"):
+            return plain(box["head_coach"]) or None
+    return None
+
+
+def vacated(text: str) -> list:
+    """The vacated-games list's rows: {school, coach, year, season_page, actual, adjusted, games}."""
+    table = text[text.find("==Vacated games==") :]
+    table = table[: table.find("|}")]
+    rows, school, coach = [], None, None
+    for raw in table.split("\n|-")[1:]:
+        cells = [c.strip() for c in re.split(r"\|\|", raw.strip().lstrip("|").strip())]
+        cells = [re.sub(r"^rowspan=\d+\|", "", c) for c in cells if c]
+        if not cells or cells[0].startswith("!"):
+            continue
+        if len(cells) == 6:
+            school, coach = plain(cells[0]), plain(cells[1])
+            cells = cells[2:]
+        elif len(cells) == 5:
+            coach = plain(cells[0])
+            cells = cells[1:]
+        season, actual, adjusted, games = cells
+        rows.append(
+            {
+                "school": school,
+                "coach": coach,
+                "year": int(plain(season)),
+                "season_page": link(season),
+                "actual": plain(actual),
+                "adjusted": plain(adjusted),
+                "games": plain(games),
+            }
+        )
+    return rows

@@ -396,8 +396,8 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
     assert helpers.rows(database, "SELECT alias FROM team_aliases ORDER BY 1") == [("Bailey",), ("Mize HS",)]
 
 
-def test_a_rerun_keeps_what_each_team_wore_and_stops_on_swapped_sides(site, database, capsys):
-    """Appearances are updated in place, keeping their combinations; a game whose sides have swapped stops the load."""
+def test_a_rerun_keeps_what_each_team_wore_and_swaps_sides(site, database, capsys):
+    """Appearances are updated in place, keeping their combinations; a game whose sides have swapped is swapped back."""
     assert run(site, "load", "--apply") == 0
     worn = "SELECT count(*) FROM appearances WHERE combination_id IS NOT NULL"
     with helpers.psycopg_connect(database) as conn:
@@ -422,11 +422,15 @@ def test_a_rerun_keeps_what_each_team_wore_and_stops_on_swapped_sides(site, data
             "INSERT INTO appearances (game_id, team_id, side, score) VALUES (%s, %s, 'home', %s), (%s, %s, 'away', %s)",
             (game, team, score, game, other[0], other[1]),
         )
+        conn.execute(
+            "UPDATE appearances SET combination_id = %s WHERE game_id = %s AND team_id = %s", (combo, game, team)
+        )
     capsys.readouterr()
-    assert run(site, "load", "--apply") == 1
-    out = capsys.readouterr().out
-    assert "1 problem(s) in the database; nothing written:" in out
-    assert "the database has the home and away teams the other way round" in out
+    assert run(site, "load", "--apply") == 0
+    assert "sides swapped: 1" in capsys.readouterr().out
+    assert helpers.rows(
+        database, f"SELECT side::text, combination_id FROM appearances WHERE game_id = {game} AND team_id = {team}"
+    ) == [("away", combo)]
 
 
 # ------------------------------------------------------------------ rulings
@@ -517,4 +521,47 @@ def test_rulings_are_loaded(site, database, capsys):
         (date(2019, 10, 2), "Taylorsville", False, True, None, None),
         (date(2019, 10, 9), "Mize", True, False, "MHSAA: Taylorsville vacated its 2019 wins.", None),
         (date(2019, 10, 9), "Taylorsville", True, False, "MHSAA: Taylorsville vacated its 2019 wins.", "vacated"),
+    ]
+
+
+def test_side_and_date_corrections(site):
+    """`side` makes a team home or away (swapping sides and scores) or the site neutral; `moved_to` sets the date."""
+    with_rulings(
+        site,
+        [
+            {
+                "team": "Raleigh",
+                "date": date(2019, 9, 6),
+                "opponent": "Mize",
+                "side": "home",
+                "moved_to": date(2019, 9, 7),
+            },
+            {"team": "Taylorsville", "date": date(2019, 10, 9), "opponent": "Mize", "side": "neutral"},
+            {"team": "Raleigh", "date": date(2019, 8, 29), "opponent": "Taylorsville", "side": "home"},
+        ],
+    )
+    games = by_date(hs_games.build(site["root"], site["dump"], site["cache"]))
+    mize = games[date(2019, 9, 7)]
+    assert (mize["home"], mize["home_score"], mize["away"], mize["away_score"], mize["neutral"]) == (
+        "Raleigh", 21, "Mize", 10, False,
+    )  # fmt: skip
+    assert (games[date(2019, 10, 9)]["home"], games[date(2019, 10, 9)]["neutral"]) == ("Taylorsville", True)
+    assert games[date(2019, 8, 29)]["home"] == "Raleigh"
+    with_rulings(site, [{"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "side": "road"}])
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(site["root"], site["dump"], site["cache"])
+    assert "Game entry for Raleigh 2019-09-06: side 'road' is not home, away or neutral." in e.value.lines
+
+
+def test_a_moved_game_is_found_at_its_old_date(site, database, capsys):
+    """A game loaded at one date and then given `moved_to` is updated in place, not loaded again."""
+    assert run(site, "load", "--apply") == 0
+    with_rulings(
+        site, [{"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "moved_to": date(2019, 9, 7)}]
+    )
+    capsys.readouterr()
+    assert run(site, "load", "--apply") == 0
+    assert "games inserted: 0" in capsys.readouterr().out
+    assert helpers.rows(database, "SELECT played_on FROM games WHERE played_on IN ('2019-09-06', '2019-09-07')") == [
+        (date(2019, 9, 7),)
     ]

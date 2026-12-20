@@ -31,9 +31,18 @@ DATABASE: the event. Its `location` is `home`, `road`, `neutral`, or a key the c
 `events` names (`hawaiiBowl` is the Hawaii Bowl). A CFBD postseason game with
 no event, or a legacy key the config doesn't name, stops the import. The
 config's `games` entries add what neither source has (a venue, a score, an
-event), and can set `conference_game` outright; its `venues` give details
-that win over CFBD's. A game CFBD lists but hasn't
-completed is left out, with a note.
+event), and can set `conference_game` outright, correct a side (`side`), a
+date (`moved_to`) or a score, and record a ruling (`forfeit`, `played`,
+`official`, `ruling`); its `venues` give details that win over CFBD's. A
+game CFBD lists but hasn't completed is left out, with a note.
+
+WIKIPEDIA. A program with `wikipedia` season-page titles takes, for each
+game with no venue after all of that, the stadium its cached season page
+names: the venue of that name (dashes aside), or the one
+`wikipedia_venues` maps it to; one it can't place stops the import.
+cfb_wikipedia.py fetches the pages and compares the rest. COACHES. A
+season's head coach is the legacy database's, spelled as `coach_names`
+corrects it, or the config's `coaches` where it has one.
 
 CONFERENCE GAMES. A game counts in the conference record only if CFBD
 calls it a conference game, both teams were in the same conference that
@@ -52,6 +61,7 @@ fetched with the key in CFBD_API_KEY.
 """
 
 import argparse
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -63,6 +73,7 @@ import cfbd  # noqa: E402
 import common  # noqa: E402
 import hs_games  # noqa: E402
 import legacy_dump  # noqa: E402
+import wikipedia  # noqa: E402
 from hs_games import Decisions, apply_extras, merge, name_index, pair, resolve, result  # noqa: E402
 from pg import Problems, connect, database_url  # noqa: E402
 from publish import slug  # noqa: E402
@@ -83,7 +94,7 @@ def load_config(root: Path) -> dict:
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or cfbd."])
     for key in ("decisions", "games"):
         cfg[key] = cfg.get(key) or []
-    for key in ("events", "venues"):
+    for key in ("events", "venues", "coaches", "coach_names", "wikipedia_venues"):
         cfg[key] = cfg.get(key) or {}
     for name, details in cfg["venues"].items():
         if not set(details or {}) <= hs_games.VENUE_KEYS:
@@ -276,6 +287,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
         places = cfbd.venue_table(cfbd.read(cfbd.venues_path(cache)))
     else:
         problems.append("No CFBD venues: run `cfb_games.py fetch` first.")
+    coaches = {(t, y): c for t, years in cfg["coaches"].items() for y, c in (years or {}).items()}
     for program in cfg["programs"]:
         team, schema = program["team"], program["schema"]
         name = program.get("cfbd", team)
@@ -298,10 +310,12 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
             for v in season_views:
                 v["season"] = (team, year)
                 views.setdefault((v["date"], frozenset((team, v["opponent"]))), []).append(v)
-            out_seasons.append({"team": team, "year": year, "coach": s["head_coach"], "legacy": s})
+            coach = coaches.pop((team, year), None) or cfg["coach_names"].get(s["head_coach"], s["head_coach"])
+            out_seasons.append({"team": team, "year": year, "coach": coach, "legacy": s})
     games = merge(views, problems)
     known = {name: details for name, details in places.values()}
     apply_extras(games, cfg["games"], {**known, **cfg["venues"]}, index, problems)
+    wikipedia_venues(root, cfg, games, out_seasons, set(known) | set(cfg["venues"]), index, problems)
     entries = []
     for e in cfg["games"]:
         game = games.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
@@ -329,6 +343,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
             if details["home_team"] is None:
                 problems.append(f"Venue {name}: home team is not in configs/teams.yaml.")
         venues[name] = details
+    problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
     problems += decisions.unused()
     if problems:
         raise Problems(problems)
@@ -386,6 +401,107 @@ def record_notes(team: str, season: dict, games: list) -> list:
                 f"the {what} give {derived[0]}-{derived[1]}."
             )
     return out
+
+
+# ------------------------------------------------------------------ Wikipedia
+
+
+def titles(program: dict, year: int) -> list:
+    """The page titles to try for a program's season, in order."""
+    return [t.format(year=year) for t in program.get("wikipedia") or []]
+
+
+def season_page(cache: Path, program: dict, year: int) -> tuple:
+    """(title, wikitext) of the first cached page for the season; (None, None) if none is."""
+    for title in titles(program, year):
+        text = wikipedia.read(cache, title)
+        if text is not None:
+            return title, text
+    return None, None
+
+
+def ours(game: dict, team: str) -> dict:
+    """An imported game as `team` saw it: opponent, side, scores and results."""
+    home = game["home"] == team
+    return {
+        "opponent": game["away"] if home else game["home"],
+        "side": "neutral" if game["neutral"] else ("home" if home else "away"),
+        "points_for": game["home_score"] if home else game["away_score"],
+        "points_against": game["away_score"] if home else game["home_score"],
+        "result": result(game, team),
+        "venue": game["venue"],
+    }
+
+
+def name(index: dict, opponent: str) -> str | None:
+    """A Wikipedia opponent as a teams.yaml name: a ranking (`No. 7 Alabama`) dropped, en dashes as hyphens."""
+    opponent = re.sub(r"^No\.\s*\d+\s+", "", opponent).replace("–", "-")
+    return resolve(index, opponent)
+
+
+def pair_wikipedia(games: list, wiki: list, index: dict, team: str) -> tuple:
+    """Match Wikipedia's entries to `team`'s games by opponent, the same date first, else within a week.
+
+    Returns (pairs of game and entry, entries with no game, games with no entry).
+    """
+    left, pairs, unmatched = list(games), [], []
+    for w in wiki:
+        opponent = name(index, w["opponent"])
+        same = [g for g in left if ours(g, team)["opponent"] == opponent]
+        exact = [g for g in same if g["date"] == w["date"]]
+        near = sorted(
+            (g for g in same if w["date"] and abs((g["date"] - w["date"]).days) <= 7),
+            key=lambda g: abs((g["date"] - w["date"]).days),
+        )
+        found = (exact or near or [None])[0]
+        if found is None:
+            unmatched.append(w)
+        else:
+            left.remove(found)
+            pairs.append((found, w))
+    return pairs, unmatched, left
+
+
+def same_name(a: str | None, b: str | None) -> bool:
+    """Two names alike once dashes are hyphens and case is ignored."""
+    return a is not None and b is not None and a.replace("–", "-").lower() == b.replace("–", "-").lower()
+
+
+def wikipedia_venues(
+    root: Path, cfg: dict, games: dict, seasons: list, known: set, index: dict, problems: list
+) -> None:
+    """Give a game with no venue the stadium its Wikipedia season page names, where a program has `wikipedia` titles.
+
+    The stadium is found by `wikipedia_venues` (Wikipedia's name, or its
+    link, to a venue name), else by a venue of the same name, dashes aside.
+    One it can't place is a problem.
+    """
+    cache = root / wikipedia.CACHE
+    mapping = cfg.get("wikipedia_venues") or {}
+    for program in cfg["programs"]:
+        if not program.get("wikipedia"):
+            continue
+        team = program["team"]
+        names = {**index, **{k: resolve(index, v) for k, v in (program.get("wikipedia_names") or {}).items()}}
+        for season in [s for s in seasons if s["team"] == team]:
+            _, text = season_page(cache, program, season["year"])
+            if text is None:
+                continue
+            mine = [g for g in games.values() if (team, season["year"]) in g["seasons"]]
+            pairs, _, _ = pair_wikipedia(mine, wikipedia.schedule(text, season["year"]), names, team)
+            for g, w in pairs:
+                if g["venue"] or not w["stadium"]:
+                    continue
+                keys = [k for k in (w["stadium_link"], w["stadium"]) if k]
+                found = next((mapping[k] for k in keys if k in mapping), None)
+                found = found or next((v for k in keys for v in sorted(known) if same_name(k, v)), None)
+                if found is None:
+                    problems.append(
+                        f"{g['date']} {g['away']} at {g['home']}: Wikipedia's stadium {keys[0]!r} ({w['city']}) "
+                        "is no venue; add it to `wikipedia_venues` or `venues`."
+                    )
+                else:
+                    g["venue"] = found
 
 
 def report(result: dict, log=print) -> None:
