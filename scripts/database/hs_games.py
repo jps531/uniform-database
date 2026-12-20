@@ -76,7 +76,7 @@ def name_index(teams: dict) -> dict:
     """{name or alias: teams.yaml name}; a team's own name wins over another's alias."""
     index = {}
     for name, entry in teams.items():
-        for alias in entry["aliases"]:
+        for alias in [*entry["aliases"], *(f["name"] for f in entry.get("former_names", []))]:
             index.setdefault(alias, name)
     index.update({name: name for name in teams})
     return index

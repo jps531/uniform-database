@@ -30,6 +30,7 @@ import {
   integer,
   pgEnum,
   pgTable,
+  pgView,
   primaryKey,
   smallint,
   text,
@@ -138,6 +139,29 @@ export const teamAliases = pgTable(
     alias: text().notNull(),
   },
   (t) => [primaryKey({ columns: [t.teamId, t.alias] }), index().on(t.alias)],
+);
+
+/**
+ * A name a team really had before a rename, shown for its games in those
+ * seasons: Memphis was Memphis State through 1993. Loaded from
+ * `former_names` in configs/teams.yaml; a spelling or short name is an alias
+ * instead. Either season may be open-ended, not both.
+ */
+export const teamNames = pgTable(
+  "team_names",
+  {
+    teamId: integer()
+      .notNull()
+      .references(() => teams.id, { onDelete: "cascade" }),
+    name: text().notNull(),
+    firstSeason: smallint(),
+    lastSeason: smallint(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.teamId, t.name] }),
+    check("team_name_span", sql`num_nonnulls(${t.firstSeason}, ${t.lastSeason}) > 0`),
+    check("team_name_order", sql`${t.lastSeason} IS NULL OR ${t.firstSeason} IS NULL OR ${t.firstSeason} <= ${t.lastSeason}`),
+  ],
 );
 
 /** A team in a sport: Mississippi State football. Seasons, elements and combinations belong to one. */
@@ -687,4 +711,26 @@ export const legacyRows = pgTable(
     notes: text(),
   },
   (t) => [primaryKey({ columns: [t.schema, t.table, t.legacyId] })],
+);
+
+/**
+ * The name to show for each appearance: the team's former name whose
+ * seasons cover the game's season, else its own. The game's season is the
+ * appearance's, or the other side's when the team isn't tracked (a January
+ * bowl counts in the season before).
+ */
+export const appearanceNames = pgView("appearance_names", {
+  appearanceId: integer().notNull(),
+  teamId: integer().notNull(),
+  name: text().notNull(),
+}).as(
+  sql`SELECT a.id AS appearance_id, a.team_id, COALESCE(n.name, t.name) AS name
+      FROM appearances a
+      JOIN teams t ON t.id = a.team_id
+      LEFT JOIN seasons s ON s.id = COALESCE(
+        a.season_id,
+        (SELECT o.season_id FROM appearances o WHERE o.game_id = a.game_id AND o.id <> a.id)
+      )
+      LEFT JOIN team_names n ON n.team_id = a.team_id
+        AND s.year_start BETWEEN COALESCE(n.first_season, s.year_start) AND COALESCE(n.last_season, s.year_start)`,
 );

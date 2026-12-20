@@ -108,7 +108,8 @@ Uniform Database/
 │   view_templates.yaml       composition layouts (48)
 │   slots_global.yaml         slots, viewpoints, 31 colorways
 │   slots_hailstateunis.yaml  what a combination picks from, per sport
-│   teams.yaml                every team folder name, and its old spellings
+│   teams.yaml                every team folder name, its old spellings,
+│                             and its former names over seasons
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
 ├── scripts/                  see "Commands" below
 │   pipeline/                 standardize, compose, derive_crops;

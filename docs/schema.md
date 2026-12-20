@@ -21,7 +21,7 @@ say something:
 | Tables | Loaded from |
 |---|---|
 | `sports` | the sport directories (`canvas_definitions.yaml`) |
-| `teams`, `team_aliases` | `configs/teams.yaml` |
+| `teams`, `team_aliases`, `team_names` | `configs/teams.yaml` |
 | `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
@@ -52,6 +52,17 @@ sources write to them:
   look right (`Ole Miss`, `MRA`).
 - `team_aliases`: other spellings. An alias can be another team's name, so
   it is never unique.
+- `team_names`: names a team really had before a rename, each over a span
+  of seasons (Memphis was Memphis State through 1993), from `former_names`
+  in `teams.yaml`. A game shows the name the team had that season: the
+  view `appearance_names` gives each appearance its name, the former name
+  whose seasons cover the game's season, else the team's own. The game's
+  season is the appearance's, or the other side's for a team that isn't
+  tracked, so a January bowl counts in the season before. A spelling or
+  short name (Miami (FL), Gardner–Webb) is an alias, not a former name.
+  The years are reviewed: Mississippi State's Wikipedia pages fix Memphis
+  State's last season (1993) and bound the others, whose rename years are
+  recalled and were confirmed in review.
 - `programs`: a team in a sport. Seasons, elements and combinations belong
   to one.
 - `conferences` and `conference_memberships`: a program's conference over
