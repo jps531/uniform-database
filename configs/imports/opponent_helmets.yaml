@@ -7,12 +7,14 @@
 # with ` #N` where the drawings are numbered: `1961 Crimson #12` shows the
 # file drawn with 12 in the shell the game shows (the tracked program's shell
 # rule for the season, in modifiers_football.yaml). `~` is no helmet: the
-# image matches nothing drawn, or the game comes before the team's earliest
-# drawn helmet. A game with no image in the old database gets no helmet.
+# image matches nothing drawn. An image from before a team's earliest
+# drawing may still take the nearest one (Bassfield's 2016 Gold, 2011 to
+# 2015). A game not in the old database gets no helmet.
 #
 # Reviewed image by image in December 2026 (the opponent helmet review
 # forms): each image was offered the newest helmet drawn by its first
-# season, and changed where that was wrong.
+# season, and changed where that was wrong; a last form settled the games
+# whose image was offered none.
 
 programs:
   - { team: Mississippi State, schema: footballtabledata }
@@ -83,7 +85,6 @@ images:
     "utf550q": 2001 Red  # 2020-10-03 MSU home, 2022-10-08 MSU home, 2024-10-26 MSU home
     "NOnJquw": 2021 Red America  # 2021-11-06 MSU road
   Arkansas State:
-    "Q8td9i7": ~  # 1982-09-11 MSU home, 1985-09-07 MSU home, 1986-10-11 MSU home
     "brqbatz": 1992 Black  # 1992-10-24 MSU home, 1993-10-23 MSU home, 1994-10-01 MSU home
     "etCKYCl": 2005 Black  # 2005-12-20 USM bowl
     "hldnep0": 2007 Black  # 2007-11-24 USM home
@@ -112,14 +113,14 @@ images:
   Bailey:
     "sd1ewds": 2011 Silver  # 2011-10-27 Raleigh road
   Bassfield:
-    "Ro5JZ3y": ~  # 2011-10-14 Taylorsville home, 2013-11-22 Taylorsville playoffs, 2015-11-20 Taylorsville playoffs
-    "tIaRC8K": ~  # 2012-10-12 Taylorsville road, 2014-11-21 Taylorsville playoffs
+    "Ro5JZ3y": 2016 Gold  # 2011-10-14 Taylorsville home, 2013-11-22 Taylorsville playoffs, 2015-11-20 Taylorsville playoffs
+    "tIaRC8K": 2016 Gold  # 2012-10-12 Taylorsville road, 2014-11-21 Taylorsville playoffs
   Bay:
     "4M13xHh": 2015 Gold  # 2015-08-28 Taylorsville home
     "OqTG4Qm": 2015 Gold  # 2016-08-26 Taylorsville road
   Bay Springs:
-    "Q8724vu": ~  # 2011-09-02 Raleigh home, 2012-10-26 Taylorsville home
-    "U129Y73": ~  # 2011-10-28 Taylorsville road, 2012-09-01 Raleigh road
+    "Q8724vu": 2012 Gold  # 2011-09-02 Raleigh home, 2012-10-26 Taylorsville home
+    "U129Y73": 2012 Gold  # 2011-10-28 Taylorsville road, 2012-09-01 Raleigh road
     "aeMvlz1": 2013 White  # 2013-10-18 Taylorsville road
     "mNtyOR3": 2014 White  # 2014-10-17 Taylorsville home
     "sPshvtV": 2016 Gold  # 2015-08-20 Taylorsville road, 2016-08-18 Taylorsville road, 2016-09-23 Raleigh road
@@ -214,7 +215,7 @@ images:
     "U25XGjh": 2011 Purple  # 2011-11-05 USM road, 2013-10-19 USM road
     "I32pN2u": 2011 Purple  # 2012-09-15 USM home
   East Marion:
-    "2Hmu4AZ": ~  # 2012-11-16 Taylorsville playoffs, 2013-09-27 Taylorsville home
+    "2Hmu4AZ": 2014 Navy  # 2012-11-16 Taylorsville playoffs, 2013-09-27 Taylorsville home
     "L3x9YDX": 2014 Navy  # 2014-09-26 Taylorsville road
     "kRqIjyJ": 2015 Navy  # 2015-10-16 Taylorsville road
     "jHYFWFD": 2015 Navy  # 2016-10-14 Taylorsville home
@@ -285,7 +286,7 @@ images:
   Hamilton:
     "7yfgt6g": 2022 Blue  # 2022-11-18 Taylorsville playoffs
   Hazlehurst:
-    "hhoUosE": ~  # 2012-11-02 Raleigh playoffs, 2013-08-30 Taylorsville road
+    "hhoUosE": 2013 Maroon  # 2012-11-02 Raleigh playoffs, 2013-08-30 Taylorsville road
     "lZIQSd1": 2014 Maroon A  # 2014-08-29 Taylorsville home
     "KnIvOKy": 2014 Maroon B  # 2014-11-07 Raleigh playoffs
     "8dQuZwS": 2016 Maroon  # 2016-11-18 Raleigh playoffs
@@ -449,7 +450,7 @@ images:
     "tos7grf": 2016 White  # 2021-09-24 Raleigh home
     "0xJb8TN": 2016 White  # 2022-09-23 Raleigh road
   Magee:
-    "cyPBsUZ": ~  # 2015-10-09 Raleigh home
+    "cyPBsUZ": 2016 Silver  # 2015-10-09 Raleigh home
     "V0P2fMx": 2016 Silver  # 2016-10-07 Raleigh road
     "h0SnjUx": 2017 Silver  # 2017-10-06 Raleigh home
     "yeklP6i": 2018 Silver  # 2018-10-05 Raleigh road
@@ -518,7 +519,6 @@ images:
   Michigan:
     "iytnAHR": 1975 Navy  # 2011-01-01 MSU bowl
   Middle Tennessee:
-    "Wcs5ptQ": ~  # 1999-09-04 MSU home, 2000-10-28 MSU home, 2008-10-25 MSU home
     "LdcyjH5": 2000 Silver  # 2009-10-17 MSU road, 2009-12-20 USM bowl
     "JPbAfSt": 2000 Silver  # 2012-10-20 MSU home
     "dwYtwTR": 2012 Black  # 2013-11-23 USM home
@@ -541,7 +541,7 @@ images:
     "3lnJvl2": 2020 Black D  # 2025-11-15 MSU road
     "CtgGV3S": 2019 Black A  # 2026-09-26 MSU home
   Mize:
-    "oLjf9aW": ~  # 2011-09-16 Raleigh road, 2011-10-07 Taylorsville road
+    "oLjf9aW": 2012 Blue  # 2011-09-16 Raleigh road, 2011-10-07 Taylorsville road
     "afS23PI": 2012 Blue  # 2012-09-14 Raleigh home, 2012-10-05 Taylorsville home
     "96SXSn2": 2013 Blue  # 2013-09-06 Raleigh road, 2014-10-31 Taylorsville road, 2015-09-04 Raleigh road
     "JFpmsVr": 2013 Blue  # 2013-11-01 Taylorsville home, 2014-09-05 Raleigh home, 2015-10-08 Taylorsville home
@@ -1074,9 +1074,15 @@ games:
     1941-01-01: 1940 Cream  # m8gJeu8/klOynmy
     1963-12-21: 1963 White  # 87uNLCl/i9mNrHo
     1974-12-28: 1967 Blue  # VvbKrmC/hdVYIvE
+    1982-09-11: 1980 Black  # Q8td9i7 (Arkansas State), worn as two helmets
+    1985-09-07: 1985 Black  # Q8td9i7 (Arkansas State), worn as two helmets
+    1986-10-11: 1985 Black  # Q8td9i7 (Arkansas State), worn as two helmets
+    1999-09-04: 1999 Silver  # Wcs5ptQ (Middle Tennessee), worn as two helmets
     1999-09-25: 1999 White  # 1Jdk5cL
+    2000-10-28: 2000 Silver  # Wcs5ptQ (Middle Tennessee), worn as two helmets
     2001-09-20: 2000 White  # 1Jdk5cL
     2006-08-31: 2000 White  # 1Jdk5cL
+    2008-10-25: 2000 Silver  # Wcs5ptQ (Middle Tennessee), worn as two helmets
     2011-12-30: 2001 Black  # zKpxR0l
     2013-01-01: 2012 Black  # JLftXxv/BGMBj6X
     2014-12-31: 1978 Gold  # oOyUKmU
