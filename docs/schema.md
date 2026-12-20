@@ -510,8 +510,8 @@ program's own images are the home column of its home games and the away
 column of its road games, and the opponent's is the other column; a
 neutral, bowl or playoff game takes the column that isn't one of the
 program's own (an inference from how the old site filled them, which
-holds for every game but 19 bowl and title games where both images are
-used only once). The config matches each opponent image to one of the
+settles every game but 19 bowl and title games, where neither image is
+one of the program's own). The config matches each opponent image to one of the
 opponent's drawn helmets in Marks, with its number where the drawings are
 numbered (`1961 Crimson #12`), or to `~`, no helmet: an image matching
 nothing drawn, or a game before the team's earliest drawn helmet. A game
