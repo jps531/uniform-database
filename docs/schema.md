@@ -513,10 +513,11 @@ program's own (an inference from how the old site filled them, which
 settles every game but 19 bowl and title games, where neither image is
 one of the program's own). The config matches each opponent image to one of the
 opponent's drawn helmets in Marks, with its number where the drawings are
-numbered (`1961 Crimson #12`), or to `~`, no helmet: an image matching
-nothing drawn, or a game before the team's earliest drawn helmet. A game
-may take its own helmet (`games`): an image worn as different helmets
-(South Carolina's), and those 19 games. The check refuses a number not
+numbered (`1961 Crimson #12`), or to `~`, no helmet, for an image
+matching nothing drawn; none is now. An image from before the team's
+earliest drawing may take the nearest one. A game may take its own helmet
+(`games`): an image worn as different helmets (South Carolina's, Arkansas
+State's, Middle Tennessee's), and those 19 games. The check refuses a number not
 drawn in the shell the game shows.
 
 The opponent's appearance gets a combination of its program holding only
@@ -524,12 +525,12 @@ the helmet, and a game number rule for the number shown. An opponent that
 is itself tracked (Southern Miss against Mississippi State) is left to its
 own uniform import, as is an appearance already holding more than a
 helmet, so a later import of an opponent's full uniforms is never
-overwritten. Reviewed image by image on two forms (December 2026):
+overwritten. Reviewed image by image on three forms (December 2026):
 Mississippi State 566 games, Southern Miss 301, Raleigh 204, Taylorsville
-218, 844 images. Loaded into a scratch database (the college games; the
-high school games aren't in it): 840 opponents given a helmet, 52 with a
-number, 6 with none, and 21 left to their own import; a second run changed
-nothing.
+218, 844 images; every opponent has a helmet. Loaded into a scratch
+database (the college games; the high school games aren't in it): 846
+opponents given a helmet, 52 with a number, and 21 left to their own
+import; a second run changed nothing.
 
 ## Fetched data
 
