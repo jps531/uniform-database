@@ -555,6 +555,7 @@ export const appearances = pgTable(
   },
   (t) => [
     unique().on(t.gameId, t.teamId),
+    // Deferrable (migration 0004, hand-written: Drizzle can't declare it), so a load can swap the two sides.
     unique().on(t.gameId, t.side),
     index().on(t.combinationId),
     index().on(t.seasonId),

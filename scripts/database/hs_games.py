@@ -28,7 +28,9 @@ a `legacy_rows` row for every legacy game. A game already in the database
 (same sport, date and teams) is updated, not duplicated, so the load can run
 again; its two appearances are updated in place, keeping what hs_uniforms.py
 recorded they wore. A game whose home and away teams have swapped since it
-was written stops the load, to be put right by hand. Without --apply the transaction is rolled back after the counts are
+was written (a side corrected in the config) has its two appearances' sides
+swapped in place, with the one-home-one-away check deferred to the end of
+the transaction (migration 0004). Without --apply the transaction is rolled back after the counts are
 printed. The database is DATABASE_URL, or --database-url.
 
 The dump folder (`--dump`) is the legacy database's mysqldump files, which
@@ -419,7 +421,8 @@ def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems:
     """The config's `games` entries: a venue, a score or a ruling that neither source has.
 
     A venue is one of the config's `venues`, or a team's name for its home
-    ground. A ruling is `forfeit`, `played: false` for a forfeit never
+    ground. `side` is `team`'s side (home, away or neutral) where both
+    sources have it wrong; `moved_to` the date it was really played. A ruling is `forfeit`, `played: false` for a forfeit never
     played, `official` (each team's result as ruled, where it differs from
     the field's) and `ruling` (who ruled, and why).
     """
@@ -435,10 +438,28 @@ def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems:
             continue
         if "venue" in e:
             game["venue"] = e["venue"]
+        if "moved_to" in e:
+            game["moved_from"], game["date"] = game["date"], e["moved_to"]
+        if "side" in e:
+            set_side(game, team, e["side"], problems, f"Game entry for {e['team']} {e['date']}")
         if "score" in e:
             us, them = e["score"]
             game["home_score"], game["away_score"] = (us, them) if game["home"] == team else (them, us)
         ruled(game, e, index, problems)
+
+
+def set_side(game: dict, team: str, side: str, problems: list, where: str) -> None:
+    """Make `team` the home or away side, not at a neutral site; or keep its side and make the site neutral."""
+    if side == "neutral":
+        game["neutral"] = True
+        return
+    if side not in ("home", "away"):
+        problems.append(f"{where}: side {side!r} is not home, away or neutral.")
+        return
+    game["neutral"] = False
+    if (game["home"] == team) != (side == "home"):
+        game["home"], game["away"] = game["away"], game["home"]
+        game["home_score"], game["away_score"] = game["away_score"], game["home_score"]
 
 
 def ruled(game: dict, e: dict, index: dict, problems: list) -> None:
@@ -495,7 +516,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
     own event, and `result["source"]` names the schedule source in the note
     on a legacy game left out.
     """
-    counts = {"games inserted": 0, "games updated": 0}
+    counts = {"games inserted": 0, "games updated": 0, "sides swapped": 0}
     with conn.cursor() as cur:
         pg.write_sport(cur, sport, sport.title())
         team_ids = pg.write_teams(cur, root)
@@ -540,12 +561,14 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["played"], g["ruling"], g["conference_game"],
                 g["overtimes"], g["event"], g["sub_event"], g["round"], g["source"],
             )  # fmt: skip
-            gid = one(
-                cur,
-                "SELECT g.id FROM games g JOIN appearances h ON h.game_id = g.id AND h.team_id = %s "
-                "JOIN appearances a ON a.game_id = g.id AND a.team_id = %s WHERE g.sport = %s AND g.played_on = %s",
-                (team_ids[g["home"]], team_ids[g["away"]], sport, g["date"]),
-            )
+            gid = None
+            for day in (g["date"], g.get("moved_from")):
+                gid = gid or (day and one(
+                    cur,
+                    "SELECT g.id FROM games g JOIN appearances h ON h.game_id = g.id AND h.team_id = %s "
+                    "JOIN appearances a ON a.game_id = g.id AND a.team_id = %s WHERE g.sport = %s AND g.played_on = %s",
+                    (team_ids[g["home"]], team_ids[g["away"]], sport, day),
+                ))  # fmt: skip
             if gid is None:
                 gid = one(
                     cur,
@@ -567,10 +590,14 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                     (gid, team_ids[g["home"]]),
                 )
                 if swapped:
-                    raise Problems(
-                        [f"{g['date']} {g['away']} at {g['home']}: the database has the home and away teams the other way round. "
-                         "Swap the two appearances' sides by hand, then load again."]
-                    )  # fmt: skip
+                    cur.execute('SET CONSTRAINTS "appearances_gameId_side_unique" DEFERRED')
+                    cur.execute(
+                        "UPDATE appearances SET side = CASE side WHEN 'home' THEN 'away'::side ELSE 'home'::side END "
+                        "WHERE game_id = %s",
+                        (gid,),
+                    )
+                    cur.execute('SET CONSTRAINTS "appearances_gameId_side_unique" IMMEDIATE')
+                    counts["sides swapped"] += 1
                 counts["games updated"] += 1
             for side, team, score in (("home", g["home"], g["home_score"]), ("away", g["away"], g["away_score"])):
                 season = next((season_ids[s] for s in g["seasons"] if s[0] == team), None)

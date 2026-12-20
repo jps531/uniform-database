@@ -357,7 +357,46 @@ outright. The old database's stored records, overall and in conference
 with the rule, every C-USA record it stored agrees except 2006, where it
 counted the title game, and every Mississippi State record agrees once
 Alabama's 1993 forfeit is entered (a `games` entry with `forfeit`,
-`official` and `ruling`).
+`official` and `ruling`), except 2018, whose wins were later vacated.
+
+**Mississippi State against Wikipedia** (`cfb_wikipedia.py`). Every
+imported season, 1936 to 2026, is compared with its Wikipedia season page
+(cached in `cache/wikipedia/`, fetched once each): dates, scores, results,
+sides, venues and the head coach. Every game matched, once Wikipedia's old
+names for opponents were aliases (Memphis State, Howard (AL) for Samford)
+and two vague ones were mapped for the cross-check only (`wikipedia_names`:
+Southwestern is Rhodes in 1941, Eastern Flying Training Command is Maxwell
+Field in 1945, an inference). Wikipedia's W/L is the official result, `v`
+for vacated and `f` for forfeited, so the cross-check finds rulings: what
+the review settled is in the config, as `games` entries.
+
+- **Rulings.** Mississippi State forfeited 19 games of 1975 to 1977 (four
+  wins and a tie in 1975, all 9 wins of 1976, all 5 of 1977: an ineligible
+  player) and vacated its 8 wins of 2018. Opponents' vacated wins over
+  Mississippi State and Southern Miss come from Wikipedia's list of vacated
+  FBS games, which is incomplete, so it only points at seasons: a team that
+  vacated every win that season, or whose own season page marks the game
+  `v` (Ole Miss's 2014 Egg Bowl), has its win vacated; Georgia Tech's 2009
+  win, in a season it vacated only its ACC title, is not.
+- **Corrections.** A `games` entry's `side` (45 games, mostly before 1980,
+  where CFBD gives a home team and no site: the Memphis games at Crump
+  Stadium and the Liberty Bowl, Egg Bowls in Jackson), `moved_to` (three
+  dates) and `score` (1940 Florida, 25-7) take Wikipedia's where the review
+  chose it. A corrected side can make the database's home team the away
+  team: the load swaps the two appearances in place (migration 0004 lets
+  the one-home-one-away check wait for the end of the transaction), and a
+  moved game is found at its old date.
+- **Venues.** Where a game has none (CFBD has none before 2000), the
+  import takes the stadium its Wikipedia season page names, as the venue of
+  that name (dashes aside) or as `wikipedia_venues` maps it: a venue is a
+  place under its current name, so Scott Field is Davis Wade Stadium and
+  Commonwealth Stadium is Kroger Field. Stadiums CFBD lacks (Crump Stadium,
+  Tulane Stadium, the Astrodome) are config venues with a city and state
+  but no coordinates. A stadium it can't place stops the import.
+- **Coaches.** The config's `coaches` fills the 39 seasons the old database
+  has no row for, from Wikipedia, and `coach_names` corrects a spelling
+  (Jackie Sherill is Jackie Sherrill). Paul Davis keeps that name, which
+  Wikipedia gives as Paul E. Davis.
 
 **What Southern Miss wore** (`hs_uniforms.py --config
 configs/imports/cfb_uniforms.yaml`). The same import, reviewed row by row in
@@ -402,7 +441,9 @@ project root, which git ignores; CI fails if anything under it is tracked.
 They are the sources' data, not ours to republish, and the
 CollegeFootballData and CollegeBasketballData terms forbid publishing their
 data as a dataset or putting a key in a public repository. AHSFHS pages
-are fetched at least 10 seconds apart and never twice. API keys come from
+are fetched at least 10 seconds apart and never twice; Wikipedia's season
+pages at least 15 seconds apart, waiting out a rate limit, and never twice.
+API keys come from
 the keychain or the environment. The old database's dump stays on the Mac.
 
 ## Open questions

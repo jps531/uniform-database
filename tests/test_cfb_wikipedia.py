@@ -6,10 +6,13 @@ responses, with synthetic Wikipedia pages in the cache.
 
 from datetime import date
 
+import cfb_games
 import cfb_wikipedia
+import cfbd
 import pytest
 import test_cfb_games
 import wikipedia
+from pg import Problems
 from test_cfb_games import CONFIG, config
 
 
@@ -46,9 +49,22 @@ PAGE = (
 )
 
 
-def cross(site, page=PAGE):
+VENUES = {
+    **CONFIG["venues"],
+    "Liberty Bowl Memorial Stadium": {"city": "Memphis", "state": "TN"},
+    "Roberts Stadium": None,
+    "Aloha Stadium": None,
+}
+
+
+def cross(site, page=PAGE, **changes):
     """Point the config at Wikipedia titles, cache `page` for 2011 under the second title, and compare."""
-    config(site, programs=[{**CONFIG["programs"][0], "wikipedia": [TITLE, OLD]}])
+    settings = {
+        "programs": [{**CONFIG["programs"][0], "wikipedia": [TITLE, OLD]}],
+        "venues": VENUES,
+        "wikipedia_venues": {"Liberty Bowl": "Liberty Bowl Memorial Stadium"},
+    }
+    config(site, **{**settings, **changes})
     cache = site["root"] / wikipedia.CACHE
     cache.mkdir(parents=True, exist_ok=True)
     if page is not None:
@@ -62,11 +78,10 @@ def test_compare_lists_every_kind_of_difference(site):
     assert diff["seasons"] == 1 and diff["missing_pages"] == []
     kinds = {(d["opponent"], tuple(d["kinds"])) for d in diff["games"]}
     assert kinds == {
-        ("Memphis", ("no venue",)),
-        ("UAB", ("score", "no venue")),
+        ("UAB", ("score",)),
         ("FIU", ("date",)),
         ("Houston Cougars", ("result",)),
-        ("Nevada", ("side", "no venue", "note")),
+        ("Nevada", ("designated", "note")),
         ("Troy", ("only on Wikipedia",)),
         ("Unknown U", ("only on Wikipedia",)),
         ("Tulane", ("not on Wikipedia",)),
@@ -166,3 +181,33 @@ def test_main(site, monkeypatch, capsys, tmp_path):
     config(site, decisions=[])
     assert run(site, "check") == 1
     assert "problem(s) in the import" in capsys.readouterr().out
+
+
+def test_the_import_takes_venues_from_wikipedia(site):
+    """A game with no venue takes Wikipedia's stadium, by the config's name for it or by its own; one it can't place stops the import."""
+    cross(site)
+    games = {g["date"]: g for g in cfb_games.build(site["root"], site["dump"], site["root"] / cfbd.CACHE)["games"]}
+    assert games[date(2011, 10, 1)]["venue"] == "Liberty Bowl Memorial Stadium"
+    assert games[date(2011, 10, 15)]["venue"] == "Roberts Stadium"
+    assert games[date(2011, 9, 10)]["venue"] == "Rice Stadium"
+    with pytest.raises(Problems) as e:
+        cross(site, venues=CONFIG["venues"])
+    assert (
+        "2011-10-15 UAB at Southern Miss: Wikipedia's stadium 'Roberts Stadium' (None) is no venue; "
+        "add it to `wikipedia_venues` or `venues`." in e.value.lines
+    )
+
+
+def test_venue_and_side_kinds():
+    """A game with no venue, one at another venue, and a neutral game Wikipedia gives a home team at the same place."""
+    w = {"date": date(2011, 9, 1), "points_for": None, "points_against": None, "result": None, "side": "home",
+         "stadium": "Aloha Stadium", "stadium_link": None, "score_note": None}  # fmt: skip
+    game = {"date": date(2011, 9, 1), "home": "A", "away": "B", "home_score": 1, "away_score": 0, "neutral": True}
+    assert cfb_wikipedia.differences({**game, "us": {**cfb_wikipedia.ours({**game, "venue": None}, "A")}}, w) == [
+        "side",
+        "no venue",
+    ]
+    there = {**game, "venue": "Aloha Stadium"}
+    assert cfb_wikipedia.differences({**there, "us": cfb_wikipedia.ours(there, "A")}, w) == ["designated"]
+    elsewhere = {**game, "venue": "Rice Stadium"}
+    assert cfb_wikipedia.differences({**elsewhere, "us": cfb_wikipedia.ours(elsewhere, "A")}, w) == ["side", "venue"]

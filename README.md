@@ -333,6 +333,16 @@ uv run scripts/database/cfb_games.py check --dump DIR           # match, settle,
 uv run scripts/database/cfb_games.py load --dump DIR --apply    # write (without --apply: dry run)
 ```
 
+`cfb_wikipedia.py` checks the import against Wikipedia's season pages
+(Mississippi State, 1936 to 2026): results and rulings, dates, sides,
+venues and coaches. The import takes venues from the same cached pages
+where CFBD has none, so fetch them before `cfb_games.py check`.
+
+```
+uv run scripts/database/cfb_wikipedia.py fetch --dump DIR      # season pages into cache/wikipedia/, once each
+uv run scripts/database/cfb_wikipedia.py check --dump DIR      # what still differs
+```
+
 Fetched pages and responses stay in `cache/`, which git ignores:
 [docs/schema.md, "Fetched data"](docs/schema.md#fetched-data).
 

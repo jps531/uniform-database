@@ -44,7 +44,8 @@ sports without structural change.
    (`scripts/database/hs_uniforms.py`). Southern Miss football's games, and
    Mississippi State's from 1936, are done the same way from
    CollegeFootballData (`scripts/database/cfb_games.py`,
-   `configs/imports/cfb_football.yaml`), and Southern Miss's uniforms
+   `configs/imports/cfb_football.yaml`), Mississippi State's checked
+   against Wikipedia's season pages (`cfb_wikipedia.py`), and Southern Miss's uniforms
    through `hs_uniforms.py --config
    configs/imports/cfb_uniforms.yaml`, with held rows, a numbered file and
    bowl and season patches. Then the other programs. Their
@@ -120,8 +121,9 @@ Uniform Database/
 │   publish/                  publish: artwork to the R2 image bucket, and
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
-│                             hs_uniforms, cfb_games, with pg (shared),
-│                             legacy_dump (the MySQL dump), ahsfhs and cfbd
+│                             hs_uniforms, cfb_games, cfb_wikipedia, with
+│                             pg (shared), legacy_dump (the MySQL dump),
+│                             ahsfhs, cfbd and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
@@ -283,6 +285,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   college games (Southern Miss, Mississippi State): CFBD
                                                   against the legacy dump, into Postgres;
                                                   fetch takes the key from CFBD_API_KEY
+            cfb_wikipedia.py fetch|check --dump DIR [--json FILE]
+                                                  the import against Wikipedia's season
+                                                  pages; the import reads them for venues
             hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   what they wore in each game: the dump's
@@ -290,9 +295,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   --config cfb_uniforms.yaml for Southern Miss
 ```
 
-**Fetched data stays out of git.** AHSFHS pages and API responses go in
-`cache/` (gitignored; CI fails if any is tracked), at least 10 seconds
-apart for AHSFHS, never fetched twice. API keys come from the keychain or
+**Fetched data stays out of git.** AHSFHS and Wikipedia pages and API
+responses go in `cache/` (gitignored; CI fails if any is tracked), at
+least 10 seconds apart for AHSFHS and 15 for Wikipedia, never fetched twice. API keys come from the keychain or
 the environment, never a tracked file. The legacy dump stays on the Mac.
 
 `--sport`, `--only`, `--with`, `--with2` and `--element` repeat.

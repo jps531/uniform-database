@@ -22,16 +22,17 @@ look at: each imported game against a listed team in a listed season, won
 by that team on the field and not yet ruled, is listed with what the list
 says.
 
-Wikipedia is a cross-reference, never a source the import reads: what the
-review settles goes into the import config. Pages are cached in
-cache/wikipedia/, gitignored, fetched once each (wikipedia.py).
+What a review settles goes into the import config. The import itself
+reads the same pages for one thing only: a stadium for a game with no
+venue (cfb_games.py). Pages are cached in cache/wikipedia/, gitignored,
+fetched once each (wikipedia.py); `fetch` also gets the season page of a
+team the vacated list names for only some of its wins, to see which.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -43,24 +44,11 @@ import cfb_games  # noqa: E402
 import cfbd  # noqa: E402
 import common  # noqa: E402
 import wikipedia  # noqa: E402
+from cfb_games import name, ours, pair_wikipedia, same_name, season_page, titles  # noqa: E402
 from hs_games import Problems, name_index, resolve, result  # noqa: E402
 
 # Wikipedia's W/L: `v` a result vacated, `f` one forfeited (a loss, officially).
 RESULTS = {"w": "win", "l": "loss", "t": "tie", "v": "vacated", "f": "loss"}
-
-
-def titles(program: dict, year: int) -> list:
-    """The page titles to try for a program's season, in order."""
-    return [t.format(year=year) for t in program.get("wikipedia") or []]
-
-
-def season_page(cache: Path, program: dict, year: int) -> tuple:
-    """(title, wikitext) of the first cached page for the season; (None, None) if none is."""
-    for title in titles(program, year):
-        text = wikipedia.read(cache, title)
-        if text is not None:
-            return title, text
-    return None, None
 
 
 def fetch(cfg: dict, cache: Path, years: dict, get=wikipedia.download, sleep=wikipedia.time.sleep, log=print) -> int:
@@ -73,50 +61,6 @@ def fetch(cfg: dict, cache: Path, years: dict, get=wikipedia.download, sleep=wik
                 if wikipedia.read(cache, title) is not None:
                     break
     return n
-
-
-def ours(game: dict, team: str) -> dict:
-    """An imported game as `team` saw it: opponent, side, scores and results."""
-    home = game["home"] == team
-    return {
-        "opponent": game["away"] if home else game["home"],
-        "side": "neutral" if game["neutral"] else ("home" if home else "away"),
-        "points_for": game["home_score"] if home else game["away_score"],
-        "points_against": game["away_score"] if home else game["home_score"],
-        "result": result(game, team),
-        "venue": game["venue"],
-    }
-
-
-def name(index: dict, opponent: str) -> str | None:
-    """A Wikipedia opponent as a teams.yaml name: a ranking (`No. 7 Alabama`) dropped, en dashes as hyphens."""
-    opponent = re.sub(r"^No\.\s*\d+\s+", "", opponent).replace("–", "-")
-    return resolve(index, opponent)
-
-
-def pair(games: list, wiki: list, index: dict) -> tuple:
-    """Match Wikipedia's entries to imported games by opponent, the same date first, else within a week."""
-    left, pairs, unmatched = list(games), [], []
-    for w in wiki:
-        team = name(index, w["opponent"])
-        same = [g for g in left if g["us"]["opponent"] == team]
-        exact = [g for g in same if g["date"] == w["date"]]
-        near = sorted(
-            (g for g in same if w["date"] and abs((g["date"] - w["date"]).days) <= 7),
-            key=lambda g: abs((g["date"] - w["date"]).days),
-        )
-        found = (exact or near or [None])[0]
-        if found is None:
-            unmatched.append(w)
-        else:
-            left.remove(found)
-            pairs.append((found, w))
-    return pairs, unmatched, left
-
-
-def same_name(a: str | None, b: str | None) -> bool:
-    """Two names alike once dashes are hyphens and case is ignored."""
-    return a is not None and b is not None and a.replace("–", "-").lower() == b.replace("–", "-").lower()
 
 
 def venue_differs(venue: str | None, w: dict, names: dict) -> bool:
@@ -155,7 +99,7 @@ def compare(root: Path, dump: Path, cache: Path) -> dict:
             for w in wiki:
                 if name(names, w["opponent"]) is None:
                     out["unknown"].append(f"{title}: opponent {w['opponent']!r} is not in configs/teams.yaml.")
-            pairs, only_wiki, only_ours = pair(games, wiki, names)
+            pairs, only_wiki, only_ours = pair_wikipedia(games, wiki, names, team)
             for w in only_wiki:
                 out["games"].append(row(team, year, None, w, ["only on Wikipedia"]))
             for g in only_ours:

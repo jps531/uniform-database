@@ -420,3 +420,15 @@ def test_a_first_season_and_a_season_with_no_games(site):
         config(site, programs=[{**CONFIG["programs"][0], "from": bad}])
         with pytest.raises(Problems, match="1 problem"):
             build(site)
+
+
+def test_coaches_from_the_config(site):
+    """`coaches` sets a season's coach, `coach_names` corrects a spelling; a coach for a season not imported is a problem."""
+    config(site, coach_names={"Larry Fedora": "Larry Fedora Jr."})
+    assert build(site)["seasons"][0]["coach"] == "Larry Fedora Jr."
+    config(site, coaches={"Southern Miss": {2011: "June Jones"}})
+    assert build(site)["seasons"][0]["coach"] == "June Jones"
+    config(site, coaches={"Southern Miss": {2015: "June Jones"}})
+    with pytest.raises(Problems) as e:
+        build(site)
+    assert "Coach for Southern Miss 2015: no such season is imported." in e.value.lines
