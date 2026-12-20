@@ -502,6 +502,35 @@ Loaded into a scratch database: 566 appearances, 161 combinations (from
 242 old ones), 21 bowl patches and 73 number rules, every appearance
 numbered with its player (31 players); a second run changed nothing.
 
+**What their opponents wore on their heads**
+(`scripts/database/opponent_helmets.py`, configured by
+`configs/imports/opponent_helmets.yaml`). The old database names two
+helmet images for every game, `away_helmet` and `home_helmet`. A
+program's own images are the home column of its home games and the away
+column of its road games, and the opponent's is the other column; a
+neutral, bowl or playoff game takes the column that isn't one of the
+program's own (an inference from how the old site filled them, which
+holds for every game but 19 bowl and title games where both images are
+used only once). The config matches each opponent image to one of the
+opponent's drawn helmets in Marks, with its number where the drawings are
+numbered (`1961 Crimson #12`), or to `~`, no helmet: an image matching
+nothing drawn, or a game before the team's earliest drawn helmet. A game
+may take its own helmet (`games`): an image worn as different helmets
+(South Carolina's), and those 19 games. The check refuses a number not
+drawn in the shell the game shows.
+
+The opponent's appearance gets a combination of its program holding only
+the helmet, and a game number rule for the number shown. An opponent that
+is itself tracked (Southern Miss against Mississippi State) is left to its
+own uniform import, as is an appearance already holding more than a
+helmet, so a later import of an opponent's full uniforms is never
+overwritten. Reviewed image by image on two forms (December 2026):
+Mississippi State 566 games, Southern Miss 301, Raleigh 204, Taylorsville
+218, 844 images. Loaded into a scratch database (the college games; the
+high school games aren't in it): 840 opponents given a helmet, 52 with a
+number, 6 with none, and 21 left to their own import; a second run changed
+nothing.
+
 ## Fetched data
 
 Pages and API responses fetched for an import are kept in `cache/` at the

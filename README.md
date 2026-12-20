@@ -362,6 +362,17 @@ uv run scripts/database/hs_uniforms.py load --dump DIR --apply     # write
 uv run scripts/database/hs_uniforms.py load --dump DIR --apply --config configs/imports/cfb_uniforms.yaml
 ```
 
+`opponent_helmets.py` then gives each of those programs' opponents the
+helmet they wore: the old database's opponent image for each game, matched
+in `configs/imports/opponent_helmets.yaml` to the team's drawn helmet in
+Marks (and its number). Run it after the uniform imports, with every
+dump in the `--dump` folder.
+
+```
+uv run scripts/database/opponent_helmets.py check --dump DIR           # match every game; writes nothing
+uv run scripts/database/opponent_helmets.py load --dump DIR --apply    # write
+```
+
 ## Before you change artwork
 
 Two rules that have cost artwork when broken

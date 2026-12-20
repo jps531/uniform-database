@@ -1,0 +1,1097 @@
+# What each tracked program's opponents wore on their heads: the legacy
+# database's opponent helmet images (the `away_helmet` and `home_helmet` of
+# each game), matched to the opponent's drawn helmets in Marks/Football, for
+# scripts/database/opponent_helmets.py.
+#
+# A helmet is an element folder in Marks/Football/{team}/Helmets Left|Right,
+# with ` #N` where the drawings are numbered: `1961 Crimson #12` shows the
+# file drawn with 12 in the shell the game shows (the tracked program's shell
+# rule for the season, in modifiers_football.yaml). `~` is no helmet: the
+# image matches nothing drawn, or the game comes before the team's earliest
+# drawn helmet. A game with no image in the old database gets no helmet.
+#
+# Reviewed image by image in December 2026 (the opponent helmet review
+# forms): each image was offered the newest helmet drawn by its first
+# season, and changed where that was wrong.
+
+programs:
+  - { team: Mississippi State, schema: footballtabledata }
+  - { team: Southern Miss, schema: usmtabledata }
+  - { team: Raleigh, schema: raleightabledata }
+  - { team: Taylorsville, schema: taylorsvilletabledata }
+
+# Opponent image id (the legacy image's imgur name): helmet. The comment is
+# its games: date, tracked program, where.
+images:
+  Abilene Christian:
+    "1yUEXGF": 2018 Purple  # 2019-11-23 MSU home
+  Air Force:
+    "XEAIZ9J": 1980 White  # 1991-12-29 MSU bowl
+  Alabama:
+    "ehJ3UQg": "1961 Crimson #11"  # 1980-11-01 MSU neutral, 1982-10-30 MSU neutral, 1986-11-01 MSU home, 1988-10-29 MSU home, 1990-11-03 MSU home, 1992-11-14 MSU home
+    "XUTXzZ5": "1961 Crimson #11"  # 1981-10-31 MSU road, 1985-11-02 MSU road, 1987-10-31 MSU neutral, 1989-11-04 MSU neutral, 1991-11-02 MSU road
+    "2MjmaCW": "1983 White #11"  # 1983-10-29 MSU road
+    "guhu6qF": "1983 White #11"  # 1984-11-03 MSU neutral
+    "5npSt03": "1961 Crimson #12"  # 1993-11-13 MSU road, 1995-11-11 MSU road, 1997-11-15 MSU road, 1999-11-13 MSU road, 2001-11-10 MSU road, 2002-11-09 MSU road, 2003-10-11 USM road, 2004-10-16 USM road, 2004-11-06 MSU road, 2005-09-10 USM road, 2006-11-04 MSU road, 2008-11-15 MSU road
+    "E6CjCnL": "1961 Crimson #12"  # 1994-11-12 MSU home, 1996-11-16 MSU home, 1998-11-14 MSU home, 2000-11-11 MSU home, 2003-11-08 MSU home, 2005-11-05 MSU home, 2007-11-10 MSU home
+    "JfIotYR": "1961 Crimson #12"  # 2009-11-14 MSU home
+    "w9Y7Uqw": "1961 Crimson #13"  # 2010-11-13 MSU road
+    "8foUkxy": "1961 Crimson #13"  # 2011-11-12 MSU home
+    "NHMHiiI": "1961 Crimson #14"  # 2012-10-27 MSU road
+    "yNEcq63": "1961 Crimson #15"  # 2013-11-16 MSU home
+    "43guwt9": "1961 Crimson #15"  # 2014-09-13 USM road, 2014-11-15 MSU road
+    "fWng2ur": "1961 Crimson #15"  # 2015-11-14 MSU home
+    "sjTZU8r": "1961 Crimson #16"  # 2016-11-12 MSU road
+    "uCbMOQb": "1961 Crimson #16"  # 2017-11-11 MSU home
+    "LazHS0m": "1961 Crimson #17"  # 2018-11-10 MSU road, 2019-09-21 USM road, 2020-10-31 MSU road
+    "Vz3YOTf": "1961 Crimson #17"  # 2019-11-16 MSU home
+    "YKwwepF": "1961 Crimson #18"  # 2021-09-25 USM road, 2022-10-22 MSU road
+    "1ygRZfr": "1961 Crimson #18"  # 2021-10-16 MSU home, 2023-09-30 MSU home, 2026-10-03 MSU home
+  Alcorn State:
+    "LY0wYbx": 2008 Gold  # 2009-09-05 USM home, 2010-10-02 MSU home
+    "YJEng6x": 2013 Gold  # 2013-09-07 MSU home
+    "CwywCfr": 2014 Gold  # 2014-09-06 USM home
+    "YAIEmhh": 2019 Gold  # 2019-08-31 USM home, 2025-09-13 MSU home, 2026-09-05 USM home
+    "a3VVVKU": 2019 Gold  # 2023-09-02 USM home
+  Appalachian State:
+    "8p89Ylt": 2013 Black  # 2014-09-20 USM home
+    "xLiaZY1": 2021 Gold  # 2023-10-28 USM road
+    "P3kJ08H": 2021 White  # 2025-09-13 USM home
+  Arizona:
+    "OfhT8Wg": 2022 White  # 2022-09-10 MSU road
+    "mKfaGv8": 2023 White  # 2023-09-09 MSU home
+  Arizona State:
+    "71BjIxa": 2024 White  # 2024-09-07 MSU road
+    "dldwXkZ": 2024 White  # 2025-09-06 MSU home
+  Arkansas:
+    "wnrfkpH": 1978 Red  # 1992-11-07 MSU home, 1994-11-05 MSU home
+    "zCKzVkS": 1978 Red  # 1993-11-06 MSU road
+    "Di4siHW": 1995 Red  # 1995-11-04 MSU road, 1997-11-22 MSU road, 1999-11-20 MSU road
+    "5vsIJKE": 1995 Red  # 1996-11-23 MSU home, 1998-11-21 MSU home, 2000-11-18 MSU home
+    "aYl0472": 2001 Red  # 2001-11-17 MSU road, 2003-11-22 MSU road, 2005-11-19 MSU road, 2007-11-17 MSU road
+    "dQQdSDl": 2001 Red  # 2002-11-23 MSU home, 2004-11-20 MSU home, 2006-11-18 MSU home, 2008-11-22 MSU home
+    "hId6Hp7": 2001 Red  # 2009-11-21 MSU road, 2011-11-19 MSU road
+    "9gJ1ksp": 2001 Red  # 2010-11-20 MSU home
+    "2Hh26v6": 2012 Red  # 2012-11-17 MSU home
+    "HsF8Tt9": 2012 Red  # 2013-09-14 USM road
+    "82yUiLc": 2013 Gunmetal  # 2013-11-23 MSU road
+    "nd1NtK8": 2014 White  # 2014-11-01 MSU home
+    "Ku4hxik": 2014 Red  # 2015-11-21 MSU road, 2017-11-18 MSU road
+    "dEtUOdd": 2014 Red  # 2016-11-19 MSU home
+    "E4O01Zs": 2018 White  # 2018-11-17 MSU home
+    "SLqlYb5": 2001 Red  # 2019-11-02 MSU road, 2023-10-21 MSU road, 2025-11-01 MSU road
+    "utf550q": 2001 Red  # 2020-10-03 MSU home, 2022-10-08 MSU home, 2024-10-26 MSU home
+    "NOnJquw": 2021 Red America  # 2021-11-06 MSU road
+  Arkansas State:
+    "Q8td9i7": ~  # 1982-09-11 MSU home, 1985-09-07 MSU home, 1986-10-11 MSU home
+    "brqbatz": 1992 Black  # 1992-10-24 MSU home, 1993-10-23 MSU home, 1994-10-01 MSU home
+    "etCKYCl": 2005 Black  # 2005-12-20 USM bowl
+    "hldnep0": 2007 Black  # 2007-11-24 USM home
+    "GVZDptq": 2007 Black  # 2008-09-13 USM road
+    "o35fa8M": 2022 White  # 2022-10-15 USM home
+    "xPN2cTC": 2023 Black A  # 2023-09-23 USM road
+    "B8WCnBC": 2023 White  # 2024-10-19 USM home, 2026-10-17 USM home
+    "h1zLrxm": 2023 Black B  # 2025-11-08 USM road
+  Auburn:
+    "5crWWSv": 1979 White  # 1980-10-25 MSU neutral, 1982-10-23 MSU home
+    "MZmhaHf": 1979 White  # 1981-10-24 MSU road, 1983-10-22 MSU road
+    "ANEVP36": 1984 White  # 1984-10-27 MSU home, 1986-10-25 MSU home, 1990-10-27 MSU home, 1992-10-10 MSU home, 1994-10-08 MSU home, 1996-10-12 MSU home, 1998-10-10 MSU home, 2000-10-07 MSU home, 2002-09-19 MSU home, 2004-09-11 MSU home, 2006-09-09 MSU home, 2008-09-13 MSU home
+    "e9Mns9d": 1984 White  # 1985-10-26 MSU road, 1987-10-24 MSU road, 1988-10-22 MSU road, 1989-10-28 MSU road, 1991-10-26 MSU road, 1993-10-09 MSU road, 1995-10-07 MSU road, 1997-11-01 MSU road, 1999-10-09 MSU road, 2001-10-06 MSU road, 2003-10-18 MSU road, 2005-09-10 MSU road, 2007-09-15 MSU road
+    "4X8jjYq": 1984 White  # 2008-09-06 USM road
+    "EXarEdl": 1984 White  # 2009-09-12 MSU road, 2011-09-10 MSU road, 2013-09-14 MSU road
+    "pJASiPZ": 1984 White  # 2010-09-09 MSU home, 2012-09-08 MSU home, 2014-10-11 MSU home
+    "5vU4AwU": 1984 White  # 2015-09-26 MSU road, 2017-09-30 MSU road, 2018-09-29 USM road, 2019-09-28 MSU road, 2021-11-13 MSU road, 2023-10-28 MSU road, 2026-09-12 USM road
+    "KDuTHBJ": 1984 White  # 2016-10-08 MSU home, 2018-10-06 MSU home, 2020-12-12 MSU home, 2022-11-05 MSU home, 2026-11-14 MSU home
+  Austin Peay:
+    "i4D9Trk": 2010 Red  # 2015-09-12 USM home
+  BYU:
+    "HGBL9eo": 1999 Navy  # 2000-09-14 MSU road
+    "AXdyNUI": 1999 Navy  # 2001-12-01 MSU home
+    "U4Y7pMP": 2009 White B  # 2016-10-14 MSU road
+    "IdR8C6s": 2005 White A  # 2017-10-14 MSU home
+  Bailey:
+    "sd1ewds": 2011 Silver  # 2011-10-27 Raleigh road
+  Bassfield:
+    "Ro5JZ3y": ~  # 2011-10-14 Taylorsville home, 2013-11-22 Taylorsville playoffs, 2015-11-20 Taylorsville playoffs
+    "tIaRC8K": ~  # 2012-10-12 Taylorsville road, 2014-11-21 Taylorsville playoffs
+  Bay:
+    "4M13xHh": 2015 Gold  # 2015-08-28 Taylorsville home
+    "OqTG4Qm": 2015 Gold  # 2016-08-26 Taylorsville road
+  Bay Springs:
+    "Q8724vu": ~  # 2011-09-02 Raleigh home, 2012-10-26 Taylorsville home
+    "U129Y73": ~  # 2011-10-28 Taylorsville road, 2012-09-01 Raleigh road
+    "aeMvlz1": 2013 White  # 2013-10-18 Taylorsville road
+    "mNtyOR3": 2014 White  # 2014-10-17 Taylorsville home
+    "sPshvtV": 2016 Gold  # 2015-08-20 Taylorsville road, 2016-08-18 Taylorsville road, 2016-09-23 Raleigh road
+    "G40Jq4o": 2016 Gold  # 2015-09-25 Raleigh home
+    "69ZzfAN": 2017 Gold  # 2017-09-28 Taylorsville road
+    "FRM5v0v": 2017 Gold  # 2018-09-27 Taylorsville home, 2018-11-23 Taylorsville playoffs
+    "pUtLqBf": 2017 Gold  # 2019-09-13 Raleigh road, 2021-10-29 Taylorsville road, 2022-11-25 Taylorsville playoffs, 2023-08-24 Raleigh road, 2023-09-01 Taylorsville road, 2025-09-05 Taylorsville road
+    "OBvgxUV": 2017 Gold  # 2019-10-03 Taylorsville home, 2020-09-11 Raleigh home, 2022-08-26 Raleigh neutral, 2022-10-28 Taylorsville home, 2024-08-29 Raleigh home, 2024-09-06 Taylorsville home, 2026-09-04 Taylorsville home
+  Baylor:
+    "LmrYAS8": 1993 Gold  # 1995-09-16 MSU road
+  Bogue Chitto:
+    "cjP5uuh": 2017 White  # 2017-11-03 Taylorsville playoffs
+  Boise State:
+    "IzOcK7M": 2002 Blue  # 2007-09-27 USM road
+    "5c5yCKl": 2002 Blue  # 2008-10-11 USM home
+    "dqbBnwT": 2012 White  # 2012-10-06 USM home
+    "Yc2ueOB": 2013 Black  # 2013-09-28 USM road
+  Bowling Green:
+    "gEuCm6d": 2012 White  # 2013-10-12 MSU home
+    "ershQQo": 2019 Orange  # 2022-09-24 MSU home
+  Cal State Fullerton:
+    "tYJzvC0": 1988 Navy  # 1990-09-15 MSU home, 1991-08-31 MSU home
+  Calhoun City:
+    "LO8Qo3i": 2020 Black  # 2020-12-05 Taylorsville playoffs
+  California:
+    "SPt8cVy": 1990 Navy  # 2003-08-30 USM road
+    "RFEBWwh": 1990 Navy  # 2004-12-04 USM home
+  Charleston Southern:
+    "W6c5kgX": 2013 White  # 2017-09-02 MSU home
+  Charlotte:
+    "a6edcjG": 2013 White  # 2015-10-24 USM road
+    "0OuYDUk": 2015 Green  # 2016-11-05 USM home
+    "lAlARFq": 2016 White  # 2017-11-18 USM home
+    "th0C2AB": 2018 Black  # 2018-10-27 USM road
+  Choctaw Central:
+    "Len9Yqo": 2013 Maroon  # 2013-10-25 Raleigh road
+    "6XeoRfR": 2014 Maroon  # 2014-10-24 Raleigh home
+  Choctaw County:
+    "Ht4MQdp": 2013 Navy  # 2013-10-04 Raleigh road
+    "w6u8chV": 2013 Navy  # 2014-10-03 Raleigh home
+  Cincinnati:
+    "wibOgka": 1993 Black  # 2003-10-04 USM road
+    "sv679gk": 1993 Black  # 2004-11-06 USM home
+    "bH1Tyuu": 2005 Black  # 2007-12-22 USM bowl
+  Clarkdale:
+    "2BYKdkh": 2011 Maroon  # 2011-09-30 Taylorsville home
+    "4akSGf5": 2012 Maroon  # 2012-09-28 Taylorsville road
+    "XMP6Rcj": 2017 Maroon  # 2017-10-27 Taylorsville road
+    "naNa6QA": 2017 Maroon  # 2018-10-26 Taylorsville home
+    "bW5VMsJ": 2023 Maroon  # 2023-11-10 Raleigh playoffs
+  Clemson:
+    "QSsRWz1": 1977 Orange  # 1999-12-30 MSU bowl
+  Coastal Carolina:
+    "vEMN5XE": 2020 Black America  # 2022-11-12 USM road
+  Collins:
+    "vAmqEGh": 2011 White  # 2011-09-02 Taylorsville home
+    "t8pfEYy": 2012 White  # 2012-09-01 Taylorsville neutral, 2014-08-22 Taylorsville road
+    "1WMsAOX": 2012 White  # 2013-08-23 Taylorsville home, 2014-11-14 Raleigh playoffs
+    "yLnzH89": 2015 White  # 2015-09-18 Taylorsville home
+    "AHtoqLw": 2016 White  # 2016-09-16 Taylorsville road, 2018-11-16 Taylorsville playoffs
+    "I3OjfAh": 2016 White  # 2017-11-24 Taylorsville playoffs
+    "cyQsaf3": 2016 White  # 2019-09-20 Taylorsville road, 2019-11-15 Taylorsville playoffs
+  Colorado State:
+    "wfJAf3V": 1973 Gold  # 1981-10-10 MSU road
+    "29JCDOO": 1982 Green  # 1984-09-08 MSU home
+  Columbia:
+    "3JN1ttY": 2017 Blue  # 2017-09-15 Taylorsville road
+    "ojG0XZa": 2018 Blue  # 2018-09-14 Taylorsville home
+  Crystal Springs:
+    "Qk4JqKC": 2015 Blue  # 2015-10-02 Raleigh road
+    "qLDPXFq": 2016 Blue  # 2016-09-30 Raleigh home
+    "xW3bSng": 2016 Blue  # 2017-09-29 Raleigh road
+    "sghJ9ep": 2015 Blue  # 2018-09-28 Raleigh home
+    "V93KiWI": 2019 White  # 2019-10-04 Raleigh road
+    "krfznjT": 2020 White  # 2020-10-02 Raleigh home
+    "XDJMeGc": 2022 White  # 2021-10-01 Raleigh road
+    "uYYksAB": 2022 White  # 2022-09-30 Raleigh home
+  D'Iberville:
+    "fAN6FFD": 2025 Black  # 2025-08-29 Raleigh road
+    "EwlKc5l": 2025 Black  # 2026-08-28 Raleigh home
+  ETSU:
+    "USfqsc8": 1998 Gold  # 1998-10-17 MSU home
+    "qaTSpGq": 2022 White  # 2022-11-19 MSU home
+  East Carolina:
+    "kvemGvH": 1999 Purple  # 2003-11-29 USM road
+    "izGKUWn": 1999 Purple  # 2004-10-23 USM home
+    "vpVNl4O": 2005 Purple  # 2005-10-01 USM road
+    "46GbA4J": 2006 Purple  # 2006-10-28 USM home, 2008-11-15 USM home
+    "kNQ7inN": 2006 Purple  # 2007-09-15 USM road
+    "onfYoKl": 2006 Purple  # 2009-11-28 USM road
+    "1pGaheM": 2006 Purple  # 2010-10-09 USM home
+    "U25XGjh": 2011 Purple  # 2011-11-05 USM road, 2013-10-19 USM road
+    "I32pN2u": 2011 Purple  # 2012-09-15 USM home
+  East Marion:
+    "2Hmu4AZ": ~  # 2012-11-16 Taylorsville playoffs, 2013-09-27 Taylorsville home
+    "L3x9YDX": 2014 Navy  # 2014-09-26 Taylorsville road
+    "kRqIjyJ": 2015 Navy  # 2015-10-16 Taylorsville road
+    "jHYFWFD": 2015 Navy  # 2016-10-14 Taylorsville home
+    "D2ef39J": 2024 Navy  # 2024-11-15 Taylorsville playoffs
+  Eastern Kentucky:
+    "ilzYS9K": 1980 Maroon  # 2024-08-31 MSU home
+  Enterprise Clarke:
+    "7avtmVS": 2011 Black  # 2011-10-21 Taylorsville home, 2013-09-20 Raleigh home, 2015-11-06 Taylorsville playoffs
+    "1U8goz0": 2011 Black  # 2012-10-19 Taylorsville road, 2014-09-19 Raleigh road
+    "qZB8XDw": 2017 Black  # 2017-10-13 Taylorsville home
+    "IbOvw6y": 2017 Black  # 2018-10-12 Taylorsville road
+    "oqQDh3l": 2017 Black  # 2019-10-18 Taylorsville home, 2020-11-27 Taylorsville playoffs, 2025-10-17 Taylorsville home
+    "FnExs4J": 2017 Black  # 2020-10-16 Taylorsville road, 2026-10-16 Taylorsville road
+  Enterprise Lincoln:
+    "10S0Dx5": 2020 White  # 2020-11-06 Taylorsville playoffs
+    "lXtxvRO": 2021 White  # 2021-09-24 Taylorsville road
+    "3vYI0j6": 2021 White  # 2022-09-23 Taylorsville home
+  Ethel:
+    "gRIPvo5": 2024 Gold  # 2024-11-08 Taylorsville playoffs
+  FAU:
+    "6MLnWSX": 2013 Navy  # 2013-11-16 USM home
+    "2ntbXKS": 2019 Red  # 2019-11-30 USM road
+    "4HtlGNk": 2020 White  # 2020-12-10 USM home
+  FIU:
+    "OcDXPbE": 2008 Navy  # 2013-10-05 USM home
+    "KAVSozH": 2019 White  # 2021-11-27 USM home
+  Florida:
+    "B2mhWz9": 1979 Orange  # 1980-09-27 MSU road, 1982-09-25 MSU road, 1984-09-29 MSU road, 1987-09-26 MSU road, 1988-09-24 MSU road, 1990-09-29 MSU road, 1991-09-28 MSU neutral, 1993-10-02 MSU road, 2001-09-29 MSU road, 2005-10-08 MSU road
+    "tBKjDCX": 1979 Orange  # 1981-09-26 MSU neutral, 1983-09-24 MSU home, 1985-09-28 MSU home, 1986-09-27 MSU home, 1989-09-30 MSU neutral, 1992-10-01 MSU home, 2000-09-30 MSU home, 2004-10-23 MSU home
+    "prt2bar": 1979 Orange  # 2006-09-02 USM road
+    "syKYcVn": 1979 Orange  # 2009-10-24 MSU home
+    "atnce35": 1979 Orange  # 2010-10-16 MSU road
+    "U3642H2": 2018 Orange  # 2018-09-29 MSU home, 2024-09-21 MSU home
+    "fZXqV5o": 2021 Orange Throwback  # 2025-10-18 MSU road
+  Florida State:
+    "j4rsr52": 2015 Gold  # 2017-12-27 USM bowl
+    "L5wFTF4": 2015 Gold  # 2023-09-09 USM road
+  Forest:
+    "yCfjwwd": 2011 Red  # 2011-09-30 Raleigh home, 2013-10-18 Raleigh home
+    "G8UnQEQ": 2011 Red  # 2012-09-28 Raleigh road, 2014-10-17 Raleigh road
+    "i6CnMZ9": 2020 Red  # 2020-11-13 Raleigh playoffs
+    "dwqc0tG": 2025 Red  # 2025-10-10 Raleigh home
+  French Camp:
+    "0VnSywp": 2021 White  # 2021-11-12 Taylorsville playoffs
+  Gardner Webb:
+    "0K4XeEl": 2000 Pewter  # 2007-09-22 MSU home
+  Georgia:
+    "D7ddF5g": 1978 Red  # 1982-10-02 MSU home, 1988-09-17 MSU home, 2005-09-24 MSU home
+    "qFm3X2W": 1978 Red  # 1983-10-01 MSU road, 1989-09-23 MSU road, 2006-10-21 MSU road
+    "x19yG9v": 1996 Red  # 1996-10-05 MSU home
+    "nnOeH38": 1996 Red  # 1997-10-04 MSU road
+    "N8vYn8r": 1978 Red  # 2010-09-25 MSU home
+    "uhkoDEc": 1978 Red  # 2011-10-01 MSU road
+    "J6pS7dr": 1978 Red  # 2017-09-23 MSU road, 2020-11-21 MSU road, 2024-10-12 MSU road
+    "8PuO7Rw": 1978 Red  # 2022-11-12 MSU home, 2025-11-08 MSU home
+  Georgia Southern:
+    "gzP3xXS": 2024 Navy  # 2025-10-09 USM road
+  Georgia State:
+    "L2ERJVN": 2020 White  # 2022-11-05 USM home
+  Georgia Tech:
+    "cfWxDNO": 1978 Gold  # 2008-09-20 MSU road
+    "JzTDxaQ": 1978 Gold  # 2009-10-03 MSU home
+  Grambling:
+    "nDgY1Ma": 1990 Black  # 2021-09-11 USM home
+  Greene County:
+    "gzBJ8sW": 2011 Navy  # 2011-09-16 Taylorsville road
+    "Gi5SWcB": 2011 Navy  # 2012-09-14 Taylorsville home
+  Hamilton:
+    "7yfgt6g": 2022 Blue  # 2022-11-18 Taylorsville playoffs
+  Hazlehurst:
+    "hhoUosE": ~  # 2012-11-02 Raleigh playoffs, 2013-08-30 Taylorsville road
+    "lZIQSd1": 2014 Maroon A  # 2014-08-29 Taylorsville home
+    "KnIvOKy": 2014 Maroon B  # 2014-11-07 Raleigh playoffs
+    "8dQuZwS": 2016 Maroon  # 2016-11-18 Raleigh playoffs
+    "LenyVAj": 2021 Maroon  # 2021-10-28 Raleigh home, 2022-11-25 Raleigh playoffs
+    "wwfNtwZ": 2021 Maroon  # 2022-10-27 Raleigh road
+  Heidelberg:
+    "MHxrQKm": 2013 Blue  # 2013-10-25 Taylorsville home
+    "R7Vfzo3": 2014 Blue  # 2014-10-24 Taylorsville road
+    "uZ3XeUn": 2017 Blue  # 2017-10-20 Taylorsville home
+    "7CZBH0U": 2018 Blue  # 2018-10-19 Taylorsville road
+    "VhigMZi": 2018 Blue  # 2019-10-10 Taylorsville road
+    "IzE4vOq": 2023 Blue  # 2023-11-24 Raleigh playoffs, 2025-09-19 Taylorsville home
+    "hPt7IHH": 2023 Blue  # 2024-11-29 Raleigh playoffs, 2026-09-18 Taylorsville road
+  Houston Cougars:
+    "8X9EFjv": 2000 Red  # 2003-09-20 MSU road, 2003-11-08 USM road, 2005-11-13 USM road, 2006-12-01 USM bowl
+    "1l09IOn": 2000 Red  # 2004-10-07 USM home, 2005-10-22 MSU home, 2006-10-14 USM home
+    "4iwUy4U": 2000 Red  # 2009-10-10 MSU home, 2010-11-20 USM home
+    "Z1uVulZ": 2000 Red  # 2009-10-31 USM road, 2010-10-09 MSU road
+  Illinois:
+    "2P1B62x": 1980 Orange  # 1980-10-04 MSU road
+  Iowa:
+    "UIpGP0E": 1979 Black  # 2019-01-01 MSU bowl
+  Jackson Prep:
+    "b837dKw": 2007 Red  # 2019-09-27 Taylorsville road
+    "roiSX1s": 2007 Red  # 2020-09-25 Taylorsville home
+  Jackson State:
+    "sFDySLh": 2006 Navy  # 2009-09-05 MSU home, 2012-09-01 MSU home
+    "DMfnNnR": 2014 Navy  # 2018-09-01 USM home
+    "Xew5DH7": 2025 White  # 2025-09-06 USM home
+  Jacksonville State:
+    "RW7RKhM": "2002 Red #02"  # 2002-09-14 MSU home
+    "qnYicS4": 2003 Red  # 2006-10-14 MSU home
+    "6eXeNSe": 2024 Red  # 2024-09-21 USM road
+    "w6uCqlK": 2023 White  # 2025-09-27 USM home
+  James Madison:
+    "heNPxhV": 2017 Gold  # 2024-10-26 USM road
+    "Ok5r1ch": 2025 Gold B  # 2026-11-05 USM home
+  Jefferson County:
+    "DSSkgkK": 2015 Blue  # 2015-11-05 Raleigh playoffs
+    "sUWY9Im": 2018 Blue  # 2018-11-02 Raleigh playoffs
+  Jefferson Davis County:
+    "nhnnXrO": 2019 White  # 2019-09-05 Taylorsville home, 2021-11-26 Raleigh playoffs
+    "2QTBS9X": 2019 White  # 2020-11-06 Raleigh playoffs
+    "yynZ1QG": 2023 White  # 2023-09-22 Raleigh home
+    "LRl9Y2k": 2024 Blue  # 2024-09-27 Raleigh road
+    "g6mCSMH": 2024 Blue  # 2025-10-30 Raleigh home
+    "g1O6ijh": 2026 White  # 2026-10-29 Raleigh road
+  Kansas:
+    "2a22V3o": 1979 Blue  # 1981-12-31 MSU bowl
+    "dUdoU4C": 2007 Blue  # 2009-09-26 USM road
+    "pEMthWu": 2010 Blue  # 2010-09-17 USM home
+  Kansas State:
+    "ITaypZU": 1989 Silver  # 2018-09-08 MSU road
+    "JhF28kc": 1989 Silver  # 2019-09-14 MSU home
+  Kemper County:
+    "v2RIBl8": 2016 Gold  # 2016-11-25 Raleigh playoffs
+    "BVwsRcR": 2019 Gold  # 2019-11-08 Raleigh playoffs
+  Kentucky:
+    "CwOAOY8": 1982 White  # 1984-10-13 MSU home
+    "S0YwORN": 1982 White  # 1985-10-12 MSU road
+    "ehcEUpe": 1990 White  # 1990-10-13 MSU road
+    "4pgg2Xv": 1990 White  # 1991-10-12 MSU home
+    "vIjS2kO": 1992 White  # 1992-10-31 MSU road, 1994-10-29 MSU road, 1996-11-09 MSU road
+    "QH0sldP": 1992 White  # 1993-10-30 MSU home, 1995-10-28 MSU home
+    "PwTQzro": 1997 White  # 1997-09-06 MSU home, 1999-11-04 MSU home, 2001-11-03 MSU home
+    "fidqdsT": 1997 White  # 1998-11-07 MSU road, 2000-11-04 MSU road
+    "XLrHAXX": 2001 Blue  # 2002-11-02 MSU home, 2004-10-30 MSU home, 2006-10-28 MSU home, 2008-11-01 MSU home
+    "ERuoc7d": 2001 Blue  # 2003-10-25 MSU road, 2005-10-29 MSU road, 2007-10-27 MSU road
+    "fgZIClc": 2001 Blue  # 2009-10-31 MSU road
+    "6O9Tc5l": 2001 Blue  # 2010-10-30 MSU home
+    "rRD7z4Z": 2011 Blue  # 2011-10-29 MSU road
+    "DsDWW3H": 2012 White  # 2012-10-06 MSU road
+    "RF5AyvY": 2011 Blue  # 2013-10-24 MSU home
+    "yhMYxuw": 2014 Chrome  # 2014-10-25 MSU road
+    "3pTD0FJ": 2014 Blue Chrome  # 2015-10-24 MSU home
+    "xJnOaeC": 2016 Blue A  # 2016-09-03 USM road
+    "sxHVYDw": 2016 Chrome A  # 2016-10-22 MSU road
+    "ohH2PZy": 2016 White A  # 2017-09-02 USM home
+    "IoLf82L": 2016 Blue A  # 2017-10-21 MSU home
+    "URKOB22": 2018 Blue C  # 2018-09-22 MSU road, 2020-10-10 MSU road, 2022-10-15 MSU road
+    "66Sm23B": 2017 White B  # 2019-09-21 MSU home
+    "x8qf7Iw": 2018 Blue C  # 2021-10-30 MSU home
+    "LxgfI9m": 2016 White A  # 2023-11-04 MSU home
+    "vux0yt4": 2016 Blue A  # 2024-08-31 USM road
+  LSU:
+    "RWr1b23": 1980 Gold  # 1980-11-15 MSU neutral, 1982-11-13 MSU home, 1984-11-17 MSU home, 1986-11-15 MSU neutral, 1988-11-12 MSU home, 1990-11-17 MSU neutral, 1993-09-11 MSU home, 1995-09-09 MSU home, 1997-09-13 MSU home, 1999-10-23 MSU home, 2001-10-20 MSU home, 2003-09-27 MSU home, 2005-10-01 MSU home, 2007-08-30 MSU home
+    "Y318cFb": 1980 Gold  # 1981-11-14 MSU road, 1983-11-12 MSU road, 1985-11-16 MSU road, 1987-11-14 MSU road, 1989-11-18 MSU road, 1991-11-16 MSU road, 1992-09-12 MSU road, 1994-09-10 MSU road, 1996-10-26 MSU road, 1998-10-24 MSU road, 2000-10-21 MSU road, 2002-09-28 MSU road, 2004-09-25 MSU road, 2006-09-30 MSU road, 2008-09-27 MSU road
+    "tCQfafA": 1980 Gold  # 2009-09-26 MSU home, 2011-09-15 MSU home, 2013-10-05 MSU home
+    "2rKkgkn": 1980 Gold  # 2010-09-18 MSU road, 2012-11-10 MSU road
+    "wukzuFC": 2014 Gold  # 2014-09-20 MSU road
+    "Qp5F5WE": 2014 Gold  # 2015-09-12 MSU home, 2017-09-16 MSU home, 2019-10-19 MSU home, 2021-09-25 MSU home, 2023-09-16 MSU home
+    "e44A1IU": 2016 White  # 2016-09-17 MSU road
+    "fKUYvmW": 2015 White  # 2016-10-15 USM road
+    "hXfeq7i": 2018 Purple  # 2018-10-20 MSU road
+    "eLQpKxb": 2014 Gold  # 2020-09-26 MSU road, 2022-09-17 MSU road, 2026-10-17 MSU road
+  Lawrence County:
+    "JmzA8N7": 2017 Black  # 2017-09-01 Raleigh home
+    "0tYNDhS": 2018 Black  # 2018-08-31 Raleigh road
+    "L4hqlJZ": 2021 White  # 2021-09-17 Taylorsville home
+    "zMLYPuA": 2022 White  # 2022-09-16 Taylorsville road
+  Leake County:
+    "fXRF5wQ": 2011 Orange  # 2011-11-04 Taylorsville playoffs
+    "CsCoaV2": 2023 White  # 2023-10-26 Taylorsville home
+    "fFLFwmd": 2024 White  # 2024-10-31 Taylorsville road
+    "TxkQeT6": 2025 Black  # 2025-11-21 Taylorsville playoffs
+  Liberty:
+    "gAUKIKE": 2019 Red  # 2020-10-24 USM road
+    "a1diw5M": 2019 White  # 2022-09-03 USM home
+  Louisiana:
+    "pwIqyrz": 1987 Red  # 1987-09-05 MSU home
+    "SdLf1JN": 2002 Red  # 2003-11-01 USM home, 2008-08-30 USM home
+    "z9n74hV": 2016 Red  # 2016-12-17 USM bowl
+    "UcNGE5T": 2016 Red  # 2018-09-15 MSU home
+    "bWabBeY": 2019 Red  # 2019-08-31 MSU neutral
+    "OIACyck": 1987 Red  # 2022-10-27 USM home, 2026-10-24 USM home
+    "QahZPwh": 2022 Red  # 2023-11-09 USM road
+    "7TAqQCw": 2022 Red  # 2024-10-05 USM home
+    "VQ2xHqi": 2023 White  # 2025-10-18 USM road
+  Louisiana Tech:
+    "OiKpe69": 1970 Red  # 1980-09-13 MSU home
+    "blSvPDu": 1983 Red  # 1987-09-19 MSU home, 1988-09-03 MSU home
+    "iCwqDQs": 1996 Red  # 1996-09-21 MSU home
+    "v1mJcrT": 2008 Red  # 2008-08-30 MSU road
+    "ZQIrpcI": 2008 Red  # 2010-09-25 USM road
+    "bM5A40R": 2008 Red  # 2011-09-03 USM home, 2011-09-24 MSU home
+    "513DX1u": 2013 Red  # 2013-11-09 USM road
+    "d7fJutl": 2014 White  # 2014-10-25 USM home
+    "iBgBSGm": 2014 White  # 2015-10-17 MSU home, 2021-09-04 MSU home
+    "yB0uqvg": 2014 White  # 2015-11-28 USM road
+    "C5dtImt": 2016 White  # 2016-11-26 USM home
+    "rRCXVXS": 2016 White  # 2017-09-09 MSU road, 2019-10-19 USM road
+    "xK0YjdJ": 2018 Red  # 2017-10-21 USM road
+    "9HAI1AY": 2016 White  # 2018-11-03 MSU home, 2020-09-19 USM home
+    "qRoswPI": 2018 Red  # 2018-11-17 USM home
+    "NV7VLwc": 2018 Red  # 2021-11-19 USM road
+    "YANQJfC": 2022 Red  # 2025-09-20 USM road, 2026-11-14 USM road
+  Louisville Cardinals:
+    "WE3mmop": 2003 White  # 2009-10-10 USM road
+    "HtOZCAl": 2010 White  # 2010-12-21 USM bowl
+    "y34lMNX": 2010 White  # 2012-09-29 USM home
+    "qEmPPSU": 2016 Red  # 2017-12-30 MSU bowl
+    "ACSMBxp": 2018 Black  # 2019-12-30 MSU bowl
+  Loyd Star:
+    "evjA5Db": 2013 White  # 2013-11-08 Taylorsville playoffs
+    "2CWbXei": 2024 White  # 2024-11-22 Raleigh playoffs
+  Lumberton:
+    "tWplMHL": 2012 Black  # 2012-11-09 Taylorsville playoffs
+    "dr7UIM9": 2017 Black  # 2017-10-06 Taylorsville home
+    "TnHWz8f": 2018 Black  # 2018-10-05 Taylorsville road
+    "5qd595K": 2020 Black  # 2021-10-15 Taylorsville road
+    "ZWctrO6": 2022 Black  # 2022-10-14 Taylorsville home, 2023-11-10 Taylorsville playoffs, 2026-10-29 Taylorsville home
+    "bED0TK0": 2022 Black  # 2025-10-30 Taylorsville road
+  Madison LA:
+    "KkD3Zjo": 2012 Blue  # 2012-10-26 Raleigh home
+  Madison St. Joseph:
+    "PncBUC5": 2014 Navy  # 2014-11-07 Taylorsville playoffs
+  Madison-Ridgeland Academy:
+    "wnkSRwL": 2013 Navy  # 2013-09-06 Taylorsville home
+    "bq5UhAY": 2014 White  # 2014-09-05 Taylorsville road, 2015-09-04 Taylorsville road
+    "eXZm5hH": 2016 White  # 2016-09-02 Taylorsville home
+    "tos7grf": 2016 White  # 2021-09-24 Raleigh home
+    "0xJb8TN": 2016 White  # 2022-09-23 Raleigh road
+  Magee:
+    "cyPBsUZ": ~  # 2015-10-09 Raleigh home
+    "V0P2fMx": 2016 Silver  # 2016-10-07 Raleigh road
+    "h0SnjUx": 2017 Silver  # 2017-10-06 Raleigh home
+    "yeklP6i": 2018 Silver  # 2018-10-05 Raleigh road
+    "pWYETpD": 2018 Silver  # 2019-11-15 Raleigh playoffs, 2020-11-20 Raleigh playoffs
+    "Rn10Xpn": 2021 Silver  # 2021-10-15 Raleigh home, 2022-08-26 Taylorsville neutral
+    "mm9jqbZ": 2021 Silver  # 2022-10-14 Raleigh road, 2023-09-22 Taylorsville road, 2023-10-13 Raleigh road
+    "BKiCMJo": 2024 Silver  # 2024-09-27 Taylorsville home, 2024-10-18 Raleigh home
+    "I0HMlH0": 2025 Silver  # 2025-10-17 Raleigh home
+    "QjOmlFO": 2026 Silver  # 2026-10-16 Raleigh road
+  Maine:
+    "wdgLP5B": 2000 Navy  # 2004-09-18 MSU home
+  Marshall:
+    "zaea4FC": 1993 White  # 2005-11-08 USM road, 2007-10-21 USM road
+    "09QqpnC": 1993 White  # 2006-11-25 USM home, 2008-09-20 USM home
+    "qJ72Q6t": 2008 Green  # 2009-11-14 USM road
+    "efNbL6h": 2010 White  # 2010-10-02 USM home
+    "zD62baF": 2010 White  # 2011-09-10 USM road, 2013-11-02 USM road, 2015-10-09 USM road, 2017-11-25 USM road
+    "F43GwcN": 2010 White  # 2012-10-20 USM home, 2014-11-08 USM home, 2016-10-29 USM home
+    "NYMxDzB": 2010 White  # 2018-11-03 USM home, 2024-11-09 USM home
+  McLaurin:
+    "b5rVSuO": 2011 Green  # 2011-10-07 Raleigh road
+    "NoNGmJ0": 2012 Green  # 2012-10-05 Raleigh home
+    "PaDvQdJ": 2015 Green  # 2015-10-16 Raleigh road
+    "OyNkxvA": 2016 Green  # 2016-10-14 Raleigh home
+    "G2uQxkW": 2017 Green  # 2017-10-13 Raleigh road
+    "kz9hiMt": 2017 Green  # 2018-10-12 Raleigh home
+    "BWutgJl": 2017 Green  # 2019-10-18 Raleigh road
+    "buqIzpa": 2017 Green  # 2020-10-16 Raleigh home
+    "kPZHvq4": 2021 Green  # 2021-10-22 Raleigh road
+    "SowzH6o": 2022 Black  # 2022-10-21 Raleigh home
+    "mJtq0Hi": 2025 White  # 2025-10-03 Raleigh road
+    "UQd7M6c": 2026 White  # 2026-10-02 Raleigh home
+  McNeese State:
+    "KEoaJKW": 2002 Gold  # 2005-09-17 USM home
+  Memphis:
+    "i99LNfH": 1973 Silver  # 1980-10-06 MSU road
+    "PQfL3GD": 1981 Navy  # 1981-09-05 MSU neutral, 1983-11-05 MSU home, 1985-10-05 MSU home
+    "eqSCR8q": 1981 Navy  # 1982-09-18 MSU road, 1984-10-20 MSU road
+    "Xl76D9g": 1986 White  # 1986-10-04 MSU road
+    "9RARRXP": 1986 White  # 1987-10-03 MSU home
+    "qlu7e8v": 1988 White  # 1988-10-01 MSU road
+    "yrEDncA": 1988 White  # 1989-10-21 MSU home
+    "uVNDsMz": 1990 Silver  # 1990-11-10 MSU road
+    "6aV1w6L": 1990 Silver  # 1991-10-19 MSU home
+    "fU6eJbl": 1992 Silver  # 1992-09-19 MSU road
+    "2guY5R7": 1993 Silver  # 1993-09-04 MSU home
+    "eq1PpAy": 1993 Silver  # 1994-09-03 MSU road
+    "Av6Le4q": 1995 Silver  # 1995-09-02 MSU home, 1997-08-30 MSU home
+    "mJuafgc": 1995 Silver  # 1996-11-07 MSU road, 1998-09-12 MSU road
+    "nRL4AZ6": 1999 Blue  # 1999-09-11 MSU home, 2001-09-03 MSU home, 2003-09-13 USM home, 2003-10-11 MSU home, 2005-11-19 USM home, 2007-11-10 USM home
+    "tH3iL92": 1999 Blue  # 2000-09-02 MSU road, 2002-10-19 MSU road, 2004-11-12 USM road, 2006-11-05 USM road, 2008-10-25 USM road
+    "iJfZwoq": 1999 Blue  # 2009-10-17 USM home, 2010-09-04 MSU home, 2011-11-26 USM home
+    "EQZGxWY": 1999 Blue  # 2010-10-16 USM road, 2011-09-01 MSU road, 2012-11-24 USM road
+    "Oj7yynn": 2021 Gray  # 2021-09-18 MSU road
+    "WFbxmhD": 2017 Blue Stripes  # 2022-09-03 MSU home
+  Mendenhall:
+    "LtQa85M": 2017 Black  # 2017-09-22 Raleigh home
+    "ehwMINq": 2017 Black  # 2018-09-21 Raleigh road
+    "vJ9B0zm": 2017 Black  # 2020-09-18 Taylorsville home
+  Miami:
+    "bfSNCyl": 1978 White  # 1980-10-18 MSU road, 1982-10-16 MSU road
+    "VWVGw2b": 1978 White  # 1981-10-17 MSU home, 1983-10-15 MSU home
+    "NI37wQm": 1984 White  # 2022-09-10 USM road
+  Miami OH:
+    "0JWFXP3": 2016 Red  # 2016-12-26 MSU bowl
+  Michigan:
+    "iytnAHR": 1975 Navy  # 2011-01-01 MSU bowl
+  Middle Tennessee:
+    "Wcs5ptQ": ~  # 1999-09-04 MSU home, 2000-10-28 MSU home, 2008-10-25 MSU home
+    "LdcyjH5": 2000 Silver  # 2009-10-17 MSU road, 2009-12-20 USM bowl
+    "JPbAfSt": 2000 Silver  # 2012-10-20 MSU home
+    "dwYtwTR": 2012 Black  # 2013-11-23 USM home
+    "ghiIpvw": 2014 Chrome  # 2014-10-04 USM road
+    "1AK3Qu7": 2017 Silver  # 2021-10-30 USM road
+  Minnesota:
+    "KF5a2oL": 2025 Maroon B  # 2026-09-12 MSU road
+  Mississippi State:
+    "zjMNSAW": 2014 Maroon DWS100  # 2014-08-30 USM road
+    "sn3pzdh": 2015 Maroon A  # 2015-09-05 USM home
+    "6GzqbNU": 2015 White  # 2019-09-07 USM road
+    "IZ9DHPz": 2022 White Script  # 2023-11-18 USM road
+    "NWsWcp8": 2022 Maroon Script  # 2025-08-30 USM home
+  Missouri:
+    "271oYsV": 1980 Black  # 1981-10-03 MSU neutral
+    "CkSxN6x": 1983 Black  # 1984-09-22 MSU road
+    "bKXcs21": 2013 Black Chrome  # 2015-11-05 MSU road
+    "lfWt95q": 2019 White A  # 2020-12-19 MSU home
+    "GoCwNGg": 2023 White G  # 2024-11-23 MSU home
+    "3lnJvl2": 2020 Black D  # 2025-11-15 MSU road
+    "CtgGV3S": 2019 Black A  # 2026-09-26 MSU home
+  Mize:
+    "oLjf9aW": ~  # 2011-09-16 Raleigh road, 2011-10-07 Taylorsville road
+    "afS23PI": 2012 Blue  # 2012-09-14 Raleigh home, 2012-10-05 Taylorsville home
+    "96SXSn2": 2013 Blue  # 2013-09-06 Raleigh road, 2014-10-31 Taylorsville road, 2015-09-04 Raleigh road
+    "JFpmsVr": 2013 Blue  # 2013-11-01 Taylorsville home, 2014-09-05 Raleigh home, 2015-10-08 Taylorsville home
+    "VlI4l6L": 2016 Blue  # 2016-09-02 Raleigh home, 2017-09-01 Taylorsville home, 2018-08-17 Raleigh home
+    "0OtDssD": 2016 Blue  # 2016-10-06 Taylorsville road, 2017-08-18 Raleigh road, 2018-08-31 Taylorsville road
+    "LB1eqZB": 2016 Blue  # 2019-11-01 Taylorsville home
+    "dpK4nkl": 2022 Blue  # 2023-08-25 Taylorsville home, 2023-09-15 Raleigh home
+    "LDXgCah": 2024 Blue  # 2024-08-30 Taylorsville road, 2024-09-20 Raleigh road
+    "iqwTgk1": 2024 Blue  # 2025-08-29 Taylorsville home, 2025-09-19 Raleigh home
+    "fbq9NcQ": 2026 Blue  # 2026-08-28 Taylorsville road
+    "sisSN5E": 2026 Blue America  # 2026-09-18 Raleigh road
+  Morton:
+    "MnIIeB5": 2011 Navy  # 2011-10-21 Raleigh home
+    "UNfxZxZ": 2011 Navy  # 2012-10-19 Raleigh road
+    "mQUjwEh": 2015 Navy  # 2015-10-30 Raleigh home
+    "pESD0zu": 2015 Navy  # 2016-10-28 Raleigh road
+    "dZOU8v3": 2021 Gold  # 2021-11-12 Raleigh playoffs
+    "GZeKDgC": 2022 Navy  # 2022-09-02 Taylorsville home, 2022-11-04 Raleigh playoffs
+    "TA3RcQ1": 2025 Gold  # 2025-09-26 Raleigh road
+    "mFIeBHz": 2025 Gold  # 2026-09-25 Raleigh home
+  Mount Olive:
+    "UjBs35F": 2021 Purple  # 2021-10-01 Taylorsville road, 2023-10-20 Taylorsville road
+    "2sYtGDG": 2021 Purple  # 2022-09-30 Taylorsville home
+    "zc46XRu": 2024 Purple  # 2024-10-25 Taylorsville home
+  Murray State:
+    "AEqr0pI": 2000 Navy  # 2005-09-03 MSU home
+  NC State:
+    "Bxxe9Bc": 1986 White  # 1995-01-01 MSU bowl
+    "mCceWAD": 2000 White  # 2005-10-29 USM road
+    "mlQbAPD": 2000 White  # 2006-09-16 USM home
+    "2HGefhL": 2014 Carbon  # 2015-12-30 MSU bowl
+    "Oruf1lF": 2020 White  # 2021-09-11 MSU home
+  Navy:
+    "YZxZRXO": 1959 Gold  # 1983-09-17 MSU home
+    "8zr4VwU": 1986 Gold  # 2011-10-08 USM road
+  Nebraska:
+    "IOpeBIY": 1970 White  # 1980-12-27 MSU bowl
+    "H8Q7UQQ": 1981 White  # 2003-09-25 USM home
+    "iULnlIR": 1981 White  # 2004-09-11 USM road
+    "LBeJKa6": 1981 White  # 2012-09-01 USM road, 2013-09-07 USM road, 2015-09-26 USM road
+  Newton:
+    "CPGebiB": 2013 Blue  # 2013-08-30 Raleigh road, 2015-08-28 Raleigh road
+    "65Ye2ER": 2013 Blue  # 2014-08-29 Raleigh home
+    "hePtW2a": 2016 Gray  # 2016-08-26 Raleigh home
+  Newton County:
+    "sleYhAb": 2022 Orange  # 2022-09-02 Raleigh road, 2024-09-06 Raleigh road, 2026-09-04 Raleigh road
+    "rw1uZHo": 2022 Orange  # 2023-09-01 Raleigh home, 2025-09-05 Raleigh home
+  North Alabama:
+    "bgHl4ip": 2017 White  # 2020-11-07 USM home
+  North Forrest:
+    "AOZkzDT": 2011 White  # 2011-11-11 Taylorsville playoffs, 2013-10-04 Taylorsville road
+    "fhoeesG": 2011 White  # 2014-10-03 Taylorsville home, 2015-10-23 Taylorsville home
+    "15JQLv7": 2016 White  # 2016-10-21 Taylorsville road, 2017-11-17 Taylorsville playoffs
+    "TJ6a6sK": 2022 White  # 2023-11-03 Raleigh playoffs
+    "7qSWaWI": 2022 White  # 2025-09-26 Taylorsville road
+    "LbfqYei": 2022 White  # 2026-09-25 Taylorsville home
+  North Texas:
+    "0c4UPZr": 2003 Green  # 2004-12-14 USM bowl
+    "e6AHyaQ": 2011 Green  # 2013-10-26 USM home
+    "8vb44n7": 2014 Green  # 2014-10-18 USM road
+    "o4Oboe3": 2015 White  # 2015-10-03 USM home
+    "M0srpuM": 2016 Chrome  # 2016-11-19 USM road
+    "birVKWJ": 2017 White  # 2017-09-30 USM home
+    "lYxtVfN": 2017 Black  # 2018-10-13 USM road
+    "I45YnjU": 2017 Green  # 2019-10-12 USM home
+    "kSE3fKq": 2018 White Throwback  # 2020-10-03 USM road
+    "nhjikLi": 2017 White  # 2021-11-06 USM home
+  Northeast Jones:
+    "5iUmQDM": 2011 Black  # 2011-09-23 Raleigh road
+    "d0VV29O": 2012 Black  # 2012-09-21 Raleigh home
+    "8DWSoWb": 2015 Black  # 2015-09-25 Taylorsville home, 2017-08-18 Taylorsville home
+    "1mODmIl": 2015 Black  # 2016-09-23 Taylorsville road, 2018-08-17 Taylorsville road
+    "6GnaLZo": 2015 Black  # 2019-09-06 Raleigh home
+  Northern Illinois:
+    "6pwRoJj": 2002 Black  # 2025-09-20 MSU home
+  Northside:
+    "mBeAWkb": 2019 Blue  # 2019-12-07 Taylorsville playoffs
+  Northwestern State:
+    "iPZhTN2": 2015 White  # 2015-09-19 MSU home
+    "4aIaMKq": 2018 Purple  # 2022-09-17 USM home
+  Noxubee County:
+    "ngGESBv": 2012 Blue  # 2022-12-02 Raleigh playoffs
+    "w503YdL": 2025 Blue  # 2025-12-06 Raleigh playoffs
+  Ohio:
+    "9tDHvDe": 1996 White  # 2007-01-07 USM bowl
+  Oklahoma:
+    "TVI8l2w": 2018 Crimson  # 2026-10-24 MSU home
+  Oklahoma State:
+    "5ZhuEEn": 1995 White  # 1998-09-19 MSU road
+    "caWxcqA": 1995 White  # 1999-09-18 MSU home
+    "hasi8Eb": 2011 Black  # 2013-08-31 MSU neutral
+  Old Dominion:
+    "xd1B5Io": 2014 White  # 2015-11-21 USM home
+    "dt2feEn": 2016 White  # 2016-11-12 USM road
+    "6FJeM8C": 2021 White  # 2023-10-07 USM home
+    "AgyqGXt": 2021 White  # 2026-11-27 USM road
+  Ole Miss:
+    "519ik9L": 1979 Navy  # 1980-11-22 MSU neutral, 1982-11-20 MSU neutral
+    "i1rAlGM": 1979 Navy  # 1981-11-21 MSU neutral
+    "KSFOsIU": 1983 Powder  # 1983-11-19 MSU neutral, 1985-11-23 MSU neutral, 1987-11-21 MSU neutral, 1989-11-25 MSU neutral, 1991-11-23 MSU home, 1993-11-27 MSU home
+    "SrkJKgp": 1983 Powder  # 1984-11-24 MSU neutral, 1986-11-22 MSU neutral, 1988-11-26 MSU neutral, 1990-11-24 MSU neutral, 1992-11-28 MSU road, 1994-11-26 MSU road
+    "029aa0M": 1995 Navy  # 1995-11-25 MSU home, 1997-11-29 MSU home, 1999-11-25 MSU home, 2001-11-22 MSU home, 2003-11-27 MSU home, 2005-11-26 MSU home, 2007-11-23 MSU home
+    "E5BCnDN": 1995 Navy  # 1996-11-30 MSU road, 1998-11-26 MSU road, 2000-11-23 MSU road, 2002-11-28 MSU road, 2004-11-27 MSU road, 2006-11-25 MSU road, 2008-11-28 MSU road
+    "bVv6TYo": 1995 Navy  # 2009-11-28 MSU home, 2011-11-26 MSU home
+    "9PMEI8Q": 1995 Navy  # 2010-11-27 MSU road, 2012-11-24 MSU road, 2014-11-29 MSU road
+    "gfQeJhg": 2013 Navy  # 2013-11-28 MSU home
+    "qn0oqS2": 1995 Navy  # 2015-11-28 MSU home, 2017-11-23 MSU home, 2019-11-28 MSU home, 2021-11-25 MSU home, 2023-11-23 MSU home
+    "yGGkG9v": 1995 Navy  # 2016-11-26 MSU road, 2018-11-22 MSU road, 2020-11-28 MSU road, 2022-11-24 MSU road, 2024-11-29 MSU road
+    "7xxDvVI": 2025 White Realtree B  # 2025-11-28 MSU home
+    "rnaEqk9": 1983 Powder  # 2026-11-27 MSU road
+  Oregon:
+    "JK6G7Pn": 1999 Green  # 2002-08-31 MSU road
+    "1T3Yw38": 1999 Green  # 2003-08-30 MSU home
+  Pelahatchie:
+    "xLlTFnO": 2023 Black  # 2023-10-26 Raleigh home
+    "yCrrt5V": 2023 Black  # 2024-10-31 Raleigh road
+  Perry Central:
+    "UC5RoYO": 2017 White  # 2017-09-22 Taylorsville road
+    "rT7KRPM": 2017 White  # 2017-11-10 Taylorsville playoffs, 2018-09-21 Taylorsville home, 2018-11-02 Taylorsville playoffs
+  Philadelphia:
+    "KwzKPNK": 2013 Red  # 2013-10-11 Raleigh home, 2016-11-04 Raleigh playoffs
+    "Y5YPFI2": 2013 Red  # 2014-10-10 Raleigh road
+    "Ccmo52x": 2019 Red  # 2019-11-22 Taylorsville playoffs
+    "kGDcRMc": 2020 Red  # 2020-11-13 Taylorsville playoffs
+  Pisgah:
+    "xRHUN17": 2018 Green  # 2018-11-09 Taylorsville playoffs
+    "mVjcHLb": 2023 Black  # 2023-09-29 Raleigh road
+    "RM4uDEX": 2023 Black  # 2024-10-04 Raleigh home, 2025-11-07 Raleigh playoffs
+  Poplarville:
+    "1QZL6jr": 2013 Gold  # 2013-08-23 Raleigh home
+    "sSybqvl": 2014 Gold  # 2014-09-22 Raleigh road
+  Prairie View:
+    "PaoRh5v": 2005 Purple  # 2010-09-11 USM home
+  Prentiss:
+    "jqAu70Y": 2011 White  # 2011-08-26 Taylorsville road
+    "3p8aOlA": 2012 White  # 2012-08-24 Taylorsville home, 2016-11-04 Taylorsville playoffs
+  Presbyterian Christian:
+    "MiytvCp": 2025 Black  # 2025-11-14 Raleigh playoffs
+    "runYXZE": 2025 Black  # 2026-11-06 Raleigh playoffs
+  Puckett:
+    "1HJhhxH": 2011 Maroon  # 2011-08-19 Raleigh home, 2012-11-02 Taylorsville playoffs
+    "eRgaDCi": 2011 Maroon  # 2012-08-17 Raleigh road
+    "LfOBdZ4": 2015 Maroon  # 2015-08-20 Raleigh home
+    "E74B035": 2015 Maroon  # 2015-11-13 Taylorsville playoffs, 2016-08-19 Raleigh road
+    "DmXhaWU": 2015 Maroon  # 2019-10-24 Taylorsville road
+    "FMEruIY": 2015 Maroon  # 2020-10-23 Taylorsville home
+    "HeGpH9w": 2023 Maroon  # 2023-10-06 Raleigh home
+    "Ucqv1j4": 2023 Maroon  # 2024-10-11 Raleigh road
+  Quitman:
+    "SvPq6Ud": 2013 Gold  # 2013-09-20 Taylorsville road
+    "6JuW3zn": 2013 Gold  # 2014-09-19 Taylorsville home
+  Raleigh:
+    "wQ1iFzA": 2004 Maroon  # 2011-09-09 Taylorsville road
+    "o5pTDAi": 2012 Maroon  # 2012-09-07 Taylorsville home
+    "ptAgeC2": 2012 Maroon  # 2013-09-13 Taylorsville road
+    "0TIQXUO": 2014 Maroon  # 2014-09-12 Taylorsville home, 2016-09-08 Taylorsville home
+    "601ATEi": 2014 Maroon  # 2015-09-10 Taylorsville road
+    "Sdmwe75": 2017 Maroon  # 2017-08-25 Taylorsville road
+    "R9r6btv": 2017 Maroon  # 2018-08-23 Taylorsville home
+    "58c2DhT": 2017 Maroon  # 2019-08-29 Taylorsville road
+    "4YevQur": 2020 Maroon  # 2021-09-10 Taylorsville home
+    "cshrlQ8": 2022 Maroon  # 2022-09-09 Taylorsville road, 2024-09-13 Taylorsville road
+    "dV8DuE8": 2022 Maroon  # 2023-09-08 Taylorsville home
+    "Gp8LPGe": 2025 Maroon  # 2025-09-12 Taylorsville home
+    "PnjGCtc": 2026 White  # 2026-09-11 Taylorsville road
+  Resurrection:
+    "3NMrEjM": 2021 Blue  # 2021-11-04 Taylorsville home, 2025-10-10 Taylorsville home
+    "Daz5LWQ": 2021 Blue  # 2022-11-03 Taylorsville road
+    "QQwcIie": 2026 Blue  # 2026-10-08 Taylorsville road
+  Rice:
+    "cUSo2H9": 2007 Navy  # 2007-10-03 USM home
+    "4MRkNVe": 2007 Navy  # 2008-10-18 USM road
+    "vT7gljb": 2007 Navy  # 2011-10-01 USM home
+    "FPMHd0J": 2012 Navy BCA  # 2012-10-27 USM road
+    "KoKgRnw": 2013 White  # 2013-12-31 MSU bowl
+    "0UnqYEG": 2012 Navy  # 2014-09-27 USM home, 2016-10-01 USM home
+    "9O3ZxNT": 2012 Navy  # 2015-11-14 USM road, 2017-11-11 USM road
+    "goqcEZt": 2012 Navy  # 2018-09-22 USM home
+    "VkKbVDa": 2019 Navy  # 2019-10-26 USM road
+    "6Bbi5un": 2020 White  # 2020-10-31 USM home
+    "h9RHAuh": 2020 Navy B  # 2021-10-02 USM road
+    "CyNPco1": 2022 Navy  # 2022-12-17 USM bowl
+  Richton:
+    "vKw920l": 2013 Maroon  # 2013-10-11 Taylorsville home
+    "SnoTifA": 2014 Maroon  # 2014-10-10 Taylorsville road
+    "mR4Bmoo": 2015 Silver  # 2015-10-30 Taylorsville road
+    "e2xMgwX": 2015 Silver  # 2016-10-28 Taylorsville home
+    "49hMm2S": 2021 Maroon  # 2021-10-22 Taylorsville home
+    "3rytOnG": 2021 Maroon  # 2022-10-21 Taylorsville road
+    "Dm6hzfQ": 2025 Maroon  # 2025-10-24 Taylorsville home
+    "cqRsEXZ": 2025 Maroon  # 2026-10-23 Taylorsville road
+  SE Louisiana:
+    "mJX77AD": 2003 Green  # 2006-09-09 USM home, 2008-09-06 MSU home
+    "q2qXYih": 2003 Green  # 2011-09-17 USM home
+    "zwxYZth": 2021 White  # 2023-09-02 MSU home, 2024-09-07 USM home
+  SFA:
+    "pQJeOQY": 2016 White  # 2018-09-01 MSU home
+  SMU:
+    "gllh1zz": 2004 Navy  # 2007-10-13 USM home
+    "EeqAKLJ": 2002 White  # 2008-11-29 USM road
+    "qwCLiAR": 2002 White  # 2011-10-22 USM home
+    "CsLwKYE": 2012 White  # 2012-11-10 USM road
+  Salem:
+    "erJUJ3v": 2021 Gold  # 2021-10-07 Taylorsville home
+    "KpWkHzD": 2022 Black  # 2022-10-06 Taylorsville road
+  Samford:
+    "tt4aZmc": 2015 Navy  # 2016-10-29 MSU home
+  Savannah State:
+    "q0BKPUE": 2016 White  # 2016-09-10 USM home
+  Scott Central:
+    "aah0dgj": 2013 Blue  # 2013-11-15 Taylorsville playoffs
+    "HGyTF2p": 2018 Blue  # 2018-12-01 Taylorsville playoffs
+    "qCkMfBN": 2018 Blue  # 2019-08-22 Taylorsville road, 2020-09-25 Raleigh road, 2023-11-17 Raleigh playoffs
+    "eU64kXR": 2018 Blue  # 2019-09-27 Raleigh home, 2019-11-29 Taylorsville playoffs, 2024-11-15 Raleigh playoffs
+  Seminary:
+    "rILkm2F": 2011 Red  # 2011-09-23 Taylorsville home, 2016-09-16 Raleigh home, 2017-09-08 Taylorsville home, 2018-09-14 Raleigh home, 2018-11-09 Raleigh playoffs
+    "OJnPN2Y": 2011 Red  # 2012-09-21 Taylorsville road, 2015-09-18 Raleigh road, 2017-09-15 Raleigh road, 2018-09-07 Taylorsville road
+    "c78MEic": 2011 Red  # 2019-09-13 Taylorsville home, 2020-09-18 Raleigh home
+    "KNdkTAP": 2011 Red  # 2019-09-20 Raleigh road, 2020-09-11 Taylorsville road
+    "odz8IyI": 2021 Red  # 2021-09-17 Raleigh road, 2025-10-24 Raleigh road
+    "kFANYCQ": 2021 Red  # 2022-09-16 Raleigh home, 2025-11-28 Raleigh playoffs, 2026-10-23 Raleigh home
+  Simmons:
+    "AVThgml": 2023 Blue  # 2023-11-17 Taylorsville playoffs
+    "71lpcTJ": 2025 Blue  # 2025-11-28 Taylorsville playoffs
+  Simpson Academy:
+    "w8U7kxi": 2018 Red  # 2023-09-15 Taylorsville home
+    "6l416Ap": 2018 Red  # 2024-09-20 Taylorsville road
+  South Alabama:
+    "aGaC0Nh": 2009 White  # 2012-09-22 MSU home
+    "C8ZL04R": 2013 White  # 2014-09-13 MSU road
+    "Mm9CahW": 2013 White  # 2016-09-03 MSU home
+    "m2agcmT": 2020 White  # 2020-09-03 USM home
+    "eQCXuEQ": 2021 White Aaron  # 2021-09-04 USM road
+    "p0DreN1": 2022 White Inverted Navy  # 2022-11-19 USM home
+    "0fN0bjM": 2023 White Mascot Script  # 2023-10-17 USM road
+    "jYw7htB": 2024 White Logo Jags  # 2024-11-23 USM home
+    "cJTR8nq": 2025 White America  # 2025-11-22 USM road
+    "NjCbabq": 2026 White Jag Head C  # 2026-11-21 USM home
+  South Carolina:
+    "IECmkXX": 1989 Garnet  # 1992-10-17 MSU road, 1994-10-15 MSU road, 1996-09-28 MSU road, 1998-09-26 MSU road
+    "GMYBfMP": 1989 Garnet  # 1993-10-16 MSU home, 1995-10-14 MSU home, 1997-09-27 MSU home
+    "hwXJ49L": 2000 White  # 2000-09-23 MSU road, 2002-10-05 MSU road, 2007-09-29 MSU road
+    "DoabC8o": 2000 White  # 2010-09-02 USM road, 2013-11-02 MSU road
+    "6M3aT3H": 2000 White  # 2011-10-15 MSU home
+    "QGTyuzN": 2016 Garnet  # 2016-09-10 MSU home
+    "5tQHKXI": 2021 White B  # 2023-09-23 MSU road
+    "cxGd7tM": 2026 Black A  # 2026-09-19 MSU road
+  South Delta:
+    "8wMVgbU": 2021 Red  # 2025-11-14 Taylorsville playoffs
+  Southeast Lauderdale:
+    "t3mcjJb": 2013 Blue  # 2013-11-01 Raleigh home
+    "dG6UKSq": 2013 Blue  # 2014-10-31 Raleigh road
+  Southern:
+    "9f6c4QR": 2012 White  # 2017-09-09 USM home
+  Southern Miss:
+    "R2mSL6I": 1980 Black  # 1980-10-11 MSU home
+    "EGcO62p": 1980 Black  # 1981-11-07 MSU neutral
+    "NULC2Zo": 1982 Black  # 1982-10-09 MSU neutral, 1984-10-06 MSU neutral
+    "UtBRQuD": 1982 Black  # 1983-10-08 MSU neutral, 1985-09-21 MSU neutral, 1987-10-17 MSU neutral
+    "3It0Lo5": 1986 Black  # 1986-09-20 MSU neutral
+    "vIjGFVF": 1988 Black  # 1988-10-15 MSU neutral, 1990-09-22 MSU home
+    "veODiHE": 1988 Black  # 1989-09-09 MSU road
+    "gMgUW6j": 2003 Black  # 2014-08-30 MSU home
+    "RzqIalA": 2015 Black  # 2015-09-05 MSU road
+    "rhPBiMs": 2019 Black USM  # 2019-09-07 MSU home
+    "HuKyVTj": 2022 Black  # 2023-11-18 MSU home
+    "tcQiMYs": 2022 Black  # 2025-08-30 MSU road
+  St. Andrew's:
+    "i92eugt": 2011 Navy  # 2011-10-14 Raleigh road, 2017-10-20 Raleigh road
+    "Ck1bVN6": 2012 Navy  # 2012-10-12 Raleigh home
+    "Gir6l5d": 2015 Navy  # 2015-10-23 Raleigh road
+    "dv1vwsT": 2015 Navy  # 2016-10-21 Raleigh home, 2018-10-19 Raleigh home
+    "XbwEF5n": 2019 Navy  # 2019-10-25 Raleigh road
+    "MokEB6g": 2020 Navy  # 2020-10-23 Raleigh home
+    "HclgQQ9": 2023 Navy  # 2023-10-20 Raleigh road
+    "a4hOlIF": 2024 Navy  # 2024-10-25 Raleigh home
+  St. Stanislaus:
+    "I26iBWM": 2019 Black  # 2022-11-11 Raleigh playoffs
+  Stringer:
+    "KrdFOSn": 2019 Maroon  # 2023-10-13 Taylorsville road
+    "GCpTBZa": 2024 Maroon  # 2024-10-18 Taylorsville home
+    "jUF3o9i": 2024 Maroon  # 2025-10-03 Taylorsville home
+    "wrwNraY": 2024 Maroon  # 2026-10-01 Taylorsville road
+  Syracuse:
+    "ScUqdIp": 1981 Orange  # 1985-09-14 MSU home
+    "NKdESgG": 1981 Orange  # 1986-09-06 MSU road
+  TCU:
+    "hanZ87t": 1998 Purple  # 2003-11-20 USM home
+    "9J9C3ot": 1998 Purple  # 2004-11-20 USM road
+  Taylorsville:
+    "4MVMScS": 2008 Gold  # 2011-09-09 Raleigh home
+    "7aPIL6S": 2012 Gold  # 2012-09-07 Raleigh road, 2014-09-12 Raleigh road, 2016-09-08 Raleigh road, 2018-08-23 Raleigh road
+    "rwXPSjP": 2012 Gold  # 2013-09-13 Raleigh home, 2015-09-10 Raleigh home, 2017-08-25 Raleigh home
+    "29bJwwT": 2012 Gold  # 2019-08-29 Raleigh home
+    "hSSqQi1": 2021 Gold  # 2021-09-10 Raleigh road
+    "ZCTHocp": 2021 Gold  # 2022-09-09 Raleigh home
+    "BQ5tMMF": 2021 Gold  # 2023-09-08 Raleigh road
+    "o1PP9gf": 2024 Black  # 2024-09-13 Raleigh home
+    "3hw8rxD": 2025 Black  # 2025-09-12 Raleigh road
+    "vFx0bSt": 2026 Gold  # 2026-09-11 Raleigh home
+  Tennessee:
+    "4ANu8kF": 1983 White  # 1986-09-13 MSU road, 1991-09-21 MSU road, 1995-09-23 MSU road, 1998-12-05 MSU bowl, 2003-11-15 MSU road, 2007-09-08 USM road, 2008-10-18 MSU road
+    "qQMG9xK": 1983 White  # 1987-09-12 MSU home, 1990-09-08 MSU home, 1994-09-24 MSU home, 2002-11-16 MSU home, 2007-10-13 MSU home
+    "qIkBs3E": 1983 White  # 2012-10-13 MSU home
+    "wdCj6T5": 2015 White  # 2017-11-04 USM road
+    "6nZfEWh": 1983 White  # 2019-10-12 MSU road, 2024-11-09 MSU road
+    "Yg4jJbO": 1983 White  # 2025-09-27 MSU home
+  Tennessee State:
+    "LMjmoVK": 2021 Blue  # 2021-11-20 MSU home
+  Tennessee Tech:
+    "QLs8W2C": 2025 White C  # 2026-11-21 MSU home
+  Texas:
+    "dNmyZNN": 1977 White  # 1991-09-07 MSU home
+    "1Cbaaqj": 1977 White  # 1992-09-05 MSU road, 1999-01-01 MSU bowl
+    "cqGv7JQ": 1977 White  # 2024-09-28 MSU road, 2026-10-31 MSU road
+    "h0EMNyB": 1977 White  # 2025-10-25 MSU home
+  Texas A&M:
+    "Jh4EAfD": 1999 Maroon  # 2000-12-31 MSU bowl
+    "QDY2Be8": 2012 Black  # 2012-11-03 MSU home
+    "pUQltFj": 2012 Maroon  # 2013-11-09 MSU road
+    "H8vDpsj": 2014 White Whiteout  # 2014-10-04 MSU home
+    "unvpNpL": 2012 Maroon  # 2015-10-03 MSU road, 2019-10-26 MSU road
+    "Z5DNKdl": 2012 Maroon  # 2016-11-05 MSU home, 2018-10-27 MSU home
+    "Gn9E92K": 2017 Maroon Gradient  # 2017-10-28 MSU road
+    "t0QFm2B": 2020 Maroon  # 2020-10-17 MSU home, 2022-10-01 MSU home, 2024-10-19 MSU home
+    "P8Wal5A": 2020 Maroon  # 2021-10-02 MSU road, 2023-11-11 MSU road
+    "f3hbBue": 2024 Black  # 2025-10-04 MSU road
+  Texas State:
+    "1x2QnZ1": 2012 Gold  # 2013-08-31 USM home
+    "IApdQHb": 2015 White  # 2015-09-19 USM road
+    "TIubaUJ": 2022 Maroon SWT  # 2022-10-22 USM road
+    "4CLKcyQ": 2023 Maroon Bobcats  # 2023-09-30 USM home
+    "qAG0N2k": 2023 White SWT  # 2024-11-15 USM road
+    "NRebqwM": 2025 White Bobcats  # 2025-11-15 USM home
+  Texas Tech:
+    "0M4L2Rg": 2016 Red  # 2021-12-28 MSU bowl
+  Toledo:
+    "GAWBG81": 2022 Navy  # 2024-09-14 MSU home
+  Tri-County Academy:
+    "RrzR5xr": 2023 Navy  # 2023-09-29 Taylorsville road
+  Troy:
+    "174YH8x": 1999 Black  # 2001-10-13 MSU home
+    "CrYgwsa": 1999 Black  # 2002-10-12 MSU home
+    "2hUYk38": 2004 Red  # 2008-12-21 USM bowl
+    "Nrzny85": 2004 Red  # 2012-09-15 MSU road
+    "ZZWRYE4": 2004 Red  # 2013-09-21 MSU home
+    "NJ1gkyP": 2015 Red  # 2015-10-10 MSU home
+    "PSqnKkD": 2015 Chrome  # 2016-09-17 USM home
+    "VXLvl7E": 2019 Red Trojan  # 2019-09-14 USM road
+    "GidlSeL": 2021 Red B  # 2021-09-18 USM home
+    "TGLkEdV": 2022 Red Trojan  # 2022-10-08 USM road
+    "h8wUdZV": 2023 Red E  # 2023-11-25 USM home
+    "QWGMhNt": 2023 Black  # 2024-11-30 USM road
+    "qy2delB": 2024 White  # 2025-11-29 USM home
+    "Gluup58": 2025 White B  # 2026-10-06 USM road
+  Tulane:
+    "igRgIck": 1981 White  # 1982-09-04 MSU road
+    "qr4bRqb": 1983 White  # 1983-09-03 MSU home
+    "VJXZDEu": 1983 White  # 1984-09-01 MSU road
+    "7WL2iCj": 1985 White  # 1985-10-19 MSU home, 1987-11-07 MSU home
+    "heKAdZf": 1985 White  # 1986-10-18 MSU road, 1988-11-19 MSU road
+    "16m83Vg": 1989 White  # 1989-11-11 MSU home, 1991-09-14 MSU home
+    "IOe0RaF": 1989 White  # 1990-10-20 MSU road
+    "MOmdWoG": 1992 White  # 1993-09-25 MSU road
+    "KL3vHed": 1992 White  # 1994-10-22 MSU home
+    "KamunZb": 1998 Green  # 2003-09-13 MSU road, 2004-09-25 USM road, 2006-11-11 USM road, 2007-09-08 MSU road
+    "RKNRWeb": 1998 Green  # 2003-11-15 USM home, 2004-09-04 MSU home, 2005-11-26 USM home, 2006-09-16 MSU home
+    "neLZRp5": 2005 Green  # 2005-09-17 MSU neutral
+    "DTZ3sNn": 1998 Green  # 2009-10-24 USM home
+    "rpfYJ9u": 2010 White  # 2010-11-06 USM road
+    "Hvp3uA1": 2019 White Armed Forces  # 2020-01-04 USM bowl
+    "WourjY2": 2019 Green B  # 2020-09-26 USM home
+    "cA2IKWI": 2022 Green A  # 2022-09-24 USM road
+    "JdR7zPw": 2022 Green B  # 2023-09-16 USM home
+    "TQjcrQ2": 2021 Blue  # 2026-09-26 USM road
+  Tulsa:
+    "5WM3m8Z": 1991 Gold  # 2005-10-08 USM home
+    "mc0tfoN": 1991 Gold  # 2006-10-03 USM road
+    "U5E2573": 2008 Gold  # 2009-11-21 USM home
+    "qIhrdmP": 2010 Gold  # 2010-11-26 USM road
+    "pCQYmVx": 2020 White America  # 2020-12-31 MSU bowl
+  Tylertown:
+    "v7F1BTH": 2016 Blue  # 2016-11-11 Raleigh playoffs
+    "6wxUdTU": 2021 Blue  # 2021-11-19 Raleigh playoffs
+  UAB:
+    "mqn2CBW": 2003 Gold  # 2003-09-04 USM road, 2005-10-21 USM road, 2006-09-23 MSU road, 2007-11-03 USM road
+    "wXF1lmX": 2003 Gold  # 2004-10-09 MSU home, 2004-11-27 USM home, 2006-11-18 USM home, 2007-10-06 MSU home
+    "P9uYLjp": 2008 Gold  # 2008-11-01 USM home
+    "gVcoL7A": 2008 Gold  # 2009-10-01 USM road, 2011-10-08 MSU road, 2011-11-17 USM road
+    "Z1pZa2u": 2008 Gold  # 2010-10-23 MSU home, 2010-10-30 USM home
+    "X5wQM8B": 2012 Gold  # 2012-11-03 USM home
+    "ThFezhc": 2012 Gold  # 2013-11-30 USM road
+    "UoFHJCE": 2014 White  # 2014-09-06 MSU home, 2014-11-29 USM home
+    "efVkbnH": 2017 White  # 2017-10-28 USM home
+    "pydKaeA": 2018 White America  # 2018-11-10 USM road
+    "bfLrq5a": 2019 White  # 2019-11-09 USM home
+    "i7KTCJ8": 2019 White  # 2021-10-16 USM home
+  UCF:
+    "un0LsEP": 1996 Gold  # 1997-10-25 MSU home
+    "rxLpSYi": 2003 Gold  # 2005-10-15 USM home
+    "4veFPld": 2003 Gold  # 2006-09-26 USM road
+    "eP3c4LL": 2007 White  # 2007-10-28 USM home, 2007-12-29 MSU bowl
+    "HRBuoC6": 2007 White  # 2008-11-08 USM road
+    "mJOefBg": 2007 White  # 2009-09-12 USM home, 2011-11-12 USM home
+    "5bjI9Wx": 2007 White  # 2010-11-13 USM road, 2012-10-13 USM road
+  UConn:
+    "DASMuDj": 2026 White Husky  # 2026-09-19 USM home
+  ULM:
+    "oAXxfZl": 1980 Maroon  # 1989-10-07 MSU home
+    "PGLdJ9d": 1995 Maroon  # 1995-09-30 MSU home, 1996-11-02 MSU home, 1997-10-11 MSU home
+    "kcgB20D": 2017 White Flag  # 2017-09-16 USM road
+    "UzCqVk6": 2018 White A  # 2018-09-08 USM home
+    "SPHblp0": 2021 White Warhawk  # 2022-11-26 USM road
+    "9M2R9nm": 2022 White  # 2023-11-04 USM home
+    "iFnQ5Fu": 2024 White  # 2024-10-12 USM road
+    "LRJBLRG": 2025 Red  # 2025-10-25 USM home
+    "3pTbqOF": 2024 White  # 2026-09-05 MSU home
+    "zKslPTx": 2025 Black  # 2026-10-31 USM road
+  UMass:
+    "FBGhgBB": 2013 Maroon  # 2016-09-24 MSU neutral
+    "5RyO036": 2015 White  # 2017-11-04 MSU home
+    "NCvInAR": 2021 White B  # 2024-11-02 MSU home
+  UNC:
+    "IiFlTCs": 1988 Blue  # 1993-01-02 MSU bowl
+  USF:
+    "cCGCBAM": 2003 Gold  # 2003-10-25 USM home
+    "SdPtTMr": 2003 Gold  # 2004-10-02 USM road
+    "Jdqzx9C": 2022 White  # 2024-09-14 USM home
+  UT Martin:
+    "25XOOvt": 2007 White  # 2007-09-01 USM home
+    "7kSinFM": 2008 White  # 2011-11-05 MSU home, 2014-11-08 MSU home
+  UTEP:
+    "lq5d3if": 2000 Orange  # 2007-11-17 USM road
+    "FpHRbHy": 2000 Orange  # 2008-10-04 USM home
+    "f0LOGA6": 2000 Orange  # 2011-10-29 USM road
+    "EA65oHG": 2000 Orange  # 2012-11-17 USM home
+    "ADS25qr": 2014 Orange  # 2014-11-01 USM road
+    "hv9n5XI": 2015 Orange  # 2015-10-31 USM home
+    "iYrad6J": 2016 Navy  # 2016-09-24 USM road
+    "933QfEP": 2017 White  # 2017-10-14 USM home
+    "ICIgP3z": 2018 Orange B  # 2018-11-24 USM road
+    "5qcbcaV": 2018 Orange A  # 2019-09-28 USM home
+    "ToKWPHL": 2020 White  # 2021-10-09 USM home
+  UTSA:
+    "cRj6Syy": 2014 White America  # 2014-11-13 USM road
+    "muzXbcD": 2012 Navy  # 2015-10-17 USM home
+    "EQd5YvH": 2012 Navy  # 2016-10-08 USM road
+    "eb6DByl": 2016 White  # 2017-10-07 USM road
+    "JWLsrxU": 2012 Navy  # 2018-10-20 USM home
+    "zfeYKcQ": 2016 White  # 2019-11-16 USM road
+    "KVcdnFy": 2020 White A  # 2020-11-21 USM home
+    "2cCQesz": 2019 Navy  # 2021-11-13 USM road
+  Union:
+    "6VFGPjy": 2014 Black  # 2014-11-14 Taylorsville playoffs
+    "RDzd60B": 2014 Black  # 2019-11-08 Taylorsville playoffs, 2020-11-20 Taylorsville playoffs
+    "qSRb41s": 2025 Black  # 2025-11-21 Raleigh playoffs
+  Utah:
+    "bOUmjnA": 2001 Red  # 2003-12-31 USM bowl
+  Vanderbilt:
+    "sqxq4l2": 1979 Black  # 1980-09-20 MSU road
+    "KCA6Oyq": 1979 Black  # 1981-09-19 MSU home
+    "XWA2qT6": 1986 White  # 1988-09-10 MSU road
+    "g6EGp5h": 1986 White  # 1989-09-02 MSU home
+    "WY7VdjE": 1991 Gold  # 1998-09-05 MSU home
+    "k4GIHFu": 1999 Gold  # 1999-10-02 MSU road
+    "x9AjWAi": 2002 Gold  # 2003-10-04 MSU home, 2008-10-11 MSU home
+    "afs0P9k": 2002 Gold  # 2004-10-02 MSU road
+    "Q78kSiJ": 2002 Gold  # 2009-09-19 MSU road
+    "YRjx74K": 2011 Black  # 2014-11-22 MSU home
+    "5CbyFb5": 2015 Black  # 2020-11-07 MSU home
+    "6PYWexU": 2021 Gold  # 2021-10-23 MSU road
+    "9ohljXY": 2024 Black  # 2026-11-07 MSU home
+  Vardaman:
+    "bDvhEUu": 2022 Blue  # 2022-11-11 Taylorsville playoffs
+  Velma Jackson:
+    "EreW5j4": 2017 Blue  # 2017-10-26 Raleigh home
+    "F3PIL55": 2017 Blue  # 2018-10-26 Raleigh road
+    "gxs9NdM": 2017 Blue  # 2019-11-01 Raleigh home, 2024-11-22 Taylorsville playoffs
+    "oOGLUfT": 2017 Blue  # 2020-10-30 Raleigh road, 2023-11-24 Taylorsville playoffs
+  Virginia:
+    "8I9QH5v": 2001 Navy  # 2009-09-19 USM home
+    "i107mnB": 2010 Navy  # 2011-09-24 USM road
+  Virginia Tech:
+    "RQS9J03": 1998 Maroon  # 2006-10-21 USM road
+  Washington:
+    "Xf1bJVB": 1999 Gold  # 2015-12-26 USM bowl
+  Wesson:
+    "jX9T7Pl": 2021 White  # 2021-10-08 Raleigh road
+    "lMXr3DE": 2022 White  # 2022-10-07 Raleigh home, 2022-11-18 Raleigh playoffs
+  West Bolivar:
+    "LoHPMiX": 2023 Navy  # 2023-11-03 Taylorsville playoffs
+  West Jones:
+    "FytCXaP": 2020 Green  # 2020-09-04 Raleigh road, 2020-10-08 Taylorsville road
+  West Lauderdale:
+    "mxQrGaR": 2023 Black  # 2023-10-06 Taylorsville home
+    "3PxWYsZ": 2023 Black  # 2024-10-11 Taylorsville road
+  West Lincoln:
+    "ZerzuXg": 2025 White  # 2025-11-07 Taylorsville playoffs
+  West Lowndes:
+    "WVBtxFC": 2021 Navy  # 2021-11-19 Taylorsville playoffs
+  West Marion:
+    "is47apt": 2011 Red  # 2011-11-04 Raleigh playoffs, 2013-09-27 Raleigh road
+    "bT82fyn": 2014 Red  # 2014-09-26 Raleigh home, 2015-11-13 Raleigh playoffs, 2017-09-08 Raleigh home, 2017-11-03 Raleigh playoffs
+    "1c3Dxqo": 2014 Red  # 2018-09-07 Raleigh road
+  West Virginia:
+    "KkvHITw": 1980 Navy  # 2006-10-07 MSU home
+    "FoSWAxy": 1980 Navy  # 2007-10-20 MSU road
+  Western Kentucky:
+    "y1RhgbO": 2011 White  # 2012-09-22 USM road
+    "X6evswL": 2013 Chrome  # 2015-12-05 USM bowl
+    "lJKHSKH": 2013 Chrome  # 2019-11-23 USM home
+    "SRGBkLo": 2020 Chrome  # 2020-11-14 USM road
+    "znRr17o": 2025 Black New Orleans  # 2025-12-23 USM bowl
+  Western Michigan:
+    "uBY924t": 2023 White  # 2023-10-07 MSU home
+  Wilkinson County:
+    "1a6j8Bu": 2021 Green  # 2021-11-05 Raleigh playoffs
+    "qqlsuq9": 2024 Green  # 2024-11-08 Raleigh playoffs
+  Winona:
+    "XSh3wya": 2017 Red  # 2017-12-01 Taylorsville playoffs
+  Yazoo County:
+    "FpaX67r": 2019 Navy  # 2019-10-11 Raleigh home
+    "mtgOi2B": 2019 Navy  # 2020-10-08 Raleigh road
+
+# A game's own helmet, over its image's: an image worn as different helmets,
+# or a title game where neither image is clearly the opponent's.
+games:
+  Mississippi State:
+    1937-01-01: 1936 Gray  # wxLYp8M/P4rBBBy
+    1941-01-01: 1940 Cream  # m8gJeu8/klOynmy
+    1963-12-21: 1963 White  # 87uNLCl/i9mNrHo
+    1974-12-28: 1967 Blue  # VvbKrmC/hdVYIvE
+    1999-09-25: 1999 White  # 1Jdk5cL
+    2001-09-20: 2000 White  # 1Jdk5cL
+    2006-08-31: 2000 White  # 1Jdk5cL
+    2011-12-30: 2001 Black  # zKpxR0l
+    2013-01-01: 2012 Black  # JLftXxv/BGMBj6X
+    2014-12-31: 1978 Gold  # oOyUKmU
+    2023-01-02: 2021 Orange  # 4Z2mRLd/buo7Eyv
+    2026-01-02: 2025 Gold  # enqvWhl/q5GsWsh
+  Southern Miss:
+    2011-12-03: 2000 Red  # sjBDSh0/Z1uVulZ
+    2011-12-24: 2008 Navy  # oj1fl4p/hfdyo0B
+  Raleigh:
+    1995-12-02: 1995 Gold  # rCFmLuE/HkXlxyy
+  Taylorsville:
+    1991-12-06: 1991 Navy  # hhv8KrJ/t1eOZyI
+    1993-12-03: 1993 White  # nQYbBEx/mnXGKiM
+    1994-12-02: 1994 Black  # jGKUrGI/65fBzgu
+    1995-12-01: 1994 Black  # lnqIcSf/mnXGKiM
+    1998-12-04: 1998 Blue  # jGKUrGI/3et5rco
+    2002-12-07: 2002 Maroon  # jGKUrGI/HOEp1oi
+    2007-12-07: 2007 Navy  # BE07TPs/DI6gd9V
