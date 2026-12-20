@@ -224,9 +224,11 @@ def test_logos_and_graphics_name_real_canvases():
 
 @pytest.mark.parametrize("sport", sports())
 def test_shell_rules_name_real_shells_in_order(sport):
-    """Every shell rule names the sport's own shells, with `through` seasons rising and only the last step open."""
+    """Every shell rule is a level's or a registry team's, names the sport's own shells, with `through` seasons rising and only the last step open."""
     order = compose.shell_order(REPO, sport)
+    teams = common.load_teams(REPO)
     for level, steps in common.load_shell_rules(REPO, sport).items():
+        assert level in ("high_school",) or level in teams, level
         assert steps, level
         assert all(shell in order for _, shell in steps), (level, steps)
         throughs = [t for t, _ in steps]
