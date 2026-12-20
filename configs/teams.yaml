@@ -157,6 +157,7 @@ teams:
   Holmes:
   Houston Cougars: { aliases: [Houston] }
   Hutchinson:
+  Idaho:
   Idaho State:
   Illinois:
   Indiana:
@@ -286,7 +287,7 @@ teams:
   Picayune: { mshs: true }
   Pine Bluff:
   Pisgah: { mshs: true }
-  Pitt:
+  Pitt: { aliases: [Pittsburgh] }
   Poplarville: { mshs: true }
   Prairie View: { aliases: [Prarie View, Prairie View A&M] }
   Prentiss: { mshs: true }
@@ -384,6 +385,7 @@ teams:
   UT Martin: { aliases: [Tennessee-Martin] }
   Union Bulldogs: { aliases: [Union (Tennessee), "Union (TN)"] }
   Utah:
+  Utah State:
   UTEP:
   UTRGV:
   UTSA:

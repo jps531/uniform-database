@@ -484,3 +484,16 @@ def test_coaches_from_the_config(site):
     with pytest.raises(Problems) as e:
         build(site)
     assert "Coach for Southern Miss 2015: no such season is imported." in e.value.lines
+
+
+def test_a_view_cfbd_alone_gives_defers_to_a_settled_one():
+    """A tracked opponent's bare CFBD view takes the facts of the view the legacy database settled; two bare views are left."""
+    settled = {"team": "Mississippi State", "date": "1987-10-17", "side": "away", "neutral": True, "score": (14, 18),
+               "forfeit": False, "legacy": [("footballtabledata", 1, "x")]}  # fmt: skip
+    bare = {"team": "Southern Miss", "date": "1987-10-17", "side": "home", "neutral": False, "score": (18, 14),
+            "forfeit": False, "legacy": []}  # fmt: skip
+    views = {"k": [bare, settled], "j": [dict(bare), dict(bare, team="X")]}
+    cfb_games.defer(views)
+    assert views["k"][0] is settled
+    assert (bare["side"], bare["neutral"], bare["score"]) == ("home", True, (18, 14))
+    assert views["j"][1]["team"] == "X" and not views["j"][1]["neutral"]

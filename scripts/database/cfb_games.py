@@ -275,6 +275,24 @@ def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, droppe
     }
 
 
+def defer(views: dict) -> None:
+    """Where two tracked programs' views share a game, one that only CFBD gives takes the facts of one the legacy database settled.
+
+    Southern Miss has no legacy rows before 2003, so its view of a game
+    with Mississippi State then is CFBD's alone; Mississippi State's has
+    its legacy decisions (a neutral site at Jackson). The settled view goes
+    first and the other mirrors it, so the two agree.
+    """
+    opposite = {"home": "away", "away": "home", "neutral": "neutral"}
+    for group in views.values():
+        group.sort(key=lambda v: not v["legacy"])
+        first = group[0]
+        for v in group[1:]:
+            if first["legacy"] and not v["legacy"]:
+                v.update(date=first["date"], side=opposite[first["side"]], neutral=first["neutral"],
+                         score=first["score"][::-1], forfeit=first["forfeit"])  # fmt: skip
+
+
 def build(root: Path, dump: Path, cache: Path) -> dict:
     """Everything the load writes, as hs_games.build returns it; raises Problems if anything is unsettled."""
     cfg = load_config(root)
@@ -312,6 +330,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                 views.setdefault((v["date"], frozenset((team, v["opponent"]))), []).append(v)
             coach = coaches.pop((team, year), None) or cfg["coach_names"].get(s["head_coach"], s["head_coach"])
             out_seasons.append({"team": team, "year": year, "coach": coach, "legacy": s})
+    defer(views)
     games = merge(views, problems)
     known = {name: details for name, details in places.values()}
     apply_extras(games, cfg["games"], {**known, **cfg["venues"]}, index, problems)
