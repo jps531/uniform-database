@@ -459,6 +459,39 @@ config, and so does the program's `number_rules`. Loaded into a scratch
 database: 301 appearances, 123 combinations, 86 patches, 4 chosen files (2
 games, 2 views each) and 14 number rules; a second run changed nothing.
 
+**What Mississippi State wore** (`hs_uniforms.py --config
+configs/imports/cfb_uniforms.yaml`, its second program). The same import,
+reviewed row by row: the old database's 49 helmet, 82 jersey and 46 pants
+rows, mapped to the drawn elements, with:
+
+- **Matte helmets.** Where the artwork has a matte element (2011, 2012,
+  2015, 2018, 2019 maroon), a matte row maps to it; where it has none (the
+  white, black and bulldog helmets), to the plain one.
+- **Rows dated after any drawing** take the newest element of their kind
+  drawn by their season: the 1980-1983 jerseys are 1973's.
+- **Held rows and `by_game`.** The 1996 interlocking helmet, worn again in
+  2023, 2025 and 2026, and the 2000 white helmet, worn again in 2025 and
+  2026, are held. The "2011 Music City Bowl" helmet row is `2011 Maroon
+  Matte B` in 2011 and `2012 Maroon Matte B` in 2012, and with `by_game`
+  the 2014 bowl takes `2011 Maroon Matte B` again: a row's `by_game` gives
+  a game, by date, any of its listed elements, so an older piece can come
+  back in any later game.
+- **Bowls.** A bowl jersey's old row is its base jersey, and the patch
+  comes from the game's event, as for Southern Miss. The 2014 Orange
+  Bowl's jersey is `2014 White DWS100`. Six bowl games get no patch: the
+  vocabulary has no Orange Bowl, Sun Bowl or SEC Championship patch.
+- **Numbers and players** from the numbers-and-players review: #1 by
+  default, a season rule for every season from 1936 to 2026 (1945 is #41
+  Billy Howard, between Shorty McWilliams's 1944 and 1946-1948), and
+  single games: #36 Chris Relf in the 2010 Gator Bowl, #10 Keytaon
+  Thompson in the 2017 TaxSlayer Bowl and the 2018 opener, #3 KJ Costello
+  in the 2020 opener, and #1 Kelley Jones from the 2026 LSU game on
+  (Kamario Taylor before).
+
+Loaded into a scratch database: 566 appearances, 161 combinations (from
+242 old ones), 22 bowl patches and 73 number rules, every appearance
+numbered with its player (31 players); a second run changed nothing.
+
 ## Fetched data
 
 Pages and API responses fetched for an import are kept in `cache/` at the

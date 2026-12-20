@@ -169,7 +169,7 @@ def test_a_bad_mapping_is_refused(site):
     with pytest.raises(hs_uniforms.Problems) as e:
         build(site)
     assert e.value.lines == [
-        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file}."
+        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file, by_game}."
     ]
 
 
@@ -421,6 +421,29 @@ def test_pieces_without_their_number(capsys):
     assert "no 8 drawn on jersey 'J': nothing to show in 2001." in out
 
 
+def test_by_game_picks_a_listed_element(extra):
+    """`by_game` gives a game a listed element other than the newest out by its season; a date of no such game is a problem."""
+    extra_mapping(
+        extra,
+        numbers=[],
+        jersey={**EXTRA_MAPPING["programs"][0]["jersey"],
+                3: {"elements": ["2015 White", "2018 White"], "held": True, "by_game": {"2019-09-06": "2015 White"}}},
+    )  # fmt: skip
+    games = EXTRA_TABLES["game"]
+    dump_tables(extra["dump"], "raleightabledata", {**EXTRA_TABLES, "game": (games[0], [*games[1], (4, 2020, "2020-09-04", "Mize", 3)])})  # fmt: skip
+    (p,) = build_extra(extra)["programs"]
+    assert [g["elements"][1] for g in p["games"]][2:] == ["2015 White", "2018 White"]
+    extra_mapping(
+        extra,
+        numbers=[],
+        jersey={**EXTRA_MAPPING["programs"][0]["jersey"],
+                3: {"elements": ["2015 White", "2018 White"], "held": True, "by_game": {"2019-09-07": "2015 White"}}},
+    )  # fmt: skip
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_extra(extra)
+    assert "raleightabledata jersey 3: by_game 2019-09-07 is no game of this row." in e.value.lines
+
+
 def test_drawn_patches_skip_undrawn_jerseys(extra):
     """With `drawn`, a patch lands only on games whose element in that slot has a file drawn with it."""
     extra_mapping(extra, patches=[{"token": "SBC", "seasons": [2015, 2019], "drawn": True}])
@@ -483,6 +506,9 @@ def test_extra_problems_are_listed_together(extra):
         {"numbers": [{"number": "4", "colour": "white"}]},
         {"jersey": {1: {"elements": ["2015 White"], "colour": "white"}}},
         {"jersey": {1: {"elements": [], "held": True}}},
+        {"jersey": {1: {"elements": ["2015 White"], "by_game": {"2015-09-04": "2018 White"}}}},
+        {"jersey": {1: {"elements": ["2015 White"], "by_game": ["2015 White"]}}},
+        {"jersey": {1: {"elements": ["2015 White"], "by_game": {2015: "2015 White"}}}},
     ],
 )
 def test_malformed_extras_are_refused(extra, changes):
