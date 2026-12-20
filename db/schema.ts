@@ -444,28 +444,6 @@ export const combinationElements = pgTable(
 );
 
 /**
- * The file a combination shows in one view of one slot, where one file is
- * meant: a number (`2013 Black 44` in each jersey view, and `2003 Black
- * Speed G 44` on the helmet's back). A view with no row shows the element's
- * usual file. Each file is the slot's element's, in that view; the loader
- * checks that.
- */
-export const combinationFiles = pgTable(
-  "combination_files",
-  {
-    combinationId: integer()
-      .notNull()
-      .references(() => combinations.id, { onDelete: "cascade" }),
-    slot: slot().notNull(),
-    viewpoint: viewpoint().notNull(),
-    fileId: integer()
-      .notNull()
-      .references(() => elementFiles.id),
-  },
-  (t) => [primaryKey({ columns: [t.combinationId, t.slot, t.viewpoint] }), index().on(t.fileId)],
-);
-
-/**
  * Where games are played. Mississippi high school venues carry the playoff
  * engine's location id, and their coordinates are copied from it, so a map
  * shows the same place on both sites.
@@ -733,4 +711,74 @@ export const appearanceNames = pgView("appearance_names", {
       )
       LEFT JOIN team_names n ON n.team_id = a.team_id
         AND s.year_start BETWEEN COALESCE(n.first_season, s.year_start) AND COALESCE(n.last_season, s.year_start)`,
+);
+
+/**
+ * A uniform number to show, and the player who wore it: a number picks the
+ * drawn file each slot shows in each view (the element's file with that
+ * number, else its unnumbered one). A rule's scope is its program; with a
+ * span of seasons (`firstSeason`, `lastSeason`, either open), those
+ * seasons; with an element, that jersey in those seasons; with a
+ * combination, that combination in those seasons; with an appearance, that
+ * game alone. A game's number is the rule of the narrowest scope that
+ * covers it: game, then combination, then jersey, then season, then
+ * program (`appearance_numbers`). Loaded from a uniform config's `numbers`.
+ */
+export const numberRules = pgTable(
+  "number_rules",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    programId: integer()
+      .notNull()
+      .references(() => programs.id, { onDelete: "cascade" }),
+    firstSeason: smallint(),
+    lastSeason: smallint(),
+    /** A jersey element: the rule is for that jersey in its seasons. */
+    elementId: integer().references(() => elements.id, { onDelete: "cascade" }),
+    combinationId: integer().references(() => combinations.id, { onDelete: "cascade" }),
+    appearanceId: integer().references(() => appearances.id, { onDelete: "cascade" }),
+    /** Opaque: `03` is not `3`. Never cast to a number. */
+    number: text().notNull(),
+    /** Who wore it, where known: `Ty Keyes`. */
+    player: text(),
+  },
+  (t) => [
+    index().on(t.programId),
+    check("number_rule_number", sql`${t.number} <> ''`),
+    check("number_rule_scope", sql`num_nonnulls(${t.elementId}, ${t.combinationId}, ${t.appearanceId}) <= 1`),
+    check("number_rule_game_has_no_seasons", sql`${t.appearanceId} IS NULL OR num_nonnulls(${t.firstSeason}, ${t.lastSeason}) = 0`),
+    check("number_rule_order", sql`${t.firstSeason} IS NULL OR ${t.lastSeason} IS NULL OR ${t.firstSeason} <= ${t.lastSeason}`),
+  ],
+);
+
+/**
+ * Each appearance's number and player: the narrowest number rule of its
+ * combination's program that covers it (game, combination, jersey, season,
+ * program). An appearance no rule covers has no row.
+ */
+export const appearanceNumbers = pgView("appearance_numbers", {
+  appearanceId: integer().notNull(),
+  ruleId: integer().notNull(),
+  number: text().notNull(),
+  player: text(),
+}).as(
+  sql`SELECT a.id AS appearance_id, r.id AS rule_id, r.number, r.player
+      FROM appearances a
+      JOIN combinations c ON c.id = a.combination_id
+      LEFT JOIN seasons s ON s.id = a.season_id
+      CROSS JOIN LATERAL (
+        SELECT r.* FROM number_rules r
+        WHERE r.program_id = c.program_id
+          AND (r.appearance_id = a.id
+            OR r.appearance_id IS NULL
+              AND (r.combination_id = c.id
+                OR r.combination_id IS NULL
+                  AND (r.element_id IS NULL
+                    OR r.element_id = (SELECT ce.element_id FROM combination_elements ce
+                                       WHERE ce.combination_id = c.id AND ce.slot = 'jersey')))
+              AND s.year_start BETWEEN COALESCE(r.first_season, s.year_start) AND COALESCE(r.last_season, s.year_start))
+        ORDER BY r.appearance_id IS NOT NULL DESC, r.combination_id IS NOT NULL DESC, r.element_id IS NOT NULL DESC,
+                 num_nonnulls(r.first_season, r.last_season) > 0 DESC, r.id
+        LIMIT 1
+      ) r`,
 );

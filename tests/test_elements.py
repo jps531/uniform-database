@@ -174,7 +174,7 @@ def test_load_dry_run_then_apply_twice_then_prune(project, database, capsys):
 
 
 def test_stale_rows_still_referenced_stop_the_load(project, database, capsys):
-    """A file gone from the inventory that a combination shows, or an emptied element a legacy row holds, is listed; nothing is written."""
+    """A file gone from the inventory that an appearance shows, or an emptied element a legacy row holds, is listed; nothing is written."""
     write(project, ROWS)
     assert run(project, "load", "--apply") == 0
     with helpers.psycopg_connect(database) as conn:
@@ -185,9 +185,14 @@ def test_stale_rows_still_referenced_stop_the_load(project, database, capsys):
             "INSERT INTO combination_elements (combination_id, slot, element_id) "
             "SELECT c.id, 'pants', e.id FROM combinations c, elements e WHERE e.name = '2013 Dark Gray'"
         )
+        conn.execute("INSERT INTO games (sport, played_on, source) VALUES ('baseball', '2013-03-01', 'csv')")
         conn.execute(
-            "INSERT INTO combination_files (combination_id, slot, viewpoint, file_id) "
-            "SELECT c.id, 'pants', f.viewpoint, f.id FROM combinations c, elements e JOIN element_files f ON f.element_id = e.id "
+            "INSERT INTO appearances (game_id, team_id, side) SELECT g.id, p.team_id, 'home' FROM games g, programs p "
+            "JOIN elements e ON e.program_id = p.id WHERE e.name = '2013 Dark Gray'"
+        )
+        conn.execute(
+            "INSERT INTO appearance_files (appearance_id, slot, viewpoint, file_id) "
+            "SELECT a.id, 'pants', f.viewpoint, f.id FROM appearances a, elements e JOIN element_files f ON f.element_id = e.id "
             "WHERE e.name = '2013 Dark Gray'"
         )
         conn.execute(
@@ -198,7 +203,7 @@ def test_stale_rows_still_referenced_stop_the_load(project, database, capsys):
     write(project, [p for p in ROWS if "Dark Gray" not in p and "Camo" not in p])
     assert run(project, "load", "--apply") == 1
     out = capsys.readouterr().out
-    assert f"{ROWS[3]}: no longer in the inventory, but a combination or appearance shows it." in out
+    assert f"{ROWS[3]}: no longer in the inventory, but an appearance shows it." in out
     assert "Element 'Camo': no files left, but a combination or legacy row points at it." in out
     assert helpers.rows(database, "SELECT count(*) FROM element_files") == [(9,)]
 

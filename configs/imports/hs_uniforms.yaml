@@ -13,6 +13,17 @@
 # element when a newer one of the same colorway and design was out by its
 # season. Anything off stops the import and is listed. Reviewed row by row in
 # December 2026; the comment on each line is the legacy row's own name.
+#
+# Numbers. A program's `numbers` rules say which number its games show, and
+# who wore it: each drawn file numbered so is shown, in every slot and view
+# drawn with it, and a piece without one shows its unnumbered file. A rule
+# gives `number` (quoted text: "08" is not "8"), optionally `player`, and a
+# scope: nothing (the program's default), `seasons` (a season, or [first,
+# last] with either end null), `jersey` (a jersey element, in its seasons),
+# `combination` ([helmet, jersey, pants], in its seasons) or `game` (a date,
+# with no seasons). A game takes the narrowest rule that covers it: game,
+# then combination, then jersey, then seasons, then the program's. A player
+# is named only for the seasons of the rule that names them.
 
 sport: football
 reviewed_by: jps531
@@ -20,6 +31,9 @@ reviewed_by: jps531
 programs:
   - team: Raleigh
     schema: raleightabledata
+    numbers:
+      - { number: "4" }
+      - { number: "4", player: Suntarine Perkins, seasons: [2019, 2022] }
     helmet:
       1: [1995 Maroon]               # 1995 maroon rhs helmet
       2: [2004 Maroon]               # 2011 maroon rhs helmet
@@ -62,6 +76,14 @@ programs:
       11: [2025 Maroon]                           # 2025 maroon pants
   - team: Taylorsville
     schema: taylorsvilletabledata
+    numbers:
+      - { number: "8" }
+      - { number: "32", player: Gary McGill, seasons: [1991, 1994] }
+      - { number: "12", player: Mitch Evans, seasons: [1995, 1996] }
+      - { number: "7", player: Jason Campbell, seasons: [1997, 1999] }
+      - { number: "2", player: Kris Thigpen, seasons: [2002, 2004] }
+      - { number: "3", player: Billy Hamilton, seasons: [2005, 2008] }
+      - { number: "8", player: Ty Keyes, seasons: [2017, 2020] }
     helmet:
       1: [2020 Black]            # 2020 black helmet
       2: [2012 Gold, 2021 Gold]  # 2012 gold helmet

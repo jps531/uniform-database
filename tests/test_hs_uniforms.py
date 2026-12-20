@@ -169,7 +169,7 @@ def test_a_bad_mapping_is_refused(site):
     with pytest.raises(hs_uniforms.Problems) as e:
         build(site)
     assert e.value.lines == [
-        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, number, file}."
+        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file}."
     ]
 
 
@@ -316,11 +316,17 @@ EXTRA_MAPPING = {
             ],
             "helmet": {1: ["2012 Maroon"], 2: {"elements": ["2012 Maroon"], "held": True}},
             "jersey": {
-                1: {"elements": ["2015 White"], "number": "44"},
+                1: ["2015 White"],
                 2: {"elements": ["2015 White"], "file": "2015 White 9 Liberty Bowl A"},
                 3: ["2018 White"],
             },
             "pants": {1: ["2011 Maroon"]},
+            "numbers": [
+                {"number": "1"},
+                {"number": "44", "player": "Jersey Rule", "jersey": "2015 White", "seasons": [2016, None]},
+                {"number": "9", "combination": ["2012 Maroon", "2018 White", "2011 Maroon"], "seasons": 2019},
+                {"number": "44", "player": "Game Rule", "game": "2015-09-04"},
+            ],
         }
     ],
 }
@@ -368,41 +374,48 @@ def build_extra(extra) -> dict:
 
 
 def test_held_rows_numbers_files_and_patches(extra, capsys):
-    """A held row may wear an outdated element; a number shows in every view of every slot drawn with it; a file in every view."""
+    """A held row may wear an outdated element; each game takes its narrowest number rule; a file shows in every view."""
     result = build_extra(extra)
     (p,) = result["programs"]
-    assert [(g["elements"], g["number"], g["patches"], g["files"]) for g in p["games"]] == [
-        (("2012 Maroon", "2015 White", "2011 Maroon"), "44", [("jersey", "SBC")], []),
-        (("2012 Maroon", "2015 White", "2011 Maroon"), None, [("jersey", "SBC")],
+    assert [(g["elements"], g["number"], g["player"], g["patches"], g["files"]) for g in p["games"]] == [
+        (("2012 Maroon", "2015 White", "2011 Maroon"), "44", "Game Rule", [("jersey", "SBC")], []),
+        (("2012 Maroon", "2015 White", "2011 Maroon"), "44", "Jersey Rule", [("jersey", "SBC")],
          [("jersey", "front", R + "Jerseys Front/2015 White/2015 White 9 Liberty Bowl A.png"),
           ("jersey", "icon", R + "Jerseys Icon/2015 White/2015 White 9 Liberty Bowl A.png")]),
-        (("2012 Maroon", "2018 White", "2011 Maroon"), None, [("jersey", "CFB150")], []),
+        (("2012 Maroon", "2018 White", "2011 Maroon"), "9", None, [("jersey", "CFB150")], []),
     ]  # fmt: skip
-    # The left view has two plain files numbered 44, so it takes neither; a file with a patch never counts.
-    assert p["combination_files"] == {
-        (("2012 Maroon", "2015 White", "2011 Maroon"), "44"): [
-            ("helmet", "back", R + "Helmets Back/2012 Maroon/2012 Maroon 44.png"),
-            ("jersey", "back", R + "Jerseys Back/2015 White/2015 White 44.png"),
-            ("jersey", "front", R + "Jerseys Front/2015 White/2015 White 44.png"),
-        ]
-    }
-    assert p["combinations"][0] == (("2012 Maroon", "2015 White", "2011 Maroon"), None)
+    assert p["combinations"] == [
+        ("2012 Maroon", "2015 White", "2011 Maroon"),
+        ("2012 Maroon", "2018 White", "2011 Maroon"),
+    ]
+    assert p["unshown"] == []
     assert p["event_patches"] == "jersey"
     rows = {(r["table"], r["id"]): r for r in p["legacy_rows"]}
     assert rows[("jersey", 0)]["spans"] == [] and hs_uniforms.row_note(rows[("jersey", 0)]) == "No game wears it."
     assert hs_uniforms.row_note(rows[("helmet", 2)]) == "Held: worn after a newer element of its kind was out."
     assert hs_uniforms.row_note(rows[("helmet", 1)]) is None
-    assert hs_uniforms.label((("a", "b"), "44")) == "a / b, no. 44"
+    assert hs_uniforms.label(("a", "b")) == "a / b"
     hs_uniforms.report(result)
     out = capsys.readouterr().out
     assert "held (worn after a newer element of its kind): helmet 2" in out
     assert "season patches: CFB150 on 1 game(s), SBC on 2 game(s)" in out
     assert "1 game(s) show a chosen file: 2015 White 9 Liberty Bowl A" in out
-    assert (
-        "2012 Maroon / 2015 White / 2011 Maroon, no. 44 shows its number in helmet back, jersey back, jersey front."
-        in out
-    )
+    assert "number 1, program: 0 game(s)." in out and "number 44 (Game Rule), game: 1 game(s)." in out
     assert "wears that event's patch on its jersey" in out
+
+
+def test_pieces_without_their_number(capsys):
+    """A piece all of whose files are numbered, none with its game's number, is listed by season; a number-less game too."""
+    files = {("T", "football", "jersey", "J"): [{"number": "3"}], ("T", "football", "helmet", "H"): [{"number": None}]}
+    games = [{"elements": ("H", "J", "P"), "number": "8", "year": 2001}, {"elements": ("H", "J", "P"), "number": None, "year": 2000},
+             {"elements": ("H", "J", "P"), "number": "3", "year": 2002}]  # fmt: skip
+    gaps = hs_uniforms.unshown(games, files, "T", "football")
+    assert gaps == [("jersey", "J", "8", [2001]), ("jersey", "J", None, [2000])]
+    hs_uniforms.report({"programs": [{"team": "T", "games": [], "combinations": [], "legacy_rows": [], "numbers": [],
+                                      "unshown": gaps, "event_patches": None}]})  # fmt: skip
+    out = capsys.readouterr().out
+    assert "no number set and every file numbered on jersey 'J': nothing to show in 2000." in out
+    assert "no 8 drawn on jersey 'J': nothing to show in 2001." in out
 
 
 def test_drawn_patches_skip_undrawn_jerseys(extra):
@@ -413,36 +426,40 @@ def test_drawn_patches_skip_undrawn_jerseys(extra):
 
 
 def test_extra_problems_are_listed_together(extra):
-    """Undrawn numbers and files, unknown or unworn patches, two numbers in one game, and a held row's element worn unheld."""
+    """Undrawn files, unknown or unworn patches, an unknown jersey, rules that number no game or overlap, and a held row worn unheld."""
     extra_mapping(
         extra,
         patches=[{"token": "Nope", "seasons": [2015, 2015]}],
         helmet={1: ["2012 Maroon"], 2: ["2012 Maroon"]},
-        jersey={1: {"elements": ["2015 White"], "number": "45"}, 2: {"elements": ["2015 White"], "file": "Nothing"}, 3: ["2018 White"]},
+        jersey={1: ["2015 White"], 2: {"elements": ["2015 White"], "file": "Nothing"}, 3: ["2018 White"]},
+        numbers=[{"number": "1", "jersey": "Nope"}],
     )  # fmt: skip
     with pytest.raises(hs_uniforms.Problems) as e:
         build_extra(extra)
     assert e.value.lines == [
-        "raleightabledata jersey 1: '2015 White' has no file numbered '45'.",
         "raleightabledata jersey 2: no element it lists has a file 'Nothing'.",
         "raleightabledata patch 'Nope' is not a football patch in the vocabulary.",
+        "raleightabledata number rule 1: jersey 'Nope' is not a Raleigh jersey element.",
     ]
     extra_mapping(
         extra,
         patches=[{"token": "SBC", "seasons": [1990, 1990]}],
-        helmet={1: {"elements": ["2012 Maroon"], "number": "44"}, 2: ["2012 Maroon"]},
-        jersey={1: {"elements": ["2015 White"], "number": "9"}, 2: {"elements": ["2015 White", "2018 White"], "file": "2015 White 9 Liberty Bowl A"}, 3: ["2018 White"]},
+        helmet={1: ["2012 Maroon"], 2: ["2012 Maroon"]},
+        jersey={1: ["2015 White"], 2: {"elements": ["2015 White", "2018 White"], "file": "2015 White 9 Liberty Bowl A"}, 3: ["2018 White"]},
+        numbers=[{"number": "7", "seasons": [2015, 2016]}, {"number": "8", "seasons": [2016, None]},
+                 {"number": "5", "game": "1999-01-01"}],
     )  # fmt: skip
     dump_tables(extra["dump"], "raleightabledata", {**EXTRA_TABLES, "game": (EXTRA_TABLES["game"][0], [*EXTRA_TABLES["game"][1], (4, 2018, "2018-12-30", "Mize", 2)])})  # fmt: skip
     with pytest.raises(hs_uniforms.Problems) as e:
         build_extra(extra)
     assert e.value.lines == [
-        "raleightabledata game 1 (2015): its rows name numbers 44, 9.",
         "raleightabledata game 2 (2016): helmet 2 takes '2012 Maroon', but '2016 Maroon' was out by then.",
         "raleightabledata game 4 (2018): helmet 2 takes '2012 Maroon', but '2016 Maroon' was out by then.",
         "raleightabledata game 4 (2018): '2018 White' has no file '2015 White 9 Liberty Bowl A'.",
         "raleightabledata game 3 (2019): helmet 2 takes '2012 Maroon', but '2016 Maroon' was out by then.",
         "raleightabledata patch 'SBC' (1990–1990) is on no game.",
+        "raleightabledata number rule 5 (game, 1999-01-01) gives no game its number.",
+        "raleightabledata number rules 7 and 8 (season) cover the same seasons.",
     ]
 
 
@@ -452,7 +469,15 @@ def test_extra_problems_are_listed_together(extra):
         {"patches": [{"token": "SBC", "seasons": [2015]}]},
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "slot": "hat"}]},
         {"event_patches": "socks"},
-        {"jersey": {1: {"elements": ["2015 White"], "number": 44}}},
+        {"jersey": {1: {"elements": ["2015 White"], "number": "44"}}},
+        {"numbers": [{"number": 44}]},
+        {"numbers": [{"number": "4", "seasons": [2000]}]},
+        {"numbers": [{"number": "4", "seasons": [2001, 2000]}]},
+        {"numbers": [{"number": "4", "game": "2015-09-04", "seasons": 2015}]},
+        {"numbers": [{"number": "4", "jersey": "2015 White", "combination": ["a", "b", "c"]}]},
+        {"numbers": [{"number": "4", "combination": ["a", "b"]}]},
+        {"numbers": [{"number": "4", "jersey": 7}]},
+        {"numbers": [{"number": "4", "colour": "white"}]},
         {"jersey": {1: {"elements": ["2015 White"], "colour": "white"}}},
         {"jersey": {1: {"elements": [], "held": True}}},
     ],
@@ -478,14 +503,17 @@ PATCHES = """
 SELECT g.played_on, t.label FROM appearance_tokens at JOIN tokens t ON t.id = at.token_id
 JOIN appearances a ON a.id = at.appearance_id JOIN games g ON g.id = a.game_id ORDER BY 1, 2
 """
-COMBINATION_FILES = "SELECT cf.slot::text, cf.viewpoint::text, f.path FROM combination_files cf JOIN element_files f ON f.id = cf.file_id ORDER BY 1, 2"
+NUMBERS = """
+SELECT g.played_on, n.number, n.player FROM appearance_numbers n JOIN appearances a ON a.id = n.appearance_id
+JOIN games g ON g.id = a.game_id ORDER BY 1
+"""
 APPEARANCE_FILES = (
     "SELECT af.viewpoint::text, f.path FROM appearance_files af JOIN element_files f ON f.id = af.file_id ORDER BY 1"
 )
 
 
 def extra_games(database: str) -> None:
-    """Raleigh's three extra games in the database, the second at the Liberty Bowl."""
+    """Raleigh's three extra games in the database, each in its season, the second at the Liberty Bowl."""
     with helpers.psycopg_connect(database) as conn:
         mize = conn.execute("SELECT id FROM teams WHERE name = 'Mize'").fetchone()[0]
         raleigh = conn.execute("SELECT id FROM teams WHERE name = 'Raleigh'").fetchone()[0]
@@ -495,9 +523,16 @@ def extra_games(database: str) -> None:
                 "INSERT INTO games (sport, played_on, source, event) VALUES ('football', %s, 'cfbd', %s) RETURNING id",
                 (day, event),
             ).fetchone()[0]
+            season = conn.execute(
+                "INSERT INTO seasons (program_id, year_start, label) SELECT p.id, %s, %s FROM programs p "
+                "WHERE p.team_id = %s AND p.sport = 'football' "
+                "ON CONFLICT (program_id, year_start) DO UPDATE SET label = EXCLUDED.label RETURNING id",
+                (int(day[:4]), day[:4], raleigh),
+            ).fetchone()[0]
             conn.execute(
-                "INSERT INTO appearances (game_id, team_id, side) VALUES (%s, %s, 'home'), (%s, %s, 'away')",
-                (game, raleigh, game, mize),
+                "INSERT INTO appearances (game_id, team_id, side, season_id) "
+                "VALUES (%s, %s, 'home', %s), (%s, %s, 'away', NULL)",
+                (game, raleigh, season, game, mize),
             )
             conn.execute(
                 "INSERT INTO legacy_rows (schema, \"table\", legacy_id, game_id) VALUES ('raleightabledata', 'game', %s, %s)",
@@ -506,7 +541,7 @@ def extra_games(database: str) -> None:
 
 
 def test_load_writes_files_and_patches(extra, database, capsys):
-    """The number's files are on its combination, view by view; patches and the chosen files are on their games."""
+    """The number rules load, and each game gets its number; patches and the chosen files are on their games."""
     assert elements.main(["load", "--apply", "--root", str(extra["root"])]) == 0
     extra_games(database)
     argv = [
@@ -521,13 +556,11 @@ def test_load_writes_files_and_patches(extra, database, capsys):
     ]
     assert hs_uniforms.main(argv) == 0
     out = capsys.readouterr().out
-    assert "combinations inserted: 3" in out and "patches recorded: 4" in out and "files shown: 2" in out
-    assert "event patches not drawn on the element: 0" in out
-    assert helpers.rows(database, COMBINATION_FILES) == [
-        ("helmet", "back", R + "Helmets Back/2012 Maroon/2012 Maroon 44.png"),
-        ("jersey", "back", R + "Jerseys Back/2015 White/2015 White 44.png"),
-        ("jersey", "front", R + "Jerseys Front/2015 White/2015 White 44.png"),
-    ]
+    assert "combinations inserted: 2" in out and "patches recorded: 4" in out and "files shown: 2" in out
+    assert "event patches not drawn on the element: 0" in out and "number rules: 4" in out
+    assert [(str(d), n, p) for d, n, p in helpers.rows(database, NUMBERS)] == [
+        ("2015-09-04", "44", "Game Rule"), ("2016-12-30", "44", "Jersey Rule"), ("2019-09-06", "9", None),
+    ]  # fmt: skip
     first = helpers.rows(database, PATCHES)
     assert [(str(d), t) for d, t in first] == [
         ("2015-09-04", "Sun Belt Conference"), ("2016-12-30", "Liberty Bowl"), ("2016-12-30", "Sun Belt Conference"),
@@ -553,16 +586,19 @@ def test_load_writes_files_and_patches(extra, database, capsys):
     assert helpers.rows(database, APPEARANCE_FILES) == [
         ("front", R + "Jerseys Front/2015 White/2015 White 9 Liberty Bowl B.png")
     ]
-    # Without the number, the numbered combination is no longer worn, and is deleted.
-    extra_mapping(extra, jersey={**EXTRA_MAPPING["programs"][0]["jersey"], 1: ["2015 White"]})
+    # The rules are the config's: a rerun replaces them; a game rule for a game not in the database is skipped.
+    extra_mapping(extra, numbers=[{"number": "2"}, {"number": "5", "game": "2016-12-30"}])
+    with helpers.psycopg_connect(database) as conn:
+        conn.execute("DELETE FROM legacy_rows WHERE \"table\" = 'game' AND legacy_id = '2'")
     assert hs_uniforms.main(argv) == 0
-    assert "combinations deleted: 1" in capsys.readouterr().out
-    assert helpers.rows(database, COMBINATION_FILES) == []
+    out = capsys.readouterr().out
+    assert "number rules: 1" in out and "number rules for games not in the database: 1" in out
+    assert [n for _, n, _ in helpers.rows(database, NUMBERS)] == ["2", "2", "2"]
 
 
 def test_load_stops_on_missing_tokens_and_files(extra, database, capsys):
-    """A number's file, a shown file or a patch token missing from the database stops the load before anything is written."""
-    write(extra["root"], [p for p in EXTRA if "Jerseys Back" not in p and "Icon" not in p])
+    """A shown file or a patch token missing from the database stops the load before anything is written."""
+    write(extra["root"], [p for p in EXTRA if "Icon" not in p])
     assert elements.main(["load", "--apply", "--root", str(extra["root"])]) == 0
     with helpers.psycopg_connect(database) as conn:
         raleigh = conn.execute("SELECT id FROM teams WHERE name = 'Raleigh'").fetchone()[0]
@@ -580,7 +616,6 @@ def test_load_stops_on_missing_tokens_and_files(extra, database, capsys):
     ]
     assert hs_uniforms.main(argv) == 1
     out = capsys.readouterr().out
-    assert f"{R}Jerseys Back/2015 White/2015 White 44.png: not in the database: run elements.py load first." in out
     assert f"{R}Jerseys Icon/2015 White/2015 White 9 Liberty Bowl A.png: not in the database" in out
     write(extra["root"], EXTRA)
     assert elements.main(["load", "--apply", "--root", str(extra["root"])]) == 0

@@ -222,8 +222,7 @@ def report(result: dict, log=print) -> None:
 # ------------------------------------------------------------------ load
 
 STALE_FILES = """
-SELECT f.id, f.path, EXISTS (SELECT 1 FROM combination_files c WHERE c.file_id = f.id)
-                  OR EXISTS (SELECT 1 FROM appearance_files a WHERE a.file_id = f.id)
+SELECT f.id, f.path, EXISTS (SELECT 1 FROM appearance_files a WHERE a.file_id = f.id)
 FROM element_files f WHERE NOT (f.path = ANY(%s))
 """
 
@@ -299,7 +298,7 @@ def prune(cur, paths: list, counts: dict) -> list:
     cur.execute(STALE_FILES, (paths,))
     for file_id, path, used in cur.fetchall():
         if used:
-            problems.append(f"{path}: no longer in the inventory, but a combination or appearance shows it.")
+            problems.append(f"{path}: no longer in the inventory, but an appearance shows it.")
         else:
             cur.execute("DELETE FROM element_files WHERE id = %s", (file_id,))
             counts["files deleted"] += 1

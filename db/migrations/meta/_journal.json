@@ -43,6 +43,13 @@
       "when": 1797730186949,
       "tag": "0005_team_names",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797745914820,
+      "tag": "0006_number_rules",
+      "breakpoints": true
     }
   ]
 }

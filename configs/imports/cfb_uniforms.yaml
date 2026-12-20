@@ -9,9 +9,7 @@
 # `held: true` marks a row whose element was still worn after a newer one of
 # the same colorway, finish, design and sequence was out: a throwback, or a
 # piece kept on. The import lets only these rows do that; any other row that
-# lands on an outdated element stops it. `number` is the number its games'
-# combination shows (text, never a number), in every view of every slot drawn
-# with it: the 2014 game's jersey and its helmet's back. `file` is the file
+# lands on an outdated element stops it. `file` is the file
 # the row's games show in every view drawn with it: which of 2003 White's two
 # New Orleans Bowl drawings.
 #
@@ -32,6 +30,9 @@ programs:
   - team: Southern Miss
     schema: usmtabledata
     event_patches: jersey
+    # Numbers: see hs_uniforms.yaml. The "black 44" jersey row was one game.
+    numbers:
+      - { number: "44", game: 2014-09-27 }  # Rice
     patches:
       - { token: USM100, seasons: [2010, 2010] }                   # university centennial
       - { token: USMFB100, seasons: [2012, 2012], drawn: true }    # football centennial; not on the throwback
@@ -89,7 +90,7 @@ programs:
       16: [2013 Gold]                               # 2014 gold jerseys
       17: [2013 White]                              # 2014 white jerseys
       18: [2013 Black]                              # 2014 black jerseys
-      19: { elements: [2013 Black], number: "44" }  # 2014 black 44 jerseys
+      19: [2013 Black]  # 2014 black 44 jerseys
       20: [2013 Gold]                               # 2013 gold jerseys
       21: [2013 White]                              # 2013 white jerseys
       22: [2013 Black]                              # 2013 black jerseys
