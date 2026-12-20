@@ -301,7 +301,7 @@ split this way.
 
 Numbers are the config's `numbers` rules (`number_rules`), as you gave
 them: Raleigh is #4, and #4 Suntarine Perkins in 2019-2022; Taylorsville
-is #8 by default, with #32 Gary McGill (1991-1994), #12 Mitch Evans
+is #8 by default, with #10 in 1990 (player not known), #32 Gary McGill (1991-1994), #12 Mitch Evans
 (1995-1996), #7 Jason Campbell (1997-1999), #2 Kris Thigpen (2002-2004),
 #3 Billy Hamilton (2005-2008) and #8 Ty Keyes (2017-2020).
 

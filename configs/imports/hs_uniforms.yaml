@@ -23,7 +23,9 @@
 # `combination` ([helmet, jersey, pants], in its seasons) or `game` (a date,
 # with no seasons). A game takes the narrowest rule that covers it: game,
 # then combination, then jersey, then seasons, then the program's. A player
-# is named only for the seasons of the rule that names them.
+# is named only for the seasons of the rule that names them. A game,
+# combination or jersey rule must give some game its number; a seasons rule
+# may cover seasons with no game imported yet.
 
 sport: football
 reviewed_by: jps531
@@ -78,6 +80,7 @@ programs:
     schema: taylorsvilletabledata
     numbers:
       - { number: "8" }
+      - { number: "10", seasons: 1990 }  # player not known
       - { number: "32", player: Gary McGill, seasons: [1991, 1994] }
       - { number: "12", player: Mitch Evans, seasons: [1995, 1996] }
       - { number: "7", player: Jason Campbell, seasons: [1997, 1999] }

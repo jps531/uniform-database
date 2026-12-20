@@ -326,6 +326,7 @@ EXTRA_MAPPING = {
                 {"number": "44", "player": "Jersey Rule", "jersey": "2015 White", "seasons": [2016, None]},
                 {"number": "9", "combination": ["2012 Maroon", "2018 White", "2011 Maroon"], "seasons": 2019},
                 {"number": "44", "player": "Game Rule", "game": "2015-09-04"},
+                {"number": "3", "seasons": 1990},
             ],
         }
     ],
@@ -401,6 +402,8 @@ def test_held_rows_numbers_files_and_patches(extra, capsys):
     assert "season patches: CFB150 on 1 game(s), SBC on 2 game(s)" in out
     assert "1 game(s) show a chosen file: 2015 White 9 Liberty Bowl A" in out
     assert "number 1, program: 0 game(s)." in out and "number 44 (Game Rule), game: 1 game(s)." in out
+    # A seasons rule may cover no imported game.
+    assert "number 3, season: 0 game(s)." in out
     assert "wears that event's patch on its jersey" in out
 
 
@@ -557,7 +560,7 @@ def test_load_writes_files_and_patches(extra, database, capsys):
     assert hs_uniforms.main(argv) == 0
     out = capsys.readouterr().out
     assert "combinations inserted: 2" in out and "patches recorded: 4" in out and "files shown: 2" in out
-    assert "event patches not drawn on the element: 0" in out and "number rules: 4" in out
+    assert "event patches not drawn on the element: 0" in out and "number rules: 5" in out
     assert [(str(d), n, p) for d, n, p in helpers.rows(database, NUMBERS)] == [
         ("2015-09-04", "44", "Game Rule"), ("2016-12-30", "44", "Jersey Rule"), ("2019-09-06", "9", None),
     ]  # fmt: skip

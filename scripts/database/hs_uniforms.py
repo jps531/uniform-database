@@ -31,8 +31,8 @@ patches on games (`appearance_tokens`): see cfb_uniforms.yaml.
 CHECKS. Every helmet, jersey and pants row of the dump with a name must be
 mapped, and every mapped row must exist; every element named must be in
 the inventory, and must be taken by some game; a file named must be drawn;
-every number rule but the program's must give some game its number, and no
-two rules of one scope may cover the same season; every patch must be a patch in the vocabulary and land on some
+every game, combination or jersey number rule must give some game its
+number, and no two rules of one scope may cover the same season; every patch must be a patch in the vocabulary and land on some
 game; every game must find an element for each slot; and no game may take
 an element when a newer one of the same colorway, finish, design and
 sequence was out by its season, unless its row is held. Anything off stops
@@ -377,11 +377,15 @@ def number_for(rules: list, elements: tuple, year: int, day: str) -> int | None:
 
 
 def rule_problems(schema: str, rules: list, games: list) -> list:
-    """A rule (but the program's) that gives no game its number, and two rules of one scope that overlap."""
+    """A game, combination or jersey rule that gives no game its number, and two rules of one scope that overlap.
+
+    A program's or seasons rule may cover no imported game: it records the
+    program's numbers, games or not (Taylorsville's 2004 games aren't in yet).
+    """
     out = [
         f"{schema} number rule {r['number']} ({r['scope']}{', ' + r['game'] if r['game'] else ''}) gives no game its number."
         for i, r in enumerate(rules)
-        if r["scope"] != "program" and not any(g["rule"] == i for g in games)
+        if r["scope"] not in ("program", "season") and not any(g["rule"] == i for g in games)
     ]
     for i, a in enumerate(rules):
         for b in rules[i + 1 :]:
