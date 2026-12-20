@@ -32,7 +32,20 @@ programs:
     event_patches: jersey
     # Numbers: see hs_uniforms.yaml. The "black 44" jersey row was one game.
     numbers:
-      - { number: "44", game: 2014-09-27 }  # Rice
+      - { number: "9", player: Dustin Almond, seasons: [2003, 2005] }
+      - { number: "25", player: Damion Fletcher, seasons: [2006, 2009] }
+      - { number: "12", player: Austin Davis, seasons: [2010, 2011] }
+      - { number: "18", player: Dominique Sullivan, seasons: 2012 }
+      - { number: "14", player: Nick Mullens, seasons: 2013 }
+      - { number: "9", player: Nick Mullens, seasons: [2014, 2016] }
+      - { number: "44", player: Nick Mullens, game: 2014-09-27 }  # Rice
+      - { number: "25", player: Ito Smith, seasons: 2017 }
+      - { number: "15", player: Jack Abraham, seasons: [2018, 2019] }
+      - { number: "21", player: Frank Gore Jr., seasons: 2020 }
+      - { number: "3", player: Frank Gore Jr., seasons: [2021, 2023] }
+      - { number: "0", player: Rodrigues Clark, seasons: 2024 }
+      - { number: "1", player: Braylon Braxton, seasons: 2025 }
+      - { number: "14", player: Steven Robinson, seasons: 2026 }
     patches:
       - { token: USM100, seasons: [2010, 2010] }                   # university centennial
       - { token: USMFB100, seasons: [2012, 2012], drawn: true }    # football centennial; not on the throwback

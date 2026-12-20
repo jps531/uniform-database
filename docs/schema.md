@@ -430,13 +430,15 @@ the same way, with four things Raleigh and Taylorsville didn't need:
   1997 helmet worn in 2017 is `1991 Black`), or a piece kept on (the 2021
   gold jersey through 2025). Every other row still stops the import if it
   lands on an outdated element.
-- **Numbers.** The program's `numbers` rules (`number_rules`). Southern
-  Miss has one so far: the old "black 44" jersey row was the 2014 Rice
-  game, now a game rule, so that game shows `2013 Black 44` in each jersey
-  view and `2003 Black Speed G 44` on the helmet's back. The import's report
-  lists any piece that has neither its game's number drawn nor an
-  unnumbered file, which has nothing to show until a rule gives it a drawn
-  number: 14 Southern Miss jerseys of 2009-2020, for now.
+- **Numbers.** The program's `numbers` rules (`number_rules`), from the
+  numbers-and-players review: a season rule, with its player, for each of
+  2003 to 2026 (#9 Dustin Almond 2003-2005, #25 Damion Fletcher 2006-2009,
+  through #14 Steven Robinson in 2026), and one game rule. The old "black
+  44" jersey row was the 2014 Rice game, Nick Mullens's #44, so that game
+  shows `2013 Black 44` in each jersey view and `2003 Black Speed G 44` on
+  the helmet's back. Every game takes a number with a file to show: the
+  import's report lists any piece that has neither its game's number drawn
+  nor an unnumbered file, and for Southern Miss there are none.
 - **A chosen file.** A row's `file` is the file its games show
   (`appearance_files`), in every view drawn with it: the 2004 and 2005 New
   Orleans Bowls each show their own of `2003 White`'s two New Orleans Bowl
@@ -455,7 +457,7 @@ the patches and chosen files of every appearance it gives a combination: a
 rerun replaces them, so a correction to one of those games goes in the
 config, and so does the program's `number_rules`. Loaded into a scratch
 database: 301 appearances, 123 combinations, 86 patches, 4 chosen files (2
-games, 2 views each) and 1 number rule; a second run changed nothing.
+games, 2 views each) and 14 number rules; a second run changed nothing.
 
 ## Fetched data
 
