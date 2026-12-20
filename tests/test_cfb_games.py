@@ -308,6 +308,7 @@ def test_main_load_without_a_database(site, monkeypatch, capsys):
     conn = Connection()
     loaded = []
     monkeypatch.setattr(hs_games, "load", lambda c, root, result, sport: loaded.append(sport) or {"games inserted": 7})
+    monkeypatch.setattr(cfb_games, "rehome", lambda c, root, cfg: 0)
     monkeypatch.setenv("DATABASE_URL", "postgresql://unused")
     assert run(site, "load", connector=lambda url: conn) == 0
     assert run(site, "load", "--apply", connector=lambda url: conn) == 0
@@ -321,6 +322,36 @@ def test_main_load_without_a_database(site, monkeypatch, capsys):
     monkeypatch.setattr(hs_games, "load", refuse)
     assert run(site, "load", "--apply", connector=lambda url: conn) == 1
     assert conn.done[-1] == "rollback" and "swapped" in capsys.readouterr().out
+
+
+def test_a_college_opponent_recorded_as_a_high_school_is_moved(site, database, capsys):
+    """An appearance first written under a high school of the same name moves to the college team, once."""
+    teams = {"teams": {**TEAMS["teams"], "Rice": {"mshs": True}, "Rice Owls": {"aliases": ["Rice"]}}}
+    (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump(teams))
+    with helpers.psycopg_connect(database) as conn:
+        conn.execute("INSERT INTO sports (slug, directory, label) VALUES ('football', 'Football', 'Football')")
+        for name, mshs in (("Rice", True), ("Rice Owls", False), ("Southern Miss", False), ("Mize", True)):
+            conn.execute(
+                "INSERT INTO teams (name, slug, mshs) VALUES (%s, %s, %s)", (name, name.lower().replace(" ", "-"), mshs)
+            )
+        for day, other in (("2011-09-10", "Southern Miss"), ("2011-09-17", "Mize")):
+            game = conn.execute(
+                "INSERT INTO games (sport, played_on, source) VALUES ('football', %s, 'cfbd') RETURNING id", (day,)
+            ).fetchone()[0]
+            conn.execute(
+                "INSERT INTO appearances (game_id, team_id, side) SELECT %s, id, CASE name WHEN 'Rice' THEN 'home'::side ELSE 'away'::side END "
+                "FROM teams WHERE name IN ('Rice', %s)",
+                (game, other),
+            )
+    assert run(site, "load", "--apply") == 0
+    assert "appearances moved off a high school: 1" in capsys.readouterr().out
+    # The high school's game against a high school stays its own.
+    assert helpers.rows(database, "SELECT g.played_on::text, t.name FROM appearances a JOIN teams t ON t.id = a.team_id "
+                                  "JOIN games g ON g.id = a.game_id WHERE t.name LIKE 'Rice%' ORDER BY 1") == [
+        ("2011-09-10", "Rice Owls"), ("2011-09-17", "Rice"),
+    ]  # fmt: skip
+    assert run(site, "load", "--apply") == 0
+    assert "appearances moved off a high school: 0" in capsys.readouterr().out
 
 
 def test_load_writes_and_reruns(site, database, capsys):
