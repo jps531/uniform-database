@@ -35,7 +35,8 @@ programs:
 # round. NCAA and NIT rounds are named by the field they leave, as the
 # NCAA's are (Round of 64), whatever the tournament called them that year;
 # the NIT's first round is the Round of 32 in every year Mississippi State
-# played in it but two, set in `games` below. "SEC Semifinals" (one game, 2003) is the SEC Tournament's
+# played in it but two, set in `games` below (1979's Round of 24, 2021's
+# Round of 16). "SEC Semifinals" (one game, 2003) is the SEC Tournament's
 # semifinal, mislabelled; "NCAA Sweet  Sixteen" a typo for Sweet Sixteen.
 types:
   SEC: { conference_game: true }
@@ -102,8 +103,9 @@ games:
   - { team: Mississippi State, date: 1994-03-11, opponent: Kentucky, event: SEC Tournament, round: Quarterfinals }
   - { team: Mississippi State, date: 1995-03-10, opponent: Florida, event: SEC Tournament, round: Quarterfinals }
   # NIT first rounds in years the field wasn't 32 (Wikipedia's tournament
-  # pages): 24 teams with byes in 1979, which has no Round of N; 16 in 2021.
-  - { team: Mississippi State, date: 1979-03-08, opponent: Alcorn State, round: First Round }
+  # pages): 24 in 1979, all playing in the first round, the Round of 24;
+  # 16 in 2021.
+  - { team: Mississippi State, date: 1979-03-08, opponent: Alcorn State, round: Round of 24 }
   - { team: Mississippi State, date: 2021-03-20, opponent: Saint Louis, round: Round of 16 }
   # Mississippi State's home, which CBBD names but doesn't tie to a team.
 venues:

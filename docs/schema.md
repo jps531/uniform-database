@@ -605,8 +605,8 @@ named in the config's `types`: the SEC Tournament, NCAA Tournament and NIT,
 with rounds named for the field they leave (`Round of 64`, `Round of 32`)
 whatever a year called them, the First Four as `Play-In Round`. Two NIT
 first rounds differ: 2021's field was 16, so its first round is the
-`Round of 16`, and 1979's was 24 with byes, so it stays `First Round`
-(Wikipedia's tournament pages). Six SEC Tournament games only the guide
+`Round of 16`, and 1979's was 24, all playing in the first round, the
+`Round of 24` (Wikipedia's tournament pages). Six SEC Tournament games only the guide
 has take their round from its headings, in `games` entries. A game at an
 event is never a conference game. In-season tournaments aren't events;
 they are to become tags.
