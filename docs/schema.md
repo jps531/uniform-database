@@ -107,11 +107,14 @@ sources write to them:
   neutral-site flag and the venue, the event, sub-event and round, a
   doubleheader number, a forfeit flag, whether it was played (a forfeit
   may not have been), the ruling that changed its result, if one did,
-  whether it was a conference or region game, how many overtimes, its
-  source, the playoff engine's `game_id`, and a note for what no other
-  column holds. A game cancelled before its opponent was known (Mississippi
-  State's 2020 SEC Tournament quarterfinal) has one appearance, no scores,
-  and its note says who it would have been.
+  whether it was a conference or region game, how many overtimes, for
+  baseball and softball the innings played when they weren't the
+  regulation length (10 for one extra inning, 7 for a game shortened by
+  rain or the run rule; null for a regulation game), its source, the
+  playoff engine's `game_id`, and a note for what no other column holds.
+  A game cancelled before its opponent was known (Mississippi State's
+  2020 SEC Tournament quarterfinal) has one appearance, no scores, and its
+  note says who it would have been.
 - `venues`: where games are played, with coordinates for maps. A
   Mississippi high school venue carries the playoff engine's location id,
   and its coordinates are copied from the engine, so both sites put it in
