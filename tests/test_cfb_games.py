@@ -484,3 +484,57 @@ def test_coaches_from_the_config(site):
     with pytest.raises(Problems) as e:
         build(site)
     assert "Coach for Southern Miss 2015: no such season is imported." in e.value.lines
+
+
+def test_a_view_cfbd_alone_gives_defers_to_a_settled_one():
+    """A tracked opponent's bare CFBD view takes the facts of the view the legacy database settled; two bare views are left."""
+    settled = {"team": "Mississippi State", "date": "1987-10-17", "side": "away", "neutral": True, "score": (14, 18),
+               "forfeit": False, "legacy": [("footballtabledata", 1, "x")]}  # fmt: skip
+    bare = {"team": "Southern Miss", "date": "1987-10-17", "side": "home", "neutral": False, "score": (18, 14),
+            "forfeit": False, "legacy": []}  # fmt: skip
+    views = {"k": [bare, settled], "j": [dict(bare), dict(bare, team="X")]}
+    cfb_games.defer(views)
+    assert views["k"][0] is settled
+    assert (bare["side"], bare["neutral"], bare["score"]) == ("home", True, (18, 14))
+    assert views["j"][1]["team"] == "X" and not views["j"][1]["neutral"]
+
+
+def test_a_cfbd_venue_takes_its_name_now(site):
+    """`cfbd_venues` renames a CFBD venue whose name is out of date, on its games and in the venues."""
+    cfbd.venues_path(site["cache"]).write_text(json.dumps(VENUES))
+    config(site, cfbd_venues={"Roberts Stadium": "Renasant Stadium"})
+    result = build(site)
+    assert by_opponent(result)["UAB"]["venue"] == "Renasant Stadium"
+    assert "Renasant Stadium" in result["venues"] and "Roberts Stadium" not in result["venues"]
+
+
+def test_a_season_with_more_than_one_coach(site):
+    """A later coach's `from` must be a game of the season."""
+    config(
+        site, coaches={"Southern Miss": {2011: ["Larry Fedora", {"name": "June Jones", "from": date(2011, 12, 31)}]}}
+    )
+    with pytest.raises(Problems) as e:
+        build(site)
+    assert "Coach June Jones for Southern Miss 2011: `from` 2011-12-31 is no game of the season." in e.value.lines
+
+
+def test_load_names_each_games_coach(site, database, capsys):
+    """Each game names the coach in charge on its date; a reload with one coach drops the others."""
+    staff = ["Larry Fedora", {"name": "June Jones", "note": "Interim", "from": date(2011, 11, 19)}]
+    config(site, coaches={"Southern Miss": {2011: staff}})
+    assert run(site, "load", "--apply") == 0
+    capsys.readouterr()
+    assert helpers.rows(
+        database,
+        "SELECT sc.ordinal, c.name, sc.note FROM season_coaches sc JOIN coaches c ON c.id = sc.coach_id ORDER BY 1",
+    ) == [(1, "Larry Fedora", None), (2, "June Jones", "Interim")]
+    worn = helpers.rows(
+        database,
+        "SELECT g.played_on::text, a.coach_ordinal FROM appearances a JOIN games g ON g.id = a.game_id "
+        "JOIN teams t ON t.id = a.team_id WHERE t.name = 'Southern Miss' ORDER BY 1",
+    )
+    assert {o for d, o in worn if d < "2011-11-19"} == {1} and {o for d, o in worn if d >= "2011-11-19"} == {2}
+    config(site, coaches={"Southern Miss": {2011: "Larry Fedora"}})
+    assert run(site, "load", "--apply") == 0
+    assert helpers.rows(database, "SELECT count(*) FROM season_coaches") == [(1,)]
+    assert helpers.rows(database, "SELECT count(*) FROM appearances WHERE coach_ordinal IS NOT NULL") == [(0,)]

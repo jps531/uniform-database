@@ -24,8 +24,12 @@ sport: football
 # team it means there (none needed now: Southwestern and Eastern Flying
 # Training Command are former names).
 programs:
+  # Every season from 1987 on, uniforms or not (the record book review).
   - team: Southern Miss
     schema: usmtabledata
+    from: 1987
+    wikipedia:
+      - "{year} Southern Miss Golden Eagles football team"
   # Every season from 1936 on, uniforms or not (docs/schema.md, "Which
   # seasons get full schedules").
   - team: Mississippi State
@@ -79,7 +83,8 @@ decisions:
   - { team: Southern Miss, date: 2006-10-21, opponent: Virginia Tech, field: score, keep: cfbd }
 
   # A day off in the legacy database; CFBD's dates are right (2016: Friday,
-  # Nov. 25; 2024: Saturday, Nov. 16; 2026: Saturday, Nov. 28).
+  # Nov. 25, though Southern Miss's record book and Wikipedia also have Nov.
+  # 26; 2024: Saturday, Nov. 16; 2026: Saturday, Nov. 28).
   - { team: Southern Miss, date: 2016-11-26, opponent: Louisiana Tech, field: date, keep: cfbd }
   - { team: Southern Miss, date: 2024-11-15, opponent: Texas State, field: date, keep: cfbd }
   - { team: Southern Miss, date: 2026-11-27, opponent: Old Dominion, field: date, keep: cfbd }
@@ -133,11 +138,26 @@ decisions:
 # Wikipedia's names for stadiums (its link, or the name shown) that aren't
 # their venue's name: a venue is a place, under its current name. Where
 # Wikipedia's name matches a venue's, dashes aside, it needs no entry.
+# A CFBD venue by its name now, where CFBD still has an old one: Southern
+# Miss's stadium, as the playoff engine lists it.
+cfbd_venues:
+  M. M. Roberts Stadium: Renasant Stadium
+
 wikipedia_venues:
   Bill Snyder Family Football Stadium: Bill Snyder Family Stadium
   "Cardinal Stadium (1956)": "Cardinal Stadium (Louisville)"
   Carrier Dome: JMA Wireless Dome
   "Commonwealth Stadium (Kentucky)": Kroger Field
+  Gator Bowl Stadium: EverBank Stadium
+  Louisiana Superdome: Caesars Superdome
+  "Memorial Stadium (Indiana University)": "Memorial Stadium (Bloomington, IN)"
+  Bronco Stadium: Albertsons Stadium
+  "Memorial Stadium (Lincoln)": "Memorial Stadium (Lincoln, NE)"
+  # Papa John's Cardinal Stadium, opened 1998; the earlier one is "Cardinal Stadium (Louisville)".
+  Cardinal Stadium: L&N Federal Credit Union Stadium
+  M.M. Roberts Stadium: Renasant Stadium
+  M. M. Roberts Stadium: Renasant Stadium
+  Skelly Field at H. A. Chapman Stadium: Chapman Stadium
   "Cotton Bowl (stadium)": Cotton Bowl
   Darrell K Royal–Texas Memorial Stadium: DKR-Texas Memorial Stadium
   Donald W. Reynolds Razorback Stadium: Razorback Stadium
@@ -176,9 +196,9 @@ coaches:
     1946: Allyn McKeen
     1947: Allyn McKeen
     1948: Allyn McKeen
-    1949: Arthur Morton
-    1950: Arthur Morton
-    1951: Arthur Morton
+    1949: Slick Morton
+    1950: Slick Morton
+    1951: Slick Morton
     1952: Murray Warmath
     1953: Murray Warmath
     1954: Darrell Royal
@@ -205,6 +225,32 @@ coaches:
     1977: Bob Tyler
     1978: Bob Tyler
     1979: Emory Bellard
+    # Coaching changes, from the media guide and the coaching review: each
+    # later coach from the first game they coached.
+    2017: [Dan Mullen, { name: Greg Knox, note: Interim, from: 2017-12-30 }]
+    2022: [Mike Leach, { name: Zach Arnett, from: 2023-01-02 }]
+    2023: [Zach Arnett, { name: Greg Knox, note: Interim, from: 2023-11-18 }]
+  # Southern Miss's record book, for the seasons the legacy database lacks
+  # and its coaching changes.
+  Southern Miss:
+    1987: Jim Carmody
+    1988: Curley Hallman
+    1989: Curley Hallman
+    1990: [Curley Hallman, { name: Jeff Bower, from: 1990-12-28 }]
+    1991: Jeff Bower
+    1992: Jeff Bower
+    1993: Jeff Bower
+    1994: Jeff Bower
+    1995: Jeff Bower
+    1996: Jeff Bower
+    1997: Jeff Bower
+    1998: Jeff Bower
+    1999: Jeff Bower
+    2000: Jeff Bower
+    2001: Jeff Bower
+    2002: Jeff Bower
+    2020: [Jay Hopson, { name: Scotty Walden, note: Interim, from: 2020-09-19 }, { name: Tim Billings, note: Interim, from: 2020-10-31 }]
+    2024: [Will Hall, { name: Reed Stringer, note: Interim, from: 2024-10-26 }]
 coach_names:
   Jackie Sherill: Jackie Sherrill
 
@@ -219,6 +265,17 @@ venues:
     longitude: -90.17987
     home_team: Jackson State
     engine_location: 4
+
+  # Southern Miss's home, with the playoff engine's location (id 1, as
+  # confirmed; coordinates from its seed,
+  # sql/seeds/locations_championship_stadiums.sql).
+  Renasant Stadium:
+    city: Hattiesburg
+    state: MS
+    latitude: 31.328889
+    longitude: -89.331389
+    home_team: Southern Miss
+    engine_location: 1
 
   # Stadiums from Wikipedia's season pages that CFBD doesn't have, as reviewed.
   Crump Stadium: { city: Memphis, state: TN }
@@ -238,6 +295,7 @@ venues:
   Chamberlain Field: { city: Chattanooga, state: TN }
   "State Fair Stadium (Shreveport)": { city: Shreveport, state: LA }
   Texas Stadium: { city: Irving, state: TX }
+  Pitt Stadium: { city: Pittsburgh, state: PA }
 
 # What neither source has, by the date as decided: a venue, a score or an
 # event; and `conference_game`, set outright, for what the import's rule
@@ -286,12 +344,12 @@ games:
   - { team: Mississippi State, date: 1986-11-15, opponent: LSU, venue: Mississippi Veterans Memorial Stadium }
   - { team: Mississippi State, date: 1986-11-22, opponent: Ole Miss, venue: Mississippi Veterans Memorial Stadium }
   - { team: Mississippi State, date: 1987-10-17, opponent: Southern Miss, venue: Mississippi Veterans Memorial Stadium }
-  - { team: Mississippi State, date: 1987-10-31, opponent: Alabama, venue: Legion Field }
+  - { team: Mississippi State, date: 1987-10-31, opponent: Alabama, venue: Legion Field, side: neutral }
   - { team: Mississippi State, date: 1987-11-21, opponent: Ole Miss, venue: Mississippi Veterans Memorial Stadium }
   - { team: Mississippi State, date: 1988-10-15, opponent: Southern Miss, venue: Mississippi Veterans Memorial Stadium }
   - { team: Mississippi State, date: 1988-11-26, opponent: Ole Miss, venue: Mississippi Veterans Memorial Stadium }
   - { team: Mississippi State, date: 1989-09-30, opponent: Florida, venue: Tampa Stadium }
-  - { team: Mississippi State, date: 1989-11-04, opponent: Alabama, venue: Legion Field }
+  - { team: Mississippi State, date: 1989-11-04, opponent: Alabama, venue: Legion Field, side: neutral }
   - { team: Mississippi State, date: 1989-11-25, opponent: Ole Miss, venue: Mississippi Veterans Memorial Stadium }
   - { team: Mississippi State, date: 1990-11-17, opponent: LSU, venue: Mississippi Veterans Memorial Stadium }
   - { team: Mississippi State, date: 1990-11-24, opponent: Ole Miss, venue: Mississippi Veterans Memorial Stadium }
@@ -300,8 +358,8 @@ games:
   # Arkansas's home game, played in Little Rock (CFBD's name for the stadium).
   - { team: Mississippi State, date: 1993-11-06, opponent: Arkansas, venue: War Memorial Stadium (AR) }
   # Arkansas's home games in Little Rock, where CFBD has Fayetteville; Wikipedia's.
-  - { team: Mississippi State, date: 2007-11-17, opponent: Arkansas, venue: War Memorial Stadium (AR) }
-  - { team: Mississippi State, date: 2009-11-21, opponent: Arkansas, venue: War Memorial Stadium (AR) }
+  - { team: Mississippi State, date: 2007-11-17, opponent: Arkansas, venue: War Memorial Stadium (AR), side: neutral }
+  - { team: Mississippi State, date: 2009-11-21, opponent: Arkansas, venue: War Memorial Stadium (AR), side: neutral }
   # Dates and a score from Wikipedia's season pages, as reviewed.
   - { team: Mississippi State, date: 1937-11-12, opponent: Sewanee, moved_to: 1937-11-13 }
   - { team: Mississippi State, date: 1938-09-25, opponent: Samford, moved_to: 1938-09-24 }
@@ -395,3 +453,112 @@ games:
   - { team: Mississippi State, date: 2012-11-24, opponent: Ole Miss, official: { Ole Miss: vacated }, ruling: "NCAA: Ole Miss 2012: vacated 6 regular season wins and 2013 BBVA Compass Bowl win." }
   - { team: Mississippi State, date: 2014-11-29, opponent: Ole Miss, official: { Ole Miss: vacated }, ruling: "NCAA: Ole Miss 2014: vacated 8 regular season wins." }
   - { team: Mississippi State, date: 2019-10-12, opponent: Tennessee, official: { Tennessee: vacated }, ruling: "NCAA: Tennessee 2019: vacated 7 regular season wins and 2020 Gator Bowl win." }
+  # Neutral sites, as Mississippi State's record book has them ("vs."):
+  # mostly Jackson, Birmingham, Memphis and Little Rock. Each keeps the side
+  # CFBD gives, so Mississippi State stays the designated home or road team
+  # (the record book review, December 2026). The 1980-1991 Jackson games
+  # say so on their venue entries above.
+  - { team: Mississippi State, date: 1936-10-17, opponent: Loyola New Orleans, side: neutral }
+  - { team: Mississippi State, date: 1936-10-24, opponent: TCU, side: neutral }
+  - { team: Mississippi State, date: 1936-10-31, opponent: Sewanee, side: neutral }
+  - { team: Mississippi State, date: 1937-10-16, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1938-10-14, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1939-10-14, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1940-10-12, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1941-11-08, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1942-10-31, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1944-11-04, opponent: Kentucky, side: neutral }
+  - { team: Mississippi State, date: 1944-11-11, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1945-10-06, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1946-11-09, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1947-11-08, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1948-10-02, opponent: Baylor, side: neutral }
+  - { team: Mississippi State, date: 1948-11-06, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1953-10-31, opponent: Texas Tech, side: neutral }
+  - { team: Mississippi State, date: 1957-11-02, opponent: Tulane, side: neutral }
+  - { team: Mississippi State, date: 1957-11-09, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1958-11-15, opponent: LSU, side: neutral }
+  - { team: Mississippi State, date: 1959-11-07, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1961-09-23, opponent: Texas Tech, side: neutral }
+  - { team: Mississippi State, date: 1961-11-11, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1962-09-22, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1962-11-17, opponent: LSU, side: neutral }
+  - { team: Mississippi State, date: 1963-10-12, opponent: Tulane, side: neutral }
+  - { team: Mississippi State, date: 1963-11-09, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1963-11-16, opponent: LSU, side: neutral }
+  - { team: Mississippi State, date: 1964-09-26, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1964-10-31, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1965-10-30, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1965-11-06, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1966-09-17, opponent: Georgia, side: neutral }
+  - { team: Mississippi State, date: 1966-11-05, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1967-09-30, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1968-09-28, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1968-10-19, opponent: Texas Tech, side: neutral }
+  - { team: Mississippi State, date: 1969-09-27, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1969-11-01, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1970-09-12, opponent: Oklahoma State, side: neutral }
+  - { team: Mississippi State, date: 1970-10-03, opponent: Georgia, side: neutral }
+  - { team: Mississippi State, date: 1970-10-17, opponent: Texas Tech, side: neutral }
+  - { team: Mississippi State, date: 1970-11-07, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1971-09-18, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1971-10-30, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1971-11-13, opponent: LSU, side: neutral }
+  - { team: Mississippi State, date: 1972-09-09, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1972-10-14, opponent: Florida State, side: neutral }
+  - { team: Mississippi State, date: 1973-09-29, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1973-10-06, opponent: Kentucky, side: neutral }
+  - { team: Mississippi State, date: 1973-11-03, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1974-09-07, opponent: "William & Mary", side: neutral }
+  - { team: Mississippi State, date: 1974-09-21, opponent: Georgia, side: neutral }
+  - { team: Mississippi State, date: 1974-11-09, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1974-11-16, opponent: LSU, side: neutral }
+  - { team: Mississippi State, date: 1975-09-27, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1975-11-01, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1976-10-09, opponent: Kentucky, side: neutral }
+  - { team: Mississippi State, date: 1976-11-06, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1976-11-20, opponent: Ole Miss, side: neutral }
+  - { team: Mississippi State, date: 1977-09-24, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1977-10-29, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1978-09-02, opponent: "West Texas A&M", side: neutral }
+  - { team: Mississippi State, date: 1978-09-09, opponent: North Texas, side: neutral }
+  - { team: Mississippi State, date: 1978-11-04, opponent: Alabama, side: neutral }
+  - { team: Mississippi State, date: 1978-11-18, opponent: LSU, side: neutral }
+  - { team: Mississippi State, date: 1979-09-08, opponent: Memphis, side: neutral }
+  - { team: Mississippi State, date: 1979-09-29, opponent: Florida, side: neutral }
+  - { team: Mississippi State, date: 1983-09-17, opponent: Navy, side: neutral }
+  - { team: Mississippi State, date: 1995-11-04, opponent: Arkansas, side: neutral }
+  - { team: Mississippi State, date: 1999-11-20, opponent: Arkansas, side: neutral }
+  - { team: Mississippi State, date: 2005-11-19, opponent: Arkansas, side: neutral }
+  - { team: Mississippi State, date: 2011-11-19, opponent: Arkansas, side: neutral }
+  - { team: Mississippi State, date: 2013-11-23, opponent: Arkansas, side: neutral }
+  # Mississippi State's record book: 40-7, not CFBD's 41-7.
+  - { team: Mississippi State, date: 1940-10-19, opponent: Samford, score: [40, 7] }
+  # Southern Miss's bowls before 2003, named as its record book has them.
+  - { team: Southern Miss, date: 1988-12-23, opponent: UTEP, event: Independence Bowl }
+  - { team: Southern Miss, date: 1990-12-28, opponent: NC State, event: All-American Bowl }
+  - { team: Southern Miss, date: 1997-12-31, opponent: Pittsburgh, event: Liberty Bowl }
+  - { team: Southern Miss, date: 1998-12-30, opponent: Idaho, event: Humanitarian Bowl }
+  - { team: Southern Miss, date: 1999-12-31, opponent: Colorado State, event: Liberty Bowl }
+  - { team: Southern Miss, date: 2000-12-20, opponent: TCU, event: GMAC Mobile Bowl }
+  - { team: Southern Miss, date: 2002-12-27, opponent: Oklahoma State, event: Houston Bowl }
+  # Southern Miss 1987-2002, settled against its record book and Wikipedia
+  # (the record book review): two neutral sites keeping Southern Miss as the
+  # designated home team, a road game CFBD has at home, and a date CFBD
+  # has a day early.
+  - { team: Southern Miss, date: 1987-09-26, opponent: "Texas A&M", side: neutral }
+  - { team: Southern Miss, date: 1989-09-02, opponent: Florida State, side: neutral }
+  - { team: Southern Miss, date: 1993-11-20, opponent: Tulsa, side: away }
+  - { team: Southern Miss, date: 2001-10-15, opponent: Louisville Cardinals, moved_to: 2001-10-16 }
+  # Alabama's 1993 forfeits include this game, as Southern Miss's record book
+  # has it ("#: Alabama forfeited the game").
+  - team: Southern Miss
+    date: 1993-10-30
+    opponent: Alabama
+    forfeit: true
+    official: { Southern Miss: win, Alabama: loss }
+    ruling: "NCAA: Alabama forfeited eight of its 1993 games."
+  # Played at Legion Field in Birmingham, as the record book and Wikipedia
+  # have it; CFBD has Bryant-Denny Stadium.
+  - { team: Southern Miss, date: 2001-11-29, opponent: Alabama, venue: Legion Field }
+
