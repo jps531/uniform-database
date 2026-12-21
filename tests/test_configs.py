@@ -173,6 +173,9 @@ def test_aliases_are_unambiguous():
             assert a not in seen, f"{a!r} is an alias or former name of both {seen[a]!r} and {name!r}"
             assert a != name, f"{name}: its own name can't be an alias or former name"
             seen[a] = name
+    for name, t in teams.items():
+        # Only a Mississippi high school keeps a plain name a college team has as an alias (Louisville).
+        assert name not in seen or t["mshs"], f"{name} is also an alias of {seen[name]!r}: use that team"
 
 
 def test_former_names_cover_seasons_once():

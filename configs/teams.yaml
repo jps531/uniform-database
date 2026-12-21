@@ -211,8 +211,7 @@ teams:
   Kilgore:
   Kosciusko: { mshs: true }
   Lackawanna:
-  Lafayette: { aliases: [Lafayette College] }
-  Lafayette Leopards: { aliases: [Lafayette] }
+  Lafayette Leopards: { aliases: [Lafayette, Lafayette College] }
   Lake: { mshs: true }
   Lamar:
   Lawrence County: { mshs: true }
