@@ -15,8 +15,8 @@
 
 sources:
   legacy:
-    name: Hail State Unis Database
-    publisher: Hail State Unis
+    name: HailStateUnis Database
+    publisher: HailStateUnis
     url: https://hailstateunisdatabase.com
     used_for: >-
       The original game-by-game uniform records: what Mississippi State,
@@ -25,7 +25,7 @@ sources:
     games: true
   ahsfhs:
     name: AHSFHS
-    publisher: ahsfhs.org
+    publisher: Alabama High School Football History Society
     url: https://www.ahsfhs.org
     used_for: Raleigh's and Taylorsville's full football schedules.
     games: true
@@ -51,12 +51,12 @@ sources:
     games: true
   csv:
     name: Hand entry
-    publisher: Hail State Unis
+    publisher: HailStateUnis
     used_for: Games entered by hand, with no other source.
     games: true
   override:
     name: Approved correction
-    publisher: Hail State Unis
+    publisher: HailStateUnis
     used_for: A game changed by an approved correction after it was imported.
     games: true
 
