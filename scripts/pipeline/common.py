@@ -103,7 +103,7 @@ TEAMS = Path("configs/teams.yaml")
 
 
 def load_teams(root: Path) -> dict:
-    """The team registry, configs/teams.yaml: {folder name: {"aliases", "former_names", "mshs", "engine"}}.
+    """The team registry, configs/teams.yaml: {folder name: {"aliases", "former_names", "mshs", "engine", "display"}}.
 
     Every team folder in the artwork trees is a key here (audit.py checks).
     An entry with nothing to add is null in the file and gets the defaults:
@@ -111,7 +111,8 @@ def load_teams(root: Path) -> dict:
     `engine` true, which only means something for an mshs team
     (engine_names.py checks). A former name is a name the school really had,
     shown for games in its seasons: {"name", "first", "last"}, either season
-    None for open-ended.
+    None for open-ended. `display` is the name the site shows where it
+    isn't the folder name (`Pittsburgh` for Pitt), else None.
     """
     path = root / TEAMS
     if not path.is_file():
@@ -126,6 +127,7 @@ def load_teams(root: Path) -> dict:
             ],
             "mshs": bool((entry or {}).get("mshs", False)),
             "engine": bool((entry or {}).get("engine", True)),
+            "display": (entry or {}).get("display"),
         }
         for name, entry in (data.get("teams") or {}).items()
     }
