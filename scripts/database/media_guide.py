@@ -54,6 +54,33 @@ season's last games follow, for every game until the next heading. `columns` rea
 each season's lines come out whole and in order. `parse_columns` returns
 what `parse` does.
 
+RECORD BOOK. Mississippi State's baseball record book lists its seasons in
+up to three columns a page, a season by calendar year:
+
+    2022 26-30 (9-21 SEC)
+    Head Coach: Chris Lemonis
+    2/18 #24 LONG BEACH STATE 0-3 L 9
+    3/13 PRINCETON - 1 3-2 W 9
+    Played in Pearl, Miss.
+    3/2 vs. Southern Miss. 1-7 L 9
+    3/5 at Tulane 10-11 L (10)
+    SEC Tournament (Hoover, Ala.)
+    5/22 vs. #16 LSU 6-5 W (17)
+
+A home game's opponent is in capitals, `at` is a road game and `vs.` a
+neutral site; `*` a conference game; `#n` the opponent's ranking; `- 1`
+or `-1` after the opponent the first game of a doubleheader. The score is
+Mississippi State's first, then the result (W, L or T) and the innings
+played, in parentheses or not; `--` for an unknown date or innings. A
+header's record may carry ties (`16-14-1`). A line with a place in
+parentheses (`Frisco Classic (Frisco, Texas)`) or beginning `Played in`
+or `Played at` is a heading for the neutral-site games right after it; a
+postseason heading (SEC Tournament or Playoffs, NCAA, College World
+Series) for every game until the next heading. `record_book_text` finds
+each column where its game lines' dates line up, so each season comes out
+whole and in order; `parse_record_book` returns the seasons as `parse`
+does, keyed by year, with each season's head coach line.
+
 CACHE. The PDF goes in the cache folder the caller names (cbb_games.py:
 cache/guides/), gitignored, under its own file name, and is fetched once.
 """
@@ -80,6 +107,13 @@ COLUMN_GAME = re.compile(
     r"(?:\((\d*?)\s*[O0]T\)\s*)?(\d+)-(\d+)(?:\s*\((\d*?)\s*[O0]T\))?\s*$"
 )
 COLUMN_POSTSEASON = ("SEC TOURNAMENT", "NCAA", "WNIT", "WBIT", "WOMEN’S BASKETBALL INVITATIONAL")
+RECORD_HEADER = re.compile(r"^(\d{4}) (\d+)-(\d+)(?:-(\d+))?(?: \((\d+)-(\d+)(?:-(\d+))? [A-Z]+\))?\s*$")
+RECORD_GAME = re.compile(
+    r"^(?:(\d{1,2})\s?/(\d{1,2})\*?|--)\s+(.*?)\s+(\d+)-(\d+)\s+([WLT])(?:\s+\(?(\d+|--)(?: 1/2)?\)?)?\s*$"
+)
+RECORD_DATE = re.compile(r"^\d{1,2}/\d{1,2}\*?$")
+RECORD_POSTSEASON = ("SEC Tournament", "SEC West Tournament", "SEC Playoff", "NCAA", "College World Series")
+GAP = 60  # points within which one column's dates line up
 SLACK = 12  # points a column's words may sit left of its DATE line
 LINE = 3  # points within which words are on one line
 
@@ -214,20 +248,7 @@ def columns(page: list) -> list:
         {round(x) for (x, _, t), (_, _, after) in zip(page, page[1:]) if t == "DATE" and after.startswith("OPPONENT")}
     ) or [0]
     starts[0] = 0
-    by_column = {}
-    for word in page:
-        column = max(s for s in starts if s <= word[0] + SLACK)
-        by_column.setdefault(column, []).append(word)
-    lines = []
-    for column in sorted(by_column):
-        rows = []
-        for x, y, t in sorted(by_column[column], key=lambda w: (w[1], w[0])):
-            if rows and abs(rows[-1][0] - y) < LINE:
-                rows[-1][1].append((x, t))
-            else:
-                rows.append([y, [(x, t)]])
-        lines += [" ".join(t for _, t in sorted(row)) for _, row in rows]
-    return lines
+    return lines_by_column(page, starts)
 
 
 def column_text(pdf: Path, first: int, last: int, run=subprocess.run) -> str:
@@ -344,3 +365,134 @@ def parse_columns(pages: str) -> tuple:
 def start_of(seasons: dict, season: dict) -> int:
     """The start year of `season`, one of `seasons`."""
     return next(y for y, s in seasons.items() if s is season)
+
+
+def date_columns(page: list) -> list:
+    """A page's words as lines, column by column: a column starts where three or more game dates line up."""
+    xs = sorted(x for x, _, t in page if RECORD_DATE.match(t))
+    groups = []
+    for x in xs:
+        if groups and x - groups[-1][-1] < GAP:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    starts = sorted(g[0] for g in groups if len(g) >= 3) or [0]
+    starts[0] = 0
+    return lines_by_column(page, starts)
+
+
+def lines_by_column(page: list, starts: list) -> list:
+    """A page's words as lines, in the columns that begin at `starts` (the first at 0), each read top to bottom."""
+    by_column = {}
+    for word in page:
+        column = max(s for s in starts if s <= word[0] + SLACK)
+        by_column.setdefault(column, []).append(word)
+    lines = []
+    for column in sorted(by_column):
+        rows = []
+        for x, y, t in sorted(by_column[column], key=lambda w: (w[1], w[0])):
+            if rows and abs(rows[-1][0] - y) < LINE:
+                rows[-1][1].append((x, t))
+            else:
+                rows.append([y, [(x, t)]])
+        lines += [" ".join(t for _, t in sorted(row)) for _, row in rows]
+    return lines
+
+
+def record_book_text(pdf: Path, first: int, last: int, run=subprocess.run) -> str:
+    """Pages `first` to `last` of the baseball record book as text, column by column (`date_columns`)."""
+    return "\n".join("\n".join(date_columns(words(pdf, page, run))) for page in range(first, last + 1))
+
+
+def record_heading(line: str) -> bool:
+    """Whether a line between games is a heading: a place in parentheses, `Played in` or `Played at`, or a postseason event."""
+    return line.startswith(("Played in", "Played at", *RECORD_POSTSEASON)) or bool(re.search(r"\(.+\)$", line))
+
+
+def record_game(m: re.Match, year: int, heading_line: str | None) -> dict:
+    """One game line of the record book, read: the date, side, opponent, scores, innings and doubleheader game."""
+    opponent, side, neutral = m[3].strip(), "home", False
+    if opponent.startswith("at "):
+        opponent, side = opponent[3:], "away"
+    elif opponent.startswith("vs."):
+        opponent, side, neutral = opponent[3:].strip(), "away", True
+    conference = "*" in opponent
+    opponent = re.sub(r"^#\d+\s+", "", opponent.replace("*", "").replace("\u2019", "'").strip())
+    double = re.search(r"\s*-\s*([12])$", opponent)
+    if double:
+        opponent = opponent[: double.start()]
+    return {
+        "date": day(year, m[1], m[2]),
+        "side": side,
+        "neutral": neutral,
+        "opponent": opponent.strip(),
+        "points_for": int(m[4]),
+        "points_against": int(m[5]),
+        "letter": m[6],
+        "innings": int(m[7]) if m[7] and m[7] != "--" else None,
+        "game_of_day": int(double[1]) if double else None,
+        "conference_game": conference,
+        "heading": heading_line,
+        "postseason": bool(heading_line and heading_line.startswith(RECORD_POSTSEASON)),
+    }
+
+
+def day(year: int, month: str | None, dom: str | None) -> date | None:
+    """The date `month/dom` in `year`; None for `--` or a date that doesn't exist (1958's `3/39`)."""
+    try:
+        return date(year, int(month), int(dom))
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_record_book(pages: str) -> tuple:
+    """({year: {"label", "record", "conference_record", "coach", "games", "notes"}}, [problems]) from the record book's text.
+
+    Each record is (wins, losses, ties), the header's, which the games must
+    add up to; `conference_record` is None where the header gives none.
+    A game whose W, L or T disagrees with its score is a note: the score
+    decides.
+    """
+    seasons, current, heading_line = {}, None, None
+    for raw in pages.split("\n"):
+        line = clean(raw).replace("\u2019", "'")
+        header = RECORD_HEADER.match(line)
+        if header:
+            year = int(header[1])
+            current = seasons[year] = {
+                "label": str(year),
+                "record": tuple(int(n or 0) for n in header.group(2, 3, 4)),
+                "conference_record": tuple(int(n or 0) for n in header.group(5, 6, 7)) if header[5] else None,
+                "coach": None,
+                "games": [],
+                "notes": [],
+            }
+            heading_line = None
+            continue
+        if current is None:
+            continue
+        if line.startswith("Head Coach:"):
+            current["coach"] = line.split(":", 1)[1].strip()
+            continue
+        m = RECORD_GAME.match(line)
+        if m:
+            if heading_line and not heading_line.startswith(RECORD_POSTSEASON) and not m[3].startswith("vs."):
+                heading_line = None
+            g = record_game(m, year, heading_line)
+            us, them = g["points_for"], g["points_against"]
+            if g.pop("letter") != ("W" if us > them else "L" if us < them else "T"):
+                current["notes"].append(f"Record book {year}: {m[0]} disagrees with its score; the score decides.")
+            current["games"].append(g)
+        elif record_heading(line):
+            heading_line = line
+    problems = []
+    for year, s in sorted(seasons.items()):
+        wins = sum(1 for g in s["games"] if g["points_for"] > g["points_against"])
+        losses = sum(1 for g in s["games"] if g["points_for"] < g["points_against"])
+        found = (wins, losses, len(s["games"]) - wins - losses)
+        if found != s["record"]:
+            problems.append(
+                f"Record book {year}: its games give {'-'.join(map(str, found))}, "
+                f"its header {'-'.join(map(str, s['record']))}; a game line wasn't read."
+            )
+    return seasons, problems

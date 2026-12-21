@@ -186,10 +186,10 @@ def parameters(body: str) -> dict:
 
 
 def plain(value: str) -> str:
-    """Wikitext as plain text: references, comments and tags dropped, links and `cfb link`s and `cbb link`s as their text."""
+    """Wikitext as plain text: references, comments and tags dropped, links and `cfb`, `cbb` and `cbsb link`s as their text."""
     value = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->", "", value, flags=re.DOTALL)
-    value = re.sub(r"\{\{\s*c[fb]b link\s*\|[^{}]*?title\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
-    value = re.sub(r"\{\{\s*c[fb]b link\s*\|[^{}]*?team\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
+    value = re.sub(r"\{\{\s*c(?:f|b|bs)b link\s*\|[^{}]*?title\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.I)
+    value = re.sub(r"\{\{\s*c(?:f|b|bs)b link\s*\|[^{}]*?team\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.I)
     value = re.sub(r"\{\{\s*(?:tooltip|abbr|nowrap)\s*\|([^|{}]*)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
     value = re.sub(r"\{\{[^{}]*\}\}", "", value)
     value = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", value)
@@ -238,6 +238,83 @@ def cbb_schedule(text: str) -> list:
             }
         )
     return out
+
+
+BSB_ROW = re.compile(r"^\|-[^\n]*\n\|\s*(?!-)(.+)$", re.MULTILINE)
+BSB_SECTION = re.compile(r"^!\s*colspan\s*=\s*\"?(\d+)\"?[^\n]*$", re.MULTILINE)
+
+
+def bsb_schedule(text: str, year: int) -> list:
+    """A baseball season page's game log, in page order, as dicts of what each row says.
+
+    Each row of the `Schedule and results` tables is a game: date, side
+    (`home`, `away` or `neutral`: `at`, `vs.` or neither before the
+    opponent), opponent (seed, ranking, doubleheader mark and small print
+    dropped), game_of_day (1 or 2 for `(DH-1)` or `(DH-2)`), points_for and
+    points_against (ours first; None for a game not played), innings (the
+    superscript after the score; None for nine), conference_game (an SEC
+    record given, not `–`), postseason (after the `Postseason` row),
+    section (the heading row above it within its table, None after a blank
+    one: `Amegy Bank College Baseball Series`, `SEC Tournament`), stadium,
+    city, and status: what the row says instead of a score (`moved to
+    February 14, impending weather`), None for a game played.
+    """
+    start = text.find("==Schedule and results==")
+    if start < 0:
+        return []
+    end = re.search(r"^==[^=]", text[start + 2 :], re.MULTILINE)
+    body = text[start : start + 2 + end.start()] if end else text[start:]
+    marks = [(m.start(), bsb_section(m.group(0)), int(m.group(1))) for m in BSB_SECTION.finditer(body)]
+    out = []
+    for m in BSB_ROW.finditer(body):
+        cells = [c.strip() for c in m.group(1).split("||")]
+        when = calendar_date(cells[0], year)
+        if when is None or len(cells) < 5:
+            continue
+        before = [(name, span) for at, name, span in marks if at < m.start()]
+        tables = [name for name, span in before if span > 2]
+        postseason = any(name.startswith("Postseason") for name, span in before if span == 2)
+        double = re.search(r"\(DH-([12])\)", cells[1])
+        name = plain(re.sub(r"<small>.*?</small>", "", cells[1]))
+        side = "home"
+        if name.startswith("vs."):
+            side, name = "neutral", name[3:].strip()
+        elif name.startswith("at "):
+            side, name = "away", name[3:].strip()
+        name = re.sub(r"^(?:\(\d+\)\s*)?(?:No\.\s*\d+\s*)?", "", name).strip()
+        innings = re.search(r"<sup>\s*(\d+)\s*</sup>", cells[4])
+        ours, theirs, rest = score(re.sub(r"<sup>.*?</sup>|^\s*colspan\s*=\s*\d+\s*\|", "", cells[4]))
+        stadium, _, city = plain(cells[3]).partition("•")
+        out.append(
+            {
+                "date": when,
+                "side": side,
+                "opponent": name,
+                "game_of_day": int(double.group(1)) if double else None,
+                "points_for": ours,
+                "points_against": theirs,
+                "innings": int(innings.group(1)) if innings else None,
+                "conference_game": not postseason and len(cells) > 11 and plain(cells[11]) not in ("", "–", "-"),
+                "postseason": postseason,
+                "section": (tables[-1] or None) if tables else None,
+                "stadium": stadium.strip() or None,
+                "city": city.strip() or None,
+                "status": None if ours is not None else rest.strip("' ") or None,
+            }
+        )
+    return out
+
+
+def bsb_section(row: str) -> str:
+    """A section row's name, its count in parentheses dropped: `{{CollegePrimaryColorLink|…|SEC Tournament}} (1–1)` is `SEC Tournament`."""
+    row = re.sub(r"\{\{\s*College\w*ColorLink\s*\|[^{}]*\|([^{}|]*)\}\}", r"\1", row)
+    return re.sub(r"\s*\([\d–-]+\)\s*$", "", section_name(row))
+
+
+def calendar_date(text: str, year: int) -> date | None:
+    """`March 14` (a reference after it ignored) in `year`; None without a month and day."""
+    m = re.search(r"(" + "|".join(MONTHS) + r")\s+(\d{1,2})", plain(text))
+    return date(year, MONTHS[m.group(1)], int(m.group(2))) if m else None
 
 
 def section_name(row: str) -> str:
