@@ -333,6 +333,20 @@ uv run scripts/database/cfb_games.py check --dump DIR           # match, settle,
 uv run scripts/database/cfb_games.py load --dump DIR --apply    # write (without --apply: dry run)
 ```
 
+`cbb_games.py` does the same for Mississippi State men's basketball: every
+season the old database has, through 2009-10 from the 2026-27 media guide's
+year-by-year results and from 2010-11 on from CollegeBasketballData (CBBD),
+settled in `configs/imports/cbb_basketball.yaml`. `fetch` downloads the
+guide once and needs a CBBD key in `CBBD_API_KEY`; reading the guide needs
+`pdftotext` (`brew install poppler`).
+
+```
+export CBBD_API_KEY=…                                           # from the keychain
+uv run scripts/database/cbb_games.py fetch --dump DIR           # the guide and CBBD responses into cache/
+uv run scripts/database/cbb_games.py check --dump DIR           # match, settle, report
+uv run scripts/database/cbb_games.py load --dump DIR --apply    # write (without --apply: dry run)
+```
+
 `cfb_wikipedia.py` checks the import against Wikipedia's season pages
 (Mississippi State, 1936 to 2026): results and rulings, dates, sides,
 venues and coaches. The import takes venues from the same cached pages

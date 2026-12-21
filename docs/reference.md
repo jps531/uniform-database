@@ -139,7 +139,8 @@ is an old spelling (`aliases`) of a listed team.
 - **Everyone else keeps the name already used by `Marks/Football`**
   (`Appalachian State`, `Miami`, `SE Louisiana`, `ULM`); a team with no
   helmets keeps the name its first artwork came in under.
-- **`St.` with a period**, never `St` or `Saint`.
+- **`St.` with a period**, never `St` or `Saint`; `Saint Louis`, as the
+  university writes it, is the one exception.
 
 To rename: add the old name to the team's `aliases`, then run
 `scripts/migration/rename_team.py OLD NEW` (dry run first). It moves every

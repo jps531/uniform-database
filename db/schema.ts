@@ -145,11 +145,13 @@ export const teamAliases = pgTable(
  * A name a team really had before a rename, shown for its games in those
  * seasons: Memphis was Memphis State through 1993. Loaded from
  * `former_names` in configs/teams.yaml; a spelling or short name is an alias
- * instead. Either season may be open-ended, not both.
+ * instead. Either season may be open-ended, not both. A team can have had
+ * one name twice (LSU New Orleans through 1973, and again from 2026).
  */
 export const teamNames = pgTable(
   "team_names",
   {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
     teamId: integer()
       .notNull()
       .references(() => teams.id, { onDelete: "cascade" }),
@@ -158,7 +160,7 @@ export const teamNames = pgTable(
     lastSeason: smallint(),
   },
   (t) => [
-    primaryKey({ columns: [t.teamId, t.name] }),
+    unique().on(t.teamId, t.name, t.firstSeason).nullsNotDistinct(),
     check("team_name_span", sql`num_nonnulls(${t.firstSeason}, ${t.lastSeason}) > 0`),
     check("team_name_order", sql`${t.lastSeason} IS NULL OR ${t.firstSeason} IS NULL OR ${t.firstSeason} <= ${t.lastSeason}`),
   ],
@@ -465,7 +467,8 @@ export const venues = pgTable("venues", {
 /**
  * A game, once, however many tracked teams played in it: Raleigh against
  * Taylorsville is one row with two appearances. Scores belong to the sides
- * through `appearances`.
+ * through `appearances`. A game cancelled before its opponent was known
+ * has one appearance, and no scores.
  */
 export const games = pgTable(
   "games",
@@ -515,6 +518,11 @@ export const games = pgTable(
     source: text().notNull(),
     /** The playoff engine's game_id, for a game it also has. */
     engineGameId: text().unique(),
+    /**
+     * What the site says about the game that no other column holds: for Mississippi State's 2020 SEC
+     * Tournament quarterfinal, cancelled before its opponent was known, who it would have been.
+     */
+    note: text(),
   },
   (t) => [
     index().on(t.playedOn),

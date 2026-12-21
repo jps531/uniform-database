@@ -147,25 +147,35 @@ def test_team_names_are_unique_keys():
     assert set(names) == set(common.load_teams(REPO))
 
 
+SAINT = {"Saint Louis"}  # the one exception to "St.", as the university writes it (teams.yaml's rules)
+
+
 def test_team_names_follow_the_rules():
-    """Names are trimmed, fit in a folder, write "St." with its period and use straight apostrophes."""
+    """Names are trimmed, fit in a folder, write "St." with its period (Saint Louis aside) and use straight apostrophes."""
     for name in common.load_teams(REPO):
         assert name == name.strip() and "  " not in name and "/" not in name, name
-        assert not re.search(r"\bSt\b(?!\.)|\bSaint\b", name), f"{name}: write St. with a period"
+        if name not in SAINT:
+            assert not re.search(r"\bSt\b(?!\.)|\bSaint\b", name), f"{name}: write St. with a period"
         assert "’" not in name, f"{name}: straight apostrophe"
 
 
 def test_aliases_are_unambiguous():
-    """An alias or former name belongs to one team and is never the team's own name; only an mshs team says engine: false."""
+    """An alias or former name belongs to one team and is never the team's own name; only an mshs team says engine: false.
+
+    One team may have had a former name twice (LSU New Orleans).
+    """
     teams = common.load_teams(REPO)
     seen = {}
     for name, t in teams.items():
         assert name not in t["aliases"], name
         assert t["engine"] or t["mshs"], f"{name}: engine: false only means something for an mshs team"
-        for a in t["aliases"] + [f["name"] for f in t["former_names"]]:
+        for a in dict.fromkeys(t["aliases"] + [f["name"] for f in t["former_names"]]):
             assert a not in seen, f"{a!r} is an alias or former name of both {seen[a]!r} and {name!r}"
             assert a != name, f"{name}: its own name can't be an alias or former name"
             seen[a] = name
+    for name, t in teams.items():
+        # Only a Mississippi high school keeps a plain name a college team has as an alias (Louisville).
+        assert name not in seen or t["mshs"], f"{name} is also an alias of {seen[name]!r}: use that team"
 
 
 def test_former_names_cover_seasons_once():
@@ -237,11 +247,17 @@ def test_shell_rules_name_real_shells_in_order(sport):
 
 
 def test_sources_cover_every_games_source():
-    """Every `source` an importer writes is a sources.yaml entry marked `games`; every entry has a name and a use."""
+    """Every `source` an importer writes, or a guide's in an import config, is a sources.yaml entry marked `games`.
+
+    Every entry has a name and a use.
+    """
     sources = yaml.safe_load((REPO / "configs" / "sources.yaml").read_text())["sources"]
     written = set()
     for path in (REPO / "scripts" / "database").glob("*.py"):
-        written |= set(re.findall(r'"source": "([a-z]+)"', path.read_text()))
+        written |= set(re.findall(r'"source": "([a-z-]+)"', path.read_text()))
+    for path in (REPO / "configs" / "imports").glob("*.yaml"):
+        programs = yaml.safe_load(path.read_text()).get("programs") or []
+        written |= {p["guide"]["source"] for p in programs if "guide" in p}
     assert written and written <= {k for k, v in sources.items() if v.get("games")}
     for key, entry in sources.items():
         assert entry.get("name") and entry.get("used_for"), key

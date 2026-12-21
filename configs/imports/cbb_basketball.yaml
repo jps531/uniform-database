@@ -1,0 +1,112 @@
+# The men's basketball import: what scripts/database/cbb_games.py loads, and
+# how each difference between the sources was settled.
+#
+# SOURCES. Every season the legacy database (hailstateunisdatabase.com) has
+# is imported in full. Seasons that began in or before a program's
+# `guide.through` come from its media guide's year-by-year results; later
+# ones from CollegeBasketballData (CBBD, api.collegebasketballdata.com),
+# which agrees with the guide game for game from 2010-11 but lacks games and
+# neutral sites before it. Both stay in cache/, out of git.
+#
+# A difference with no decision stops the import, and so does a decision
+# that matches no difference: when a source changes, the import says so
+# rather than guess. Run `cbb_games.py check --dump DIR` to list them.
+#
+# Opponent names are configs/teams.yaml names (an alias is accepted), for
+# every source alike.
+
+sport: mens_basketball
+
+# `cbbd` is CBBD's name for the team, where it isn't the teams.yaml name.
+# `guide`: the media guide's URL, the pages of its year-by-year results,
+# the last season (by the year it began) taken from it, and its key in
+# configs/sources.yaml, which each of its games names as its source.
+programs:
+  - team: Mississippi State
+    schema: mbktabledata
+    guide:
+      url: https://static.hailstate.com/custompages/pdf/mbk/202627/MBKMediaGuide2026-27FullPage.pdf
+      pages: [328, 358]
+      through: 2009
+      source: msu-mens-basketball-record-book
+
+# The legacy database's `type` for each game: a regular-season type with
+# whether it is a conference game, a postseason one with its event and
+# round. NCAA and NIT rounds are named by the field they leave, as the
+# NCAA's are (Round of 64), whatever the tournament called them that year;
+# the NIT's first round is the Round of 32 in every year Mississippi State
+# played in it but two, set in `games` below (1979's Round of 24, 2021's
+# Round of 16). "SEC Semifinals" (one game, 2003) is the SEC Tournament's
+# semifinal, mislabelled; "NCAA Sweet  Sixteen" a typo for Sweet Sixteen.
+types:
+  SEC: { conference_game: true }
+  Non-Conference: { conference_game: false }
+  SECT First Round: { event: SEC Tournament, round: First Round }
+  SECT Second Round: { event: SEC Tournament, round: Second Round }
+  SECT Quarterfinals: { event: SEC Tournament, round: Quarterfinals }
+  SECT Semifinals: { event: SEC Tournament, round: Semifinals }
+  SEC Semifinals: { event: SEC Tournament, round: Semifinals }
+  SECT Championship: { event: SEC Tournament, round: Championship }
+  NCAA First Four: { event: NCAA Tournament, round: Play-In Round }
+  NCAA Round of 64: { event: NCAA Tournament, round: Round of 64 }
+  NCAA Round of 32: { event: NCAA Tournament, round: Round of 32 }
+  NCAA Sweet Sixteen: { event: NCAA Tournament, round: Sweet Sixteen }
+  NCAA Sweet  Sixteen: { event: NCAA Tournament, round: Sweet Sixteen }
+  NCAA Elite Eight: { event: NCAA Tournament, round: Elite Eight }
+  NCAA Final Four: { event: NCAA Tournament, round: Final Four }
+  Regional 3rd Place: { event: NCAA Tournament, round: Regional Third Place }
+  NIT First Round: { event: NIT, round: Round of 32 }
+  NIT Second Round: { event: NIT, round: Round of 16 }
+  NIT Quarterfinals: { event: NIT, round: Quarterfinals }
+  NIT Semifinals: { event: NIT, round: Semifinals }
+  NIT Championship: { event: NIT, round: Championship }
+
+# The ruling for each season whose wins the guide marks vacated ([V]), by
+# the year it began.
+vacated:
+  2018: "NCAA: Mississippi State vacated 17 of its 2018-19 wins."
+
+# Differences between the legacy database and the source, settled by the
+# basketball review forms. `keep: source` is the guide's or CBBD's value.
+decisions:
+  # Scores the legacy database mistyped: the guide (or CBBD), Wikipedia
+  # and the box score agree.
+  - { team: Mississippi State, date: 2005-03-10, opponent: Georgia, field: score, keep: source }
+  - { team: Mississippi State, date: 2011-12-10, opponent: Troy, field: score, keep: source }
+  - { team: Mississippi State, date: 2013-03-14, opponent: Tennessee, field: score, keep: source }
+  - { team: Mississippi State, date: 2023-12-13, opponent: Murray State, field: score, keep: source }
+  - { team: Mississippi State, date: 2025-11-28, opponent: SMU, field: score, keep: source }
+  - { team: Mississippi State, date: 1999-03-05, opponent: Tennessee, field: score, keep: source }
+  # At the Delta Center in Salt Lake City, a neutral site, not at Utah.
+  - { team: Mississippi State, date: 2025-12-13, opponent: Utah, field: side, keep: source }
+
+# A game CBBD lists as cancelled is loaded only with an entry here.
+cancelled:
+  - team: Mississippi State
+    date: 2020-03-13
+    event: SEC Tournament
+    round: Quarterfinals
+    note: >-
+      SEC Tournament quarterfinal, cancelled with the rest of the tournament
+      (COVID-19). Mississippi State would have played No. 5 seed Florida or
+      No. 13 seed Georgia.
+
+# What neither source has: a postseason game's event and round where the
+# legacy database lacks the game, a venue, a ruling.
+games:
+  # SEC Tournament games only the guide has, each with the round its
+  # heading gives.
+  - { team: Mississippi State, date: 1979-02-28, opponent: Georgia, event: SEC Tournament, round: First Round }
+  - { team: Mississippi State, date: 1990-03-09, opponent: Alabama, event: SEC Tournament, round: Quarterfinals }
+  - { team: Mississippi State, date: 1991-03-08, opponent: Tennessee, event: SEC Tournament, round: Quarterfinals }
+  - { team: Mississippi State, date: 1994-03-10, opponent: Tennessee, event: SEC Tournament, round: First Round }
+  - { team: Mississippi State, date: 1994-03-11, opponent: Kentucky, event: SEC Tournament, round: Quarterfinals }
+  - { team: Mississippi State, date: 1995-03-10, opponent: Florida, event: SEC Tournament, round: Quarterfinals }
+  # NIT first rounds in years the field wasn't 32 (Wikipedia's tournament
+  # pages): 24 in 1979, all playing in the first round, the Round of 24;
+  # 16 in 2021.
+  - { team: Mississippi State, date: 1979-03-08, opponent: Alcorn State, round: Round of 24 }
+  - { team: Mississippi State, date: 2021-03-20, opponent: Saint Louis, round: Round of 16 }
+  # Mississippi State's home, which CBBD names but doesn't tie to a team.
+venues:
+  Humphrey Coliseum: { city: Starkville, state: MS, home_team: Mississippi State }

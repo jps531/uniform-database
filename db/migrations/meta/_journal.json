@@ -50,6 +50,13 @@
       "when": 1797745914820,
       "tag": "0006_number_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797826796173,
+      "tag": "0007_notes_and_repeated_names",
+      "breakpoints": true
     }
   ]
 }
