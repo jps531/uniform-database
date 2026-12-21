@@ -32,8 +32,9 @@
 #             short name or disambiguation (Miami (FL)) is an alias instead.
 #             Imports accept a former name as they do an alias.
 #   display   the name the site shows, where it isn't the folder name:
-#             `Hawai'i` for Hawaii, `Pittsburgh` for Pitt. A former name
-#             still wins for its seasons. Straight apostrophes, as in names.
+#             `Hawaiʻi` for Hawaii, `Pittsburgh` for Pitt. A former name
+#             still wins for its seasons. Apostrophes are straight, as in
+#             names; the okina in Hawaiʻi is a letter (U+02BB), not one.
 
 teams:
   Abilene Christian:
@@ -174,7 +175,7 @@ teams:
   Hardin-Simmons: { aliases: [Hardin Simmons] }
   Hartford:
   Hattiesburg: { mshs: true }
-  Hawaii: { aliases: ["Hawai'i"], display: "Hawai'i" }
+  Hawaii: { aliases: ["Hawai'i"], display: "Hawaiʻi" }
   Hazlehurst: { mshs: true }
   Heidelberg: { mshs: true }
   Heritage: { mshs: true, engine: false }

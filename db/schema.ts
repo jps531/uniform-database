@@ -120,7 +120,7 @@ export const teams = pgTable("teams", {
   /** False for an mshs team the playoff engine does not have. */
   inEngine: boolean().notNull().default(true),
   /**
-   * The name the site shows, where it isn't the folder name `name`: `Hawai'i` for Hawaii, `Pittsburgh` for
+   * The name the site shows, where it isn't the folder name `name`: `Hawaiʻi` for Hawaii, `Pittsburgh` for
    * Pitt (teams.yaml `display`). Null shows `name`. A former name still wins for its seasons.
    */
   displayName: text(),

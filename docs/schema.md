@@ -49,7 +49,7 @@ sources write to them:
 - `teams`: every team in `teams.yaml`, tracked or opponent. `name` is the
   folder name, which is also the key shared with the playoff engine.
   `display_name` is the name the site shows where it isn't the folder
-  name (`Hawai'i` for Hawaii, `Pittsburgh` for Pitt), from `display` in
+  name (`Hawaiʻi` for Hawaii, `Pittsburgh` for Pitt), from `display` in
   `teams.yaml`; null shows `name`.
 - `team_aliases`: other spellings. An alias can be another team's name, so
   it is never unique.

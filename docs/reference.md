@@ -142,7 +142,7 @@ is an old spelling (`aliases`) of a listed team.
 - **`St.` with a period**, never `St` or `Saint`; `Saint Louis`, as the
   university writes it, is the one exception.
 - **The folder name is a key, not what the site shows.** Where the site
-  should show something else, `display` gives it (`Hawai'i` for Hawaii,
+  should show something else, `display` gives it (`Hawaiʻi` for Hawaii,
   `Pittsburgh` for Pitt, `Texas A&M - CC` for Corpus Christi); a former
   name still wins for its seasons.
 
