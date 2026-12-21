@@ -338,7 +338,10 @@ season the old database has, through 2009-10 from the 2026-27 media guide's
 year-by-year results and from 2010-11 on from CollegeBasketballData (CBBD),
 settled in `configs/imports/cbb_basketball.yaml`. `fetch` downloads the
 guide once and needs a CBBD key in `CBBD_API_KEY`; reading the guide needs
-`pdftotext` (`brew install poppler`).
+`pdftotext` (`brew install poppler`). With `--config
+configs/imports/cbb_womens_basketball.yaml` it imports women's basketball:
+every season through 2025-26 from the women's media guides, and 2026-27
+from its Wikipedia season page (CBBD has no women's games).
 
 ```
 export CBBD_API_KEY=…                                           # from the keychain

@@ -274,7 +274,7 @@ def test_sources_cover_every_games_source():
         written |= set(re.findall(r'"source": "([a-z-]+)"', path.read_text()))
     for path in (REPO / "configs" / "imports").glob("*.yaml"):
         programs = yaml.safe_load(path.read_text()).get("programs") or []
-        written |= {p["guide"]["source"] for p in programs if "guide" in p}
+        written |= {g["source"] for p in programs for g in p.get("guides") or []}
     assert written and written <= {k for k, v in sources.items() if v.get("games")}
     for key, entry in sources.items():
         assert entry.get("name") and entry.get("used_for"), key

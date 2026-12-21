@@ -210,3 +210,56 @@ def test_rate_limits_are_waited_out(tmp_path, monkeypatch):
     with pytest.raises(wikipedia.RateLimited) as e:
         wikipedia.download("Plain")
     assert e.value.wait == wikipedia.BACKOFF
+
+
+CBB_PAGE = """
+{{CBB schedule start}}
+!colspan=9 style="{{CollegePrimaryStyle|Mississippi State Bulldogs|color=white}}"| Exhibition
+{{CBB schedule entry
+| date = October 18, 2026
+| nonconf = yes
+| neutral = yes
+| opponent = [[2026–27 Louisiana Tech Lady Techsters basketball team|Louisiana Tech]]
+| score = 80–65
+}}
+!colspan=9 | Non-conference regular season
+{{CBB schedule entry
+| date = 12/03/2016
+| nonconf = yes
+| away = yes
+| opponent = {{cbb link|2016|team=Iowa State Cyclones|sex=w|title=Iowa State}}
+| score = 85–81
+| overtime = OT
+| site_stadium = [[Hilton Coliseum]]
+| site_cityst = [[Ames, Iowa|Ames, IA]]
+| gamename = [[Big 12/SEC Women's Challenge]]
+}}
+!colspan=12 style="{{CollegePrimaryStyle|Mississippi State Bulldogs}}"|[[2027 SEC women's basketball tournament|{{white|SEC tournament}}]]
+{{CBB schedule entry
+| date = March 4, 2027
+| opponent = Florida
+| score =
+| overtime = 2OT
+}}
+{{CBB schedule entry
+| date = TBA
+}}
+"""
+
+
+def test_cbb_schedule_reads_sections_dates_and_overtimes():
+    """Each entry with its section, its date in either form, our score first, overtimes and its site."""
+    games = wikipedia.cbb_schedule(CBB_PAGE)
+    rows = [(g["date"], g["side"], g["opponent"], g["points_for"], g["points_against"], g["overtimes"],
+             g["conference_game"], g["section"]) for g in games]  # fmt: skip
+    assert rows == [
+        (date(2026, 10, 18), "neutral", "Louisiana Tech", 80, 65, 0, False, "Exhibition"),
+        (date(2016, 12, 3), "away", "Iowa State", 85, 81, 1, False, "Non-conference regular season"),
+        (date(2027, 3, 4), "home", "Florida", None, None, 2, True, "SEC tournament"),
+        (None, "home", "", None, None, 0, True, "SEC tournament"),
+    ]
+    iowa_state = games[1]
+    assert (iowa_state["stadium"], iowa_state["city"], iowa_state["game"]) == (
+        "Hilton Coliseum", "Ames, IA", "Big 12/SEC Women's Challenge",
+    )  # fmt: skip
+    assert wikipedia.cbb_schedule("no entries") == []

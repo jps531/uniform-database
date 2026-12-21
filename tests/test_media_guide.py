@@ -83,3 +83,84 @@ def test_fetch_once_and_only_a_pdf(tmp_path):
     with pytest.raises(SystemExit, match="not a PDF"):
         media_guide.fetch(tmp_path, "https://x/Other.pdf", opener=lambda r, timeout: Response(b"<html>"))
     assert not (tmp_path / "Other.pdf").exists()
+
+
+COLUMNS = """\
+MISSISSIPPI STATE WOMEN\u2019S BASKETBALL
+2016-17 (9-3, 2-1)
+NATIONAL FINALIST
+HEAD COACH: Vic Schaefer
+DATE OPPONENT MSU/OPP\t\tRESULTS
+11/11 (1) vs. Villanova 10/- W 108-62
+2/2 not a game before its heading
+MAINE TIPOFF TOURNAMENT (BANGOR,
+MAINE)
+11/12 (1) at Maine 10/- W 87-43
+11/13 (2) vs Tulane -22/- W 66-49
+11/20 Texas 10/8 W 79-68
+12/3 at Iowa State * 6/- W (OT) 85-81
+12/9 Kentucky * L 75-78 (2 OT)
+12/10 at LSU * -/5 W 59-74
+2025-26 MISSISSIPPI STATE WOMEN\u2019S BASKETBALL RECORD BOOK
+RAINBOW WAHINE SHOWDOWN (HONOLULU, HA-
+WAII)
+12/11 (3) Saint Peter\u2019s 7/- W 66-41 (20T)
+SEC TOURNAMENT (GREENVILLE, S.C.)
+3/3 (6) vs. LSU 7 6/- W 78-61
+3/4 vs. South Carolina 1 6/5 L 49-59
+* - SEC Game
+1 - Cross Insurance Center in Bangor, Maine
+2018-19 (1-0, 0-0)
+DATE OPPONENT MSU/OPP RESULTS
+11/9 Grambling -/- W 70-50
+"""
+
+
+def test_parse_columns_reads_every_line():
+    """Sides, footnotes, seeds, rankings, overtimes, conference marks, wrapped headings and the W/L typo are read."""
+    seasons, problems = media_guide.parse_columns("2/1 Nobody W 1-0\n" + COLUMNS)
+    assert sorted(seasons) == [2016, 2018]
+    assert problems == ["Media guide 2016-17: its games give 7-3, its header 9-3; a game line wasn't read."]
+    season = seasons[2016]
+    rows = [(g["date"], g["side"], g["neutral"], g["opponent"], g["points_for"], g["points_against"], g["overtimes"],
+             g["conference_game"]) for g in season["games"]]  # fmt: skip
+    assert rows == [
+        (date(2016, 11, 11), "away", True, "Villanova", 108, 62, 0, False),
+        (date(2016, 11, 12), "away", False, "Maine", 87, 43, 0, False),
+        (date(2016, 11, 13), "away", True, "Tulane", 66, 49, 0, False),
+        (date(2016, 11, 20), "home", False, "Texas", 79, 68, 0, False),
+        (date(2016, 12, 3), "away", False, "Iowa State", 85, 81, 1, True),
+        (date(2016, 12, 9), "home", False, "Kentucky", 75, 78, 2, True),
+        (date(2016, 12, 10), "away", False, "LSU", 59, 74, 0, True),
+        (date(2016, 12, 11), "home", False, "Saint Peter's", 66, 41, 2, False),
+        (date(2017, 3, 3), "away", True, "LSU", 78, 61, 0, False),
+        (date(2017, 3, 4), "away", True, "South Carolina", 49, 59, 0, False),
+    ]
+    headings = [g["heading"] for g in season["games"]]
+    assert headings == [None, "MAINE TIPOFF TOURNAMENT (BANGOR, MAINE)", None, None, None, None, None,
+                        "RAINBOW WAHINE SHOWDOWN (HONOLULU, HAWAII)", *["SEC TOURNAMENT (GREENVILLE, S.C.)"] * 2]  # fmt: skip
+    assert [g["postseason"] for g in season["games"]] == [False] * 8 + [True] * 2
+    assert season["notes"] == ["Media guide 2016-17: 2016-12-10 LSU reads W 59-74; the score decides."]
+    assert (season["label"], season["record"]) == ("2016-17", (9, 3))
+    assert seasons[2018]["games"][0]["opponent"] == "Grambling"
+
+
+def test_columns_split_a_page_at_each_date_line(tmp_path):
+    """Words become lines column by column, a column starting at each DATE OPPONENT line's x."""
+    page = [
+        (40, 10, "2016-17"), (300, 10, "2017-18"),
+        (36, 20, "DATE"), (60, 20, "OPPONENT"), (296, 20, "DATE"), (320, 20, "OPPONENT"),
+        (40, 31, "11/11"), (70, 30, "Villanova"), (310, 30, "11/10"), (340, 31, "Virginia"),
+    ]  # fmt: skip
+    assert media_guide.columns(page) == [
+        "2016-17", "DATE OPPONENT", "11/11 Villanova", "2017-18", "DATE OPPONENT", "11/10 Virginia",
+    ]  # fmt: skip
+    assert media_guide.columns([(5, 5, "alone")]) == ["alone"]
+    bbox = '<word xMin="36.5" yMin="20.0" xMax="50" yMax="30">A&amp;M</word>\n'
+
+    def run(args, **kw):
+        """Answer pdftotext -bbox with one word per page."""
+        return subprocess.CompletedProcess(args, 0, stdout=bbox)
+
+    assert media_guide.words(tmp_path / "g.pdf", 1, run=run) == [(36.5, 20.0, "A&M")]
+    assert media_guide.column_text(tmp_path / "g.pdf", 1, 2, run=run) == "A&M\nA&M"

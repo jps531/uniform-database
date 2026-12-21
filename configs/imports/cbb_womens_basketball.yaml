@@ -1,0 +1,128 @@
+# The women's basketball import: what scripts/database/cbb_games.py
+# --config configs/imports/cbb_womens_basketball.yaml loads, and how each
+# difference between the sources was settled.
+#
+# SOURCES. Every season the legacy database (hailstateunisdatabase.com) has
+# is imported in full. Seasons through 2025-26 come from the media guides'
+# year-by-year schedule history: the 2026-27 guide's, and the 2025-26
+# guide's for 2018-19, which the 2026-27 guide leaves out. The season after
+# them, 2026-27, comes from its Wikipedia season page, CollegeBasketballData
+# having no women's games. All stay in cache/, out of git.
+#
+# A difference with no decision stops the import, and so does a decision
+# that matches no difference: when a source changes, the import says so
+# rather than guess. Run `cbb_games.py check --config … --dump DIR` to
+# list them.
+#
+# Opponent names are configs/teams.yaml names (an alias is accepted), for
+# every source alike.
+
+sport: womens_basketball
+
+# `guides`: each media guide's URL, the pages of its schedule history, its
+# layout (`columns`: up to three seasons a page) and its key in
+# configs/sources.yaml, which each of its games names as its source; a
+# season comes from the first guide listed that has it. `through`: the
+# last season (by the year it began) taken from the guides; `wikipedia`,
+# the season page for each later one.
+programs:
+  - team: Mississippi State
+    schema: wbktabledata
+    through: 2025
+    guides:
+      - url: https://static.hailstate.com/custompages/pdf/wbk/202627/wbk_2627mg.pdf
+        pages: [112, 122]
+        layout: columns
+        source: msu-womens-basketball-record-book
+      - url: https://static.hailstate.com/custompages/pdf/wbk/202526/wbk_2526mg.pdf
+        pages: [122, 122]
+        layout: columns
+        source: msu-womens-basketball-record-book-2025
+    after: wikipedia
+    wikipedia: "{label} Mississippi State Bulldogs women's basketball team"
+
+# The legacy database's `type` for each game: a regular-season type with
+# whether it is a conference game, a postseason one with its event and
+# round. NCAA, WNIT and WBIT rounds are named by the field they leave, as
+# the NCAA's are (Round of 64), whatever the tournament called them that
+# year: the WBIT's first round is its Round of 32, and the 48-team WNIT's
+# second round in 2007 and 2008 (the guide's "Second Round") its Round of
+# 32. The NCAA Tournament's final keeps its own name, National
+# Championship.
+types:
+  SEC: { conference_game: true }
+  Non-Conference: { conference_game: false }
+  SECT First Round: { event: SEC Tournament, round: First Round }
+  SECT Second Round: { event: SEC Tournament, round: Second Round }
+  SECT Quarterfinals: { event: SEC Tournament, round: Quarterfinals }
+  SECT Semifinals: { event: SEC Tournament, round: Semifinals }
+  SECT Championship: { event: SEC Tournament, round: Championship }
+  NCAA First Four: { event: NCAA Tournament, round: Play-In Round }
+  NCAA Round of 64: { event: NCAA Tournament, round: Round of 64 }
+  NCAA Round of 32: { event: NCAA Tournament, round: Round of 32 }
+  NCAA Sweet Sixteen: { event: NCAA Tournament, round: Sweet Sixteen }
+  NCAA Elite Eight: { event: NCAA Tournament, round: Elite Eight }
+  NCAA Final Four: { event: NCAA Tournament, round: Final Four }
+  National Championship: { event: NCAA Tournament, round: National Championship }
+  WNIT Round of 64: { event: WNIT, round: Round of 64 }
+  WNIT Round of 32: { event: WNIT, round: Round of 32 }
+  WNIT Round of 16: { event: WNIT, round: Round of 16 }
+  WNIT Quarterfinals: { event: WNIT, round: Quarterfinals }
+  WBIT First Round: { event: WBIT, round: Round of 32 }
+  WBIT Second Round: { event: WBIT, round: Round of 16 }
+  WBIT Quarterfinals: { event: WBIT, round: Quarterfinals }
+
+# Differences between the legacy database and the source, settled by the
+# women's basketball review form. `keep: source` is the guide's or
+# Wikipedia's value.
+decisions:
+  # The guide's score: the 1998 WNIT bracket, and the box score for 2003
+  # (static.hailstate.com/custompages/stats/wbk/200203/ms0308.pdf, 75-76).
+  - { team: Mississippi State, date: 1998-03-15, opponent: Baylor, field: score, keep: source }
+  - { team: Mississippi State, date: 2003-03-08, opponent: Tennessee, field: score, keep: source }
+  # The guide's: scores the legacy database copied from a neighbouring
+  # game (Hampton, Grand Canyon) or mistyped, with no other source, and a
+  # home game the legacy database had away.
+  - { team: Mississippi State, date: 2012-11-12, opponent: Hampton, field: score, keep: source }
+  - { team: Mississippi State, date: 2012-12-07, opponent: FAU, field: side, keep: source }
+  - { team: Mississippi State, date: 2013-11-08, opponent: Houston Cougars, field: score, keep: source }
+  - { team: Mississippi State, date: 2013-11-29, opponent: Grand Canyon, field: score, keep: source }
+  - { team: Mississippi State, date: 2013-11-30, opponent: James Madison, field: score, keep: source }
+  # The guide's, which Wikipedia's season page confirms.
+  - { team: Mississippi State, date: 2016-12-03, opponent: Iowa State, field: score, keep: source }
+  - { team: Mississippi State, date: 2022-02-17, opponent: LSU, field: score, keep: source }
+  - { team: Mississippi State, date: 2023-01-31, opponent: Georgia, field: date, keep: source }
+  - { team: Mississippi State, date: 2024-11-13, opponent: Alabama State, field: score, keep: source }
+  # The legacy database's, which Wikipedia (the 1999 SEC Tournament's
+  # page for Arkansas) confirms against the guide.
+  - { team: Mississippi State, date: 1999-02-25, opponent: Arkansas, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2016-12-10, opponent: Southern Miss, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2020-12-02, opponent: New Orleans, field: score, keep: legacy }
+  - { team: Mississippi State, date: 2022-02-20, opponent: Missouri, field: score, keep: legacy }
+  - { team: Mississippi State, date: 2022-12-21, opponent: New Mexico, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2025-01-27, opponent: Missouri, field: date, keep: legacy }
+  # At Humphrey Coliseum, a home game, though the guide writes "vs.".
+  - { team: Mississippi State, date: 2025-12-04, opponent: Pitt, field: side, keep: legacy }
+  # SEC games the guide leaves unmarked (no `*`), though its own 2011-12
+  # header gives the 4-12 SEC record they make.
+  - { team: Mississippi State, date: 2012-01-05, opponent: LSU, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2012-01-08, opponent: Kentucky, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2012-01-12, opponent: Alabama, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2012-01-15, opponent: Georgia, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2012-01-19, opponent: Ole Miss, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2012-01-22, opponent: Auburn, field: conference, keep: legacy }
+  # The 2026-27 guide swaps the two (the 2025-26 guide has Georgetown
+  # twice): Georgetown in San Juan, Old Dominion in Tampa, as the legacy
+  # database and Wikipedia have them.
+  - { team: Mississippi State, date: 2022-11-25, opponent: Georgetown, field: opponent, keep: legacy }
+  - { team: Mississippi State, date: 2022-12-19, opponent: Old Dominion, field: opponent, keep: legacy }
+
+# The guides' names for a team that configs/teams.yaml can't take as an
+# alias, read as the teams.yaml name given: misspellings, and Howard
+# University, whose plain name is Samford's former one.
+names:
+  Illinios: Illinois
+  Missorui: Missouri
+  LouIsiana-Lafayette: Louisiana
+  MIssissippi Valley State: MS Valley State
+  Howard: Howard Bison

@@ -1,8 +1,11 @@
-"""Wikipedia's college football season pages: fetched once each into `cache/`, and read.
+"""Wikipedia's college football and basketball season pages: fetched once each into `cache/`, and read.
 
-A season page's schedule is a run of `{{CFB schedule entry}}` templates,
-one per game: its date, result, side, opponent, site and score. Its
-infobox names the head coach. The list of games the NCAA ordered vacated
+A football season page's schedule is a run of `{{CFB schedule entry}}`
+templates, one per game: its date, result, side, opponent, site and score.
+A basketball page's is a run of `{{CBB schedule entry}}`, the score ours
+first, under section rows (`!colspan=9 …| Exhibition`) that say which part
+of the season each game is (`cbb_schedule`). Its infobox names the head
+coach. The list of games the NCAA ordered vacated
 is a table of team seasons.
 
 Pages are fetched as raw wikitext (`index.php?action=raw`), at least
@@ -183,10 +186,10 @@ def parameters(body: str) -> dict:
 
 
 def plain(value: str) -> str:
-    """Wikitext as plain text: references, comments and tags dropped, links and `cfb link`s as their text."""
+    """Wikitext as plain text: references, comments and tags dropped, links and `cfb link`s and `cbb link`s as their text."""
     value = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->", "", value, flags=re.DOTALL)
-    value = re.sub(r"\{\{\s*cfb link\s*\|[^{}]*?title\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
-    value = re.sub(r"\{\{\s*cfb link\s*\|[^{}]*?team\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
+    value = re.sub(r"\{\{\s*c[fb]b link\s*\|[^{}]*?title\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
+    value = re.sub(r"\{\{\s*c[fb]b link\s*\|[^{}]*?team\s*=\s*([^|}]+)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
     value = re.sub(r"\{\{\s*(?:tooltip|abbr|nowrap)\s*\|([^|{}]*)[^{}]*\}\}", r"\1", value, flags=re.IGNORECASE)
     value = re.sub(r"\{\{[^{}]*\}\}", "", value)
     value = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", value)
@@ -198,6 +201,70 @@ def link(value: str) -> str | None:
     """The first wiki link's target: `[[Davis Wade Stadium|Scott Field]]` is `Davis Wade Stadium`."""
     m = re.search(r"\[\[([^\]|#]+)", value)
     return m.group(1).strip() if m else None
+
+
+SECTION = re.compile(r"^!\s*colspan[^\n]*$", re.MULTILINE)
+CBB_ENTRY = re.compile(r"\{\{\s*CBB schedule entry\s*\|", re.IGNORECASE)
+
+
+def cbb_schedule(text: str) -> list:
+    """A basketball season page's games, in page order, as dicts of what each `{{CBB schedule entry}}` says.
+
+    Each game: date (None where the entry gives no full date), side
+    (`home`, `away` or `neutral`), opponent, points_for and points_against
+    (ours first; None for a game not yet played), overtimes (0 with none
+    marked), conference_game (not `nonconf`), section (the section row
+    above it: `Exhibition`, `SEC regular season`, …), game (its event's
+    name), stadium and city.
+    """
+    sections = [(m.start(), section_name(m.group(0))) for m in SECTION.finditer(text)]
+    out = []
+    for at, e in zip((m.start() for m in CBB_ENTRY.finditer(text)), templates(text, "CBB schedule entry")):
+        ours, theirs, _ = score(e.get("score", ""))
+        overtime = re.match(r"(\d*)\s*OT", plain(e.get("overtime", "")), re.IGNORECASE)
+        out.append(
+            {
+                "date": full_date(e.get("date", "")),
+                "side": "neutral" if e.get("neutral") else "away" if e.get("away") else "home",
+                "opponent": plain(e.get("opponent", "")),
+                "points_for": ours,
+                "points_against": theirs,
+                "overtimes": int(overtime.group(1) or 1) if overtime else 0,
+                "conference_game": not e.get("nonconf"),
+                "section": next((name for start, name in reversed(sections) if start < at), None),
+                "game": plain(e.get("gamename", "")) or None,
+                "stadium": plain(e.get("site_stadium", "")) or None,
+                "city": plain(e.get("site_cityst", "")) or None,
+            }
+        )
+    return out
+
+
+def section_name(row: str) -> str:
+    """A section row's text: what follows its last `|` outside links and templates, as plain text.
+
+    A one-argument template there is its argument: `{{white|SEC tournament}}`.
+    """
+    depth, last, i = 0, 0, 0
+    while i < len(row):
+        if row.startswith(("{{", "[["), i):
+            depth, i = depth + 1, i + 2
+        elif row.startswith(("}}", "]]"), i):
+            depth, i = depth - 1, i + 2
+        else:
+            if row[i] == "|" and depth == 0:
+                last = i + 1
+            i += 1
+    return plain(re.sub(r"\{\{\s*[\w ]+\|([^{}|=]*)\}\}", r"\1", row[last:]))
+
+
+def full_date(text: str) -> date | None:
+    """`November 3, 2026` or `12/03/2016` as a date; None without a month, day and year."""
+    m = re.search(r"(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})", plain(text))
+    if m:
+        return date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2)))
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", plain(text))
+    return date(int(m.group(3)), int(m.group(1)), int(m.group(2))) if m else None
 
 
 def game_date(text: str, year: int) -> date | None:
