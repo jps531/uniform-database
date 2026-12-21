@@ -119,7 +119,10 @@ export const teams = pgTable("teams", {
   mshs: boolean().notNull().default(false),
   /** False for an mshs team the playoff engine does not have. */
   inEngine: boolean().notNull().default(true),
-  /** A shorter name for where the full one won't fit: `Ole Miss`, `MRA`. Null uses `name`. */
+  /**
+   * The name the site shows, where it isn't the folder name `name`: `Hawai'i` for Hawaii, `Pittsburgh` for
+   * Pitt (teams.yaml `display`). Null shows `name`. A former name still wins for its seasons.
+   */
   displayName: text(),
   primaryColor: text(),
   secondaryColor: text(),
@@ -701,7 +704,8 @@ export const legacyRows = pgTable(
 
 /**
  * The name to show for each appearance: the team's former name whose
- * seasons cover the game's season, else its own. The game's season is the
+ * seasons cover the game's season, else its display name, else its folder
+ * name. The game's season is the
  * appearance's, or the other side's when the team isn't tracked (a January
  * bowl counts in the season before).
  */
@@ -710,7 +714,7 @@ export const appearanceNames = pgView("appearance_names", {
   teamId: integer().notNull(),
   name: text().notNull(),
 }).as(
-  sql`SELECT a.id AS appearance_id, a.team_id, COALESCE(n.name, t.name) AS name
+  sql`SELECT a.id AS appearance_id, a.team_id, COALESCE(n.name, t.display_name, t.name) AS name
       FROM appearances a
       JOIN teams t ON t.id = a.team_id
       LEFT JOIN seasons s ON s.id = COALESCE(

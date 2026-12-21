@@ -48,17 +48,19 @@ sources write to them:
 - `sports`: keyed by slug (`mens_basketball`), with the artwork directory name.
 - `teams`: every team in `teams.yaml`, tracked or opponent. `name` is the
   folder name, which is also the key shared with the playoff engine.
-  `display_name` is a shorter one for where the full name won't fit or
-  look right (`Ole Miss`, `MRA`).
+  `display_name` is the name the site shows where it isn't the folder
+  name (`Hawai'i` for Hawaii, `Pittsburgh` for Pitt), from `display` in
+  `teams.yaml`; null shows `name`.
 - `team_aliases`: other spellings. An alias can be another team's name, so
   it is never unique.
 - `team_names`: names a team really had before a rename, each over a span
   of seasons (Memphis was Memphis State through 1993), from `former_names`
   in `teams.yaml`. A game shows the name the team had that season: the
   view `appearance_names` gives each appearance its name, the former name
-  whose seasons cover the game's season, else the team's own. The game's
-  season is the appearance's, or the other side's for a team that isn't
-  tracked, so a January bowl counts in the season before. A spelling or
+  whose seasons cover the game's season, else its display name, else its
+  folder name. The game's season is the appearance's, or the other side's
+  for a team that isn't tracked, so a January bowl counts in the season
+  before. A spelling or
   short name (Miami (FL), Gardner–Webb) is an alias, not a former name. A
   team can have had one name twice: New Orleans was LSU New Orleans
   through 1973 and is again from 2026.

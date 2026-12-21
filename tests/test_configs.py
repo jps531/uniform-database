@@ -159,6 +159,22 @@ def test_team_names_follow_the_rules():
         assert "’" not in name, f"{name}: straight apostrophe"
 
 
+def test_display_names_differ_and_are_not_another_teams():
+    """A display name differs from its folder name, is no other team's name, and uses straight apostrophes."""
+    teams = common.load_teams(REPO)
+    shown = {}
+    for name, t in teams.items():
+        display = t["display"]
+        if display is None:
+            continue
+        assert display != name and display == display.strip(), f"{name}: display {display!r}"
+        assert "’" not in display, f"{name}: straight apostrophe in its display name"
+        assert display not in teams or display == name, f"{name}: {display!r} is another team's name"
+        assert display not in shown, f"{display!r} is the display name of {shown[display]!r} and {name!r}"
+        shown[display] = name
+    assert shown, "no team has a display name"
+
+
 def test_aliases_are_unambiguous():
     """An alias or former name belongs to one team and is never the team's own name; only an mshs team says engine: false.
 

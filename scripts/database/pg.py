@@ -79,10 +79,17 @@ def write_teams(cur, root: Path) -> dict:
             )
         ids[name] = one(
             cur,
-            "INSERT INTO teams (name, slug, level, mshs, in_engine) VALUES (%s, %s, %s, %s, %s) "
+            "INSERT INTO teams (name, slug, level, mshs, in_engine, display_name) VALUES (%s, %s, %s, %s, %s, %s) "
             "ON CONFLICT (name) DO UPDATE SET slug = EXCLUDED.slug, level = COALESCE(teams.level, EXCLUDED.level), "
-            "mshs = EXCLUDED.mshs, in_engine = EXCLUDED.in_engine RETURNING id",
-            (name, slug(name), "high_school" if t["mshs"] else None, t["mshs"], t["engine"] or not t["mshs"]),
+            "mshs = EXCLUDED.mshs, in_engine = EXCLUDED.in_engine, display_name = EXCLUDED.display_name RETURNING id",
+            (
+                name,
+                slug(name),
+                "high_school" if t["mshs"] else None,
+                t["mshs"],
+                t["engine"] or not t["mshs"],
+                t.get("display"),
+            ),  # fmt: skip
         )
         cur.execute("DELETE FROM team_aliases WHERE team_id = %s AND alias <> ALL(%s)", (ids[name], t["aliases"]))
         for alias in t["aliases"]:

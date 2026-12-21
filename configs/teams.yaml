@@ -31,6 +31,9 @@
 #             a game shows the name the team had that season. A spelling,
 #             short name or disambiguation (Miami (FL)) is an alias instead.
 #             Imports accept a former name as they do an alias.
+#   display   the name the site shows, where it isn't the folder name:
+#             `Hawai'i` for Hawaii, `Pittsburgh` for Pitt. A former name
+#             still wins for its seasons. Straight apostrophes, as in names.
 
 teams:
   Abilene Christian:
@@ -107,7 +110,7 @@ teams:
   Colorado State:
   Columbia: { mshs: true, aliases: [Colubmia] }
   Columbia Lions: { aliases: [Columbia] }
-  Corpus Christi: { aliases: ["Texas A&M • Corpus Christi", "Texas A&M-Corpus Christi", TAMU CC] }
+  Corpus Christi: { aliases: ["Texas A&M • Corpus Christi", "Texas A&M-Corpus Christi", TAMU CC], display: "Texas A&M - CC" }
   Crystal Springs: { mshs: true }
   "D'Iberville": { mshs: true, aliases: [DIberville] }
   Davidson:
@@ -171,7 +174,7 @@ teams:
   Hardin-Simmons: { aliases: [Hardin Simmons] }
   Hartford:
   Hattiesburg: { mshs: true }
-  Hawaii: { aliases: ["Hawai'i"] }
+  Hawaii: { aliases: ["Hawai'i"], display: "Hawai'i" }
   Hazlehurst: { mshs: true }
   Heidelberg: { mshs: true }
   Heritage: { mshs: true, engine: false }
@@ -334,7 +337,7 @@ teams:
   Picayune: { mshs: true }
   Pine Bluff: { aliases: ["Arkansas • Pine Bluff", Arkansas-Pine Bluff] }
   Pisgah: { mshs: true }
-  Pitt: { aliases: [Pittsburgh, "PITT • Pittsburgh"] }
+  Pitt: { aliases: [Pittsburgh, "PITT • Pittsburgh"], display: Pittsburgh }
   Poplarville: { mshs: true }
   Prairie View: { aliases: [Prarie View, Prairie View A&M] }
   Prentiss: { mshs: true }
