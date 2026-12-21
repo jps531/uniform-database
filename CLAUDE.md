@@ -54,7 +54,8 @@ sports without structural change.
    (`scripts/database/opponent_helmets.py`). Mississippi State men's
    basketball's games are done from its media guide (through 2009-10) and
    CollegeBasketballData (`scripts/database/cbb_games.py`,
-   `configs/imports/cbb_basketball.yaml`); its uniforms are next. Then the
+   `configs/imports/cbb_basketball.yaml`), and its uniforms through
+   `hs_uniforms.py --config configs/imports/cbb_uniforms.yaml`. Then the
    other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
@@ -310,7 +311,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   what they wore in each game: the dump's
                                                   uniform rows as combinations of elements;
                                                   --config cfb_uniforms.yaml for Southern Miss
-                                                  and Mississippi State
+                                                  and Mississippi State football, and
+                                                  cbb_uniforms.yaml for men's basketball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked

@@ -6,6 +6,7 @@ Record what each legacy program wore in each game: the legacy database's uniform
     uv run scripts/database/hs_uniforms.py load --dump DIR             # dry run against the database
     uv run scripts/database/hs_uniforms.py load --dump DIR --apply     # write
     uv run scripts/database/hs_uniforms.py check --dump DIR --config configs/imports/cfb_uniforms.yaml
+    uv run scripts/database/hs_uniforms.py check --dump DIR --config configs/imports/cbb_uniforms.yaml
 
 WHAT. The legacy database gives each game a combination (`comboID`) of a
 helmet, a jersey and pants row. The mapping config (--config; by default
@@ -15,6 +16,11 @@ elements it stands for; a game takes, for each, the listed element with
 the latest first year no later than its season. The three elements a game
 ends up with are its combination: one `combinations` row per program and
 set of elements, however many legacy combinations or games it came from.
+A config's `legacy` describes a sport whose dump is one table of whole
+uniforms instead (men's basketball, cbb_uniforms.yaml: each game names a
+`uniform` row, mapped once per slot), and `seasons: academic` one whose
+seasons span two years (`19-2020` begins in 2019, and its elements are
+2020's).
 
 NUMBERS. A program's `numbers` rules (see hs_uniforms.yaml) give each game
 a number and, where known, its player: the narrowest rule that covers the
@@ -116,8 +122,8 @@ def entry(value) -> dict | None:
     was out (a throwback, or a piece kept on); `file` is the file (its
     name, without .png) each of the row's games shows in every view drawn
     with it (`appearance_files`): one bowl's drawing where an element has two;
-    or a list of files, each for the views it is drawn in, one per view (a
-    patched front with a lettered back);
+    or a list, in order, each file for the views it is drawn in that no
+    earlier one has taken (a patched front, then a plain or lettered back);
     `by_game` maps a game's date to the listed element it takes, where the
     newest listed by its season isn't it: any older piece can come back in
     any later game (with `held`). A jersey row may give the `number` (text)
@@ -386,11 +392,8 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                     found = named(by_element, (team, sport, slot, name), stem)
                     if not found:
                         problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {stem!r}.")
-                    files += found
-                if len({f["viewpoint"] for f in files}) < len(files):
-                    problems.append(
-                        f"{schema} {slot} {legacy_id}: its files give {name!r} two drawings in one view; give one per view."
-                    )
+                    taken = {f["viewpoint"] for f in files}
+                    files += [f for f in found if f["viewpoint"] not in taken]
                 shown += [(slot, f["viewpoint"], f["path"]) for f in files]
                 used.add((slot, legacy_id, name))
                 worn.setdefault((slot, legacy_id), []).append((year, name))

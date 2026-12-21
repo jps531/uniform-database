@@ -779,27 +779,23 @@ def test_a_one_table_layout_with_academic_seasons_and_row_numbers(mbk, capsys):
 
 
 def test_a_file_for_each_view(mbk):
-    """A row's files each show in the view they are drawn in; two in one view, or one not drawn, is refused."""
+    """A row's files each show in the views they are drawn in, the first listed first; one not drawn is refused."""
     (p,) = build_mbk(mbk)["programs"]
     (game,) = [g for g in p["games"] if g["date"] == "2018-11-06"]
     assert [(slot, view, Path(path).stem) for slot, view, path in game["files"]] == [
         ("jersey", "back", "2017 White 11 B"), ("jersey", "front", "2017 White 11 NCAA"),
     ]  # fmt: skip
     jersey = {**MBK_MAPPING["programs"][0]["jersey"]}
-    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11", "2017 White 11 NCAA", "Nope"]}
+    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11 NCAA", "2017 White 11", "2017 White 11 B"]}
+    mbk_mapping(mbk, program={"jersey": jersey})
+    (p,) = build_mbk(mbk)["programs"]
+    (game,) = [g for g in p["games"] if g["date"] == "2018-11-06"]
+    assert [Path(path).stem for _, _, path in game["files"]] == ["2017 White 11 B", "2017 White 11 NCAA"]
+    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11", "Nope"]}
     mbk_mapping(mbk, program={"jersey": jersey})
     with pytest.raises(hs_uniforms.Problems) as e:
         build_mbk(mbk)
-    assert e.value.lines == [
-        "mbktabledata jersey 4: no element it lists has a file 'Nope'.",
-    ]
-    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11", "2017 White 11 NCAA"]}
-    mbk_mapping(mbk, program={"jersey": jersey})
-    with pytest.raises(hs_uniforms.Problems) as e:
-        build_mbk(mbk)
-    assert e.value.lines == [
-        "mbktabledata jersey 4: its files give '2017 White' two drawings in one view; give one per view."
-    ]
+    assert e.value.lines == ["mbktabledata jersey 4: no element it lists has a file 'Nope'."]
 
 
 def test_one_table_problems(mbk):

@@ -20,8 +20,9 @@
 # row's picture, and reviewed. The import turns them into the fewest number
 # rules (a jersey and its run of seasons, or a game where two rows give one
 # jersey different numbers in a season). `file` picks a drawing: one name
-# for every view drawn with it, or a list, each for the view it is drawn in
-# (a patched front and a lettered back).
+# for every view drawn with it, or a list, in order, each for the views it
+# is drawn in that no earlier one has taken (a patched front, then a plain
+# or lettered back).
 #
 # PATCHES. The NCAA Tournament patch is on every NCAA Tournament game's
 # jersey from 2006-07 on (none were worn before 2007), as the event's patch;
@@ -93,11 +94,14 @@ programs:
       46: { elements: [2009 Maroon], number: "22", player: Barry Stewart }  # 2009 ncaa maroon uniforms stewart
       47: { elements: [2009 Maroon], number: "22", player: Barry Stewart }  # 2009 maroon uniforms stewart
       48: { elements: [2009 White], number: "32", player: Jarvis Varnado }  # 2009 white uniforms varnado
+      49: { elements: [2007 Maroon], number: "44", player: Jamont Gordon, file: [2007 Maroon 44 SEC75 NCAA, 2007 Maroon 44] }  # 2008 ncaa maroon uniforms gordon
+      50: { elements: [2007 Maroon], number: "44", player: Jamont Gordon, file: [2007 Maroon 44 SEC75, 2007 Maroon 44] }  # 2008 maroon uniforms gordon
       51: { elements: [2007 White], number: "23", player: Charles Rhodes, file: 2007 White 23 SEC75 NCAA }  # 2008 ncaa white uniforms rhodes
       52: { elements: [2007 White], number: "23", player: Charles Rhodes, file: 2007 White 23 SEC75 }  # 2008 white uniforms rhodes
       53: { elements: [2006 White STATE], number: "5", player: Jamall Edmondson, file: 2006 White STATE 5 }  # 2006 throwback white uniforms edmondson
       54: { elements: [2005 Maroon], number: "44", player: Jamont Gordon, file: 2005 Maroon 44 }  # 2006 maroon uniforms gordon
       55: { elements: [2005 White], number: "23", player: Charles Rhodes, file: 2005 White 23 }  # 2006 white uniforms rhodes
+      56: { elements: [2007 Maroon], number: "44", player: Jamont Gordon, file: 2007 Maroon 44 }  # 2007 maroon uniforms gordon
       57: { elements: [2007 White], number: "23", player: Charles Rhodes }  # 2007 white uniforms rhodes
       58: { elements: [2003 Maroon], number: "15", player: Timmy Bowers }  # 2003 maroon uniforms bowers
       59: { elements: [2003 White], number: "33", player: Mario Austin, file: 2003 White 33 }  # 2003 white uniforms austin
@@ -114,6 +118,7 @@ programs:
       74: { elements: [1999 Maroon], number: "20", player: Tang Hamilton, file: 1999 Maroon 20 }  # 1999 maroon uniforms hamilton
       75: { elements: [1999 White], number: "42", player: Tyrone Washington, file: 1999 White 42 }  # 1999 white uniforms washington
       76: { elements: [1994 Maroon], number: "25", player: Erick Dampier, file: 1994 Maroon 25 }  # 1994 maroon uniforms dampier
+      77: { elements: [1995 Maroon], number: "25", player: Erick Dampier, file: 1995 Maroon 25 }  # 1995 maroon uniforms dampier
       78: { elements: [1995 White], number: "00", player: Darryl Wilson, file: 1995 White 00 }  # 1995 white uniforms wilson
       79: { elements: [1996 Maroon], number: "32", player: Dontae' Jones }  # 1996 maroon uniforms jones
       80: { elements: [1996 White], number: "00", player: Darryl Wilson, file: 1996 White 00 }  # 1996 white uniforms wilson
@@ -205,11 +210,14 @@ programs:
       46: [2009 Maroon]  # 2009 ncaa maroon uniforms stewart
       47: [2009 Maroon]  # 2009 maroon uniforms stewart
       48: [2009 White]  # 2009 white uniforms varnado
+      49: [2007 Maroon]  # 2008 ncaa maroon uniforms gordon
+      50: [2007 Maroon]  # 2008 maroon uniforms gordon
       51: [2007 White]  # 2008 ncaa white uniforms rhodes
       52: [2007 White]  # 2008 white uniforms rhodes
       53: [2006 White STATE]  # 2006 throwback white uniforms edmondson
       54: [2005 Maroon]  # 2006 maroon uniforms gordon
       55: [2005 White]  # 2006 white uniforms rhodes
+      56: [2007 Maroon]  # 2007 maroon uniforms gordon
       57: [2007 White]  # 2007 white uniforms rhodes
       58: [2003 Maroon]  # 2003 maroon uniforms bowers
       59: [2003 White]  # 2003 white uniforms austin
@@ -226,6 +234,7 @@ programs:
       74: [1999 Maroon]  # 1999 maroon uniforms hamilton
       75: [1999 White]  # 1999 white uniforms washington
       76: [1994 Maroon]  # 1994 maroon uniforms dampier
+      77: [1995 Maroon]  # 1995 maroon uniforms dampier
       78: [1995 White]  # 1995 white uniforms wilson
       79: [1996 Maroon]  # 1996 maroon uniforms jones
       80: [1996 White]  # 1996 white uniforms wilson

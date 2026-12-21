@@ -206,7 +206,7 @@ def test_former_names_cover_seasons_once():
             spans.append((first, last))
 
 
-@pytest.mark.parametrize("config", ["hs_uniforms.yaml", "cfb_uniforms.yaml"])
+@pytest.mark.parametrize("config", ["hs_uniforms.yaml", "cfb_uniforms.yaml", "cbb_uniforms.yaml"])
 def test_uniform_mapping_names_real_elements(config):
     """Every element a uniform mapping config names, in its rows and number rules, is that team's element in the inventory, with any file it names.
 
@@ -220,15 +220,16 @@ def test_uniform_mapping_names_real_elements(config):
     inv = elements.build(REPO, REPO / elements.INVENTORY)
     stems = {f["element"] + (Path(f["path"]).stem,) for f in inv["files"]}
     missing = []
+    slots = list(cfg["layout"]["slots"])
     for p in cfg["programs"]:
-        for slot in hs_uniforms.LEGACY:
+        for slot in slots:
             for i, m in p[slot].items():
                 keys = [(p["team"], cfg["sport"], slot, name) for name in m["elements"]]
                 missing += [f"{p['team']} {slot} {i}: {k[3]}" for k in keys if k not in inv["elements"]]
-                if m["file"] and not any(k + (m["file"],) in stems for k in keys):
-                    missing.append(f"{p['team']} {slot} {i}: file {m['file']}")
+                missing += [f"{p['team']} {slot} {i}: file {stem}" for stem in m["file"] or []
+                            if not any(k + (stem,) in stems for k in keys)]  # fmt: skip
         for r in p["numbers"]:
-            named = [("jersey", r["jersey"])] if r["jersey"] else list(zip(hs_uniforms.LEGACY, r["combination"] or ()))
+            named = [("jersey", r["jersey"])] if r["jersey"] else list(zip(slots, r["combination"] or ()))
             missing += [f"{p['team']} number rule {r['number']}: {n}" for s, n in named
                         if (p["team"], cfg["sport"], s, n) not in inv["elements"]]  # fmt: skip
     assert missing == []
