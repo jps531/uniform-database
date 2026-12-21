@@ -1,0 +1,279 @@
+# What Mississippi State men's basketball wore: the legacy database's
+# uniform rows (hailstateunisdatabase.com, schema mbktabledata), mapped to
+# elements, for scripts/database/hs_uniforms.py --config
+# configs/imports/cbb_uniforms.yaml.
+#
+# LAYOUT. Basketball's legacy database has one `uniform` table: each row
+# is a whole uniform, named for the player whose number it shows (`2020
+# white uniforms perry`), and each game names one. So each row maps to a
+# jersey element and a shorts element, under `jersey` and `shorts`, keyed by
+# its uniformID; a row no game names (60, 65, 71, 72) needs no mapping.
+#
+# SEASONS. `seasons: academic`: a season `19-2020` is 2019-20, keyed by the
+# year it began (2019), and an element's first year is the year a season
+# ends: 2020 White is first worn in 2019-20. A game takes the listed element
+# with the latest first year no later than its season's end. Patch seasons
+# are years a season began.
+#
+# NUMBERS. A jersey row's `number` and `player` are what its games show:
+# from Wikipedia's season rosters, or read off the jersey's back in the
+# row's picture, and reviewed. The import turns them into the fewest number
+# rules (a jersey and its run of seasons, or a game where two rows give one
+# jersey different numbers in a season). `file` picks a drawing: one name
+# for every view drawn with it, or a list, in order, each for the views it
+# is drawn in that no earlier one has taken (a patched front, then a plain
+# or lettered back).
+#
+# PATCHES. The NCAA Tournament patch is on every NCAA Tournament game's
+# jersey from 2006-07 on (none were worn before 2007), as the event's patch;
+# the SEC 75th anniversary patch on 2007-08's jerseys drawn with it; the
+# American flag on 1990-91's jersey drawn with it.
+#
+# Reviewed row by row in December 2026 (the basketball uniforms review
+# form); the comment on each line is the legacy row's own name.
+
+sport: mens_basketball
+reviewed_by: jps531
+seasons: academic
+legacy: { slots: [jersey, shorts], table: uniform, id: uniformID, name: uName, image: uImage }
+
+programs:
+  - team: Mississippi State
+    schema: mbktabledata
+    event_patches: jersey
+    event_patches_from: 2006
+    patches:
+      - { token: SEC75, seasons: [2007, 2007], drawn: true }
+      - { token: American Flag, seasons: [1990, 1990], drawn: true }
+    jersey:
+      1: { elements: [2020 White], number: "1", player: Reggie Perry }  # 2020 white uniforms perry
+      2: { elements: [2020 Maroon], number: "23", player: Tyson Carter }  # 2020 maroon uniforms carter
+      3: { elements: [2020 Black], number: "12", player: Robert Woodard II, file: 2020 Black 12 }  # 2020 black uniforms woodard
+      4: { elements: [2018 Gray], number: "0", player: Nick Weatherspoon, file: 2018 Gray 0 }  # 2020 gray uniforms n weatherspoon
+      5: { elements: [2018 Gray], number: "5", player: Iverson Molinar, file: 2018 Gray 5 }  # 2020 gray uniforms molinar
+      6: { elements: [2016 Cream], number: "24", player: Abdul Ado, file: 2016 Cream 24 }  # 2020 cream uniforms ado
+      7: { elements: [2017 White], number: "11", player: Quinndary Weatherspoon, file: [2017 White 11 NCAA, 2017 White 11 B] }  # 2019 ncaa white uniforms q weatherspoon
+      8: { elements: [2017 White], number: "11", player: Quinndary Weatherspoon, file: [2017 White 11, 2017 White 11 B] }  # 2019 white uniforms q weatherspoon
+      9: { elements: [2017 Maroon], number: "2", player: Lamar Peters, file: 2017 Maroon 2 }  # 2019 maroon uniforms peters
+      10: { elements: [2018 Gray], number: "35", player: Aric Holman }  # 2018 gray uniforms holman
+      11: { elements: [2017 Black], number: "24", player: Abdul Ado, file: 2017 Black 24 }  # 2019 black uniforms ado
+      12: { elements: [2019 Cream Harlem], number: "1", player: Reggie Perry }  # 2019 harlem cream uniforms perry
+      13: { elements: [2016 Cream], number: "23", player: Tyson Carter, file: 2016 Cream 23 }  # 2019 cream uniforms carter
+      14: { elements: [2018 White Script], number: "3", player: Xavian Stapleton }  # 2018 script white uniforms stapleton
+      15: { elements: [2017 Cream Ice], number: "23", player: Tyson Carter }  # 2017 iced out cream uniforms carter
+      16: { elements: [2016 Cream], number: "0", player: Nick Weatherspoon, file: 2016 Cream 0 }  # 2018 cream uniforms n weatherspoon
+      17: { elements: [2017 White], number: "11", player: Quinndary Weatherspoon, file: 2017 White 11 B }  # 2018 white uniforms q weatherspoon
+      18: { elements: [2017 Maroon], number: "1", player: Lamar Peters }  # 2017 maroon uniforms peters
+      19: { elements: [2017 Black], number: "24", player: Abdul Ado, file: 2017 Black 24 }  # 2018 black uniforms ado
+      20: { elements: [2017 Maroon March Madness], number: "35", player: Aric Holman }  # 2017 made in march maroon uniforms holman
+      21: { elements: [2017 White March Madness], number: "3", player: Xavian Stapleton }  # 2017 made in march white uniforms stapleton
+      22: { elements: [2016 Cream], number: "15", player: I. J. Ready, file: 2016 Cream 15 }  # 2016 cream uniforms ready
+      23: { elements: [2017 White], number: "11", player: Quinndary Weatherspoon, file: [2017 White 11, 2017 White 11 A] }  # 2017 white uniforms q weatherspoon
+      24: { elements: [2017 Black], number: "4", player: Mario Kegler }  # 2017 black uniforms kegler
+      25: { elements: [2016 Maroon March Madness], number: "11", player: Quinndary Weatherspoon }  # 2016 made in march maroon uniforms q weatherspoon
+      26: { elements: [2015 Black], number: "14", player: Malik Newman, file: 2015 Black 14 }  # 2016 black uniforms newman
+      27: { elements: [2015 Cream], number: "25", player: Roquez Johnson, file: 2015 Cream 25 }  # 2015 cream uniforms johnson
+      28: { elements: [2015 Black], number: "1", player: Fred Thomas }  # 2015 black uniforms thomas
+      29: { elements: [2015 Maroon], number: "20", player: Gavin Ware }  # 2015 maroon uniforms ware
+      30: { elements: [2015 White], number: "32", player: Craig Sword }  # 2015 white uniforms sword
+      31: { elements: [2013 Gray], number: "25", player: Roquez Johnson, file: 2013 Gray 25 }  # 2014 gray uniforms johnson
+      32: { elements: [2013 Gray], number: "0", player: Jalen Steele }  # 2013 gray uniforms steele
+      33: { elements: [2013 Black], number: "1", player: Fred Thomas }  # 2013 black uniforms thomas
+      34: { elements: [2013 Maroon], number: "20", player: Gavin Ware }  # 2013 maroon uniforms ware
+      35: { elements: [2013 White], number: "32", player: Craig Sword }  # 2013 white uniforms sword
+      36: { elements: [2010 Black], number: "1", player: Renardo Sidney, file: 2010 Black 1 }  # 2012 black uniforms sidney
+      37: { elements: [2012 Gray], number: "4", player: Rodney Hood }  # 2012 gray uniforms hood
+      38: { elements: [2010 Maroon], number: "23", player: Arnett Moultrie, file: 2010 Maroon 23 }  # 2012 maroon uniforms moultrie
+      39: { elements: [2010 White], number: "3", player: Dee Bost, file: 2010 White 3 B }  # 2012 white uniforms bost
+      40: { elements: [2010 Black], number: "24", player: Kodi Augustus, file: 2010 Black 24 }  # 2011 black uniforms augustus
+      41: { elements: [2010 Maroon], number: "2", player: Ravern Johnson, file: 2010 Maroon 2 }  # 2011 maroon uniforms johnson
+      42: { elements: [2010 White], number: "3", player: Dee Bost, file: 2010 White 3 A }  # 2011 white uniforms bost
+      43: { elements: [2010 Black], number: "2", player: Ravern Johnson }  # 2010 black uniforms johnson
+      44: { elements: [2010 Maroon], number: "3", player: Dee Bost }  # 2010 maroon uniforms bost
+      45: { elements: [2010 White], number: "32", player: Jarvis Varnado, file: 2010 White 32 }  # 2010 white uniforms varnado
+      46: { elements: [2009 Maroon], number: "22", player: Barry Stewart }  # 2009 ncaa maroon uniforms stewart
+      47: { elements: [2009 Maroon], number: "22", player: Barry Stewart }  # 2009 maroon uniforms stewart
+      48: { elements: [2009 White], number: "32", player: Jarvis Varnado }  # 2009 white uniforms varnado
+      49: { elements: [2007 Maroon], number: "44", player: Jamont Gordon, file: [2007 Maroon 44 SEC75 NCAA, 2007 Maroon 44] }  # 2008 ncaa maroon uniforms gordon
+      50: { elements: [2007 Maroon], number: "44", player: Jamont Gordon, file: [2007 Maroon 44 SEC75, 2007 Maroon 44] }  # 2008 maroon uniforms gordon
+      51: { elements: [2007 White], number: "23", player: Charles Rhodes, file: 2007 White 23 SEC75 NCAA }  # 2008 ncaa white uniforms rhodes
+      52: { elements: [2007 White], number: "23", player: Charles Rhodes, file: 2007 White 23 SEC75 }  # 2008 white uniforms rhodes
+      53: { elements: [2006 White STATE], number: "5", player: Jamall Edmondson, file: 2006 White STATE 5 }  # 2006 throwback white uniforms edmondson
+      54: { elements: [2005 Maroon], number: "44", player: Jamont Gordon, file: 2005 Maroon 44 }  # 2006 maroon uniforms gordon
+      55: { elements: [2005 White], number: "23", player: Charles Rhodes, file: 2005 White 23 }  # 2006 white uniforms rhodes
+      56: { elements: [2007 Maroon], number: "44", player: Jamont Gordon, file: 2007 Maroon 44 }  # 2007 maroon uniforms gordon
+      57: { elements: [2007 White], number: "23", player: Charles Rhodes }  # 2007 white uniforms rhodes
+      58: { elements: [2003 Maroon], number: "15", player: Timmy Bowers }  # 2003 maroon uniforms bowers
+      59: { elements: [2003 White], number: "33", player: Mario Austin, file: 2003 White 33 }  # 2003 white uniforms austin
+      61: { elements: [2004 White], number: "4", player: Lawrence Roberts }  # 2004 white uniforms roberts
+      62: { elements: [2005 Maroon], number: "21", player: Shane Power, file: 2005 Maroon 21 }  # 2005 maroon uniforms power
+      63: { elements: [2005 White], number: "4", player: Lawrence Roberts }  # 2005 white uniforms roberts
+      64: { elements: [2000 Maroon], number: "20", player: Tang Hamilton, file: 2000 Maroon 20 }  # 2000 maroon uniforms hamilton
+      66: { elements: [2001 Maroon], number: "24", player: Marckell Patterson, file: 2001 Maroon 24 }  # 2001 maroon uniforms patterson
+      67: { elements: [2001 White], number: "11", player: Antonio Jackson, file: 2001 White 11 }  # 2001 white uniforms jackson
+      68: { elements: [2002 Maroon], number: "24", player: Marckell Patterson }  # 2002 maroon uniforms patterson
+      69: { elements: [2002 White], number: "33", player: Mario Austin }  # 2002 white uniforms austin
+      70: { elements: [1997 Maroon], number: "32", player: Horatio Webster, file: 1997 Maroon 32 }  # 1997 maroon uniforms webster
+      73: { elements: [1998 White], number: "42", player: Tyrone Washington, file: 1998 White 42 }  # 1998 white uniforms washington
+      74: { elements: [1999 Maroon], number: "20", player: Tang Hamilton, file: 1999 Maroon 20 }  # 1999 maroon uniforms hamilton
+      75: { elements: [1999 White], number: "42", player: Tyrone Washington, file: 1999 White 42 }  # 1999 white uniforms washington
+      76: { elements: [1994 Maroon], number: "25", player: Erick Dampier, file: 1994 Maroon 25 }  # 1994 maroon uniforms dampier
+      77: { elements: [1995 Maroon], number: "25", player: Erick Dampier, file: 1995 Maroon 25 }  # 1995 maroon uniforms dampier
+      78: { elements: [1995 White], number: "00", player: Darryl Wilson, file: 1995 White 00 }  # 1995 white uniforms wilson
+      79: { elements: [1996 Maroon], number: "32", player: Dontae' Jones }  # 1996 maroon uniforms jones
+      80: { elements: [1996 White], number: "00", player: Darryl Wilson, file: 1996 White 00 }  # 1996 white uniforms wilson
+      81: { elements: [1960 Maroon], number: "33", player: Joe Dan Gold, file: 1960 Maroon 33 }  # 1963 maroon uniforms
+      82: { elements: [1978 White], number: "23", player: Rickey Brown, file: 1978 White 23 }  # 1979 white uniforms
+      83: { elements: [1989 Maroon], number: "21", player: Cameron Burns, file: 1989 Maroon 21 }  # 1990 maroon uniforms
+      84: { elements: [1990 White], number: "23", player: Greg Carter, file: 1990 White 23 }  # 1990 white uniforms
+      85: { elements: [1991 White], number: "23", player: Greg Carter, file: 1991 White 23 American Flag }  # 1991 white uniforms
+      86: { elements: [2006 Maroon STATE], number: "22", player: Dietric Slater, file: 2006 Maroon STATE 22 }  # 2006 throwback maroon uniforms slater
+      87: { elements: [2020 White], number: "35", player: Tolu Smith, file: 2020 White 35 }  # 2021 white uniforms tolu smith
+      88: { elements: [2020 Maroon], number: "3", player: D. J. Stewart Jr., file: 2020 Maroon 3 }  # 2021 maroon uniforms dj stewart jr
+      89: { elements: [2020 Black], number: "1", player: Iverson Molinar, file: 2020 Black 1 }  # 2021 black uniforms iverson molinar
+      90: { elements: [2022 White], number: "1", player: Iverson Molinar, file: 2022 White 1 A }  # 2022 white uniforms first game molinar
+      91: { elements: [2022 White], number: "1", player: Iverson Molinar, file: 2022 White 1 B }  # 2022 white uniforms molinar
+      92: { elements: [2022 Maroon], number: "35", player: Tolu Smith }  # 2022 maroon uniforms smith
+      93: { elements: [2022 Black], number: "10", player: Garrison Brooks }  # 2022 black uniforms brooks
+      94: { elements: [2022 Cream], number: "11", player: Andersson Garcia }  # 2022 cream excellence uniforms garcia
+      95: { elements: [2022 White], number: "1", player: Tolu Smith, file: 2022 White 1 C }  # 2023 white uniforms smith
+      96: { elements: [2022 Maroon], number: "3", player: Shakeel Moore, file: 2022 Maroon 3 }  # 2023 maroon uniforms moore
+      97: { elements: [2022 Black], number: "0", player: D. J. Jeffries, file: 2022 Black 0 }  # 2023 black uniforms jeffries
+      98: { elements: [2022 Cream], number: "10", player: Dashawn Davis, file: 2022 Cream 10 }  # 2023 cream excellence uniforms davis
+      99: { elements: [2022 White], number: "1", player: Tolu Smith, file: [2022 White 1 NCAA, 2022 White 1 C] }  # 2023 ncaa white uniforms smith
+      100: { elements: [2024 White], number: "13", player: Josh Hubbard }  # 2024 white uniforms hubbard
+      101: { elements: [2024 Maroon], number: "0", player: D. J. Jeffries }  # 2024 maroon uniforms jeffries
+      102: { elements: [2022 Black], number: "4", player: Cameron Matthews, file: 2022 Black 4 }  # 2024 black uniforms matthews
+      103: { elements: [2024 Gray], number: "1", player: Tolu Smith }  # 2024 gray uniforms smith iii
+      104: { elements: [2022 Cream], number: "3", player: Shakeel Moore, file: 2022 Cream 3 }  # 2024 cream excellence uniforms moore
+      105: { elements: [2024 Gray], number: "1", player: Tolu Smith, file: 2024 Gray 1 NCAA }  # 2024 ncaa gray uniforms smith iii
+      106: { elements: [2025 White], number: "12", player: Josh Hubbard }  # 2025 white uniforms hubbard
+      107: { elements: [2025 Maroon], number: "4", player: Cameron Matthews }  # 2025 maroon uniforms matthews
+      108: { elements: [2025 Gray], number: "22", player: "RJ Meléndez" }  # 2025 gray uniforms melendez
+      109: { elements: [2022 Black], number: "3", player: KeShawn Murphy, file: 2022 Black 3 }  # 2025 black uniforms murphy
+      110: { elements: [2025 White], number: "12", player: Josh Hubbard, file: 2025 White 12 NCAA }  # 2025 ncaa white uniforms hubbard
+      111: { elements: [2025 White], number: "12", player: Josh Hubbard, file: 2025 White 12 }  # 2026 white uniforms hubbard
+      112: { elements: [2025 Maroon], number: "2", player: Ja'Borri McGhee, file: 2025 Maroon 2 }  # 2026 maroon uniforms mcghee
+      113: { elements: [2025 Gray], number: "99", player: Achor Achor, file: 2025 Gray 99 }  # 2026 gray uniforms achor
+      114: { elements: [2026 Black], number: "10", player: Jayden Epps }  # 2026 black uniforms epps
+      115: { elements: [2026 White Throwback], number: "0", player: Jamarion Davis-Fleming, file: 2026 White Throwback 0 }  # 2026 white 1996 throwback uniforms davis-fleming
+      116: { elements: [2027 White], number: "12", player: Josh Hubbard }  # 2027 white uniforms hubbard
+      117: { elements: [2027 Maroon], number: "12", player: Josh Hubbard }  # 2027 maroon uniforms hubbard
+      118: { elements: [2026 Black], number: "12", player: Josh Hubbard, file: 2026 Black 12 }  # 2027 black uniforms hubbard
+      119: { elements: [2025 Gray], number: "12", player: Josh Hubbard, file: 2025 Gray 12 }  # 2027 gray uniforms hubbard
+    shorts:
+      1: [2020 White]  # 2020 white uniforms perry
+      2: [2020 Maroon]  # 2020 maroon uniforms carter
+      3: [2020 Black]  # 2020 black uniforms woodard
+      4: [2018 Gray]  # 2020 gray uniforms n weatherspoon
+      5: [2018 Gray]  # 2020 gray uniforms molinar
+      6: { elements: [2016 Cream], held: true }  # 2020 cream uniforms ado; 2016's shorts, kept on after 2018 Cream
+      7: [2019 White]  # 2019 ncaa white uniforms q weatherspoon
+      8: [2019 White]  # 2019 white uniforms q weatherspoon
+      9: [2019 Maroon]  # 2019 maroon uniforms peters
+      10: [2018 Gray]  # 2018 gray uniforms holman
+      11: [2019 Black]  # 2019 black uniforms ado
+      12: [2019 Cream Harlem]  # 2019 harlem cream uniforms perry
+      13: { elements: [2016 Cream], held: true }  # 2019 cream uniforms carter; 2016's shorts, kept on after 2018 Cream
+      14: [2018 White Script]  # 2018 script white uniforms stapleton
+      15: [2017 Cream Ice]  # 2017 iced out cream uniforms carter
+      16: [2018 Cream]  # 2018 cream uniforms n weatherspoon
+      17: [2017 White]  # 2018 white uniforms q weatherspoon
+      18: [2017 Maroon]  # 2017 maroon uniforms peters
+      19: [2017 Black]  # 2018 black uniforms ado
+      20: [2017 Maroon March Madness]  # 2017 made in march maroon uniforms holman
+      21: [2017 White March Madness]  # 2017 made in march white uniforms stapleton
+      22: [2016 Cream]  # 2016 cream uniforms ready
+      23: [2017 White]  # 2017 white uniforms q weatherspoon
+      24: [2017 Black]  # 2017 black uniforms kegler
+      25: [2016 Maroon March Madness]  # 2016 made in march maroon uniforms q weatherspoon
+      26: [2015 Black]  # 2016 black uniforms newman
+      27: [2015 Cream]  # 2015 cream uniforms johnson
+      28: [2015 Black]  # 2015 black uniforms thomas
+      29: [2015 Maroon]  # 2015 maroon uniforms ware
+      30: [2015 White]  # 2015 white uniforms sword
+      31: [2013 Gray]  # 2014 gray uniforms johnson
+      32: [2013 Gray]  # 2013 gray uniforms steele
+      33: [2013 Black]  # 2013 black uniforms thomas
+      34: [2013 Maroon]  # 2013 maroon uniforms ware
+      35: [2013 White]  # 2013 white uniforms sword
+      36: [2010 Black]  # 2012 black uniforms sidney
+      37: [2012 Gray]  # 2012 gray uniforms hood
+      38: [2010 Maroon]  # 2012 maroon uniforms moultrie
+      39: [2010 White]  # 2012 white uniforms bost
+      40: [2010 Black]  # 2011 black uniforms augustus
+      41: [2010 Maroon]  # 2011 maroon uniforms johnson
+      42: [2010 White]  # 2011 white uniforms bost
+      43: [2010 Black]  # 2010 black uniforms johnson
+      44: [2010 Maroon]  # 2010 maroon uniforms bost
+      45: [2010 White]  # 2010 white uniforms varnado
+      46: [2009 Maroon]  # 2009 ncaa maroon uniforms stewart
+      47: [2009 Maroon]  # 2009 maroon uniforms stewart
+      48: [2009 White]  # 2009 white uniforms varnado
+      49: [2007 Maroon]  # 2008 ncaa maroon uniforms gordon
+      50: [2007 Maroon]  # 2008 maroon uniforms gordon
+      51: [2007 White]  # 2008 ncaa white uniforms rhodes
+      52: [2007 White]  # 2008 white uniforms rhodes
+      53: [2006 White STATE]  # 2006 throwback white uniforms edmondson
+      54: [2005 Maroon]  # 2006 maroon uniforms gordon
+      55: [2005 White]  # 2006 white uniforms rhodes
+      56: [2007 Maroon]  # 2007 maroon uniforms gordon
+      57: [2007 White]  # 2007 white uniforms rhodes
+      58: [2003 Maroon]  # 2003 maroon uniforms bowers
+      59: [2003 White]  # 2003 white uniforms austin
+      61: [2004 White]  # 2004 white uniforms roberts
+      62: [2005 Maroon]  # 2005 maroon uniforms power
+      63: [2005 White]  # 2005 white uniforms roberts
+      64: [2000 Maroon]  # 2000 maroon uniforms hamilton
+      66: [2001 Maroon]  # 2001 maroon uniforms patterson
+      67: [2001 White]  # 2001 white uniforms jackson
+      68: [2002 Maroon]  # 2002 maroon uniforms patterson
+      69: [2002 White]  # 2002 white uniforms austin
+      70: [1997 Maroon]  # 1997 maroon uniforms webster
+      73: [1998 White]  # 1998 white uniforms washington
+      74: [1999 Maroon]  # 1999 maroon uniforms hamilton
+      75: [1999 White]  # 1999 white uniforms washington
+      76: [1994 Maroon]  # 1994 maroon uniforms dampier
+      77: [1995 Maroon]  # 1995 maroon uniforms dampier
+      78: [1995 White]  # 1995 white uniforms wilson
+      79: [1996 Maroon]  # 1996 maroon uniforms jones
+      80: [1996 White]  # 1996 white uniforms wilson
+      81: [1960 Maroon]  # 1963 maroon uniforms
+      82: [1978 White]  # 1979 white uniforms
+      83: [1989 Maroon]  # 1990 maroon uniforms
+      84: [1990 White]  # 1990 white uniforms
+      85: [1991 White]  # 1991 white uniforms
+      86: [2006 Maroon STATE]  # 2006 throwback maroon uniforms slater
+      87: [2020 White]  # 2021 white uniforms tolu smith
+      88: [2020 Maroon]  # 2021 maroon uniforms dj stewart jr
+      89: [2020 Black]  # 2021 black uniforms iverson molinar
+      90: [2022 White]  # 2022 white uniforms first game molinar
+      91: [2022 White]  # 2022 white uniforms molinar
+      92: [2022 Maroon]  # 2022 maroon uniforms smith
+      93: [2022 Black]  # 2022 black uniforms brooks
+      94: [2022 Cream]  # 2022 cream excellence uniforms garcia
+      95: [2022 White]  # 2023 white uniforms smith
+      96: [2022 Maroon]  # 2023 maroon uniforms moore
+      97: [2022 Black]  # 2023 black uniforms jeffries
+      98: [2022 Cream]  # 2023 cream excellence uniforms davis
+      99: [2022 White]  # 2023 ncaa white uniforms smith
+      100: [2024 White]  # 2024 white uniforms hubbard
+      101: [2024 Maroon]  # 2024 maroon uniforms jeffries
+      102: [2022 Black]  # 2024 black uniforms matthews
+      103: [2024 Gray]  # 2024 gray uniforms smith iii
+      104: [2022 Cream]  # 2024 cream excellence uniforms moore
+      105: [2024 Gray]  # 2024 ncaa gray uniforms smith iii
+      106: [2025 White]  # 2025 white uniforms hubbard
+      107: [2025 Maroon]  # 2025 maroon uniforms matthews
+      108: [2025 Gray]  # 2025 gray uniforms melendez
+      109: [2022 Black]  # 2025 black uniforms murphy
+      110: [2025 White]  # 2025 ncaa white uniforms hubbard
+      111: [2025 White]  # 2026 white uniforms hubbard
+      112: [2025 Maroon]  # 2026 maroon uniforms mcghee
+      113: [2025 Gray]  # 2026 gray uniforms achor
+      114: [2026 Black]  # 2026 black uniforms epps
+      115: [2026 White Throwback]  # 2026 white 1996 throwback uniforms davis-fleming
+      116: [2027 White]  # 2027 white uniforms hubbard
+      117: [2027 Maroon]  # 2027 maroon uniforms hubbard
+      118: [2026 Black]  # 2027 black uniforms hubbard
+      119: [2025 Gray]  # 2027 gray uniforms hubbard

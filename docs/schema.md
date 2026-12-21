@@ -626,6 +626,35 @@ A venue two imports share keeps the details one gave that the other
 doesn't: basketball's Georgia Dome, from CBBD with a city alone, keeps
 football's coordinates.
 
+**What Mississippi State men's basketball wore** (`hs_uniforms.py --config
+configs/imports/cbb_uniforms.yaml`). Basketball's old database has one
+`uniform` table instead of a table per piece: each row is a whole uniform,
+named for the player whose number it shows (`2020 white uniforms perry`),
+and each game names one. The config's `legacy` says so, and each row maps
+to a jersey element and a shorts element. Seasons are academic (`seasons:
+academic`): `19-2020` is 2019-20, stored as 2019, and an element's first
+year is the year a season ends (2020 White is first worn in 2019-20). A
+row no game names needs no mapping.
+
+Each row gives the number and player its games show, from Wikipedia's
+season rosters or read off the jersey back in the row's picture, and
+reviewed. The import turns them into the fewest number rules: a jersey and
+its run of seasons, or a game where two rows give one jersey different
+numbers in one season (the two 2019-20 gray uniforms). A row's `file` may
+be a list, each file for the views it is drawn in that no earlier one
+has taken: a patched front, then a lettered back. Patches: the NCAA
+Tournament's on its games from 2006-07 (none were worn before 2007), the
+SEC 75th anniversary's on 2007-08's jerseys drawn with it, and the
+American flag on the 1990-91 game.
+
+Reviewed row by row on two forms (December 2026). The first form left four rows
+for new artwork, since added to the inventory: the 44s filed under 2007
+White and the 25 under 1995 White were maroon, now 2007 Maroon and 1995
+Maroon. Two cream rows (2018-19 and 2019-20) keep 2016's shorts after
+2018 Cream's were drawn (`held`). Loaded into the scratch database: 74
+combinations for all 701 games, 102 number rules, 28 patches and 654 drawings chosen; a
+second run inserted nothing.
+
 ## Sources
 
 `configs/sources.yaml` lists every source the database is drawn from or

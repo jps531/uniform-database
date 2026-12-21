@@ -169,7 +169,7 @@ def test_a_bad_mapping_is_refused(site):
     with pytest.raises(hs_uniforms.Problems) as e:
         build(site)
     assert e.value.lines == [
-        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file, by_game}."
+        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file, by_game, number, player}."
     ]
 
 
@@ -662,3 +662,204 @@ def test_load_stops_on_missing_tokens_and_files(extra, database, capsys):
     assert hs_uniforms.main(argv) == 1
     assert "Token 'CFB150' (football) is not in the database: run elements.py load first." in capsys.readouterr().out
     assert helpers.rows(database, "SELECT count(*) FROM combinations") == [(0,)]
+
+
+# ------------------------------------------------------------------ one table per uniform (men's basketball)
+
+MBK = "Men's Basketball/Mississippi State"
+MBK_INVENTORY = [
+    f"{MBK}/Jerseys Front/2017 White/2017 White 11.png",
+    f"{MBK}/Jerseys Front/2017 White/2017 White 11 NCAA.png",
+    f"{MBK}/Jerseys Back/2017 White/2017 White 11 B.png",
+    f"{MBK}/Jerseys Front/2018 Gray/2018 Gray 0.png",
+    f"{MBK}/Jerseys Front/2018 Gray/2018 Gray 5.png",
+    f"{MBK}/Jerseys Front/2020 White/2020 White 1.png",
+    f"{MBK}/Shorts Left/2018 Gray/2018 Gray.png",
+    f"{MBK}/Shorts Left/2019 White/2019 White.png",
+    f"{MBK}/Shorts Left/2020 White/2020 White.png",
+]
+MBK_MAPPING = {
+    "sport": "mens_basketball",
+    "reviewed_by": "reviewer",
+    "seasons": "academic",
+    "legacy": {
+        "slots": ["jersey", "shorts"],
+        "table": "uniform",
+        "id": "uniformID",
+        "name": "uName",
+        "image": "uImage",
+    },
+    "programs": [
+        {
+            "team": "Mississippi State",
+            "schema": "mbktabledata",
+            "jersey": {
+                1: {"elements": ["2020 White"], "number": "1", "player": "Reggie Perry"},
+                2: {"elements": ["2018 Gray"], "number": "0", "player": "Nick Weatherspoon"},
+                3: {"elements": ["2018 Gray"], "number": "5"},
+                4: {
+                    "elements": ["2017 White"],
+                    "number": "11",
+                    "player": "Quinndary Weatherspoon",
+                    "file": ["2017 White 11 NCAA", "2017 White 11 B"],
+                },
+            },
+            "shorts": {1: ["2020 White"], 2: ["2018 Gray"], 3: ["2018 Gray"], 4: ["2019 White"]},
+        }
+    ],
+}
+MBK_TABLES = {
+    "uniform": (
+        ["uniformID", "uColor", "uName", "uImage", "uDesign"],
+        [(1, "white", "2020 white uniforms perry", "u1.png", "banner"), (2, "gray", "2020 gray uniforms n weatherspoon", "u2.png", "banner"),
+         (3, "gray", "2020 gray uniforms molinar", "u3.png", "banner"), (4, "white", "2019 white uniforms q weatherspoon", "u4.png", "banner"),
+         (5, "white", "unworn", "u5.png", "banner"), (6, "white", None, None, None)],
+    ),
+    "game": (
+        ["gameID", "yr", "gameday", "opponentName", "uniformID"],
+        [(1, "19-2020", "2019-11-05", "Ole Miss", 1), (2, "19-2020", "2019-11-08", "Ole Miss", 1),
+         (3, "19-2020", "2020-01-01", "Ole Miss", 2), (4, "19-2020", "2020-01-04", "Ole Miss", 3),
+         (5, "18-2019", "2018-11-06", "Ole Miss", 4), (6, "20-2021", "2020-11-25", "Ole Miss", 1)],
+    ),
+}  # fmt: skip
+MBK_CONFIG = Path("configs/imports/mbk_test.yaml")
+
+
+@pytest.fixture
+def mbk(project, tmp_path) -> dict:
+    """A project with men's basketball's inventory, a one-table mapping config and its dump."""
+    write(project, MBK_INVENTORY)
+    (project / "configs" / "imports").mkdir(exist_ok=True)
+    (project / MBK_CONFIG).write_text(yaml.safe_dump(MBK_MAPPING))
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    dump_tables(dump, "mbktabledata", MBK_TABLES)
+    return {"root": project, "dump": dump}
+
+
+def mbk_mapping(mbk, **changes) -> None:
+    """Rewrite the basketball config with top-level `changes`, and program keys under `program`."""
+    program = {**MBK_MAPPING["programs"][0], **changes.pop("program", {})}
+    (mbk["root"] / MBK_CONFIG).write_text(yaml.safe_dump({**MBK_MAPPING, **changes, "programs": [program]}))
+
+
+def build_mbk(mbk) -> dict:
+    """hs_uniforms.build on the basketball site."""
+    return hs_uniforms.build(mbk["root"], mbk["dump"], mbk["root"] / elements.INVENTORY, MBK_CONFIG)
+
+
+def test_a_one_table_layout_with_academic_seasons_and_row_numbers(mbk, capsys):
+    """Each game names a uniform row; seasons are the year they began; a row's number becomes the fewest rules."""
+    result = build_mbk(mbk)
+    assert result["slots"] == ["jersey", "shorts"]
+    (p,) = result["programs"]
+    assert [(g["date"], g["year"], g["elements"], g["number"], g["player"]) for g in p["games"]] == [
+        ("2018-11-06", 2018, ("2017 White", "2019 White"), "11", "Quinndary Weatherspoon"),
+        ("2019-11-05", 2019, ("2020 White", "2020 White"), "1", "Reggie Perry"),
+        ("2019-11-08", 2019, ("2020 White", "2020 White"), "1", "Reggie Perry"),
+        ("2020-01-01", 2019, ("2018 Gray", "2018 Gray"), "0", "Nick Weatherspoon"),
+        ("2020-01-04", 2019, ("2018 Gray", "2018 Gray"), "5", None),
+        ("2020-11-25", 2020, ("2020 White", "2020 White"), "1", "Reggie Perry"),
+    ]
+    rules = [(r["scope"], r["number"], r["jersey"], r["game"], r["first"], r["last"]) for r in p["numbers"]]
+    assert rules == [
+        ("jersey", "11", "2017 White", None, 2018, 2018),
+        ("game", "0", None, "2020-01-01", None, None),
+        ("game", "5", None, "2020-01-04", None, None),
+        ("jersey", "1", "2020 White", None, 2019, 2020),
+    ]
+    rows = {r["id"]: r for r in p["legacy_rows"]}
+    assert sorted(rows) == [1, 2, 3, 4, 5, 6] and {r["table"] for r in rows.values()} == {"uniform"}
+    assert {r["kind"] for r in rows.values()} == {"combination"}
+    assert rows[1]["spans"] == [(("2020 White", "2020 White"), 2019, 2020, 3)] and rows[5]["spans"] == []
+    hs_uniforms.report(result)
+    out = capsys.readouterr().out
+    assert "Mississippi State: 6 games, 3 combinations, from 6 legacy combinations." in out
+    assert "  2 legacy row(s) no game wears: uniform 5, uniform 6" in out
+
+
+def test_a_file_for_each_view(mbk):
+    """A row's files each show in the views they are drawn in, the first listed first; one not drawn is refused."""
+    (p,) = build_mbk(mbk)["programs"]
+    (game,) = [g for g in p["games"] if g["date"] == "2018-11-06"]
+    assert [(slot, view, Path(path).stem) for slot, view, path in game["files"]] == [
+        ("jersey", "back", "2017 White 11 B"), ("jersey", "front", "2017 White 11 NCAA"),
+    ]  # fmt: skip
+    jersey = {**MBK_MAPPING["programs"][0]["jersey"]}
+    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11 NCAA", "2017 White 11", "2017 White 11 B"]}
+    mbk_mapping(mbk, program={"jersey": jersey})
+    (p,) = build_mbk(mbk)["programs"]
+    (game,) = [g for g in p["games"] if g["date"] == "2018-11-06"]
+    assert [Path(path).stem for _, _, path in game["files"]] == ["2017 White 11 B", "2017 White 11 NCAA"]
+    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11", "Nope"]}
+    mbk_mapping(mbk, program={"jersey": jersey})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_mbk(mbk)
+    assert e.value.lines == ["mbktabledata jersey 4: no element it lists has a file 'Nope'."]
+
+
+def test_one_table_problems(mbk):
+    """An element not out by its season's end, a game naming no row, and a bad layout or seasons are refused."""
+    games = [
+        *MBK_TABLES["game"][1],
+        (7, "17-2018", "2017-11-10", "Ole Miss", 1),
+        (8, "19-2020", "2019-12-01", "Ole Miss", 9),
+    ]
+    dump_tables(mbk["dump"], "mbktabledata", {**MBK_TABLES, "game": (MBK_TABLES["game"][0], games)})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_mbk(mbk)
+    assert e.value.lines == [
+        "mbktabledata game 7 (17-2018): no element of jersey 1 ('2020 white uniforms perry') was out by then.",
+        "mbktabledata game 7 (17-2018): no element of shorts 1 ('2020 white uniforms perry') was out by then.",
+        "mbktabledata game 8: uniform 9 is not in the dump.",
+    ]
+    for changes, start in (
+        ({"legacy": {"slots": ["shorts"], "table": "uniform", "id": "uniformID", "name": "uName", "image": "uImage"}}, "`legacy`"),
+        ({"legacy": ["jersey"]}, "`legacy`"),
+        ({"seasons": "calendar"}, "`seasons`"),
+        ({"program": {"shorts": {**MBK_MAPPING["programs"][0]["shorts"], 1: {"elements": ["2020 White"], "number": "1"}}}},
+         "mbktabledata: only a jersey row gives a number (1)."),
+        ({"program": {"jersey": {**MBK_MAPPING["programs"][0]["jersey"], 1: {"elements": ["2020 White"], "player": "X"}}}},
+         "mbktabledata jersey 1: map a legacy id"),
+        ({"program": {"numbers": [{"number": "1", "combination": ["a", "b", "c"]}]}}, "mbktabledata number rule"),
+    ):  # fmt: skip
+        mbk_mapping(mbk, **changes)
+        with pytest.raises(hs_uniforms.Problems) as e:
+            build_mbk(mbk)
+        assert e.value.lines[0].startswith(start), e.value.lines
+
+
+def test_one_table_load(mbk, database, capsys):
+    """Each game's appearance gets its combination; each uniform row is recorded as its combination; rules load."""
+    assert elements.main(["load", "--apply", "--root", str(mbk["root"])]) == 0
+    with helpers.psycopg_connect(database) as conn:
+        conn.execute("INSERT INTO sports (slug, directory, label) VALUES ('mens_basketball', 'Men''s Basketball', 'x') "
+                     "ON CONFLICT DO NOTHING")  # fmt: skip
+        msu, rebels = (
+            conn.execute("SELECT id FROM teams WHERE name = %s", (n,)).fetchone()[0]
+            for n in ("Mississippi State", "Ole Miss")
+        )
+        for legacy_id, _, day, _, _ in MBK_TABLES["game"][1]:
+            game = conn.execute(
+                "INSERT INTO games (sport, played_on, source) VALUES ('mens_basketball', %s, 'cbbd') RETURNING id",
+                (day,),
+            ).fetchone()[0]
+            conn.execute("INSERT INTO appearances (game_id, team_id, side) VALUES (%s, %s, 'home'), (%s, %s, 'away')",
+                         (game, msu, game, rebels))  # fmt: skip
+            conn.execute(
+                "INSERT INTO legacy_rows (schema, \"table\", legacy_id, game_id) VALUES ('mbktabledata', 'game', %s, %s)",
+                (str(legacy_id), game),
+            )
+    run = ["load", "--apply", "--dump", str(mbk["dump"]), "--root", str(mbk["root"]), "--config", str(MBK_CONFIG)]
+    assert hs_uniforms.main(run) == 0
+    out = capsys.readouterr().out
+    assert (
+        "combinations inserted: 3" in out and "appearances given a combination: 6" in out and "number rules: 4" in out
+    )
+    assert helpers.rows(database, LEGACY)[0] == ("uniform", "1", None, True, "reviewer", None, "u1.png")
+    assert helpers.rows(database, "SELECT count(*) FROM legacy_rows WHERE \"table\" = 'uniform'") == [(6,)]
+    worn = [r for r in helpers.rows(database, WORN) if r[1] == "Mississippi State"]
+    assert [(str(d), c) for d, _, c in worn][:2] == [
+        ("2018-11-06", "2017 White / 2019 White"),
+        ("2019-11-05", "2020 White / 2020 White"),
+    ]
