@@ -323,13 +323,17 @@ def legacy_games(rows: list, year: int, names: Names, types: dict, problems: lis
 
 
 def pair(old: list, web: list) -> tuple:
-    """Match legacy games to source games of the same date and opponent, by score and then doubleheader game, then as hs_games.pair does.
+    """Match legacy games to source games of the same date and opponent, by score (with the doubleheader game, where two games had one score) and then game, then as hs_games.pair does.
 
     A game suspended or cancelled is matched last, so the row of the day a
     suspended game was finished takes the source's game. Returns
     ([(legacy game, source game), …], [unmatched legacy games]).
     """
     pairs, free = [], list(web)
+
+    def same_score(g: dict, w: dict) -> bool:
+        """Whether the two give the same score."""
+        return g["score"] == (w["points_for"], w["points_against"])
 
     def take(games: list, same) -> list:
         """Pair each of `games` with the first free source game of its day `same` accepts; returns the rest."""
@@ -346,7 +350,8 @@ def pair(old: list, web: list) -> tuple:
     unmatched = []
     for final in (True, False):
         rest = [g for g in old if (g["status"] == "final") == final]
-        rest = take(rest, lambda g, w: g["score"] == (w["points_for"], w["points_against"]))
+        rest = take(rest, lambda g, w: same_score(g, w) and g["game_of_day"] == w["game_of_day"])
+        rest = take(rest, same_score)
         rest = take(rest, lambda g, w: g["game_of_day"] == w["game_of_day"])
         more, missing = hs_games.pair(rest, free)
         pairs += more

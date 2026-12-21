@@ -164,3 +164,56 @@ def test_columns_split_a_page_at_each_date_line(tmp_path):
 
     assert media_guide.words(tmp_path / "g.pdf", 1, run=run) == [(36.5, 20.0, "A&M")]
     assert media_guide.column_text(tmp_path / "g.pdf", 1, 2, run=run) == "A&M\nA&M"
+
+
+RECORD_BOOK = """\
+Mississippi State Baseball
+1958 1-0-1
+3/39 at LSU * 3-7 W --
+-- TULANE 2-2 T (7)
+2013 5-1 (2-0 SEC)
+SEC Tournament Champions
+Head Coach: John Cohen | Interim Head Coach: X
+2 /20 #4 RHODE ISLAND 9-0 W 9
+3/2 LIPSCOMB - 1 4-3 W
+3/2 LIPSCOMB-2 12-4 W 7
+Played in Pearl, Miss.
+3/5 vs. Southern Miss. 10-9 L 9
+5/1* at Alabama * 8-5 W 9
+86
+SEC Tournament (Hoover, Ala.)
+5/22 ST. JOHN\u2019S * 2-1 W (17)
+"""
+
+
+def test_parse_record_book_reads_every_line():
+    """Seasons with ties, odd dates, doubleheaders, headings and innings; a wrong letter is a note, a wrong record a problem."""
+    seasons, problems = media_guide.parse_record_book(RECORD_BOOK)
+    assert problems == ["Record book 1958: its games give 0-1-1, its header 1-0-1; a game line wasn't read.",
+                        "Record book 2013: its games give 6-0-0, its header 5-1-0; a game line wasn't read."]  # fmt: skip
+    old = seasons[1958]
+    assert (old["conference_record"], old["coach"], [g["date"] for g in old["games"]]) == (None, None, [None, None])
+    assert [g["innings"] for g in old["games"]] == [None, 7]
+    s = seasons[2013]
+    assert (s["record"], s["conference_record"]) == ((5, 1, 0), (2, 0, 0))
+    assert s["coach"] == "John Cohen | Interim Head Coach: X" and len(s["notes"]) == 1 and "10-9 L" in s["notes"][0]
+    rhode, one, two, usm, bama, johns = s["games"]
+    assert (str(rhode["date"]), rhode["opponent"], rhode["heading"]) == ("2013-02-20", "RHODE ISLAND", None)
+    assert (one["game_of_day"], one["innings"], two["game_of_day"], two["opponent"]) == (1, None, 2, "LIPSCOMB")
+    assert (usm["neutral"], usm["heading"], usm["postseason"]) == (True, "Played in Pearl, Miss.", False)
+    assert (bama["side"], bama["conference_game"], bama["heading"]) == ("away", True, None)
+    assert (johns["opponent"], johns["innings"], johns["side"], johns["postseason"]) == ("ST. JOHN'S", 17, "home", True)
+
+
+def test_date_columns_split_a_page_where_dates_line_up(tmp_path):
+    """Three or more dates that line up begin a column; stray dates and pages without dates don't."""
+    page = [(10, 5, "2013"), (300, 5, "2014"), (200, 40, "1/1")]
+    for i in range(3):
+        page += [(40, 10 * i + 10, f"3/{i + 1}"), (70, 10 * i + 10, "LSU"), (310, 10 * i + 10, f"4/{i + 1}")]
+    assert media_guide.date_columns(page) == [
+        "2013", "3/1 LSU", "3/2 LSU", "3/3 LSU", "1/1", "2014", "4/1", "4/2", "4/3",
+    ]  # fmt: skip
+    assert media_guide.date_columns([(5, 5, "alone")]) == ["alone"]
+    bbox = '<word xMin="36.5" yMin="20.0" xMax="50" yMax="30">LSU</word>\n'
+    run = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout=bbox)  # noqa: E731
+    assert media_guide.record_book_text(tmp_path / "g.pdf", 1, 2, run=run) == "LSU\nLSU"

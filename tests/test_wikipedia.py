@@ -263,3 +263,54 @@ def test_cbb_schedule_reads_sections_dates_and_overtimes():
         "Hilton Coliseum", "Ames, IA", "Big 12/SEC Women's Challenge",
     )  # fmt: skip
     assert wikipedia.cbb_schedule("no entries") == []
+
+
+BASEBALL = """Intro
+==Schedule and results==
+{| class="toccolours"
+! colspan=2 style="x" | Regular season (3–1)
+{| class="wikitable"
+! colspan=12 style="x" | February (2–0)
+|- align="center" bgcolor="ccffcc"
+|February 14|| {{CBSB link|year=2026|team=Hofstra Pride|title=Hofstra}} <small>(DH-1)</small> || No. 4 || [[Dudy Noble Field]] • [[Starkville, Mississippi|Starkville, MS]] || '''W''' 6–1<sup>7</sup> || a || b || c || d || e || 1–0 || –
+|-
+! colspan=12 style="x" | Hancock Whitney Classic
+|- bgcolor="ccffcc"
+|March 10 {{ref label|a|1}}|| vs. #3 [[2026 Tulane|Tulane]] <small>Cup</small> || No. 3 || Park || '''W''' 11–7 || a || b || c || d || e || 2–0 || –
+|-
+! colspan=12 style="x" |
+|- bgcolor="ccffcc"
+|March 13|| at No. 5 Arkansas || No. 3 || Baum • Fayetteville, AR || '''L''' 4–5 || a || b || c || d || e || 2–1 || 0–1
+|- bgcolor="bbbbbb"
+|March 15|| at No. 5 Arkansas || No. 3 || Baum • Fayetteville, AR || || colspan=8| '''moved, weather'''
+|-
+| Notes || short
+|- bgcolor="ccffcc"
+! colspan=2 style="x" | Postseason (1–0)
+! colspan=13 style="x" | {{CollegePrimaryColorLink|MSU|page|SEC Tournament}} (1–0)
+|- bgcolor="ccffcc"
+| May 20 || vs. (16) [[2026 Missouri|Missouri]] || (8) || Hoover Met • Hoover, AL || '''W''' 12–2 || a || b || c || d || e || 3–1 || 1–0
+|}
+"""
+
+
+def test_bsb_schedule_reads_every_row():
+    """Game log rows: sides, doubleheaders, innings, SEC games, sections, and a game moved rather than played."""
+    games = wikipedia.bsb_schedule(BASEBALL + "== Rankings ==\n|-\n|May 21|| X || || || 1–0\n", 2026)
+    hofstra, tulane, arkansas, moved, missouri = games
+    assert (str(hofstra["date"]), hofstra["opponent"], hofstra["game_of_day"], hofstra["innings"]) == (
+        "2026-02-14", "Hofstra", 1, 7,
+    )  # fmt: skip
+    assert (hofstra["stadium"], hofstra["city"], hofstra["section"]) == (
+        "Dudy Noble Field",
+        "Starkville, MS",
+        "February",
+    )
+    assert (tulane["side"], tulane["opponent"], tulane["section"], tulane["city"]) == (
+        "neutral", "Tulane", "Hancock Whitney Classic", None,
+    )  # fmt: skip
+    assert (arkansas["side"], arkansas["conference_game"], arkansas["section"]) == ("away", True, None)
+    assert (moved["points_for"], moved["status"]) == (None, "moved, weather")
+    assert (missouri["postseason"], missouri["conference_game"], missouri["section"]) == (True, False, "SEC Tournament")
+    assert len(wikipedia.bsb_schedule(BASEBALL, 2026)) == 5
+    assert wikipedia.bsb_schedule("nothing", 2026) == []
