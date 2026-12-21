@@ -524,4 +524,15 @@ games:
   - { team: Southern Miss, date: 1989-09-02, opponent: Florida State, side: neutral }
   - { team: Southern Miss, date: 1993-11-20, opponent: Tulsa, side: away }
   - { team: Southern Miss, date: 2001-10-15, opponent: Louisville Cardinals, moved_to: 2001-10-16 }
+  # Alabama's 1993 forfeits include this game, as Southern Miss's record book
+  # has it ("#: Alabama forfeited the game").
+  - team: Southern Miss
+    date: 1993-10-30
+    opponent: Alabama
+    forfeit: true
+    official: { Southern Miss: win, Alabama: loss }
+    ruling: "NCAA: Alabama forfeited eight of its 1993 games."
+  # Played at Legion Field in Birmingham, as the record book and Wikipedia
+  # have it; CFBD has Bryant-Denny Stadium.
+  - { team: Southern Miss, date: 2001-11-29, opponent: Alabama, venue: Legion Field }
 
