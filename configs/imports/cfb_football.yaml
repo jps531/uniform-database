@@ -28,6 +28,8 @@ programs:
   - team: Southern Miss
     schema: usmtabledata
     from: 1987
+    wikipedia:
+      - "{year} Southern Miss Golden Eagles football team"
   # Every season from 1936 on, uniforms or not (docs/schema.md, "Which
   # seasons get full schedules").
   - team: Mississippi State
@@ -136,11 +138,26 @@ decisions:
 # Wikipedia's names for stadiums (its link, or the name shown) that aren't
 # their venue's name: a venue is a place, under its current name. Where
 # Wikipedia's name matches a venue's, dashes aside, it needs no entry.
+# A CFBD venue by its name now, where CFBD still has an old one: Southern
+# Miss's stadium, as the playoff engine lists it.
+cfbd_venues:
+  M. M. Roberts Stadium: Renasant Stadium
+
 wikipedia_venues:
   Bill Snyder Family Football Stadium: Bill Snyder Family Stadium
   "Cardinal Stadium (1956)": "Cardinal Stadium (Louisville)"
   Carrier Dome: JMA Wireless Dome
   "Commonwealth Stadium (Kentucky)": Kroger Field
+  Gator Bowl Stadium: EverBank Stadium
+  Louisiana Superdome: Caesars Superdome
+  "Memorial Stadium (Indiana University)": "Memorial Stadium (Bloomington, IN)"
+  Bronco Stadium: Albertsons Stadium
+  "Memorial Stadium (Lincoln)": "Memorial Stadium (Lincoln, NE)"
+  # Papa John's Cardinal Stadium, opened 1998; the earlier one is "Cardinal Stadium (Louisville)".
+  Cardinal Stadium: L&N Federal Credit Union Stadium
+  M.M. Roberts Stadium: Renasant Stadium
+  M. M. Roberts Stadium: Renasant Stadium
+  Skelly Field at H. A. Chapman Stadium: Chapman Stadium
   "Cotton Bowl (stadium)": Cotton Bowl
   Darrell K Royal–Texas Memorial Stadium: DKR-Texas Memorial Stadium
   Donald W. Reynolds Razorback Stadium: Razorback Stadium
@@ -241,6 +258,7 @@ venues:
   Chamberlain Field: { city: Chattanooga, state: TN }
   "State Fair Stadium (Shreveport)": { city: Shreveport, state: LA }
   Texas Stadium: { city: Irving, state: TX }
+  Pitt Stadium: { city: Pittsburgh, state: PA }
 
 # What neither source has, by the date as decided: a venue, a score or an
 # event; and `conference_game`, set outright, for what the import's rule

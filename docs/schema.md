@@ -394,7 +394,15 @@ not; the old database has its games only from 2003. Its seven bowls before
 2003 are named as its record book has them. A game between the two
 programs before 2003 has a settled view on Mississippi State's side only (a
 neutral site in Jackson, from the old database), so Southern Miss's view,
-which only CFBD gives, takes that one's facts (`defer`).
+which only CFBD gives, takes that one's facts (`defer`). Southern Miss's
+games take their venues as Mississippi State's do: CFBD's from 2000 on,
+else the stadium its Wikipedia season page names (`wikipedia` titles on
+the program). Every one of its 485 games has a venue, its bowls as its
+record book places them (the 1990 All-American Bowl at Legion Field, the
+2005 New Orleans Bowl at Cajun Field in Lafayette, after Hurricane
+Katrina). Its home stadium is Renasant Stadium, as the playoff engine
+lists it: CFBD and Wikipedia still call it M. M. Roberts Stadium, so
+`cfbd_venues` renames a CFBD venue whose name is out of date.
 
 **Against the record books.** Every Mississippi State game from 1936 and
 Southern Miss game from 1987 was compared with the school's own record

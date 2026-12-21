@@ -94,7 +94,7 @@ def load_config(root: Path) -> dict:
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or cfbd."])
     for key in ("decisions", "games"):
         cfg[key] = cfg.get(key) or []
-    for key in ("events", "venues", "coaches", "coach_names", "wikipedia_venues"):
+    for key in ("events", "venues", "coaches", "coach_names", "wikipedia_venues", "cfbd_venues"):
         cfg[key] = cfg.get(key) or {}
     for name, details in cfg["venues"].items():
         if not set(details or {}) <= hs_games.VENUE_KEYS:
@@ -303,6 +303,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
     if cfbd.venues_path(cache).is_file():
         zones = cfbd.zones(cfbd.read(cfbd.venues_path(cache)))
         places = cfbd.venue_table(cfbd.read(cfbd.venues_path(cache)))
+        places = {k: (cfg["cfbd_venues"].get(n, n), d) for k, (n, d) in places.items()}
     else:
         problems.append("No CFBD venues: run `cfb_games.py fetch` first.")
     coaches = {(t, y): c for t, years in cfg["coaches"].items() for y, c in (years or {}).items()}

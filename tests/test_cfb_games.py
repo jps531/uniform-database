@@ -497,3 +497,12 @@ def test_a_view_cfbd_alone_gives_defers_to_a_settled_one():
     assert views["k"][0] is settled
     assert (bare["side"], bare["neutral"], bare["score"]) == ("home", True, (18, 14))
     assert views["j"][1]["team"] == "X" and not views["j"][1]["neutral"]
+
+
+def test_a_cfbd_venue_takes_its_name_now(site):
+    """`cfbd_venues` renames a CFBD venue whose name is out of date, on its games and in the venues."""
+    cfbd.venues_path(site["cache"]).write_text(json.dumps(VENUES))
+    config(site, cfbd_venues={"Roberts Stadium": "Renasant Stadium"})
+    result = build(site)
+    assert by_opponent(result)["UAB"]["venue"] == "Renasant Stadium"
+    assert "Renasant Stadium" in result["venues"] and "Roberts Stadium" not in result["venues"]
