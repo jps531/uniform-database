@@ -57,6 +57,13 @@
       "when": 1797826796173,
       "tag": "0007_notes_and_repeated_names",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797869654084,
+      "tag": "0008_team_display_names",
+      "breakpoints": true
     }
   ]
 }
