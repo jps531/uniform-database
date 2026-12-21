@@ -59,7 +59,9 @@ sources write to them:
   whose seasons cover the game's season, else the team's own. The game's
   season is the appearance's, or the other side's for a team that isn't
   tracked, so a January bowl counts in the season before. A spelling or
-  short name (Miami (FL), Gardner–Webb) is an alias, not a former name.
+  short name (Miami (FL), Gardner–Webb) is an alias, not a former name. A
+  team can have had one name twice: New Orleans was LSU New Orleans
+  through 1973 and is again from 2026.
   The years are reviewed: Mississippi State's Wikipedia pages fix Memphis
   State's last season (1993) and bound the others, whose rename years are
   recalled and were confirmed in review.
@@ -104,7 +106,10 @@ sources write to them:
   doubleheader number, a forfeit flag, whether it was played (a forfeit
   may not have been), the ruling that changed its result, if one did,
   whether it was a conference or region game, how many overtimes, its
-  source, and the playoff engine's `game_id`.
+  source, the playoff engine's `game_id`, and a note for what no other
+  column holds. A game cancelled before its opponent was known (Mississippi
+  State's 2020 SEC Tournament quarterfinal) has one appearance, no scores,
+  and its note says who it would have been.
 - `venues`: where games are played, with coordinates for maps. A
   Mississippi high school venue carries the playoff engine's location id,
   and its coordinates are copied from the engine, so both sites put it in
@@ -580,12 +585,52 @@ database (the college games; the high school games aren't in it): 846
 opponents given a helmet, 52 with a number, and 21 left to their own
 import; a second run changed nothing.
 
+**Mississippi State men's basketball** (`scripts/database/cbb_games.py`,
+configured by `configs/imports/cbb_basketball.yaml`). Every season the old
+database has, 38 of them from 1962-63 to 2026-27, is imported with its
+full schedule. A season is keyed by the year it began (1962 for 1962-63)
+and labelled `1962-63`. Seasons through 2009-10 come from the 2026-27
+media guide's year-by-year results (pages 328-358, read by `pdftotext
+-layout` a column at a time: `media_guide.py`); CollegeBasketballData
+(`cbbd.py`) lacks 61 of their games and records most neutral sites as home
+or road. From 2010-11 on, CBBD agrees with the guide game for game and is
+the source, with its venues. Every season's games add up to the record the
+guide's header gives, which the parser checks.
+
+Matching and decisions work as for football, with `keep: legacy` or
+`keep: source`: six scores the old database mistyped, and one site (Utah
+2025, at the Delta Center), were settled for the source. All 701 old
+games match. The event and round come from the old database's `type`,
+named in the config's `types`: the SEC Tournament, NCAA Tournament and NIT,
+with rounds named for the field they leave (`Round of 64`, `Round of 32`)
+whatever a year called them, the First Four as `Play-In Round`. Two NIT
+first rounds differ: 2021's field was 16, so its first round is the
+`Round of 16`, and 1979's was 24 with byes, so it stays `First Round`
+(Wikipedia's tournament pages). Six SEC Tournament games only the guide
+has take their round from its headings, in `games` entries. A game at an
+event is never a conference game. In-season tournaments aren't events;
+they are to become tags.
+
+The guide marks the 17 wins of 2018-19 later vacated (`[V]`); each is
+Mississippi State's official result `vacated`, with the season's ruling
+from the config's `vacated`. CBBD's postponed games never made up (Auburn
+2021, Missouri 2022) and games still scheduled are left out; a cancelled
+one is loaded only with a `cancelled` entry: the 2020 SEC Tournament
+quarterfinal, with no opponent and a note. The old database's head coach
+is each season's. Loaded into the scratch database: 1,205 games, every
+season's record the guide's, a second run inserting nothing.
+
+A venue two imports share keeps the details one gave that the other
+doesn't: basketball's Georgia Dome, from CBBD with a city alone, keeps
+football's coordinates.
+
 ## Sources
 
 `configs/sources.yaml` lists every source the database is drawn from or
 checked against, with its name, publisher, URL and what it was used for,
 for the site's citations. A game's `source` (`legacy`, `ahsfhs`, `cfbd`,
-`cbbd`, `engine`, `csv`, `override`) is a key there; the other entries are
+`cbbd`, `engine`, `csv`, `override`, or a record book whose games are
+imported, `msu-mens-basketball-record-book`) is a key there; the other entries are
 the references each import was checked against: Wikipedia's season pages
 and the schools' record books, with the date each was read. A test fails an
 importer that writes a `source` with no entry.

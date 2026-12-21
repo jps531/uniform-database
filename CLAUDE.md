@@ -51,7 +51,11 @@ sports without structural change.
    (game, combination, jersey, seasons, program; each may name a player) and
    bowl and season patches. Their opponents' helmets come from the dump's
    opponent images, matched to Marks in `configs/imports/opponent_helmets.yaml`
-   (`scripts/database/opponent_helmets.py`). Then the other programs. Their
+   (`scripts/database/opponent_helmets.py`). Mississippi State men's
+   basketball's games are done from its media guide (through 2009-10) and
+   CollegeBasketballData (`scripts/database/cbb_games.py`,
+   `configs/imports/cbb_basketball.yaml`); its uniforms are next. Then the
+   other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -128,9 +132,9 @@ Uniform Database/
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
-│                             opponent_helmets, with
+│                             opponent_helmets, cbb_games, with
 │                             pg (shared), legacy_dump (the MySQL dump),
-│                             ahsfhs, cfbd and wikipedia
+│                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
@@ -295,6 +299,12 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             cfb_wikipedia.py fetch|check --dump DIR [--json FILE]
                                                   the import against Wikipedia's season
                                                   pages; the import reads them for venues
+            cbb_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
+                                                  Mississippi State men's basketball: the
+                                                  media guide and CollegeBasketballData
+                                                  against the legacy dump, into Postgres;
+                                                  fetch takes the key from CBBD_API_KEY and
+                                                  reads the guide with pdftotext (poppler)
             hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   what they wore in each game: the dump's

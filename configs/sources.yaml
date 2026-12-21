@@ -1,7 +1,8 @@
 # Every source the database is drawn from or checked against, for the
 # site's citations. Read by the front end; nothing in the pipeline loads it.
 #
-# A key that is also a value of games.source (db/schema.ts) is that source:
+# A key that is also a value of games.source (db/schema.ts) is that source
+# (a record book whose games are imported, too):
 # a game's `source` names the entry to cite for it. The other entries are
 # the references each import was checked against, cited where the site
 # says so (a season page, an about page).
@@ -41,7 +42,9 @@ sources:
     name: CollegeBasketballData
     publisher: CollegeBasketballData.com
     url: https://collegebasketballdata.com
-    used_for: Mississippi State men's basketball schedules and scores from 2010-11 on.
+    used_for: >-
+      Mississippi State men's basketball schedules, scores, sites and
+      venues from 2010-11 on.
     games: true
   engine:
     name: Mississippi High School Football
@@ -83,10 +86,12 @@ sources:
     publisher: Mississippi State Athletics
     url: https://static.hailstate.com/custompages/pdf/mbk/202627/MBKMediaGuide2026-27FullPage.pdf
     used_for: >-
-      Mississippi State men's basketball schedules before 2010-11 (its
-      year-by-year results, pages 328-358), the 2018-19 vacated wins, and
-      head coaches.
+      Mississippi State men's basketball schedules for every season before
+      2010-11 (its year-by-year results, pages 328-358), the wins vacated
+      in 2018-19, the rounds of SEC Tournament games the HailStateUnis
+      Database lacks, and every season's record, checked.
     retrieved: 2026-12-20
+    games: true
   usm-football-record-book:
     name: 2026 Southern Miss Football Record Book
     publisher: Southern Miss Athletics

@@ -563,7 +563,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 "INSERT INTO seasons (program_id, year_start, label, schedule_complete) VALUES (%s, %s, %s, true) "
                 "ON CONFLICT (program_id, year_start) DO UPDATE SET schedule_complete = true, wins = NULL, losses = NULL, "
                 "ties = NULL, conference_wins = NULL, conference_losses = NULL, conference_ties = NULL RETURNING id",
-                (pid, s["year"], str(s["year"])),
+                (pid, s["year"], s.get("label", str(s["year"]))),
             )
             season_ids[(s["team"], s["year"])] = sid
             staff = coach_list(s["coach"])
@@ -585,7 +585,8 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
         venues = {}
         for g in result["games"]:
             for team in (g["home"], g["away"]):
-                program(team)
+                if team is not None:
+                    program(team)
             venue = None
             if g["venue"]:
                 if g["venue"] not in venues:
@@ -593,32 +594,27 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 venue = venues[g["venue"]]
             fields = (
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["played"], g["ruling"], g["conference_game"],
-                g["overtimes"], g["event"], g["sub_event"], g["round"], g["source"],
+                g["overtimes"], g["event"], g["sub_event"], g["round"], g["source"], g.get("status", "final"),
+                g.get("note"),
             )  # fmt: skip
-            gid = None
-            for day in (g["date"], g.get("moved_from")):
-                gid = gid or (day and one(
-                    cur,
-                    "SELECT g.id FROM games g JOIN appearances h ON h.game_id = g.id AND h.team_id = %s "
-                    "JOIN appearances a ON a.game_id = g.id AND a.team_id = %s WHERE g.sport = %s AND g.played_on = %s",
-                    (team_ids[g["home"]], team_ids[g["away"]], sport, day),
-                ))  # fmt: skip
+            gid = existing(cur, g, team_ids, sport)
             if gid is None:
                 gid = one(
                     cur,
                     "INSERT INTO games (sport, played_on, neutral_site, venue_id, forfeit, played, ruling, conference_game, "
-                    "overtimes, event, sub_event, round, source) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
-                    "RETURNING id",
+                    "overtimes, event, sub_event, round, source, status, note) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
                     fields,
                 )
                 counts["games inserted"] += 1
             else:
                 cur.execute(
                     "UPDATE games SET sport = %s, played_on = %s, neutral_site = %s, venue_id = %s, forfeit = %s, "
-                    "played = %s, ruling = %s, conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, source = %s WHERE id = %s",
+                    "played = %s, ruling = %s, conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, "
+                    "source = %s, status = %s, note = %s WHERE id = %s",
                     (*fields, gid),
                 )
-                swapped = one(
+                swapped = g["away"] is not None and one(
                     cur,
                     "SELECT count(*) FROM appearances WHERE game_id = %s AND side::text <> CASE team_id WHEN %s THEN 'home' ELSE 'away' END",
                     (gid, team_ids[g["home"]]),
@@ -634,6 +630,8 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                     counts["sides swapped"] += 1
                 counts["games updated"] += 1
             for side, team, score in (("home", g["home"], g["home_score"]), ("away", g["away"], g["away_score"])):
+                if team is None:
+                    continue
                 season = next((season_ids[s] for s in g["seasons"] if s[0] == team), None)
                 cur.execute(
                     "INSERT INTO appearances (game_id, team_id, side, score, season_id, official_result, coach_ordinal) "
@@ -665,8 +663,38 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
     return counts
 
 
+def existing(cur, g: dict, team_ids: dict, sport: str) -> int | None:
+    """The id of the game already written for `g`: the same sport, date (or the date it moved from) and two teams.
+
+    A game with no opponent (cancelled before one was known) is the one on
+    that date with the home team's appearance alone.
+    """
+    if g["away"] is None:
+        return one(
+            cur,
+            "SELECT g.id FROM games g JOIN appearances h ON h.game_id = g.id AND h.team_id = %s "
+            "WHERE g.sport = %s AND g.played_on = %s AND (SELECT count(*) FROM appearances x WHERE x.game_id = g.id) = 1",
+            (team_ids[g["home"]], sport, g["date"]),
+        )
+    for day in (g["date"], g.get("moved_from")):
+        found = day and one(
+            cur,
+            "SELECT g.id FROM games g JOIN appearances h ON h.game_id = g.id AND h.team_id = %s "
+            "JOIN appearances a ON a.game_id = g.id AND a.team_id = %s WHERE g.sport = %s AND g.played_on = %s",
+            (team_ids[g["home"]], team_ids[g["away"]], sport, day),
+        )
+        if found:
+            return found
+    return None
+
+
 def venue_id(cur, name: str, details: dict, team_ids: dict) -> int:
-    """The venue's id, inserted or updated with the config's details; a team's name alone is that team's home ground."""
+    """The venue's id, inserted or updated with the config's details; a team's name alone is that team's home ground.
+
+    An update sets only the details given, keeping the rest: a venue two
+    imports share (the Georgia Dome, for football and basketball) keeps the
+    coordinates one gave when the other gives only a city.
+    """
     values = (
         details.get("city"),
         details.get("state"),
@@ -684,8 +712,9 @@ def venue_id(cur, name: str, details: dict, team_ids: dict) -> int:
             (name, *values),
         )
     cur.execute(
-        "UPDATE venues SET city = %s, state = %s, latitude = %s, longitude = %s, home_team_id = %s, "
-        "engine_location_id = %s WHERE id = %s",
+        "UPDATE venues SET city = COALESCE(%s, city), state = COALESCE(%s, state), latitude = COALESCE(%s, latitude), "
+        "longitude = COALESCE(%s, longitude), home_team_id = COALESCE(%s, home_team_id), "
+        "engine_location_id = COALESCE(%s, engine_location_id) WHERE id = %s",
         (*values, found),
     )
     return found
