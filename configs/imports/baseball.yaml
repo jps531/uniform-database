@@ -1,5 +1,22 @@
+# The baseball import: what scripts/database/baseball_games.py loads, and
+# how each difference between the sources was settled.
+#
+# SOURCES. Seasons through a program's `through` come from its record book's
+# all-time results; later ones from its Wikipedia season pages. Both stay in
+# cache/, out of git.
+#
+# A difference with no decision stops the import, and so does a decision
+# that matches no difference: when a source changes, the import says so
+# rather than guess. Run `baseball_games.py check --dump DIR` to list them.
+#
+# Opponent names are configs/teams.yaml names (an alias is accepted), for
+# every source alike.
+
 sport: baseball
 
+# `full_from`: the first season loaded with its full schedule. Before it the
+# legacy database has only the postseason, so a season keeps those games and
+# stores the record book's record.
 programs:
   - team: Mississippi State
     schema: baseballtabledata
@@ -11,6 +28,16 @@ programs:
         source: msu-baseball-record-book
     wikipedia: "{year} Mississippi State Bulldogs baseball team"
 
+# The legacy database's `type` for each game: a regular-season type with
+# whether it is an SEC game, a postseason one with its event, the part of it
+# and the round. "Championship Game 7" is a regional's second final, or a
+# College World Series bracket's, played when the first was lost.
+#
+# SEC Tournament rounds keep the legacy names through three formats: double
+# elimination (to 2012), whose first game is Bracket Game 1; one
+# single-elimination Play-In Game for seeds 5 to 12 before it (2013 to
+# 2024); and single elimination throughout (from 2025), First Round Game to
+# Championship Game.
 types:
   Athens Super Regional Game 1: { event: NCAA Tournament, sub_event: Athens Super Regional, round: Game 1 }
   Athens Super Regional Game 2: { event: NCAA Tournament, sub_event: Athens Super Regional, round: Game 2 }
@@ -73,10 +100,10 @@ types:
   SECT Bracket Game 1: { event: SEC Tournament, round: Bracket Game 1 }
   SECT Championship Game: { event: SEC Tournament, round: Championship Game }
   SECT Elimination Game: { event: SEC Tournament, round: Elimination Game }
-  SECT First Round: { event: SEC Tournament, round: First Round }
+  SECT First Round: { event: SEC Tournament, round: First Round Game }
   SECT Play-In Game: { event: SEC Tournament, round: Play-In Game }
   SECT Quarterfinal Game: { event: SEC Tournament, round: Quarterfinal Game }
-  SECT Second Round: { event: SEC Tournament, round: Second Round }
+  SECT Second Round: { event: SEC Tournament, round: Second Round Game }
   SECT Semifinal Game: { event: SEC Tournament, round: Semifinal Game }
   SECT Winners Bracket Game: { event: SEC Tournament, round: Winners Bracket Game }
   Starkville Regional Championship Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Championship Game }
@@ -162,16 +189,28 @@ games:
   - { team: Mississippi State, date: 2018-02-24, opponent: Nicholls, innings: null }
   - { team: Mississippi State, date: 2021-04-30, opponent: Texas A&M, innings: 12 }
   - { team: Mississippi State, date: 2021-05-09, opponent: South Carolina, innings: 11 }
-  - { team: Mississippi State, date: 2021-05-18, opponent: Jacksonville State, innings: 5 }
+  - { team: Mississippi State, date: 2021-05-18, opponent: Jacksonville State, innings: 5, note: Called in the fifth inning because of weather; a complete game. }
   - { team: Mississippi State, date: 2021-05-26, opponent: Florida, innings: 7 }
   - { team: Mississippi State, date: 2021-05-27, opponent: Tennessee, innings: 8 }
   - { team: Mississippi State, date: 2022-04-16, opponent: Auburn, innings: null }
   - { team: Mississippi State, date: 2024-02-27, opponent: Jackson State, innings: 7 }
+  # Doubleheader games scheduled for seven innings: played in seven but for
+  # Alabama's nine and Auburn's eight, which were extra innings.
+  - { team: Mississippi State, date: 2016-04-30, opponent: Alabama, game: 1, scheduled_innings: 7, innings: 9 }
+  - { team: Mississippi State, date: 2016-04-30, opponent: Alabama, game: 2, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2019-05-04, opponent: Texas A&M, game: 1, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2019-05-04, opponent: Texas A&M, game: 2, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2022-03-13, opponent: Princeton, game: 2, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2024-04-21, opponent: Auburn, game: 1, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2024-04-21, opponent: Auburn, game: 2, scheduled_innings: 7, innings: 8 }
+  - { team: Mississippi State, date: 2025-03-16, opponent: Texas, game: 1, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2025-03-16, opponent: Texas, game: 2, scheduled_innings: 7, innings: 7 }
   # Florida State hosted the regional; the record book has it as neutral.
   - { team: Mississippi State, date: 2025-05-31, opponent: Florida State, side: away }
   - { team: Mississippi State, date: 2025-06-01, opponent: Florida State, game: 2, side: away }
   # Home games away from the usual park, and the sites settled above.
   - { team: Mississippi State, date: 2011-05-17, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2013-04-23, opponent: Memphis, venue: AutoZone Park }
   - { team: Mississippi State, date: 2015-04-07, opponent: Memphis, venue: AutoZone Park }
   - { team: Mississippi State, date: 2017-03-28, opponent: Memphis, venue: AutoZone Park }
   - { team: Mississippi State, date: 2018-04-18, opponent: Memphis, venue: AutoZone Park }

@@ -65,7 +65,7 @@ CONFIG = {
     ],
     "games": [
         {"team": MS, "date": date(2013, 5, 22), "opponent": "Florida", "event": "SEC Tournament", "round": "First Round"},
-        {"team": MS, "date": date(2013, 3, 2), "opponent": "Lipscomb", "game": 2, "innings": 7},
+        {"team": MS, "date": date(2013, 3, 2), "opponent": "Lipscomb", "game": 2, "innings": 9, "scheduled_innings": 7},
         {"team": MS, "date": date(2013, 4, 30), "opponent": "Memphis", "note": "Called off, tied 1-1.", "venue": "AutoZone Park"},
     ],
     "venues": {"AutoZone Park": {"city": "Memphis", "state": "TN"}, "Dudy Noble Field": {"home_team": MS}},
@@ -189,7 +189,7 @@ def test_build_settles_every_difference(site):
     )  # fmt: skip
     # The legacy database's order for the doubleheader, matched by score; the second game's innings corrected.
     first, second = games[("2013-03-02", 1)], games[("2013-03-02", 2)]
-    assert (first["home_score"], first["innings"], second["home_score"], second["innings"]) == (3, None, 5, 7)
+    assert (first["home_score"], first["innings"], second["home_score"], second["innings"]) == (3, None, 5, 9)
     usm = games[("2013-03-05", None)]
     assert (usm["neutral"], usm["home"], usm["away_score"], usm["home_score"], usm["innings"]) == (
         False, "Southern Miss", 5, 1, 10,
@@ -323,8 +323,8 @@ def test_load_writes_and_reruns(site, database, capsys):
         database, "SELECT label, schedule_complete, wins, conference_wins FROM seasons ORDER BY year_start"
     ) == [("1998", False, 1, 1), ("2013", True, None, None), ("2026", True, None, None)]
     assert helpers.rows(
-        database, "SELECT game_of_day, innings FROM games WHERE played_on = '2013-03-02' ORDER BY 1"
-    ) == [(1, None), (2, 7)]
+        database, "SELECT game_of_day, innings, scheduled_innings FROM games WHERE played_on = '2013-03-02' ORDER BY 1"
+    ) == [(1, None, None), (2, 9, 7)]
 
 
 def test_two_games_of_a_day_with_one_score_match_by_game():

@@ -546,8 +546,8 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
     own event, and `result["source"]` names the schedule source in the note
     on a legacy game left out. A season with a `record` (baseball_games.py's
     before its full schedules begin) stores it and is not complete; every
-    other season is, and its record is derived. A game may carry `innings`
-    and `game_of_day`, baseball's.
+    other season is, and its record is derived. A game may carry
+    `innings`, `scheduled_innings` and `game_of_day`, baseball's.
     """
     counts = {"games inserted": 0, "games updated": 0, "sides swapped": 0}
     with conn.cursor() as cur:
@@ -608,15 +608,15 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             fields = (
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["played"], g["ruling"], g["conference_game"],
                 g["overtimes"], g["event"], g["sub_event"], g["round"], g["source"], g.get("status", "final"),
-                g.get("note"), g.get("innings"), g.get("game_of_day"),
+                g.get("note"), g.get("innings"), g.get("scheduled_innings"), g.get("game_of_day"),
             )  # fmt: skip
             gid = existing(cur, g, team_ids, sport)
             if gid is None:
                 gid = one(
                     cur,
                     "INSERT INTO games (sport, played_on, neutral_site, venue_id, forfeit, played, ruling, conference_game, "
-                    "overtimes, event, sub_event, round, source, status, note, innings, game_of_day) "
-                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                    "overtimes, event, sub_event, round, source, status, note, innings, scheduled_innings, game_of_day) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
                     fields,
                 )
                 counts["games inserted"] += 1
@@ -624,7 +624,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 cur.execute(
                     "UPDATE games SET sport = %s, played_on = %s, neutral_site = %s, venue_id = %s, forfeit = %s, "
                     "played = %s, ruling = %s, conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, "
-                    "source = %s, status = %s, note = %s, innings = %s, game_of_day = %s WHERE id = %s",
+                    "source = %s, status = %s, note = %s, innings = %s, scheduled_innings = %s, game_of_day = %s WHERE id = %s",
                     (*fields, gid),
                 )
                 swapped = g["away"] is not None and one(

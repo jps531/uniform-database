@@ -377,7 +377,7 @@ teams:
   Rider:
   Rochester:
   Rutgers:
-  Sacred Heart:
+  Sacred Heart Pioneers: { aliases: [Sacred Heart] }
   Saint Louis:
   Salem: { mshs: true }
   Sam Houston: { aliases: [Sam Houston St., Sam Houston State] }

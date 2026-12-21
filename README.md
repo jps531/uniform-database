@@ -350,6 +350,18 @@ uv run scripts/database/cbb_games.py check --dump DIR           # match, settle,
 uv run scripts/database/cbb_games.py load --dump DIR --apply    # write (without --apply: dry run)
 ```
 
+`baseball_games.py` imports Mississippi State baseball: full schedules from
+2011 on, and before that the postseason games the old database has. Seasons
+through 2025 come from the 2026 record book and 2026 from its Wikipedia
+season page, settled in `configs/imports/baseball.yaml`. It needs no key;
+reading the record book needs `pdftotext`.
+
+```
+uv run scripts/database/baseball_games.py fetch --dump DIR         # the record book and Wikipedia into cache/
+uv run scripts/database/baseball_games.py check --dump DIR         # match, settle, report
+uv run scripts/database/baseball_games.py load --dump DIR --apply  # write (without --apply: dry run)
+```
+
 `cfb_wikipedia.py` checks the import against Wikipedia's season pages
 (Mississippi State, 1936 to 2026): results and rulings, dates, sides,
 venues and coaches. The import takes venues from the same cached pages

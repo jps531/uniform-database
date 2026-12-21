@@ -59,7 +59,11 @@ sports without structural change.
    basketball's games are done the same way from its media guides and,
    for the season after them, Wikipedia (`cbb_games.py --config
    configs/imports/cbb_womens_basketball.yaml`), and its uniforms through
-   `hs_uniforms.py --config configs/imports/cbb_womens_uniforms.yaml`. Then the
+   `hs_uniforms.py --config configs/imports/cbb_womens_uniforms.yaml`.
+   Mississippi State baseball's games are done from its record book and,
+   for 2026, Wikipedia (`scripts/database/baseball_games.py`,
+   `configs/imports/baseball.yaml`): full schedules from 2011, only the
+   recorded postseason before. Its uniforms are next, then the
    other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
@@ -137,7 +141,7 @@ Uniform Database/
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
-│                             opponent_helmets, cbb_games, with
+│                             opponent_helmets, cbb_games, baseball_games, with
 │                             pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
@@ -312,6 +316,10 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   women's, from its guides and Wikipedia);
                                                   fetch takes the key from CBBD_API_KEY and
                                                   reads the guide with pdftotext (poppler)
+            baseball_games.py fetch|check|load --dump DIR [--config FILE] [--database-url URL] [--apply]
+                                                  Mississippi State baseball: its record book
+                                                  (read with pdftotext) and Wikipedia against
+                                                  the legacy dump, into Postgres
             hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   what they wore in each game: the dump's

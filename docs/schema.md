@@ -181,7 +181,11 @@ sources write to them:
   `MHSAA Playoffs`, sub-event `South State`, round `Championship`. The old
   `type` column (`SEC Game 2`, `NCAA Round of 64`) becomes these too.
 - **Results are not stored.** They come from the two scores. Legacy `CNLD`
-  and `SUSP` become the status `cancelled` and `suspended`.
+  and `SUSP` become the status `cancelled` and `suspended`. A baseball game
+  suspended one day and finished another is two games: the first day's,
+  `suspended` with the score when it stopped, and the `final` on the day it
+  was finished. The team often wore something else to finish it, and only
+  the final counts in the record.
 - **A season's record is derived when its full schedule is in, and stored
   only when it isn't.** `seasons.schedule_complete` says which. A complete
   season's wins, losses and ties, overall and in conference, come from its
@@ -663,6 +667,37 @@ WBIT, rounds named for the field they leave (the WBIT's first round is its
 Round of 32, the 48-team WNIT's second round in 2007 and 2008 its Round of
 32), the NCAA final its own `National Championship`. Loaded into the
 scratch database: 935 games, a second run inserting nothing.
+
+**Mississippi State baseball** (`baseball_games.py`, configured by
+`configs/imports/baseball.yaml`). Every season the old database has is
+imported, 30 of them from 1971 to 2026: 1,025 games. From 2011 on a season
+has its full schedule. The 14 before it (1971 to 2007) keep the 60
+postseason games the old database records and store the record book's
+record. Seasons through 2025 come from the 2026 record book's all-time
+results (pages 56-86), set in columns that `media_guide.py` finds where the
+game dates line up; every season's games from 1971 on add up to its
+header's record. 2026 comes from the game log on its Wikipedia season page,
+which gives 43-19 (16-14 SEC), as the page says.
+
+Every game from 2011 to 2019 was also checked against Mississippi State's
+own season stats pages, and every one from 2020 on against Wikipedia's game
+logs, for scores, dates and innings. The record book misprints the innings
+of eight games (Texas A&M's 12 in 2021 as 9), corrected in the config's
+`games`. `innings` is null for nine; nine doubleheader games scheduled for
+seven have `scheduled_innings` 7, among them Alabama's of April 30, 2016,
+which went nine.
+
+The old database has a row for each day of six suspended games, in a
+different uniform for four of them; the record book has one. Both are kept
+(a `missing` and a `date` decision each). Two games called off after they
+started (UTRGV 2018, Memphis 2023) are `cancelled`, with the score in the
+note. The two games of a day are `game_of_day` 1 and 2, whoever the
+opponents were, and a decision can name one with `game`. A home game away
+from the opponent's usual park (Memphis at AutoZone Park, Samford in Hoover
+in 2022) is a road game with that venue. The other differences were settled
+by the review forms: the record book was right about every score, and
+unmarked only Vanderbilt's 2024 series as SEC games. Loaded into the scratch
+database: 1,025 games, a second run inserting nothing.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one
