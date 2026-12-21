@@ -67,6 +67,7 @@ SUB_EVENTS = {"playoffsSouthState": "South State", "playoffsNorthState": "North 
 VENUE_KEYS = {"city", "state", "latitude", "longitude", "home_team", "engine_location"}
 FIELDS = ("score", "date", "side", "missing")
 EVENT = "MHSAA Playoffs"
+RECORD = ("wins", "losses", "ties", "conference_wins", "conference_losses", "conference_ties")
 
 
 # ------------------------------------------------------------------ names
@@ -543,7 +544,10 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
 
     cfb_games.py writes its games through this too: each game carries its
     own event, and `result["source"]` names the schedule source in the note
-    on a legacy game left out.
+    on a legacy game left out. A season with a `record` (baseball_games.py's
+    before its full schedules begin) stores it and is not complete; every
+    other season is, and its record is derived. A game may carry `innings`
+    and `game_of_day`, baseball's.
     """
     counts = {"games inserted": 0, "games updated": 0, "sides swapped": 0}
     with conn.cursor() as cur:
@@ -560,10 +564,19 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             pid = program(s["team"])
             sid = one(
                 cur,
-                "INSERT INTO seasons (program_id, year_start, label, schedule_complete) VALUES (%s, %s, %s, true) "
-                "ON CONFLICT (program_id, year_start) DO UPDATE SET schedule_complete = true, wins = NULL, losses = NULL, "
-                "ties = NULL, conference_wins = NULL, conference_losses = NULL, conference_ties = NULL RETURNING id",
-                (pid, s["year"], s.get("label", str(s["year"]))),
+                "INSERT INTO seasons (program_id, year_start, label, schedule_complete, wins, losses, ties, "
+                "conference_wins, conference_losses, conference_ties) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
+                "ON CONFLICT (program_id, year_start) DO UPDATE SET schedule_complete = EXCLUDED.schedule_complete, "
+                "wins = EXCLUDED.wins, losses = EXCLUDED.losses, ties = EXCLUDED.ties, "
+                "conference_wins = EXCLUDED.conference_wins, conference_losses = EXCLUDED.conference_losses, "
+                "conference_ties = EXCLUDED.conference_ties RETURNING id",
+                (
+                    pid,
+                    s["year"],
+                    s.get("label", str(s["year"])),
+                    not s.get("record"),
+                    *((s.get("record") or {}).get(k) for k in RECORD),
+                ),
             )
             season_ids[(s["team"], s["year"])] = sid
             staff = coach_list(s["coach"])
@@ -595,15 +608,15 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             fields = (
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["played"], g["ruling"], g["conference_game"],
                 g["overtimes"], g["event"], g["sub_event"], g["round"], g["source"], g.get("status", "final"),
-                g.get("note"),
+                g.get("note"), g.get("innings"), g.get("game_of_day"),
             )  # fmt: skip
             gid = existing(cur, g, team_ids, sport)
             if gid is None:
                 gid = one(
                     cur,
                     "INSERT INTO games (sport, played_on, neutral_site, venue_id, forfeit, played, ruling, conference_game, "
-                    "overtimes, event, sub_event, round, source, status, note) "
-                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                    "overtimes, event, sub_event, round, source, status, note, innings, game_of_day) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
                     fields,
                 )
                 counts["games inserted"] += 1
@@ -611,7 +624,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 cur.execute(
                     "UPDATE games SET sport = %s, played_on = %s, neutral_site = %s, venue_id = %s, forfeit = %s, "
                     "played = %s, ruling = %s, conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, "
-                    "source = %s, status = %s, note = %s WHERE id = %s",
+                    "source = %s, status = %s, note = %s, innings = %s, game_of_day = %s WHERE id = %s",
                     (*fields, gid),
                 )
                 swapped = g["away"] is not None and one(
@@ -664,7 +677,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
 
 
 def existing(cur, g: dict, team_ids: dict, sport: str) -> int | None:
-    """The id of the game already written for `g`: the same sport, date (or the date it moved from) and two teams.
+    """The id of the game already written for `g`: the same sport, date (or the date it moved from), two teams and, in a doubleheader, game.
 
     A game with no opponent (cancelled before one was known) is the one on
     that date with the home team's appearance alone.
@@ -680,8 +693,9 @@ def existing(cur, g: dict, team_ids: dict, sport: str) -> int | None:
         found = day and one(
             cur,
             "SELECT g.id FROM games g JOIN appearances h ON h.game_id = g.id AND h.team_id = %s "
-            "JOIN appearances a ON a.game_id = g.id AND a.team_id = %s WHERE g.sport = %s AND g.played_on = %s",
-            (team_ids[g["home"]], team_ids[g["away"]], sport, day),
+            "JOIN appearances a ON a.game_id = g.id AND a.team_id = %s WHERE g.sport = %s AND g.played_on = %s "
+            "AND g.game_of_day IS NOT DISTINCT FROM %s",
+            (team_ids[g["home"]], team_ids[g["away"]], sport, day, g.get("game_of_day")),
         )
         if found:
             return found

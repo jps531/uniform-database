@@ -277,11 +277,11 @@ def bsb_schedule(text: str, year: int) -> list:
         double = re.search(r"\(DH-([12])\)", cells[1])
         name = plain(re.sub(r"<small>.*?</small>", "", cells[1]))
         side = "home"
-        if name.startswith("vs."):
-            side, name = "neutral", name[3:].strip()
+        if re.match(r"vs\.?\s|vs\.", name):
+            side, name = "neutral", re.sub(r"^vs\.?\s*", "", name)
         elif name.startswith("at "):
             side, name = "away", name[3:].strip()
-        name = re.sub(r"^(?:\(\d+\)\s*)?(?:No\.\s*\d+\s*)?", "", name).strip()
+        name = re.sub(r"^(?:\(\d+\)\s*)?(?:(?:No\.|#)\s*\d+\s*)?", "", name).strip()
         innings = re.search(r"<sup>\s*(\d+)\s*</sup>", cells[4])
         ours, theirs, rest = score(re.sub(r"<sup>.*?</sup>|^\s*colspan\s*=\s*\d+\s*\|", "", cells[4]))
         stadium, _, city = plain(cells[3]).partition("•")

@@ -405,7 +405,9 @@ def record_book_text(pdf: Path, first: int, last: int, run=subprocess.run) -> st
 
 
 def record_heading(line: str) -> bool:
-    """Whether a line between games is a heading: a place in parentheses, `Played in` or `Played at`, or a postseason event."""
+    """Whether a line between games is a heading: a place in parentheses, `Played in` or `Played at`, or a postseason event; no title won."""
+    if re.search(r"\bChampions?$", line):
+        return False
     return line.startswith(("Played in", "Played at", *RECORD_POSTSEASON)) or bool(re.search(r"\(.+\)$", line))
 
 

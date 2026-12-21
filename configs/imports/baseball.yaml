@@ -1,0 +1,102 @@
+sport: baseball
+
+programs:
+  - team: Mississippi State
+    schema: baseballtabledata
+    full_from: 2011
+    through: 2025
+    guides:
+      - url: https://static.hailstate.com/custompages/pdf/bb/2026/bb_26mg.pdf
+        pages: [56, 86]
+        source: msu-baseball-record-book
+    wikipedia: "{year} Mississippi State Bulldogs baseball team"
+
+types:
+  Athens Super Regional Game 1: { event: NCAA Tournament, sub_event: Athens Super Regional, round: Game 1 }
+  Athens Super Regional Game 2: { event: NCAA Tournament, sub_event: Athens Super Regional, round: Game 2 }
+  Atlanta Regional Championship Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Championship Game }
+  Atlanta Regional Elimination Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Elimination Game }
+  Atlanta Regional Opening Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Opening Game }
+  Atlanta Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Winners Bracket Game }
+  Baton Rouge Super Regional Game 1: { event: NCAA Tournament, sub_event: Baton Rouge Super Regional, round: Game 1 }
+  Baton Rouge Super Regional Game 2: { event: NCAA Tournament, sub_event: Baton Rouge Super Regional, round: Game 2 }
+  CWS Bracket Championship Game: { event: NCAA Tournament, sub_event: College World Series, round: Bracket Championship Game }
+  CWS Bracket Championship Game 7: { event: NCAA Tournament, sub_event: College World Series, round: Bracket Championship Game 7 }
+  CWS Elimination Game: { event: NCAA Tournament, sub_event: College World Series, round: Elimination Game }
+  CWS Opening Game: { event: NCAA Tournament, sub_event: College World Series, round: Opening Game }
+  CWS Winners Bracket Game: { event: NCAA Tournament, sub_event: College World Series, round: Winners Bracket Game }
+  Charlottesville Regional Championship Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Championship Game }
+  Charlottesville Regional Elimination Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Elimination Game }
+  Charlottesville Regional Opening Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Opening Game }
+  Charlottesville Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Winners Bracket Game }
+  Charlottesville Super Regional Game 1: { event: NCAA Tournament, sub_event: Charlottesville Super Regional, round: Game 1 }
+  Charlottesville Super Regional Game 2: { event: NCAA Tournament, sub_event: Charlottesville Super Regional, round: Game 2 }
+  Clemson Regional Championship Game: { event: NCAA Tournament, sub_event: Clemson Regional, round: Championship Game }
+  Clemson Regional Elimination Game: { event: NCAA Tournament, sub_event: Clemson Regional, round: Elimination Game }
+  Clemson Regional Opening Game: { event: NCAA Tournament, sub_event: Clemson Regional, round: Opening Game }
+  Clemson Super Regional Game 1: { event: NCAA Tournament, sub_event: Clemson Super Regional, round: Game 1 }
+  Clemson Super Regional Game 2: { event: NCAA Tournament, sub_event: Clemson Super Regional, round: Game 2 }
+  Columbus Regional Championship Game: { event: NCAA Tournament, sub_event: Columbus Regional, round: Championship Game }
+  Columbus Regional Opening Game: { event: NCAA Tournament, sub_event: Columbus Regional, round: Opening Game }
+  Columbus Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Columbus Regional, round: Winners Bracket Game }
+  Coral Gables Regional Championship Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Championship Game }
+  Coral Gables Regional Elimination Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Elimination Game }
+  Coral Gables Regional Opening Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Opening Game }
+  Coral Gables Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Winners Bracket Game }
+  Fullerton Super Regional Game 1: { event: NCAA Tournament, sub_event: Fullerton Super Regional, round: Game 1 }
+  Fullerton Super Regional Game 2: { event: NCAA Tournament, sub_event: Fullerton Super Regional, round: Game 2 }
+  Gainesville Super Regional Game 1: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 1 }
+  Gainesville Super Regional Game 2: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 2 }
+  Gainesville Super Regional Game 3: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 3 }
+  Hattiesburg Regional Championship Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Championship Game }
+  Hattiesburg Regional Championship Game 7: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Game 7 }
+  Hattiesburg Regional Elimination Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Elimination Game }
+  Hattiesburg Regional Opening Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Opening Game }
+  Lafayette Regional Championship Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Championship Game }
+  Lafayette Regional Championship Game 7: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Game 7 }
+  Lafayette Regional Opening Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Opening Game }
+  Lafayette Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Winners Bracket Game }
+  Midweek: { conference_game: false }
+  Nashville Super Regional Game 1: { event: NCAA Tournament, sub_event: Nashville Super Regional, round: Game 1 }
+  Nashville Super Regional Game 2: { event: NCAA Tournament, sub_event: Nashville Super Regional, round: Game 2 }
+  Nashville Super Regional Game 3: { event: NCAA Tournament, sub_event: Nashville Super Regional, round: Game 3 }
+  National Championship Series Game 1: { event: NCAA Tournament, sub_event: College World Series, round: National Championship Series Game 1 }
+  National Championship Series Game 2: { event: NCAA Tournament, sub_event: College World Series, round: National Championship Series Game 2 }
+  National Championship Series Game 3: { event: NCAA Tournament, sub_event: College World Series, round: National Championship Series Game 3 }
+  Non-Conference Game 1: { conference_game: false }
+  Non-Conference Game 2: { conference_game: false }
+  Non-Conference Game 3: { conference_game: false }
+  Non-Conference Game 4: { conference_game: false }
+  SEC Game 1: { conference_game: true }
+  SEC Game 2: { conference_game: true }
+  SEC Game 3: { conference_game: true }
+  SECT Bracket Game 1: { event: SEC Tournament, round: Bracket Game 1 }
+  SECT Championship Game: { event: SEC Tournament, round: Championship Game }
+  SECT Elimination Game: { event: SEC Tournament, round: Elimination Game }
+  SECT First Round: { event: SEC Tournament, round: First Round }
+  SECT Play-In Game: { event: SEC Tournament, round: Play-In Game }
+  SECT Quarterfinal Game: { event: SEC Tournament, round: Quarterfinal Game }
+  SECT Second Round: { event: SEC Tournament, round: Second Round }
+  SECT Semifinal Game: { event: SEC Tournament, round: Semifinal Game }
+  SECT Winners Bracket Game: { event: SEC Tournament, round: Winners Bracket Game }
+  Starkville Regional Championship Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Championship Game }
+  Starkville Regional Championship Game 7: { event: NCAA Tournament, sub_event: Starkville Regional, round: Game 7 }
+  Starkville Regional Elimination Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Elimination Game }
+  Starkville Regional Opening Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Opening Game }
+  Starkville Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Winners Bracket Game }
+  Starkville Super Regional Game 1: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 1 }
+  Starkville Super Regional Game 2: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 2 }
+  Starkville Super Regional Game 3: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 3 }
+  Tallahassee Regional Championship Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game }
+  Tallahassee Regional Championship Game 7: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Game 7 }
+  Tallahassee Regional Elimination Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
+  Tallahassee Regional Opening Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Opening Game }
+  Tallahassee Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Winners Bracket Game }
+
+coaches:
+  Mississippi State:
+    2018: [Andy Cannizaro, { name: Gary Henderson, note: interim, from: 2018-02-20 }]
+    2025: [Chris Lemonis, { name: Justin Parker, note: interim, from: 2025-04-28 }]
+
+names:
+  LIPCOMB: Lipscomb
