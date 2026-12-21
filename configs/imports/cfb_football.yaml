@@ -196,9 +196,9 @@ coaches:
     1946: Allyn McKeen
     1947: Allyn McKeen
     1948: Allyn McKeen
-    1949: Arthur Morton
-    1950: Arthur Morton
-    1951: Arthur Morton
+    1949: Slick Morton
+    1950: Slick Morton
+    1951: Slick Morton
     1952: Murray Warmath
     1953: Murray Warmath
     1954: Darrell Royal
@@ -225,6 +225,32 @@ coaches:
     1977: Bob Tyler
     1978: Bob Tyler
     1979: Emory Bellard
+    # Coaching changes, from the media guide and the coaching review: each
+    # later coach from the first game they coached.
+    2017: [Dan Mullen, { name: Greg Knox, note: Interim, from: 2017-12-30 }]
+    2022: [Mike Leach, { name: Zach Arnett, from: 2023-01-02 }]
+    2023: [Zach Arnett, { name: Greg Knox, note: Interim, from: 2023-11-18 }]
+  # Southern Miss's record book, for the seasons the legacy database lacks
+  # and its coaching changes.
+  Southern Miss:
+    1987: Jim Carmody
+    1988: Curley Hallman
+    1989: Curley Hallman
+    1990: [Curley Hallman, { name: Jeff Bower, from: 1990-12-28 }]
+    1991: Jeff Bower
+    1992: Jeff Bower
+    1993: Jeff Bower
+    1994: Jeff Bower
+    1995: Jeff Bower
+    1996: Jeff Bower
+    1997: Jeff Bower
+    1998: Jeff Bower
+    1999: Jeff Bower
+    2000: Jeff Bower
+    2001: Jeff Bower
+    2002: Jeff Bower
+    2020: [Jay Hopson, { name: Scotty Walden, note: Interim, from: 2020-09-19 }, { name: Tim Billings, note: Interim, from: 2020-10-31 }]
+    2024: [Will Hall, { name: Reed Stringer, note: Interim, from: 2024-10-26 }]
 coach_names:
   Jackie Sherill: Jackie Sherrill
 

@@ -579,3 +579,13 @@ def test_college_schedules_prefer_a_college_alias():
     assert (college["Louisville"], college["Bay"], college["Louisville Cardinals"]) == (
         "Louisville Cardinals", "Bay", "Louisville Cardinals",
     )  # fmt: skip
+
+
+def test_coach_list_and_coach_for():
+    """A name, a list of names, or entries with a note and a first game; each day's coach is the last one started by then."""
+    assert hs_games.coach_list(None) == []
+    assert hs_games.coach_list("A") == [{"name": "A", "note": None, "from": None}]
+    staff = hs_games.coach_list(["A", {"name": "B", "note": "Interim", "from": "2020-10-31"}])
+    assert staff[1] == {"name": "B", "note": "Interim", "from": "2020-10-31"}
+    assert hs_games.coach_for(staff, "2020-10-30") == 1 and hs_games.coach_for(staff, "2020-10-31") == 2
+    assert hs_games.coach_for(None, "2020-10-31") is None

@@ -463,7 +463,18 @@ the review settled is in the config, as `games` entries.
 - **Coaches.** The config's `coaches` fills the 39 seasons the old database
   has no row for, from Wikipedia, and `coach_names` corrects a spelling
   (Jackie Sherill is Jackie Sherrill). Paul Davis keeps that name, which
-  Wikipedia gives as Paul E. Davis.
+  Wikipedia gives as Paul E. Davis; Slick Morton (1949-1951) is the name
+  the media guide uses, where Wikipedia has Arthur Morton.
+- **Coaching changes** (the coaching review, December 2026, from the record
+  books). A season's coaches are listed in order, each later one from the
+  first game they coached, with a note where interim, and each game's
+  appearance names its coach (`coach_ordinal`): Mississippi State 2017
+  (Greg Knox, interim, the TaxSlayer Bowl), 2022 (Zach Arnett, the
+  ReliaQuest Bowl) and 2023 (Greg Knox, interim, the last two games);
+  Southern Miss 1990 (Jeff Bower, the All-American Bowl), 2020 (Scotty
+  Walden, then Tim Billings, both interim) and 2024 (Reed Stringer,
+  interim). Southern Miss's 1987-2002 coaches come from its record book.
+  The Wikipedia cross-check compares a season's first coach.
 
 **What Southern Miss wore** (`hs_uniforms.py --config
 configs/imports/cfb_uniforms.yaml`). The same import, reviewed row by row in
