@@ -373,13 +373,14 @@ def test_load_writes_and_reruns(site, database, capsys):
 
 
 def test_former_names_are_shown_for_their_seasons(site, database, capsys):
-    """A former name is loaded and shown for games in its seasons; an alias the registry drops is dropped."""
-    teams = {"teams": {**TEAMS["teams"], "Rice": {"aliases": ["Rice Owls"], "former_names": [{"name": "Rice Institute", "last": 2011}]},
-                       "Nevada": {"former_names": [{"name": "Nevada-Reno", "first": 2012}]}}}  # fmt: skip
+    """A former name is shown for games in its seasons, else a display name; an alias or display the registry drops is dropped."""
+    teams = {"teams": {**TEAMS["teams"], "Rice": {"aliases": ["Rice Owls"], "display": "Rice U.",
+                                                  "former_names": [{"name": "Rice Institute", "last": 2011}]},
+                       "Nevada": {"display": "Nevada Wolf Pack", "former_names": [{"name": "Nevada-Reno", "first": 2012}]}}}  # fmt: skip
     (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump(teams))
     assert run(site, "load", "--apply") == 0
     names = "SELECT t.name, n.name FROM appearance_names n JOIN teams t ON t.id = n.team_id WHERE t.name IN ('Rice', 'Nevada')"
-    assert sorted(helpers.rows(database, names)) == [("Nevada", "Nevada"), ("Rice", "Rice Institute")]
+    assert sorted(helpers.rows(database, names)) == [("Nevada", "Nevada Wolf Pack"), ("Rice", "Rice Institute")]
     assert helpers.rows(database, "SELECT name, first_season, last_season FROM team_names ORDER BY 1") == [
         ("Nevada-Reno", 2012, None),
         ("Rice Institute", None, 2011),
@@ -390,7 +391,8 @@ def test_former_names_are_shown_for_their_seasons(site, database, capsys):
     assert helpers.rows(
         database, "SELECT count(*) FROM team_aliases a JOIN teams t ON t.id = a.team_id WHERE t.name = 'Rice'"
     ) == [(0,)]
-    assert sorted(helpers.rows(database, names)) == [("Nevada", "Nevada"), ("Rice", "Rice")]
+    assert sorted(helpers.rows(database, names)) == [("Nevada", "Nevada Wolf Pack"), ("Rice", "Rice")]
+    assert helpers.rows(database, "SELECT display_name FROM teams WHERE name = 'Rice'") == [(None,)]
 
 
 # ------------------------------------------------------------------ seasons from a first year, neutral sites, venues
