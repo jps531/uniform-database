@@ -240,9 +240,9 @@ venues:
     home_team: Jackson State
     engine_location: 4
 
-  # Southern Miss's home, with the playoff engine's location (its seed,
-  # sql/seeds/locations_championship_stadiums.sql: id 1 by load order, to
-  # confirm against the engine's database).
+  # Southern Miss's home, with the playoff engine's location (id 1, as
+  # confirmed; coordinates from its seed,
+  # sql/seeds/locations_championship_stadiums.sql).
   Renasant Stadium:
     city: Hattiesburg
     state: MS
