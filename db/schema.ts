@@ -507,6 +507,12 @@ export const games = pgTable(
     conferenceGame: boolean(),
     /** Overtime periods played: 0 for none, 2 for double overtime; null where the source doesn't say. */
     overtimes: smallint(),
+    /**
+     * Baseball and softball: innings played, when the game didn't go the regulation length: 10 for one extra
+     * inning, 7 for a game shortened by rain or the run rule. Null for a regulation game, for other sports, and
+     * where the source doesn't say.
+     */
+    innings: smallint(),
     /** The event, if any: `Orange Bowl`, `NCAA Tournament`, `MHSAA Playoffs`, `SEC Tournament`. */
     event: text(),
     /** The part of the event, if it has parts: `Starkville Regional`, `South State`. */
@@ -533,6 +539,7 @@ export const games = pgTable(
     check("forfeit_is_final", sql`NOT ${t.forfeit} OR ${t.status} = 'final'`),
     check("unplayed_is_forfeit", sql`${t.played} OR ${t.forfeit}`),
     check("overtimes_not_negative", sql`${t.overtimes} >= 0`),
+    check("innings_positive", sql`${t.innings} > 0`),
   ],
 );
 
