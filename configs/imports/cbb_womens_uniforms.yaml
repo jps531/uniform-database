@@ -1,0 +1,267 @@
+# What Mississippi State women's basketball wore: the legacy database's
+# uniform rows (hailstateunisdatabase.com, schema wbktabledata), mapped to
+# elements, for scripts/database/hs_uniforms.py --config
+# configs/imports/cbb_womens_uniforms.yaml.
+#
+# LAYOUT. As men's basketball's (cbb_uniforms.yaml): one `uniform` table,
+# each row a whole uniform named for the player whose number it shows
+# (`2020 white uniforms danberry`), mapped to a jersey and a shorts element
+# under `jersey` and `shorts`, keyed by its uniformID. Row 83 (2022 gray,
+# no player) is worn in no game and needs no mapping.
+#
+# SEASONS. `seasons: academic`: a season `19-2020` is 2019-20, keyed by the
+# year it began (2019), and an element's first year is the year a season
+# ends. Patch seasons are years a season began.
+#
+# NUMBERS. A jersey row's `number` is read off the back of the row's
+# picture, and its `player` is the surname in its name, found in the media
+# guide's letterwinners for its seasons; both reviewed. `file` picks a
+# drawing, as in cbb_uniforms.yaml: a patched front first, then the plain
+# drawing for the views it isn't drawn in.
+#
+# PATCHES. The NCAA Tournament and WBIT patches are on every game at those
+# events, as the event's patch; the SEC 75th anniversary patch on
+# 2007-08's jerseys drawn with it. The SEC patch, on every jersey from
+# 2008-09 on, is marked only on 2008-09's (the 2007 jerseys' SEC
+# versions), to tell them from the seasons before it was worn; later
+# jerseys are drawn with it. The two Final Four rows show the drawing
+# with the Final Four patch.
+#
+# Reviewed row by row in December 2026 (the women's basketball uniforms
+# review form); the comment on each line is the legacy row's own name.
+
+sport: womens_basketball
+reviewed_by: jps531
+seasons: academic
+legacy: { slots: [jersey, shorts], table: uniform, id: uniformID, name: uName, image: uImage }
+
+programs:
+  - team: Mississippi State
+    schema: wbktabledata
+    event_patches: jersey
+    event_patches_from: 2006
+    patches:
+      - { token: SEC75, seasons: [2007, 2007], drawn: true }
+      - { token: SEC, seasons: [2008, 2008], drawn: true }
+    jersey:
+      1: { elements: [2020 White], number: "24", player: Jordan Danberry }  # 2020 white uniforms danberry
+      2: { elements: [2020 Maroon], number: "5", player: Rickea Jackson }  # 2020 maroon uniforms jackson
+      3: { elements: [2020 Black], number: "4", player: Jessika Carter }  # 2020 black uniforms carter
+      4: { elements: [2017 White STATE], number: "3", player: Aliyah Matharu }  # 2020 white state uniforms matharu
+      5: { elements: [2020 Pink], number: "1", player: Myah Taylor }  # 2020 pink uniforms taylor
+      6: { elements: [2019 White], number: "15", player: Teaira McCowan }  # 2019 white uniforms mccowan
+      7: { elements: [2019 White], number: "15", player: Teaira McCowan, file: [2019 White 15 NCAA, 2019 White 15] }  # 2019 ncaa white uniforms mccowan
+      8: { elements: [2019 Maroon], number: "5", player: Anriel Howard }  # 2019 maroon uniforms howard
+      9: { elements: [2019 Black], number: "24", player: Jordan Danberry }  # 2019 black uniforms danberry
+      10: { elements: [2019 Gray], number: "55", player: Chloe Bibby }  # 2019 gray uniforms bibby
+      11: { elements: [2017 White STATE], number: "10", player: Jazzmun Holmes }  # 2019 white state uniforms holmes
+      12: { elements: [2017 White STATE], number: "10", player: Jazzmun Holmes, file: [2017 White STATE 10 NCAA, 2017 White STATE 10] }  # 2019 ncaa white state uniforms holmes
+      13: { elements: [2019 Cream Harlem], number: "2", player: Andra Espinoza-Hunter }  # 2019 harlem cream uniforms espinoza-hunter
+      14: { elements: [2019 Cream Harlem], number: "2", player: Andra Espinoza-Hunter, file: [2019 Cream Harlem 2 NCAA, 2019 Cream Harlem 2] }  # 2019 ncaa harlem cream uniforms espinoza-hunter
+      15: { elements: [2018 Pink], number: "23", player: Bre'Amber Scott }  # 2019 pink uniforms scott
+      16: { elements: [2017 White], number: "35", player: Victoria Vivians, file: 2017 White 35 }  # 2017 white uniforms vivians
+      17: { elements: [2017 White], number: "35", player: Victoria Vivians, file: [2017 White 35 NCAA, 2017 White 35] }  # 2018 ncaa white uniforms vivians
+      18: { elements: [2017 White], number: "35", player: Victoria Vivians, file: [2017 White 35 Final Four, 2017 White 35] }  # 2018 final four white uniforms vivians
+      19: { elements: [2017 Maroon], number: "2", player: Morgan William }  # 2018 maroon uniforms william
+      20: { elements: [2017 Black], number: "15", player: Teaira McCowan }  # 2017 black uniforms mccowan
+      21: { elements: [2017 White STATE], number: "11", player: Roshunda Johnson }  # 2018 white state uniforms johnson
+      22: { elements: [2017 Gray], number: "1", player: Blair Schaefer }  # 2018 gray uniforms schaefer
+      23: { elements: [2018 Pink], number: "10", player: Jazzmun Holmes }  # 2018 pink uniforms holmes
+      24: { elements: [2017 White March Madness], number: "35", player: Victoria Vivians, file: 2017 White March Madness 35 }  # 2017 made in march white uniforms vivians
+      25: { elements: [2017 White March Madness], number: "35", player: Victoria Vivians, file: [2017 White March Madness 35 NCAA, 2017 White March Madness 35] }  # 2017 ncaa made in march white uniforms vivians
+      26: { elements: [2017 Maroon March Madness], number: "2", player: Morgan William, file: [2017 Maroon March Madness 2 NCAA, 2017 Maroon March Madness 2] }  # 2017 ncaa made in march maroon uniforms william
+      27: { elements: [2017 Maroon March Madness], number: "2", player: Morgan William, file: [2017 Maroon March Madness 2 Final Four, 2017 Maroon March Madness 2] }  # 2017 final four made in march maroon uniforms william
+      28: { elements: [2017 Maroon], number: "2", player: Morgan William }  # 2017 maroon uniforms william
+      29: { elements: [2017 White STATE], number: "00", player: Dominique Dillingham }  # 2017 white state uniforms dillingham
+      30: { elements: [2017 Gray], number: "3", player: Breanna Richardson }  # 2017 gray uniforms richardson
+      31: { elements: [2016 White Pink], number: "45", player: Chinwe Okorie }  # 2016 white pink uniforms okorie
+      32: { elements: [2014 White], number: "35", player: Victoria Vivians, file: 2014 White 35 }  # 2015 white uniforms vivians
+      33: { elements: [2014 White], number: "35", player: Victoria Vivians, file: [2014 White 35 NCAA, 2014 White 35] }  # 2015 ncaa white uniforms vivians
+      34: { elements: [2014 Maroon], number: "2", player: Morgan William, file: 2014 Maroon 2 }  # 2016 maroon uniforms william
+      35: { elements: [2014 Maroon], number: "2", player: Morgan William, file: [2014 Maroon 2 NCAA, 2014 Maroon 2] }  # 2016 ncaa maroon uniforms william
+      36: { elements: [2014 Black], number: "00", player: Dominique Dillingham }  # 2014 black uniforms dillingham
+      37: { elements: [2014 Maroon], number: "10", player: Martha Alwal, file: 2014 Maroon 10 }  # 2015 maroon uniforms alwal
+      38: { elements: [2014 Maroon], number: "10", player: Martha Alwal, file: [2014 Maroon 10 NCAA, 2014 Maroon 10] }  # 2015 ncaa maroon uniforms alwal
+      39: { elements: [2014 White], number: "10", player: Martha Alwal, file: 2014 White 10 }  # 2014 white uniforms alwal
+      40: { elements: [2014 Maroon], number: "3", player: Breanna Richardson, file: 2014 Maroon 3 }  # 2014 maroon uniforms richardson
+      41: { elements: [2014 Pink], number: "14", player: Kendra Grant }  # 2014 pink uniforms grant
+      42: { elements: [2013 White], number: "10", player: Martha Alwal }  # 2013 white uniforms alwal
+      43: { elements: [2013 Maroon], number: "14", player: Kendra Grant }  # 2013 maroon uniforms grant
+      44: { elements: [2013 White Pink], number: "23", player: Carnecia Williams }  # 2013 white pink uniforms williams
+      45: { elements: [2010 Maroon], number: "4", player: Porsha Porter }  # 2012 maroon uniforms porter
+      46: { elements: [2010 Maroon], number: "33", player: Mary Kathryn Govero }  # 2011 maroon uniforms govero
+      47: { elements: [2010 White], number: "2", player: Alexis Rack, file: 2010 White 2 }  # 2010 white uniforms rack
+      48: { elements: [2010 White], number: "2", player: Alexis Rack, file: [2010 White 2 NCAA, 2010 White 2] }  # 2010 ncaa white uniforms rack
+      49: { elements: [2010 Maroon], number: "10", player: Chanel Mokango, file: 2010 Maroon 10 }  # 2010 maroon uniforms mokango
+      50: { elements: [2010 Maroon], number: "10", player: Chanel Mokango, file: [2010 Maroon 10 NCAA, 2010 Maroon 10] }  # 2010 ncaa maroon uniforms mokango
+      51: { elements: [2007 White], number: "2", player: Alexis Rack, file: [2007 White 2 SEC, 2007 White 2] }  # 2009 white uniforms rack
+      52: { elements: [2007 Maroon], number: "5", player: Armelie Lumanu, file: [2007 Maroon 5 SEC, 2007 Maroon 5] }  # 2009 maroon uniforms lumanu
+      53: { elements: [2007 Maroon], number: "5", player: Armelie Lumanu, file: [2007 Maroon 5 SEC NCAA, 2007 Maroon 5] }  # 2009 ncaa maroon uniforms lumanu
+      54: { elements: [2007 Maroon], number: "23", player: Tysheka Grimes, file: 2007 Maroon 23 SEC75 }  # 2008 maroon uniforms grimes
+      55: { elements: [2007 White], number: "45", player: Imesia Jackson }  # 2007 white uniforms jackson
+      56: { elements: [2007 Maroon], number: "2", player: Alexis Rack }  # 2007 maroon uniforms rack
+      57: { elements: [2010 White], number: "3", player: Diamber Johnson }  # 2011 white uniforms johnson
+      58: { elements: [2011 Black], number: "14", player: Kendra Grant }  # 2012 black uniforms grant
+      59: { elements: [2011 Black], number: "4", player: Porsha Porter }  # 2011 black uniforms porter
+      60: { elements: [2005 Maroon], number: "14", player: Mamie McKinney }  # 2006 maroon uniforms mckinney
+      61: { elements: [2005 White], number: "12", player: Tiania Burns }  # 2005 white uniforms burns
+      62: { elements: [2005 Maroon], number: "15", player: Tan White }  # 2005 maroon uniforms tan
+      63: { elements: [2003 White], number: "12", player: Tiania Burns }  # 2004 white uniforms burns
+      64: { elements: [2003 White], number: "32", player: LaToya Thomas }  # 2003 white uniforms thomas
+      65: { elements: [2003 Maroon], number: "15", player: Tan White }  # 2003 maroon uniforms tan
+      66: { elements: [2000 Maroon], number: "14", player: Tan White }  # 2002 maroon uniforms tan
+      67: { elements: [2001 White], number: "32", player: LaToya Thomas }  # 2001 white uniforms thomas
+      68: { elements: [2000 White], number: "32", player: LaToya Thomas }  # 2000 white uniforms thomas
+      69: { elements: [2000 Maroon], number: "35", player: Jennifer Fambrough }  # 2000 maroon uniforms fambrough
+      70: { elements: [1998 Maroon], number: "34", player: Nitra Perry }  # 1999 maroon uniforms perry
+      71: { elements: [1998 White], number: "25", player: LaToya Graham }  # 1998 white uniforms graham
+      72: { elements: [1998 Maroon], number: "32", player: Sharon Thompson }  # 1998 maroon uniforms thompson
+      73: { elements: [2021 White], number: "5", player: Rickea Jackson }  # 2021 white uniforms jackson
+      74: { elements: [2021 Maroon Script], number: "4", player: Jessika Carter }  # 2021 maroon state uniforms carter
+      75: { elements: [2021 Black], number: "3", player: Aliyah Matharu }  # 2021 black state uniforms matharu
+      76: { elements: [2022 White], number: "1", player: Myah Taylor, file: 2022 White 1 A }  # 2022 white uniforms taylor game one
+      77: { elements: [2021 Pink], number: "21", player: Madison Hayes }  # 2021 pink uniforms hayes
+      78: { elements: [2021 Maroon], number: "0", player: JaMya Mingo-Young }  # 2021 maroon uniforms mingo young
+      79: { elements: [2021 Maroon March Madness], number: "1", player: Myah Taylor }  # 2021 made in march maroon uniforms taylor
+      80: { elements: [2022 White], number: "1", player: Myah Taylor, file: 2022 White 1 B }  # 2022 white uniforms taylor
+      81: { elements: [2022 Maroon], number: "0", player: Anastasia Hayes }  # 2022 maroon uniforms hayes
+      82: { elements: [2021 Pink], number: "23", player: Caterrion Thompson }  # 2022 pink uniforms thompson
+      84: { elements: [2022 Black], number: "2", player: Jerkaila Jordan }  # 2022 starkvegas black uniforms jordan
+      85: { elements: [2022 White], number: "4", player: Jessika Carter, file: 2022 White 4 }  # 2023 white uniforms carter
+      86: { elements: [2022 Maroon], number: "2", player: Jerkaila Jordan, file: 2022 Maroon 2 }  # 2023 maroon uniforms jordan
+      87: { elements: [2023 Cream STATE], number: "0", player: Anastasia Hayes }  # 2023 cream uniforms hayes
+      88: { elements: [2023 Black], number: "21", player: Debreasha Powe, file: 2023 Black 21 }  # 2023 starkvegas black uniforms powe
+      89: { elements: [2023 Pink], number: "1", player: Ahlana Smith }  # 2023 pink uniforms smith
+      90: { elements: [2023 Cream Black Excellence], number: "3", player: Asianae Johnson }  # 2023 cream excellence uniforms johnson
+      91: { elements: [2022 Maroon], number: "2", player: Jerkaila Jordan, file: [2022 Maroon 2 NCAA, 2022 Maroon 2] }  # 2023 ncaa maroon uniforms jordan
+      92: { elements: [2022 White], number: "4", player: Jessika Carter, file: 2022 White 4 }  # 2024 white uniforms carter
+      93: { elements: [2022 Maroon], number: "2", player: Jerkaila Jordan, file: 2022 Maroon 2 }  # 2024 maroon uniforms jordan
+      94: { elements: [2023 Black], number: "3", player: Lauren Park-Lane, file: 2023 Black 3 }  # 2024 starkvegas black uniforms park-lane
+      95: { elements: [2023 Cream STATE], number: "5", player: Erynn Barnum }  # 2024 cream uniforms barnum
+      96: { elements: [2023 Pink], number: "21", player: Debreasha Powe }  # 2024 pink uniforms powe
+      97: { elements: [2023 Cream Black Excellence], number: "0", player: Darrione Rogers }  # 2024 cream excellence uniforms rogers
+      98: { elements: [2022 White], number: "4", player: Jessika Carter, file: [2022 White 4 WBIT, 2022 White 4] }  # 2024 wbit white uniforms carter
+      99: { elements: [2023 Black], number: "3", player: Lauren Park-Lane, file: [2023 Black 3 WBIT, 2023 Black 3] }  # 2024 wbit starkvegas black uniforms park-lane
+      100: { elements: [2025 White], number: "2", player: Jerkaila Jordan }  # 2025 white uniforms jordan
+      101: { elements: [2025 Maroon], number: "4", player: Eniya Russell }  # 2025 maroon uniforms russell
+      102: { elements: [2025 Black], number: "15", player: Madina Okot, file: 2025 Black 15 }  # 2025 black uniforms okot
+      103: { elements: [2025 White Pink], number: "21", player: Debreasha Powe }  # 2025 white pink uniforms powe
+      104: { elements: [2025 Black], number: "15", player: Madina Okot, file: [2025 Black 15 NCAA, 2025 Black 15] }  # 2025 ncaa black uniforms okot
+      105: { elements: [2025 White], number: "40", player: Madison Francis }  # 2026 white uniforms francis
+      106: { elements: [2025 Maroon], number: "2", player: Destiney McPhaul }  # 2026 maroon uniforms mcphaul
+      107: { elements: [2025 Black], number: "25", player: Favour Nwaedozi }  # 2026 black uniforms nwaedozi
+      108: { elements: [2025 White Pink], number: "33", player: Kharyssa Richardson }  # 2026 white pink uniforms richardson
+      109: { elements: [2025 White], number: "27" }  # 2027 white uniforms
+      110: { elements: [2025 Maroon], number: "27" }  # 2027 maroon uniforms
+      111: { elements: [2027 Black], number: "27" }  # 2027 black uniforms
+    shorts:
+      1: [2020 White]  # 2020 white uniforms danberry
+      2: [2020 Maroon]  # 2020 maroon uniforms jackson
+      3: [2020 Black]  # 2020 black uniforms carter
+      4: [2020 White]  # 2020 white state uniforms matharu
+      5: [2020 Pink]  # 2020 pink uniforms taylor
+      6: [2019 White]  # 2019 white uniforms mccowan
+      7: [2019 White]  # 2019 ncaa white uniforms mccowan
+      8: [2019 Maroon]  # 2019 maroon uniforms howard
+      9: [2019 Black]  # 2019 black uniforms danberry
+      10: [2019 Gray]  # 2019 gray uniforms bibby
+      11: [2019 White]  # 2019 white state uniforms holmes
+      12: [2019 White]  # 2019 ncaa white state uniforms holmes
+      13: [2019 Cream Harlem]  # 2019 harlem cream uniforms espinoza-hunter
+      14: [2019 Cream Harlem]  # 2019 ncaa harlem cream uniforms espinoza-hunter
+      15: [2018 Pink]  # 2019 pink uniforms scott
+      16: [2017 White]  # 2017 white uniforms vivians
+      17: [2017 White]  # 2018 ncaa white uniforms vivians
+      18: [2017 White]  # 2018 final four white uniforms vivians
+      19: [2017 Maroon]  # 2018 maroon uniforms william
+      20: [2017 Black]  # 2017 black uniforms mccowan
+      21: [2017 White]  # 2018 white state uniforms johnson
+      22: [2017 Gray]  # 2018 gray uniforms schaefer
+      23: [2018 Pink]  # 2018 pink uniforms holmes
+      24: [2017 White March Madness]  # 2017 made in march white uniforms vivians
+      25: [2017 White March Madness]  # 2017 ncaa made in march white uniforms vivians
+      26: [2017 Maroon March Madness]  # 2017 ncaa made in march maroon uniforms william
+      27: [2017 Maroon March Madness]  # 2017 final four made in march maroon uniforms william
+      28: [2017 Maroon]  # 2017 maroon uniforms william
+      29: [2017 White]  # 2017 white state uniforms dillingham
+      30: [2017 Gray]  # 2017 gray uniforms richardson
+      31: [2016 White Pink]  # 2016 white pink uniforms okorie
+      32: [2014 White]  # 2015 white uniforms vivians
+      33: [2014 White]  # 2015 ncaa white uniforms vivians
+      34: [2014 Maroon]  # 2016 maroon uniforms william
+      35: [2014 Maroon]  # 2016 ncaa maroon uniforms william
+      36: [2014 Black]  # 2014 black uniforms dillingham
+      37: [2014 Maroon]  # 2015 maroon uniforms alwal
+      38: [2014 Maroon]  # 2015 ncaa maroon uniforms alwal
+      39: [2014 White]  # 2014 white uniforms alwal
+      40: [2014 Maroon]  # 2014 maroon uniforms richardson
+      41: [2014 Pink]  # 2014 pink uniforms grant
+      42: [2013 White]  # 2013 white uniforms alwal
+      43: [2013 Maroon]  # 2013 maroon uniforms grant
+      44: [2013 White Pink]  # 2013 white pink uniforms williams
+      45: [2010 Maroon]  # 2012 maroon uniforms porter
+      46: [2010 Maroon]  # 2011 maroon uniforms govero
+      47: [2010 White]  # 2010 white uniforms rack
+      48: [2010 White]  # 2010 ncaa white uniforms rack
+      49: [2010 Maroon]  # 2010 maroon uniforms mokango
+      50: [2010 Maroon]  # 2010 ncaa maroon uniforms mokango
+      51: [2007 White]  # 2009 white uniforms rack
+      52: [2007 Maroon]  # 2009 maroon uniforms lumanu
+      53: [2007 Maroon]  # 2009 ncaa maroon uniforms lumanu
+      54: [2007 Maroon]  # 2008 maroon uniforms grimes
+      55: [2007 White]  # 2007 white uniforms jackson
+      56: [2007 Maroon]  # 2007 maroon uniforms rack
+      57: [2010 White]  # 2011 white uniforms johnson
+      58: [2011 Black]  # 2012 black uniforms grant
+      59: [2011 Black]  # 2011 black uniforms porter
+      60: [2005 Maroon]  # 2006 maroon uniforms mckinney
+      61: [2005 White]  # 2005 white uniforms burns
+      62: [2005 Maroon]  # 2005 maroon uniforms tan
+      63: [2003 White]  # 2004 white uniforms burns
+      64: [2003 White]  # 2003 white uniforms thomas
+      65: [2003 Maroon]  # 2003 maroon uniforms tan
+      66: [2000 Maroon]  # 2002 maroon uniforms tan
+      67: [2000 White]  # 2001 white uniforms thomas
+      68: [2000 White]  # 2000 white uniforms thomas
+      69: [2000 Maroon]  # 2000 maroon uniforms fambrough
+      70: [1998 Maroon]  # 1999 maroon uniforms perry
+      71: [1998 White]  # 1998 white uniforms graham
+      72: [1998 Maroon]  # 1998 maroon uniforms thompson
+      73: [2021 White]  # 2021 white uniforms jackson
+      74: [2021 Maroon]  # 2021 maroon state uniforms carter
+      75: [2021 Black]  # 2021 black state uniforms matharu
+      76: [2022 White]  # 2022 white uniforms taylor game one
+      77: [2021 Pink]  # 2021 pink uniforms hayes
+      78: [2021 Maroon]  # 2021 maroon uniforms mingo young
+      79: [2021 Maroon March Madness]  # 2021 made in march maroon uniforms taylor
+      80: [2022 White]  # 2022 white uniforms taylor
+      81: [2022 Maroon]  # 2022 maroon uniforms hayes
+      82: [2021 Pink]  # 2022 pink uniforms thompson
+      84: [2022 Black]  # 2022 starkvegas black uniforms jordan
+      85: [2022 White]  # 2023 white uniforms carter
+      86: [2022 Maroon]  # 2023 maroon uniforms jordan
+      87: [2023 Cream STATE]  # 2023 cream uniforms hayes
+      88: [2023 Black]  # 2023 starkvegas black uniforms powe
+      89: [2023 Pink]  # 2023 pink uniforms smith
+      90: [2023 Cream Black Excellence]  # 2023 cream excellence uniforms johnson
+      91: [2022 Maroon]  # 2023 ncaa maroon uniforms jordan
+      92: [2024 White]  # 2024 white uniforms carter
+      93: [2024 Maroon]  # 2024 maroon uniforms jordan
+      94: [2023 Black]  # 2024 starkvegas black uniforms park-lane
+      95: [2023 Cream STATE]  # 2024 cream uniforms barnum
+      96: [2023 Pink]  # 2024 pink uniforms powe
+      97: [2023 Cream Black Excellence]  # 2024 cream excellence uniforms rogers
+      98: [2024 White]  # 2024 wbit white uniforms carter
+      99: [2023 Black]  # 2024 wbit starkvegas black uniforms park-lane
+      100: [2025 White]  # 2025 white uniforms jordan
+      101: [2025 Maroon]  # 2025 maroon uniforms russell
+      102: [2025 Black]  # 2025 black uniforms okot
+      103: [2025 White Pink]  # 2025 white pink uniforms powe
+      104: [2025 Black]  # 2025 ncaa black uniforms okot
+      105: [2025 White]  # 2026 white uniforms francis
+      106: [2025 Maroon]  # 2026 maroon uniforms mcphaul
+      107: [2025 Black]  # 2026 black uniforms nwaedozi
+      108: [2025 White Pink]  # 2026 white pink uniforms richardson
+      109: [2025 White]  # 2027 white uniforms
+      110: [2025 Maroon]  # 2027 maroon uniforms
+      111: [2027 Black]  # 2027 black uniforms

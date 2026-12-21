@@ -688,6 +688,30 @@ Maroon. Two cream rows (2018-19 and 2019-20) keep 2016's shorts after
 combinations for all 701 games, 102 number rules, 28 patches and 654 drawings chosen; a
 second run inserted nothing.
 
+**What Mississippi State women's basketball wore** (`hs_uniforms.py
+--config configs/imports/cbb_womens_uniforms.yaml`). The same layout and
+seasons as men's. Each row's number is read off the jersey back in its
+picture, and every one Wikipedia's rosters can check (57 row-seasons, from
+2013-14 on) agrees; its player is the surname in its name, found in the
+media guide's letterwinners for its seasons (`tan` is Tan White, as row
+65's back shows). The pictures also settled seven elements: the
+"starkvegas black" row the old database calls maroon is 2023 Black, the
+2021 "maroon state" row is 2021 Maroon Script, and the white STATE
+jerseys go with each season's plain white shorts. 2026-27's three rows
+show a stand-in back, 27 BULLDOGS, and take number 27 with no player, so
+their games show the drawings made to match.
+
+Patches: the NCAA Tournament's and the WBIT's on their games, as the
+event's patch, from 2006-07; the SEC 75th anniversary's on 2007-08's
+jerseys drawn with it. The SEC patch, worn on every jersey from 2008-09
+on, is marked only on 2008-09's (the 2007 jerseys' SEC versions), to tell
+them from the seasons before it; later jerseys are drawn with it. The Final
+Four is a round, not an event, so its two rows show the Final Four
+drawings through `file`. Reviewed row by row on one form (December 2026).
+Loaded into the scratch database: 61 combinations for all 553 games, 89
+number rules, 40 patches and 462 drawings chosen; a second run inserted
+nothing.
+
 ## Sources
 
 `configs/sources.yaml` lists every source the database is drawn from or

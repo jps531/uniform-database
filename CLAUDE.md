@@ -58,7 +58,8 @@ sports without structural change.
    `hs_uniforms.py --config configs/imports/cbb_uniforms.yaml`. Women's
    basketball's games are done the same way from its media guides and,
    for the season after them, Wikipedia (`cbb_games.py --config
-   configs/imports/cbb_womens_basketball.yaml`). Then the
+   configs/imports/cbb_womens_basketball.yaml`), and its uniforms through
+   `hs_uniforms.py --config configs/imports/cbb_womens_uniforms.yaml`. Then the
    other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
@@ -317,7 +318,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   uniform rows as combinations of elements;
                                                   --config cfb_uniforms.yaml for Southern Miss
                                                   and Mississippi State football, and
-                                                  cbb_uniforms.yaml for men's basketball
+                                                  cbb_uniforms.yaml for men's basketball and
+                                                  cbb_womens_uniforms.yaml for women's
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
