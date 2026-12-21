@@ -506,3 +506,35 @@ def test_a_cfbd_venue_takes_its_name_now(site):
     result = build(site)
     assert by_opponent(result)["UAB"]["venue"] == "Renasant Stadium"
     assert "Renasant Stadium" in result["venues"] and "Roberts Stadium" not in result["venues"]
+
+
+def test_a_season_with_more_than_one_coach(site):
+    """A later coach's `from` must be a game of the season."""
+    config(
+        site, coaches={"Southern Miss": {2011: ["Larry Fedora", {"name": "June Jones", "from": date(2011, 12, 31)}]}}
+    )
+    with pytest.raises(Problems) as e:
+        build(site)
+    assert "Coach June Jones for Southern Miss 2011: `from` 2011-12-31 is no game of the season." in e.value.lines
+
+
+def test_load_names_each_games_coach(site, database, capsys):
+    """Each game names the coach in charge on its date; a reload with one coach drops the others."""
+    staff = ["Larry Fedora", {"name": "June Jones", "note": "Interim", "from": date(2011, 11, 19)}]
+    config(site, coaches={"Southern Miss": {2011: staff}})
+    assert run(site, "load", "--apply") == 0
+    capsys.readouterr()
+    assert helpers.rows(
+        database,
+        "SELECT sc.ordinal, c.name, sc.note FROM season_coaches sc JOIN coaches c ON c.id = sc.coach_id ORDER BY 1",
+    ) == [(1, "Larry Fedora", None), (2, "June Jones", "Interim")]
+    worn = helpers.rows(
+        database,
+        "SELECT g.played_on::text, a.coach_ordinal FROM appearances a JOIN games g ON g.id = a.game_id "
+        "JOIN teams t ON t.id = a.team_id WHERE t.name = 'Southern Miss' ORDER BY 1",
+    )
+    assert {o for d, o in worn if d < "2011-11-19"} == {1} and {o for d, o in worn if d >= "2011-11-19"} == {2}
+    config(site, coaches={"Southern Miss": {2011: "Larry Fedora"}})
+    assert run(site, "load", "--apply") == 0
+    assert helpers.rows(database, "SELECT count(*) FROM season_coaches") == [(1,)]
+    assert helpers.rows(database, "SELECT count(*) FROM appearances WHERE coach_ordinal IS NOT NULL") == [(0,)]

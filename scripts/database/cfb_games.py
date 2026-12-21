@@ -42,7 +42,10 @@ names: the venue of that name (dashes aside), or the one
 `wikipedia_venues` maps it to; one it can't place stops the import.
 cfb_wikipedia.py fetches the pages and compares the rest. COACHES. A
 season's head coach is the legacy database's, spelled as `coach_names`
-corrects it, or the config's `coaches` where it has one.
+corrects it, or the config's `coaches` where it has one. A season with a
+coaching change lists its coaches in order, each later one with `from`, the
+date of the first game they coached (a game of the season), and a `note`
+(Interim); each game then names its coach.
 
 CONFERENCE GAMES. A game counts in the conference record only if CFBD
 calls it a conference game, both teams were in the same conference that
@@ -364,6 +367,13 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                 problems.append(f"Venue {name}: home team is not in configs/teams.yaml.")
         venues[name] = details
     problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
+    for s in out_seasons:
+        played = {str(g["date"]) for g in games.values() if (s["team"], s["year"]) in g["seasons"]}
+        for c in hs_games.coach_list(s["coach"]):
+            if c["from"] and c["from"] not in played:
+                problems.append(
+                    f"Coach {c['name']} for {s['team']} {s['year']}: `from` {c['from']} is no game of the season."
+                )
     problems += decisions.unused()
     if problems:
         raise Problems(problems)
