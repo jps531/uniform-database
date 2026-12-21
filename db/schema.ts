@@ -509,10 +509,16 @@ export const games = pgTable(
     overtimes: smallint(),
     /**
      * Baseball and softball: innings played, when the game didn't go the regulation length: 10 for one extra
-     * inning, 7 for a game shortened by rain or the run rule. Null for a regulation game, for other sports, and
-     * where the source doesn't say.
+     * inning, 7 for a game shortened by weather or the run rule. Null for a regulation game, for other sports, and
+     * where the source doesn't say. Always given with `scheduledInnings`, whatever it is.
      */
     innings: smallint(),
+    /**
+     * Baseball and softball: the innings a game was scheduled for, when they weren't the regulation length: 7 for
+     * a doubleheader game made shorter by design. With it, 8 innings played are extra innings and 9 are two of
+     * them. Null for a game scheduled for the regulation length, and for other sports.
+     */
+    scheduledInnings: smallint(),
     /** The event, if any: `Orange Bowl`, `NCAA Tournament`, `MHSAA Playoffs`, `SEC Tournament`. */
     event: text(),
     /** The part of the event, if it has parts: `Starkville Regional`, `South State`. */
@@ -540,6 +546,7 @@ export const games = pgTable(
     check("unplayed_is_forfeit", sql`${t.played} OR ${t.forfeit}`),
     check("overtimes_not_negative", sql`${t.overtimes} >= 0`),
     check("innings_positive", sql`${t.innings} > 0`),
+    check("scheduled_innings_positive", sql`${t.scheduledInnings} > 0`),
   ],
 );
 
