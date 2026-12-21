@@ -55,7 +55,7 @@ programs:
       12: { elements: [2017 White STATE], number: "10", player: Jazzmun Holmes, file: [2017 White STATE 10 NCAA, 2017 White STATE 10] }  # 2019 ncaa white state uniforms holmes
       13: { elements: [2019 Cream Harlem], number: "2", player: Andra Espinoza-Hunter }  # 2019 harlem cream uniforms espinoza-hunter
       14: { elements: [2019 Cream Harlem], number: "2", player: Andra Espinoza-Hunter, file: [2019 Cream Harlem 2 NCAA, 2019 Cream Harlem 2] }  # 2019 ncaa harlem cream uniforms espinoza-hunter
-      15: { elements: [2018 Pink], number: "23", player: "Bre’Amber Scott" }  # 2019 pink uniforms scott
+      15: { elements: [2018 Pink], number: "23", player: Bre'Amber Scott }  # 2019 pink uniforms scott
       16: { elements: [2017 White], number: "35", player: Victoria Vivians, file: 2017 White 35 }  # 2017 white uniforms vivians
       17: { elements: [2017 White], number: "35", player: Victoria Vivians, file: [2017 White 35 NCAA, 2017 White 35] }  # 2018 ncaa white uniforms vivians
       18: { elements: [2017 White], number: "35", player: Victoria Vivians, file: [2017 White 35 Final Four, 2017 White 35] }  # 2018 final four white uniforms vivians
@@ -146,11 +146,11 @@ programs:
       104: { elements: [2025 Black], number: "15", player: Madina Okot, file: [2025 Black 15 NCAA, 2025 Black 15] }  # 2025 ncaa black uniforms okot
       105: { elements: [2025 White], number: "40", player: Madison Francis }  # 2026 white uniforms francis
       106: { elements: [2025 Maroon], number: "2", player: Destiney McPhaul }  # 2026 maroon uniforms mcphaul
-      107: { elements: [2025 Black], number: "25" }  # 2026 black uniforms nwaedozi
+      107: { elements: [2025 Black], number: "25", player: Favour Nwaedozi }  # 2026 black uniforms nwaedozi
       108: { elements: [2025 White Pink], number: "33", player: Kharyssa Richardson }  # 2026 white pink uniforms richardson
-      109: { elements: [2025 White] }  # 2027 white uniforms
-      110: { elements: [2025 Maroon] }  # 2027 maroon uniforms
-      111: { elements: [2027 Black] }  # 2027 black uniforms
+      109: { elements: [2025 White], number: "27" }  # 2027 white uniforms
+      110: { elements: [2025 Maroon], number: "27" }  # 2027 maroon uniforms
+      111: { elements: [2027 Black], number: "27" }  # 2027 black uniforms
     shorts:
       1: [2020 White]  # 2020 white uniforms danberry
       2: [2020 Maroon]  # 2020 maroon uniforms jackson
