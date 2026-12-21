@@ -116,6 +116,8 @@ def entry(value) -> dict | None:
     was out (a throwback, or a piece kept on); `file` is the file (its
     name, without .png) each of the row's games shows in every view drawn
     with it (`appearance_files`): one bowl's drawing where an element has two;
+    or a list of files, each for the views it is drawn in, one per view (a
+    patched front with a lettered back);
     `by_game` maps a game's date to the listed element it takes, where the
     newest listed by its season isn't it: any older piece can come back in
     any later game (with `held`). A jersey row may give the `number` (text)
@@ -137,7 +139,11 @@ def entry(value) -> dict | None:
     by_game = value.get("by_game") or {}
     if not isinstance(names, list) or not names or not all(isinstance(n, str) for n in names):
         return None
-    if not isinstance(held, bool) or not (file is None or isinstance(file, str) and file):
+    if isinstance(file, str):
+        file = [file]
+    if not isinstance(held, bool) or not (
+        file is None or isinstance(file, list) and file and all(isinstance(f, str) and f for f in file)
+    ):
         return None
     if not isinstance(by_game, dict) or not all(
         not isinstance(d, (int, float, bool)) and n in names for d, n in by_game.items()
@@ -317,9 +323,10 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 if name not in known[slot]
             ]
             problems += [
-                f"{schema} {slot} {i}: no element it lists has a file {m['file']!r}."
+                f"{schema} {slot} {i}: no element it lists has a file {stem!r}."
                 for i, m in sorted(mapping.items())
-                if m["file"] and not any(named(by_element, (team, sport, slot, n), m["file"]) for n in m["elements"])
+                for stem in m["file"] or []
+                if not any(named(by_element, (team, sport, slot, n), stem) for n in m["elements"])
             ]
         problems += [
             f"{schema} patch {rule['token']!r} is not a {sport} patch in the vocabulary."
@@ -374,9 +381,16 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                         f"but {', '.join(map(repr, later))} was out by then."
                     )
                 chosen[slot] = name
-                files = named(by_element, (team, sport, slot, name), m["file"]) if m["file"] else []
-                if m["file"] and not files:
-                    problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {m['file']!r}.")
+                files = []
+                for stem in m["file"] or []:
+                    found = named(by_element, (team, sport, slot, name), stem)
+                    if not found:
+                        problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {stem!r}.")
+                    files += found
+                if len({f["viewpoint"] for f in files}) < len(files):
+                    problems.append(
+                        f"{schema} {slot} {legacy_id}: its files give {name!r} two drawings in one view; give one per view."
+                    )
                 shown += [(slot, f["viewpoint"], f["path"]) for f in files]
                 used.add((slot, legacy_id, name))
                 worn.setdefault((slot, legacy_id), []).append((year, name))

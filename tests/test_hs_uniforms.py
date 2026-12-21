@@ -669,6 +669,8 @@ def test_load_stops_on_missing_tokens_and_files(extra, database, capsys):
 MBK = "Men's Basketball/Mississippi State"
 MBK_INVENTORY = [
     f"{MBK}/Jerseys Front/2017 White/2017 White 11.png",
+    f"{MBK}/Jerseys Front/2017 White/2017 White 11 NCAA.png",
+    f"{MBK}/Jerseys Back/2017 White/2017 White 11 B.png",
     f"{MBK}/Jerseys Front/2018 Gray/2018 Gray 0.png",
     f"{MBK}/Jerseys Front/2018 Gray/2018 Gray 5.png",
     f"{MBK}/Jerseys Front/2020 White/2020 White 1.png",
@@ -695,7 +697,12 @@ MBK_MAPPING = {
                 1: {"elements": ["2020 White"], "number": "1", "player": "Reggie Perry"},
                 2: {"elements": ["2018 Gray"], "number": "0", "player": "Nick Weatherspoon"},
                 3: {"elements": ["2018 Gray"], "number": "5"},
-                4: {"elements": ["2017 White"], "number": "11", "player": "Quinndary Weatherspoon"},
+                4: {
+                    "elements": ["2017 White"],
+                    "number": "11",
+                    "player": "Quinndary Weatherspoon",
+                    "file": ["2017 White 11 NCAA", "2017 White 11 B"],
+                },
             },
             "shorts": {1: ["2020 White"], 2: ["2018 Gray"], 3: ["2018 Gray"], 4: ["2019 White"]},
         }
@@ -769,6 +776,30 @@ def test_a_one_table_layout_with_academic_seasons_and_row_numbers(mbk, capsys):
     out = capsys.readouterr().out
     assert "Mississippi State: 6 games, 3 combinations, from 6 legacy combinations." in out
     assert "  2 legacy row(s) no game wears: uniform 5, uniform 6" in out
+
+
+def test_a_file_for_each_view(mbk):
+    """A row's files each show in the view they are drawn in; two in one view, or one not drawn, is refused."""
+    (p,) = build_mbk(mbk)["programs"]
+    (game,) = [g for g in p["games"] if g["date"] == "2018-11-06"]
+    assert [(slot, view, Path(path).stem) for slot, view, path in game["files"]] == [
+        ("jersey", "back", "2017 White 11 B"), ("jersey", "front", "2017 White 11 NCAA"),
+    ]  # fmt: skip
+    jersey = {**MBK_MAPPING["programs"][0]["jersey"]}
+    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11", "2017 White 11 NCAA", "Nope"]}
+    mbk_mapping(mbk, program={"jersey": jersey})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_mbk(mbk)
+    assert e.value.lines == [
+        "mbktabledata jersey 4: no element it lists has a file 'Nope'.",
+    ]
+    jersey[4] = {"elements": ["2017 White"], "file": ["2017 White 11", "2017 White 11 NCAA"]}
+    mbk_mapping(mbk, program={"jersey": jersey})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_mbk(mbk)
+    assert e.value.lines == [
+        "mbktabledata jersey 4: its files give '2017 White' two drawings in one view; give one per view."
+    ]
 
 
 def test_one_table_problems(mbk):
