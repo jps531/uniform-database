@@ -43,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 import cfb_games  # noqa: E402
 import cfbd  # noqa: E402
 import common  # noqa: E402
+import hs_games  # noqa: E402
 import wikipedia  # noqa: E402
 from cfb_games import name, ours, pair_wikipedia, same_name, season_page, titles  # noqa: E402
 from hs_games import Problems, name_index, resolve, result  # noqa: E402
@@ -92,8 +93,9 @@ def compare(root: Path, dump: Path, cache: Path) -> dict:
                 continue
             out["seasons"] += 1
             coach = wikipedia.head_coach(text)
-            if coach != season["coach"]:
-                out["coaches"].append({"team": team, "year": year, "ours": season["coach"], "wikipedia": coach})
+            first = next((c["name"] for c in hs_games.coach_list(season["coach"])), None)
+            if coach != first:  # Wikipedia names one head coach: the season's first
+                out["coaches"].append({"team": team, "year": year, "ours": first, "wikipedia": coach})
             games = [{**g, "us": ours(g, team)} for g in built["games"] if (team, year) in g["seasons"]]
             wiki = wikipedia.schedule(text, year)
             for w in wiki:

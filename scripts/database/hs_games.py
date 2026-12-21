@@ -400,6 +400,28 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
     }
 
 
+def coach_list(value) -> list:
+    """A season's coaches, in order, as [{name, note, from}]: a name alone, or a list of names or {name, note, from} entries.
+
+    `from` is the date of the first game a later coach coached; the first
+    coach has none. None (no coach known) is an empty list.
+    """
+    if value is None:
+        return []
+    out = []
+    for c in value if isinstance(value, list) else [value]:
+        c = c if isinstance(c, dict) else {"name": c}
+        out.append({"name": c["name"], "note": c.get("note"), "from": str(c["from"]) if c.get("from") else None})
+    return out
+
+
+def coach_for(staff: list | None, day) -> int | None:
+    """The ordinal of the coach in charge on `day`: the last whose `from` is on or before it; None for a season's only coach."""
+    if not staff:
+        return None
+    return max(i for i, c in enumerate(staff, 1) if c["from"] is None or c["from"] <= str(day))
+
+
 def won(view: dict) -> bool | None:
     """True for a win, False for a loss, None for a tie."""
     us, them = view["score"]
@@ -533,7 +555,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             """The program id of `team` in this sport."""
             return programs.id(team, sport)
 
-        season_ids = {}
+        season_ids, season_staff = {}, {}
         for s in result["seasons"]:
             pid = program(s["team"])
             sid = one(
@@ -544,17 +566,22 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 (pid, s["year"], str(s["year"])),
             )
             season_ids[(s["team"], s["year"])] = sid
-            if s["coach"]:
+            staff = coach_list(s["coach"])
+            cur.execute("UPDATE appearances SET coach_ordinal = NULL WHERE season_id = %s", (sid,))
+            cur.execute("DELETE FROM season_coaches WHERE season_id = %s AND ordinal > %s", (sid, len(staff)))
+            for ordinal, c in enumerate(staff, 1):
                 cur.execute(
                     "INSERT INTO coaches (name, slug) VALUES (%s, %s) ON CONFLICT (slug) DO NOTHING",
-                    (s["coach"], slug(s["coach"])),
+                    (c["name"], slug(c["name"])),
                 )
-                coach = one(cur, "SELECT id FROM coaches WHERE slug = %s", (slug(s["coach"]),))
+                coach = one(cur, "SELECT id FROM coaches WHERE slug = %s", (slug(c["name"]),))
                 cur.execute(
-                    "INSERT INTO season_coaches (season_id, ordinal, coach_id) VALUES (%s, 1, %s) "
-                    "ON CONFLICT (season_id, ordinal) DO UPDATE SET coach_id = EXCLUDED.coach_id",
-                    (sid, coach),
+                    "INSERT INTO season_coaches (season_id, ordinal, coach_id, note) VALUES (%s, %s, %s, %s) "
+                    "ON CONFLICT (season_id, ordinal) DO UPDATE SET coach_id = EXCLUDED.coach_id, note = EXCLUDED.note",
+                    (sid, ordinal, coach, c["note"]),
                 )
+            if len(staff) > 1:
+                season_staff[sid] = staff
         venues = {}
         for g in result["games"]:
             for team in (g["home"], g["away"]):
@@ -609,11 +636,13 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             for side, team, score in (("home", g["home"], g["home_score"]), ("away", g["away"], g["away_score"])):
                 season = next((season_ids[s] for s in g["seasons"] if s[0] == team), None)
                 cur.execute(
-                    "INSERT INTO appearances (game_id, team_id, side, score, season_id, official_result) "
-                    "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (game_id, team_id) DO UPDATE SET score = EXCLUDED.score, "
-                    "season_id = EXCLUDED.season_id, official_result = EXCLUDED.official_result",
-                    (gid, team_ids[team], side, score, season, g["official"].get(team)),
-                )
+                    "INSERT INTO appearances (game_id, team_id, side, score, season_id, official_result, coach_ordinal) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (game_id, team_id) DO UPDATE SET score = EXCLUDED.score, "
+                    "season_id = EXCLUDED.season_id, official_result = EXCLUDED.official_result, "
+                    "coach_ordinal = EXCLUDED.coach_ordinal",
+                    (gid, team_ids[team], side, score, season, g["official"].get(team),
+                     coach_for(season_staff.get(season), g["date"])),
+                )  # fmt: skip
             for schema, legacy_id, name in g["legacy"]:
                 cur.execute(
                     'INSERT INTO legacy_rows (schema, "table", legacy_id, name, game_id) VALUES (%s, %s, %s, %s, %s) '

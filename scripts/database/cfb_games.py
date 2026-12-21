@@ -42,7 +42,10 @@ names: the venue of that name (dashes aside), or the one
 `wikipedia_venues` maps it to; one it can't place stops the import.
 cfb_wikipedia.py fetches the pages and compares the rest. COACHES. A
 season's head coach is the legacy database's, spelled as `coach_names`
-corrects it, or the config's `coaches` where it has one.
+corrects it, or the config's `coaches` where it has one. A season with a
+coaching change lists its coaches in order, each later one with `from`, the
+date of the first game they coached (a game of the season), and a `note`
+(Interim); each game then names its coach.
 
 CONFERENCE GAMES. A game counts in the conference record only if CFBD
 calls it a conference game, both teams were in the same conference that
@@ -94,7 +97,7 @@ def load_config(root: Path) -> dict:
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or cfbd."])
     for key in ("decisions", "games"):
         cfg[key] = cfg.get(key) or []
-    for key in ("events", "venues", "coaches", "coach_names", "wikipedia_venues"):
+    for key in ("events", "venues", "coaches", "coach_names", "wikipedia_venues", "cfbd_venues"):
         cfg[key] = cfg.get(key) or {}
     for name, details in cfg["venues"].items():
         if not set(details or {}) <= hs_games.VENUE_KEYS:
@@ -275,6 +278,24 @@ def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, droppe
     }
 
 
+def defer(views: dict) -> None:
+    """Where two tracked programs' views share a game, one that only CFBD gives takes the facts of one the legacy database settled.
+
+    Southern Miss has no legacy rows before 2003, so its view of a game
+    with Mississippi State then is CFBD's alone; Mississippi State's has
+    its legacy decisions (a neutral site at Jackson). The settled view goes
+    first and the other mirrors it, so the two agree.
+    """
+    opposite = {"home": "away", "away": "home", "neutral": "neutral"}
+    for group in views.values():
+        group.sort(key=lambda v: not v["legacy"])
+        first = group[0]
+        for v in group[1:]:
+            if first["legacy"] and not v["legacy"]:
+                v.update(date=first["date"], side=opposite[first["side"]], neutral=first["neutral"],
+                         score=first["score"][::-1], forfeit=first["forfeit"])  # fmt: skip
+
+
 def build(root: Path, dump: Path, cache: Path) -> dict:
     """Everything the load writes, as hs_games.build returns it; raises Problems if anything is unsettled."""
     cfg = load_config(root)
@@ -285,6 +306,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
     if cfbd.venues_path(cache).is_file():
         zones = cfbd.zones(cfbd.read(cfbd.venues_path(cache)))
         places = cfbd.venue_table(cfbd.read(cfbd.venues_path(cache)))
+        places = {k: (cfg["cfbd_venues"].get(n, n), d) for k, (n, d) in places.items()}
     else:
         problems.append("No CFBD venues: run `cfb_games.py fetch` first.")
     coaches = {(t, y): c for t, years in cfg["coaches"].items() for y, c in (years or {}).items()}
@@ -312,6 +334,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                 views.setdefault((v["date"], frozenset((team, v["opponent"]))), []).append(v)
             coach = coaches.pop((team, year), None) or cfg["coach_names"].get(s["head_coach"], s["head_coach"])
             out_seasons.append({"team": team, "year": year, "coach": coach, "legacy": s})
+    defer(views)
     games = merge(views, problems)
     known = {name: details for name, details in places.values()}
     apply_extras(games, cfg["games"], {**known, **cfg["venues"]}, index, problems)
@@ -344,6 +367,13 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                 problems.append(f"Venue {name}: home team is not in configs/teams.yaml.")
         venues[name] = details
     problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
+    for s in out_seasons:
+        played = {str(g["date"]) for g in games.values() if (s["team"], s["year"]) in g["seasons"]}
+        for c in hs_games.coach_list(s["coach"]):
+            if c["from"] and c["from"] not in played:
+                problems.append(
+                    f"Coach {c['name']} for {s['team']} {s['year']}: `from` {c['from']} is no game of the season."
+                )
     problems += decisions.unused()
     if problems:
         raise Problems(problems)
