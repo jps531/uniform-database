@@ -176,8 +176,8 @@ sources write to them:
   games and can't be stored (a check enforces it). An incomplete one stores
   its record, entered by hand.
 - **Which seasons get full schedules.** Every season with at least one
-  uniform recorded, and for Mississippi State football every season from
-  1936 on. Where only some games have uniform data and the rest are not
+  uniform recorded, for Mississippi State football every season from
+  1936 on, and for Southern Miss football every season from 1987 on. Where only some games have uniform data and the rest are not
   wanted (Mississippi State baseball before 2011, which records only the
   postseason), the season keeps just those games and stores its record.
 - **The old database's season records** are checked, not trusted: the
@@ -388,6 +388,35 @@ the college import takes the college team's alias over the high school's
 own name. Nine Mississippi State and Southern Miss games were first written
 against the high school Louisville; the load now moves each such
 appearance to the Louisville Cardinals before it writes the games.
+
+Southern Miss takes every season from 1987 on (`from: 1987`), uniforms or
+not; the old database has its games only from 2003. Its seven bowls before
+2003 are named as its record book has them. A game between the two
+programs before 2003 has a settled view on Mississippi State's side only (a
+neutral site in Jackson, from the old database), so Southern Miss's view,
+which only CFBD gives, takes that one's facts (`defer`).
+
+**Against the record books.** Every Mississippi State game from 1936 and
+Southern Miss game from 1987 was compared with the school's own record
+book: Mississippi State's 2026 media guide program history
+(static.hailstate.com) and Southern Miss's 2026 record book
+(southernmiss.com), kept in the gitignored `cache/`. Each season's games
+add up to the record the book prints, and every forfeit and vacated result
+matches. The differences, with Wikipedia as a third source, were settled on
+review forms (December 2026):
+- **Neutral sites.** Mississippi State's book calls 78 games neutral that
+  CFBD gives as home or road: mostly Jackson, Birmingham, Memphis and
+  Little Rock. Each is now a neutral site with CFBD's side kept, so
+  Mississippi State stays the designated home or road team (`side:
+  neutral` in `games`). Two Southern Miss games likewise: Texas A&M 1987
+  in Jackson and Florida State 1989 in Jacksonville.
+- **Taken from the books:** 1940 Samford 40-7 (Wikipedia has CFBD's 41-7),
+  Southern Miss's 1993 Tulsa game on the road, and its 2001 Louisville
+  game on Oct. 16.
+- **Kept from CFBD** where a book differs: eighteen dates, scores and
+  sites. Wikipedia agrees with CFBD on each it has, except Southern Miss's
+  2016 Louisiana Tech game, played Friday, Nov. 25, which the book and
+  Wikipedia both put on Nov. 26.
 
 **Mississippi State against Wikipedia** (`cfb_wikipedia.py`). Every
 imported season, 1936 to 2026, is compared with its Wikipedia season page

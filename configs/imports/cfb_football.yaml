@@ -487,4 +487,12 @@ games:
   - { team: Southern Miss, date: 1999-12-31, opponent: Colorado State, event: Liberty Bowl }
   - { team: Southern Miss, date: 2000-12-20, opponent: TCU, event: GMAC Mobile Bowl }
   - { team: Southern Miss, date: 2002-12-27, opponent: Oklahoma State, event: Houston Bowl }
+  # Southern Miss 1987-2002, settled against its record book and Wikipedia
+  # (the record book review): two neutral sites keeping Southern Miss as the
+  # designated home team, a road game CFBD has at home, and a date CFBD
+  # has a day early.
+  - { team: Southern Miss, date: 1987-09-26, opponent: "Texas A&M", side: neutral }
+  - { team: Southern Miss, date: 1989-09-02, opponent: Florida State, side: neutral }
+  - { team: Southern Miss, date: 1993-11-20, opponent: Tulsa, side: away }
+  - { team: Southern Miss, date: 2001-10-15, opponent: Louisville Cardinals, moved_to: 2001-10-16 }
 
