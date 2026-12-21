@@ -1,0 +1,97 @@
+# Every source the database is drawn from or checked against, for the
+# site's citations. Read by the front end; nothing in the pipeline loads it.
+#
+# A key that is also a value of games.source (db/schema.ts) is that source:
+# a game's `source` names the entry to cite for it. The other entries are
+# the references each import was checked against, cited where the site
+# says so (a season page, an about page).
+#
+#   name        as the site shows it
+#   publisher   who publishes it
+#   url         its home, or the document itself
+#   used_for    what it gave or checked, in a sentence
+#   retrieved   when it was read, for a document that changes
+#   games       true for a games.source value
+
+sources:
+  legacy:
+    name: Hail State Unis Database
+    publisher: Hail State Unis
+    url: https://hailstateunisdatabase.com
+    used_for: >-
+      The original game-by-game uniform records: what Mississippi State,
+      Southern Miss, Raleigh and Taylorsville wore in each game, and the
+      games themselves where no other source had them.
+    games: true
+  ahsfhs:
+    name: AHSFHS
+    publisher: ahsfhs.org
+    url: https://www.ahsfhs.org
+    used_for: Raleigh's and Taylorsville's full football schedules.
+    games: true
+  cfbd:
+    name: CollegeFootballData
+    publisher: CollegeFootballData.com
+    url: https://collegefootballdata.com
+    used_for: >-
+      Mississippi State's (from 1936) and Southern Miss's (from 1987)
+      football schedules, scores, sites and venues.
+    games: true
+  cbbd:
+    name: CollegeBasketballData
+    publisher: CollegeBasketballData.com
+    url: https://collegebasketballdata.com
+    used_for: Mississippi State men's basketball schedules and scores from 2010-11 on.
+    games: true
+  engine:
+    name: Mississippi High School Football
+    publisher: mshsfootball.com
+    url: https://mshsfootball.com
+    used_for: Mississippi high school schedules from 2025 on, and stadium locations.
+    games: true
+  csv:
+    name: Hand entry
+    publisher: Hail State Unis
+    used_for: Games entered by hand, with no other source.
+    games: true
+  override:
+    name: Approved correction
+    publisher: Hail State Unis
+    used_for: A game changed by an approved correction after it was imported.
+    games: true
+
+  wikipedia:
+    name: Wikipedia season pages
+    publisher: Wikipedia
+    url: https://en.wikipedia.org
+    used_for: >-
+      Every Mississippi State and Southern Miss football season checked
+      against its season page: dates, scores, sites, venues, head coaches
+      and rulings; venues where CollegeFootballData has none. Mississippi
+      State men's basketball seasons where a page exists.
+  msu-football-record-book:
+    name: Mississippi State Football 2026 Media Guide, Program History
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/fb/2026/fb_26mg_ProgramHistory.pdf
+    used_for: >-
+      Every Mississippi State football game from 1936 checked against its
+      year-by-year results: neutral sites, scores, forfeits and vacated
+      results, and the head coach of each season.
+    retrieved: 2026-12-20
+  msu-mens-basketball-record-book:
+    name: Mississippi State Men's Basketball 2026-27 Media Guide
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/mbk/202627/MBKMediaGuide2026-27FullPage.pdf
+    used_for: >-
+      Mississippi State men's basketball schedules before 2010-11 (its
+      year-by-year results, pages 328-358), the 2018-19 vacated wins, and
+      head coaches.
+    retrieved: 2026-12-20
+  usm-football-record-book:
+    name: 2026 Southern Miss Football Record Book
+    publisher: Southern Miss Athletics
+    url: https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/southernmiss.com/documents/2026/7/15/2026_Southern_Miss_Football_Record_Book.pdf
+    used_for: >-
+      Every Southern Miss football game from 1987 checked against its
+      all-time results: bowls, forfeits, scores, and head coaches.
+    retrieved: 2026-12-20
