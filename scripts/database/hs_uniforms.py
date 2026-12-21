@@ -70,20 +70,47 @@ import legacy_dump  # noqa: E402
 from pg import Problems, connect, database_url, one  # noqa: E402
 
 CONFIG = Path("configs/imports/hs_uniforms.yaml")
-# slot: (legacy table and id column, name column, image column)
+# Football's legacy layout, the default: slot: (id column, name column, image column) of the slot's own table,
+# and a combination table naming one row of each, which each game names.
 LEGACY = {
     "helmet": ("helmetID", "hName", "hImage"),
     "jersey": ("jerseyID", "jName", "jImage"),
     "pants": ("pantsID", "pName", "pImage"),
 }
+COMBINATION = ("combination", "comboID", "cName", "cImage")
 KIND = ("colorway", "finish", "design", "sequence")
 
 
 # ------------------------------------------------------------------ config
 
 
+def layout(cfg: dict) -> dict:
+    """The legacy database's layout: {"slots": {slot: (table, id, name, image columns)}, "combination", "game"}.
+
+    By default football's: a table per slot (`helmet`, `jersey`, `pants`)
+    and a `combination` table naming one row of each, which each game names
+    by `comboID`. A config's `legacy` (slots, table, id, name, image) says a
+    sport's dump is one table instead, each of whose rows is a whole uniform
+    that each game names by its id: men's basketball's `uniform`. Each slot
+    then maps that table's rows, and `combination` is None.
+    """
+    spec = cfg.get("legacy")
+    if spec is None:
+        return {"slots": {s: (s, *cols) for s, cols in LEGACY.items()}, "combination": COMBINATION, "game": "comboID"}
+    keys = {"slots", "table", "id", "name", "image"}
+    if not isinstance(spec, dict) or set(spec) != keys or not spec["slots"] or "jersey" not in spec["slots"]:
+        raise Problems(["`legacy`: give slots (a jersey among them), and the table, id, name and image columns."])
+    cols = (spec["table"], spec["id"], spec["name"], spec["image"])
+    return {"slots": {s: cols for s in spec["slots"]}, "combination": None, "game": spec["id"]}
+
+
+def season(yr, academic: bool) -> int:
+    """A legacy season as the year it began: football's year as is; an academic `19-2020` as 2019."""
+    return int(str(yr).split("-")[1]) - 1 if academic else yr
+
+
 def entry(value) -> dict | None:
-    """One row's mapping as {"elements", "held", "file", "by_game"}: from a list of names, or a dict with those keys; None if malformed.
+    """One row's mapping as {"elements", "held", "file", "by_game", "number", "player"}: from a list of names, or a dict with those keys; None if malformed.
 
     `held` lets a game wear the row's element after a newer one of its kind
     was out (a throwback, or a piece kept on); `file` is the file (its
@@ -91,12 +118,20 @@ def entry(value) -> dict | None:
     with it (`appearance_files`): one bowl's drawing where an element has two;
     `by_game` maps a game's date to the listed element it takes, where the
     newest listed by its season isn't it: any older piece can come back in
-    any later game (with `held`). Numbers are the program's `numbers` rules,
-    not a row's.
+    any later game (with `held`). A jersey row may give the `number` (text)
+    and `player` its games show, where one row is one player's uniform (men's
+    basketball); `row_rules` turns them into number rules.
     """
     if isinstance(value, list):
         value = {"elements": value}
-    if not isinstance(value, dict) or not set(value) <= {"elements", "held", "file", "by_game"}:
+    if not isinstance(value, dict) or not set(value) <= {"elements", "held", "file", "by_game", "number", "player"}:
+        return None
+    number, player = value.get("number"), value.get("player")
+    if not (number is None or isinstance(number, str) and number) or not (
+        player is None or isinstance(player, str) and player
+    ):
+        return None
+    if player is not None and number is None:
         return None
     names, held, file = value.get("elements"), value.get("held", False), value.get("file")
     by_game = value.get("by_game") or {}
@@ -108,13 +143,14 @@ def entry(value) -> dict | None:
         not isinstance(d, (int, float, bool)) and n in names for d, n in by_game.items()
     ):
         return None
-    return {"elements": names, "held": held, "file": file, "by_game": {str(d): n for d, n in by_game.items()}}
+    return {"elements": names, "held": held, "file": file, "by_game": {str(d): n for d, n in by_game.items()},
+            "number": number, "player": player}  # fmt: skip
 
 
 SCOPES = ("game", "combination", "jersey", "season", "program")
 
 
-def number_rule(value) -> dict | None:
+def number_rule(value, slots: int = len(LEGACY)) -> dict | None:
     """One `numbers` rule, normalized; None if malformed.
 
     {number, player?, seasons?, jersey? | combination? | game?}: `number` is
@@ -122,7 +158,8 @@ def number_rule(value) -> dict | None:
     null for open; `jersey` a jersey element's name; `combination` its
     [helmet, jersey, pants] element names; `game` the date of one game, with
     no seasons. Its scope is the narrowest it names: game, combination,
-    jersey, season (seasons alone) or program (nothing).
+    jersey, season (seasons alone) or program (nothing). A combination names
+    one element per slot (`slots` of them), in the config's slot order.
     """
     keys = {"number", "player", "seasons", "jersey", "combination", "game"}
     if not isinstance(value, dict) or not set(value) <= keys:
@@ -144,7 +181,7 @@ def number_rule(value) -> dict | None:
         return None
     combination = value.get("combination")
     if combination is not None and not (
-        isinstance(combination, list) and len(combination) == 3 and all(isinstance(n, str) for n in combination)
+        isinstance(combination, list) and len(combination) == slots and all(isinstance(n, str) for n in combination)
     ):
         return None
     if "jersey" in value and not isinstance(value["jersey"], str):
@@ -158,24 +195,37 @@ def number_rule(value) -> dict | None:
 
 
 def load_config(root: Path, path: Path = CONFIG) -> dict:
-    """The mapping config at `path`, each slot's map normalized by `entry` and each program's patches checked."""
+    """The mapping config at `path`, each slot's map normalized by `entry` and each program's patches checked.
+
+    `seasons: academic` says a season spans two years (`19-2020`): it is
+    the year it began, as the database keys it, and an element's first year
+    is the year a season ends (`2020 White` is first worn in 2019-20).
+    """
     cfg = common.load_yaml(root / path)
+    cfg["layout"] = lay = layout(cfg)
+    slots = list(lay["slots"])
+    if cfg.get("seasons") not in (None, "academic"):
+        raise Problems(["`seasons`: leave it out, or give `academic`."])
     for program in cfg["programs"]:
-        for slot in LEGACY:
+        for slot in slots:
             mapping = {}
             for legacy_id, value in (program.get(slot) or {}).items():
                 mapping[legacy_id] = entry(value)
                 if not isinstance(legacy_id, int) or mapping[legacy_id] is None:
                     raise Problems(
                         [f"{program['schema']} {slot} {legacy_id!r}: map a legacy id to a list of element names, "
-                         "or to {elements, held, file, by_game}."]
+                         "or to {elements, held, file, by_game, number, player}."]
                     )  # fmt: skip
             program[slot] = mapping
-        rules = [number_rule(r) for r in program.get("numbers") or []]
+        if numbered := sorted(i for slot in slots if slot != "jersey" for i, m in program[slot].items() if m["number"]):
+            raise Problems(
+                [f"{program['schema']}: only a jersey row gives a number ({', '.join(map(str, numbered))})."]
+            )
+        rules = [number_rule(r, len(slots)) for r in program.get("numbers") or []]
         if bad := [r for r, n in zip(program.get("numbers") or [], rules, strict=True) if n is None]:
             raise Problems(
                 [f"{program['schema']} number rule {r}: give a quoted number, and optionally a player, seasons "
-                 "(a season or [first, last]), and one of jersey, combination [helmet, jersey, pants] or game (a date, "
+                 f"(a season or [first, last]), and one of jersey, combination [{', '.join(slots)}] or game (a date, "
                  "with no seasons)." for r in bad]
             )  # fmt: skip
         program["numbers"] = rules
@@ -185,13 +235,13 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
             if (
                 not isinstance(rule.get("token"), str)
                 or not (isinstance(seasons, list) and len(seasons) == 2 and all(isinstance(y, int) for y in seasons))
-                or rule.get("slot", "jersey") not in LEGACY
+                or rule.get("slot", "jersey") not in slots
                 or not set(rule) <= {"token", "seasons", "slot", "drawn"}
             ):
                 raise Problems([f"{program['schema']} patch {rule}: give a token, seasons [first, last], "
                                 "and optionally a slot and drawn."])  # fmt: skip
-        if program.get("event_patches") not in (None, *LEGACY):
-            raise Problems([f"{program['schema']} event_patches: name a slot ({', '.join(LEGACY)})."])
+        if program.get("event_patches") not in (None, *slots):
+            raise Problems([f"{program['schema']} event_patches: name a slot ({', '.join(slots)})."])
         since = program.get("event_patches_from")
         if since is not None and (not isinstance(since, int) or isinstance(since, bool)):
             raise Problems([f"{program['schema']} event_patches_from: give a season (a year)."])
@@ -231,7 +281,8 @@ def spans(worn: list) -> list:
 def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dict:
     """Everything the load writes: {"programs": […]}; raises Problems if any row, element, file, patch or game doesn't map."""
     cfg = load_config(root, config)
-    sport = cfg["sport"]
+    sport, lay = cfg["sport"], cfg["layout"]
+    slots, academic = list(lay["slots"]), cfg.get("seasons") == "academic"
     inv = elements.build(root, inventory)
     found = inv["elements"]
     patches = {row[1] for row in inv["tokens"].get(sport, []) if row[4] == "patch"}
@@ -248,13 +299,16 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
         legacy = legacy_dump.read_schema(dump, schema)
         known = {
             slot: {name: e for (t, s, sl, name), e in found.items() if (t, s, sl) == (team, sport, slot)}
-            for slot in LEGACY
+            for slot in slots
         }
-        rows = {slot: {r[LEGACY[slot][0]]: r for r in legacy[slot]} for slot in LEGACY}
-        empty = {slot: {i for i, r in rows[slot].items() if r[LEGACY[slot][1]] is None} for slot in LEGACY}
+        rows = {slot: {r[lay["slots"][slot][1]]: r for r in legacy[lay["slots"][slot][0]]} for slot in slots}
+        empty = {slot: {i for i, r in rows[slot].items() if r[lay["slots"][slot][2]] is None} for slot in slots}
+        if lay["combination"] is None:  # a row no game names is a combination never worn: it needn't be mapped
+            named_rows = {g[lay["game"]] for g in legacy["game"]}
+            empty = {slot: empty[slot] | (set(rows[slot]) - named_rows) for slot in slots}
         before = len(problems)
-        for slot, mapping in ((s, program[s]) for s in LEGACY):
-            problems += [f"{schema} {slot} {i} ({rows[slot][i][LEGACY[slot][1]]!r}) is not mapped." for i in sorted(set(rows[slot]) - set(mapping) - empty[slot])]  # fmt: skip
+        for slot, mapping in ((s, program[s]) for s in slots):
+            problems += [f"{schema} {slot} {i} ({rows[slot][i][lay['slots'][slot][2]]!r}) is not mapped." for i in sorted(set(rows[slot]) - set(mapping) - empty[slot])]  # fmt: skip
             problems += [f"{schema} {slot} {i} is mapped, but the legacy database has no such row." for i in sorted(set(mapping) - set(rows[slot]))]  # fmt: skip
             problems += [
                 f"{schema} {slot} {i}: {name!r} is not a {team} {slot} element in the inventory."
@@ -279,21 +333,33 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
         ]
         if len(problems) > before:
             continue
-        combos = {c["comboID"]: c for c in legacy["combination"]}
+        combos = {c[COMBINATION[1]]: c for c in legacy[COMBINATION[0]]} if lay["combination"] else {}
         games, worn, used, applied = [], {}, set(), set()
         for g in sorted(legacy["game"], key=lambda g: (g["gameday"], g["gameID"])):
-            combo = combos.get(g["comboID"])
-            if combo is None:
-                problems.append(f"{schema} game {g['gameID']}: combination {g['comboID']} is not in the dump.")
-                continue
+            year = season(g["yr"], academic)
+            pieces = year + 1 if academic else year  # an element's first year is the year a season ends
+            if lay["combination"]:
+                combo = combos.get(g[lay["game"]])
+                if combo is None:
+                    problems.append(f"{schema} game {g['gameID']}: combination {g[lay['game']]} is not in the dump.")
+                    continue
+                ids, row = {slot: combo[lay["slots"][slot][1]] for slot in slots}, combo[COMBINATION[1]]
+            else:
+                row = g[lay["game"]]
+                if row not in rows["jersey"]:
+                    problems.append(
+                        f"{schema} game {g['gameID']}: {lay['slots']['jersey'][0]} {row} is not in the dump."
+                    )
+                    continue
+                ids = dict.fromkeys(slots, row)
             chosen, shown = {}, []
-            for slot, (column, name_column, _) in LEGACY.items():
-                legacy_id = combo[column]
+            for slot, legacy_id in ids.items():
+                name_column = lay["slots"][slot][2]
                 if legacy_id not in program[slot]:
-                    problems.append(f"{schema} combination {combo['comboID']}: {slot} {legacy_id} is not mapped.")
+                    problems.append(f"{schema} combination {row}: {slot} {legacy_id} is not mapped.")
                     continue
                 m = program[slot][legacy_id]
-                name = m["by_game"].get(str(g["gameday"])) or pick(m["elements"], known[slot], g["yr"])
+                name = m["by_game"].get(str(g["gameday"])) or pick(m["elements"], known[slot], pieces)
                 if str(g["gameday"]) in m["by_game"]:
                     used.add((slot, legacy_id, "by_game", str(g["gameday"])))
                 if name is None:
@@ -302,7 +368,7 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                         f"({rows[slot][legacy_id][name_column]!r}) was out by then."
                     )
                     continue
-                if not m["held"] and (later := newer(name, known[slot], g["yr"])):
+                if not m["held"] and (later := newer(name, known[slot], pieces)):
                     problems.append(
                         f"{schema} game {g['gameID']} ({g['yr']}): {slot} {legacy_id} takes {name!r}, "
                         f"but {', '.join(map(repr, later))} was out by then."
@@ -313,35 +379,39 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                     problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {m['file']!r}.")
                 shown += [(slot, f["viewpoint"], f["path"]) for f in files]
                 used.add((slot, legacy_id, name))
-                worn.setdefault((slot, legacy_id), []).append((g["yr"], name))
-            if len(chosen) == len(LEGACY):
-                key = tuple(chosen[s] for s in LEGACY)
-                by_rule = number_for(program["numbers"], key, g["yr"], str(g["gameday"]))
-                worn.setdefault(("combination", combo["comboID"]), []).append((g["yr"], key))
+                worn.setdefault((slot, legacy_id), []).append((year, name))
+            if len(chosen) == len(slots):
+                key = tuple(chosen[s] for s in slots)
+                worn.setdefault(("combination", row), []).append((year, key))
                 worn_patches = []
                 for n, rule in enumerate(program["patches"]):
                     slot = rule.get("slot", "jersey")
                     first, last = rule["seasons"]
                     on = (team, sport, slot, chosen[slot])
-                    if first <= g["yr"] <= last and (not rule.get("drawn") or rule["token"] in drawn.get(on, ())):
+                    if first <= year <= last and (not rule.get("drawn") or rule["token"] in drawn.get(on, ())):
                         worn_patches.append((slot, rule["token"]))
                         applied.add(n)
                 games.append(
-                    {"id": g["gameID"], "year": g["yr"], "date": str(g["gameday"]), "elements": key,
-                     "rule": by_rule, "number": program["numbers"][by_rule]["number"] if by_rule is not None else None,
-                     "player": program["numbers"][by_rule]["player"] if by_rule is not None else None,
-                     "patches": sorted(worn_patches), "files": sorted(shown)}
+                    {"id": g["gameID"], "year": year, "date": str(g["gameday"]), "elements": key,
+                     "row": program["jersey"][ids["jersey"]], "patches": sorted(worn_patches), "files": sorted(shown)}
                 )  # fmt: skip
+        jersey = slots.index("jersey")
+        program["numbers"] = program["numbers"] + row_rules(games, jersey)
+        for g in games:
+            g.pop("row")
+            by_rule = number_for(program["numbers"], g["elements"], g["year"], g["date"], jersey)
+            rule = program["numbers"][by_rule] if by_rule is not None else {}
+            g.update(rule=by_rule, number=rule.get("number"), player=rule.get("player"))
         problems += [
             f"{schema} {slot} {i}: by_game {day} is no game of this row."
-            for slot in LEGACY
+            for slot in slots
             for i, m in sorted(program[slot].items())
             for day in m["by_game"]
             if (slot, i, "by_game", day) not in used
         ]
         problems += [
             f"{schema} {slot} {i}: {name!r} is listed, but no game takes it."
-            for slot in LEGACY
+            for slot in slots
             for i, m in sorted(program[slot].items())
             for name in m["elements"]
             if (slot, i, name) not in used
@@ -352,18 +422,6 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
             if n not in applied
         ]
         problems += rule_problems(schema, program["numbers"], games)
-        legacy_rows = []
-        for slot, (column, name_column, image_column) in LEGACY.items():
-            for i, r in sorted(rows[slot].items()):
-                legacy_rows.append(
-                    {"table": slot, "id": i, "name": r[name_column], "image": r[image_column],
-                     "spans": spans(worn.get((slot, i), [])), "held": i in program[slot] and program[slot][i]["held"]}
-                )  # fmt: skip
-        for i, c in sorted(combos.items()):
-            legacy_rows.append(
-                {"table": "combination", "id": i, "name": c["cName"], "image": c["cImage"],
-                 "spans": spans(worn.get(("combination", i), [])), "held": False}
-            )  # fmt: skip
         programs.append(
             {
                 "team": team,
@@ -373,16 +431,84 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 "games": games,
                 "combinations": sorted({g["elements"] for g in games}),
                 "numbers": program["numbers"],
-                "unshown": unshown(games, by_element, team, sport),
-                "legacy_rows": legacy_rows,
+                "unshown": unshown(games, by_element, team, sport, slots),
+                "legacy_rows": legacy_rows(lay, rows, combos, program, worn),
             }
         )
     if problems:
         raise Problems(problems)
-    return {"sport": cfg["sport"], "reviewed_by": cfg.get("reviewed_by"), "programs": programs}
+    return {"sport": sport, "slots": slots, "reviewed_by": cfg.get("reviewed_by"), "programs": programs}
 
 
-def number_for(rules: list, elements: tuple, year: int, day: str) -> int | None:
+def legacy_rows(lay: dict, rows: dict, combos: dict, program: dict, worn: dict) -> list:
+    """Every legacy row the load records, as {table, id, name, image, spans, held, kind}.
+
+    Football's slot rows each become an element (`kind` the slot) and its
+    combination rows a combination; a one-table layout's rows (basketball's
+    `uniform`) are each a whole uniform, so a combination.
+    """
+    out = []
+    if lay["combination"] is None:
+        table, _, name_column, image_column = lay["slots"]["jersey"]
+        for i, r in sorted(rows["jersey"].items()):
+            out.append(
+                {"table": table, "id": i, "name": r[name_column], "image": r[image_column], "kind": "combination",
+                 "spans": spans(worn.get(("combination", i), [])), "held": i in program["jersey"] and program["jersey"][i]["held"]}
+            )  # fmt: skip
+        return out
+    for slot, (_, _, name_column, image_column) in lay["slots"].items():
+        for i, r in sorted(rows[slot].items()):
+            out.append(
+                {"table": slot, "id": i, "name": r[name_column], "image": r[image_column], "kind": slot,
+                 "spans": spans(worn.get((slot, i), [])), "held": i in program[slot] and program[slot][i]["held"]}
+            )  # fmt: skip
+    _, _, name_column, image_column = lay["combination"]
+    for i, c in sorted(combos.items()):
+        out.append(
+            {"table": "combination", "id": i, "name": c[name_column], "image": c[image_column], "kind": "combination",
+             "spans": spans(worn.get(("combination", i), [])), "held": False}
+        )  # fmt: skip
+    return out
+
+
+def row_rules(games: list, jersey: int) -> list:
+    """Number rules from the jersey rows that give a `number`: the fewest that give each of their games its number.
+
+    The games of one jersey element in one season that all show the same
+    number and player share one jersey rule, joined with the next season's
+    where that continues; where rows give one jersey in one season
+    different numbers (two players' gray uniforms), each of those games gets
+    a game rule.
+    """
+    groups = {}
+    for g in games:
+        if g["row"]["number"] is not None:
+            groups.setdefault((g["elements"][jersey], g["year"]), {}).setdefault(
+                (g["row"]["number"], g["row"]["player"]), []
+            ).append(g)
+    rules, runs = [], {}
+    for (element, year), by_number in sorted(groups.items()):
+        if len(by_number) > 1:
+            rules += [
+                {"number": n, "player": p, "first": None, "last": None, "scope": "game", "jersey": None,
+                 "combination": None, "game": g["date"]}
+                for (n, p), gs in sorted(by_number.items()) for g in gs
+            ]  # fmt: skip
+            continue
+        ((number, player),) = by_number
+        run = runs.get((element, number, player))
+        if run is not None and run["last"] == year - 1:
+            run["last"] = year
+            continue
+        runs[(element, number, player)] = run = {
+            "number": number, "player": player, "first": year, "last": year, "scope": "jersey", "jersey": element,
+            "combination": None, "game": None,
+        }  # fmt: skip
+        rules.append(run)
+    return rules
+
+
+def number_for(rules: list, elements: tuple, year: int, day: str, jersey: int = 1) -> int | None:
     """The index of the rule giving a game its number: the narrowest scope that covers it, the first listed of a scope."""
 
     def covers(r):
@@ -391,7 +517,9 @@ def number_for(rules: list, elements: tuple, year: int, day: str) -> int | None:
             return r["game"] == day
         if not ((r["first"] is None or r["first"] <= year) and (r["last"] is None or year <= r["last"])):
             return False
-        return {"combination": r["combination"] == elements, "jersey": r["jersey"] == elements[1]}.get(r["scope"], True)
+        return {"combination": r["combination"] == elements, "jersey": r["jersey"] == elements[jersey]}.get(
+            r["scope"], True
+        )
 
     found = [(SCOPES.index(r["scope"]), i) for i, r in enumerate(rules) if covers(r)]
     return min(found)[1] if found else None
@@ -421,7 +549,7 @@ def rule_problems(schema: str, rules: list, games: list) -> list:
     return out
 
 
-def unshown(games: list, by_element: dict, team: str, sport: str) -> list:
+def unshown(games: list, by_element: dict, team: str, sport: str, slots: tuple = tuple(LEGACY)) -> list:
     """[(slot, element, number, seasons)] where a game's number isn't drawn on a piece it wore and the piece has no unnumbered file.
 
     Such a piece has nothing to show in that view until the number is drawn
@@ -429,7 +557,7 @@ def unshown(games: list, by_element: dict, team: str, sport: str) -> list:
     """
     out = {}
     for g in games:
-        for slot, name in zip(LEGACY, g["elements"], strict=True):
+        for slot, name in zip(slots, g["elements"], strict=True):
             files = by_element.get((team, sport, slot, name), [])
             numbers = {f["number"] for f in files if f["number"]}
             if not numbers or g["number"] in numbers or any(f["number"] is None for f in files):
@@ -484,7 +612,7 @@ def report(result: dict, log=print) -> None:
         unworn = [r for r in rows if not r["spans"]]
         log(
             f"{p['team']}: {len(p['games'])} games, {len(p['combinations'])} combinations, "
-            f"from {sum(1 for r in rows if r['table'] == 'combination')} legacy combinations."
+            f"from {sum(1 for r in rows if r['kind'] == 'combination')} legacy combinations."
         )
         for r in rows:
             if note := split_note(r):
@@ -600,7 +728,8 @@ def load(conn, result: dict) -> dict:
                 (p["team"], sport),
             )
             ids = element_ids(cur, p["team"], sport)
-            missing = sorted({(s, n) for names in p["combinations"] for s, n in zip(LEGACY, names, strict=True)} - set(ids))  # fmt: skip
+            slots = result["slots"]
+            missing = sorted({(s, n) for names in p["combinations"] for s, n in zip(slots, names, strict=True)} - set(ids))  # fmt: skip
             if program is None or missing:
                 raise Problems(
                     [f"{p['team']} {sport} has no program: run hs_games.py load first."]
@@ -618,7 +747,7 @@ def load(conn, result: dict) -> dict:
                 raise Problems(problems)
             combos = {}
             for key in p["combinations"]:
-                chosen = {s: ids[(s, n)] for s, n in zip(LEGACY, key, strict=True)}
+                chosen = {s: ids[(s, n)] for s, n in zip(slots, key, strict=True)}
                 combos[key] = combination_id(cur, program, chosen, counts)
             tokens = {}
             for token in sorted({t for g in p["games"] for _, t in g["patches"]}):
@@ -657,7 +786,7 @@ def load(conn, result: dict) -> dict:
                     )
                     for (token,) in cur.fetchall():
                         worn.append((slot, token))
-                        element = ids[(slot, g["elements"][list(LEGACY).index(slot)])]
+                        element = ids[(slot, g["elements"][slots.index(slot)])]
                         drawn = one(
                             cur,
                             "SELECT count(*) FROM element_files f JOIN element_file_tokens ft ON ft.file_id = f.id "
@@ -682,8 +811,8 @@ def load(conn, result: dict) -> dict:
             write_numbers(cur, program, p["numbers"], ids, combos, appearances, counts)
             for r in p["legacy_rows"]:
                 first = r["spans"][0][0] if r["spans"] else None
-                element = ids[(r["table"], first)] if first and r["table"] != "combination" else None
-                combination = combos[first] if first and r["table"] == "combination" else None
+                element = ids[(r["kind"], first)] if first and r["kind"] != "combination" else None
+                combination = combos[first] if first and r["kind"] == "combination" else None
                 cur.execute(
                     'INSERT INTO legacy_rows (schema, "table", legacy_id, name, image_url, element_id, combination_id, '
                     "reviewed_by, notes) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) "
