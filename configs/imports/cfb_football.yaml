@@ -240,6 +240,17 @@ venues:
     home_team: Jackson State
     engine_location: 4
 
+  # Southern Miss's home, with the playoff engine's location (its seed,
+  # sql/seeds/locations_championship_stadiums.sql: id 1 by load order, to
+  # confirm against the engine's database).
+  Renasant Stadium:
+    city: Hattiesburg
+    state: MS
+    latitude: 31.328889
+    longitude: -89.331389
+    home_team: Southern Miss
+    engine_location: 1
+
   # Stadiums from Wikipedia's season pages that CFBD doesn't have, as reviewed.
   Crump Stadium: { city: Memphis, state: TN }
   Tulane Stadium: { city: New Orleans, state: LA }
