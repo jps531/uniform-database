@@ -7,29 +7,44 @@ Import college basketball games: the media guide's and CollegeBasketballData's s
     uv run scripts/database/cbb_games.py load --dump DIR             # dry run against the database
     uv run scripts/database/cbb_games.py load --dump DIR --apply     # write
 
-WHAT. configs/imports/cbb_basketball.yaml names the programs. Every season
+`--config` names another import config: configs/imports/cbb_basketball.yaml
+(men's) is the default, cbb_womens_basketball.yaml women's.
+
+WHAT. The config names its sport and programs. Every season
 the legacy database has is imported with its full schedule (so
 `schedule_complete` is true and the record is derived), its head coach,
 and every game once. A season is keyed by the year it began (1962 for
 1962-63) and labelled `1962-63`.
 
-SOURCES. A program's `guide` is its media guide: a PDF whose year-by-year
-pages list every game of every season (media_guide.py). Seasons that began
-in or before `guide.through` come from the guide; later ones from
-CollegeBasketballData (cbbd.py), CBBD's season being the year a season
-ends. Both are cached under cache/, gitignored.
+SOURCES. A program's `guides` are its media guides: PDFs whose
+year-by-year pages list every game of every season (media_guide.py; a
+guide with `layout: columns` is read as the women's guide is laid out).
+Seasons that began in or before the program's `through` come from the
+first guide listed that has them, so a newer guide that leaves a season out
+gives way to an older one. Later seasons come from CollegeBasketballData
+(cbbd.py; CBBD's season is the year a season ends), or, with `after:
+wikipedia`, from the program's Wikipedia season pages (`wikipedia`, a
+title with `{label}` for the season's label, `2026–27`): every game but an
+exhibition, a game not yet played being left out with a note. All are
+cached under cache/, gitignored.
 
 MATCHING. As cfb_games.py does: each legacy game is matched to a source game
 of the same season and opponent, by date, else the nearest within a week,
-else the same score. A difference in date, score or side, or a legacy game
+else the same score. A source that names the wrong opponent for a day
+takes the legacy game's with an `opponent` decision (`keep: legacy`). A difference in date, score or side, or a legacy game
 the source doesn't have, needs a decision in the config (`keep: legacy` or
 `keep: source`); an unsettled difference, an unused decision or a name
 missing from configs/teams.yaml stops the import and is listed.
 
 FROM THE SOURCE: the date, the side (at a neutral site, CBBD's designated
-home team, or the opponent for the guide), the neutral-site flag, both
-scores, overtimes, whether it was a conference game (the guide's `[SEC]`,
-CBBD's flag) and, from CBBD, the venue. FROM THE LEGACY DATABASE: the event
+home team, or the opponent for a guide or Wikipedia), the neutral-site
+flag, both scores, overtimes, whether it was a conference game (the
+guide's `[SEC]` or `*`, CBBD's flag, Wikipedia's `nonconf`) and, from CBBD
+or Wikipedia, the venue. The config's `names` reads a guide's or
+Wikipedia's name for a team that configs/teams.yaml can't take as an
+alias as the teams.yaml name it gives: a misspelling (`Illinios`), so
+typos stay out of teams.yaml, or a name that is another team's (`Howard`,
+Samford's former name, for Howard University). FROM THE LEGACY DATABASE: the event
 and round, from its `type` as the config's `types` names them
 (`SECT Quarterfinals` is the SEC Tournament's Quarterfinals); a type it
 doesn't name stops the import. A postseason game the legacy database
@@ -57,7 +72,8 @@ LOAD. hs_games.load writes it all, in one transaction, dry-run until
 --apply; a rerun updates the same games and keeps what was worn in them.
 The database is DATABASE_URL, or --database-url. The dump folder (`--dump`)
 is the legacy database's mysqldump files, which stay on the Mac; CBBD's key
-is CBBD_API_KEY.
+is CBBD_API_KEY. Wikipedia pages are fetched as cfb_wikipedia.py fetches
+them (wikipedia.py), at least 15 seconds apart.
 """
 
 import argparse
@@ -75,6 +91,7 @@ import common  # noqa: E402
 import hs_games  # noqa: E402
 import legacy_dump  # noqa: E402
 import media_guide  # noqa: E402
+import wikipedia  # noqa: E402
 from hs_games import Decisions, apply_extras, merge, name_index, pair, resolve  # noqa: E402
 from pg import Problems, connect, database_url  # noqa: E402
 from publish import slug  # noqa: E402
@@ -82,22 +99,23 @@ from publish import slug  # noqa: E402
 CONFIG = Path("configs/imports/cbb_basketball.yaml")
 GUIDE_CACHE = Path("cache/guides")
 SIDES = {"home": "home", "road": "away", "neutral": "neutral"}
-FIELDS = ("score", "date", "side", "missing")
+FIELDS = ("score", "date", "side", "missing", "opponent")
 TOURNAMENT_NOTE = re.compile(r"\bSEC\b.*\bTOURNAMENT\b", re.I)
+AFTER = ("cbbd", "wikipedia")
 
 
 # ------------------------------------------------------------------ config
 
 
-def load_config(root: Path) -> dict:
-    """The import config, with its optional sections defaulted and decisions checked."""
-    cfg = common.load_yaml(root / CONFIG)
+def load_config(root: Path, config: Path = CONFIG) -> dict:
+    """The import config (`config`, from the root), with its optional sections defaulted and decisions checked."""
+    cfg = common.load_yaml(root / config)
     for d in cfg.get("decisions") or []:
         if d.get("field") not in FIELDS or d.get("keep") not in ("legacy", "source"):
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or source."])
     for key in ("decisions", "games", "cancelled"):
         cfg[key] = cfg.get(key) or []
-    for key in ("types", "venues", "coaches", "vacated"):
+    for key in ("types", "venues", "coaches", "vacated", "names"):
         cfg[key] = cfg.get(key) or {}
     for name, details in cfg["venues"].items():
         if not set(details or {}) <= hs_games.VENUE_KEYS:
@@ -105,6 +123,11 @@ def load_config(root: Path) -> dict:
     for kind, entry in cfg["types"].items():
         if entry is not None and set(entry) - {"event", "round", "conference_game"}:
             raise Problems([f"Type {kind!r}: keys must be among conference_game, event and round."])
+    for program in cfg["programs"]:
+        if program.setdefault("after", "cbbd") not in AFTER:
+            raise Problems([f"Program {program['team']}: `after` must be one of {', '.join(AFTER)}."])
+        if program["after"] == "wikipedia" and "{label}" not in program.get("wikipedia", ""):
+            raise Problems([f"Program {program['team']}: `after: wikipedia` needs a `wikipedia` title with {{label}}."])
     return cfg
 
 
@@ -118,28 +141,62 @@ def label(start: int) -> str:
     return f"{start}-{(start + 1) % 100:02d}"
 
 
-def wanted(cfg: dict, dump: Path) -> list:
-    """(CBBD team name, team slug, CBBD season) for every season the import takes from CBBD."""
+def wiki_label(start: int) -> str:
+    """A season's label as Wikipedia titles it: `2026–27`, with an en dash."""
+    return label(start).replace("-", "\u2013")
+
+
+def wiki_title(program: dict, start: int) -> str:
+    """The program's Wikipedia page for the season that began in `start`."""
+    return program["wikipedia"].format(label=wiki_label(start))
+
+
+def after_seasons(cfg: dict, dump: Path, after: str) -> list:
+    """(program, start year) for every legacy season after a program's guides that comes from `after`."""
     out = []
     for program in cfg["programs"]:
+        if program["after"] != after:
+            continue
         legacy = legacy_dump.read_schema(dump, program["schema"])
-        through = program["guide"]["through"]
-        for s in legacy["season"]:
-            start = season_start(s["yr"])
-            if start > through:
-                out.append((program.get("cbbd", program["team"]), slug(program["team"]), start + 1))
-    return sorted(out)
+        out += [
+            (program, season_start(s["yr"])) for s in legacy["season"] if season_start(s["yr"]) > program["through"]
+        ]
+    return out
 
 
-def guide(root: Path, program: dict, problems: list) -> dict:
-    """{start year: season} from the program's cached media guide; a problem, and nothing, if it isn't cached."""
-    spec = program["guide"]
-    pdf = media_guide.pdf_path(root / GUIDE_CACHE, spec["url"])
-    if not pdf.is_file():
-        problems.append(f"No media guide for {program['team']}: run `cbb_games.py fetch` first.")
-        return {}
-    seasons, found = media_guide.parse(media_guide.text(pdf, *spec["pages"]))
-    problems += found
+def wanted(cfg: dict, dump: Path) -> list:
+    """(CBBD team name, team slug, CBBD season) for every season the import takes from CBBD."""
+    return sorted(
+        (p.get("cbbd", p["team"]), slug(p["team"]), start + 1) for p, start in after_seasons(cfg, dump, "cbbd")
+    )
+
+
+def wanted_pages(cfg: dict, dump: Path) -> list:
+    """The Wikipedia title of every season the import takes from Wikipedia."""
+    return sorted(wiki_title(p, start) for p, start in after_seasons(cfg, dump, "wikipedia"))
+
+
+def guide(root: Path, program: dict, problems: list, notes: list) -> dict:
+    """{start year: season} from the program's cached media guides, the first listed that has a season giving it.
+
+    Each season names its guide's `source`. A guide not cached is a
+    problem, and gives nothing.
+    """
+    seasons = {}
+    for spec in program["guides"]:
+        pdf = media_guide.pdf_path(root / GUIDE_CACHE, spec["url"])
+        if not pdf.is_file():
+            problems.append(f"No media guide {pdf.name} for {program['team']}: run `cbb_games.py fetch` first.")
+            continue
+        if spec.get("layout") == "columns":
+            found, bad = media_guide.parse_columns(media_guide.column_text(pdf, *spec["pages"]))
+        else:
+            found, bad = media_guide.parse(media_guide.text(pdf, *spec["pages"]))
+        problems += bad
+        for start, season in found.items():
+            if start not in seasons:
+                notes += season.get("notes", [])
+                seasons[start] = {**season, "source": spec["source"]}
     return seasons
 
 
@@ -179,17 +236,57 @@ def legacy_games(rows: list, start: int, index: dict, types: dict, problems: lis
     return out
 
 
-def guide_games(season: dict, team: str, source: str, index: dict, problems: list) -> list:
-    """One guide season's games, the opponent resolved; each game's `source` is the guide's sources.yaml key."""
+def guide_games(season: dict, team: str, source: str, index: dict, problems: list, names: dict) -> list:
+    """One guide season's games, the opponent resolved; each game's `source` is the guide's sources.yaml key.
+
+    A name in `names` (the config's) is read as the name it gives.
+    """
     out = []
     for g in season["games"]:
-        opponent = resolve(index, g["opponent"])
+        opponent = resolve(index, names.get(g["opponent"], g["opponent"]))
         if opponent is None:
             problems.append(
                 f"Media guide {team} {season['label']}: opponent {g['opponent']!r} is not in configs/teams.yaml."
             )
             continue
         out.append({**g, "opponent": opponent, "venue": None, "notes": g["heading"], "source": source})
+    return out
+
+
+def wiki_games(text: str, team: str, index: dict, problems: list, notes: list, names: dict) -> list:
+    """One Wikipedia season page's games, the opponent resolved: no exhibition, and none not yet played (a note)."""
+    out = []
+    for w in wikipedia.cbb_schedule(text):
+        if (w["section"] or "").lower().startswith("exhibition"):
+            continue
+        if w["date"] is None or w["points_for"] is None:
+            notes.append(f"{team} {w['date']} vs. {w['opponent']}: not yet played on Wikipedia; not loaded.")
+            continue
+        opponent = resolve(index, names.get(w["opponent"], w["opponent"]))
+        if opponent is None:
+            problems.append(f"Wikipedia {team} {w['date']}: opponent {w['opponent']!r} is not in configs/teams.yaml.")
+            continue
+        city, _, state = (w["city"] or "").rpartition(", ")
+        section = w["section"] or ""
+        out.append(
+            {
+                "date": w["date"],
+                "side": "home" if w["side"] == "home" else "away",
+                "neutral": w["side"] == "neutral",
+                "opponent": opponent,
+                "points_for": w["points_for"],
+                "points_against": w["points_against"],
+                "overtimes": w["overtimes"],
+                "conference_game": w["conference_game"],
+                "postseason": "tournament" in section.lower() or "postseason" in section.lower(),
+                "vacated": False,
+                "notes": w["game"] or section or None,
+                "venue": w["stadium"],
+                "city": city or None,
+                "state": state or None,
+                "source": "wikipedia",
+            }
+        )
     return out
 
 
@@ -253,7 +350,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
     for field, (old, new) in cfb_games.differences(g, w).items():
         keep = decisions.keep(team, g["date"], g["opponent"], field)
         if keep is None:
-            where = "CBBD" if w["source"] == "cbbd" else "the guide"
+            where = {"cbbd": "CBBD", "wikipedia": "Wikipedia"}.get(w["source"], "the guide")
             problems.append(
                 f"{team} {g['date']} vs. {g['opponent']}: {field} is {old} in the legacy database, {new} in {where}."
             )
@@ -299,16 +396,35 @@ def cancelled_game(team: str, w: dict, entries: list, index: dict, season: tuple
     }  # fmt: skip
 
 
+def correct_opponents(team: str, old: list, web: list, decisions: Decisions) -> None:
+    """Give a source game the legacy game's opponent of the same day where an `opponent` decision keeps the legacy one.
+
+    The source named the wrong team that day (one guide's Old Dominion for
+    Georgetown); the decision names the legacy opponent.
+    """
+    for g in old:
+        for w in web:
+            if w["date"] == g["date"] and w["opponent"] != g["opponent"]:
+                if decisions.keep(team, g["date"], g["opponent"], "opponent") == "legacy":
+                    w["opponent"] = g["opponent"]
+
+
 def season_views(root, cfg, program, start, legacy, guide_seasons, cache, index, decisions, out) -> list:
     """Every view of one season's games, from its source and the legacy database; collects problems and notes in `out`."""
     team, schema = program["team"], program["schema"]
     problems, notes = out["problems"], out["notes"]
-    if start <= program["guide"]["through"]:
+    if start <= program["through"]:
         if start not in guide_seasons:
             problems.append(f"Media guide {team}: no season {label(start)}.")
             return []
-        source = program["guide"]["source"]
-        web, where = guide_games(guide_seasons[start], team, source, index, problems), "the guide"
+        season = guide_seasons[start]
+        web, where = guide_games(season, team, season["source"], index, problems, cfg["names"]), "the guide"
+    elif program["after"] == "wikipedia":
+        text = wikipedia.read(root / wikipedia.CACHE, wiki_title(program, start))
+        if text is None:
+            problems.append(f"No Wikipedia page for {team} {label(start)}: run `cbb_games.py fetch` first.")
+            return []
+        web, where = wiki_games(text, team, index, problems, notes, cfg["names"]), "Wikipedia"
     else:
         path = cbbd.games_path(cache, slug(team), start + 1)
         if not path.is_file():
@@ -319,6 +435,7 @@ def season_views(root, cfg, program, start, legacy, guide_seasons, cache, index,
         web, where = cbbd_games(cbbd.read(path), name, team, index, problems, notes, found), "CBBD"
         out["cancelled"] += [cancelled_game(team, w, cfg["cancelled"], index, (team, start), problems) for w in found]
     old = legacy_games(legacy["game"], start, index, cfg["types"], problems, schema)
+    correct_opponents(team, old, web, decisions)
     pairs, unmatched = pair(old, web)
     matched = {id(w): g for g, w in pairs}
     views = [team_view(team, w, matched.get(id(w)), decisions, problems, notes) for w in web]
@@ -327,9 +444,9 @@ def season_views(root, cfg, program, start, legacy, guide_seasons, cache, index,
     return views
 
 
-def build(root: Path, dump: Path, cache: Path) -> dict:
+def build(root: Path, dump: Path, cache: Path, config: Path = CONFIG) -> dict:
     """Everything the load writes, as hs_games.build returns it; raises Problems if anything is unsettled."""
-    cfg = load_config(root)
+    cfg = load_config(root, config)
     index = name_index(common.load_teams(root), college=True)
     decisions = Decisions(cfg["decisions"], index)
     out = {"problems": [], "notes": [], "dropped": [], "cancelled": []}
@@ -338,7 +455,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
     for program in cfg["programs"]:
         team = program["team"]
         legacy = legacy_dump.read_schema(dump, program["schema"])
-        guide_seasons = guide(root, program, problems)
+        guide_seasons = guide(root, program, problems, notes)
         for start, s in guide_seasons.items():
             for g in s["games"]:
                 if g["vacated"]:
@@ -384,7 +501,8 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
         "venues": venues,
         "dropped": sorted(out["dropped"]),
         "notes": notes,
-        "source": "the media guide or CBBD",
+        "source": "the media guide or "
+        + " or ".join(sorted({"CBBD" if p["after"] == "cbbd" else "Wikipedia" for p in cfg["programs"]})),
     }
 
 
@@ -444,21 +562,26 @@ def main(argv=None, connector=connect) -> int:
     parser.add_argument("--dump", required=True, help="the folder of legacy mysqldump files")
     parser.add_argument("--database-url", help="for load: the database (default: DATABASE_URL)")
     parser.add_argument("--apply", action="store_true", help="for load: commit, rather than roll back")
+    parser.add_argument("--config", type=Path, default=CONFIG, help=f"the import config (default: {CONFIG.as_posix()})")
     common.add_root_arg(parser)
     args = parser.parse_args(argv)
     root = common.root_from(args)
     dump = Path(args.dump).expanduser()
     cache = root / cbbd.CACHE
     try:
-        cfg = load_config(root)
+        cfg = load_config(root, args.config)
         if args.command == "fetch":
-            guides = sum(media_guide.fetch(root / GUIDE_CACHE, p["guide"]["url"]) for p in cfg["programs"])
+            guides = sum(media_guide.fetch(root / GUIDE_CACHE, g["url"]) for p in cfg["programs"] for g in p["guides"])
             n = cbbd.fetch(cache, wanted(cfg, dump))
-            print(f"Fetched {guides} guide(s) and {n} CBBD response(s); the rest were already cached.")
+            pages = wikipedia.fetch(root / wikipedia.CACHE, wanted_pages(cfg, dump))
+            print(
+                f"Fetched {guides} guide(s), {n} CBBD response(s) and {pages} Wikipedia page(s); "
+                "the rest were already cached."
+            )
             return 0
-        result = build(root, dump, cache)
+        result = build(root, dump, cache, args.config)
     except Problems as e:
-        print(f"{len(e.lines)} problem(s) to settle in {CONFIG.as_posix()} or configs/teams.yaml:")
+        print(f"{len(e.lines)} problem(s) to settle in {args.config.as_posix()} or configs/teams.yaml:")
         for line in e.lines:
             print(f"  {line}")
         return 1

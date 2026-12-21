@@ -18,17 +18,18 @@
 sport: mens_basketball
 
 # `cbbd` is CBBD's name for the team, where it isn't the teams.yaml name.
-# `guide`: the media guide's URL, the pages of its year-by-year results,
-# the last season (by the year it began) taken from it, and its key in
-# configs/sources.yaml, which each of its games names as its source.
+# `guides`: each media guide's URL, the pages of its year-by-year results
+# and its key in configs/sources.yaml, which each of its games names as its
+# source; `through`, the last season (by the year it began) taken from the
+# guides, CBBD giving the rest.
 programs:
   - team: Mississippi State
     schema: mbktabledata
-    guide:
-      url: https://static.hailstate.com/custompages/pdf/mbk/202627/MBKMediaGuide2026-27FullPage.pdf
-      pages: [328, 358]
-      through: 2009
-      source: msu-mens-basketball-record-book
+    through: 2009
+    guides:
+      - url: https://static.hailstate.com/custompages/pdf/mbk/202627/MBKMediaGuide2026-27FullPage.pdf
+        pages: [328, 358]
+        source: msu-mens-basketball-record-book
 
 # The legacy database's `type` for each game: a regular-season type with
 # whether it is a conference game, a postseason one with its event and

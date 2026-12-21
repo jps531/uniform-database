@@ -27,10 +27,38 @@ reads each column on its own, the left half of the page and then the right.
 whose games don't add up to the record its header gives, so a line the
 pattern missed can't pass unnoticed.
 
+COLUMNS. Mississippi State's women's basketball media guide lists its
+seasons in up to three columns a page, placed differently on each page:
+
+    2016-17 (34-5, 13-3)
+    FINAL FOUR
+    HEAD COACH: Vic Schaefer
+    DATE      OPPONENT             MSU/OPP   RESULTS
+    11/11     (1) vs. Villanova        10/- W 108-62
+    11/20     Texas                    10/8 W     79-68
+    2/23      at Kentucky *            3/22 L 75-78 (OT)
+    SEC TOURNAMENT (GREENVILLE, S.C.)
+    3/3       (6) vs. LSU 7             6/- W     78-61
+
+`at` is a road game, `vs.` a neutral site and neither a home game; `*` a
+conference game; `n/m` the two teams' rankings (`-22/-` a typo of `22/-`); a number in parentheses
+before the opponent a footnote (where it was played) and one after it a
+tournament seed. The score is Mississippi State's first, so the result is
+read from it: a W or L that disagrees with the score is the guide's typo
+(2022-23 at LSU, `W 59-74`) and a note. A line in capitals after the DATE
+line, which may wrap onto the next, is a heading for the game after it,
+and for each game after that one that carries the same footnote; a
+postseason heading (SEC Tournament, NCAA, WNIT, WBIT), which only the
+season's last games follow, for every game until the next heading. `columns` reads each word's place
+(`pdftotext -bbox`) and starts a column at each `DATE OPPONENT` line, so
+each season's lines come out whole and in order. `parse_columns` returns
+what `parse` does.
+
 CACHE. The PDF goes in the cache folder the caller names (cbb_games.py:
 cache/guides/), gitignored, under its own file name, and is fetched once.
 """
 
+import html
 import re
 import subprocess
 import urllib.request
@@ -45,6 +73,15 @@ GAME = re.compile(
 RANK = re.compile(r"\s*\[\d+\]\s*")
 POSTSEASON = ("SEC TOURNAMENT", "NCAA", "NIT")
 PAGE_WIDTH, PAGE_HEIGHT = 612, 792
+WORD = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="[\d.]+" yMax="[\d.]+">(.*?)</word>')
+COLUMN_HEADER = re.compile(r"^(\d{4})-(\d{2,4}) \((\d+)-(\d+)")
+COLUMN_GAME = re.compile(
+    r"^(\d{1,2})/(\d{1,2})\s+(?:\((\d+)\)\s*)?(.*?)\s+(?:-?(?:\d+|-|RV)/(?:\d+|-|RV)\s+)?(W|L)\s*"
+    r"(?:\((\d*?)\s*[O0]T\)\s*)?(\d+)-(\d+)(?:\s*\((\d*?)\s*[O0]T\))?\s*$"
+)
+COLUMN_POSTSEASON = ("SEC TOURNAMENT", "NCAA", "WNIT", "WBIT", "WOMEN’S BASKETBALL INVITATIONAL")
+SLACK = 12  # points a column's words may sit left of its DATE line
+LINE = 3  # points within which words are on one line
 
 
 def pdf_path(cache: Path, url: str) -> Path:
@@ -155,6 +192,146 @@ def parse(pages: str) -> tuple:
             pending = line
     problems = []
     for start, s in sorted(seasons.items()):
+        wins = sum(1 for g in s["games"] if g["points_for"] > g["points_against"])
+        if (wins, len(s["games"]) - wins) != s["record"]:
+            problems.append(
+                f"Media guide {s['label']}: its games give {wins}-{len(s['games']) - wins}, "
+                f"its header {s['record'][0]}-{s['record'][1]}; a game line wasn't read."
+            )
+    return seasons, problems
+
+
+def words(pdf: Path, page: int, run=subprocess.run) -> list:
+    """Every word on a page as (x, y, text), from `pdftotext -bbox`."""
+    args = ["pdftotext", "-bbox", "-f", str(page), "-l", str(page), str(pdf), "-"]
+    out = run(args, capture_output=True, text=True, check=True).stdout
+    return [(float(x), float(y), html.unescape(t)) for x, y, t in WORD.findall(out)]
+
+
+def columns(page: list) -> list:
+    """A page's words as lines, column by column: a column starts at each `DATE OPPONENT` line's x."""
+    starts = sorted(
+        {round(x) for (x, _, t), (_, _, after) in zip(page, page[1:]) if t == "DATE" and after.startswith("OPPONENT")}
+    ) or [0]
+    starts[0] = 0
+    by_column = {}
+    for word in page:
+        column = max(s for s in starts if s <= word[0] + SLACK)
+        by_column.setdefault(column, []).append(word)
+    lines = []
+    for column in sorted(by_column):
+        rows = []
+        for x, y, t in sorted(by_column[column], key=lambda w: (w[1], w[0])):
+            if rows and abs(rows[-1][0] - y) < LINE:
+                rows[-1][1].append((x, t))
+            else:
+                rows.append([y, [(x, t)]])
+        lines += [" ".join(t for _, t in sorted(row)) for _, row in rows]
+    return lines
+
+
+def column_text(pdf: Path, first: int, last: int, run=subprocess.run) -> str:
+    """Pages `first` to `last` as text, column by column (`columns`)."""
+    return "\n".join("\n".join(columns(words(pdf, page, run))) for page in range(first, last + 1))
+
+
+def column_heading(line: str) -> bool:
+    """Whether a line after a season's DATE line is a heading: capitals, and not the page's running head."""
+    return (
+        bool(re.search(r"[A-Z]{3}", line))
+        and not re.search(r"[a-z]", line)
+        and not re.match(r"^(\d|\*|DATE)", line)
+        and not line.startswith("MISSISSIPPI STATE WOMEN")
+        and "RECORD BOOK" not in line
+        and "SCHEDULE HISTORY" not in line
+    )
+
+
+def wraps(line: str) -> bool:
+    """Whether a heading goes on to the next line: a parenthesis left open, or a word broken with a hyphen."""
+    return line.count("(") > line.count(")") or line.endswith("-")
+
+
+def column_game(m: re.Match, start: int, heading_line: str | None) -> dict:
+    """One game line of the columned guide, read: the date in its season, the side, the opponent and the scores."""
+    month, day = int(m[1]), int(m[2])
+    opponent, side, neutral = m[4].strip(), "home", False
+    if opponent.startswith("at "):
+        opponent, side = opponent[3:], "away"
+    elif re.match(r"vs\.?\s", opponent) or opponent.startswith("vs."):
+        opponent, side, neutral = re.sub(r"^vs\.?\s*", "", opponent), "away", True
+    conference = "*" in opponent
+    opponent = opponent.replace("*", "").replace("\u2019", "'").strip()
+    if heading_line:
+        opponent = re.sub(r"\s+\d{1,2}$", "", opponent)
+    ours, theirs = int(m[7]), int(m[8])
+    overtime = m[6] if m[6] is not None else m[9]
+    return {
+        "date": date(start if month >= 8 else start + 1, month, day),
+        "side": side,
+        "neutral": neutral,
+        "opponent": opponent,
+        "city": None,
+        "points_for": ours,
+        "points_against": theirs,
+        "overtimes": 0 if overtime is None else int(overtime or 1),
+        "conference_game": conference,
+        "vacated": False,
+        "heading": heading_line,
+        "postseason": bool(heading_line and heading_line.startswith(COLUMN_POSTSEASON)),
+        "letter": m[5],
+    }
+
+
+def parse_columns(pages: str) -> tuple:
+    """({start year: {"label", "record", "games", "notes"}}, [problems]) from the columned guide's text.
+
+    As `parse` returns, with each season's notes: a game whose W or L
+    disagrees with its score.
+    """
+    seasons, current, start, dated = {}, None, None, False
+    heading_line, marker, wrapping = None, False, False
+    for raw in pages.split("\n"):
+        line = clean(raw)
+        header = COLUMN_HEADER.match(line)
+        if header:
+            start = int(header[1])
+            current = seasons[start] = {
+                "label": f"{start}-{header[2][-2:]}",
+                "record": (int(header[3]), int(header[4])),
+                "games": [],
+                "notes": [],
+            }
+            dated, heading_line, marker, wrapping = False, None, False, False
+            continue
+        if current is None:
+            continue
+        if line.startswith("DATE") and "OPPONENT" in line:
+            dated = True
+            continue
+        m = COLUMN_GAME.match(line)
+        if m and dated:
+            if heading_line and marker is False:
+                marker = m[3]
+            elif heading_line and (marker is None or m[3] != marker) and not heading_line.startswith(COLUMN_POSTSEASON):
+                heading_line, marker = None, False
+            g = column_game(m, start, heading_line)
+            if (g["letter"] == "W") != (g["points_for"] > g["points_against"]):
+                current["notes"].append(
+                    f"Media guide {current['label']}: {g['date']} {g['opponent']} reads {g['letter']} "
+                    f"{g['points_for']}-{g['points_against']}; the score decides."
+                )
+            current["games"].append(g)
+            wrapping = False
+        elif dated and wrapping:
+            joined = heading_line[:-1] if heading_line.endswith("-") else f"{heading_line} "
+            heading_line = joined + line
+            wrapping = wraps(heading_line)
+        elif dated and column_heading(line):
+            heading_line, marker = line, False
+            wrapping = wraps(line)
+    problems = []
+    for s in sorted(seasons.values(), key=lambda s: s["label"]):
         wins = sum(1 for g in s["games"] if g["points_for"] > g["points_against"])
         if (wins, len(s["games"]) - wins) != s["record"]:
             problems.append(
