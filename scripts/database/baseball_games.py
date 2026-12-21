@@ -55,7 +55,9 @@ sub-event and round, from its `type` as the config's `types` names them
 Regional, Opening Game); a type it doesn't name stops the import. Its
 result gives the status: `CNLD` cancelled, `SUSP` suspended. A postseason
 game the legacy database doesn't have needs a `games` entry giving its
-`event`, `sub_event` and `round`. A game at an event never counts in the
+`event`, `sub_event` and `round`; an entry can also correct the
+`innings` (null for nine) or the `side`, and give a `venue` or a `note`,
+with `game: 1` or `2` for one game of a doubleheader. A game at an event never counts in the
 conference record.
 
 DOUBLEHEADERS. Two games a team played on one day are games 1 and 2
@@ -534,6 +536,10 @@ def build(root: Path, dump: Path, config: Path = CONFIG) -> dict:
         entries = [e for e in cfg["games"] if e.get("game") == n]
         apply_extras(same, entries, {**venues, **cfg["venues"]}, index, problems)
         cbb_games.events(same, entries, index, problems)
+        for e in entries:
+            game = same.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
+            if game is not None:
+                game.update({k: e[k] for k in ("innings", "note") if k in e})
     for s in seasons:
         legacy_season = s.pop("legacy")
         if "record" not in s:

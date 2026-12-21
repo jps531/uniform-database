@@ -283,7 +283,9 @@ def bsb_schedule(text: str, year: int) -> list:
             side, name = "away", name[3:].strip()
         name = re.sub(r"^(?:\(\d+\)\s*)?(?:(?:No\.|#)\s*\d+\s*)?", "", name).strip()
         innings = re.search(r"<sup>\s*(\d+)\s*</sup>", cells[4])
-        ours, theirs, rest = score(re.sub(r"<sup>.*?</sup>|^\s*colspan\s*=\s*\d+\s*\|", "", cells[4]))
+        ours, theirs, _ = score(re.sub(r"<sup>.*?</sup>|^\s*colspan\s*=\s*\d+\s*\|", "", cells[4]))
+        said = " ".join(re.sub(r"^\s*colspan\s*=\s*\d+\s*\|", "", c) for c in cells[4:6])
+        said = plain(said.replace("'''", ""))
         stadium, _, city = plain(cells[3]).partition("•")
         out.append(
             {
@@ -299,7 +301,7 @@ def bsb_schedule(text: str, year: int) -> list:
                 "section": (tables[-1] or None) if tables else None,
                 "stadium": stadium.strip() or None,
                 "city": city.strip() or None,
-                "status": None if ours is not None else rest.strip("' ") or None,
+                "status": None if ours is not None else said or None,
             }
         )
     return out

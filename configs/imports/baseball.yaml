@@ -49,11 +49,11 @@ types:
   Gainesville Super Regional Game 2: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 2 }
   Gainesville Super Regional Game 3: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 3 }
   Hattiesburg Regional Championship Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Championship Game }
-  Hattiesburg Regional Championship Game 7: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Game 7 }
+  Hattiesburg Regional Championship Game 7: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Championship Game 7 }
   Hattiesburg Regional Elimination Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Elimination Game }
   Hattiesburg Regional Opening Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Opening Game }
   Lafayette Regional Championship Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Championship Game }
-  Lafayette Regional Championship Game 7: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Game 7 }
+  Lafayette Regional Championship Game 7: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Championship Game 7 }
   Lafayette Regional Opening Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Opening Game }
   Lafayette Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Winners Bracket Game }
   Midweek: { conference_game: false }
@@ -80,7 +80,7 @@ types:
   SECT Semifinal Game: { event: SEC Tournament, round: Semifinal Game }
   SECT Winners Bracket Game: { event: SEC Tournament, round: Winners Bracket Game }
   Starkville Regional Championship Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Championship Game }
-  Starkville Regional Championship Game 7: { event: NCAA Tournament, sub_event: Starkville Regional, round: Game 7 }
+  Starkville Regional Championship Game 7: { event: NCAA Tournament, sub_event: Starkville Regional, round: Championship Game 7 }
   Starkville Regional Elimination Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Elimination Game }
   Starkville Regional Opening Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Opening Game }
   Starkville Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Winners Bracket Game }
@@ -88,15 +88,117 @@ types:
   Starkville Super Regional Game 2: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 2 }
   Starkville Super Regional Game 3: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 3 }
   Tallahassee Regional Championship Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game }
-  Tallahassee Regional Championship Game 7: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Game 7 }
+  Tallahassee Regional Championship Game 7: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game 7 }
   Tallahassee Regional Elimination Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
   Tallahassee Regional Opening Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Opening Game }
   Tallahassee Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Winners Bracket Game }
 
+# Seasons whose head coach changed; the legacy database names only the later
+# one. The record book's notes: Gary Henderson took over on February 20,
+# 2018, after the opening weekend, and Justin Parker on April 28, 2025.
 coaches:
   Mississippi State:
     2018: [Andy Cannizaro, { name: Gary Henderson, note: interim, from: 2018-02-20 }]
     2025: [Chris Lemonis, { name: Justin Parker, note: interim, from: 2025-04-28 }]
 
+# The record book's misspellings.
 names:
   LIPCOMB: Lipscomb
+
+# Differences between the legacy database and the source, settled by the
+# baseball games review form. `keep: source` is the record book's value.
+decisions:
+  # Scores the legacy database mistyped: the record book agrees with
+  # Mississippi State's own season stats (2011, 2014) or Wikipedia (2016).
+  - { team: Mississippi State, date: 2011-05-14, opponent: Ole Miss, field: score, keep: source }
+  - { team: Mississippi State, date: 2011-06-05, opponent: Georgia Tech, field: score, keep: source }
+  - { team: Mississippi State, date: 2014-03-01, opponent: Michigan State, field: score, keep: source }
+  - { team: Mississippi State, date: 2016-02-19, opponent: FAU, field: score, keep: source }
+  - { team: Mississippi State, date: 2016-04-24, opponent: LSU, field: score, keep: source }
+  # Dates: Wikipedia (1981) and the season stats (2015) agree with the record
+  # book; the season stats put Holy Cross in a doubleheader on the 22nd.
+  - { team: Mississippi State, date: 1981-06-01, opponent: Arizona State, field: date, keep: source }
+  - { team: Mississippi State, date: 1981-06-05, opponent: South Carolina, field: date, keep: source }
+  - { team: Mississippi State, date: 2015-04-08, opponent: Memphis, field: date, keep: source }
+  - { team: Mississippi State, date: 2014-02-22, opponent: Holy Cross, game: 2, field: date, keep: legacy }
+  # Suspended games. The legacy database has a row for the day each started
+  # and one for the day it was finished, often in another uniform; the
+  # record book has one game, on the day it started. Both are kept: the
+  # first as suspended, the second as the final.
+  - { team: Mississippi State, date: 2011-03-09, opponent: UAB, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2011-04-13, opponent: UAB, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2013-04-18, opponent: Auburn, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2013-04-19, opponent: Auburn, game: 2, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2013-05-10, opponent: Ole Miss, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2013-05-11, opponent: Ole Miss, game: 1, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2013-06-09, opponent: Virginia, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2013-06-10, opponent: Virginia, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2014-04-24, opponent: Texas A&M, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2014-04-25, opponent: Texas A&M, game: 1, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2015-02-21, opponent: Marshall, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2015-02-22, opponent: Marshall, game: 1, field: date, keep: legacy }
+  # Called off after they started, so uniforms were worn; not in the record book.
+  - { team: Mississippi State, date: 2018-02-26, opponent: UTRGV, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2023-05-09, opponent: Memphis, field: missing, keep: legacy }
+  # Sites. Memphis's home games at AutoZone Park and Samford's at Hoover
+  # Metropolitan Stadium are road games; Alabama State was at Riverwalk
+  # Stadium and Troy in Hoover, neutral sites. The record book prints The
+  # Citadel as a home game.
+  - { team: Mississippi State, date: 2011-05-17, opponent: Memphis, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2015-04-08, opponent: Memphis, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2022-05-10, opponent: Samford, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2018-04-11, opponent: Alabama State, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2018-05-09, opponent: Troy, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2021-05-05, opponent: The Citadel, field: side, keep: legacy }
+  # The record book leaves the SEC mark off this series; the season's 17-13
+  # needs it.
+  - { team: Mississippi State, date: 2024-04-26, opponent: Vanderbilt, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2024-04-27, opponent: Vanderbilt, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2024-04-28, opponent: Vanderbilt, field: conference, keep: legacy }
+
+# What the sources lack or have wrong.
+games:
+  # Innings the record book misprints: the season stats (2018) and Wikipedia.
+  - { team: Mississippi State, date: 2018-02-24, opponent: Nicholls, innings: null }
+  - { team: Mississippi State, date: 2021-04-30, opponent: Texas A&M, innings: 12 }
+  - { team: Mississippi State, date: 2021-05-09, opponent: South Carolina, innings: 11 }
+  - { team: Mississippi State, date: 2021-05-18, opponent: Jacksonville State, innings: 5 }
+  - { team: Mississippi State, date: 2021-05-26, opponent: Florida, innings: 7 }
+  - { team: Mississippi State, date: 2021-05-27, opponent: Tennessee, innings: 8 }
+  - { team: Mississippi State, date: 2022-04-16, opponent: Auburn, innings: null }
+  - { team: Mississippi State, date: 2024-02-27, opponent: Jackson State, innings: 7 }
+  # Florida State hosted the regional; the record book has it as neutral.
+  - { team: Mississippi State, date: 2025-05-31, opponent: Florida State, side: away }
+  - { team: Mississippi State, date: 2025-06-01, opponent: Florida State, game: 2, side: away }
+  # Home games away from the usual park, and the sites settled above.
+  - { team: Mississippi State, date: 2011-05-17, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2015-04-07, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2017-03-28, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2018-04-18, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2022-03-29, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2024-04-23, opponent: Memphis, venue: FedExPark }
+  - { team: Mississippi State, date: 2025-04-01, opponent: Memphis, venue: FedExPark }
+  - { team: Mississippi State, date: 2022-05-10, opponent: Samford, venue: Hoover Metropolitan Stadium }
+  - { team: Mississippi State, date: 2018-05-09, opponent: Troy, venue: Hoover Metropolitan Stadium }
+  - { team: Mississippi State, date: 2019-03-20, opponent: Samford, venue: Joe Lee Griffin Stadium }
+  - { team: Mississippi State, date: 2024-03-26, opponent: Samford, venue: Joe Lee Griffin Stadium }
+  - { team: Mississippi State, date: 2018-04-11, opponent: Alabama State, venue: Riverwalk Stadium }
+  - { team: Mississippi State, date: 2021-05-05, opponent: The Citadel, venue: Joseph P. Riley Jr. Park }
+  # Games called off part way: the score when they were.
+  - team: Mississippi State
+    date: 2018-02-26
+    opponent: UTRGV
+    note: Called off in the fourth inning because of fog, with Mississippi State ahead 4-0.
+  - team: Mississippi State
+    date: 2023-05-09
+    opponent: Memphis
+    note: Called off because of weather, tied 1-1.
+
+venues:
+  Dudy Noble Field: { city: Starkville, state: MS, home_team: Mississippi State }
+  AutoZone Park: { city: Memphis, state: TN }
+  FedExPark: { city: Memphis, state: TN, home_team: Memphis }
+  Hoover Metropolitan Stadium: { city: Hoover, state: AL }
+  Joe Lee Griffin Stadium: { city: Birmingham, state: AL, home_team: Samford }
+  Riverwalk Stadium: { city: Montgomery, state: AL }
+  Joseph P. Riley Jr. Park: { city: Charleston, state: SC, home_team: The Citadel }
