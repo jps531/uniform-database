@@ -234,3 +234,15 @@ def test_shell_rules_name_real_shells_in_order(sport):
         throughs = [t for t, _ in steps]
         assert throughs[-1] is None and None not in throughs[:-1], (level, steps)
         assert throughs[:-1] == sorted(throughs[:-1]) and len(set(throughs[:-1])) == len(throughs) - 1, (level, steps)
+
+
+def test_sources_cover_every_games_source():
+    """Every `source` an importer writes is a sources.yaml entry marked `games`; every entry has a name and a use."""
+    sources = yaml.safe_load((REPO / "configs" / "sources.yaml").read_text())["sources"]
+    written = set()
+    for path in (REPO / "scripts" / "database").glob("*.py"):
+        written |= set(re.findall(r'"source": "([a-z]+)"', path.read_text()))
+    assert written and written <= {k for k, v in sources.items() if v.get("games")}
+    for key, entry in sources.items():
+        assert entry.get("name") and entry.get("used_for"), key
+        assert str(entry.get("url", "https://")).startswith("https://"), key

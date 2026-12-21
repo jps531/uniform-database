@@ -113,6 +113,8 @@ Uniform Database/
 │   slots_hailstateunis.yaml  what a combination picks from, per sport
 │   teams.yaml                every team folder name, its old spellings,
 │                             and its former names over seasons
+│   sources.yaml              every source drawn from or checked against,
+│                             for the site's citations
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
 ├── scripts/                  see "Commands" below
 │   pipeline/                 standardize, compose, derive_crops;

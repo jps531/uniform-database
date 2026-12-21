@@ -580,6 +580,16 @@ database (the college games; the high school games aren't in it): 846
 opponents given a helmet, 52 with a number, and 21 left to their own
 import; a second run changed nothing.
 
+## Sources
+
+`configs/sources.yaml` lists every source the database is drawn from or
+checked against, with its name, publisher, URL and what it was used for,
+for the site's citations. A game's `source` (`legacy`, `ahsfhs`, `cfbd`,
+`cbbd`, `engine`, `csv`, `override`) is a key there; the other entries are
+the references each import was checked against: Wikipedia's season pages
+and the schools' record books, with the date each was read. A test fails an
+importer that writes a `source` with no entry.
+
 ## Fetched data
 
 Pages and API responses fetched for an import are kept in `cache/` at the
