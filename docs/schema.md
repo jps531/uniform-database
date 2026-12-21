@@ -703,7 +703,9 @@ their games show the drawings made to match.
 
 Patches: the NCAA Tournament's and the WBIT's on their games, as the
 event's patch, from 2006-07; the SEC 75th anniversary's on 2007-08's
-jerseys drawn with it, and the plain SEC patch on 2008-09's. The Final
+jerseys drawn with it. The SEC patch, worn on every jersey from 2008-09
+on, is marked only on 2008-09's (the 2007 jerseys' SEC versions), to tell
+them from the seasons before it; later jerseys are drawn with it. The Final
 Four is a round, not an event, so its two rows show the Final Four
 drawings through `file`. Reviewed row by row on one form (December 2026).
 Loaded into the scratch database: 61 combinations for all 553 games, 89
