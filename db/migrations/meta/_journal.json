@@ -64,6 +64,13 @@
       "when": 1797869654084,
       "tag": "0008_team_display_names",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797891403430,
+      "tag": "0009_games_innings",
+      "breakpoints": true
     }
   ]
 }
