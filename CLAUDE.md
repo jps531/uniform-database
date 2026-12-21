@@ -55,7 +55,10 @@ sports without structural change.
    basketball's games are done from its media guide (through 2009-10) and
    CollegeBasketballData (`scripts/database/cbb_games.py`,
    `configs/imports/cbb_basketball.yaml`), and its uniforms through
-   `hs_uniforms.py --config configs/imports/cbb_uniforms.yaml`. Then the
+   `hs_uniforms.py --config configs/imports/cbb_uniforms.yaml`. Women's
+   basketball's games are done the same way from its media guides and,
+   for the season after them, Wikipedia (`cbb_games.py --config
+   configs/imports/cbb_womens_basketball.yaml`). Then the
    other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
@@ -300,10 +303,12 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             cfb_wikipedia.py fetch|check --dump DIR [--json FILE]
                                                   the import against Wikipedia's season
                                                   pages; the import reads them for venues
-            cbb_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
+            cbb_games.py fetch|check|load --dump DIR [--config FILE] [--database-url URL] [--apply]
                                                   Mississippi State men's basketball: the
                                                   media guide and CollegeBasketballData
-                                                  against the legacy dump, into Postgres;
+                                                  against the legacy dump, into Postgres
+                                                  (--config cbb_womens_basketball.yaml:
+                                                  women's, from its guides and Wikipedia);
                                                   fetch takes the key from CBBD_API_KEY and
                                                   reads the guide with pdftotext (poppler)
             hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]

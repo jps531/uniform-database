@@ -50,7 +50,8 @@ and round, from its `type` as the config's `types` names them
 doesn't name stops the import. A postseason game the legacy database
 doesn't have needs a `games` entry giving its `event` and `round`. A game
 at an event never counts in the conference record. A conference flag the
-legacy type contradicts is a note.
+legacy type contradicts is a difference, field `conference` (`keep:
+legacy` takes the legacy type's).
 
 RULINGS. The guide marks each win since vacated (`[V]`), in every season it
 covers, CBBD's included: each becomes the team's official result
@@ -99,7 +100,7 @@ from publish import slug  # noqa: E402
 CONFIG = Path("configs/imports/cbb_basketball.yaml")
 GUIDE_CACHE = Path("cache/guides")
 SIDES = {"home": "home", "road": "away", "neutral": "neutral"}
-FIELDS = ("score", "date", "side", "missing", "opponent")
+FIELDS = ("score", "date", "side", "missing", "opponent", "conference")
 TOURNAMENT_NOTE = re.compile(r"\bSEC\b.*\bTOURNAMENT\b", re.I)
 AFTER = ("cbbd", "wikipedia")
 
@@ -260,7 +261,8 @@ def wiki_games(text: str, team: str, index: dict, problems: list, notes: list, n
         if (w["section"] or "").lower().startswith("exhibition"):
             continue
         if w["date"] is None or w["points_for"] is None:
-            notes.append(f"{team} {w['date']} vs. {w['opponent']}: not yet played on Wikipedia; not loaded.")
+            when, who = w["date"] or "(no date yet)", w["opponent"] or "an opponent not yet known"
+            notes.append(f"{team} {when} vs. {who}: not yet played on Wikipedia; not loaded.")
             continue
         opponent = resolve(index, names.get(w["opponent"], w["opponent"]))
         if opponent is None:
@@ -313,7 +315,7 @@ def cbbd_games(response: list, name: str, team: str, index: dict, problems: list
     return out
 
 
-def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems: list, notes: list) -> dict:
+def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems: list) -> dict:
     """One game as `team` played it: the source's, with the legacy event and round, and each difference settled."""
     view = {
         "team": team,
@@ -341,13 +343,10 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         return view
     view["legacy"] = [(g["schema"], g["id"], g["name"])]
     view["event"], view["round"] = g["event"], g["round"]
+    found = cfb_games.differences(g, w)
     if g["conference_game"] is not None and g["event"] is None and g["conference_game"] != w["conference_game"]:
-        notes.append(
-            f"{team} {w['date']} vs. {w['opponent']}: the legacy database "
-            f"{'calls' if g['conference_game'] else 'does not call'} it a conference game; the source "
-            f"{'does' if w['conference_game'] else 'does not'}."
-        )
-    for field, (old, new) in cfb_games.differences(g, w).items():
+        found["conference"] = (g["conference_game"], w["conference_game"])
+    for field, (old, new) in found.items():
         keep = decisions.keep(team, g["date"], g["opponent"], field)
         if keep is None:
             where = {"cbbd": "CBBD", "wikipedia": "Wikipedia"}.get(w["source"], "the guide")
@@ -358,9 +357,11 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
             view["date"] = old
         elif keep == "legacy" and field == "score":
             view["score"] = old
+        elif keep == "legacy" and field == "conference":
+            view["conference_game"] = old
         elif keep == "legacy" and old == "neutral":
             view["neutral"] = True
-        elif keep == "legacy":
+        elif keep == "legacy" and field == "side":
             view["side"], view["neutral"] = old, False
     return view
 
@@ -438,7 +439,7 @@ def season_views(root, cfg, program, start, legacy, guide_seasons, cache, index,
     correct_opponents(team, old, web, decisions)
     pairs, unmatched = pair(old, web)
     matched = {id(w): g for g, w in pairs}
-    views = [team_view(team, w, matched.get(id(w)), decisions, problems, notes) for w in web]
+    views = [team_view(team, w, matched.get(id(w)), decisions, problems) for w in web]
     for g in unmatched:
         legacy_only(team, g, decisions, problems, out["dropped"], where)
     return views

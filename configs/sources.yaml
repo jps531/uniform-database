@@ -71,7 +71,11 @@ sources:
       Every Mississippi State and Southern Miss football season checked
       against its season page: dates, scores, sites, venues, head coaches
       and rulings; venues where CollegeFootballData has none. Mississippi
-      State men's basketball seasons where a page exists.
+      State men's basketball seasons where a page exists. Mississippi State
+      women's basketball's 2026-27 games, the season after its media
+      guides, and the guides' disputed games checked against the season
+      and tournament pages.
+    games: true
   msu-football-record-book:
     name: Mississippi State Football 2026 Media Guide, Program History
     publisher: Mississippi State Athletics
@@ -92,6 +96,33 @@ sources:
       Database lacks, and every season's record, checked.
     retrieved: 2026-12-20
     games: true
+  msu-womens-basketball-record-book:
+    name: Mississippi State Women's Basketball 2026-27 Media Guide
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/wbk/202627/wbk_2627mg.pdf
+    used_for: >-
+      Mississippi State women's basketball schedules for every season from
+      1997-98 through 2025-26 but 2018-19 (its year-by-year schedule
+      history, pages 112-122), and every season's record, checked.
+    retrieved: 2026-12-21
+    games: true
+  msu-womens-basketball-record-book-2025:
+    name: Mississippi State Women's Basketball 2025-26 Media Guide
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/wbk/202526/wbk_2526mg.pdf
+    used_for: >-
+      Mississippi State women's basketball's 2018-19 schedule (page 122),
+      which the 2026-27 guide leaves out.
+    retrieved: 2026-12-21
+    games: true
+  msu-womens-basketball-box-scores:
+    name: Mississippi State Women's Basketball Box Scores
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/stats/wbk/200203/ms0308.pdf
+    used_for: >-
+      The score of the 2003 SEC Tournament semifinal against Tennessee
+      (75-76), where the HailStateUnis Database and Wikipedia disagreed.
+    retrieved: 2026-12-21
   usm-football-record-book:
     name: 2026 Southern Miss Football Record Book
     publisher: Southern Miss Athletics

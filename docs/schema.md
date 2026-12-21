@@ -626,6 +626,39 @@ A venue two imports share keeps the details one gave that the other
 doesn't: basketball's Georgia Dome, from CBBD with a city alone, keeps
 football's coordinates.
 
+**Mississippi State women's basketball** (`cbb_games.py --config
+configs/imports/cbb_womens_basketball.yaml`). The same import, from other
+sources: CBBD has no women's games. Every season the old database has, 30
+of them from 1997-98 to 2026-27, is imported in full (935 games); for
+1997-98 to 2009-10 the old database has only the postseason games, so 357
+regular-season games come from the guide alone, with no uniform. Seasons
+through 2025-26 come from the 2026-27 women's media guide's year-by-year
+schedule history (pages 112-122). It sets up to three seasons a page,
+placed differently on each, so `media_guide.py` reads each word's place
+(`pdftotext -bbox`) and starts a column at each `DATE OPPONENT` line. That
+guide leaves out 2018-19, which comes from the 2025-26 guide: a program
+lists its `guides` in order, and a season comes from the first that has
+it. 2026-27, the season after them, comes from its Wikipedia season page
+(`after: wikipedia`): every game but the exhibitions, and none not yet
+played. Every guide season's games add up to its header's record, and the
+loaded seasons' records, overall and SEC, are the guides'.
+
+The guide's score is Mississippi State's first, so a result is read from
+it (the 2022-23 LSU game's `W 59-74` is a typo). Its misspellings
+(`Illinios`), and Howard University, whose plain name is Samford's former
+one, are read through the config's `names`, kept out of teams.yaml. Two
+new kinds of decision: `opponent`, where the 2026-27 guide swaps
+Georgetown and Old Dominion in 2022-23, keeps the old database's; and
+`conference`, a conference flag the old type contradicts (six 2011-12 SEC
+games the guide left unmarked). The 19 games where the old database and
+the guide differ were settled by the review form, against Wikipedia's
+season and tournament pages and one box score: 11 for the guide, 8 for the
+old database. Events are the SEC Tournament, NCAA Tournament, WNIT and
+WBIT, rounds named for the field they leave (the WBIT's first round is its
+Round of 32, the 48-team WNIT's second round in 2007 and 2008 its Round of
+32), the NCAA final its own `National Championship`. Loaded into the
+scratch database: 935 games, a second run inserting nothing.
+
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one
 `uniform` table instead of a table per piece: each row is a whole uniform,

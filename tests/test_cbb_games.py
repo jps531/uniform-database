@@ -16,6 +16,7 @@ import helpers
 import hs_games
 import media_guide
 import pytest
+import wikipedia
 import yaml
 from pg import Problems
 from test_cbbd import game
@@ -42,8 +43,9 @@ CONFIG = {
         {
             "team": MS,
             "schema": "mbktabledata",
-            "guide": {"url": "https://example.com/pdf/Guide.pdf", "pages": [1, 2], "through": 2009,
-                      "source": "msu-mens-basketball-record-book"},
+            "through": 2009,
+            "guides": [{"url": "https://example.com/pdf/Guide.pdf", "pages": [1, 2],
+                        "source": "msu-mens-basketball-record-book"}],
         }
     ],
     "types": {
@@ -118,7 +120,7 @@ def site(project, tmp_path, monkeypatch) -> dict:
     dump = tmp_path / "dump"
     dump.mkdir()
     dump_file(dump)
-    guide = media_guide.pdf_path(project / cbb_games.GUIDE_CACHE, CONFIG["programs"][0]["guide"]["url"])
+    guide = media_guide.pdf_path(project / cbb_games.GUIDE_CACHE, CONFIG["programs"][0]["guides"][0]["url"])
     guide.parent.mkdir(parents=True)
     guide.write_bytes(b"%PDF")
     monkeypatch.setattr(media_guide, "text", lambda pdf, first, last: GUIDE)
@@ -227,7 +229,7 @@ def test_missing_sources_and_bad_config(site):
     site["cache"].joinpath("games", "mississippi_state-2011.json").unlink()
     lines = problems(site)
     assert lines[:3] == [
-        "No media guide for Mississippi State: run `cbb_games.py fetch` first.",
+        "No media guide Guide.pdf for Mississippi State: run `cbb_games.py fetch` first.",
         "Media guide Mississippi State: no season 2009-10.",
         "No CBBD games for Mississippi State 2010-11: run `cbb_games.py fetch` first.",
     ]
@@ -235,6 +237,11 @@ def test_missing_sources_and_bad_config(site):
         ({"decisions": [{"field": "score", "keep": "cfbd"}]}, "Decision"),
         ({"venues": {"Arena": {"capacity": 1}}}, "Venue Arena: keys must be among"),
         ({"types": {"SEC": {"league": True}}}, "Type 'SEC': keys must be among"),
+        ({"programs": [{**CONFIG["programs"][0], "after": "espn"}]}, "Program Mississippi State: `after` must be"),
+        (
+            {"programs": [{**CONFIG["programs"][0], "after": "wikipedia"}]},
+            "Program Mississippi State: `after: wikipedia`",
+        ),
     ):
         config(site, **changes)
         assert problems(site)[0].startswith(start)
@@ -253,13 +260,19 @@ def test_a_guide_problem_and_a_vacated_game_not_imported(site, monkeypatch):
     ]
 
 
-def test_a_conference_flag_the_legacy_type_contradicts_is_a_note(site):
-    """A legacy SEC game the source doesn't call a conference game, outside any event, is noted."""
+def test_a_conference_flag_the_legacy_type_contradicts_is_a_difference(site):
+    """A legacy game whose type contradicts the source's conference flag, outside any event, needs a decision."""
     games = [*LEGACY_GAMES[:1], (2, "09-2010", "2010-01-05", "LSU", "Win", 70, 60, "Non-Conference", "home", 1),
              *LEGACY_GAMES[2:]]  # fmt: skip
     dump_file(site["dump"], games=games)
-    notes = build(site)["notes"]
-    assert f"{MS} 2010-01-05 vs. LSU: the legacy database does not call it a conference game; the source does." in notes
+    assert problems(site) == [
+        f"{MS} 2010-01-05 vs. LSU: conference is False in the legacy database, True in the guide."
+    ]
+    decide = {"team": MS, "date": date(2010, 1, 5), "opponent": "LSU", "field": "conference"}
+    config(site, decisions=[*CONFIG["decisions"], {**decide, "keep": "legacy"}])
+    assert by_opponent(build(site))["LSU"]["conference_game"] is False
+    config(site, decisions=[*CONFIG["decisions"], {**decide, "keep": "source"}])
+    assert by_opponent(build(site))["LSU"]["conference_game"] is True
 
 
 def test_seasons_and_labels():
@@ -278,9 +291,10 @@ def test_main_fetch_check_and_problems(site, monkeypatch, capsys):
     asked = []
     monkeypatch.setattr(media_guide, "fetch", lambda cache, url: asked.append(url) or True)
     monkeypatch.setattr(cbbd, "fetch", lambda cache, seasons: asked.extend(seasons) or 1)
+    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles: asked.extend(titles) or 0)
     assert run(site, "fetch") == 0
     assert asked == ["https://example.com/pdf/Guide.pdf", (MS, "mississippi_state", 2011)]
-    assert "Fetched 1 guide(s) and 1 CBBD response(s)" in capsys.readouterr().out
+    assert "Fetched 1 guide(s), 1 CBBD response(s) and 0 Wikipedia page(s)" in capsys.readouterr().out
     assert run(site, "check") == 0
     out = capsys.readouterr().out
     assert "2 seasons and 7 games." in out
@@ -335,3 +349,167 @@ def test_load_writes_and_reruns(site, database, capsys):
     assert helpers.rows(
         database, "SELECT official_result::text FROM appearances WHERE official_result IS NOT NULL"
     ) == [("vacated",)]
+
+
+W_TEAMS = {"teams": {MS: None, "Troy": None, "LSU": None, "Georgetown": None, "Old Dominion": None,
+                     "Howard Bison": None, "Samford": {"former_names": [{"name": "Howard", "last": 1964}]},
+                     "Illinois": None}}  # fmt: skip
+W_CONFIG_PATH = "configs/imports/w.yaml"
+W_CONFIG = {
+    "sport": "womens_basketball",
+    "programs": [
+        {
+            "team": MS,
+            "schema": "wbktabledata",
+            "through": 2023,
+            "guides": [
+                {"url": "https://example.com/wbk_2627mg.pdf", "pages": [1, 1], "layout": "columns", "source": "new"},
+                {"url": "https://example.com/wbk_2526mg.pdf", "pages": [2, 2], "layout": "columns", "source": "old"},
+            ],
+            "after": "wikipedia",
+            "wikipedia": "{label} Mississippi State Bulldogs women's basketball team",
+        }
+    ],
+    "types": {"SEC": {"conference_game": True}, "Non-Conference": {"conference_game": False}},
+    "decisions": [
+        {"team": MS, "date": date(2022, 11, 25), "opponent": "Georgetown", "field": "opponent", "keep": "legacy"},
+        {"team": MS, "date": date(2022, 12, 19), "opponent": "Old Dominion", "field": "opponent", "keep": "legacy"},
+    ],
+    "names": {"Howard": "Howard Bison", "Illinios": "Illinois"},
+}  # fmt: skip
+W_GUIDES = {
+    "wbk_2627mg.pdf": """2022-23 (3-0, 1-0)
+DATE OPPONENT MSU/OPP RESULTS
+11/25 (1) vs. Old Dominion -/- W 67-32
+12/19 vs. Georgetown -/- W 83-47
+1/5 LSU * -/- W 70-60
+""",
+    "wbk_2526mg.pdf": """2022-23 (1-0, 0-0)
+DATE OPPONENT MSU/OPP RESULTS
+11/25 Troy -/- W 1-0
+2023-24 (2-0, 0-0)
+DATE OPPONENT MSU/OPP RESULTS
+11/10 Howard -/- W 80-60
+11/12 Illinios -/- L 70-50
+""",
+}
+W_SEASONS = [("22-2023", "Sam Purcell", 0, 0, 0, 0), ("23-2024", "Sam Purcell", 0, 0, 0, 0),
+             ("24-2025", "Sam Purcell", 0, 0, 0, 0)]  # fmt: skip
+W_GAMES = [
+    (1, "22-2023", "2022-11-25", "Georgetown", "Win", 67, 32, "Non-Conference", "neutral", 1),
+    (2, "22-2023", "2022-12-19", "Old Dominion", "Win", 83, 47, "Non-Conference", "netural", 1),
+    (3, "22-2023", "2023-01-05", "LSU", "Win", 70, 60, "SEC", "home", 1),
+    (4, "23-2024", "2023-11-10", "Howard Bison", "Win", 80, 60, "Non-Conference", "home", 1),
+    (5, "24-2025", "2024-11-07", "Troy", "Win", 100, 56, "Non-Conference", "home", 1),
+]
+W_PAGE = """
+!colspan=9 | Exhibition
+{{CBB schedule entry
+| date = October 30, 2024
+| opponent = Nowhere State
+| score = 90–40
+}}
+!colspan=9 | Non-conference regular season
+{{CBB schedule entry
+| date = November 7, 2024
+| nonconf = yes
+| opponent = [[Troy Trojans women's basketball|Troy]]
+| score = 100–56
+| site_stadium = [[Humphrey Coliseum]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+}}
+!colspan=9 | SEC tournament
+{{CBB schedule entry
+| date = March 5, 2025
+| neutral = yes
+| opponent = LSU
+| score =
+}}
+{{CBB schedule entry
+| date = TBA
+}}
+"""
+
+
+@pytest.fixture
+def wsite(project, tmp_path, monkeypatch) -> dict:
+    """A women's project: two columned guides, a Wikipedia season after them, and a dump."""
+    (project / "configs" / "teams.yaml").write_text(yaml.safe_dump(W_TEAMS))
+    (project / "configs" / "imports").mkdir(exist_ok=True)
+    (project / W_CONFIG_PATH).write_text(yaml.safe_dump(W_CONFIG))
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    dump_file(dump, W_SEASONS, W_GAMES)
+    path = dump / "dump-mbktabledata-202612171821.sql"
+    path.rename(dump / "dump-wbktabledata-202612171822.sql")
+    for name in W_GUIDES:
+        pdf = project / cbb_games.GUIDE_CACHE / name
+        pdf.parent.mkdir(parents=True, exist_ok=True)
+        pdf.write_bytes(b"%PDF")
+    monkeypatch.setattr(media_guide, "column_text", lambda pdf, first, last: W_GUIDES[pdf.name])
+    title = "2024\u201325 Mississippi State Bulldogs women's basketball team"
+    page = wikipedia.page_path(project / wikipedia.CACHE, title)
+    page.parent.mkdir(parents=True)
+    page.write_text(W_PAGE)
+    return {"root": project, "dump": dump, "cache": project / cbbd.CACHE, "page": page}
+
+
+def wbuild(wsite, **changes) -> dict:
+    """cbb_games.build on the women's site, its config changed by `changes`."""
+    (wsite["root"] / W_CONFIG_PATH).write_text(yaml.safe_dump({**W_CONFIG, **changes}))
+    return cbb_games.build(wsite["root"], wsite["dump"], wsite["cache"], cbb_games.Path(W_CONFIG_PATH))
+
+
+def test_womens_guides_and_wikipedia(wsite):
+    """The first guide with a season gives it; `names` and opponent decisions settle names; Wikipedia gives the rest."""
+    result = wbuild(wsite)
+    games = by_opponent(result)
+    assert sorted(games) == ["Georgetown", "Howard Bison", "Illinois", "LSU", "Old Dominion", "Troy"]
+    assert [games[k]["source"] for k in ("Georgetown", "LSU", "Howard Bison", "Troy")] == [
+        "new", "new", "old", "wikipedia",
+    ]  # fmt: skip
+    assert len(games["Georgetown"]["legacy"]) == len(games["Old Dominion"]["legacy"]) == 1
+    assert games["LSU"]["conference_game"] is True
+    illinois = games["Illinois"]
+    assert (illinois["home_score"], illinois["away_score"]) == (70, 50)
+    troy = games["Troy"]
+    assert (troy["venue"], troy["home"], troy["neutral"]) == ("Humphrey Coliseum", MS, False)
+    assert result["venues"]["Humphrey Coliseum"] == {"city": "Starkville", "state": "MS"}
+    assert f"{MS} 2025-03-05 vs. LSU: not yet played on Wikipedia; not loaded." in result["notes"]
+    assert (
+        f"{MS} (no date yet) vs. an opponent not yet known: not yet played on Wikipedia; not loaded." in result["notes"]
+    )
+    assert "Media guide 2023-24: 2023-11-12 Illinios reads L 70-50; the score decides." in result["notes"]
+    assert result["source"] == "the media guide or Wikipedia"
+
+
+def test_womens_problems(wsite):
+    """A wrong opponent with no decision, an unknown Wikipedia opponent and a missing page stop the import."""
+    wsite["page"].write_text(W_PAGE.replace("[[Troy Trojans women's basketball|Troy]]", "Somebody"))
+    with pytest.raises(Problems) as e:
+        wbuild(wsite, decisions=[])
+    assert e.value.lines == [
+        f"{MS} 2022-11-25 vs. Georgetown: in the legacy database, not in the guide.",
+        f"{MS} 2022-12-19 vs. Old Dominion: in the legacy database, not in the guide.",
+        f"Wikipedia {MS} 2024-11-07: opponent 'Somebody' is not in configs/teams.yaml.",
+        f"{MS} 2024-11-07 vs. Troy: in the legacy database, not in Wikipedia.",
+    ]
+    wsite["page"].unlink()
+    with pytest.raises(Problems) as e:
+        wbuild(wsite)
+    assert e.value.lines == [f"No Wikipedia page for {MS} 2024-25: run `cbb_games.py fetch` first."]
+
+
+def test_womens_fetch_asks_for_wikipedia_pages(wsite, monkeypatch, capsys):
+    """fetch asks for each guide and each season after them from Wikipedia, and nothing from CBBD."""
+    asked = []
+    monkeypatch.setattr(media_guide, "fetch", lambda cache, url: asked.append(url) or False)
+    monkeypatch.setattr(cbbd, "fetch", lambda cache, seasons: asked.extend(seasons) or 0)
+    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles: asked.extend(titles) or 1)
+    args = ["fetch", "--config", W_CONFIG_PATH, "--dump", str(wsite["dump"]), "--root", str(wsite["root"])]
+    assert cbb_games.main(args) == 0
+    assert asked == [
+        "https://example.com/wbk_2627mg.pdf", "https://example.com/wbk_2526mg.pdf",
+        "2024\u201325 Mississippi State Bulldogs women's basketball team",
+    ]  # fmt: skip
+    assert "0 CBBD response(s) and 1 Wikipedia page(s)" in capsys.readouterr().out
