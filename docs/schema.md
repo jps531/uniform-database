@@ -926,6 +926,15 @@ output. Run it after the games; a rerun replaces the seeds.
   1994, 1999 and 2001 are unseeded too, by the site owner's word.
   Checked against hailstateunis.com's postseason graphics, which differ in
   five seeds; the config says why Wikipedia's are kept.
+- **Women's basketball** (`configs/imports/womens_basketball_seeds.yaml`):
+  Mississippi State's 104 NCAA, WNIT, WBIT and SEC Tournament games, read
+  from Wikipedia's page for each tournament and checked against
+  hailstateunis.com's postseason graphics, which differ only in 2001's SEC
+  Tournament and fill what the pages leave out; the config lists both.
+  Loaded into a scratch database: 200 seeds (81 regional, 17 national, 102
+  SEC Tournament), both teams seeded in 91 games; a second run changed
+  nothing. The other 13 are the 12 WNIT games, which had no seeds, and the
+  2024 WBIT's first round, Georgia Tech being unseeded.
 
 ## Sources
 

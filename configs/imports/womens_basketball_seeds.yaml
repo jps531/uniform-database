@@ -1,0 +1,211 @@
+# Tournament seeds in women's basketball, for scripts/database/seeds.py: each
+# team's seed in the tournaments the database has games of, for both sides
+# of a game. docs/schema.md, "Tournament seeds", has what each kind means.
+#
+# `season` is the year the season began: the 2017 tournaments are 2016's.
+#
+# Every seed was read from Wikipedia's page for that year's tournament
+# (`{year} NCAA Division I women's basketball tournament`, `{year} Women's
+# Basketball Invitation Tournament`, `{year} SEC women's basketball
+# tournament`) and compared with the graphics on hailstateunis.com's page of
+# women's basketball postseason uniforms. The two agree but for 2001's SEC
+# Tournament, where the graphic has State 10 and Arkansas 7. Wikipedia's
+# bracket is kept: it has Ole Miss 10 against South Carolina 7, and Arkansas
+# going on to play the 3 seed, Florida, as the 6-11 winner does.
+#
+# From the graphics alone, Wikipedia's page having none:
+# - the 2005 SEC Tournament's seeds;
+# - four NCAA seeds, whose line in Wikipedia's bracket is that seed's:
+#   State 7 (1999), Boston College 5 (2002), Manhattan 14 (2003), Texas 6
+#   (2009);
+# - the overall ranks of 2017's 1 seeds.
+#
+# An NCAA seed is `regional`, under the name the page gives the region.
+# `national` ranks a year's four NCAA 1 seeds among themselves; the years
+# whose 1 seeds State was or met are 2016 to 2019 and 2025.
+#
+# The WBIT seeded the top four teams of each bracket, which the page doesn't
+# name (`~`); Georgia Tech was unseeded.
+#
+# The WNITs are `unseeded`: "Teams are not seeded in the WNIT" (Wikipedia, `2008
+# Women's National Invitation Tournament`), and neither the other years'
+# pages nor the graphics show any.
+
+sport: womens_basketball
+
+tournaments:
+  # ----------------------------------------------------------- NCAA Tournament
+  - event: NCAA Tournament
+    season: 1998
+    regional:
+      Midwest Region: { Mississippi State: 7, NC State: 10 }
+  - event: NCAA Tournament
+    season: 1999
+    regional:
+      West Region: { Mississippi State: 3, UAB: 11, St. Peter's: 14 }
+  - event: NCAA Tournament
+    season: 2001
+    regional:
+      West Region: { Texas Tech: 4, Boston College: 5, Mississippi State: 12 }
+  - event: NCAA Tournament
+    season: 2002
+    regional:
+      Midwest Region: { Mississippi State: 3, New Mexico: 6, Manhattan: 14 }
+  - event: NCAA Tournament
+    season: 2008
+    regional:
+      Berkeley Regional: { Ohio State: 3, Texas: 6, Mississippi State: 11 }
+  - event: NCAA Tournament
+    season: 2009
+    regional:
+      Dayton Regional: { Ohio State: 2, Florida State: 3, Mississippi State: 7, Middle Tennessee: 10 }
+  - event: NCAA Tournament
+    season: 2014
+    regional:
+      Spokane Regional: { Duke: 4, Mississippi State: 5, Tulane: 12 }
+  - event: NCAA Tournament
+    season: 2015
+    regional:
+      Bridgeport Regional: { UConn: 1, Michigan State: 4, Mississippi State: 5, UT Chattanooga: 12 }
+    national: { UConn: 1 }
+  - event: NCAA Tournament
+    season: 2016
+    regional:
+      Oklahoma City Regional: { Baylor: 1, Mississippi State: 2, Washington: 3, DePaul: 7, Troy: 15 }
+      Bridgeport Regional: { UConn: 1 }
+      Stockton Regional: { South Carolina: 1 }
+    national: { UConn: 1, South Carolina: 3, Baylor: 4 }
+  - event: NCAA Tournament
+    season: 2017
+    regional:
+      Kansas City Regional: { Mississippi State: 1, UCLA: 3, NC State: 4, Oklahoma State: 9, Nicholls: 16 }
+      Lexington Regional: { Louisville Cardinals: 1 }
+      Spokane Regional: { Notre Dame: 1 }
+    national: { Mississippi State: 2, Louisville Cardinals: 3, Notre Dame: 4 }
+  - event: NCAA Tournament
+    season: 2018
+    regional:
+      Portland Regional: { Mississippi State: 1, Oregon: 2, Arizona State: 5, Clemson: 9, Southern: 16 }
+    national: { Mississippi State: 4 }
+  - event: NCAA Tournament
+    season: 2022
+    regional:
+      Greenville Regional 1: { Notre Dame: 3, Creighton: 6, Illinois: 11, Mississippi State: 11 }
+  - event: NCAA Tournament
+    season: 2024
+    regional:
+      Spokane Regional 4: { USC: 1, California: 8, Mississippi State: 9 }
+    national: { USC: 4 }
+  # ---------------------------------------------------------------------- WNIT
+  - event: WNIT
+    season: 1997
+    unseeded: true
+  - event: WNIT
+    season: 2000
+    unseeded: true
+  - event: WNIT
+    season: 2004
+    unseeded: true
+  - event: WNIT
+    season: 2006
+    unseeded: true
+  - event: WNIT
+    season: 2007
+    unseeded: true
+  - event: WNIT
+    season: 2013
+    unseeded: true
+  # ---------------------------------------------------------------------- WBIT
+  - event: WBIT
+    season: 2023
+    regional:
+      ~: { Penn State: 1, Mississippi State: 2, TCU: 3 }
+    unseeded: [Georgia Tech]
+  # ------------------------------------------------------------ SEC Tournament
+  - event: SEC Tournament
+    season: 1997
+    tournament: { Tennessee: 1, Kentucky: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 1998
+    tournament: { Georgia: 3, Mississippi State: 6, Arkansas: 11 }
+  - event: SEC Tournament
+    season: 1999
+    tournament: { Georgia: 1, Tennessee: 2, Auburn: 4, Mississippi State: 5, Ole Miss: 12 }
+  - event: SEC Tournament
+    season: 2000
+    tournament: { Arkansas: 6, Mississippi State: 11 }
+  - event: SEC Tournament
+    season: 2001
+    tournament: { Mississippi State: 5, Kentucky: 12 }
+  - event: SEC Tournament
+    season: 2002
+    tournament: { Tennessee: 1, Mississippi State: 4, South Carolina: 5 }
+  - event: SEC Tournament
+    season: 2003
+    tournament: { Tennessee: 1, Mississippi State: 8, Arkansas: 9 }
+  - event: SEC Tournament
+    season: 2004
+    tournament: { Mississippi State: 6, Arkansas: 11 }
+  - event: SEC Tournament
+    season: 2005
+    tournament: { Florida: 5, Mississippi State: 12 }
+  - event: SEC Tournament
+    season: 2006
+    tournament: { Mississippi State: 6, Florida: 11 }
+  - event: SEC Tournament
+    season: 2007
+    tournament: { Ole Miss: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 2008
+    tournament: { LSU: 3, Mississippi State: 6, South Carolina: 11 }
+  - event: SEC Tournament
+    season: 2009
+    tournament: { Kentucky: 2, Mississippi State: 3, Georgia: 6 }
+  - event: SEC Tournament
+    season: 2010
+    tournament: { Vanderbilt: 3, Auburn: 6, Mississippi State: 11 }
+  - event: SEC Tournament
+    season: 2011
+    tournament: { Vanderbilt: 7, Mississippi State: 10 }
+  - event: SEC Tournament
+    season: 2012
+    tournament: { Mississippi State: 12, Alabama: 13 }
+  - event: SEC Tournament
+    season: 2013
+    tournament: { Florida: 5, Missouri: 12, Mississippi State: 13 }
+  - event: SEC Tournament
+    season: 2014
+    tournament: { Mississippi State: 3, Kentucky: 6 }
+  - event: SEC Tournament
+    season: 2015
+    tournament: { South Carolina: 1, Mississippi State: 3, Tennessee: 7, Vanderbilt: 11 }
+  - event: SEC Tournament
+    season: 2016
+    tournament: { South Carolina: 1, Mississippi State: 2, Texas A&M: 6, LSU: 7 }
+  - event: SEC Tournament
+    season: 2017
+    tournament: { Mississippi State: 1, South Carolina: 2, Texas A&M: 5, Kentucky: 9 }
+  - event: SEC Tournament
+    season: 2018
+    tournament: { Mississippi State: 1, Missouri: 5, Tennessee: 8, Arkansas: 10 }
+  - event: SEC Tournament
+    season: 2019
+    tournament: { South Carolina: 1, Mississippi State: 2, Kentucky: 3, LSU: 7 }
+  - event: SEC Tournament
+    season: 2020
+    tournament: { LSU: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 2021
+    tournament: { Kentucky: 7, Mississippi State: 10 }
+  - event: SEC Tournament
+    season: 2022
+    tournament: { Mississippi State: 5, Texas A&M: 13 }
+  - event: SEC Tournament
+    season: 2023
+    tournament: { Mississippi State: 8, Texas A&M: 9 }
+  - event: SEC Tournament
+    season: 2024
+    tournament: { Ole Miss: 7, Mississippi State: 10, Missouri: 15 }
+  - event: SEC Tournament
+    season: 2025
+    tournament: { Florida: 12, Mississippi State: 13 }
