@@ -22,6 +22,13 @@ uniforms instead (men's basketball, cbb_uniforms.yaml: each game names a
 seasons span two years (`19-2020` begins in 2019, and its elements are
 2020's).
 
+A program the legacy database lacks (Southern Miss baseball,
+usm_baseball_uniforms.yaml) has no `schema`: its config names its `slots`
+and lists what it wore in each of its `games`, from its owner's own
+records, one element per slot. `files` says which drawing an element's
+games show, by season, game or the patch worn. Such a config needs no
+--dump.
+
 NUMBERS. A program's `numbers` rules (see hs_uniforms.yaml) give each game
 a number and, where known, its player: the narrowest rule that covers the
 game, of game, combination, jersey, seasons and the program's default. They
@@ -112,6 +119,10 @@ def layout(cfg: dict) -> dict:
     then maps that table's rows, and `combination` is None.
     """
     spec = cfg.get("legacy")
+    if cfg.get("slots"):
+        if spec is not None or "jersey" not in cfg["slots"]:
+            raise Problems(["`slots`: a jersey among them, and no `legacy`: it is for programs the dump lacks."])
+        return {"slots": dict.fromkeys(cfg["slots"]), "combination": None, "game": None}
     if spec is None:
         return {"slots": {s: (s, *cols) for s, cols in LEGACY.items()}, "combination": COMBINATION, "game": "comboID"}
     keys = {"slots", "table", "id", "name", "image"}
@@ -250,6 +261,57 @@ def unconfirmed_games(value) -> list | None:
     return out
 
 
+def worn_program(program: dict, slots: list) -> dict:
+    """A program listing its own `games`, checked: its number rules, games, `files` and `patches`.
+
+    `games` maps a game's day (`2021-05-27 game 1` in a doubleheader) to
+    its element names, one per slot in the config's order. A `files` rule is
+    {element, file, slot?, seasons?, games?, patch?}: the file, or the files
+    in order as a row's `file` gives them, that the element's games show in
+    those seasons, on those days, or wearing that patch; the last rule that
+    fits a game wins. A `patches` rule is {token, games, slot?}.
+    """
+    team, wrong = program["team"], []
+    rules = [number_rule(r, len(slots)) for r in program.get("numbers") or []]
+    if None in rules:
+        wrong.append(f"{team} numbers: a rule is malformed (see number_rule).")
+    games = {str(day): names for day, names in (program.get("games") or {}).items()}
+    wrong += [
+        f"{team} {day}: give one element per slot ({', '.join(slots)})."
+        for day, names in games.items()
+        if not (isinstance(names, list) and len(names) == len(slots) and all(isinstance(n, str) for n in names))
+    ]
+    files = []
+    for rule in program.get("files") or []:
+        stems = rule.get("file")
+        stems = [stems] if isinstance(stems, str) else stems
+        seasons = rule.get("seasons")
+        if (
+            not set(rule) <= {"element", "file", "slot", "seasons", "games", "patch"}
+            or not isinstance(rule.get("element"), str)
+            or not (isinstance(stems, list) and stems)
+            or rule.get("slot", "jersey") not in slots
+            or not (seasons is None or isinstance(seasons, list) and len(seasons) == 2)
+        ):
+            wrong.append(f"{team} files {rule}: give an element and file, and optionally slot, seasons, games, patch.")
+            continue
+        days = {str(d) for d in rule["games"]} if "games" in rule else None
+        files.append({"slot": "jersey", "seasons": None, "patch": None, **rule, "file": stems, "games": days})
+    patches = []
+    for rule in program.get("patches") or []:
+        if not {"token", "games"} <= set(rule) <= {"token", "games", "slot"} or rule.get("slot", "jersey") not in slots:
+            wrong.append(f"{team} patch {rule}: give a token and its games, and optionally a slot.")
+            continue
+        patches.append({"slot": "jersey", **rule, "games": [str(d) for d in rule["games"]]})
+    unconfirmed = unconfirmed_games(program.get("unconfirmed") or [])
+    if unconfirmed is None:
+        wrong.append(f"{team} unconfirmed: list groups of games (their dates) and a reason.")
+    if wrong:
+        raise Problems(wrong)
+    return {**program, "numbers": rules, "games": games, "files": files, "patches": patches,
+            "unconfirmed": unconfirmed}  # fmt: skip
+
+
 def load_config(root: Path, path: Path = CONFIG) -> dict:
     """The mapping config at `path`, each slot's map normalized by `entry` and each program's patches checked.
 
@@ -262,6 +324,9 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
     slots = list(lay["slots"])
     if cfg.get("seasons") not in (None, "academic"):
         raise Problems(["`seasons`: leave it out, or give `academic`."])
+    if lay["game"] is None:
+        cfg["programs"] = [worn_program(p, slots) for p in cfg["programs"]]
+        return cfg
     for program in cfg["programs"]:
         for slot in slots:
             mapping = {}
@@ -346,7 +411,79 @@ def spans(worn: list) -> list:
     return sorted(((k, *v) for k, v in out.items()), key=lambda s: (s[1], str(s[0])))
 
 
-def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dict:
+def shown_files(matches: list) -> list:
+    """The files of each list in turn, for the views no earlier list has taken."""
+    files = []
+    for found in matches:
+        taken = {f["viewpoint"] for f in files}
+        files += [f for f in found if f["viewpoint"] not in taken]
+    return files
+
+
+def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: dict, patches: set) -> tuple:
+    """(What the load writes for a program that lists its own games, [problems])."""
+    team, problems, games = program["team"], [], []
+    used_files, dated = set(), {}
+    for rule in program["patches"]:
+        if rule["token"] not in patches:
+            problems.append(f"{team} patch {rule['token']!r} is not a {sport} patch in the vocabulary.")
+        problems += [
+            f"{team} patch {rule['token']}: no game on {d}." for d in rule["games"] if d not in program["games"]
+        ]
+        for day in rule["games"]:
+            dated.setdefault(day, set()).add((rule["slot"], rule["token"]))
+    for n, rule in enumerate(program["files"]):
+        for stem in rule["file"]:
+            if not named(by_element, (team, sport, rule["slot"], rule["element"]), stem):
+                problems.append(f"{team} {rule['slot']} {rule['element']!r} has no file {stem!r}.")
+    for day, names in sorted(program["games"].items()):
+        year = int(day[:4])
+        if bad := [(s, e) for s, e in zip(slots, names, strict=True) if e not in known[s]]:
+            problems += [f"{team} {day}: {e!r} is not a {team} {s} element in the inventory." for s, e in bad]
+            continue
+        worn, shown = dated.get(day, set()), []
+        for slot, name in zip(slots, names, strict=True):
+            fits = [
+                (n, r)
+                for n, r in enumerate(program["files"])
+                if (r["slot"], r["element"]) == (slot, name)
+                and (r["seasons"] is None or r["seasons"][0] <= year <= r["seasons"][1])
+                and (r["games"] is None or day in r["games"])
+                and (r["patch"] is None or (slot, r["patch"]) in worn)
+            ]
+            if fits:
+                n, rule = fits[-1]
+                used_files.add(n)
+                found = shown_files([named(by_element, (team, sport, slot, name), stem) for stem in rule["file"]])
+                shown += [(slot, f["viewpoint"], f["path"]) for f in found]
+        rule = number_for(program["numbers"], tuple(names), year, day, slots.index("jersey"))
+        said = program["numbers"][rule] if rule is not None else {}
+        games.append(
+            {"id": None, "year": year, "date": day, "elements": tuple(names), "patches": sorted(worn),
+             "files": sorted(shown), "rule": rule, "number": said.get("number"), "player": said.get("player"),
+             "unconfirmed": dict(program["unconfirmed"]).get(day)}
+        )  # fmt: skip
+    problems += [
+        f"{team} files {r['element']} {r['file'][0]!r}: no game shows it."
+        for n, r in enumerate(program["files"])
+        if n not in used_files
+    ]
+    problems += [f"{team} unconfirmed {d}: no game was played then." for d, _ in program["unconfirmed"] if d not in program["games"]]  # fmt: skip
+    problems += rule_problems(team, program["numbers"], games)
+    return {
+        "team": team,
+        "schema": None,
+        "event_patches": None,
+        "event_patches_from": None,
+        "games": games,
+        "combinations": sorted({g["elements"] for g in games}),
+        "numbers": program["numbers"],
+        "unshown": unshown(games, by_element, team, sport, slots),
+        "legacy_rows": [],
+    }, problems
+
+
+def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG) -> dict:
     """Everything the load writes: {"programs": […]}; raises Problems if any row, element, file, patch or game doesn't map."""
     cfg = load_config(root, config)
     sport, lay = cfg["sport"], cfg["layout"]
@@ -363,12 +500,19 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
             by_element.setdefault(f["element"], []).append(f)
     problems, programs = [], []
     for program in cfg["programs"]:
-        team, schema = program["team"], program["schema"]
-        legacy = legacy_dump.read_schema(dump, schema)
+        team, schema = program["team"], program.get("schema")
         known = {
             slot: {name: e for (t, s, sl, name), e in found.items() if (t, s, sl) == (team, sport, slot)}
             for slot in slots
         }
+        if lay["game"] is None:
+            worn, wrong = build_worn(program, slots, sport, known, by_element, patches)
+            programs.append(worn)
+            problems += wrong
+            continue
+        if dump is None:
+            raise Problems([f"{schema}: give the legacy dump's folder with --dump."])
+        legacy = legacy_dump.read_schema(dump, schema)
         rows = {slot: {r[lay["slots"][slot][1]]: r for r in legacy[lay["slots"][slot][0]]} for slot in slots}
         empty = {slot: {i for i, r in rows[slot].items() if r[lay["slots"][slot][2]] is None} for slot in slots}
         if lay["combination"] is None:  # a row no game names is a combination never worn: it needn't be mapped
@@ -799,6 +943,23 @@ def write_numbers(cur, program: int, rules: list, ids: dict, combos: dict, appea
         counts["number rules"] += 1
 
 
+def game_id(cur, team: int, sport: str, schema: str | None, g: dict) -> int | None:
+    """The database's game for one the import read: by its legacy row, or by the team's own date and doubleheader game."""
+    if schema is not None:
+        return one(
+            cur,
+            "SELECT game_id FROM legacy_rows WHERE schema = %s AND \"table\" = 'game' AND legacy_id = %s",
+            (schema, str(g["id"])),
+        )
+    day, _, number = g["date"].partition(" game ")
+    return one(
+        cur,
+        "SELECT g.id FROM games g JOIN appearances a ON a.game_id = g.id WHERE a.team_id = %s AND g.sport = %s "
+        "AND g.played_on = %s AND g.game_of_day IS NOT DISTINCT FROM %s",
+        (team, sport, day, int(number) if number else None),
+    )
+
+
 def file_ids(cur, paths: set) -> dict:
     """{artwork path: element_files id} for those of `paths` in the database."""
     cur.execute("SELECT path, id FROM element_files WHERE path = ANY(%s)", (sorted(paths),))
@@ -819,7 +980,7 @@ def load(conn, result: dict) -> dict:
     counts = {
         "combinations inserted": 0,
         "appearances given a combination": 0,
-        "legacy games not in the database": 0,
+        "games not in the database": 0,
         "unconfirmed uniforms": 0,
         "patches recorded": 0,
         "files shown": 0,
@@ -866,13 +1027,9 @@ def load(conn, result: dict) -> dict:
             team = one(cur, "SELECT id FROM teams WHERE name = %s", (p["team"],))
             appearances = {}
             for g in p["games"]:
-                game = one(
-                    cur,
-                    "SELECT game_id FROM legacy_rows WHERE schema = %s AND \"table\" = 'game' AND legacy_id = %s",
-                    (p["schema"], str(g["id"])),
-                )
+                game = game_id(cur, team, sport, p["schema"], g)
                 if game is None:
-                    counts["legacy games not in the database"] += 1
+                    counts["games not in the database"] += 1
                     continue
                 cur.execute(
                     "UPDATE appearances SET combination_id = %s, unconfirmed_reason = %s "
@@ -951,7 +1108,7 @@ def main(argv=None, connector=connect) -> int:
         description=__doc__.split("\n\n")[1], formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("command", choices=("check", "load"))
-    parser.add_argument("--dump", required=True, help="the folder of legacy mysqldump files")
+    parser.add_argument("--dump", help="the folder of legacy mysqldump files, for programs it has")
     parser.add_argument("--config", help=f"the mapping config, from the project root (default: {CONFIG})")
     parser.add_argument("--inventory", help=f"the inventory to read elements from (default: {elements.INVENTORY})")
     parser.add_argument("--database-url", help="for load: the database (default: DATABASE_URL)")
@@ -962,7 +1119,7 @@ def main(argv=None, connector=connect) -> int:
     inventory = Path(args.inventory) if args.inventory else root / elements.INVENTORY
     config = Path(args.config) if args.config else CONFIG
     try:
-        result = build(root, Path(args.dump).expanduser(), inventory, config)
+        result = build(root, Path(args.dump).expanduser() if args.dump else None, inventory, config)
     except Problems as e:
         print(f"{len(e.lines)} problem(s) to settle in {config.as_posix()}:")
         for line in e.lines:

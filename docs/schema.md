@@ -716,6 +716,27 @@ by the review forms: the record book was right about every score, and
 unmarked only Vanderbilt's 2024 series as SEC games. Loaded into the scratch
 database: 1,025 games, a second run inserting nothing.
 
+**Southern Miss baseball** is a second program in the same config, so a
+game against Mississippi State is one game and the two schools' accounts
+of it must agree; all six from 2023 on do. The old database has none of
+it, so the program lists its `seasons` instead of a `schema`: 2023 to 2026
+in full, and the postseason of 2019, 2021 and 2022 with the record book's
+record, which is what the owner's own uniform records cover. (2020 ended
+before its postseason.) That is 282 games, 276 of them new. Seasons
+through 2025 come from the record book's year-by-year results (pages
+42-44, `layout: yearly`), 2026 from its Wikipedia page's game log. Every
+season's games add up to its header's record, and from 2023 its home, away
+and neutral records too, with the neutral sites the book doesn't mark
+given in `games`. The book misprints one score (UNCW, March 7, 2025, 3-6),
+which its own 2025 results give right.
+
+A game in no schedule is an `added` entry: Ole Miss at Pearl on March 28,
+2023, called in the fourth inning and declared no contest, is `suspended`
+at 2-1. Tournament rounds are the owner's names, and for the Sun Belt
+Tournaments and the NCAA Tournaments after 2023 follow from each bracket's
+results. Loaded into the scratch database with Mississippi State's: 1,301
+games, a second run inserting nothing.
+
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one
 `uniform` table instead of a table per piece: each row is a whole uniform,
@@ -803,6 +824,23 @@ doubleheaders, given the day's other uniform. Men's basketball has six in
 2010-11 and one in 2009-10; women's has two in 2010-11, two in 2011-12 and
 one in 2012-13: white at home, maroon away. Football has none. When
 evidence turns up, take the game off the list and load again.
+
+**What Southern Miss baseball wore** (`hs_uniforms.py --config
+configs/imports/usm_baseball_uniforms.yaml`). The old database has none of
+it, so the config lists the hat, jersey and pants of each of the 282 games
+itself, from the owner's own records: graphics of every game and of the
+season's uniform records for 2024 to 2026, notes and a records graphic for
+2023, and graphics of each tournament from 2019. Each season's games were
+totaled and compared with its records graphic; the owner settled what
+differed. The number is the head coach's: 40 for Scott Berry through 2023,
+34 for Christian Ostrander since. `files` picks the drawing a jersey's games
+show: the Conference USA patch's through 2022 or the Sun Belt's in 2023, a
+lettered version by season, and the NCAA patch's on the 14 games that wore
+it (2023's super regional, 2024's to 2026's regionals). The conference
+patches are drawn but not recorded as patches, as the SEC's aren't on
+Mississippi State's. Loaded into the scratch database: 34 combinations for
+all 282 games, 14 patches and 500 drawings chosen; a second run inserted
+nothing.
 
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
 sport). The old database has no seeds, so a config lists them by

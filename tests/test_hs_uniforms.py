@@ -241,7 +241,7 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
     assert run(site, "load", "--apply") == 0
     out = capsys.readouterr().out
     assert "combinations inserted: 3" in out and "appearances given a combination: 4" in out
-    assert "legacy games not in the database: 1" in out and "combinations deleted: 0" in out
+    assert "  games not in the database: 1" in out and "combinations deleted: 0" in out
     first = helpers.rows(database, WORN)
     assert [(str(r[0]), r[2]) for r in first if r[1] == "Raleigh"] == [
         ("2015-09-04", "2012 Maroon / 2015 White / 2011 Maroon"),
@@ -996,3 +996,111 @@ def test_one_table_load(mbk, database, capsys):
         ("2018-11-06", "2017 White / 2019 White"),
         ("2019-11-05", "2020 White / 2020 White"),
     ]
+
+
+# --- a program that lists its own games ---------------------------------------
+
+OWN_CONFIG = Path("configs/imports/own.yaml")
+OWN = {
+    "sport": "mens_basketball",
+    "slots": ["jersey", "shorts"],
+    "programs": [
+        {
+            "team": "Mississippi State",
+            "numbers": [{"number": "1", "player": "Reggie Perry"}],
+            "patches": [{"token": "NCAA", "games": ["2020-01-01 game 2"]}],
+            "files": [
+                {"element": "2020 White", "seasons": [2020, 2020], "file": "2020 White 1"},
+                {"element": "2020 White", "patch": "NCAA", "games": ["2020-01-01 game 2"], "file": ["2020 White 1"]},
+            ],
+            "unconfirmed": [{"games": ["2020-01-01 game 1"], "reason": "No photo."}],
+            "games": {
+                "2020-01-01 game 1": ["2020 White", "2020 White"],
+                "2020-01-01 game 2": ["2020 White", "2020 White"],
+                "2021-01-04": ["2018 Gray", "2020 White"],
+            },
+        }
+    ],
+}
+
+
+def own(mbk, **changes) -> dict:
+    """hs_uniforms.build, with no dump, of the config that lists its own games, its program changed."""
+    program = {**OWN["programs"][0], **changes}
+    (mbk["root"] / OWN_CONFIG).write_text(yaml.safe_dump({**OWN, "programs": [program]}))
+    return hs_uniforms.build(mbk["root"], None, mbk["root"] / elements.INVENTORY, OWN_CONFIG)
+
+
+def own_problems(mbk, **changes) -> str:
+    """The problems `own` raises, as text."""
+    with pytest.raises(hs_uniforms.Problems) as e:
+        own(mbk, **changes)
+    return "\n".join(e.value.lines)
+
+
+def test_a_program_that_lists_its_own_games(mbk):
+    """Each game's elements, number, patch, chosen file (the last rule that fits) and doubt come from the config alone."""
+    (p,) = own(mbk)["programs"]
+    first, second, third = p["games"]
+    assert (first["elements"], first["number"], first["unconfirmed"]) == (
+        ("2020 White", "2020 White"),
+        "1",
+        "No photo.",
+    )
+    assert (second["patches"], second["unconfirmed"]) == ([("jersey", "NCAA")], None)
+    assert first["files"] == second["files"] and first["files"] and third["files"] == []
+    assert p["combinations"] == [("2018 Gray", "2020 White"), ("2020 White", "2020 White")]
+    assert p["schema"] is None and p["legacy_rows"] == []
+
+
+def test_a_program_that_lists_its_own_games_problems(mbk):
+    """Malformed entries are refused together; so is anything that names no element, file, patch or game."""
+    text = own_problems(
+        mbk, numbers=[{"number": 1}], games={"2020-01-01": ["2020 White"]}, files=[{"element": "2020 White"}],
+        patches=[{"token": "NCAA"}], unconfirmed=[{"games": []}],
+    )  # fmt: skip
+    for expected in ("numbers: a rule is malformed", "2020-01-01: give one element per slot (jersey, shorts)",
+                     "give an element and file", "give a token and its games", "unconfirmed: list groups"):  # fmt: skip
+        assert expected in text, expected
+    text = own_problems(
+        mbk,
+        games={"2020-01-01": ["No Such", "2020 White"], "2020-01-02": ["2020 White", "2020 White"]},
+        files=[{"element": "2020 White", "file": "Nope"}, {"element": "2018 Gray", "file": "2018 Gray 0"}],
+        patches=[{"token": "Nope", "games": ["2019-01-01"]}],
+        unconfirmed=[{"games": ["2019-01-01"], "reason": "x"}],
+    )
+    for expected in ("'No Such' is not a Mississippi State jersey element", "'2020 White' has no file 'Nope'",
+                     "patch 'Nope' is not", "patch Nope: no game on 2019-01-01", "2018 Gray '2018 Gray 0': no game shows it",
+                     "unconfirmed 2019-01-01: no game"):  # fmt: skip
+        assert expected in text, expected
+    (mbk["root"] / OWN_CONFIG).write_text(yaml.safe_dump({**OWN, "slots": ["shorts"]}))
+    with pytest.raises(hs_uniforms.Problems, match="1 problem"):
+        hs_uniforms.build(mbk["root"], None, mbk["root"] / elements.INVENTORY, OWN_CONFIG)
+    with pytest.raises(hs_uniforms.Problems) as e:
+        hs_uniforms.build(mbk["root"], None, mbk["root"] / elements.INVENTORY, MBK_CONFIG)
+    assert "with --dump" in e.value.lines[0]
+
+
+def test_a_program_that_lists_its_own_games_loads(mbk, database, capsys):
+    """A game is found by its date and doubleheader game; one the database lacks is counted; no dump is needed."""
+    own(mbk)
+    assert elements.main(["load", "--apply", "--root", str(mbk["root"])]) == 0
+    with helpers.psycopg_connect(database) as conn:
+        team = conn.execute("SELECT id FROM teams WHERE name = 'Mississippi State'").fetchone()[0]
+        for n in (1, 2):
+            game = conn.execute(
+                "INSERT INTO games (sport, played_on, game_of_day, source) "
+                "VALUES ('mens_basketball', '2020-01-01', %s, 'cbbd') RETURNING id",
+                (n,),
+            ).fetchone()[0]
+            conn.execute("INSERT INTO appearances (game_id, team_id, side) VALUES (%s, %s, 'home')", (game, team))
+    run = ["load", "--apply", "--root", str(mbk["root"]), "--config", str(OWN_CONFIG)]
+    capsys.readouterr()
+    assert hs_uniforms.main(run) == 0
+    out = capsys.readouterr().out
+    assert "appearances given a combination: 2" in out and "\n  games not in the database: 1" in out
+    assert "patches recorded: 1" in out and "unconfirmed uniforms: 1" in out
+    assert helpers.rows(
+        database,
+        "SELECT g.game_of_day, a.unconfirmed_reason FROM appearances a JOIN games g ON g.id = a.game_id ORDER BY 1",
+    ) == [(1, "No photo."), (2, None)]
