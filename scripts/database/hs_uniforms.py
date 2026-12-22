@@ -422,11 +422,11 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 chosen[slot] = name
                 files = []
                 for stem in m["file"] or []:
-                    found = named(by_element, (team, sport, slot, name), stem)
-                    if not found:
+                    matches = named(by_element, (team, sport, slot, name), stem)
+                    if not matches:
                         problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {stem!r}.")
                     taken = {f["viewpoint"] for f in files}
-                    files += [f for f in found if f["viewpoint"] not in taken]
+                    files += [f for f in matches if f["viewpoint"] not in taken]
                 shown += [(slot, f["viewpoint"], f["path"]) for f in files]
                 used.add((slot, legacy_id, name))
                 worn.setdefault((slot, legacy_id), []).append((year, name))
