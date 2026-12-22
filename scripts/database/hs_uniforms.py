@@ -39,12 +39,17 @@ was drawn), name a `file` its games show (`appearance_files`), and a
 program may list season `patches` and set `event_patches` (from the
 season `event_patches_from`, if given), which put patches on games (`appearance_tokens`): see cfb_uniforms.yaml.
 
+A program's `unconfirmed` lists the games whose uniform isn't certain, each
+group with its `reason` (`appearances.unconfirmed_reason`): no photo or video
+of them was found, and the uniform is the likeliest.
+
 CHECKS. Every helmet, jersey and pants row of the dump with a name must be
 mapped, and every mapped row must exist; every element named must be in
 the inventory, and must be taken by some game; a file named must be drawn;
 every game, combination or jersey number rule must give some game its
 number, and no two rules of one scope may cover the same season; every patch must be a patch in the vocabulary and land on some
-game; every game must find an element for each slot; and no game may take
+game; every `unconfirmed` game must be one of the program's, listed once;
+every game must find an element for each slot; and no game may take
 an element when a newer one of the same colorway, finish, design and
 sequence was out by its season, unless its row is held. Anything off stops
 the import and is listed, with every other problem.
@@ -57,8 +62,9 @@ through the game's `legacy_rows` row; a legacy game not in the database
 not written. Every helmet, jersey, pants and combination row gets a
 `legacy_rows` row: its element or combination, the first by season where
 it was split, with the split in its notes. A combination of these programs
-that nothing points at any more is deleted. The patches and shown files of
-every appearance it gives a combination are its own: a rerun replaces them.
+that nothing points at any more is deleted. The patches, shown files and
+unconfirmed reason of every appearance it gives a combination are its own: a
+rerun replaces them.
 Without --apply the
 transaction is rolled back after the counts are printed. The database is
 DATABASE_URL, or --database-url.
@@ -224,6 +230,26 @@ def number_rule(value, slots: int = len(LEGACY)) -> dict | None:
     }  # fmt: skip
 
 
+def unconfirmed_games(value) -> list | None:
+    """A program's `unconfirmed` as [(game day, reason), …]; None if malformed.
+
+    A list of {games, reason}: `games` the dates of games whose uniform isn't
+    certain (a doubleheader's as `2011-02-19 game 1`), `reason` why, and what
+    the uniform given is based on.
+    """
+    out = []
+    if not isinstance(value, list):
+        return None
+    for group in value:
+        if not isinstance(group, dict) or set(group) != {"games", "reason"}:
+            return None
+        days, reason = group["games"], group["reason"]
+        if not isinstance(days, list) or not days or not isinstance(reason, str) or not reason.strip():
+            return None
+        out += [(str(day), reason.strip()) for day in days]
+    return out
+
+
 def load_config(root: Path, path: Path = CONFIG) -> dict:
     """The mapping config at `path`, each slot's map normalized by `entry` and each program's patches checked.
 
@@ -258,6 +284,9 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
                  "with no seasons)." for r in bad]
             )  # fmt: skip
         program["numbers"] = rules
+        program["unconfirmed"] = unconfirmed_games(program.get("unconfirmed") or [])
+        if program["unconfirmed"] is None:
+            raise Problems([f"{program['schema']} unconfirmed: list groups of games (their dates) and a reason."])
         program["patches"] = program.get("patches") or []
         for rule in program["patches"]:
             seasons = rule.get("seasons")
@@ -455,6 +484,10 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
             by_rule = number_for(program["numbers"], g["elements"], g["year"], g["date"], jersey)
             rule = program["numbers"][by_rule] if by_rule is not None else {}
             g.update(rule=by_rule, number=rule.get("number"), player=rule.get("player"))
+            g["unconfirmed"] = dict(program["unconfirmed"]).get(g["date"])
+        listed, days = Counter(day for day, _ in program["unconfirmed"]), {g["date"] for g in games}
+        problems += [f"{schema} unconfirmed {day}: no game was played then." for day in listed if day not in days]
+        problems += [f"{schema} unconfirmed {day} is listed {n} times." for day, n in listed.items() if n > 1]
         problems += [
             f"{schema} {slot} {i}: by_game {day} is no game of this row."
             for slot in slots
@@ -700,6 +733,8 @@ def report(result: dict, log=print) -> None:
         if shown := [g for g in p["games"] if g["files"]]:
             stems = sorted({Path(f[2]).stem for g in shown for f in g["files"]})
             log(f"  {len(shown)} game(s) show a chosen file: " + ", ".join(stems))
+        if unconfirmed := [g["date"] for g in p["games"] if g["unconfirmed"]]:
+            log(f"  {len(unconfirmed)} game(s) with an unconfirmed uniform: " + ", ".join(unconfirmed))
         for i, r in enumerate(p["numbers"]):
             n = sum(1 for g in p["games"] if g["rule"] == i)
             log(f"  number {r['number']}{' (' + r['player'] + ')' if r['player'] else ''}, {r['scope']}: {n} game(s).")
@@ -785,6 +820,7 @@ def load(conn, result: dict) -> dict:
         "combinations inserted": 0,
         "appearances given a combination": 0,
         "legacy games not in the database": 0,
+        "unconfirmed uniforms": 0,
         "patches recorded": 0,
         "files shown": 0,
         "event patches not drawn on the element": 0,
@@ -839,13 +875,15 @@ def load(conn, result: dict) -> dict:
                     counts["legacy games not in the database"] += 1
                     continue
                 cur.execute(
-                    "UPDATE appearances SET combination_id = %s WHERE game_id = %s AND team_id = %s RETURNING id",
-                    (combos[g["elements"]], game, team),
+                    "UPDATE appearances SET combination_id = %s, unconfirmed_reason = %s "
+                    "WHERE game_id = %s AND team_id = %s RETURNING id",
+                    (combos[g["elements"]], g["unconfirmed"], game, team),
                 )
                 appearance = cur.fetchone()
                 if appearance is None:
                     continue
                 counts["appearances given a combination"] += 1
+                counts["unconfirmed uniforms"] += g["unconfirmed"] is not None
                 appearances[g["date"]] = appearance[0]
                 worn = [(s, tokens[t]) for s, t in g["patches"]]
                 if p["event_patches"] and g["year"] >= (p.get("event_patches_from") or g["year"]):

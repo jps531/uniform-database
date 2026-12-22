@@ -125,7 +125,9 @@ sources write to them:
   and its official result where a ruling changed it. Every game has
   exactly two, one per side. A tracked team's appearance
   also names its season and, when the season had more than one coach, which
-  coach coached that game.
+  coach coached that game. Where no photo or video shows what it wore,
+  `unconfirmed_reason` says so, and why the combination given is the
+  likeliest; null means confirmed.
 - `appearance_files`: which file to show for one game in place of the
   combination's, one per slot and view: a player's number and name on the
   day he had a memorable game, or one bowl's drawing where an element has
@@ -775,6 +777,17 @@ worn in no other game. A doubleheader's games are told apart by the
 dump's `dh`. Reviewed on one form (December 2026). Loaded into the
 scratch database: 130 combinations for all 1,025 games, 322 number rules,
 44 patches and 1,058 drawings chosen; a second run inserted nothing.
+
+**Unconfirmed uniforms.** A program's `unconfirmed`, in its uniform
+config, lists the games whose uniform isn't certain, each group with its
+reason, and `hs_uniforms.py` writes it to the appearance. There are 16
+(owner's lists, December 2026). Baseball has four, all in 2011: the game at
+UAB suspended March 9 and finished April 13 (a row for each day), with no
+evidence at all, and one game each of the February 19 and March 5
+doubleheaders, given the day's other uniform. Men's basketball has six in
+2010-11 and one in 2009-10; women's has two in 2010-11, two in 2011-12 and
+one in 2012-13: white at home, maroon away. Football has none. When
+evidence turns up, take the game off the list and load again.
 
 ## Sources
 
