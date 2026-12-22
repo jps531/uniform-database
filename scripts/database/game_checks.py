@@ -172,11 +172,11 @@ def home_faults(g: dict, registry: dict, current: dict, teams: dict) -> list:
 
 
 def day_faults(sport: str, games: list) -> dict:
-    """{a game's place in `games`: what is wrong}, for each game past what a team can play in a day."""
+    """{a game's place in `games`: what is wrong}, for each game past what a team can play in a day; a forfeit never played takes no day."""
     most, days, out = 2 if sport in INNINGS else 1, defaultdict(list), {}
     for i, g in enumerate(games):
         for team in (g["home"], g["away"]):
-            if team is not None:
+            if team is not None and g["played"]:
                 days[(g["date"], team)].append(i)
     for (_, team), same in days.items():
         if len(same) > most:

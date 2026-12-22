@@ -174,6 +174,11 @@ def test_games_in_a_day(checks):
     )
 
 
+def test_a_forfeit_never_played_takes_no_day(checks):
+    """Taylorsville's 2020 forfeit win over Heidelberg is dated the day it played West Jones."""
+    assert checks("football", {}, {"away": "Alabama", "forfeit": True, "played": False}) == []
+
+
 def test_line_score():
     """Overtimes from the periods, told from quarters by the score being tied; and each way a line score is wrong."""
     line = game_checks.line_score

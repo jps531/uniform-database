@@ -287,7 +287,7 @@ are each importer's.
 | Teams | A name must be in `configs/teams.yaml`, by name or alias; one that isn't stops the import and is listed. | `hs_games.name_index`, `resolve` |
 | Stadiums | A venue must be in `configs/venues.yaml` by one of its names; the source's city and state must be the registry's; the game can't be from before it opened or after it closed. A name two places have had (Cardinal Stadium) is refused. | `game_checks.venue_problems` |
 | Home and away | A home game must be at one of the home team's stadiums (`home` in `configs/venues.yaml`), and a visitor can't be at its own, but for a postseason host. | `game_checks`, `home` |
-| Games in a day | One a day for a team, two in baseball and softball. | `game_checks`, `day` |
+| Games in a day | One a day for a team, two in baseball and softball; a forfeit never played doesn't count. | `game_checks`, `day` |
 | Scores | A final game has a score, in the sport's range; no tie where the sport had none (basketball, baseball, college football since the 1995 season's bowls); a line score must be whole and add up. | `game_checks`, `score` |
 | Overtime | None before the sport had it; a margin the overtimes allow (football 8, and exactly 2 once only two-point tries are played; basketball 15 before it is looked at); a period past regulation counts only if the score was tied going into it; CFBD and Wikipedia must agree. | `game_checks`, `overtimes`; `cfb_games.wikipedia_details` |
 | Innings | A game shorter than scheduled must fit the run rule; a home team can't win by more than four in extra innings; seven scheduled innings only in a doubleheader. | `game_checks`, `innings` |
