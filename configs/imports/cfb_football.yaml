@@ -364,7 +364,7 @@ games:
   - { team: Mississippi State, date: 1991-09-28, opponent: Florida, venue: Camping World Stadium }
   - { team: Mississippi State, date: 2005-09-17, opponent: Tulane, venue: Independence Stadium }
   # Arkansas's home game, played in Little Rock (CFBD's name for the stadium).
-  - { team: Mississippi State, date: 1993-11-06, opponent: Arkansas, venue: War Memorial Stadium (AR) }
+  - { team: Mississippi State, date: 1993-11-06, opponent: Arkansas, side: neutral, venue: War Memorial Stadium (AR) }
   # Arkansas's home games in Little Rock, where CFBD has Fayetteville; Wikipedia's.
   - { team: Mississippi State, date: 2007-11-17, opponent: Arkansas, venue: War Memorial Stadium (AR), side: neutral }
   - { team: Mississippi State, date: 2009-11-21, opponent: Arkansas, venue: War Memorial Stadium (AR), side: neutral }
@@ -435,7 +435,7 @@ games:
   - { team: Mississippi State, date: 1976-10-16, opponent: Memphis, forfeit: true, official: { Mississippi State: loss, Memphis: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1976-10-23, opponent: Southern Miss, forfeit: true, official: { Mississippi State: loss, Southern Miss: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1976-11-06, opponent: Auburn, forfeit: true, official: { Mississippi State: loss, Auburn: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
-  - { team: Mississippi State, date: 1976-11-13, opponent: LSU, forfeit: true, official: { Mississippi State: loss, LSU: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
+  - { team: Mississippi State, date: 1976-11-13, opponent: LSU, side: neutral, forfeit: true, official: { Mississippi State: loss, LSU: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1976-11-20, opponent: Ole Miss, forfeit: true, official: { Mississippi State: loss, Ole Miss: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1977-09-03, opponent: North Texas, forfeit: true, official: { Mississippi State: loss, North Texas: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1977-09-10, opponent: Washington, forfeit: true, official: { Mississippi State: loss, Washington: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
