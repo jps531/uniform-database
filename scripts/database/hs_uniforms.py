@@ -518,39 +518,55 @@ def legacy_rows(lay: dict, rows: dict, combos: dict, program: dict, worn: dict) 
 
 
 def row_rules(games: list, jersey: int) -> list:
-    """Number rules from the jersey rows that give a `number`: the fewest that give each of their games its number.
+    """Number rules from the jersey rows that give a `number`: few that give each of their games its number.
 
     The games of one jersey element in one season that all show the same
     number and player share one jersey rule, joined with the next season's
-    where that continues; where rows give one jersey in one season
-    different numbers (two players' gray uniforms), each of those games gets
-    a game rule.
+    where that continues. Where rows give one jersey in one season different
+    numbers, each combination it was worn in gets a combination rule for the
+    number most of its games show, and a game showing another gets a game
+    rule (a postseason row's player, in a combination worn all year); with
+    no most common number, each of its games gets a game rule.
     """
     groups = {}
     for g in games:
         if g["row"]["number"] is not None:
-            groups.setdefault((g["elements"][jersey], g["year"]), {}).setdefault(
-                (g["row"]["number"], g["row"]["player"]), []
-            ).append(g)
+            groups.setdefault((g["elements"][jersey], g["year"]), []).append(g)
     rules, runs = [], {}
-    for (element, year), by_number in sorted(groups.items()):
-        if len(by_number) > 1:
+
+    def shown(g: dict) -> tuple:
+        """The number and player a game's row gives."""
+        return g["row"]["number"], g["row"]["player"]
+
+    def span(scope: str, key, said: tuple, year: int) -> None:
+        """A jersey or combination rule for `year`, joined with the same rule of the year before."""
+        run = runs.get((scope, key, said))
+        if run is not None and run["last"] == year - 1:
+            run["last"] = year
+            return
+        runs[(scope, key, said)] = run = {
+            "number": said[0], "player": said[1], "first": year, "last": year, "scope": scope,
+            "jersey": key if scope == "jersey" else None, "combination": key if scope == "combination" else None,
+            "game": None,
+        }  # fmt: skip
+        rules.append(run)
+
+    for (element, year), worn in sorted(groups.items()):
+        if len({shown(g) for g in worn}) == 1:
+            span("jersey", element, shown(worn[0]), year)
+            continue
+        for key in sorted({g["elements"] for g in worn}):
+            same = [g for g in worn if g["elements"] == key]
+            counts = Counter(shown(g) for g in same).most_common(2)
+            usual = counts[0][0] if len(counts) == 1 or counts[0][1] > counts[1][1] else None
+            if usual is not None:
+                span("combination", key, usual, year)
             rules += [
                 {"number": n, "player": p, "first": None, "last": None, "scope": "game", "jersey": None,
                  "combination": None, "game": g["date"]}
-                for (n, p), gs in sorted(by_number.items()) for g in gs
+                for (n, p), g in sorted(((shown(g), g) for g in same), key=lambda x: (x[0][0], x[0][1] or "", x[1]["date"]))
+                if (n, p) != usual
             ]  # fmt: skip
-            continue
-        ((number, player),) = by_number
-        run = runs.get((element, number, player))
-        if run is not None and run["last"] == year - 1:
-            run["last"] = year
-            continue
-        runs[(element, number, player)] = run = {
-            "number": number, "player": player, "first": year, "last": year, "scope": "jersey", "jersey": element,
-            "combination": None, "game": None,
-        }  # fmt: skip
-        rules.append(run)
     return rules
 
 

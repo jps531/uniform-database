@@ -1,3 +1,38 @@
+# What Mississippi State baseball wore: the legacy database's uniform rows
+# (hailstateunisdatabase.com, schema baseballtabledata), mapped to elements,
+# for scripts/database/hs_uniforms.py --config
+# configs/imports/baseball_uniforms.yaml.
+#
+# LAYOUT. As basketball's (cbb_uniforms.yaml): one `uniform` table, each row
+# a whole uniform named for the player whose number it shows (`2013 cws
+# maroon ms over white single stripe maroon/maroon/white holder`), mapped to
+# a hat, a jersey and a pants element, keyed by its uniformID. Rows 67, 103
+# and 276 are worn in no game and need no mapping.
+#
+# ELEMENTS. Chosen from the row's picture: the old names' "single stripe" and
+# "double stripe" are several pants over the years. `held` marks a piece
+# worn after a newer one of its kind was drawn. 2005 White A has one
+# stripe, B two. The 1971 hat is the Classic drawing of 1968 Maroon, and the
+# 2015 black and St. Patrick's uniforms wear 2015 White's belts.
+#
+# NUMBERS. A jersey row's `number` is read off the back in the picture, and
+# its `player` is the surname in its name, found in the record book's
+# letterwinners for its seasons (or its 2026 roster). Row 192 is 11 on two
+# players, so its two games are under `numbers`.
+#
+# FILES. `file` picks the drawing where an element has more than one for the
+# number: a patched front and the back. A graduate's drawing has the SEC
+# patch's GRADUATE banner, which is the player's, so it is shown but not
+# recorded as a patch. 2010 Black's 2 A is 2012's, 2 B 2013's.
+#
+# PATCHES. A row's `patches` are on its games. The College World Series
+# patch was worn from 1997 on, with a year's own (CWS19, CWS21) on 2019's
+# and 2021's maroon; the NCAA Tournament patch, which began with the 2023
+# super regionals, on Mississippi State from 2024.
+#
+# Reviewed in December 2026 (the baseball uniforms review form); the comment
+# on each line is the legacy row's own name.
+
 sport: baseball
 reviewed_by: jps531
 legacy: { slots: [hat, jersey, pants], table: uniform, id: uniformID, name: uName, image: uImage }
@@ -5,6 +40,9 @@ legacy: { slots: [hat, jersey, pants], table: uniform, id: uniformID, name: uNam
 programs:
   - team: Mississippi State
     schema: baseballtabledata
+    numbers:
+      - { number: "11", player: Jamie Gant, game: 2005-06-04 }
+      - { number: "11", player: Brian LaNinfa, game: 2006-06-03 }
     hat:
       1: [1976 Maroon]  # 2020 gray "state" script maroon/gray/gray jordan
       2: [1976 Maroon]  # 2020 maroon 85 over white double stripe maroon/maroon/white macleod
@@ -365,7 +403,7 @@ programs:
       32: { elements: [2017 White Pinstripes], number: "7", player: Luke Alexander, file: [2017 White Pinstripes CWS, 2017 White Pinstripes 7], patches: [CWS] }  # 2018 cws white "state" pinstripes maroon/whitepins/whitepins alexander
       33: { elements: [2016 Gray Pinstripes], number: "11", player: Jordan Westburg, file: 2016 Gray Pinstripes 11 CWS, patches: [CWS] }  # 2018 cws gray ms pinstripes maroon/graypins/graypins westburg
       34: { elements: [2018 Maroon 85s], number: "13", player: Hunter Stovall, file: [2018 Maroon 85s CWS, 2018 Maroon 85s 13], patches: [CWS] }  # 2018 cws maroon 85 over white single stripe maroon/maroon/white Stovall
-      35: { elements: [2018 Black 85s], number: "24", player: Cole Gordon, file: [2018 Black 85s CWS, 2018 Black 85s 24 Grad], patches: [CWS] }  # 2018 cws black 85 over black black/black/black gordon
+      35: { elements: [2018 Black 85s], number: "24", player: Cole Gordon, file: [2018 Black 85s Grad CWS, 2018 Black 85s 24 Grad], patches: [CWS] }  # 2018 cws black 85 over black black/black/black gordon
       36: { elements: [2018 Maroon 85s], number: "5", player: Tanner Allen, file: [2018 Maroon 85s, 2018 Maroon 85s 5] }  # 2018 maroon 85 over white single stripe maroon/maroon/white allen
       37: { elements: [2018 Maroon 85s], number: "48", player: Konnor Pilkington, file: [2018 Maroon 85s, 2018 Maroon 85s 48] }  # 2018 maroon 85 over white pins maroon/maroon/whitepins pilkington
       38: { elements: [2018 Maroon M over S], number: "13", player: Hunter Stovall }  # 2018 maroon ms over white pins maroon/maroon/whitepins stovall
@@ -509,18 +547,18 @@ programs:
       178: { elements: [2010 Black M over S], number: "9", player: Jarrod Parks }  # 2011 black ms over white single stripe maroon/black/white parks
       179: { elements: [2010 Black M over S], number: "42", player: Brent Brownlee }  # 2011 black ms over gray maroon/black/gray brownlee
       180: { elements: [2007 White], number: "8", player: Edward Easley }  # 2007 postseason white state no stripe maroon/white/white easley
-      181: { elements: [2007 Maroon Script], number: "29", player: Joseph Mccaskill, file: [2007 Maroon Script, 2007 Maroon Script 29] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray mccaskill
+      181: { elements: [2006 Maroon Script], number: "29", player: Joseph Mccaskill, file: [2006 Maroon Script, 2006 Maroon Script 29] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray mccaskill
       182: { elements: [2007 White], number: "29", player: Joseph Mccaskill }  # 2007 postseason white state no stripe maroon/white/white mccaskill
-      183: { elements: [2007 Maroon Script], number: "6", player: Justin Pigott, file: [2007 Maroon Script, 2007 Maroon Script 6] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray pigott
+      183: { elements: [2006 Maroon Script], number: "6", player: Justin Pigott, file: [2006 Maroon Script, 2006 Maroon Script 6] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray pigott
       184: { elements: [2007 White], number: "18", player: Mitch Moreland }  # 2007 postseason white state no stripe maroon/white/white moreland
       185: { elements: [2007 White], number: "25", player: Connor Powers }  # 2007 postseason white state no stripe maroon/white/white powers
-      186: { elements: [2007 Maroon Script], number: "18", player: Mitch Moreland, file: [2007 Maroon Script, 2007 Maroon Script 18] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray moreland
-      187: { elements: [2007 Maroon Script], number: "8", player: Edward Easley, file: [2007 Maroon Script CWS, 2007 Maroon Script 8 CWS], patches: [CWS] }  # 2007 cws maroon "state" over gray maroon/maroon/gray easley
+      186: { elements: [2006 Maroon Script], number: "18", player: Mitch Moreland, file: [2006 Maroon Script, 2006 Maroon Script 18] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray moreland
+      187: { elements: [2006 Maroon Script], number: "8", player: Edward Easley, file: [2006 Maroon Script CWS, 2006 Maroon Script 8 CWS], patches: [CWS] }  # 2007 cws maroon "state" over gray maroon/maroon/gray easley
       188: { elements: [2007 White], number: "7", player: Jeffrey Rea, file: 2007 White 7 CWS, patches: [CWS] }  # 2007 cws white state no stripe maroon/white/white rea
-      189: { elements: [2007 Maroon Script], number: "7", player: Jeffrey Rea, file: [2007 Maroon Script, 2007 Maroon Script 7] }  # 2006 postseason maroon "state" over gray maroon/maroon/gray rea
+      189: { elements: [2006 Maroon Script], number: "7", player: Jeffrey Rea, file: [2006 Maroon Script, 2006 Maroon Script 7] }  # 2006 postseason maroon "state" over gray maroon/maroon/gray rea
       190: { elements: [2005 White], number: "20", player: Thomas Berkery }  # 2006 postseason white state double stripe maroon/white/white berkery
       191: { elements: [2005 Maroon STATE], number: "26", player: Brad Corley }  # 2005 postseason maroon state over white single stripe maroon/maroon/white corley
-      192: { elements: [2005 Maroon Bulldogs], number: "11", player: Jamie Gant }  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white gant
+      192: { elements: [2005 Maroon Bulldogs] }  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white gant
       193: { elements: [2005 Maroon STATE], number: "2", player: Jeff Butts }  # 2005 postseason maroon state over white single stripe maroon/maroon/white butts
       194: { elements: [2005 Maroon Bulldogs], number: "5", player: Joseph Hunter }  # 2005 postseason maroon bulldogs over white double stripe maroon/maroon/white hunter
       195: { elements: [2005 Maroon STATE], number: "20", player: Thomas Berkery }  # 2005 postseason maroon state over gray maroon/maroon/gray berkery
@@ -578,7 +616,7 @@ programs:
       247: { elements: [2020 Gray], number: "48", player: Houston Harding }  # 2021 postseason gray "state" script maroon/gray/gray harding
       248: { elements: [2019 Black 85s], number: "28", player: Christian MacLeod, file: [2019 Black 85s, 2019 Black 85s 28] }  # 2021 postseason black 85 over black black/black/black macleod
       249: { elements: [2019 Maroon 85s], number: "19", player: Logan Tanner, file: [2019 Maroon 85s, 2019 Maroon 85s 19] }  # 2021 postseason maroon 85 over white double stripe maroon/maroon/white tanner
-      250: { elements: [2020 Gray], number: "24", player: Will Bednar, patches: [CWS] }  # 2021 cws gray "state" script maroon/gray/gray bednar
+      250: { elements: [2020 Gray], number: "24", player: Will Bednar, file: [2020 Gray 24 CWS, 2020 Gray 24], patches: [CWS] }  # 2021 cws gray "state" script maroon/gray/gray bednar
       251: { elements: [2021 White 85s], number: "31", player: Tanner Leggett, file: [2021 White 85s CWS, 2021 White 85s 31], patches: [CWS] }  # 2021 cws white 85 double stripe maroon/white/white leggett
       252: { elements: [2021 White 85s], number: "35", player: Preston Johnson, file: [2021 White 85s CWS, 2021 White 85s 35], patches: [CWS] }  # 2021 cws white 85 double stripe maroon/white/white johnson
       253: { elements: [2019 Maroon 85s], number: "5", player: Tanner Allen, file: [2019 Maroon 85s CWS CWS21, 2019 Maroon 85s 5], patches: [CWS, CWS21] }  # 2021 cws maroon 85 over white double stripe maroon/maroon/white allen
@@ -746,7 +784,7 @@ programs:
       89: { elements: [2010 Gray], held: true }  # 2015 gray "mississippi state" script maroon/gray/gray brown
       90: [2015 White Pinstripes]  # 2015 white ms pinstripes maroon/whitepins/whitepins britton
       91: { elements: [2015 White], file: 2015 White Black Belt }  # 2015 black 85 over white no stripe blackwhitepanel/black/white holland
-      92: [2018 Black]  # 2015 black 85 over black blackwhitepanel/black/black holland
+      92: [2015 Black]  # 2015 black 85 over black blackwhitepanel/black/black holland
       93: [2015 Natural Wool]  # 2015 wool fauxbacks maroon/wool/wool mitchell
       94: { elements: [2015 White], file: 2015 White Green Belt }  # 2015 white st pats day no stripe greenwhitepanel/white/white laster
       95: { elements: [2010 White], held: true }  # 2015 digital camo ms over white single stripe maroon/camo/white humphreys
@@ -854,8 +892,8 @@ programs:
       198: [2005 White A]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white butts
       199: [1999 Gray Pinstripes]  # 2004 postseason gray ms pinstripe vests maroon/graypins/graypins hunter
       200: [1988 White]  # 2003 postseason white ms single stripe maroon/white/white maholm
-      201: [1989 Gray]  # 2003 postseason maroon state over gray maroon/maroon/gray corley
-      202: [1989 Gray]  # 2003 postseason maroon "bulldogs" over gray maroon/maroon/gray maniscalco
+      201: [2003 Gray]  # 2003 postseason maroon state over gray maroon/maroon/gray corley
+      202: [2003 Gray]  # 2003 postseason maroon "bulldogs" over gray maroon/maroon/gray maniscalco
       203: [1988 White]  # 2003 postseason white ms single stripe maroon/white/white tatum
       204: [1998 White Pinstripes]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins jones
       205: [1999 Gray Pinstripes]  # 2001 postseason maroon state over gray pins maroon/maroon/graypins brinson

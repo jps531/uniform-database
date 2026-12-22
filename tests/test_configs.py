@@ -207,7 +207,14 @@ def test_former_names_cover_seasons_once():
 
 
 @pytest.mark.parametrize(
-    "config", ["hs_uniforms.yaml", "cfb_uniforms.yaml", "cbb_uniforms.yaml", "cbb_womens_uniforms.yaml"]
+    "config",
+    [
+        "hs_uniforms.yaml",
+        "cfb_uniforms.yaml",
+        "cbb_uniforms.yaml",
+        "cbb_womens_uniforms.yaml",
+        "baseball_uniforms.yaml",
+    ],
 )
 def test_uniform_mapping_names_real_elements(config):
     """Every element a uniform mapping config names, in its rows and number rules, is that team's element in the inventory, with any file it names.

@@ -63,7 +63,8 @@ sports without structural change.
    Mississippi State baseball's games are done from its record book and,
    for 2026, Wikipedia (`scripts/database/baseball_games.py`,
    `configs/imports/baseball.yaml`): full schedules from 2011, only the
-   recorded postseason before. Its uniforms are next, then the
+   recorded postseason before; and its uniforms through
+   `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`. Then the
    other programs. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
@@ -327,7 +328,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   --config cfb_uniforms.yaml for Southern Miss
                                                   and Mississippi State football, and
                                                   cbb_uniforms.yaml for men's basketball and
-                                                  cbb_womens_uniforms.yaml for women's
+                                                  cbb_womens_uniforms.yaml for women's,
+                                                  baseball_uniforms.yaml for baseball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked

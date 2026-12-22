@@ -814,6 +814,34 @@ def test_row_patches_and_doubleheaders(mbk):
     assert [g["date"] for g in p["games"] if g["patches"]] == ["2018-11-06"]
 
 
+def test_a_combination_rule_for_the_usual_number():
+    """A combination's usual number is one rule over its seasons, its exceptions game rules; a tie is all game rules."""
+
+    def game(day: str, year: int, pants: str, number: str | None) -> dict:
+        """A game in the maroon jersey with `pants`, showing `number`."""
+        return {
+            "date": day,
+            "year": year,
+            "elements": ("H", "Maroon", pants),
+            "row": {"number": number, "player": None},
+        }
+
+    games = [
+        game("a", 2019, "White", "44"), game("b", 2019, "White", "44"), game("c", 2019, "White", "5"),
+        game("d", 2019, "Gray", "24"), game("e", 2020, "White", "44"), game("f", 2020, "Gray", "3"),
+        game("g", 2020, "Black", "1"), game("h", 2020, "Black", "2"), game("i", 2020, "Black", None),
+    ]  # fmt: skip
+    rules = hs_uniforms.row_rules(games, 1)
+    found = [
+        (r["scope"], r["number"], (r["combination"] or ("",))[-1], r["game"], r["first"], r["last"]) for r in rules
+    ]
+    assert sorted(found, key=str) == sorted([
+        ("combination", "44", "White", None, 2019, 2020), ("combination", "24", "Gray", None, 2019, 2019),
+        ("combination", "3", "Gray", None, 2020, 2020), ("game", "5", "", "c", None, None),
+        ("game", "1", "", "g", None, None), ("game", "2", "", "h", None, None),
+    ], key=str)  # fmt: skip
+
+
 def test_one_table_problems(mbk):
     """An element not out by its season's end, a game naming no row, and a bad layout or seasons are refused."""
     games = [
