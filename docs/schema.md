@@ -771,7 +771,9 @@ show the graduate drawing but record no patch. Where rows give one jersey
 different numbers in a season, `row_rules` gives each combination the
 number most of its games show and the other games rules of their own; a
 doubleheader's games are told apart by the dump's `dh`. Reviewed on one
-form (December 2026).
+form (December 2026). Loaded into the scratch database: 130 combinations
+for all 1,025 games, 322 number rules, 44 patches and 1,058 drawings
+chosen; a second run inserted nothing.
 
 ## Sources
 

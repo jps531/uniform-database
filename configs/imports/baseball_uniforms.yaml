@@ -374,7 +374,7 @@ programs:
       3: { elements: [2019 Maroon 85s], number: "55", player: Spencer Price, file: [2019 Maroon 85s Grad, 2019 Maroon 85s 55 Grad] }  # 2020 maroon 85 over white pins maroon/maroon/whitepins price
       4: { elements: [2019 White 85s], number: "11", player: Jordan Westburg, file: [2019 White 85s, 2019 White 85s 11] }  # 2020 white 85 double stripe maroon/white/white westburg
       5: { elements: [2019 White STATE], number: "24", player: Will Bednar }  # 2020 white state single stripe maroon/white/white bednar
-      6: { elements: [2019 White Pinstripes], number: "10", player: Josh Hatcher }  # 2020 white "state" pinstripes maroon/whitepins/whitepins hatcher
+      6: { elements: [2019 White Pinstripes], number: "10", player: Josh Hatcher, file: [2019 White Pinstripes, 2019 White Pinstripes 10] }  # 2020 white "state" pinstripes maroon/whitepins/whitepins hatcher
       7: { elements: [2019 Black 85s], number: "17", player: Justin Foscue, file: [2019 Black 85s, 2019 Black 85s 17] }  # 2020 black 85 over black black/black/black foscue
       8: { elements: [2019 White 85s], number: "2", player: Gunner Halter, file: [2019 White 85s, 2019 White 85s 2] }  # 2019 postseason white 85 single stripe maroon/white/white halter
       9: { elements: [2019 Maroon 85s], number: "44", player: Ethan Small, file: [2019 Maroon 85s, 2019 Maroon 85s 44] }  # 2019 postseason maroon 85 over gray maroon/maroon/gray small
@@ -390,7 +390,7 @@ programs:
       19: { elements: [2019 Maroon 85s], number: "24", player: Cole Gordon, file: [2019 Maroon 85s Grad, 2019 Maroon 85s 24 Grad] }  # 2019 maroon 85 over gray maroon/maroon/gray gordon
       20: { elements: [2019 White 85s], number: "17", player: Justin Foscue, file: [2019 White 85s, 2019 White 85s 17] }  # 2019 white 85 single stripe maroon/white/white foscue
       21: { elements: [2019 White STATE], number: "15", player: Jake Mangum }  # 2019 white state single stripe maroon/white/white mangum
-      22: { elements: [2019 White Pinstripes], number: "13", player: Peyton Plumlee }  # 2019 white "state" pinstripes maroon/whitepins/whitepins plumlee
+      22: { elements: [2019 White Pinstripes], number: "13", player: Peyton Plumlee, file: [2019 White Pinstripes, 2019 White Pinstripes 13] }  # 2019 white "state" pinstripes maroon/whitepins/whitepins plumlee
       23: { elements: [2016 Gray Pinstripes], number: "5", player: Tanner Allen }  # 2019 gray ms pinstripes maroon/graypins/graypins allen
       24: { elements: [2019 Gray M over S], number: "3", player: JT Ginn }  # 2019 gray ms vests maroon/gray/gray ginn
       25: { elements: [2019 Black 85s], number: "40", player: Elijah MacNamee, file: [2019 Black 85s, 2019 Black 85s 40] }  # 2019 black 85 over black black/black/black macnamee
@@ -892,8 +892,8 @@ programs:
       198: [2005 White A]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white butts
       199: [1999 Gray Pinstripes]  # 2004 postseason gray ms pinstripe vests maroon/graypins/graypins hunter
       200: [1988 White]  # 2003 postseason white ms single stripe maroon/white/white maholm
-      201: [2003 Gray]  # 2003 postseason maroon state over gray maroon/maroon/gray corley
-      202: [2003 Gray]  # 2003 postseason maroon "bulldogs" over gray maroon/maroon/gray maniscalco
+      201: [2002 Gray]  # 2003 postseason maroon state over gray maroon/maroon/gray corley
+      202: [2002 Gray]  # 2003 postseason maroon "bulldogs" over gray maroon/maroon/gray maniscalco
       203: [1988 White]  # 2003 postseason white ms single stripe maroon/white/white tatum
       204: [1998 White Pinstripes]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins jones
       205: [1999 Gray Pinstripes]  # 2001 postseason maroon state over gray pins maroon/maroon/graypins brinson
