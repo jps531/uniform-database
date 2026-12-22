@@ -804,6 +804,25 @@ doubleheaders, given the day's other uniform. Men's basketball has six in
 one in 2012-13: white at home, maroon away. Football has none. When
 evidence turns up, take the game off the list and load again.
 
+**Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
+sport). The old database has no seeds, so a config lists them by
+tournament (an event and the year its season began) and kind, and the
+loader puts each team's on its side of every game it has in that
+tournament. The load stops on a team with a game in a listed tournament
+and no seed, unless the config says it was unseeded or that its seed was
+not found, and a tournament the config doesn't list is named in the
+output. Run it after the games; a rerun replaces the seeds.
+
+- **Baseball** (`configs/imports/baseball_seeds.yaml`): Mississippi
+  State's 179 NCAA and SEC Tournament games, read from Wikipedia's page
+  for each tournament. Loaded into a scratch database: 408 seeds (250
+  regional, 74 national, 84 SEC Tournament), both teams seeded in all 167
+  games from 1990 on; a second run changed nothing. The 12 College World
+  Series games of 1971, 1979, 1981 and 1985 have none: the pages give no
+  seeds for those years. In 1990, 1997 and 1998 the College World Series
+  also seeded its eight teams; no kind describes that, and those seeds are
+  not recorded.
+
 ## Sources
 
 `configs/sources.yaml` lists every source the database is drawn from or

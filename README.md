@@ -402,6 +402,15 @@ uv run scripts/database/opponent_helmets.py check --dump DIR           # match e
 uv run scripts/database/opponent_helmets.py load --dump DIR --apply    # write
 ```
 
+`seeds.py` records each team's seeds in its tournament games, from a
+reviewed list for the sport (`configs/imports/baseball_seeds.yaml`). Run it
+after that sport's games; it needs no dump.
+
+```
+uv run scripts/database/seeds.py check --config configs/imports/baseball_seeds.yaml           # writes nothing
+uv run scripts/database/seeds.py load --config configs/imports/baseball_seeds.yaml --apply    # write
+```
+
 ## Before you change artwork
 
 Two rules that have cost artwork when broken

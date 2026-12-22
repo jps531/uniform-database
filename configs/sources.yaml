@@ -76,7 +76,8 @@ sources:
       guides, and the guides' disputed games checked against the season
       and tournament pages. Mississippi State baseball's 2026 games, the
       season after its record book, and the record book's games checked
-      against the game logs its season pages have.
+      against the game logs its season pages have. Baseball's NCAA and SEC
+      Tournament seeds.
     games: true
   msu-football-record-book:
     name: Mississippi State Football 2026 Media Guide, Program History
