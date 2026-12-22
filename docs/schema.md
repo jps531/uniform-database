@@ -25,7 +25,7 @@ say something:
 | `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
-| `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
+| `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
 | `conferences`, `conference_memberships` | a conference history, source still to be chosen |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
 | `tags`, `game_tags` | by hand, and by rules in the loader |
@@ -140,6 +140,21 @@ sources write to them:
   This is the record of what was worn, whatever file is shown; where no
   file is chosen, the loader picks one carrying these tokens, as
   `compose.py --with` does.
+- `appearance_seeds`: a team's seed in a tournament game, for either side,
+  one row per kind, so a team can have two at once. It belongs to the game,
+  not the season: conference and NCAA seeds differ. No row means unseeded,
+  or not found. The kinds:
+
+  | Kind | Ranks the team among | `group_name` | Used for |
+  |---|---|---|---|
+  | `tournament` | the whole field, the event's one kind of seed | none | conference tournaments, the College Football Playoff |
+  | `national` | the whole field, beside or instead of a regional seed | none | NCAA baseball, softball and soccer |
+  | `regional` | one regional or region of an NCAA tournament | its name: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball and basketball |
+  | `region` | its Mississippi high school region, by finish | the region, always: `Region 5-2A` | MHSAA playoffs |
+
+  LSU in the 2019 Baton Rouge Regional has two rows: `regional` 1 and
+  `national` 13. `group_name` is the team's own, so in a super regional it
+  can differ from the game's `sub_event` and from the opponent's.
 - `tags` and `game_tags`: labels for games. Some are added by hand
   (`Homecoming`, `Super Bulldog Weekend`); others by rules in the loader
   (`Opening Weekend`, `Thanksgiving Day`). Each tag on a game records
