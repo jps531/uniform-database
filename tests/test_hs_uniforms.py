@@ -169,7 +169,7 @@ def test_a_bad_mapping_is_refused(site):
     with pytest.raises(hs_uniforms.Problems) as e:
         build(site)
     assert e.value.lines == [
-        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file, by_game, number, player}."
+        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file, by_game, number, player, patches}."
     ]
 
 
@@ -798,6 +798,22 @@ def test_a_file_for_each_view(mbk):
     assert e.value.lines == ["mbktabledata jersey 4: no element it lists has a file 'Nope'."]
 
 
+def test_row_patches_and_doubleheaders(mbk):
+    """A row's patches are on its games; the two games of a doubleheader each get their own number rule."""
+    columns = [*MBK_TABLES["game"][0], "dh"]
+    games = [(*g, {3: 1, 4: 2}.get(g[0], 0)) for g in MBK_TABLES["game"][1]]
+    games = [(*g[:2], "2020-01-01", *g[3:]) if g[0] == 4 else g for g in games]
+    dump_tables(mbk["dump"], "mbktabledata", {**MBK_TABLES, "game": (columns, games)})
+    jersey = {**MBK_MAPPING["programs"][0]["jersey"]}
+    jersey[4] = {**jersey[4], "patches": ["NCAA"]}
+    mbk_mapping(mbk, program={"jersey": jersey})
+    (p,) = build_mbk(mbk)["programs"]
+    by_day = {g["date"]: g for g in p["games"]}
+    assert (by_day["2020-01-01 game 1"]["number"], by_day["2020-01-01 game 2"]["number"]) == ("0", "5")
+    assert by_day["2018-11-06"]["patches"] == [("jersey", "NCAA")]
+    assert [g["date"] for g in p["games"] if g["patches"]] == ["2018-11-06"]
+
+
 def test_one_table_problems(mbk):
     """An element not out by its season's end, a game naming no row, and a bad layout or seasons are refused."""
     games = [
@@ -819,6 +835,12 @@ def test_one_table_problems(mbk):
         ({"seasons": "calendar"}, "`seasons`"),
         ({"program": {"shorts": {**MBK_MAPPING["programs"][0]["shorts"], 1: {"elements": ["2020 White"], "number": "1"}}}},
          "mbktabledata: only a jersey row gives a number (1)."),
+        ({"program": {"shorts": {**MBK_MAPPING["programs"][0]["shorts"], 1: {"elements": ["2020 White"], "patches": ["NCAA"]}}}},
+         "mbktabledata: only a jersey row gives patches (1)."),
+        ({"program": {"jersey": {**MBK_MAPPING["programs"][0]["jersey"], 1: {"elements": ["2020 White"], "patches": "NCAA"}}}},
+         "mbktabledata jersey 1: map a legacy id"),
+        ({"program": {"jersey": {**MBK_MAPPING["programs"][0]["jersey"], 1: {"elements": ["2020 White"], "patches": ["Nope"]}}}},
+         "mbktabledata jersey 1: 'Nope' is not a mens_basketball patch"),
         ({"program": {"jersey": {**MBK_MAPPING["programs"][0]["jersey"], 1: {"elements": ["2020 White"], "player": "X"}}}},
          "mbktabledata jersey 1: map a legacy id"),
         ({"program": {"numbers": [{"number": "1", "combination": ["a", "b", "c"]}]}}, "mbktabledata number rule"),
