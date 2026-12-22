@@ -1,0 +1,286 @@
+# Tournament seeds in men's basketball, for scripts/database/seeds.py: each
+# team's seed in the tournaments the database has games of, for both sides
+# of a game. docs/schema.md, "Tournament seeds", has what each kind means.
+#
+# `season` is the year it began, as the games' is: the 2019 tournaments are
+# season 2018.
+#
+# Every seed was read from Wikipedia's page for that year's tournament
+# (`{year} NCAA Division I men's basketball tournament`, `{year} National
+# Invitation Tournament`, `{year} SEC men's basketball tournament`), from its
+# bracket. An NCAA or NIT seed is `regional`, under the name the page gives the
+# region or bracket; the 2021 and 2022 NIT pages name none (`~`).
+#
+# `national` ranks a year's four NCAA 1 seeds among themselves, as the
+# selection committee has since 2004 (Wikipedia, `NCAA Division I men's
+# basketball tournament`).
+#
+# The SEC Tournament seeded each division apart from 1994 to 2011 (`division`:
+# W5 is 5 in the West Division) and the whole conference in the others here.
+#
+# 1963's NCAA Tournament is `unseeded`: seeding began in 1978 (Wikipedia, `NCAA
+# Division I men's basketball tournament`).
+#
+# Checked against the graphics on hailstateunis.com's page of men's
+# basketball postseason uniforms (every NCAA and NIT season, and the SEC
+# Tournament from 1996), which agree but for five seeds. Wikipedia's are kept:
+# - 1996: Auburn W5, not E5; Auburn was in the West.
+# - 1998: Mississippi State W5 and Georgia E4, not W4 and E5; State was
+#   fifth in the West at 4-12, behind Alabama's 6-10.
+# - 2002: Florida E3, not E2; it played in the first round, and a 2 had a bye.
+# - 2010: Vanderbilt E2, not E3; it had a first-round bye.
+#
+# The NITs of 1979, 1990, 1994, 1999 and 2001 are `unseeded` too: the site's
+# owner confirmed it, and neither Wikipedia's pages nor the graphics show any.
+
+sport: mens_basketball
+
+tournaments:
+  # ---------------------------------------------------------- NCAA Tournament
+  - event: NCAA Tournament
+    season: 1962
+    unseeded: true
+  - event: NCAA Tournament
+    season: 1990
+    regional:
+      East Region: { Mississippi State: 5, Eastern Michigan: 12 }
+  - event: NCAA Tournament
+    season: 1994
+    regional:
+      West Region: { UCLA: 1, Utah: 4, Mississippi State: 5, Santa Clara: 12 }
+  - event: NCAA Tournament
+    season: 1995
+    regional:
+      Southeast Region: { UConn: 1, Cincinnati: 2, Mississippi State: 5, VCU: 12, Princeton: 13 }
+      West Region: { Syracuse: 4 }
+  - event: NCAA Tournament
+    season: 2001
+    regional:
+      Midwest Region: { Mississippi State: 3, Texas: 6, McNeese State: 14 }
+  - event: NCAA Tournament
+    season: 2002
+    regional:
+      East Region: { Mississippi State: 5, Butler: 12 }
+  - event: NCAA Tournament
+    season: 2003
+    regional:
+      Atlanta Regional: { Mississippi State: 2, Xavier: 7, Monmouth: 15 }
+  - event: NCAA Tournament
+    season: 2004
+    regional:
+      Austin Regional: { Duke: 1, Stanford: 8, Mississippi State: 9 }
+    national: { Duke: 3 }
+  - event: NCAA Tournament
+    season: 2007
+    regional:
+      South Region: { Memphis: 1, Mississippi State: 8, Oregon: 9 }
+    national: { Memphis: 2 }
+  - event: NCAA Tournament
+    season: 2008
+    regional:
+      West Region: { Washington: 4, Mississippi State: 13 }
+  - event: NCAA Tournament
+    season: 2018
+    regional:
+      East Region: { Mississippi State: 5, Liberty: 12 }
+  - event: NCAA Tournament
+    season: 2022
+    regional:
+      Midwest Region: { Mississippi State: 11, Pitt: 11 }
+  - event: NCAA Tournament
+    season: 2023
+    regional:
+      West Region: { Mississippi State: 8, Michigan State: 9 }
+  - event: NCAA Tournament
+    season: 2024
+    regional:
+      East Region: { Mississippi State: 8, Baylor: 9 }
+
+  # ---------------------------------------------- National Invitation Tournament
+  - event: NIT
+    season: 1978
+    unseeded: true
+  - event: NIT
+    season: 1989
+    unseeded: true
+  - event: NIT
+    season: 1993
+    unseeded: true
+  - event: NIT
+    season: 1998
+    unseeded: true
+  - event: NIT
+    season: 2000
+    unseeded: true
+  - event: NIT
+    season: 2006
+    regional:
+      North Region: { Mississippi State: 1, Florida State: 2, Bradley: 4, MS Valley State: 8 }
+      East Region: { West Virginia: 1 }
+  - event: NIT
+    season: 2009
+    regional:
+      Mississippi State Bracket: { Mississippi State: 1, UNC: 4, Jackson State: 8 }
+  - event: NIT
+    season: 2011
+    regional:
+      Seton Hall Bracket: { Mississippi State: 4, UMass: 5 }
+  - event: NIT
+    season: 2017
+    regional:
+      Baylor Bracket: { Baylor: 1, Louisville: 2, Mississippi State: 4, Nebraska: 5 }
+      Notre Dame Bracket: { Penn State: 4 }
+  - event: NIT
+    season: 2020
+    regional:
+      ~: { Saint Louis: 1, Memphis: 1, Richmond: 2, Mississippi State: 4, Louisiana Tech: 4 }
+  - event: NIT
+    season: 2021
+    regional:
+      ~: { Mississippi State: 3, Virginia: 6 }
+
+  # ----------------------------------------------------------- SEC Tournament
+  - event: SEC Tournament
+    season: 1978
+    tournament: { Mississippi State: 5, Georgia: 7 }
+  - event: SEC Tournament
+    season: 1989
+    tournament: { Alabama: 2, Mississippi State: 7 }
+  - event: SEC Tournament
+    season: 1990
+    tournament: { Mississippi State: 1, Tennessee: 9 }
+  - event: SEC Tournament
+    season: 1993
+    division:
+      West Division: { Mississippi State: 3 }
+      East Division: { Kentucky: 2, Tennessee: 6 }
+  - event: SEC Tournament
+    season: 1994
+    division:
+      West Division: { Mississippi State: 2 }
+      East Division: { Florida: 3 }
+  - event: SEC Tournament
+    season: 1995
+    division:
+      West Division: { Mississippi State: 1, Auburn: 5 }
+      East Division: { Kentucky: 1, Georgia: 2 }
+  - event: SEC Tournament
+    season: 1996
+    division:
+      West Division: { Mississippi State: 5 }
+      East Division: { Vanderbilt: 4 }
+  - event: SEC Tournament
+    season: 1997
+    division:
+      West Division: { Mississippi State: 5 }
+      East Division: { Georgia: 4 }
+  - event: SEC Tournament
+    season: 1998
+    division:
+      West Division: { Arkansas: 2, Mississippi State: 4 }
+      East Division: { Tennessee: 1, Vanderbilt: 5 }
+  - event: SEC Tournament
+    season: 1999
+    division:
+      West Division: { Mississippi State: 5 }
+      East Division: { Vanderbilt: 4 }
+  - event: SEC Tournament
+    season: 2000
+    division:
+      West Division: { Mississippi State: 4 }
+      East Division: { South Carolina: 5 }
+  - event: SEC Tournament
+    season: 2001
+    division:
+      West Division: { Alabama: 1, Mississippi State: 2, LSU: 4 }
+      East Division: { Florida: 3 }
+  - event: SEC Tournament
+    season: 2002
+    division:
+      West Division: { Mississippi State: 1, LSU: 3, Ole Miss: 5 }
+      East Division: { Kentucky: 1 }
+  - event: SEC Tournament
+    season: 2003
+    division:
+      West Division: { Mississippi State: 1 }
+      East Division: { Vanderbilt: 4 }
+  - event: SEC Tournament
+    season: 2004
+    division:
+      West Division: { Mississippi State: 3 }
+      East Division: { Florida: 2, Georgia: 6 }
+  - event: SEC Tournament
+    season: 2005
+    division:
+      West Division: { Mississippi State: 4 }
+      East Division: { South Carolina: 5 }
+  - event: SEC Tournament
+    season: 2006
+    division:
+      West Division: { Mississippi State: 1, Arkansas: 3 }
+      East Division: { Kentucky: 4 }
+  - event: SEC Tournament
+    season: 2007
+    division:
+      West Division: { Mississippi State: 1, Alabama: 5 }
+      East Division: { Georgia: 6 }
+  - event: SEC Tournament
+    season: 2008
+    division:
+      West Division: { LSU: 1, Mississippi State: 3 }
+      East Division: { Tennessee: 1, South Carolina: 2, Georgia: 6 }
+  - event: SEC Tournament
+    season: 2009
+    division:
+      West Division: { Mississippi State: 1 }
+      East Division: { Kentucky: 1, Vanderbilt: 2, Florida: 4 }
+  - event: SEC Tournament
+    season: 2010
+    division:
+      West Division: { Mississippi State: 2 }
+      East Division: { Vanderbilt: 3 }
+  - event: SEC Tournament
+    season: 2011
+    tournament: { Mississippi State: 6, Georgia: 11 }
+  - event: SEC Tournament
+    season: 2012
+    tournament: { Tennessee: 5, South Carolina: 12, Mississippi State: 13 }
+  - event: SEC Tournament
+    season: 2013
+    tournament: { Ole Miss: 6, Vanderbilt: 11, Mississippi State: 14 }
+  - event: SEC Tournament
+    season: 2014
+    tournament: { Mississippi State: 12, Auburn: 13 }
+  - event: SEC Tournament
+    season: 2015
+    tournament: { Georgia: 6, Mississippi State: 11 }
+  - event: SEC Tournament
+    season: 2016
+    tournament: { Alabama: 5, Mississippi State: 12, LSU: 13 }
+  - event: SEC Tournament
+    season: 2017
+    tournament: { Tennessee: 2, Mississippi State: 7, LSU: 10 }
+  - event: SEC Tournament
+    season: 2018
+    tournament: { Tennessee: 3, Mississippi State: 6, Texas A&M: 11 }
+  - event: SEC Tournament
+    season: 2019
+    tournament: { Mississippi State: 4 }
+  - event: SEC Tournament
+    season: 2020
+    tournament: { Alabama: 1, Kentucky: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 2021
+    tournament: { Tennessee: 2, South Carolina: 7, Mississippi State: 10 }
+  - event: SEC Tournament
+    season: 2022
+    tournament: { Alabama: 1, Florida: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 2023
+    tournament: { Tennessee: 1, Auburn: 4, LSU: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 2024
+    tournament: { Missouri: 7, Mississippi State: 10, LSU: 15 }
+  - event: SEC Tournament
+    season: 2025
+    tournament: { Auburn: 12, Mississippi State: 13 }

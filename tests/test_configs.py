@@ -1,6 +1,7 @@
 """Cross-config checks: every sport the configs name has the vocabulary its scripts load."""
 
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -321,7 +322,16 @@ def test_sources_cover_every_games_source():
 
 @pytest.mark.parametrize("config", sorted((REPO / "configs" / "imports").glob("*_seeds.yaml")), ids=lambda p: p.stem)
 def test_seeds_are_well_formed(config):
-    """Every seeds config loads: real teams, one seed of a kind each; no regional gives two teams one seed."""
+    """Every seeds config loads: real teams, one seed of a kind each; no field or group gives two teams one seed.
+
+    But a basketball region can: two teams meet for one seed in the First Four. A `regional` seed whose group
+    isn't named can't be told from another group's.
+    """
+    first_four = "basketball" in config.stem
     for (event, season), t in seeds.load_config(REPO, config)["tournaments"].items():
         given = [(kind, group, seed) for rows in t["seeds"].values() for kind, seed, group in rows]
-        assert len(given) == len(set(given)), f"{season} {event} gives a seed to two teams"
+        for (kind, group, seed), n in Counter(given).items():
+            allowed = 2 if first_four and kind == "regional" else 1
+            assert n <= allowed or (kind, group) == ("regional", None), (
+                f"{season} {event}: {n} teams with {kind} {seed}"
+            )

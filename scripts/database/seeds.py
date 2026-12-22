@@ -14,6 +14,7 @@ by kind (`appearance_seeds` in docs/schema.md):
     national:   {team: seed}             the whole field's seeds beside a regional's
     regional:   {group: {team: seed}}    one regional or region of an NCAA tournament
     region:     {group: {team: seed}}    a high school's finish in its region
+    division:   {group: {team: seed}}    its division of a conference, each seeded apart
     world_series: {team: seed}           the teams at the College World Series, seeded anew there
 
 A seed is given to that team in every game of the tournament the database
@@ -51,7 +52,7 @@ from pg import Problems, connect, database_url  # noqa: E402
 
 CONFIG = Path("configs/imports/baseball_seeds.yaml")
 FIELD = ("tournament", "national", "world_series")  # {team: seed}
-GROUPED = ("regional", "region")  # {group: {team: seed}}
+GROUPED = ("regional", "region", "division")  # {group: {team: seed}}
 WORLD_SERIES = "College World Series"  # the sub_event whose games carry a world_series seed
 KEYS = {"event", "season", "unseeded", "unknown", *FIELD, *GROUPED}
 
