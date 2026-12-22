@@ -15,10 +15,9 @@
 # `unknown`: the seed was not found. Wikipedia's pages for 1971, 1979, 1981
 # and 1985 show none; that does not establish that there were none.
 #
-# NOT RECORDED: in 1990, 1997 and 1998 the eight teams at the College World
-# Series were also seeded 1 to 8 there (Mississippi State 5th, 8th and 8th).
-# That is neither a regional nor a national seed, and appearance_seeds has
-# no kind for it; those games carry the regional seeds alone.
+# `world_series`: in 1990, 1997 and 1998 the eight teams at the College
+# World Series were also seeded 1 to 8 there, as the page's list of them has
+# it. That is neither a regional nor a national seed.
 
 sport: baseball
 
@@ -43,12 +42,14 @@ tournaments:
       Northeast Regional: { Georgia: 2 }
       Midwest Regional: { Georgia Southern: 5 }
       West I Regional: { Stanford: 1 }
+    world_series: { Stanford: 1, Georgia: 4, Mississippi State: 5, Georgia Southern: 8 }
   - event: NCAA Tournament
     season: 1997
     regional:
       Mideast Regional: { Mississippi State: 2 }
       South II Regional: { Alabama: 1 }
       Midwest Regional: { UCLA: 1 }
+    world_series: { Alabama: 1, UCLA: 4, Mississippi State: 8 }
   - event: NCAA Tournament
     season: 1998
     regional:
@@ -56,6 +57,7 @@ tournaments:
       South I Regional: { Florida: 1 }
       South II Regional: { LSU: 1 }
       East Regional: { USC: 1 }
+    world_series: { Florida: 1, USC: 4, LSU: 5, Mississippi State: 8 }
   - event: NCAA Tournament
     season: 2000
     regional:

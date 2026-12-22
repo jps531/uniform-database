@@ -84,8 +84,8 @@ def test_config_problems_are_listed_together(site, capsys):
         {"event": "SEC Tournament", "season": 1980},
     )
     assert problems(root) == [
-        "None NCAA Tournament: give an event, a season and seeds by kind (tournament, national, regional, region).",
-        "2019 SEC Tournament: give an event, a season and seeds by kind (tournament, national, regional, region).",
+        "None NCAA Tournament: give an event, a season and seeds by kind (tournament, national, world_series, regional, region).",
+        "2019 SEC Tournament: give an event, a season and seeds by kind (tournament, national, world_series, regional, region).",
         "2019 NCAA Tournament: 'Nowhere Tech' is not in configs/teams.yaml.",
         "2019 NCAA Tournament: LSU's regional seed 0 is not a whole number above 0.",
         "2019 NCAA Tournament: LSU has two regional seeds.",
@@ -103,6 +103,8 @@ def test_config_problems_are_listed_together(site, capsys):
 
 GAMES = [
     ("1971-06-11", "NCAA Tournament", "Tulsa"),
+    ("1998-05-23", "NCAA Tournament", "Washington"),
+    ("1998-05-30", "NCAA Tournament", "Florida", "College World Series"),
     ("2019-03-01", None, "LSU"),
     ("2019-05-22", "SEC Tournament", "LSU"),
     ("2019-06-01", "NCAA Tournament", "LSU"),
@@ -114,7 +116,7 @@ ORDER BY 1, 2, 3
 """
 
 
-def games(database: str, played=GAMES) -> None:
+def games(database: str, played=(GAMES[0], *GAMES[3:])) -> None:
     """Mississippi State's games in the database, each with its season on State's side alone."""
     with helpers.psycopg_connect(database) as conn:
         conn.execute("INSERT INTO sports (slug, directory, label) VALUES ('baseball', 'Baseball', 'Baseball')")
@@ -135,10 +137,10 @@ def games(database: str, played=GAMES) -> None:
             ).fetchone()[0]
             for y in sorted({g[0][:4] for g in played})
         }
-        for day, event, opponent in played:
+        for day, event, opponent, *part in played:
             game = conn.execute(
-                "INSERT INTO games (sport, played_on, event, source) VALUES ('baseball', %s, %s, 'legacy') RETURNING id",
-                (day, event),
+                "INSERT INTO games (sport, played_on, event, sub_event, source) VALUES ('baseball', %s, %s, %s, 'legacy') RETURNING id",
+                (day, event, part[0] if part else None),
             ).fetchone()[0]
             conn.execute(
                 "INSERT INTO appearances (game_id, team_id, side, season_id) VALUES (%s, %s, 'home', %s), (%s, %s, 'away', NULL)",
@@ -183,3 +185,20 @@ def test_a_missing_seed_or_game_stops_the_load(site, database, capsys):
         "  2018 SEC Tournament: the database has no game of it.",
     ]
     assert helpers.rows(database, SEEDS) == []
+
+
+def test_a_world_series_seed_is_only_in_its_games(site, database):
+    """The College World Series' own seeds go on its games, beside the regional ones, and not on the regional's."""
+    games(database, GAMES[1:3])
+    state = {"Central Regional": {"Mississippi State": 4, "Washington": 3}, "South I Regional": {"Florida": 1}}
+    ncaa = {"event": "NCAA Tournament", "season": 1998, "regional": state}
+    root = site({**ncaa, "world_series": {"Florida": 1, "Mississippi State": 8}})
+    assert seeds.main(["load", "--apply", "--root", str(root)]) == 0
+    assert helpers.rows(database, SEEDS) == [
+        ("1998-05-23", "Mississippi State", "regional", 4, "Central Regional"),
+        ("1998-05-23", "Washington", "regional", 3, "Central Regional"),
+        ("1998-05-30", "Florida", "regional", 1, "South I Regional"),
+        ("1998-05-30", "Florida", "world_series", 1, None),
+        ("1998-05-30", "Mississippi State", "regional", 4, "Central Regional"),
+        ("1998-05-30", "Mississippi State", "world_series", 8, None),
+    ]
