@@ -11,14 +11,28 @@
 # bracket. An NCAA or NIT seed is `regional`, under the name the page gives the
 # region or bracket; the 2021 and 2022 NIT pages name none (`~`).
 #
+# `national` ranks a year's four NCAA 1 seeds among themselves, as the
+# selection committee has since 2004 (Wikipedia, `NCAA Division I men's
+# basketball tournament`).
+#
 # The SEC Tournament seeded each division apart from 1994 to 2011 (`division`:
 # W5 is 5 in the West Division) and the whole conference in the others here.
 #
 # 1963's NCAA Tournament is `unseeded`: seeding began in 1978 (Wikipedia, `NCAA
 # Division I men's basketball tournament`).
 #
+# Checked against the graphics on hailstateunis.com's page of men's
+# basketball postseason uniforms (every NCAA and NIT season, and the SEC
+# Tournament from 1996), which agree but for five seeds. Wikipedia's are kept:
+# - 1996: Auburn W5, not E5; Auburn was in the West.
+# - 1998: Mississippi State W5 and Georgia E4, not W4 and E5; State was
+#   fifth in the West at 4-12, behind Alabama's 6-10.
+# - 2002: Florida E3, not E2; it played in the first round, and a 2 had a bye.
+# - 2010: Vanderbilt E2, not E3; it had a first-round bye.
+#
 # `unknown`: the seed was not found. Wikipedia's NIT pages for 1979, 1990,
-# 1994, 1999 and 2001 show none; that does not establish that there were none.
+# 1994, 1999 and 2001 show none; neither do the graphics. That does not
+# establish that there were none.
 
 sport: mens_basketball
 
@@ -56,10 +70,12 @@ tournaments:
     season: 2004
     regional:
       Austin Regional: { Duke: 1, Stanford: 8, Mississippi State: 9 }
+    national: { Duke: 3 }
   - event: NCAA Tournament
     season: 2007
     regional:
       South Region: { Memphis: 1, Mississippi State: 8, Oregon: 9 }
+    national: { Memphis: 2 }
   - event: NCAA Tournament
     season: 2008
     regional:

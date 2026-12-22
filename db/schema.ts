@@ -94,7 +94,8 @@ export const gameStatus = pgEnum("game_status", ["scheduled", "final", "suspende
 /**
  * What a seed ranks a team among. `tournament`: the whole field, where that is the event's one kind of seed (the
  * SEC Tournament, the College Football Playoff). `national`: the whole field, where teams are also seeded within a
- * regional or are otherwise unseeded (the NCAA baseball, softball and soccer tournaments). `regional`: one regional
+ * regional or are otherwise unseeded (the NCAA baseball, softball and soccer tournaments; in
+ * basketball, only a year's four 1 seeds are ranked). `regional`: one regional
  * or region of an NCAA tournament or the NIT (1 to 4 in baseball, 1 to 16 in basketball). `region`: a Mississippi high school's
  * finish in its region, which places it in the playoffs. `world_series`: the teams at the College World Series, where it
  * seeded them itself (baseball's in 1990, 1997 and 1998); only its games carry one. `division`: its division of a conference, where the

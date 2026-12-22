@@ -148,7 +148,7 @@ sources write to them:
   | Kind | Ranks the team among | `group_name` | Used for |
   |---|---|---|---|
   | `tournament` | the whole field, the event's one kind of seed | none | conference tournaments, the College Football Playoff |
-  | `national` | the whole field, beside or instead of a regional seed | none | NCAA baseball, softball and soccer |
+  | `national` | the whole field, beside or instead of a regional seed | none | NCAA baseball, softball and soccer; NCAA basketball's four 1 seeds, ranked since 2004 |
   | `regional` | one regional or region of an NCAA tournament or the NIT | its name, where known: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball and basketball, and the NIT |
   | `region` | its Mississippi high school region, by finish | the region, always: `Region 5-2A` | MHSAA playoffs |
   | `world_series` | the teams at the College World Series, seeded there | none | the College World Series of 1990, 1997 and 1998, in its games alone |
@@ -867,13 +867,15 @@ output. Run it after the games; a rerun replaces the seeds.
   (`world_series`) beside the regional ones.
 - **Men's basketball** (`configs/imports/mens_basketball_seeds.yaml`):
   Mississippi State's 113 NCAA, NIT and SEC Tournament games, read from
-  Wikipedia's page for each tournament. Loaded into a scratch database: 205
-  seeds (78 regional, 70 division, 57 SEC Tournament), both teams seeded in
+  Wikipedia's page for each tournament. Loaded into a scratch database: 207
+  seeds (78 regional, 2 national, 70 division, 57 SEC Tournament), both teams seeded in
   102 games, and Mississippi State's own in the cancelled 2020 one; a second
   run changed nothing. The SEC Tournament seeded each division apart from
   1994 to 2011 (`division`). 1963's two NCAA
   games are unseeded: seeding began in 1978. The 8 NIT games of 1979, 1990,
   1994, 1999 and 2001 have none: the pages give no seeds for those years.
+  Checked against hailstateunis.com's postseason graphics, which differ in
+  five seeds; the config says why Wikipedia's are kept.
 
 ## Sources
 
