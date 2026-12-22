@@ -852,10 +852,11 @@ not found, and a tournament the config doesn't list is named in the
 output. Run it after the games; a rerun replaces the seeds.
 
 - **Baseball** (`configs/imports/baseball_seeds.yaml`): Mississippi
-  State's 179 NCAA and SEC Tournament games, read from Wikipedia's page
-  for each tournament. Loaded into a scratch database: 408 seeds (250
-  regional, 74 national, 84 SEC Tournament), both teams seeded in all 167
-  games from 1990 on; a second run changed nothing. The 12 College World
+  State's 179 NCAA and SEC Tournament games and Southern Miss's 65 NCAA,
+  Conference USA and Sun Belt Tournament games, read from Wikipedia's page
+  for each tournament. Every seed on the Southern Miss owner's own
+  graphics agrees. Loaded into a scratch database: 558 seeds, both teams
+  seeded in all 232 games from 1990 on; a second run changed nothing. The 12 College World
   Series games of 1971, 1979, 1981 and 1985 have none: the pages give no
   seeds for those years. In 1990, 1997 and 1998 the College World Series
   also seeded its eight teams; no kind describes that, and those seeds are

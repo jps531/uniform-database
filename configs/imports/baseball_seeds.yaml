@@ -4,7 +4,9 @@
 #
 # Every seed was read from Wikipedia's page for that year's tournament
 # (`{year} NCAA Division I baseball tournament`, `{year} Southeastern
-# Conference baseball tournament`): a regional seed from the regional's
+# Conference baseball tournament`, `{year} Conference USA Baseball
+# Tournament`, `{year} Sun Belt Conference Baseball Tournament`), and
+# Southern Miss's tournaments checked against its owner's graphics: a regional seed from the regional's
 # bracket, a national one from the page's list of national seeds (8 of them
 # in 2000-2017, 16 from 2018). A team with a regional seed and no national
 # one was not a national seed.
@@ -146,7 +148,8 @@ tournaments:
       Atlanta Regional: { Auburn: 2 }
       Nashville Regional: { Vanderbilt: 1 }
       Louisville Regional: { Louisville: 1 }
-    national: { Vanderbilt: 2, Mississippi State: 6, Louisville: 7, Stanford: 11 }
+      Baton Rouge Regional: { LSU: 1, Arizona State: 2, Southern Miss: 3 }
+    national: { Vanderbilt: 2, Mississippi State: 6, Louisville: 7, Stanford: 11, LSU: 13 }
   - event: NCAA Tournament
     season: 2021
     regional:
@@ -155,23 +158,39 @@ tournaments:
       Austin Regional: { Texas: 1 }
       Columbia Regional: { Virginia: 3 }
       Nashville Regional: { Vanderbilt: 1 }
-    national: { Texas: 2, Vanderbilt: 4, Mississippi State: 7, Notre Dame: 10 }
+      Oxford Regional: { Ole Miss: 1, Southern Miss: 2, Florida State: 3, SEMO: 4 }
+    national: { Texas: 2, Vanderbilt: 4, Mississippi State: 7, Notre Dame: 10, Ole Miss: 12 }
+  - event: NCAA Tournament
+    season: 2022
+    regional:
+      Hattiesburg Regional: { Southern Miss: 1, LSU: 2, Kennesaw State: 3, Army: 4 }
+      Coral Gables Regional: { Ole Miss: 3 }
+    national: { Southern Miss: 11 }
+  - event: NCAA Tournament
+    season: 2023
+    regional:
+      Auburn Regional: { Auburn: 1, Southern Miss: 2, Samford: 3, Penn: 4 }
+      Clemson Regional: { Tennessee: 2 }
+    national: { Auburn: 13 }
   - event: NCAA Tournament
     season: 2024
     regional:
       Charlottesville Regional: { Virginia: 1, Mississippi State: 2, St. John's: 3 }
-    national: { Virginia: 12 }
+      Knoxville Regional: { Tennessee: 1, Southern Miss: 2, Indiana: 3, Northern Kentucky: 4 }
+    national: { Tennessee: 1, Virginia: 12 }
   - event: NCAA Tournament
     season: 2025
     regional:
       Tallahassee Regional: { Florida State: 1, Northeastern: 2, Mississippi State: 3 }
-    national: { Florida State: 9 }
+      Hattiesburg Regional: { Southern Miss: 1, Alabama: 2, Miami FL: 3, Columbia Lions: 4 }
+    national: { Florida State: 9, Southern Miss: 16 }
   - event: NCAA Tournament
     season: 2026
     regional:
       Starkville Regional: { Mississippi State: 1, Cincinnati: 2, Louisiana: 3, Lipscomb: 4 }
       Athens Regional: { Georgia: 1 }
-    national: { Georgia: 3, Mississippi State: 14 }
+      Hattiesburg Regional: { Southern Miss: 1, Virginia: 2, Little Rock: 4 }
+    national: { Georgia: 3, Southern Miss: 9, Mississippi State: 14 }
 
   # ----------------------------------------------------------- SEC Tournament
   - event: SEC Tournament
@@ -216,3 +235,28 @@ tournaments:
   - event: SEC Tournament
     season: 2026
     tournament: { Georgia: 1, Mississippi State: 8, Missouri: 16 }
+
+  # ------------------------------------------------ Conference USA Tournament
+  - event: Conference USA Tournament
+    season: 2019
+    tournament: { FAU: 1, Southern Miss: 2, Marshall: 6, Rice: 7 }
+  - event: Conference USA Tournament
+    season: 2021
+    tournament: { Louisiana Tech: 2, Southern Miss: 3, Western Kentucky: 6 }
+  - event: Conference USA Tournament
+    season: 2022
+    tournament: { Southern Miss: 1, FAU: 4, UTSA: 5, UAB: 8 }
+
+  # ------------------------------------------------------ Sun Belt Tournament
+  - event: Sun Belt Tournament
+    season: 2023
+    tournament: { Southern Miss: 2, Troy: 3, Louisiana: 4, Appalachian State: 6, James Madison: 7 }
+  - event: Sun Belt Tournament
+    season: 2024
+    tournament: { Southern Miss: 2, Troy: 3, Georgia Southern: 5, Appalachian State: 6, Coastal Carolina: 7 }
+  - event: Sun Belt Tournament
+    season: 2025
+    tournament: { Coastal Carolina: 1, Southern Miss: 2, Troy: 3, Old Dominion: 6, Texas State: 7 }
+  - event: Sun Belt Tournament
+    season: 2026
+    tournament: { Southern Miss: 1, Troy: 4, Louisiana: 7, Georgia State: 9 }
