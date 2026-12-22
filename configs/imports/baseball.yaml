@@ -238,7 +238,7 @@ games:
   - { team: Mississippi State, date: 2018-05-09, opponent: Troy, venue: Hoover Metropolitan Stadium }
   - { team: Mississippi State, date: 2019-03-20, opponent: Samford, venue: Joe Lee Griffin Stadium }
   - { team: Mississippi State, date: 2024-03-26, opponent: Samford, venue: Joe Lee Griffin Stadium }
-  - { team: Mississippi State, date: 2018-04-11, opponent: Alabama State, venue: Riverwalk Stadium }
+  - { team: Mississippi State, date: 2018-04-11, opponent: Alabama State, venue: Dabos Park }
   - { team: Mississippi State, date: 2021-05-05, opponent: The Citadel, venue: Joseph P. Riley Jr. Park }
   # Games called off part way: the score when they were.
   - team: Mississippi State
@@ -271,11 +271,12 @@ games:
   # Tournament rounds: the owner's graphics name those of the Conference USA
   # Tournaments and of the NCAA Tournaments through 2023; the rest follow
   # from each bracket's results. Montgomery's stadium, "Riverfront Stadium"
-  # in the record book, is Riverwalk Stadium.
-  - { team: Southern Miss, date: 2019-05-22, opponent: Rice, side: neutral, event: Conference USA Tournament, round: Opening Game, venue: MGM Park }
-  - { team: Southern Miss, date: 2019-05-23, opponent: Marshall, side: neutral, event: Conference USA Tournament, round: Winners Bracket Game, venue: MGM Park }
-  - { team: Southern Miss, date: 2019-05-25, opponent: Rice, side: neutral, event: Conference USA Tournament, round: Semifinal Game, venue: MGM Park }
-  - { team: Southern Miss, date: 2019-05-26, opponent: FAU, side: neutral, event: Conference USA Tournament, round: Championship Game, venue: MGM Park }
+  # in the record book, was Riverwalk Stadium until 2026, when it became
+  # Dabos Park; configs/venues.yaml has each stadium's names over time.
+  - { team: Southern Miss, date: 2019-05-22, opponent: Rice, side: neutral, event: Conference USA Tournament, round: Opening Game, venue: Keesler Federal Park }
+  - { team: Southern Miss, date: 2019-05-23, opponent: Marshall, side: neutral, event: Conference USA Tournament, round: Winners Bracket Game, venue: Keesler Federal Park }
+  - { team: Southern Miss, date: 2019-05-25, opponent: Rice, side: neutral, event: Conference USA Tournament, round: Semifinal Game, venue: Keesler Federal Park }
+  - { team: Southern Miss, date: 2019-05-26, opponent: FAU, side: neutral, event: Conference USA Tournament, round: Championship Game, venue: Keesler Federal Park }
   - { team: Southern Miss, date: 2019-05-31, opponent: Arizona State, side: neutral, event: NCAA Tournament, sub_event: Baton Rouge Regional, round: Opening Game, venue: Alex Box Stadium }
   - { team: Southern Miss, date: 2019-06-01, opponent: LSU, event: NCAA Tournament, sub_event: Baton Rouge Regional, round: Winners Bracket Game, venue: Alex Box Stadium }
   - { team: Southern Miss, date: 2019-06-02, opponent: Arizona State, game: 1, side: neutral, event: NCAA Tournament, sub_event: Baton Rouge Regional, round: Elimination Game, venue: Alex Box Stadium }
@@ -300,11 +301,11 @@ games:
   - { team: Southern Miss, date: 2022-06-06, opponent: LSU, event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Championship Game 7, venue: Pete Taylor Park }
   - { team: Southern Miss, date: 2022-06-11, opponent: Ole Miss, event: NCAA Tournament, sub_event: Hattiesburg Super Regional, round: Game 1, venue: Pete Taylor Park }
   - { team: Southern Miss, date: 2022-06-12, opponent: Ole Miss, event: NCAA Tournament, sub_event: Hattiesburg Super Regional, round: Game 2, venue: Pete Taylor Park }
-  - { team: Southern Miss, date: 2023-05-24, opponent: James Madison, side: neutral, event: Sun Belt Tournament, round: Opening Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2023-05-25, opponent: Troy, side: neutral, event: Sun Belt Tournament, round: Winners Bracket Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2023-05-27, opponent: Appalachian State, game: 1, side: neutral, event: Sun Belt Tournament, round: Semifinal Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2023-05-27, opponent: Appalachian State, game: 2, side: neutral, event: Sun Belt Tournament, round: Semifinal If-Necessary Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2023-05-28, opponent: Louisiana, side: neutral, event: Sun Belt Tournament, round: Championship Game, venue: Riverwalk Stadium }
+  - { team: Southern Miss, date: 2023-05-24, opponent: James Madison, side: neutral, event: Sun Belt Tournament, round: Opening Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2023-05-25, opponent: Troy, side: neutral, event: Sun Belt Tournament, round: Winners Bracket Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2023-05-27, opponent: Appalachian State, game: 1, side: neutral, event: Sun Belt Tournament, round: Semifinal Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2023-05-27, opponent: Appalachian State, game: 2, side: neutral, event: Sun Belt Tournament, round: Semifinal If-Necessary Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2023-05-28, opponent: Louisiana, side: neutral, event: Sun Belt Tournament, round: Championship Game, venue: Dabos Park }
   - { team: Southern Miss, date: 2023-06-02, opponent: Samford, side: neutral, event: NCAA Tournament, sub_event: Auburn Regional, round: Opening Game, venue: Plainsman Park }
   - { team: Southern Miss, date: 2023-06-03, opponent: Auburn, event: NCAA Tournament, sub_event: Auburn Regional, round: Elimination Game, venue: Plainsman Park }
   - { team: Southern Miss, date: 2023-06-04, opponent: Samford, game: 1, side: neutral, event: NCAA Tournament, sub_event: Auburn Regional, round: Elimination Game, venue: Plainsman Park }
@@ -313,18 +314,18 @@ games:
   - { team: Southern Miss, date: 2023-06-10, opponent: Tennessee, event: NCAA Tournament, sub_event: Hattiesburg Super Regional, round: Game 1, venue: Pete Taylor Park }
   - { team: Southern Miss, date: 2023-06-11, opponent: Tennessee, event: NCAA Tournament, sub_event: Hattiesburg Super Regional, round: Game 2, venue: Pete Taylor Park }
   - { team: Southern Miss, date: 2023-06-12, opponent: Tennessee, event: NCAA Tournament, sub_event: Hattiesburg Super Regional, round: Game 3, venue: Pete Taylor Park }
-  - { team: Southern Miss, date: 2024-05-22, opponent: Coastal Carolina, side: neutral, event: Sun Belt Tournament, round: Opening Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2024-05-23, opponent: Troy, side: neutral, event: Sun Belt Tournament, round: Winners Bracket Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2024-05-25, opponent: Appalachian State, side: neutral, event: Sun Belt Tournament, round: Semifinal Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2024-05-26, opponent: Georgia Southern, side: neutral, event: Sun Belt Tournament, round: Championship Game, venue: Riverwalk Stadium }
+  - { team: Southern Miss, date: 2024-05-22, opponent: Coastal Carolina, side: neutral, event: Sun Belt Tournament, round: Opening Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2024-05-23, opponent: Troy, side: neutral, event: Sun Belt Tournament, round: Winners Bracket Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2024-05-25, opponent: Appalachian State, side: neutral, event: Sun Belt Tournament, round: Semifinal Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2024-05-26, opponent: Georgia Southern, side: neutral, event: Sun Belt Tournament, round: Championship Game, venue: Dabos Park }
   - { team: Southern Miss, date: 2024-05-31, opponent: Indiana, side: neutral, event: NCAA Tournament, sub_event: Knoxville Regional, round: Opening Game, venue: Lindsey Nelson Stadium }
   - { team: Southern Miss, date: 2024-06-01, opponent: Northern Kentucky, side: neutral, event: NCAA Tournament, sub_event: Knoxville Regional, round: Elimination Game, venue: Lindsey Nelson Stadium }
   - { team: Southern Miss, date: 2024-06-02, opponent: Indiana, game: 1, side: neutral, event: NCAA Tournament, sub_event: Knoxville Regional, round: Elimination Game, venue: Lindsey Nelson Stadium }
   - { team: Southern Miss, date: 2024-06-02, opponent: Tennessee, game: 2, event: NCAA Tournament, sub_event: Knoxville Regional, round: Championship Game, venue: Lindsey Nelson Stadium }
-  - { team: Southern Miss, date: 2025-05-21, opponent: Texas State, side: neutral, event: Sun Belt Tournament, round: Opening Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2025-05-22, opponent: Old Dominion, side: neutral, event: Sun Belt Tournament, round: Winners Bracket Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2025-05-24, opponent: Troy, side: neutral, event: Sun Belt Tournament, round: Semifinal Game, venue: Riverwalk Stadium }
-  - { team: Southern Miss, date: 2025-05-25, opponent: Coastal Carolina, side: neutral, event: Sun Belt Tournament, round: Championship Game, venue: Riverwalk Stadium }
+  - { team: Southern Miss, date: 2025-05-21, opponent: Texas State, side: neutral, event: Sun Belt Tournament, round: Opening Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2025-05-22, opponent: Old Dominion, side: neutral, event: Sun Belt Tournament, round: Winners Bracket Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2025-05-24, opponent: Troy, side: neutral, event: Sun Belt Tournament, round: Semifinal Game, venue: Dabos Park }
+  - { team: Southern Miss, date: 2025-05-25, opponent: Coastal Carolina, side: neutral, event: Sun Belt Tournament, round: Championship Game, venue: Dabos Park }
   - { team: Southern Miss, date: 2025-05-30, opponent: Columbia Lions, event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Opening Game, venue: Pete Taylor Park }
   - { team: Southern Miss, date: 2025-05-31, opponent: Alabama, event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Elimination Game, venue: Pete Taylor Park }
   - { team: Southern Miss, date: 2025-06-01, opponent: Columbia Lions, game: 1, event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Elimination Game, venue: Pete Taylor Park }
@@ -342,17 +343,24 @@ games:
 added:
   - { team: Southern Miss, date: 2023-03-28, opponent: Ole Miss, side: neutral, score: [2, 1], status: suspended, source: wikipedia }
 
+# The one site of an event's part, by season.
+event_venues:
+  - { sub_event: College World Series, seasons: [1950, 2010], venue: Rosenblatt Stadium }
+  - { sub_event: College World Series, seasons: [2011, null], venue: Charles Schwab Field }
+
+# Under their current names (configs/venues.yaml).
 venues:
+  Rosenblatt Stadium: { city: Omaha, state: NE }
+  Charles Schwab Field: { city: Omaha, state: NE }
   Dudy Noble Field: { city: Starkville, state: MS, home_team: Mississippi State }
   AutoZone Park: { city: Memphis, state: TN }
   FedExPark: { city: Memphis, state: TN, home_team: Memphis }
   Hoover Metropolitan Stadium: { city: Hoover, state: AL }
   Joe Lee Griffin Stadium: { city: Birmingham, state: AL, home_team: Samford }
-  Riverwalk Stadium: { city: Montgomery, state: AL }
+  Dabos Park: { city: Montgomery, state: AL }
   Joseph P. Riley Jr. Park: { city: Charleston, state: SC, home_team: The Citadel }
   Pete Taylor Park: { city: Hattiesburg, state: MS, home_team: Southern Miss }
   Trustmark Park: { city: Pearl, state: MS }
-  MGM Park: { city: Biloxi, state: MS }
   Keesler Federal Park: { city: Biloxi, state: MS }
   Alex Box Stadium: { city: Baton Rouge, state: LA, home_team: LSU }
   J. C. Love Field: { city: Ruston, state: LA, home_team: Louisiana Tech }

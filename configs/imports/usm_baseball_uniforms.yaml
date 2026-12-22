@@ -1,0 +1,356 @@
+# What Southern Miss baseball wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/usm_baseball_uniforms.yaml.
+#
+# SOURCE. The owner's own records (Southern Miss Uniforms): a graphic of the
+# games and one of the uniform records for each season from 2024 to 2026,
+# whose totals agree with the games listed here; the 2023 season's notes and
+# records graphic; and graphics of each conference and NCAA Tournament from
+# 2019 to 2023. The legacy database has none of it.
+#
+# GAMES. Each game's hat, jersey and pants, by date.
+#
+# NUMBERS. The head coach's: 40 for Scott Berry through 2023, 34 for
+# Christian Ostrander since.
+#
+# FILES. Which drawing a jersey's games show, where it has several: with the
+# Conference USA patch through 2022 or the Sun Belt's from 2023, a lettered
+# version by season, and the NCAA Tournament patch.
+#
+# PATCHES. The NCAA Tournament patch, first worn at the 2023 super regionals.
+
+sport: baseball
+reviewed_by: jps531
+slots: [hat, jersey, pants]
+
+programs:
+  - team: Southern Miss
+    numbers:
+      - { number: "40", player: Scott Berry, seasons: [null, 2023] }
+      - { number: "34", player: Christian Ostrander, seasons: [2024, null] }
+    patches:
+      - { token: NCAA, games: [2023-06-10, 2023-06-11, 2023-06-12] }
+      - { token: NCAA, games: [2024-05-31, 2024-06-01, "2024-06-02 game 1", "2024-06-02 game 2"] }
+      - { token: NCAA, games: [2025-05-30, 2025-05-31, "2025-06-01 game 1", "2025-06-01 game 2", 2025-06-02] }
+      - { token: NCAA, games: [2026-05-29, 2026-05-30] }
+    files:
+      - { element: 2019 White Pinstripes, seasons: [2019, 2022], file: 2019 White Pinstripes 40 CUSA }
+      - { element: 2019 White Pinstripes, seasons: [2023, 2023], file: 2019 White Pinstripes 40 SBC }
+      - { element: 2019 Gold, seasons: [2019, 2022], file: 2019 Gold 40 CUSA }
+      - { element: 2019 Gold, seasons: [2023, 2023], file: 2019 Gold 40 SBC }
+      - { element: 2019 Black, seasons: [2019, 2022], file: 2019 Black 40 CUSA }
+      - { element: 2019 Black, seasons: [2023, 2023], file: 2019 Black 40 SBC }
+      - { element: 2019 Black America, seasons: [2022, 2022], file: 2019 Black America 40 CUSA }
+      - { element: 2019 Black America, seasons: [2023, 2023], file: 2019 Black America 40 SBC }
+      - { element: 2019 Gold, seasons: [2023, 2023], patch: NCAA, file: [2019 Gold 40 SBC NCAA, 2019 Gold 40 SBC] }
+      - { element: 2019 Gray, seasons: [2023, 2023], file: [2019 Gray SBC, 2019 Gray 40 SBC] }
+      - { element: 2019 Gray, seasons: [2024, 2024], file: [2019 Gray SBC, 2019 Gray 34 SBC] }
+      - { element: 2019 Camo, seasons: [2023, 2023], file: 2019 Camo 40 SBC }
+      - { element: 2019 Camo, seasons: [2024, 2025], file: 2019 Camo 34 SBC }
+      - { element: 2022 White, seasons: [2023, 2023], file: 2022 White 40 SBC }
+      - { element: 2022 White, seasons: [2024, 2024], file: 2022 White 34 SBC }
+      - { element: 2024 Gold, seasons: [2024, 2025], file: 2024 Gold 34 A }
+      - { element: 2024 Gold, seasons: [2026, 2026], file: 2024 Gold 34 B }
+      - { element: 2024 Gold, seasons: [2024, 2024], patch: NCAA, file: 2024 Gold 34 A NCAA A }
+      - { element: 2024 Gold, seasons: [2025, 2025], patch: NCAA, file: 2024 Gold 34 A NCAA B }
+      - { element: 2024 Gold, seasons: [2026, 2026], patch: NCAA, file: [2024 Gold 34 B NCAA, 2024 Gold 34 B] }
+      - { element: 2024 Black, seasons: [2024, 2025], file: 2024 Black 34 A }
+      - { element: 2024 Black, seasons: [2026, 2026], file: 2024 Black 34 B }
+      - { element: 2024 Black, seasons: [2024, 2024], patch: NCAA, file: 2024 Black 34 A NCAA }
+      - { element: 2024 White Pinstripes, seasons: [2024, 2024], file: 2024 White Pinstripes 34 A }
+      - { element: 2024 White Pinstripes, seasons: [2025, 2025], file: 2024 White Pinstripes 34 B }
+      - { element: 2024 White Pinstripes, seasons: [2026, 2026], file: 2024 White Pinstripes 34 C }
+      - { element: 2024 White Pinstripes, seasons: [2024, 2024], patch: NCAA, file: [2024 White Pinstripes 34 A NCAA, 2024 White Pinstripes 34 A] }
+      - { element: 2024 White Pinstripes, seasons: [2025, 2025], patch: NCAA, file: 2024 White Pinstripes 34 B NCAA }
+      - { element: 2024 White Pinstripes, seasons: [2026, 2026], patch: NCAA, file: [2024 White Pinstripes 34 C NCAA, 2024 White Pinstripes 34 C] }
+      - { element: 2025 Gray, seasons: [2025, 2025], file: 2025 Gray 34 A }
+      - { element: 2025 Gray, seasons: [2026, 2026], file: 2025 Gray 34 B }
+    games:
+      # 2019: the Conference USA and NCAA Tournaments
+      2019-05-22: [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # Rice
+      2019-05-23: [2016 Black, 2019 Gold, 2019 Gray]  # Marshall
+      2019-05-25: [2016 Black, 2019 Gold, 2019 Gray]  # Rice
+      2019-05-26: [2017 Black, 2019 Black, 2019 White Pinstripes]  # FAU
+      2019-05-31: [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Arizona State
+      2019-06-01: [2016 Black, 2019 Gold, 2019 White Pinstripes]  # LSU
+      "2019-06-02 game 1": [2017 Black, 2019 Black, 2019 White Pinstripes]  # Arizona State
+      "2019-06-02 game 2": [2017 Black, 2019 Black, 2019 White Pinstripes]  # LSU
+      # 2021: the Conference USA and NCAA Tournaments
+      "2021-05-27 game 1": [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # Western Kentucky
+      "2021-05-27 game 2": [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Louisiana Tech
+      "2021-05-29 game 1": [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Louisiana Tech
+      "2021-05-29 game 2": [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Louisiana Tech
+      2021-06-04: [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # Florida State
+      2021-06-05: [2016 Black, 2019 Gold, 2019 White Pinstripes]  # SEMO
+      "2021-06-06 game 1": [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Florida State
+      "2021-06-06 game 2": [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Ole Miss
+      2021-06-07: [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Ole Miss
+      # 2022: the Conference USA and NCAA Tournaments
+      2022-05-25: [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # UAB
+      "2022-05-27 game 1": [2017 Black, 2019 Black, 2019 White]  # UTSA
+      "2022-05-27 game 2": [2016 Black, 2019 Gold, 2019 White Pinstripes]  # FAU
+      2022-05-28: [2016 Black, 2019 Gold, 2019 White Pinstripes]  # UTSA
+      2022-06-03: [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # Army
+      2022-06-04: [2017 Black, 2019 Black America, 2019 White]  # LSU
+      "2022-06-05 game 1": [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # Kennesaw State
+      "2022-06-05 game 2": [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # LSU
+      2022-06-06: [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # LSU
+      2022-06-11: [2016 Black, 2019 White Pinstripes, 2019 White Pinstripes]  # Ole Miss
+      2022-06-12: [2016 Black, 2019 Gold, 2019 White Pinstripes]  # Ole Miss
+      # 2023
+      2023-02-17: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Liberty
+      2023-02-18: [2016 Black, 2022 White, 2023 White]  # Liberty
+      2023-02-19: [2016 Black, 2023 Cream, 2023 Cream]  # Liberty
+      2023-02-21: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # New Orleans
+      2023-02-24: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Illinois
+      2023-02-25: [2016 Black, 2022 White, 2023 White]  # Illinois
+      2023-02-26: [2016 Black, 2023 Cream, 2023 Cream]  # Illinois
+      2023-02-28: [2016 Black, 2019 Gold, 2023 Gray]  # Mississippi State
+      2023-03-03: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Dallas Baptist
+      2023-03-04: [2016 Black, 2022 White, 2023 White]  # Dallas Baptist
+      2023-03-05: [2016 Black, 2023 Cream, 2023 Cream]  # Dallas Baptist
+      2023-03-07: [2017 Black, 2019 Black, 2023 White]  # Ole Miss
+      2023-03-10: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Valparaiso
+      2023-03-11: [2016 Black, 2022 Blue Parrothead, 2023 White]  # Valparaiso
+      2023-03-12: [2016 Black, 2023 Cream, 2023 Cream]  # Valparaiso
+      2023-03-14: [2017 Black, 2019 Gray, 2023 Gray]  # SE Louisiana
+      2023-03-17: [2016 Black, 2019 Gold, 2023 Gray]  # Texas State
+      2023-03-18: [2017 Black, 2019 Black, 2023 White]  # Texas State
+      2023-03-19: [2017 Black, 2019 Gray, 2023 Gray]  # Texas State
+      2023-03-21: [2017 Black, 2019 Black America, 2023 Gray]  # New Orleans
+      2023-03-24: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Georgia Southern
+      "2023-03-25 game 1": [2016 Black, 2023 Cream, 2023 Cream]  # Georgia Southern
+      "2023-03-25 game 2": [2016 Black, 2023 Cream, 2023 Cream]  # Georgia Southern
+      2023-03-28: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Ole Miss
+      2023-03-31: [2016 Black, 2019 Gold, 2023 Gray]  # Troy
+      2023-04-01: [2017 Black, 2019 Black, 2023 Gray]  # Troy
+      2023-04-02: [2016 Black, 2019 Gold, 2023 Gray]  # Troy
+      2023-04-04: [2021 Camo, 2019 Camo, 2023 White]  # SE Louisiana
+      2023-04-06: [2016 Black, 2019 Gold, 2023 Gray]  # Old Dominion
+      "2023-04-08 game 1": [2016 Black, 2019 Gold, 2023 Gray]  # Old Dominion
+      "2023-04-08 game 2": [2016 Black, 2019 Gold, 2023 Gray]  # Old Dominion
+      2023-04-11: [2016 Black, 2019 Gold, 2023 Gray]  # Alabama
+      2023-04-14: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # James Madison
+      2023-04-15: [2016 Black, 2022 White, 2023 White]  # James Madison
+      2023-04-16: [2016 Black, 2023 Cream, 2023 Cream]  # James Madison
+      2023-04-18: [2017 Black, 2019 Black, 2023 White]  # Louisiana Tech
+      2023-04-21: [2016 Black, 2019 Gold, 2023 Gray]  # Coastal Carolina
+      2023-04-22: [2017 Black, 2019 Black, 2023 Gray]  # Coastal Carolina
+      2023-04-23: [2016 Black, 2019 Gold, 2023 Gray]  # Coastal Carolina
+      2023-04-25: [2017 Black, 2019 Black America, 2023 White]  # Tulane
+      2023-04-26: [2016 Black, 2023 Cream, 2023 Cream]  # Louisiana Tech
+      2023-04-28: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Arkansas State
+      2023-04-29: [2016 Black, 2022 White, 2023 White]  # Arkansas State
+      2023-04-30: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Arkansas State
+      2023-05-02: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Tulane
+      2023-05-05: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # South Alabama
+      2023-05-06: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # South Alabama
+      2023-05-07: [2017 Black, 2019 Black, 2023 White]  # South Alabama
+      2023-05-12: [2016 Black, 2019 Gold, 2023 Gray]  # ULM
+      2023-05-13: [2021 Camo, 2019 Camo, 2023 White]  # ULM
+      2023-05-14: [2016 Black, 2019 Gold, 2023 Gray]  # ULM
+      2023-05-18: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Louisiana
+      2023-05-19: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Louisiana
+      2023-05-20: [2016 Black, 2023 Cream, 2023 Cream]  # Louisiana
+      2023-05-24: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # James Madison
+      2023-05-25: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Troy
+      "2023-05-27 game 1": [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Appalachian State
+      "2023-05-27 game 2": [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Appalachian State
+      2023-05-28: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Louisiana
+      2023-06-02: [2016 Black, 2019 White Pinstripes, 2023 White Pinstripes]  # Samford
+      2023-06-03: [2016 Black, 2019 Gold, 2023 Gray]  # Auburn
+      "2023-06-04 game 1": [2016 Black, 2019 Gold, 2023 Gray]  # Samford
+      "2023-06-04 game 2": [2016 Black, 2019 Gold, 2023 Gray]  # Penn
+      2023-06-05: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Penn
+      2023-06-10: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Tennessee
+      2023-06-11: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Tennessee
+      2023-06-12: [2016 Black, 2019 Gold, 2023 White Pinstripes]  # Tennessee
+      # 2024
+      2024-02-16: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Marist
+      2024-02-17: [2016 Black, 2024 Gold, 2023 White]  # Marist
+      2024-02-18: [2016 Black, 2023 Cream, 2023 Cream]  # Marist
+      2024-02-19: [2021 Camo, 2024 White Pinstripes, 2023 White Pinstripes]  # Air Force
+      2024-02-21: [2016 Black, 2024 Gold, 2024 Gray]  # New Orleans
+      2024-02-23: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Missouri State
+      2024-02-24: [2016 Black, 2022 White, 2023 White]  # Missouri State
+      2024-02-25: [2016 Black, 2023 Cream, 2023 Cream]  # Missouri State
+      2024-02-27: [2016 Black, 2024 Black, 2023 White]  # Nicholls
+      2024-03-01: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Indiana State
+      2024-03-02: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Indiana State
+      2024-03-03: [2016 Black, 2023 Cream, 2023 Cream]  # Indiana State
+      2024-03-05: [2016 Black, 2024 Gold, 2023 White]  # Mississippi State
+      2024-03-08: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Louisiana Tech
+      2024-03-09: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Louisiana Tech
+      2024-03-10: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Louisiana Tech
+      2024-03-12: [2016 Black, 2024 Gold, 2023 White]  # Alabama
+      2024-03-15: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Marshall
+      2024-03-16: [2016 Black, 2022 Blue Parrothead, 2023 White]  # Marshall
+      2024-03-17: [2021 Camo, 2019 Camo, 2023 White]  # Marshall
+      2024-03-19: [2016 Black, 2024 Gold, 2024 Gray]  # Ole Miss
+      "2024-03-23 game 1": [2016 Black, 2024 Black, 2023 White Pinstripes]  # Georgia Southern
+      "2024-03-23 game 2": [2016 Black, 2024 Black, 2023 White Pinstripes]  # Georgia Southern
+      2024-03-24: [2016 Black, 2024 Gold, 2024 Gray]  # Georgia Southern
+      2024-03-26: [2016 Black, 2024 Black, 2023 White]  # Tulane
+      2024-03-28: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Troy
+      2024-03-29: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Troy
+      2024-03-30: [2021 Camo, 2019 Camo, 2023 White]  # Troy
+      2024-04-02: [2016 Black, 2024 Gold, 2024 Gray]  # SE Louisiana
+      2024-04-05: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # South Alabama
+      2024-04-06: [2016 Black, 2024 Black, 2023 White Pinstripes]  # South Alabama
+      2024-04-07: [2021 Camo, 2019 Camo, 2023 White]  # South Alabama
+      2024-04-09: [2016 Black, 2023 Cream, 2023 Cream]  # SE Louisiana
+      2024-04-12: [2016 Black, 2024 Black, 2024 Gray]  # Georgia State
+      2024-04-13: [2016 Black, 2019 Gray, 2019 Gray]  # Georgia State
+      2024-04-14: [2021 Camo, 2019 Camo, 2023 White]  # Georgia State
+      2024-04-16: [2016 Black, 2023 Cream, 2023 Cream]  # Nicholls
+      2024-04-19: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # ULM
+      2024-04-20: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # ULM
+      2024-04-21: [2021 Camo, 2024 Gray Camp Shelby, 2019 Gray]  # ULM
+      2024-04-23: [2016 Black, 2024 Gold, 2024 Gray]  # Tulane
+      2024-04-26: [2016 Black, 2019 Gray, 2019 Gray]  # Louisiana
+      2024-04-27: [2016 Black, 2024 Gold, 2024 Gray]  # Louisiana
+      2024-04-28: [2016 Black, 2024 Gold, 2024 Gray]  # Louisiana
+      2024-04-30: [2016 Black, 2024 Black, 2023 White Pinstripes]  # New Orleans
+      2024-05-03: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Coastal Carolina
+      2024-05-04: [2016 Black, 2023 Cream, 2023 Cream]  # Coastal Carolina
+      2024-05-05: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Coastal Carolina
+      2024-05-10: [2016 Black, 2019 Gray, 2019 Gray]  # Arkansas State
+      2024-05-11: [2016 Black, 2024 Gold, 2024 Gray]  # Arkansas State
+      2024-05-12: [2016 Black, 2024 Gold, 2024 Gray]  # Arkansas State
+      2024-05-14: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Ole Miss
+      2024-05-16: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Texas State
+      2024-05-17: [2016 Black, 2023 Cream, 2023 Cream]  # Texas State
+      2024-05-18: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Texas State
+      2024-05-22: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Coastal Carolina
+      2024-05-23: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Troy
+      2024-05-25: [2016 Black, 2024 Gold, 2024 Gray]  # Appalachian State
+      2024-05-26: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Georgia Southern
+      2024-05-31: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Indiana
+      2024-06-01: [2016 Black, 2024 Black, 2024 Gray]  # Northern Kentucky
+      "2024-06-02 game 1": [2016 Black, 2024 Gold, 2024 Gray]  # Indiana
+      "2024-06-02 game 2": [2016 Black, 2024 Gold, 2024 Gray]  # Tennessee
+      # 2025
+      2025-02-14: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Lafayette Leopards
+      "2025-02-15 game 1": [2016 Black, 2024 Gold, 2023 White]  # Lafayette Leopards
+      "2025-02-15 game 2": [2016 Black, 2024 Gold, 2023 White]  # Lafayette Leopards
+      2025-02-16: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Lafayette Leopards
+      2025-02-18: [2016 Black, 2023 Cream, 2023 Cream]  # Mississippi State
+      2025-02-21: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Louisiana Tech
+      "2025-02-22 game 1": [2016 Black, 2024 Gold, 2023 White]  # Louisiana Tech
+      "2025-02-22 game 2": [2016 Black, 2024 Gold, 2023 White]  # Louisiana Tech
+      2025-02-25: [2016 Black, 2024 Gold, 2024 Gray]  # Ole Miss
+      2025-02-28: [2016 Black, 2024 Black, 2024 Gray]  # TCU
+      2025-03-01: [2016 Black, 2025 Gray, 2024 Gray]  # TCU
+      2025-03-02: [2016 Black, 2025 Gray, 2024 Gray]  # TCU
+      2025-03-05: [2016 Black, 2025 Gray, 2024 Gray]  # Mississippi State
+      2025-03-07: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # UNCW
+      2025-03-08: [2021 Camo, 2024 Gray Camp Shelby, 2019 Gray]  # UNCW
+      2025-03-09: [2016 Black, 2024 Black, 2023 White Pinstripes]  # UNCW
+      2025-03-11: [2016 Black, 2024 Gold, 2023 White]  # UTRGV
+      2025-03-14: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Old Dominion
+      2025-03-15: [2016 Black, 2024 Gold, 2023 White]  # Old Dominion
+      2025-03-16: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Old Dominion
+      2025-03-18: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Ole Miss
+      2025-03-21: [2016 Black, 2024 Gold, 2024 Gray]  # ULM
+      2025-03-22: [2016 Black, 2024 Black, 2023 White Pinstripes]  # ULM
+      2025-03-23: [2016 Black, 2024 Gold, 2024 Gray]  # ULM
+      2025-03-25: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Nicholls
+      2025-03-28: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # South Alabama
+      2025-03-29: [2016 Black, 2025 Gold Parrothead, 2023 White]  # South Alabama
+      2025-03-30: [2016 Black, 2024 Gold, 2023 White]  # South Alabama
+      2025-04-01: [2016 Black, 2023 Cream, 2023 Cream]  # Tulane
+      2025-04-04: [2016 Black, 2024 Gold, 2024 Gray]  # Marshall
+      "2025-04-05 game 1": [2016 Black, 2025 Gray, 2024 Gray]  # Marshall
+      "2025-04-05 game 2": [2016 Black, 2025 Gray, 2024 Gray]  # Marshall
+      2025-04-08: [2016 Black, 2024 Gold, 2024 Gray]  # Alabama
+      2025-04-11: [2016 Black, 2024 Black, 2024 Gray]  # Texas State
+      2025-04-12: [2016 Black, 2024 Black, 2024 Gray]  # Texas State
+      2025-04-13: [2016 Black, 2024 Black, 2024 Gray]  # Texas State
+      2025-04-15: [2016 Black, 2025 Gray, 2024 Gray]  # SE Louisiana
+      2025-04-17: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Georgia State
+      2025-04-18: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Georgia State
+      2025-04-19: [2016 Black, 2023 Cream, 2023 Cream]  # Georgia State
+      2025-04-23: [2021 Camo, 2019 Camo, 2023 White]  # SE Louisiana
+      2025-04-25: [2016 Black, 2024 Black, 2024 Gray]  # Appalachian State
+      2025-04-26: [2016 Black, 2025 Gray, 2024 Gray]  # Appalachian State
+      2025-04-27: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Appalachian State
+      2025-04-29: [2016 Black, 2023 Cream, 2023 Cream]  # New Orleans
+      2025-05-02: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Arkansas State
+      2025-05-03: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Arkansas State
+      2025-05-04: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Arkansas State
+      2025-05-09: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Louisiana
+      2025-05-10: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Louisiana
+      2025-05-11: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Louisiana
+      2025-05-15: [2016 Black, 2024 Black, 2024 Gray]  # Troy
+      2025-05-16: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Troy
+      2025-05-17: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Troy
+      2025-05-21: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Texas State
+      2025-05-22: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Old Dominion
+      2025-05-24: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Troy
+      2025-05-25: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Coastal Carolina
+      2025-05-30: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Columbia Lions
+      2025-05-31: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Alabama
+      "2025-06-01 game 1": [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Columbia Lions
+      "2025-06-01 game 2": [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Miami
+      2025-06-02: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Miami
+      # 2026
+      2026-02-13: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # UCSB
+      2026-02-14: [2016 Black, 2024 Gold, 2023 White]  # UCSB
+      2026-02-15: [2016 Black, 2024 Black, 2023 White Pinstripes]  # UCSB
+      2026-02-17: [2026 Camo, 2025 Gray, 2024 Gray]  # SE Louisiana
+      2026-02-20: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Purdue
+      2026-02-21: [2016 Black, 2024 Black, 2024 Gray]  # Oregon State
+      2026-02-22: [2026 Camo, 2024 Gold, 2024 Gray]  # Baylor
+      2026-02-25: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Alabama
+      2026-02-27: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Louisiana Tech
+      2026-02-28: [2016 Black, 2024 Gold, 2024 Gray]  # Louisiana Tech
+      2026-03-01: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Louisiana Tech
+      2026-03-03: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Mississippi State
+      2026-03-04: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Nicholls
+      2026-03-06: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # North Alabama
+      2026-03-07: [2016 Black, 2024 Gold, 2023 White]  # North Alabama
+      2026-03-08: [2016 Black, 2024 Black, 2023 White Pinstripes]  # North Alabama
+      2026-03-10: [2016 Black, 2026 Cream, 2026 Cream]  # Ole Miss
+      2026-03-13: [2016 Black, 2025 Gray, 2024 Gray]  # Arkansas State
+      2026-03-14: [2016 Black, 2024 Gold, 2024 Gray]  # Arkansas State
+      2026-03-15: [2016 Black, 2024 Gold, 2024 Gray]  # Arkansas State
+      2026-03-17: [2016 Black, 2024 Gold, 2023 White]  # Nicholls
+      2026-03-20: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Troy
+      2026-03-21: [2016 Black, 2025 Gold Parrothead, 2023 White]  # Troy
+      2026-03-22: [2016 Black, 2026 Cream, 2026 Cream]  # Troy
+      2026-03-24: [2016 Black, 2024 Gold, 2024 Gray]  # Mississippi State
+      2026-03-27: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Appalachian State
+      2026-03-28: [2026 Camo, 2024 Gray Camp Shelby, 2019 Gray]  # Appalachian State
+      2026-03-29: [2016 Black, 2026 Cream, 2026 Cream]  # Appalachian State
+      2026-03-31: [2016 Black, 2026 Cream, 2026 Cream]  # SE Louisiana
+      2026-04-02: [2016 Black, 2024 Gold, 2024 Gray]  # Old Dominion
+      2026-04-03: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Old Dominion
+      2026-04-04: [2016 Black, 2024 Gold, 2024 Gray]  # Old Dominion
+      2026-04-07: [2016 Black, 2024 Black, 2023 White Pinstripes]  # New Orleans
+      2026-04-10: [2016 Black, 2024 Gold, 2024 Gray]  # Louisiana
+      2026-04-11: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Louisiana
+      2026-04-12: [2016 Black, 2024 Gold, 2024 Gray]  # Louisiana
+      2026-04-14: [2016 Black, 2024 Black, 2024 Gray]  # Ole Miss
+      2026-04-17: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Texas State
+      2026-04-18: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Texas State
+      2026-04-19: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Texas State
+      2026-04-21: [2016 Black, 2026 Cream, 2026 Cream]  # Tulane
+      2026-04-24: [2016 Black, 2024 Gold, 2024 Gray]  # South Alabama
+      2026-04-25: [2016 Black, 2024 Black, 2023 White Pinstripes]  # South Alabama
+      2026-04-26: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # South Alabama
+      2026-04-28: [2016 Black, 2024 Black, 2023 White Pinstripes]  # Tulane
+      "2026-05-02 game 1": [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # ULM
+      "2026-05-02 game 2": [2016 Black, 2024 Gold, 2023 White Pinstripes]  # ULM
+      2026-05-03: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # ULM
+      2026-05-08: [2016 Black, 2024 Gold, 2024 Gray]  # James Madison
+      2026-05-09: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # James Madison
+      2026-05-10: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # James Madison
+      2026-05-14: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Georgia Southern
+      2026-05-15: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Georgia Southern
+      2026-05-16: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Georgia Southern
+      2026-05-20: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Georgia State
+      2026-05-22: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Troy
+      2026-05-23: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Troy
+      "2026-05-24 game 1": [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Troy
+      "2026-05-24 game 2": [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Louisiana
+      2026-05-29: [2016 Black, 2024 White Pinstripes, 2023 White Pinstripes]  # Little Rock
+      2026-05-30: [2016 Black, 2024 Gold, 2023 White Pinstripes]  # Virginia

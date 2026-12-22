@@ -68,9 +68,13 @@ sports without structural change.
    (2023 on in full, the postseason of 2019, 2021 and 2022); and
    Mississippi State baseball's uniforms through
    `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
+   Tournament seeds load from a reviewed config a sport
+   (`scripts/database/seeds.py`): baseball's are done
+   (`configs/imports/baseball_seeds.yaml`).
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
-   come from the owner's own records, next. Its
+   come from the owner's own records, listed game by game in
+   `configs/imports/usm_baseball_uniforms.yaml` (no --dump needed). Its
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -147,7 +151,7 @@ Uniform Database/
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
-│                             opponent_helmets, cbb_games, baseball_games, with
+│                             opponent_helmets, cbb_games, baseball_games, seeds, with
 │                             pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
@@ -334,11 +338,16 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   and Mississippi State football, and
                                                   cbb_uniforms.yaml for men's basketball and
                                                   cbb_womens_uniforms.yaml for women's,
-                                                  baseball_uniforms.yaml for baseball
+                                                  baseball_uniforms.yaml for baseball, and
+                                                  usm_baseball_uniforms.yaml (no --dump) for
+                                                  Southern Miss baseball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
                                                   game, from the dump's opponent images
+            seeds.py check|load [--config FILE] [--database-url URL] [--apply]
+                                                  both teams' tournament seeds, from a
+                                                  sport's reviewed config, onto its games
 ```
 
 **Fetched data stays out of git.** AHSFHS and Wikipedia pages and API

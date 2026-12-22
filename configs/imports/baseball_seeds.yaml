@@ -1,0 +1,264 @@
+# Tournament seeds in baseball, for scripts/database/seeds.py: each team's
+# seed in the tournaments the database has games of, for both sides of a
+# game. docs/schema.md, "Tournament seeds", has what each kind means.
+#
+# Every seed was read from Wikipedia's page for that year's tournament
+# (`{year} NCAA Division I baseball tournament`, `{year} Southeastern
+# Conference baseball tournament`, `{year} Conference USA Baseball
+# Tournament`, `{year} Sun Belt Conference Baseball Tournament`), and
+# Southern Miss's tournaments checked against its owner's graphics: a regional seed from the regional's
+# bracket, a national one from the page's list of national seeds (8 of them
+# in 2000-2017, 16 from 2018). A team with a regional seed and no national
+# one was not a national seed.
+#
+# A regional is named as its sub_event is in configs/imports/baseball.yaml,
+# with its state where the year had two of one name (Columbia, 2007).
+#
+# `unknown`: the seed was not found. Wikipedia's pages for 1971, 1979, 1981
+# and 1985 show none; that does not establish that there were none.
+#
+# `world_series`: in 1990, 1997 and 1998 the eight teams at the College
+# World Series were also seeded 1 to 8 there, as the page's list of them has
+# it. That is neither a regional nor a national seed.
+
+sport: baseball
+
+tournaments:
+  # ---------------------------------------------------------- NCAA Tournament
+  - event: NCAA Tournament
+    season: 1971
+    unknown: [Mississippi State, Tulsa, BYU]
+  - event: NCAA Tournament
+    season: 1979
+    unknown: [Mississippi State, Cal St. Fullerton, Texas, Pepperdine]
+  - event: NCAA Tournament
+    season: 1981
+    unknown: [Mississippi State, Michigan, Arizona State, South Carolina]
+  - event: NCAA Tournament
+    season: 1985
+    unknown: [Mississippi State, Oklahoma State, Arkansas, Texas, Miami FL]
+  - event: NCAA Tournament
+    season: 1990
+    regional:
+      South II Regional: { Mississippi State: 2 }
+      Northeast Regional: { Georgia: 2 }
+      Midwest Regional: { Georgia Southern: 5 }
+      West I Regional: { Stanford: 1 }
+    world_series: { Stanford: 1, Georgia: 4, Mississippi State: 5, Georgia Southern: 8 }
+  - event: NCAA Tournament
+    season: 1997
+    regional:
+      Mideast Regional: { Mississippi State: 2 }
+      South II Regional: { Alabama: 1 }
+      Midwest Regional: { UCLA: 1 }
+    world_series: { Alabama: 1, UCLA: 4, Mississippi State: 8 }
+  - event: NCAA Tournament
+    season: 1998
+    regional:
+      Central Regional: { Mississippi State: 4 }
+      South I Regional: { Florida: 1 }
+      South II Regional: { LSU: 1 }
+      East Regional: { USC: 1 }
+    world_series: { Florida: 1, USC: 4, LSU: 5, Mississippi State: 8 }
+  - event: NCAA Tournament
+    season: 2000
+    regional:
+      Starkville Regional: { Mississippi State: 1, Notre Dame: 3, South Alabama: 4 }
+      Clemson Regional: { Clemson: 1 }
+    national: { Clemson: 4 }
+  - event: NCAA Tournament
+    season: 2001
+    regional:
+      Columbus Regional: { Mississippi State: 1, Delaware: 3, Kent State: 4 }
+      Fullerton Regional: { Cal St. Fullerton: 1 }
+    national: { Cal St. Fullerton: 1 }
+  - event: NCAA Tournament
+    season: 2003
+    regional:
+      Starkville Regional: { Mississippi State: 1, North Carolina: 2, Missouri: 3, Middle Tennessee: 4 }
+  - event: NCAA Tournament
+    season: 2004
+    regional:
+      Atlanta Regional: { Texas Tech: 2, Mississippi State: 3, Jacksonville State: 4 }
+  - event: NCAA Tournament
+    season: 2005
+    regional:
+      Coral Gables Regional: { Miami FL: 1, Mississippi State: 2, Florida Atlantic: 3 }
+  - event: NCAA Tournament
+    season: 2006
+    regional:
+      Clemson Regional: { Clemson: 1, Elon: 2, Mississippi State: 3, UNC Asheville: 4 }
+    national: { Clemson: 1 }
+  - event: NCAA Tournament
+    season: 2007
+    regional:
+      Tallahassee Regional: { Florida State: 1, Mississippi State: 2, Stetson: 3 }
+      Myrtle Beach Regional: { Clemson: 2 }
+      Chapel Hill Regional: { North Carolina: 1 }
+      "Columbia, MO Regional": { Louisville: 3 }
+    national: { North Carolina: 3, Florida State: 6 }
+  - event: NCAA Tournament
+    season: 2011
+    regional:
+      Atlanta Regional: { Georgia Tech: 1, Southern Miss: 2, Mississippi State: 3, Austin Peay: 4 }
+      Gainesville Regional: { Florida: 1 }
+    national: { Florida: 2 }
+  - event: NCAA Tournament
+    season: 2012
+    regional:
+      Tallahassee Regional: { Mississippi State: 2, Samford: 3, UAB: 4 }
+  - event: NCAA Tournament
+    season: 2013
+    regional:
+      Starkville Regional: { Mississippi State: 1, South Alabama: 2, Central Arkansas: 4 }
+      Charlottesville Regional: { Virginia: 1 }
+      Corvallis Regional: { Oregon State: 1 }
+      Bloomington Regional: { Indiana: 1 }
+      Los Angeles Regional: { UCLA: 1 }
+    national: { Oregon State: 3, Virginia: 6 }
+  - event: NCAA Tournament
+    season: 2014
+    regional:
+      Lafayette Regional: { Louisiana: 1, Mississippi State: 2, San Diego State: 3, Jackson State: 4 }
+    national: { Louisiana: 6 }
+  - event: NCAA Tournament
+    season: 2016
+    regional:
+      Starkville Regional: { Mississippi State: 1, Cal St. Fullerton: 2, Louisiana Tech: 3, SE Missouri St.: 4 }
+      Lafayette Regional: { Arizona: 2 }
+    national: { Mississippi State: 6 }
+  - event: NCAA Tournament
+    season: 2017
+    regional:
+      Hattiesburg Regional: { Southern Miss: 1, Mississippi State: 2, South Alabama: 3, Illinois-Chicago: 4 }
+      Baton Rouge Regional: { LSU: 1 }
+    national: { LSU: 4 }
+  - event: NCAA Tournament
+    season: 2018
+    regional:
+      Tallahassee Regional: { Florida State: 1, Mississippi State: 2, Oklahoma: 3, Samford: 4 }
+      Clemson Regional: { Vanderbilt: 2 }
+      Conway Regional: { Washington: 3 }
+      Chapel Hill Regional: { North Carolina: 1 }
+      Corvallis Regional: { Oregon State: 1 }
+    national: { Oregon State: 3, North Carolina: 6, Florida State: 7 }
+  - event: NCAA Tournament
+    season: 2019
+    regional:
+      Starkville Regional: { Mississippi State: 1, Miami FL: 2, Central Michigan: 3, Southern: 4 }
+      Stanford Regional: { Stanford: 1 }
+      Atlanta Regional: { Auburn: 2 }
+      Nashville Regional: { Vanderbilt: 1 }
+      Louisville Regional: { Louisville: 1 }
+      Baton Rouge Regional: { LSU: 1, Arizona State: 2, Southern Miss: 3 }
+    national: { Vanderbilt: 2, Mississippi State: 6, Louisville: 7, Stanford: 11, LSU: 13 }
+  - event: NCAA Tournament
+    season: 2021
+    regional:
+      Starkville Regional: { Mississippi State: 1, VCU: 2, Campbell: 3, Samford: 4 }
+      South Bend Regional: { Notre Dame: 1 }
+      Austin Regional: { Texas: 1 }
+      Columbia Regional: { Virginia: 3 }
+      Nashville Regional: { Vanderbilt: 1 }
+      Oxford Regional: { Ole Miss: 1, Southern Miss: 2, Florida State: 3, SEMO: 4 }
+    national: { Texas: 2, Vanderbilt: 4, Mississippi State: 7, Notre Dame: 10, Ole Miss: 12 }
+  - event: NCAA Tournament
+    season: 2022
+    regional:
+      Hattiesburg Regional: { Southern Miss: 1, LSU: 2, Kennesaw State: 3, Army: 4 }
+      Coral Gables Regional: { Ole Miss: 3 }
+    national: { Southern Miss: 11 }
+  - event: NCAA Tournament
+    season: 2023
+    regional:
+      Auburn Regional: { Auburn: 1, Southern Miss: 2, Samford: 3, Penn: 4 }
+      Clemson Regional: { Tennessee: 2 }
+    national: { Auburn: 13 }
+  - event: NCAA Tournament
+    season: 2024
+    regional:
+      Charlottesville Regional: { Virginia: 1, Mississippi State: 2, St. John's: 3 }
+      Knoxville Regional: { Tennessee: 1, Southern Miss: 2, Indiana: 3, Northern Kentucky: 4 }
+    national: { Tennessee: 1, Virginia: 12 }
+  - event: NCAA Tournament
+    season: 2025
+    regional:
+      Tallahassee Regional: { Florida State: 1, Northeastern: 2, Mississippi State: 3 }
+      Hattiesburg Regional: { Southern Miss: 1, Alabama: 2, Miami FL: 3, Columbia Lions: 4 }
+    national: { Florida State: 9, Southern Miss: 16 }
+  - event: NCAA Tournament
+    season: 2026
+    regional:
+      Starkville Regional: { Mississippi State: 1, Cincinnati: 2, Louisiana: 3, Lipscomb: 4 }
+      Athens Regional: { Georgia: 1 }
+      Hattiesburg Regional: { Southern Miss: 1, Virginia: 2, Little Rock: 4 }
+    national: { Georgia: 3, Southern Miss: 9, Mississippi State: 14 }
+
+  # ----------------------------------------------------------- SEC Tournament
+  - event: SEC Tournament
+    season: 2005
+    tournament: { LSU: 2, Tennessee: 3, Ole Miss: 4, South Carolina: 6, Mississippi State: 7 }
+  - event: SEC Tournament
+    season: 2007
+    tournament: { Vanderbilt: 1, Mississippi State: 4, Ole Miss: 5 }
+  - event: SEC Tournament
+    season: 2011
+    tournament: { Arkansas: 2, Florida: 3, Mississippi State: 6 }
+  - event: SEC Tournament
+    season: 2012
+    tournament: { LSU: 1, Kentucky: 4, Vanderbilt: 5, Arkansas: 6, Mississippi State: 7 }
+  - event: SEC Tournament
+    season: 2013
+    tournament: { Vanderbilt: 1, South Carolina: 4, Mississippi State: 5, Texas A&M: 9, Missouri: 12 }
+  - event: SEC Tournament
+    season: 2014
+    tournament: { Florida: 1, South Carolina: 4, Mississippi State: 5, Kentucky: 9, Georgia: 12 }
+  - event: SEC Tournament
+    season: 2016
+    tournament: { Mississippi State: 1, Florida: 4, LSU: 5, Alabama: 9 }
+  - event: SEC Tournament
+    season: 2017
+    tournament: { Florida: 1, Arkansas: 4, Mississippi State: 5, Georgia: 12 }
+  - event: SEC Tournament
+    season: 2018
+    tournament: { LSU: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 2019
+    tournament: { Vanderbilt: 1, Mississippi State: 4, LSU: 5 }
+  - event: SEC Tournament
+    season: 2021
+    tournament: { Tennessee: 2, Mississippi State: 3, Florida: 6 }
+  - event: SEC Tournament
+    season: 2024
+    tournament: { Tennessee: 1, Texas A&M: 4, Mississippi State: 5, Vanderbilt: 8, Ole Miss: 12 }
+  - event: SEC Tournament
+    season: 2025
+    tournament: { Mississippi State: 11, Texas A&M: 14 }
+  - event: SEC Tournament
+    season: 2026
+    tournament: { Georgia: 1, Mississippi State: 8, Missouri: 16 }
+
+  # ------------------------------------------------ Conference USA Tournament
+  - event: Conference USA Tournament
+    season: 2019
+    tournament: { FAU: 1, Southern Miss: 2, Marshall: 6, Rice: 7 }
+  - event: Conference USA Tournament
+    season: 2021
+    tournament: { Louisiana Tech: 2, Southern Miss: 3, Western Kentucky: 6 }
+  - event: Conference USA Tournament
+    season: 2022
+    tournament: { Southern Miss: 1, FAU: 4, UTSA: 5, UAB: 8 }
+
+  # ------------------------------------------------------ Sun Belt Tournament
+  - event: Sun Belt Tournament
+    season: 2023
+    tournament: { Southern Miss: 2, Troy: 3, Louisiana: 4, Appalachian State: 6, James Madison: 7 }
+  - event: Sun Belt Tournament
+    season: 2024
+    tournament: { Southern Miss: 2, Troy: 3, Georgia Southern: 5, Appalachian State: 6, Coastal Carolina: 7 }
+  - event: Sun Belt Tournament
+    season: 2025
+    tournament: { Coastal Carolina: 1, Southern Miss: 2, Troy: 3, Old Dominion: 6, Texas State: 7 }
+  - event: Sun Belt Tournament
+    season: 2026
+    tournament: { Southern Miss: 1, Troy: 4, Louisiana: 7, Georgia State: 9 }

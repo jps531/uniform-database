@@ -96,9 +96,10 @@ export const gameStatus = pgEnum("game_status", ["scheduled", "final", "suspende
  * SEC Tournament, the College Football Playoff). `national`: the whole field, where teams are also seeded within a
  * regional or are otherwise unseeded (the NCAA baseball, softball and soccer tournaments). `regional`: one regional
  * or region of an NCAA tournament (1 to 4 in baseball, 1 to 16 in basketball). `region`: a Mississippi high school's
- * finish in its region, which places it in the playoffs.
+ * finish in its region, which places it in the playoffs. `world_series`: the teams at the College World Series, where it
+ * seeded them itself (baseball's in 1990, 1997 and 1998); only its games carry one.
  */
-export const seedKind = pgEnum("seed_kind", ["tournament", "national", "regional", "region"]);
+export const seedKind = pgEnum("seed_kind", ["tournament", "national", "regional", "region", "world_series"]);
 
 /** How a tag reaches a game: by hand (Homecoming), or by a rule in the loader (Thanksgiving Day). */
 export const tagSource = pgEnum("tag_source", ["manual", "rule"]);
@@ -467,6 +468,8 @@ export const venues = pgTable("venues", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   /** `Davis Wade Stadium`, `Wayne County`. */
   name: text().notNull(),
+  /** The name to show, where `name` ends in a place that tells two apart: `Tiger Stadium` for `Tiger Stadium (LA)`. */
+  displayName: text(),
   city: text(),
   state: text(),
   latitude: doublePrecision(),
@@ -479,7 +482,7 @@ export const venues = pgTable("venues", {
 
 /**
  * A name a venue had before a rename, shown for its games of those days:
- * Keesler Federal Park was MGM Park through 2023. Loaded from
+ * Keesler Federal Park was MGM Park until May 2023. Loaded from
  * `former_names` in configs/venues.yaml. By date, not season, since a
  * stadium can be renamed in the middle of one. Either date may be
  * open-ended, not both.
@@ -694,7 +697,7 @@ export const appearanceSeeds = pgTable(
     seed: smallint().notNull(),
     /**
      * What it was seeded within: `Baton Rouge Regional`, `East Region`, `Region 5-2A`. Always given for a high
-     * school's region; for a regional seed, where known; null for the others, which rank the whole field. It is the
+     * school's region; for a regional seed, where known; null for the others. It is the
      * team's own, so it can differ from the game's `subEvent` and from its opponent's: two super regional teams
      * come from different regionals.
      */
@@ -705,7 +708,7 @@ export const appearanceSeeds = pgTable(
     check("seed_positive", sql`${t.seed} > 0`),
     check("seed_group_not_empty", sql`${t.groupName} <> ''`),
     check("seed_region_named", sql`${t.kind} <> 'region' OR ${t.groupName} IS NOT NULL`),
-    check("seed_whole_field_has_no_group", sql`${t.kind} NOT IN ('tournament', 'national') OR ${t.groupName} IS NULL`),
+    check("seed_ungrouped_has_no_group", sql`${t.kind} IN ('regional', 'region') OR ${t.groupName} IS NULL`),
   ],
 );
 
@@ -817,7 +820,7 @@ export const gameVenues = pgView("game_venues", {
   venueId: integer().notNull(),
   name: text().notNull(),
 }).as(
-  sql`SELECT g.id AS game_id, v.id AS venue_id, COALESCE(n.name, v.name) AS name
+  sql`SELECT g.id AS game_id, v.id AS venue_id, COALESCE(n.name, v.display_name, v.name) AS name
       FROM games g
       JOIN venues v ON v.id = g.venue_id
       LEFT JOIN venue_names n ON n.venue_id = v.id

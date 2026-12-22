@@ -9,8 +9,9 @@ CREATE TABLE "venue_names" (
 	CONSTRAINT "venue_name_order" CHECK ("venue_names"."last_date" IS NULL OR "venue_names"."first_date" IS NULL OR "venue_names"."first_date" <= "venue_names"."last_date")
 );
 --> statement-breakpoint
+ALTER TABLE "venues" ADD COLUMN "display_name" text;--> statement-breakpoint
 ALTER TABLE "venue_names" ADD CONSTRAINT "venue_names_venue_id_venues_id_fk" FOREIGN KEY ("venue_id") REFERENCES "public"."venues"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-CREATE VIEW "public"."game_venues" AS (SELECT g.id AS game_id, v.id AS venue_id, COALESCE(n.name, v.name) AS name
+CREATE VIEW "public"."game_venues" AS (SELECT g.id AS game_id, v.id AS venue_id, COALESCE(n.name, v.display_name, v.name) AS name
       FROM games g
       JOIN venues v ON v.id = g.venue_id
       LEFT JOIN venue_names n ON n.venue_id = v.id

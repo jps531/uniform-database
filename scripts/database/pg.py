@@ -111,7 +111,8 @@ def write_venue_names(cur, venues: dict) -> None:
 
     `venues` is common.load_venues's. A row stored under a name that is
     another venue's earlier one is that venue: its games move to the
-    current name's row, or the row is renamed where there is none.
+    current name's row, or the row is renamed where there is none. A name
+    ending in a place in parentheses is shown without it.
     """
     for old, name in common.venue_index(venues).items():
         if old == name:
@@ -125,6 +126,7 @@ def write_venue_names(cur, venues: dict) -> None:
         else:
             cur.execute("UPDATE games SET venue_id = %s WHERE venue_id = %s", (current, old_id))
             cur.execute("DELETE FROM venues WHERE id = %s", (old_id,))
+    cur.execute(r"UPDATE venues SET display_name = substring(name FROM '^(.*) \([^)]*\)$')")
     cur.execute("DELETE FROM venue_names")
     for name, entry in venues.items():
         for f in entry["former_names"]:

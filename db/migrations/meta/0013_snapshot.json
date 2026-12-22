@@ -1,5 +1,5 @@
 {
-  "id": "b27ff6f4-3ad3-4ccb-99ed-6f3750e8a311",
+  "id": "d08ba384-d663-43f8-9389-7594fdcbfcea",
   "prevId": "938ad4c4-217e-49e4-9e44-6a49149b92b5",
   "version": "7",
   "dialect": "postgresql",
@@ -149,9 +149,9 @@
           "name": "seed_region_named",
           "value": "\"appearance_seeds\".\"kind\" <> 'region' OR \"appearance_seeds\".\"group_name\" IS NOT NULL"
         },
-        "seed_whole_field_has_no_group": {
-          "name": "seed_whole_field_has_no_group",
-          "value": "\"appearance_seeds\".\"kind\" NOT IN ('tournament', 'national') OR \"appearance_seeds\".\"group_name\" IS NULL"
+        "seed_ungrouped_has_no_group": {
+          "name": "seed_ungrouped_has_no_group",
+          "value": "\"appearance_seeds\".\"kind\" IN ('regional', 'region') OR \"appearance_seeds\".\"group_name\" IS NULL"
         }
       },
       "isRLSEnabled": false
@@ -2709,93 +2709,6 @@
       },
       "isRLSEnabled": false
     },
-    "public.venue_names": {
-      "name": "venue_names",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true,
-          "identity": {
-            "type": "always",
-            "name": "venue_names_id_seq",
-            "schema": "public",
-            "increment": "1",
-            "startWith": "1",
-            "minValue": "1",
-            "maxValue": "2147483647",
-            "cache": "1",
-            "cycle": false
-          }
-        },
-        "venue_id": {
-          "name": "venue_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "first_date": {
-          "name": "first_date",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "last_date": {
-          "name": "last_date",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "venue_names_venue_id_venues_id_fk": {
-          "name": "venue_names_venue_id_venues_id_fk",
-          "tableFrom": "venue_names",
-          "tableTo": "venues",
-          "columnsFrom": [
-            "venue_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "venue_names_venueId_name_firstDate_unique": {
-          "name": "venue_names_venueId_name_firstDate_unique",
-          "nullsNotDistinct": true,
-          "columns": [
-            "venue_id",
-            "name",
-            "first_date"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "venue_name_span": {
-          "name": "venue_name_span",
-          "value": "num_nonnulls(\"venue_names\".\"first_date\", \"venue_names\".\"last_date\") > 0"
-        },
-        "venue_name_order": {
-          "name": "venue_name_order",
-          "value": "\"venue_names\".\"last_date\" IS NULL OR \"venue_names\".\"first_date\" IS NULL OR \"venue_names\".\"first_date\" <= \"venue_names\".\"last_date\""
-        }
-      },
-      "isRLSEnabled": false
-    },
     "public.venues": {
       "name": "venues",
       "schema": "",
@@ -2936,7 +2849,8 @@
         "tournament",
         "national",
         "regional",
-        "region"
+        "region",
+        "world_series"
       ]
     },
     "public.side": {
@@ -3077,33 +2991,6 @@
       },
       "definition": "SELECT a.id AS appearance_id, r.id AS rule_id, r.number, r.player\n      FROM appearances a\n      JOIN combinations c ON c.id = a.combination_id\n      LEFT JOIN seasons s ON s.id = a.season_id\n      CROSS JOIN LATERAL (\n        SELECT r.* FROM number_rules r\n        WHERE r.program_id = c.program_id\n          AND (r.appearance_id = a.id\n            OR r.appearance_id IS NULL\n              AND (r.combination_id = c.id\n                OR r.combination_id IS NULL\n                  AND (r.element_id IS NULL\n                    OR r.element_id = (SELECT ce.element_id FROM combination_elements ce\n                                       WHERE ce.combination_id = c.id AND ce.slot = 'jersey')))\n              AND s.year_start BETWEEN COALESCE(r.first_season, s.year_start) AND COALESCE(r.last_season, s.year_start))\n        ORDER BY r.appearance_id IS NOT NULL DESC, r.combination_id IS NOT NULL DESC, r.element_id IS NOT NULL DESC,\n                 num_nonnulls(r.first_season, r.last_season) > 0 DESC, r.id\n        LIMIT 1\n      ) r",
       "name": "appearance_numbers",
-      "schema": "public",
-      "isExisting": false,
-      "materialized": false
-    },
-    "public.game_venues": {
-      "columns": {
-        "gameId": {
-          "name": "gameId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "venueId": {
-          "name": "venueId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "definition": "SELECT g.id AS game_id, v.id AS venue_id, COALESCE(n.name, v.name) AS name\n      FROM games g\n      JOIN venues v ON v.id = g.venue_id\n      LEFT JOIN venue_names n ON n.venue_id = v.id\n        AND g.played_on BETWEEN COALESCE(n.first_date, g.played_on) AND COALESCE(n.last_date, g.played_on)",
-      "name": "game_venues",
       "schema": "public",
       "isExisting": false,
       "materialized": false

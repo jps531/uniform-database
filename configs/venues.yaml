@@ -1,1 +1,248 @@
-venues: {}
+# Stadiums and arenas that have had more than one name, by their current (or
+# last known) one: the names each had, and when.
+#
+# One place is one row in the database, whatever name a source uses for it,
+# and each game shows the name the place had that day (the view
+# `game_venues`). Imports may use any name listed here, except one two
+# places have had (Cardinal Stadium). A stadium that has always had one
+# name isn't listed; nor is a rename after its last game here, until a game
+# needs it. City, map position and home team stay in the import configs.
+#
+#   former_names  names the place really had before a rename, each with its
+#                 first and last day (either may be left open). By date, not
+#                 season: a stadium can be renamed in the middle of one.
+#                 Where a source gives only a year, the last day is the end
+#                 of the year or month, and no game falls between.
+#   aliases       other spellings a source uses.
+#
+# A name ending in a place in parentheses, to tell two of one name apart
+# (Tiger Stadium (LA)), is shown without it.
+#
+# Reviewed in December 2026 (the stadium names review form); each entry's
+# comment is its source for the dates.
+
+venues:
+  # Wikipedia: May 2014
+  Albertsons Stadium:
+    former_names:
+      - { name: Bronco Stadium, last: 2014-04-30 }
+  # Wikipedia: September 6, 2022
+  Amica Mutual Pavilion:
+    former_names:
+      - { name: "Dunkin' Donuts Center", first: 2001-01-01, last: 2022-09-05 }
+  # Wikipedia: 1989
+  Ben Hill Griffin Stadium:
+    former_names:
+      - { name: Florida Field, last: 1989-12-31 }
+  # Wikipedia: 2005
+  Bill Snyder Family Stadium:
+    former_names:
+      - { name: KSU Stadium, last: 2005-10-31 }
+  # Wikipedia: 1988
+  Bobby Dodd Stadium:
+    former_names:
+      - { name: Grant Field, last: 1987-12-31 }
+  # Wikipedia: 2002
+  Boone Pickens Stadium:
+    former_names:
+      - { name: Lewis Field, last: 2002-12-31 }
+  # Wikipedia: 1975
+  Bryant-Denny Stadium:
+    former_names:
+      - { name: Denny Stadium, last: 1975-12-31 }
+  # Wikipedia: 2006 to 2022
+  Cadence Bank Arena:
+    former_names:
+      - { name: BancorpSouth Arena, first: 2006-01-01, last: 2021-12-31 }
+  # Wikipedia: 2011 and July 2021
+  Caesars Superdome:
+    former_names:
+      - { name: Louisiana Superdome, last: 2011-10-31 }
+      - { name: Mercedes-Benz Superdome, first: 2011-11-01, last: 2021-07-31 }
+  # Wikipedia: 1983 to 2013
+  Camping World Stadium:
+    former_names:
+      - { name: Florida Citrus Bowl, first: 1983-01-01, last: 2013-12-31 }
+  # Wikipedia: 2007 to September 2012
+  Centennial Bank Stadium:
+    former_names:
+      - { name: ASU Stadium, first: 2007-07-01, last: 2012-08-31 }
+  # Wikipedia: 2007
+  Chapman Stadium:
+    former_names:
+      - { name: Skelly Field, last: 1946-12-31 }
+      - { name: Skelly Stadium, first: 1947-01-01, last: 2006-12-31 }
+  # Wikipedia: 2011 to 2021 or 2022, after its last College World Series under that name
+  Charles Schwab Field:
+    aliases: [Charles Schwab Field Omaha]
+    former_names:
+      - { name: TD Ameritrade Park, last: 2021-12-31 }
+  # Wikipedia: Dabos bought the name in March 2026 (day not given)
+  Dabos Park:
+    former_names:
+      - { name: Riverwalk Stadium, last: 2026-03-14 }
+  # Wikipedia: July 31, 2023
+  DATCU Stadium:
+    former_names:
+      - { name: Apogee Stadium, last: 2023-07-30 }
+  # Wikipedia: renamed before the 2001 season
+  Davis Wade Stadium:
+    former_names:
+      - { name: Scott Field, last: 2000-12-31 }
+  # Wikipedia: 1977 to 1996
+  DKR-Texas Memorial Stadium:
+    former_names:
+      - { name: Texas Memorial Stadium, first: 1977-01-01, last: 1995-12-31 }
+  # East Carolina's library: April 1994
+  Dowdy-Ficklen Stadium:
+    former_names:
+      - { name: Ficklen Memorial Stadium, last: 1994-03-31 }
+  # Wikipedia: July 1, 2018
+  Enterprise Center:
+    former_names:
+      - { name: Scottrade Center, first: 2006-01-01, last: 2018-06-30 }
+  # Wikipedia: 2010 to February 2018
+  EverBank Stadium:
+    former_names:
+      - { name: EverBank Field, first: 2010-07-01, last: 2018-02-28 }
+  # Wikipedia: 2007 to 2017
+  FBC Mortgage Stadium:
+    former_names:
+      - { name: Bright House Networks Stadium, last: 2016-12-31 }
+  # Wikipedia: rebuilt and renamed 1981; August 29, 2022
+  FirstBank Stadium:
+    former_names:
+      - { name: Dudley Field, last: 1980-12-31 }
+      - { name: Vanderbilt Stadium, first: 1981-01-01, last: 2022-08-28 }
+  # Wikipedia: renamed in 2026 (day not given); the owner's review did not cover it
+  FMOL Health/St. Francis Stadium:
+    former_names:
+      - { name: Malone Stadium, last: 2026-08-31 }
+  # Tennessee: August 23, 2023
+  Food City Center:
+    former_names:
+      - { name: Thompson–Boling Arena, last: 2023-08-22 }
+  # Wikipedia: 2010 to August 2016
+  Hard Rock Stadium:
+    former_names:
+      - { name: Sun Life Stadium, first: 2010-01-01, last: 2016-07-31 }
+  # Wikipedia: 1981
+  Independence Stadium:
+    aliases: ["State Fair Stadium (Shreveport)"]
+    former_names:
+      - { name: State Fair Stadium, last: 1980-12-31 }
+  # Wikipedia: 1980 to 2022
+  JMA Wireless Dome:
+    former_names:
+      - { name: Carrier Dome, last: 2022-04-30 }
+  # Wikipedia: 1926 to 1964
+  John F. Kennedy Stadium:
+    former_names:
+      - { name: Philadelphia Municipal Stadium, last: 1963-12-31 }
+  # Wikipedia: Clifford B. and Audrey Jones Stadium, 1947 to 2000
+  "Jones AT&T Stadium":
+    former_names:
+      - { name: Jones Stadium, last: 1999-12-31 }
+  # Wikipedia: 1949; Encyclopedia of Alabama: October 6, 1973 (Wikipedia's 1973 page says September 13)
+  Jordan-Hare Stadium:
+    former_names:
+      - { name: Auburn Stadium, last: 1948-12-31 }
+      - { name: Cliff Hare Stadium, first: 1949-01-01, last: 1973-10-05 }
+  # MGM Resorts gave up the name on May 31, 2023; Keesler Federal took it on April 29, 2024
+  Keesler Federal Park:
+    former_names:
+      - { name: MGM Park, last: 2023-05-31 }
+      - { name: Shuckers Ballpark, first: 2023-06-01, last: 2024-04-28 }
+  # Wikipedia: May 1, 2017
+  Kroger Field:
+    former_names:
+      - { name: Commonwealth Stadium, last: 2017-04-30 }
+  # Wikipedia: 1998 to 2018, and to 2023
+  "L&N Federal Credit Union Stadium":
+    former_names:
+      - { name: "Papa John's Cardinal Stadium", last: 2018-07-12 }
+      - { name: Cardinal Stadium, first: 2018-07-13, last: 2022-12-31 }
+  # Wikipedia: renamed before his last home game, 2000
+  LaVell Edwards Stadium:
+    former_names:
+      - { name: Cougar Stadium, last: 2000-11-17 }
+  # Wikipedia: 1968 to 2015
+  Maverik Stadium:
+    former_names:
+      - { name: Romney Stadium, last: 2015-03-31 }
+  # Wikipedia: 1949
+  Miami Orange Bowl:
+    former_names:
+      - { name: Burdine Stadium, last: 1948-12-31 }
+  # Wikipedia: rededicated 1961; renamed 1995
+  Mississippi Veterans Memorial Stadium:
+    former_names:
+      - { name: Hinds County War Memorial Stadium, last: 1960-12-31 }
+      - { name: Mississippi Memorial Stadium, first: 1961-01-01, last: 1994-12-31 }
+  # Wikipedia: dedicated March 4, 2022
+  Neville Arena:
+    former_names:
+      - { name: Auburn Arena, last: 2022-03-03 }
+  # Wikipedia: 1962
+  Neyland Stadium:
+    former_names:
+      - { name: Shields–Watkins Field, last: 1961-12-31 }
+  # recalled; Mississippi State's 2011 season page says LP Field
+  Nissan Stadium:
+    former_names:
+      - { name: LP Field, first: 2006-01-01, last: 2015-05-31 }
+  # Wikipedia: 2002 to 2014 (and Reliant again from 2026)
+  NRG Stadium:
+    former_names:
+      - { name: Reliant Stadium, last: 2014-02-28 }
+  # Wikipedia: 1964 to the 2010 renovation
+  Provost Umphrey Stadium:
+    former_names:
+      - { name: Cardinal Stadium, last: 2009-12-31 }
+  # Wikipedia: Renasant bought the name in 2026 (day not given)
+  Renasant Stadium:
+    aliases: [M.M. Roberts Stadium]
+    former_names:
+      - { name: M. M. Roberts Stadium, last: 2025-12-31 }
+  # Wikipedia: July 2009 to 2018
+  S.B. Ballard Stadium:
+    former_names:
+      - { name: Foreman Field at S.B. Ballard Stadium, first: 2009-07-01, last: 2018-12-31 }
+  # Wikipedia: 1950 to 2006
+  SECU Stadium:
+    former_names:
+      - { name: Byrd Stadium, first: 1950-01-01, last: 2006-08-31 }
+  # Wikipedia: December 1975, and 2022
+  Simmons Bank Liberty Stadium:
+    former_names:
+      - { name: Memphis Memorial Stadium, last: 1975-12-14 }
+      - { name: Liberty Bowl Memorial Stadium, first: 1975-12-15, last: 2021-12-31 }
+  # Wikipedia: 1999 to 2014
+  Smoothie King Center:
+    former_names:
+      - { name: New Orleans Arena, last: 2014-01-31 }
+  # Wikipedia: 1968 to 2002
+  Sonny Lubick Field at Hughes Stadium:
+    former_names:
+      - { name: Hughes Stadium, last: 2002-12-31 }
+  # Wikipedia: 1935 to 1948
+  Spartan Stadium:
+    former_names:
+      - { name: Macklin Field, first: 1935-01-01, last: 1947-12-31 }
+  # Wikipedia: 2016 to 2021
+  The Sandy and John Black Pavilion at Ole Miss:
+    former_names:
+      - { name: The Pavilion at Ole Miss, last: 2021-06-30 }
+  # Wikipedia: 2015 to 2022
+  Truist Arena:
+    former_names:
+      - { name: "BB&T Arena", first: 2015-01-01, last: 2021-12-31 }
+  # Texas State: May 21, 2024
+  UFCU Stadium:
+    aliases: ["Bobcat Stadium (TX)"]
+    former_names:
+      - { name: Bobcat Stadium, last: 2024-05-20 }
+  # Wikipedia: October 12, 1982
+  Vaught-Hemingway Stadium:
+    former_names:
+      - { name: Hemingway Stadium, last: 1982-10-11 }

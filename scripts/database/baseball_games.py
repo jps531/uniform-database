@@ -75,6 +75,10 @@ DOUBLEHEADERS. Two games a team played on one day are games 1 and 2
 (`game_of_day`), numbered as the legacy database has them, else as the
 source does, else in the source's order.
 
+VENUES. Besides a source's own and a `games` entry's, `event_venues` gives
+the one site of an event's part over its `seasons`: the College World
+Series.
+
 COACHES. A season's head coach is the legacy database's, or the record
 book's for a program without one, or the config's
 `coaches` where it has one (a list, with `from` dates, for a season with a
@@ -122,7 +126,7 @@ def load_config(root: Path, config: Path = CONFIG) -> dict:
     for d in cfg.get("decisions") or []:
         if d.get("field") not in FIELDS or d.get("keep") not in ("legacy", "source"):
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or source."])
-    for key in ("decisions", "games", "added"):
+    for key in ("decisions", "games", "added", "event_venues"):
         cfg[key] = cfg.get(key) or []
     for key in ("types", "venues", "coaches", "names"):
         cfg[key] = cfg.get(key) or {}
@@ -612,6 +616,11 @@ def build(root: Path, dump: Path, config: Path = CONFIG) -> dict:
             game = same.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
             if game is not None:
                 game.update({k: e[k] for k in ("innings", "scheduled_innings", "note") if k in e})
+    for rule in cfg["event_venues"]:
+        first, last = rule["seasons"]
+        for g in games.values():
+            if g["sub_event"] == rule["sub_event"] and first <= g["date"].year <= (last or g["date"].year):
+                g["venue"] = g["venue"] or rule["venue"]
     for s in seasons:
         legacy_season = s.pop("legacy")
         if "record" not in s and legacy_season is not None:
