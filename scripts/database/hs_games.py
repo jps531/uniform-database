@@ -634,7 +634,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             if g["venue"]:
                 if g["venue"] not in venues:
                     details, name = result["venues"].get(g["venue"], {}), current.get(g["venue"], g["venue"])
-                    place = {k: registry.get(name, {}).get(k) for k in ("city", "state")}
+                    place = {k: registry.get(name, {}).get(k) for k in ("city", "state", "latitude", "longitude")}
                     details = {**details, **{k: v for k, v in place.items() if v}}
                     venues[g["venue"]] = venue_id(cur, name, details, team_ids)
                 venue = venues[g["venue"]]

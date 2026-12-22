@@ -126,7 +126,9 @@ sources write to them:
   parentheses (`Tiger Stadium (LA)`), which `display_name` drops. A
   Mississippi high school venue carries the playoff engine's location id,
   and its coordinates are copied from the engine, so both sites put it in
-  the same place.
+  the same place. A college stadium the engine also uses goes the other
+  way: its names and coordinates are `configs/venues.yaml`'s, published for
+  the engine by `publish.py`.
 - `appearances`: a team in a game, with its side, score and combination,
   and its official result where a ruling changed it. Every game has
   exactly two, one per side. A tracked team's appearance

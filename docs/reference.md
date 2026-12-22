@@ -465,6 +465,15 @@ will route to pages of the site. The
   of `{shell, number, left, right}`; and `logos`, one per treatment, with
   program and role as codes. Each file is `{prefix, file, hash}`. An entry
   keeps its `updated_at` until it changes. Consumers never parse a key.
+- **The stadiums,** `archive/export/v1/venues.json`: every venue of
+  `configs/venues.yaml` with a `key`, the ones the playoff engine shares
+  (the MHSAA title games' four stadiums). Each has its `key`, `name` to
+  show, `city`, `state`, `latitude`, `longitude`, `opened`, `closed`,
+  `former_names` (`{name, first, last}`, ISO dates, null where open-ended)
+  and `updated_at`. This repository owns those facts; the engine owns
+  which stadium hosts which game, its high schools' own fields, and its
+  moderators' corrections. A reader links by `key`, never by name: it
+  outlives a rename, and a published key can't be dropped.
 - **The sweep:** an image no export in `archive/export/v1/` points to is
   deleted 90 days after it was first found unreferenced;
   `archive/state/unreferenced.json` records when.
