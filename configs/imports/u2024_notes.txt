@@ -1,0 +1,7 @@
+WP=2024 White Pinstripes, P=2023 White Pinstripes (user), W=2023 White, S=2019 Gray (stripe), G=2024 Gray, C=2023 Cream,
+White=2022 White, Gold=2024 Gold, Black=2024 Black, Cream=2023 Cream, Gray=2019 Gray, Parrot=2022 Blue Parrothead, Camo=2019 Camo, Shelby=2024 Gray Camp Shelby; hat B=2016 Black, C=2021 Camo
+SCORE DECISION 2025-03-07 UNCW: 3-6 (record book's own season results p10 and pitching log; its year-by-year page misprints 1-2)
+VERSIONS (user): 2024 Gold A 2024-25, B 2026; 2024 Black A 2024-25, B 2026; 2024 White Pinstripes A 2024, B 2025, C 2026; 2025 Gray A 2025, B 2026.
+NCAA files: Gold 34 A NCAA A = 2024 regional, A NCAA B = 2025 regional (confirmed by user); Black 34 A NCAA = 2024-06-01; WP A NCAA 2024-05-31, B NCAA 2025-05-30, C NCAA 2026; Gold B NCAA 2026.
+2023 (u2023.csv, codes as the user's notes): ASK UNO 3-21 pants (notes gray, records graphic white); ASK 2023-03-28 Ole Miss Pearl no contest G/P include?; ASK pinstripe pants 2019 vs 2023, striped gray 2019 vs 2023.
+Proposed: hats 2016 Black / 2017 Black (g,B,A) / 2021 Camo; jerseys 2019 WP, 2019 Gold, 2022 White, 2023 Cream, 2019 Gray, 2019 Black, 2019 Black America, 2019 Camo, 2022 Blue Parrothead (40 SBC files); pants W 2023 White, C 2023 Cream

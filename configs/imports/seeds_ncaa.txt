@@ -1,0 +1,14 @@
+2019 Baton Rouge: Southern Miss 3; Arizona State 2; LSU 1 (national 13)
+2021 Oxford: Southern Miss 2; Florida State 3; SEMO 4; Ole Miss 1 (national 12)
+2022 Hattiesburg: Southern Miss 1 (national 11); Army 4; LSU 2; Kennesaw State 3; super: Ole Miss 3
+2024 Sun Belt Tournament: Coastal Carolina 7; Troy 3; Appalachian State 6; Georgia Southern 5; Southern Miss not shown
+2024 Knoxville Regional: Indiana 3; Northern Kentucky 4; Tennessee 1 (national 1); Southern Miss not shown. NCAA patch on all four games (graphic)
+2025 Sun Belt Tournament: Texas State 7; Old Dominion 6; Troy 3; Coastal Carolina 1; Southern Miss not shown
+2025 Hattiesburg Regional: Columbia 4; Alabama 2; Miami 3; Southern Miss not shown. NCAA patch on all five games
+2026 Sun Belt Tournament: Georgia State 9; Troy 4; Louisiana 7 (Wikipedia agrees; Southern Miss 1 there)
+2026 Hattiesburg Regional: Little Rock 4; Virginia 2 (Wikipedia agrees; Southern Miss 1 there). NCAA patch on both games
+DESIGN (parent, branch claude/seeds, migration 0012, unmerged; next free 0013; don't build on it until merged): appearance_seeds(appearance_id, kind, seed, group_name), PK (appearance_id, kind).
+kind: tournament (conference; no group) | national (no group) | regional (group = "Baton Rouge Regional"; in a super, each team's OWN regional) | region (MS HS). No row = unseeded/unknown; never guess.
+I load Southern Miss baseball's seeds after merge; parent does already-imported programs. Tell parent if I write a shared helper.
+2023 Sun Belt Tournament (Wikipedia): Southern Miss 2; James Madison 7; Troy 3; Appalachian State 6; Louisiana 4
+2023 Auburn Regional: Southern Miss 2; Samford 3; Auburn 1 (national 13); Penn 4. Super: Tennessee 2 (own regional). NCAA patch only on the 3 super regional games
