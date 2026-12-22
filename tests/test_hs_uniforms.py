@@ -423,6 +423,16 @@ def test_pieces_without_their_number(capsys):
     assert "no 8 drawn on jersey 'J': nothing to show in 2001." in out
 
 
+def test_a_program_after_one_with_chosen_files(extra):
+    """A program whose rows name files leaves the next program its elements (Southern Miss, then Mississippi State)."""
+    first = EXTRA_MAPPING["programs"][0]
+    cfg = {**EXTRA_MAPPING, "programs": [first, {**first, "schema": "secondtabledata"}]}
+    (extra["root"] / EXTRA_CONFIG).write_text(yaml.safe_dump(cfg))
+    dump_tables(extra["dump"], "secondtabledata", EXTRA_TABLES)
+    one, two = build_extra(extra)["programs"]
+    assert two["schema"] == "secondtabledata" and two["games"] == one["games"]
+
+
 def test_by_game_picks_a_listed_element(extra):
     """`by_game` gives a game a listed element other than the newest out by its season; a date of no such game is a problem."""
     extra_mapping(
