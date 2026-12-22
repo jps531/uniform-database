@@ -304,8 +304,16 @@ venues:
 
 # What neither source has, by the date as decided: a venue, a score or an
 # event; and `conference_game`, set outright, for what the import's rule
-# (same conference, regular season, no event) can't see.
+# (same conference, regular season, no event) can't see. `overtimes` settles
+# a number the two sources disagree on, and `checked` names the checks
+# (scripts/database/game_checks.py) of an odd game a person has confirmed.
 games:
+  # CFBD's line score is tied 10-10 after four quarters, with a touchdown in
+  # a fifth period; Wikipedia's season page doesn't mark the overtime.
+  - { team: Mississippi State, date: 2006-09-23, opponent: UAB, overtimes: 1 }
+  # Ended for good with 9:56 left in the third quarter (Wikipedia's season
+  # page), Kentucky ahead 31-0.
+  - { team: Southern Miss, date: 2024-08-31, opponent: Kentucky, checked: [score] }
   # The legacy database files it as `gatorBowl`; that season it was the
   # TaxSlayer Bowl, as its patch has it (2017 Maroon 10 TaxSlayer Bowl).
   - { team: Mississippi State, date: 2017-12-30, opponent: Louisville, event: TaxSlayer Bowl }

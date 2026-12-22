@@ -47,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
 
 import ahsfhs  # noqa: E402
 import common  # noqa: E402
+import game_checks  # noqa: E402
 import legacy_dump  # noqa: E402
 import pg  # noqa: E402
 from pg import Problems, connect, database_url, one  # noqa: E402
@@ -383,7 +384,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                 problems.append(f"Venue {name}: home team is not in configs/teams.yaml.")
         venues[name] = details
     problems += decisions.unused()
-    problems += venue_problems(root, games.values(), venues)
+    problems += game_checks.problems(root, cfg["sport"], games.values(), venues)
     if problems:
         raise Problems(problems)
     ordered = sorted(games.values(), key=lambda g: (g["date"], g["home"]))
@@ -431,13 +432,26 @@ def won(view: dict) -> bool | None:
 
 
 def merge(views: dict, problems: list) -> dict:
-    """One game per date and pair of teams; the two pages of a game between tracked teams must agree."""
+    """One game per date and pair of teams; the two pages of a game between tracked teams must agree.
+
+    That includes its overtimes and innings, where both give them; one that
+    only one page gives is taken.
+    """
     games = {}
     for key, group in views.items():
         first = group[0]
         for other in group[1:]:
             if mirrored(other) != (first["date"], first["side"], first["neutral"], first["score"], first["forfeit"]):
                 problems.append(f"{first['team']} and {other['team']} disagree about their game of {first['date']}.")
+            for field in ("overtimes", "innings"):
+                mine, theirs = first.get(field), other.get(field)
+                if None not in (mine, theirs) and mine != theirs:
+                    problems.append(
+                        f"{first['team']} and {other['team']} disagree about their game of {first['date']}: "
+                        f"{mine} and {theirs} {field}."
+                    )
+                elif mine is None:
+                    first[field] = theirs
         game = as_game(first)
         game["legacy"] = sorted({row for v in group for row in v["legacy"]})
         game["seasons"] = sorted({v["season"] for v in group})
@@ -453,7 +467,10 @@ def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems:
 
     A venue is one of the config's `venues`, or a team's name for its home
     ground. `side` is `team`'s side (home, away or neutral) where both
-    sources have it wrong; `moved_to` the date it was really played. A ruling is `forfeit`, `played: false` for a forfeit never
+    sources have it wrong; `moved_to` the date it was really played;
+    `overtimes` how many it went to, where the source is wrong or silent;
+    `checked` the game_checks.CHECKS a person has confirmed, for a game
+    that really was that odd. A ruling is `forfeit`, `played: false` for a forfeit never
     played, `official` (each team's result as ruled, where it differs from
     the field's) and `ruling` (who ruled, and why).
     """
@@ -476,6 +493,15 @@ def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems:
         if "score" in e:
             us, them = e["score"]
             game["home_score"], game["away_score"] = (us, them) if game["home"] == team else (them, us)
+        if "overtimes" in e:
+            game["overtimes"], game["overtimes_settled"] = e["overtimes"], True
+        if "checked" in e:
+            game["checked"] = e["checked"]
+            problems += [
+                f"Game entry for {e['team']} {e['date']}: `checked` {c!r} is not one of {', '.join(game_checks.CHECKS)}."
+                for c in e["checked"]
+                if c not in game_checks.CHECKS
+            ]
         ruled(game, e, index, problems)
 
 
@@ -523,41 +549,6 @@ def result(game: dict, team: str, official: bool = True) -> str | None:
         return None
     us, them = (game["home_score"], game["away_score"])[:: 1 if game["home"] == team else -1]
     return "tie" if us == them else "win" if us > them else "loss"
-
-
-def venue_problems(root: Path, games, venues: dict) -> list:
-    """What is wrong with the games' venues, checked against configs/venues.yaml.
-
-    A venue the registry doesn't have, by any of its names (a team's own
-    name, for its home ground, is accepted); one whose city or state, as
-    `venues` (the import's details) gives them, isn't the registry's; and a
-    game from before the venue opened or after it closed. Each is a source
-    naming the wrong place, or a new one to add to the registry.
-    """
-    registry, teams, out, played = common.load_venues(root), common.load_teams(root), [], {}
-    current = common.venue_index(registry)
-    for g in games:
-        if g["venue"]:
-            played.setdefault(g["venue"], []).append(g["date"])
-    for name, days in sorted(played.items()):
-        known = registry.get(current.get(name))
-        if known is None:
-            if name not in teams:
-                out.append(
-                    f"Venue {name!r} ({min(days)}) is not in configs/venues.yaml, or two places have had the name."
-                )
-            continue
-        details = venues.get(name) or {}
-        for key in ("city", "state"):
-            if details.get(key) and details[key] != known[key]:
-                out.append(
-                    f"Venue {name!r}: its {key} is {details[key]!r}, but configs/venues.yaml has {known[key]!r}."
-                )
-        early = [d for d in days if known["opened"] and d.year < known["opened"]]
-        late = [d for d in days if known["closed"] and d.year > known["closed"]]
-        out += [f"Venue {name!r}: a game on {d}, but it opened in {known['opened']}." for d in sorted(early)]
-        out += [f"Venue {name!r}: a game on {d}, but it closed in {known['closed']}." for d in sorted(late)]
-    return out
 
 
 def report(result: dict, log=print) -> None:

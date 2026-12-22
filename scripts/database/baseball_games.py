@@ -102,6 +102,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 import cbb_games  # noqa: E402
 import cfb_games  # noqa: E402
 import common  # noqa: E402
+import game_checks  # noqa: E402
 import hs_games  # noqa: E402
 import legacy_dump  # noqa: E402
 import media_guide  # noqa: E402
@@ -635,7 +636,7 @@ def build(root: Path, dump: Path, config: Path = CONFIG) -> dict:
         venues[name] = details
     problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
     problems += decisions.unused()
-    problems += hs_games.venue_problems(root, games.values(), venues)
+    problems += game_checks.problems(root, cfg["sport"], games.values(), venues)
     if problems:
         raise Problems(problems)
     return {
