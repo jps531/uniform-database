@@ -113,6 +113,16 @@ sources:
       2021 and 2022, and the record of each of those seasons.
     retrieved: 2026-12-22
     games: true
+  stadium-histories:
+    name: Wikipedia stadium and arena pages
+    publisher: Wikipedia
+    url: https://en.wikipedia.org
+    used_for: >-
+      Each stadium's former names and when it had them, its city, and the
+      years it opened and closed. Where a page gave only a year and a game
+      was near, the date is from Tennessee, Texas State, East Carolina's
+      library or the Encyclopedia of Alabama, for their own stadiums.
+    retrieved: 2026-12-22
   southern-miss-uniforms:
     name: Southern Miss Uniforms' baseball records
     publisher: Southern Miss Uniforms

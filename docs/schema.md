@@ -117,7 +117,13 @@ sources write to them:
   A game cancelled before its opponent was known (Mississippi State's
   2020 SEC Tournament quarterfinal) has one appearance, no scores, and its
   note says who it would have been.
-- `venues`: where games are played, with coordinates for maps. A
+- `venues` and `venue_names`: where games are played, with coordinates for
+  maps. One row is one place, under its current name, and `venue_names`
+  has the names it had before, each over a span of days (Keesler Federal
+  Park was MGM Park until May 2023), from `former_names` in
+  `configs/venues.yaml`. The view `game_venues` gives each game the name
+  its venue had that day, else the current one, without a place in
+  parentheses (`Tiger Stadium (LA)`), which `display_name` drops. A
   Mississippi high school venue carries the playoff engine's location id,
   and its coordinates are copied from the engine, so both sites put it in
   the same place.
@@ -249,12 +255,56 @@ sources write to them:
   Raleigh's and Taylorsville's 2022 openers were played at Wayne County,
   and Taylorsville's 2020 title game at Mississippi Veterans Memorial
   Stadium.
+- **A stadium's name depends on the day.** `configs/venues.yaml` lists every
+  stadium with its city, the years it was open and its former names, by
+  date and not season, since one can be renamed mid-season. The dates are
+  from each stadium's Wikipedia page, reviewed on a form (December 2026).
+  Of 2,260 games with a stadium, 823 were at one that has since been
+  renamed and show the older name.
+  A new stadium on an old one's site is its own venue: the Gator Bowl
+  Stadium, torn down in 1994, is not EverBank Stadium.
 - **Conferences are kept as history, by program.** Realignment means a
   team's conference depends on the season, and a school's sports can be
   in different conferences, so memberships run over spans of seasons for
   each program, the way the playoff engine stores regions.
 - **A season's games count by `appearances.season_id`,** not by date, so a
   January bowl counts in the season before.
+
+## Safeguards for new games
+
+Every way a game gets in, or changes, must run the same checks: today's
+importers, a future pull from an API, a moderation screen, a submitted
+correction. A new one calls the shared functions below rather than its own
+version, and stops for a person rather than guess.
+
+**In place:**
+
+| What | Check | Where |
+|---|---|---|
+| Teams | A name must be in `configs/teams.yaml`, by name or alias; one that isn't stops the import and is listed. | `hs_games.name_index`, `resolve` |
+| Stadiums | A venue must be in `configs/venues.yaml` by one of its names; the source's city and state must be the registry's; the game can't be from before it opened or after it closed. A name two places have had (Cardinal Stadium) is refused. | `hs_games.venue_problems` |
+| Two sources | A difference in date, score, side or event is listed until a config `decisions` entry settles it, and a decision that settles nothing is refused, so a source that changes later shows up. | each importer's `Decisions` |
+| Two tracked teams | Both teams' accounts of one game must agree. | `hs_games.merge` |
+| Season records | The games must add up to the record the source gives. | the record book readers |
+| Postseason | A tournament game must have its event, and a team in a listed tournament its seed. | `cbb_games.events`, `seeds.py` |
+
+The stadium check exists because names alone put four games in the wrong
+place: Lamar's Cardinal Stadium was taken for Louisville's, and a 1938 game
+was given a stadium that opened in 1939.
+
+**Still to build**, as checks that list a game for review, not rules that
+change it:
+
+- **Innings.** A baseball or softball game shorter than nine (or its
+  scheduled) innings whose margin is less than the run rule's; one that
+  went longer with no tie possible; a doubleheader game scheduled for seven
+  that isn't marked.
+- **Overtime.** A final score that can't follow the overtimes given, or an
+  overtime game with none recorded where a second source has some.
+- **Home and away.** A home game at another team's stadium, or a team's
+  third game in a day.
+- **Scores.** A tie where the sport had none that season, or a score out of
+  range.
 
 ## Where it runs
 

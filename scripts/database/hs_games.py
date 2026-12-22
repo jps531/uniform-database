@@ -383,6 +383,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                 problems.append(f"Venue {name}: home team is not in configs/teams.yaml.")
         venues[name] = details
     problems += decisions.unused()
+    problems += venue_problems(root, games.values(), venues)
     if problems:
         raise Problems(problems)
     ordered = sorted(games.values(), key=lambda g: (g["date"], g["home"]))
@@ -524,6 +525,41 @@ def result(game: dict, team: str, official: bool = True) -> str | None:
     return "tie" if us == them else "win" if us > them else "loss"
 
 
+def venue_problems(root: Path, games, venues: dict) -> list:
+    """What is wrong with the games' venues, checked against configs/venues.yaml.
+
+    A venue the registry doesn't have, by any of its names (a team's own
+    name, for its home ground, is accepted); one whose city or state, as
+    `venues` (the import's details) gives them, isn't the registry's; and a
+    game from before the venue opened or after it closed. Each is a source
+    naming the wrong place, or a new one to add to the registry.
+    """
+    registry, teams, out, played = common.load_venues(root), common.load_teams(root), [], {}
+    current = common.venue_index(registry)
+    for g in games:
+        if g["venue"]:
+            played.setdefault(g["venue"], []).append(g["date"])
+    for name, days in sorted(played.items()):
+        known = registry.get(current.get(name))
+        if known is None:
+            if name not in teams:
+                out.append(
+                    f"Venue {name!r} ({min(days)}) is not in configs/venues.yaml, or two places have had the name."
+                )
+            continue
+        details = venues.get(name) or {}
+        for key in ("city", "state"):
+            if details.get(key) and details[key] != known[key]:
+                out.append(
+                    f"Venue {name!r}: its {key} is {details[key]!r}, but configs/venues.yaml has {known[key]!r}."
+                )
+        early = [d for d in days if known["opened"] and d.year < known["opened"]]
+        late = [d for d in days if known["closed"] and d.year > known["closed"]]
+        out += [f"Venue {name!r}: a game on {d}, but it opened in {known['opened']}." for d in sorted(early)]
+        out += [f"Venue {name!r}: a game on {d}, but it closed in {known['closed']}." for d in sorted(late)]
+    return out
+
+
 def report(result: dict, log=print) -> None:
     """Print what an import would write, and the notes."""
     games = result["games"]
@@ -547,7 +583,9 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
     on a legacy game left out. A season with a `record` (baseball_games.py's
     before its full schedules begin) stores it and is not complete; every
     other season is, and its record is derived. A game may carry
-    `innings`, `scheduled_innings` and `game_of_day`, baseball's.
+    `innings`, `scheduled_innings` and `game_of_day`, baseball's. A venue is
+    stored under its current name whatever name its source uses, and its
+    former names with it (configs/venues.yaml).
     """
     counts = {"games inserted": 0, "games updated": 0, "sides swapped": 0}
     with conn.cursor() as cur:
@@ -595,7 +633,8 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 )
             if len(staff) > 1:
                 season_staff[sid] = staff
-        venues = {}
+        venues, registry = {}, common.load_venues(root)
+        current = common.venue_index(registry)
         for g in result["games"]:
             for team in (g["home"], g["away"]):
                 if team is not None:
@@ -603,7 +642,10 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
             venue = None
             if g["venue"]:
                 if g["venue"] not in venues:
-                    venues[g["venue"]] = venue_id(cur, g["venue"], result["venues"].get(g["venue"], {}), team_ids)
+                    details, name = result["venues"].get(g["venue"], {}), current.get(g["venue"], g["venue"])
+                    place = {k: registry.get(name, {}).get(k) for k in ("city", "state")}
+                    details = {**details, **{k: v for k, v in place.items() if v}}
+                    venues[g["venue"]] = venue_id(cur, name, details, team_ids)
                 venue = venues[g["venue"]]
             fields = (
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["played"], g["ruling"], g["conference_game"],
@@ -672,6 +714,7 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                     f"Not imported: not on {result['source']}, and left out by decision.",
                 ),
             )
+        pg.write_venue_names(cur, registry)
     counts["seasons"] = len(season_ids)
     return counts
 

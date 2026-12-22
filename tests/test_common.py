@@ -2,6 +2,7 @@
 
 import argparse
 import io
+from datetime import date
 
 import common
 import pytest
@@ -347,3 +348,29 @@ def test_nearest_shell():
     assert common.nearest_shell("Speed", set(), order) is None
     assert common.nearest_shell("Speed", {"Unknown"}, order) is None
     assert common.nearest_shell("Unknown", {"Speed"}, order) is None
+
+
+def test_load_venues_and_their_index(project):
+    """Names with their dates; a name two venues have had maps to neither; no registry exits."""
+    (project / "configs" / "venues.yaml").write_text(
+        "venues:\n"
+        "  Keesler Federal Park: { city: Biloxi, state: MS, opened: 2015, aliases: [Keesler Park],"
+        " former_names: [{ name: MGM Park, last: 2023-12-31 }] }\n"
+        "  New Field: { former_names: [{ name: Old Field, first: 1950-01-01 }] }\n"
+        "  Other Field: { former_names: [{ name: Old Field, last: 1949-12-31 }] }\n"
+    )
+    venues = common.load_venues(project)
+    assert venues["Keesler Federal Park"] == {
+        "city": "Biloxi",
+        "state": "MS",
+        "opened": 2015,
+        "closed": None,
+        "aliases": ["Keesler Park"],
+        "former_names": [{"name": "MGM Park", "first": None, "last": date(2023, 12, 31)}],
+    }
+    index = common.venue_index(venues)
+    assert index["MGM Park"] == index["Keesler Park"] == index["Keesler Federal Park"] == "Keesler Federal Park"
+    assert "Old Field" not in index and index["New Field"] == "New Field"
+    (project / "configs" / "venues.yaml").unlink()
+    with pytest.raises(SystemExit, match="venue registry is missing"):
+        common.load_venues(project)

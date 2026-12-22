@@ -148,7 +148,6 @@ wikipedia_venues:
   "Cardinal Stadium (1956)": "Cardinal Stadium (Louisville)"
   Carrier Dome: JMA Wireless Dome
   "Commonwealth Stadium (Kentucky)": Kroger Field
-  Gator Bowl Stadium: EverBank Stadium
   Louisiana Superdome: Caesars Superdome
   "Memorial Stadium (Indiana University)": "Memorial Stadium (Bloomington, IN)"
   Bronco Stadium: Albertsons Stadium
@@ -296,6 +295,12 @@ venues:
   "State Fair Stadium (Shreveport)": { city: Shreveport, state: LA }
   Texas Stadium: { city: Irving, state: TX }
   Pitt Stadium: { city: Pittsburgh, state: PA }
+  Cramton Bowl: { city: Montgomery, state: AL }
+  Provost Umphrey Stadium: { city: Beaumont, state: TX }
+  # Torn down in 1994 for today's EverBank Stadium, on the same site.
+  Gator Bowl Stadium: { city: Jacksonville, state: FL }
+  # The 1963 Liberty Bowl's, in Philadelphia; CFBD has it in Springfield, Missouri.
+  John F. Kennedy Stadium: { city: Philadelphia, state: PA, latitude: 39.901, longitude: -75.172 }
 
 # What neither source has, by the date as decided: a venue, a score or an
 # event; and `conference_game`, set outright, for what the import's rule
@@ -462,7 +467,8 @@ games:
   - { team: Mississippi State, date: 1936-10-24, opponent: TCU, side: neutral }
   - { team: Mississippi State, date: 1936-10-31, opponent: Sewanee, side: neutral }
   - { team: Mississippi State, date: 1937-10-16, opponent: Auburn, side: neutral }
-  - { team: Mississippi State, date: 1938-10-14, opponent: Auburn, side: neutral }
+  - { team: Mississippi State, date: 1938-10-14, opponent: Auburn, side: neutral, venue: Cramton Bowl }  # Wikipedia names Auburn's stadium, which opened in 1939
+  - { team: Mississippi State, date: 1974-10-12, opponent: Lamar, venue: Provost Umphrey Stadium }  # then Cardinal Stadium, as Louisville's later was
   - { team: Mississippi State, date: 1939-10-14, opponent: Auburn, side: neutral }
   - { team: Mississippi State, date: 1940-10-12, opponent: Auburn, side: neutral }
   - { team: Mississippi State, date: 1941-11-08, opponent: Auburn, side: neutral }
