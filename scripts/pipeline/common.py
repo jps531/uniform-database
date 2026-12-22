@@ -133,6 +133,45 @@ def load_teams(root: Path) -> dict:
     }
 
 
+VENUES = Path("configs/venues.yaml")
+
+
+def load_venues(root: Path) -> dict:
+    """The venue registry, configs/venues.yaml: {current name: {"city", "state", "opened", "closed", "aliases", "former_names"}}.
+
+    Every venue a game names is listed. `opened` and `closed` are years,
+    None where not known (or still in use). A former name is one the venue
+    really had, shown for games of its days: {"name", "first", "last"},
+    either date None for open-ended. An alias is only another spelling a
+    source uses.
+    """
+    path = root / VENUES
+    if not path.is_file():
+        sys.exit(f"No {VENUES.as_posix()} under {root}: the venue registry is missing.")
+    data = load_yaml(path) or {}
+    return {
+        name: {
+            **{key: entry.get(key) for key in ("city", "state", "opened", "closed")},
+            "aliases": list(entry.get("aliases", [])),
+            "former_names": [
+                {"name": f["name"], "first": f.get("first"), "last": f.get("last")}
+                for f in entry.get("former_names", [])
+            ],
+        }
+        for name, entry in (data.get("venues") or {}).items()
+    }
+
+
+def venue_index(venues: dict) -> dict:
+    """{a venue's name, alias or former name: its current name}, leaving out a name two venues have had (`Cardinal Stadium`)."""
+    owners = {}
+    for name, entry in venues.items():
+        for other in [*entry["aliases"], *(f["name"] for f in entry["former_names"])]:
+            owners.setdefault(other, set()).add(name)
+    index = {other: next(iter(names)) for other, names in owners.items() if len(names) == 1}
+    return {**index, **{name: name for name in venues}}
+
+
 def tolerance(cfg: dict) -> int:
     """The px tolerance for matching content to an era, from the config; exits if the config has none.
 

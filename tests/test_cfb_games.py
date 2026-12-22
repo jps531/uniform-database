@@ -102,6 +102,10 @@ def dump_file(folder, seasons=LEGACY_SEASONS, games=LEGACY_GAMES) -> None:
 def site(project, tmp_path) -> dict:
     """A project with the small registry and config, a dump folder and cached CFBD responses."""
     (project / "configs" / "teams.yaml").write_text(yaml.safe_dump(TEAMS))
+    with (project / "configs" / "venues.yaml").open("a") as venues:
+        venues.write(
+            "  Roberts Stadium: { city: Hattiesburg, state: MS }\n  Shreveport Field: { city: Shreveport, state: LA }\n"
+        )
     (project / "configs" / "imports").mkdir(exist_ok=True)
     (project / cfb_games.CONFIG).write_text(yaml.safe_dump(CONFIG))
     dump = tmp_path / "dump"

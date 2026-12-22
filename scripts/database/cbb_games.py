@@ -493,6 +493,7 @@ def build(root: Path, dump: Path, cache: Path, config: Path = CONFIG) -> dict:
         venues[name] = details
     problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
     problems += decisions.unused()
+    problems += hs_games.venue_problems(root, games.values(), venues)
     if problems:
         raise Problems(problems)
     every = list(games.values()) + [c for c in out["cancelled"] if c]

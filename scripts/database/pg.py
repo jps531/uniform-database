@@ -106,6 +106,37 @@ def write_teams(cur, root: Path) -> dict:
     return ids
 
 
+def write_venue_names(cur, venues: dict) -> None:
+    """The former names of every registry venue the database has, and one row per place.
+
+    `venues` is common.load_venues's. A row stored under a name that is
+    another venue's earlier one is that venue: its games move to the
+    current name's row, or the row is renamed where there is none. A name
+    ending in a place in parentheses is shown without it.
+    """
+    for old, name in common.venue_index(venues).items():
+        if old == name:
+            continue
+        old_id = one(cur, "SELECT id FROM venues WHERE name = %s", (old,))
+        current = one(cur, "SELECT id FROM venues WHERE name = %s", (name,))
+        if old_id is None:
+            continue
+        if current is None:
+            cur.execute("UPDATE venues SET name = %s WHERE id = %s", (name, old_id))
+        else:
+            cur.execute("UPDATE games SET venue_id = %s WHERE venue_id = %s", (current, old_id))
+            cur.execute("DELETE FROM venues WHERE id = %s", (old_id,))
+    cur.execute(r"UPDATE venues SET display_name = substring(name FROM '^(.*) \([^)]*\)$')")
+    cur.execute("DELETE FROM venue_names")
+    for name, entry in venues.items():
+        for f in entry["former_names"]:
+            cur.execute(
+                "INSERT INTO venue_names (venue_id, name, first_date, last_date) "
+                "SELECT id, %s, %s, %s FROM venues WHERE name = %s",
+                (f["name"], f["first"], f["last"], name),
+            )
+
+
 class Programs:
     """Program ids by (team, sport), each made the first time it is asked for."""
 

@@ -106,6 +106,8 @@ def dump_file(folder: Path, schema: str, seasons: list, games: list) -> None:
 def site(project, tmp_path) -> dict:
     """A project with the small registry and import config, a dump folder and cached AHSFHS pages."""
     (project / "configs" / "teams.yaml").write_text(yaml.safe_dump(TEAMS))
+    with (project / "configs" / "venues.yaml").open("a") as venues:
+        venues.write("  Amory Stadium: { city: Amory, state: MS }\n")
     (project / "configs" / "imports").mkdir(exist_ok=True)
     (project / hs_games.CONFIG).write_text(yaml.safe_dump(CONFIG))
     dump = tmp_path / "dump"
@@ -589,3 +591,29 @@ def test_coach_list_and_coach_for():
     assert staff[1] == {"name": "B", "note": "Interim", "from": "2020-10-31"}
     assert hs_games.coach_for(staff, "2020-10-30") == 1 and hs_games.coach_for(staff, "2020-10-31") == 2
     assert hs_games.coach_for(None, "2020-10-31") is None
+
+
+def test_venue_problems(project):
+    """An unknown or shared name, a wrong city, and a game outside a venue's years are listed; a team's home ground isn't."""
+    (project / "configs" / "venues.yaml").write_text(
+        "venues:\n"
+        "  New Park: { city: Beaumont, state: TX, opened: 1964, closed: 2010,"
+        " former_names: [{ name: Cardinal Stadium, last: 1999-12-31 }, { name: Old Park, first: 2000-01-01 }] }\n"
+        "  Other Park: { city: Louisville, state: KY, former_names: [{ name: Cardinal Stadium, last: 2000-01-01 }] }\n"
+        "  Plain Park: { city: Troy }\n"
+    )
+    (project / "configs" / "teams.yaml").write_text("teams:\n  Raleigh: { mshs: true }\n")
+
+    def found(name: str | None, day: str, **details) -> list:
+        """The problems with one game at `name` on `day`."""
+        return hs_games.venue_problems(project, [{"venue": name, "date": date.fromisoformat(day)}], {name: details})
+
+    assert found("Old Park", "2001-09-01", city="Beaumont", state="TX") == found(None, "2001-09-01") == []
+    assert found("Raleigh", "2001-09-01") == found("Plain Park", "1900-01-01", city="Troy") == []
+    assert "not in configs/venues.yaml" in found("Mystery Bowl", "2001-09-01")[0]
+    assert "two places have had the name" in found("Cardinal Stadium", "1974-10-12")[0]
+    assert found("New Park", "1974-10-12", city="Louisville", state="TX") == [
+        "Venue 'New Park': its city is 'Louisville', but configs/venues.yaml has 'Beaumont'."
+    ]
+    assert found("New Park", "1938-10-14") == ["Venue 'New Park': a game on 1938-10-14, but it opened in 1964."]
+    assert found("New Park", "2011-10-14") == ["Venue 'New Park': a game on 2011-10-14, but it closed in 2010."]

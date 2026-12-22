@@ -463,12 +463,15 @@ export const combinationElements = pgTable(
 /**
  * Where games are played. Mississippi high school venues carry the playoff
  * engine's location id, and their coordinates are copied from it, so a map
- * shows the same place on both sites.
+ * shows the same place on both sites. One row is one place, under its
+ * current (or last) name: earlier names are in `venue_names`.
  */
 export const venues = pgTable("venues", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   /** `Davis Wade Stadium`, `Wayne County`. */
   name: text().notNull(),
+  /** The name to show, where `name` ends in a place that tells two apart: `Tiger Stadium` for `Tiger Stadium (LA)`. */
+  displayName: text(),
   city: text(),
   state: text(),
   latitude: doublePrecision(),
@@ -478,6 +481,31 @@ export const venues = pgTable("venues", {
   /** The playoff engine's `locations.id`, for a venue it also has. */
   engineLocationId: integer().unique(),
 });
+
+/**
+ * A name a venue had before a rename, shown for its games of those days:
+ * Keesler Federal Park was MGM Park until May 2023. Loaded from
+ * `former_names` in configs/venues.yaml. By date, not season, since a
+ * stadium can be renamed in the middle of one. Either date may be
+ * open-ended, not both.
+ */
+export const venueNames = pgTable(
+  "venue_names",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    venueId: integer()
+      .notNull()
+      .references(() => venues.id, { onDelete: "cascade" }),
+    name: text().notNull(),
+    firstDate: date(),
+    lastDate: date(),
+  },
+  (t) => [
+    unique().on(t.venueId, t.name, t.firstDate).nullsNotDistinct(),
+    check("venue_name_span", sql`num_nonnulls(${t.firstDate}, ${t.lastDate}) > 0`),
+    check("venue_name_order", sql`${t.lastDate} IS NULL OR ${t.firstDate} IS NULL OR ${t.firstDate} <= ${t.lastDate}`),
+  ],
+);
 
 /**
  * A game, once, however many tracked teams played in it: Raleigh against
@@ -786,6 +814,19 @@ export const appearanceNames = pgView("appearance_names", {
       )
       LEFT JOIN team_names n ON n.team_id = a.team_id
         AND s.year_start BETWEEN COALESCE(n.first_season, s.year_start) AND COALESCE(n.last_season, s.year_start)`,
+);
+
+/** Each game's venue by the name it had that day: the former name whose dates cover the game, else its current one. */
+export const gameVenues = pgView("game_venues", {
+  gameId: integer().notNull(),
+  venueId: integer().notNull(),
+  name: text().notNull(),
+}).as(
+  sql`SELECT g.id AS game_id, v.id AS venue_id, COALESCE(n.name, v.display_name, v.name) AS name
+      FROM games g
+      JOIN venues v ON v.id = g.venue_id
+      LEFT JOIN venue_names n ON n.venue_id = v.id
+        AND g.played_on BETWEEN COALESCE(n.first_date, g.played_on) AND COALESCE(n.last_date, g.played_on)`,
 );
 
 /**

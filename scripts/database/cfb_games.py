@@ -375,6 +375,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                     f"Coach {c['name']} for {s['team']} {s['year']}: `from` {c['from']} is no game of the season."
                 )
     problems += decisions.unused()
+    problems += hs_games.venue_problems(root, games.values(), venues)
     if problems:
         raise Problems(problems)
     return {

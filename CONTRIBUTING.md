@@ -180,6 +180,8 @@ command line.
 | Any file under `assets/` (added, removed, edited, renamed) | Run `scripts/migration/inventory.py` and commit `assets/inventory.tsv` in the same PR. |
 | The publish key layout, sizes or export fields | The playoff engine reads them: agree a change with it first, bump the export's `v1` path for anything that breaks a reader, and update docs/reference.md, "Publishing". |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
+| A stadium a game names (a new one, or one renamed) | `configs/venues.yaml`: an import stops on a stadium not listed there, or in another city. A rename adds the old name to `former_names` with its last day, under the new name. |
+| A new way to add or change games (an importer, an API pull, a moderation screen) | It runs the shared checks: docs/schema.md, "Safeguards for new games". |
 | A source an import draws from or is checked against (a new API, a record book, a new `games.source` value) | An entry in `configs/sources.yaml`, with what it was used for: the site cites from it, and `test_configs.py` fails a `source` with no entry. |
 
 ## Branches

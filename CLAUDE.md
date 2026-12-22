@@ -137,6 +137,8 @@ Uniform Database/
 │   slots_hailstateunis.yaml  what a combination picks from, per sport
 │   teams.yaml                every team folder name, its old spellings,
 │                             and its former names over seasons
+│   venues.yaml               every stadium: city, years open, and its names
+│                             over time
 │   sources.yaml              every source drawn from or checked against,
 │                             for the site's citations
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
@@ -350,6 +352,14 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   both teams' tournament seeds, from a
                                                   sport's reviewed config, onto its games
 ```
+
+**Every way games get in runs the same checks.** An importer, an API
+pull, a moderation screen or a submitted correction: a team must be in
+`configs/teams.yaml` and a stadium in `configs/venues.yaml` (right city,
+open that year), a difference between sources is settled in a config and
+never guessed, and anything odd stops for review. Don't add a path that
+skips them. The checks, and those still to build (innings, overtime), are
+in `docs/schema.md`, "Safeguards for new games".
 
 **Fetched data stays out of git.** AHSFHS and Wikipedia pages and API
 responses go in `cache/` (gitignored; CI fails if any is tracked), at
