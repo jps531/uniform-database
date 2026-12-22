@@ -233,7 +233,7 @@ teams:
   Lake: { mshs: true }
   Lamar:
   Lawrence County: { mshs: true }
-  Leake County: { mshs: true }
+  Leake County: { mshs: true, former_names: [{ name: South Leake, last: 2010 }] }
   Lehigh:
   Liberty:
   Lipscomb:
