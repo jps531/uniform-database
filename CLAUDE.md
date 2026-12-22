@@ -34,7 +34,7 @@ sports without structural change.
    (`schedule_complete` false) stores it by hand. A schema change after
    merge is a NEW migration (`npm run generate -- --name …`), never an
    edit to one already merged.
-2. **Import the MySQL dump**, under way. Raleigh and Taylorsville football
+2. **Import the MySQL dump**, done: every program it has. Raleigh and Taylorsville football
    are done (`scripts/database/hs_games.py`): AHSFHS schedules, checked
    against the dump, every difference settled in
    `configs/imports/hs_football.yaml`. Elements and their files load from
@@ -64,8 +64,9 @@ sports without structural change.
    for 2026, Wikipedia (`scripts/database/baseball_games.py`,
    `configs/imports/baseball.yaml`): full schedules from 2011, only the
    recorded postseason before; and its uniforms through
-   `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`. Then the
-   other programs. Their
+   `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
+   The dump has nothing for the other programs (softball, soccer,
+   volleyball, Southern Miss baseball, the rest of football). Its
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
