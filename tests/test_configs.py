@@ -1,6 +1,7 @@
 """Cross-config checks: every sport the configs name has the vocabulary its scripts load."""
 
 import re
+from datetime import date
 from pathlib import Path
 
 import common
@@ -201,6 +202,22 @@ def test_former_names_cover_seasons_once():
         for f in t["former_names"]:
             assert f["first"] is not None or f["last"] is not None, f"{name}: {f['name']} needs a first or last season"
             first, last = f["first"] or 0, f["last"] or 9999
+            assert first <= last, f"{name}: {f['name']} ends before it starts"
+            assert all(last < a or first > b for a, b in spans), f"{name}: former names overlap"
+            spans.append((first, last))
+
+
+def test_venue_names_cover_days_once():
+    """No venue's name is listed as another venue's alias, and its former names are bounded, in order and never overlap."""
+    venues = common.load_venues(REPO)
+    for name, v in venues.items():
+        assert v["aliases"] or v["former_names"], f"{name} has no other name to list"
+        assert not {name, *(f["name"] for f in v["former_names"])} & set(v["aliases"]), name
+        assert not set(v["aliases"]) & set(venues), f"{name}: an alias is another venue"
+        spans = []
+        for f in v["former_names"]:
+            assert f["first"] or f["last"], f"{name}: {f['name']} needs a first or last date"
+            first, last = f["first"] or date.min, f["last"] or date.max
             assert first <= last, f"{name}: {f['name']} ends before it starts"
             assert all(last < a or first > b for a, b in spans), f"{name}: former names overlap"
             spans.append((first, last))

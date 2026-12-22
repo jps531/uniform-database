@@ -9,9 +9,11 @@ and a Wikipedia page in its cache. The load test needs a Postgres server
 from datetime import date
 
 import baseball_games
+import common
 import helpers
 import hs_games
 import media_guide
+import pg
 import pytest
 import wikipedia
 import yaml
@@ -406,3 +408,21 @@ def test_a_program_without_legacy_problems(site, monkeypatch):
     assert "Southern Miss 2026: no head coach; give one in `coaches`." in found
     config(site, programs=[{**CONFIG["programs"][0], "seasons": [2013]}])
     assert "give the legacy `schema`, or `seasons`" in problems(site)[0]
+
+
+def test_a_renamed_venue_is_one_place(site, database, capsys):
+    """Rows under an old name join the current one, whichever name a source uses, and each game shows its day's name."""
+    names = "venues:\n  Grand Park: { former_names: [{ name: AutoZone Park, last: 2013-12-31 }] }\n"
+    registry = site["root"] / "configs" / "venues.yaml"
+    assert run(site, "load", "--apply") == 0
+    registry.write_text(names)
+    assert run(site, "load", "--apply") == 0
+    shown = "SELECT v.name, g.name FROM game_venues g JOIN venues v ON v.id = g.venue_id ORDER BY 1"
+    assert helpers.rows(database, shown) == [("Dudy Noble Field", "Dudy Noble Field"), ("Grand Park", "AutoZone Park")]
+    assert helpers.rows(database, "SELECT count(*) FROM venues WHERE name = 'AutoZone Park'") == [(0,)]
+    registry.write_text(names.replace("Grand", "Grander"))
+    with helpers.psycopg_connect(database) as conn, conn.cursor() as cur:
+        cur.execute("UPDATE venues SET name = 'AutoZone Park' WHERE name = 'Grand Park'")
+        pg.write_venue_names(cur, common.load_venues(site["root"]))
+        conn.commit()
+    assert helpers.rows(database, shown)[1] == ("Grander Park", "AutoZone Park")
