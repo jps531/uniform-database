@@ -1,0 +1,982 @@
+sport: baseball
+reviewed_by: jps531
+legacy: { slots: [hat, jersey, pants], table: uniform, id: uniformID, name: uName, image: uImage }
+
+programs:
+  - team: Mississippi State
+    schema: baseballtabledata
+    hat:
+      1: [1976 Maroon]  # 2020 gray "state" script maroon/gray/gray jordan
+      2: [1976 Maroon]  # 2020 maroon 85 over white double stripe maroon/maroon/white macleod
+      3: [1976 Maroon]  # 2020 maroon 85 over white pins maroon/maroon/whitepins price
+      4: [1976 Maroon]  # 2020 white 85 double stripe maroon/white/white westburg
+      5: [1976 Maroon]  # 2020 white state single stripe maroon/white/white bednar
+      6: [1976 Maroon]  # 2020 white "state" pinstripes maroon/whitepins/whitepins hatcher
+      7: [2019 Black]  # 2020 black 85 over black black/black/black foscue
+      8: [1976 Maroon]  # 2019 postseason white 85 single stripe maroon/white/white halter
+      9: [1976 Maroon]  # 2019 postseason maroon 85 over gray maroon/maroon/gray small
+      10: [1976 Maroon]  # 2019 postseason white 85 single stripe maroon/white/white jordan
+      11: [1976 Maroon]  # 2019 postseason white state single stripe maroon/white/white jordan
+      12: [1976 Maroon]  # 2019 postseason maroon 85 over white single stripe maroon/maroon/white allen
+      13: [2019 Black]  # 2019 postseason black 85 over black black/black/black mangum
+      14: [2019 Black]  # 2019 postseason black 85 over black black/black/black skelton
+      15: [2019 Black]  # 2019 cws black 85 over black black/black/black gilbert
+      16: [1976 Maroon]  # 2019 cws white 85 single stripe maroon/white/white mangum
+      17: [1976 Maroon]  # 2019 cws maroon 85 over gray maroon/maroon/gray ginn
+      18: [1976 Maroon]  # 2019 maroon 85 over white single stripe maroon/maroon/white small
+      19: [1976 Maroon]  # 2019 maroon 85 over gray maroon/maroon/gray gordon
+      20: [1976 Maroon]  # 2019 white 85 single stripe maroon/white/white foscue
+      21: [1976 Maroon]  # 2019 white state single stripe maroon/white/white mangum
+      22: [1976 Maroon]  # 2019 white "state" pinstripes maroon/whitepins/whitepins plumlee
+      23: [1976 Maroon]  # 2019 gray ms pinstripes maroon/graypins/graypins allen
+      24: [1976 Maroon]  # 2019 gray ms vests maroon/gray/gray ginn
+      25: [2019 Black]  # 2019 black 85 over black black/black/black macnamee
+      26: [1976 Maroon]  # 2019 alex wilcox teal single stripe maroon/teal/white skelton
+      27: [1976 Maroon]  # 2018 postseason maroon 85 over white single stripe maroon/maroon/white skelton
+      28: [2018 Black]  # 2018 postseason black 85 over black black/black/black mangum
+      29: [1976 Maroon]  # 2018 postseason gray ms pinstripes maroon/graypins/graypins france
+      30: [1976 Maroon]  # 2018 postseason maroon 85 over white single stripe maroon/maroon/white macnamee
+      31: [1976 Maroon]  # 2018 postseason gray ms pinstripes maroon/graypins/graypins alexander
+      32: [1976 Maroon]  # 2018 cws white "state" pinstripes maroon/whitepins/whitepins alexander
+      33: [1976 Maroon]  # 2018 cws gray ms pinstripes maroon/graypins/graypins westburg
+      34: [1976 Maroon]  # 2018 cws maroon 85 over white single stripe maroon/maroon/white Stovall
+      35: [2018 Black]  # 2018 cws black 85 over black black/black/black gordon
+      36: [1976 Maroon]  # 2018 maroon 85 over white single stripe maroon/maroon/white allen
+      37: [1976 Maroon]  # 2018 maroon 85 over white pins maroon/maroon/whitepins pilkington
+      38: [1976 Maroon]  # 2018 maroon ms over white pins maroon/maroon/whitepins stovall
+      39: [1976 Maroon]  # 2018 white 85 single stripe maroon/white/white mangum
+      40: [1976 Maroon]  # 2018 white "state" pinstripes maroon/whitepins/whitepins macnamee
+      41: [1976 Maroon]  # 2018 gray ms pinstripes maroon/graypins/graypins small
+      42: [1976 Maroon]  # 2018 black 85 over white single stripe maroon/black/white self
+      43: [2018 Black]  # 2018 black 85 over black black/black/black france
+      44: [1976 Maroon]  # 2017 postseason maroon ms over white single stripe maroon/maroon/white rooker
+      45: [1976 Maroon]  # 2017 postseason maroon ms over white single stripe maroon/maroon/white pilkington
+      46: [1976 Maroon]  # 2017 postseason maroon ms over white single stripe maroon/maroon/white gordon
+      47: [1976 Maroon]  # 2017 postseason inverted white 85 single stripe maroon/white/white stovall
+      48: [1976 Maroon]  # 2017 postseason inverted white 85 single stripe maroon/white/white billingsley
+      49: [1976 Maroon]  # 2017 postseason inverted white 85 single stripe maroon/white/white rooker
+      50: [1976 Maroon]  # 2017 postseason maroon ms over white single stripe maroon/maroon/white mangum
+      51: [1976 Maroon]  # 2017 postseason inverted white 85 single stripe maroon/white/white bragg
+      52: [1976 Maroon]  # 2017 maroon ms over white single stripe maroon/maroon/white brown
+      53: [1976 Maroon]  # 2017 maroon ms over white pins maroon/maroon/whitepins gridley
+      54: [1976 Maroon]  # 2017 maroon ms over gray pins maroon/maroon/graypins pilkington
+      55: [1976 Maroon]  # 2017 inverted white 85 single stripe maroon/white/white mangum
+      56: [1976 Maroon]  # 2017 white "state" pinstripes maroon/whitepins/whitepins rooker
+      57: [1976 Maroon]  # 2017 gray ms pinstripes maroon/graypins/graypins self
+      58: [1976 Maroon]  # 2016 postseason white ms single stripe maroon/white/white collins
+      59: [1976 Maroon]  # 2016 postseason maroon ms over white single stripe maroon/maroon/white gridley
+      60: [1976 Maroon]  # 2016 postseason maroon ms over white single stripe maroon/maroon/white lowe
+      61: [1976 Maroon]  # 2016 postseason maroon ms over white no stripe maroon/maroon/white rooker
+      62: [1976 Maroon]  # 2016 postseason gray ms pinstripes maroon/graypins/graypins collins
+      63: [1976 Maroon]  # 2016 postseason inverted white 85 single stripe maroon/white/white houston
+      64: [1976 Maroon]  # 2016 postseason gray ms pinstripes maroon/graypins/graypins sexton
+      65: [1976 Maroon]  # 2016 maroon ms over white single stripe maroon/maroon/white hudson
+      66: [1976 Maroon]  # 2016 white ms single stripe maroon/white/white sexton
+      68: [1976 Maroon]  # 2016 black 85 over white single stripe with maroon hat maroon/black/white collins
+      69: [1976 Maroon]  # 2016 digital camo ms over white single stripe maroon/camo/white rooker
+      70: [1976 Maroon]  # 2016 maroon ms over white no stripe maroon/maroon/white hudson
+      71: [1976 Maroon]  # 2016 white ms no stripe maroon/white/white sexton
+      72: [2016 Maroon White Panel]  # 2016 white ms with white panel hat no stripe maroonwhitepanel/white/white humphreys
+      73: [1976 Maroon]  # 2016 inverted white 85 no stripe maroon/white/white robson
+      74: [1976 Maroon]  # 2016 gray ms pinstripes maroon/graypins/graypins mangum
+      75: [1976 Maroon]  # 2016 black 85 over white no stripe with maroon hat maroon/black/white collins
+      76: [2016 Black]  # 2016 black 85 over white no stripe with black hat black/black/white kruger
+      77: [2016 Camo]  # 2016 mossy oak camo 85 over white no stripe camo/camo/white lowe
+      78: [1976 Maroon]  # 2016 digital camo ms over white no stripe maroon/camo/white rooker
+      79: [1976 Maroon]  # 2015 maroon ms over white single stripe maroon/maroon/white robson
+      80: [1976 Maroon]  # 2015 maroon ms over white no stripe maroon/maroon/white robson
+      81: [1976 Maroon]  # 2015 maroon ms over white pins maroon/maroon/whitepins robson
+      82: [1976 Maroon]  # 2015 maroon ms over gray maroon/maroon/gray robson
+      83: [1976 Maroon]  # 2015 maroon 85 over white single stripe maroon/maroon/white rea
+      84: [1976 Maroon]  # 2015 maroon 85 over white pins maroon/maroon/whitepins rea
+      85: [1976 Maroon]  # 2015 maroon 85 over gray maroon/maroon/gray rea
+      86: [1976 Maroon]  # 2015 cream ms with maroon hat maroon/cream/cream gridley
+      87: [2014 Cream]  # 2015 cream ms with cream hat cream/cream/cream gridley
+      88: [1976 Maroon]  # 2015 white ms single stripe maroon/white/white heck
+      89: [1976 Maroon]  # 2015 gray "mississippi state" script maroon/gray/gray brown
+      90: [1976 Maroon]  # 2015 white ms pinstripes maroon/whitepins/whitepins britton
+      91: [2015 Black White Panel]  # 2015 black 85 over white no stripe blackwhitepanel/black/white holland
+      92: [2015 Black White Panel]  # 2015 black 85 over black blackwhitepanel/black/black holland
+      93: [2015 Maroon Fauxback]  # 2015 wool fauxbacks maroon/wool/wool mitchell
+      94: [2015 Green White Panel]  # 2015 white st pats day no stripe greenwhitepanel/white/white laster
+      95: [1976 Maroon]  # 2015 digital camo ms over white single stripe maroon/camo/white humphreys
+      96: [1976 Maroon]  # 2014 postseason maroon 85 over gray maroon/maroon/gray heck
+      97: [1976 Maroon]  # 2014 postseason cream ms with maroon hat maroon/cream/cream bradford
+      98: [1976 Maroon]  # 2014 postseason maroon ms over white pins maroon/maroon/whitepins vickerson
+      99: [1976 Maroon]  # 2014 postseason maroon ms over gray maroon/maroon/gray holder
+      100: [1976 Maroon]  # 2014 postseason maroon ms over white pins maroon/maroon/whitepins pirtle
+      101: [1976 Maroon]  # 2014 postseason maroon 85 over white double stripe maroon/maroon/white lindgren
+      102: [1976 Maroon]  # 2014 maroon ms over white single stripe maroon/maroon/white mitchell
+      104: [1976 Maroon]  # 2014 maroon ms over gray maroon/maroon/gray mitchell
+      105: [1976 Maroon]  # 2014 maroon 85 over white double stripe maroon/maroon/white holder
+      106: [1976 Maroon]  # 2014 maroon 85 over white single stripe maroon/maroon/white holder
+      107: [1976 Maroon]  # 2014 maroon 85 over white pins maroon/maroon/whitepins holder
+      108: [1976 Maroon]  # 2014 maroon 85 over gray maroon/maroon/gray holder
+      109: [1976 Maroon]  # 2014 white 85 double stripe maroon/white/white pirtle
+      110: [2014 Camo]  # 2014 white 85 with camo hat double stripe camo/white/white pirtle
+      111: [1976 Maroon]  # 2014 white ms vests single stripe maroon/white/white lindgren
+      112: [1976 Maroon]  # 2014 white ms vests double stripe maroon/white/white lindgren
+      113: [1976 Maroon]  # 2014 white ms pinstripes maroon/whitepins/whitepins lindgren
+      114: [1976 Maroon]  # 2014 cream ms with maroon hat maroon/cream/cream collins
+      115: [2014 Cream]  # 2014 cream ms with cream hat cream/cream/cream heck
+      116: [1976 Maroon]  # 2014 black ms over white single stripe maroon/black/white detz
+      117: [1976 Maroon]  # 2014 black ms over white double stripe maroon/black/white detz
+      118: [1976 Maroon]  # 2014 black ms over white pins maroon/black/whitepins bracewell
+      119: [1976 Maroon]  # 2014 black ms over gray maroon/black/gray bradford
+      120: [1976 Maroon]  # 2014 white hail state maroon/white/white britton
+      121: [1976 Maroon]  # 2014 gray hail state maroon/darkgray/darkgray brown
+      122: [1976 Maroon]  # 2014 adidas rainbow over white single stripe maroon/white/white rea
+      123: [1976 Maroon]  # 2014 adidas rainbow over white double stripe maroon/white/white rea
+      124: [1976 Maroon]  # 2014 adidas rainbow over white pins maroon/white/whitepins vickerson
+      125: [2014 Maroon Mothers Day]  # 2014 white pink mothers day double stripe maroon/white/white armstrong
+      126: [1976 Maroon]  # 2013 postseason white 85 double stripe maroon/white/white slauter
+      127: [1976 Maroon]  # 2013 postseason maroon 85 over gray maroon/maroon/gray rea
+      128: [1976 Maroon]  # 2013 postseason maroon 85 over gray maroon/maroon/gray frazier
+      129: [1976 Maroon]  # 2013 postseason maroon ms over white pins maroon/maroon/whitepins renfroe
+      130: [1976 Maroon]  # 2013 postseason maroon ms over white single stripe maroon/maroon/white graveman
+      131: [1976 Maroon]  # 2013 postseason maroon 85 over gray maroon/maroon/gray mitchell
+      132: [1976 Maroon]  # 2013 postseason maroon 85 over white double stripe maroon/maroon/white frost
+      133: [1976 Maroon]  # 2013 postseason maroon ms over white single stripe maroon/maroon/white girodo
+      134: [1976 Maroon]  # 2013 cws maroon ms over white single stripe maroon/maroon/white holder
+      135: [1976 Maroon]  # 2013 cws maroon 85 over white pins maroon/maroon/whitepins girodo
+      136: [1976 Maroon]  # 2013 cws white ms pinstripes maroon/whitepins/whitepins renfroe
+      137: [1976 Maroon]  # 2013 cws white ms pinstripes maroon/whitepins/whitepins pirtle
+      138: [1976 Maroon]  # 2013 cws maroon 85 over gray maroon/maroon/gray frazier
+      139: [1976 Maroon]  # 2013 maroon ms over white single stripe maroon/maroon/white mitchell
+      140: [1976 Maroon]  # 2013 maroon ms over white pins maroon/maroon/whitepins fitts
+      141: [1976 Maroon]  # 2013 maroon ms over gray maroon/maroon/gray graveman
+      142: [1976 Maroon]  # 2013 maroon 85 over white double stripe maroon/maroon/white frazier
+      143: [1976 Maroon]  # 2013 maroon 85 over white pins maroon/maroon/whitepins pirtle
+      144: [1976 Maroon]  # 2013 maroon 85 over gray maroon/maroon/gray girodo
+      145: [1976 Maroon]  # 2013 white ms vests single stripe maroon/white/white porter
+      146: [1976 Maroon]  # 2013 white 85 double stripe maroon/white/white pollorena
+      147: [1976 Maroon]  # 2013 white ms pinstripes maroon/whitepins/whitepins renfroe
+      148: [2013 Maroon Boston Strong]  # 2013 white ms pinstripes with boston strong hat maroon/whitepins/whitepins holder
+      149: [1976 Maroon]  # 2013 black ms over white pins with maroon hat maroon/black/whitepins bradford
+      150: [1976 Maroon]  # 2013 black ms over gray with maroon hat maroon/black/gray ammirati
+      151: [2012 Green]  # 2013 black ms over white pins with green hat green/black/whitepins henderson
+      152: [2012 Black]  # 2013 black ms over white single stripe with black hat black/black/white detz
+      153: [2012 Black]  # 2013 black ms over gray with black hat black/black/gray rea
+      154: [1976 Maroon]  # 2012 postseason maroon ms over gray maroon/maroon/gray stratton
+      155: [1976 Maroon]  # 2012 postseason maroon ms over gray maroon/maroon/gray frazier
+      156: [1976 Maroon]  # 2012 postseason white 85 double stripe maroon/white/white renfroe
+      157: [1976 Maroon]  # 2012 postseason maroon 85 over white single stripe maroon/maroon/white routt
+      158: [1976 Maroon]  # 2012 postseason maroon 85 over white single stripe maroon/maroon/white mitchell
+      159: [1976 Maroon]  # 2012 maroon ms over white single stripe maroon/maroon/white renfroe
+      160: [1976 Maroon]  # 2012 maroon ms over gray maroon/maroon/gray rea
+      161: [1976 Maroon]  # 2012 maroon 85 over white single stripe maroon/maroon/white stratton
+      162: [2012 Green]  # 2012 maroon 85 over white double stripe with green hat green/maroon/white porter
+      163: [1976 Maroon]  # 2012 white 85 double stripe maroon/white/white frazier
+      164: [1976 Maroon]  # 2012 white ms vests single stripe maroon/white/white holder
+      165: [1976 Maroon]  # 2012 black ms over white single stripe maroon/black/white routt
+      166: [1976 Maroon]  # 2012 black ms over gray maroon/black/gray henderson
+      167: [2012 Black]  # 2012 black ms over white single stripe with black hat black/black/white bradford
+      168: [2012 Black]  # 2012 black ms over gray with black hat black/black/gray pollorena
+      169: [1976 Maroon]  # 2011 postseason maroon ms over gray maroon/maroon/gray pollorena
+      170: [1976 Maroon]  # 2011 postseason maroon ms over gray maroon/maroon/gray vickerson
+      171: [1976 Maroon]  # 2011 postseason maroon ms over white single stripe maroon/maroon/white routt
+      172: [1976 Maroon]  # 2011 maroon ms over white single stripe maroon/maroon/white mitchell
+      173: [1976 Maroon]  # 2011 maroon ms over gray maroon/maroon/gray routt
+      174: [1976 Maroon]  # 2011 maroon 85 over white single stripe maroon/maroon/white vickerson
+      175: [1976 Maroon]  # 2011 maroon 85 over gray maroon/maroon/gray bradford
+      176: [2011 White America]  # 2011 maroon ms over white single stripe with white american flag hat white/maroon/white shepard
+      177: [1976 Maroon]  # 2011 white ms vests single stripe maroon/white/white pollorena
+      178: [1976 Maroon]  # 2011 black ms over white single stripe maroon/black/white parks
+      179: [1976 Maroon]  # 2011 black ms over gray maroon/black/gray brownlee
+      180: [1976 Maroon]  # 2007 postseason white state no stripe maroon/white/white easley
+      181: [1976 Maroon]  # 2007 postseason maroon "state" over gray maroon/maroon/gray mccaskill
+      182: [1976 Maroon]  # 2007 postseason white state no stripe maroon/white/white mccaskill
+      183: [1976 Maroon]  # 2007 postseason maroon "state" over gray maroon/maroon/gray pigott
+      184: [1976 Maroon]  # 2007 postseason white state no stripe maroon/white/white moreland
+      185: [1976 Maroon]  # 2007 postseason white state no stripe maroon/white/white powers
+      186: [1976 Maroon]  # 2007 postseason maroon "state" over gray maroon/maroon/gray moreland
+      187: [1976 Maroon]  # 2007 cws maroon "state" over gray maroon/maroon/gray easley
+      188: [1976 Maroon]  # 2007 cws white state no stripe maroon/white/white rea
+      189: [1976 Maroon]  # 2006 postseason maroon "state" over gray maroon/maroon/gray rea
+      190: [1976 Maroon]  # 2006 postseason white state double stripe maroon/white/white berkery
+      191: [1976 Maroon]  # 2005 postseason maroon state over white single stripe maroon/maroon/white corley
+      192: [1976 Maroon]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white gant
+      193: [1976 Maroon]  # 2005 postseason maroon state over white single stripe maroon/maroon/white butts
+      194: [1976 Maroon]  # 2005 postseason maroon bulldogs over white double stripe maroon/maroon/white hunter
+      195: [1976 Maroon]  # 2005 postseason maroon state over gray maroon/maroon/gray berkery
+      196: [1976 Maroon]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white rea
+      197: [1976 Maroon]  # 2005 postseason white state double stripe maroon/white/white crosby
+      198: [1976 Maroon]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white butts
+      199: [1976 Maroon]  # 2004 postseason gray ms pinstripe vests maroon/graypins/graypins hunter
+      200: [1976 Maroon]  # 2003 postseason white ms single stripe maroon/white/white maholm
+      201: [1976 Maroon]  # 2003 postseason maroon state over gray maroon/maroon/gray corley
+      202: [1976 Maroon]  # 2003 postseason maroon "bulldogs" over gray maroon/maroon/gray maniscalco
+      203: [1976 Maroon]  # 2003 postseason white ms single stripe maroon/white/white tatum
+      204: [1976 Maroon]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins jones
+      205: [1976 Maroon]  # 2001 postseason maroon state over gray pins maroon/maroon/graypins brinson
+      206: [1976 Maroon]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins brinson
+      207: [1976 Maroon]  # 2001 postseason maroon state over gray pins maroon/maroon/graypins papelbon
+      208: [1976 Maroon]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins maholm
+      209: [1976 Maroon]  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins donovan
+      210: [1976 Maroon]  # 2000 postseason maroon "bulldogs" over gray pins maroon/maroon/graypins freed
+      211: [1976 Maroon]  # 2000 postseason maroon state over white pins maroon/maroon/whitepins willingham
+      212: [1976 Maroon]  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins martin
+      213: [1976 Maroon]  # 2000 postseason gray ms pinstripe vests maroon/graypins/graypins rock
+      214: [1976 Maroon]  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins chapman
+      215: [1976 Maroon]  # 1998 cws maroon "bulldogs" over gray maroon/maroon/gray bryan
+      216: [1976 Maroon]  # 1998 cws maroon "bulldogs" over gray maroon/maroon/gray lee
+      217: [1976 Maroon]  # 1998 cws white ms pinstripes maroon/whitepins/whitepins freeman
+      218: [1976 Maroon]  # 1997 cws gray "mississippi state" script maroon/gray/gray scioneaux
+      219: [1976 Maroon]  # 1997 cws maroon state over white single stripe maroon/maroon/white wiese
+      220: [1976 Maroon]  # 1997 cws maroon state over gray maroon/maroon/gray lee
+      221: [1976 Maroon]  # 1990 cws gray "mississippi state" script maroon/gray/gray reed
+      222: [1976 Maroon]  # 1990 cws gray "mississippi state" script maroon/gray/gray cohen
+      223: [1976 Maroon]  # 1990 white ms single stripe maroon/white/white mitchell
+      224: [1976 Maroon]  # 1985 cws white 85 no stripe maroon/white/white palmerio
+      225: [1976 Maroon]  # 1985 cws maroon 85 over gray maroon/maroon/gray clark
+      226: [1976 Maroon]  # 1985 cws white 85 no stripe maroon/white/white van cleve
+      227: [1976 Maroon]  # 1985 cws white 85 no stripe maroon/white/white thigpen
+      228: [1976 Maroon]  # 1981 cws maroon 85 over white no stripe maroon/maroon/white gillaspie
+      229: [1976 Maroon]  # 1981 cws maroon 85 over gray maroon/maroon/gray loe
+      230: [1976 Maroon]  # 1981 cws maroon 85 over white no stripe maroon/maroon/white castoria
+      231: [1976 Maroon]  # 1979 cws maroon 85 over white no stripe maroon/maroon/white kurtz
+      232: [1976 Maroon]  # 1979 cws maroon 85 over gray maroon/maroon/gray conner
+      233: [1976 Maroon]  # 1979 cws maroon 85 over white no stripe maroon/maroon/white dixon
+      234: { elements: [1968 Maroon], file: 1968 Maroon Classic }  # 1971 cws white "state" pinstripes maroon/whitepins/whitepins still
+      235: { elements: [1968 Maroon], file: 1968 Maroon Classic }  # 1971 cws white "state" pinstripes maroon/whitepins/whitepins croswell
+      236: [1976 Maroon]  # 2021 white 85 double stripe maroon/white/white jordan
+      237: [1976 Maroon]  # 2021 maroon 85 over white double stripe maroon/maroon/white sims
+      238: [1976 Maroon]  # 2021 maroon 85 over gray maroon/maroon/gray macleod
+      239: [2019 Black]  # 2021 black 85 over black black/black/black james
+      240: [1976 Maroon]  # 2021 white ms pinstripes maroon/whitepins/whitepins allen
+      241: [1976 Maroon]  # 2021 cream "state" script maroon/cream/cream dubrule
+      242: [1976 Maroon]  # 2021 gray "state" script maroon/gray/gray bednar
+      243: [1976 Maroon]  # 2021 gray ms pinstripes maroon/graypins/graypins tanner
+      244: [1976 Maroon]  # 2021 postseason white 85 double stripe maroon/white/white c smith
+      245: [1976 Maroon]  # 2021 postseason maroon 85 over white double stripe maroon/maroon/white hancock
+      246: [1976 Maroon]  # 2021 postseason white 85 double stripe maroon/white/white james
+      247: [1976 Maroon]  # 2021 postseason gray "state" script maroon/gray/gray harding
+      248: [2019 Black]  # 2021 postseason black 85 over black black/black/black macleod
+      249: [1976 Maroon]  # 2021 postseason maroon 85 over white double stripe maroon/maroon/white tanner
+      250: [1976 Maroon]  # 2021 cws gray "state" script maroon/gray/gray bednar
+      251: [1976 Maroon]  # 2021 cws white 85 double stripe maroon/white/white leggett
+      252: [1976 Maroon]  # 2021 cws white 85 double stripe maroon/white/white johnson
+      253: [1976 Maroon]  # 2021 cws maroon 85 over white double stripe maroon/maroon/white allen
+      254: [1976 Maroon]  # 2021 cws maroon 85 over white double stripe maroon/maroon/white cumbest
+      255: [1976 Maroon]  # 2021 cws gray "state" script maroon/gray/gray james
+      256: [1976 Maroon]  # 2021 cws maroon 85 over white double stripe maroon/maroon/white bednar
+      257: [1976 Maroon]  # 2022 maroon 85 over white double stripe maroon/maroon/white yeager
+      258: [1976 Maroon]  # 2022 white 85 double stripe maroon/white/white hines
+      259: [1976 Maroon]  # 2022 white ms pinstripes maroon/whitepins/whitepins hancock
+      260: [1976 Maroon]  # 2022 cream "state" script maroon/cream/cream cumbest
+      261: [1976 Maroon]  # 2022 gray "state" script maroon/gray/gray johnson
+      262: [1976 Maroon]  # 2022 gray ms pinstripes maroon/graypins/graypins james
+      263: [1976 Maroon]  # 2022 maroon state over white no stripe maroon/maroon/white tanner
+      264: [1976 Maroon]  # 2022 maroon 85 over white pinstipres maroon/maroon/whitepins c smith
+      265: [1976 Maroon]  # 2023 maroon 85 over white double stripe maroon/maroon/white ledbetter
+      266: [1976 Maroon]  # 2023 white 85 double stripe maroon/white/white larry
+      267: [1976 Maroon]  # 2023 white ms pinstripes maroon/whitepins/whitepins hines
+      268: [1976 Maroon]  # 2023 cream "state" script maroon/cream/cream hancock
+      269: [1976 Maroon]  # 2023 gray "state" script maroon/gray/gray nixon
+      270: [1976 Maroon]  # 2023 gray ms pinstripes maroon/graypins/graypins smith
+      271: [2008 White]  # 2023 white "state" script with white hat no stripe white/white/white hunt
+      272: [2008 White]  # 2023 black "state" script over white with white hat no stripe white/black/white cijntje
+      273: [1976 Maroon]  # 2023 white "state" script with maroon hat no stripe maroon/white/white jordan
+      274: [1976 Maroon]  # 2023 black "state" script over white with maroon hat no stripe maroon/black/white dohm
+      275: [1976 Maroon]  # 2023 maroon 85 over gray maroon/maroon/gray clark
+      277: [1976 Maroon]  # 2024 white ms pinstripes maroon/whitepins/whitepins chance
+      278: [2008 White]  # 2024 black "state" script over white with white hat no stripe white/black/white hujsak
+      279: [2024 Camo]  # 2024 maroon 85 over white with camo hat double stripe camo/maroon/white stephen
+      280: [1976 Maroon]  # 2024 white 85 double stripe maroon/white/white jordan
+      281: [2024 Camo]  # 2024 maroon "state" script over white with camo hat no stripe camo/maroon/white dohm
+      282: [2024 Camo]  # 2024 white ms pinstripes with camo hat camo/whitepins/whitepins hardin
+      283: [1976 Maroon]  # 2024 gray "state" script maroon/gray/gray cijntje
+      284: [1976 Maroon]  # 2024 maroon "state" script over white with maroon hat no stripe maroon/maroon/white powell
+      285: [1976 Maroon]  # 2024 gray ms pinstripes maroon/graypins/graypins mershon
+      286: [1976 Maroon]  # 2024 maroon "state" script over gray with maroon hat no stripe maroon/maroon/gray davis
+      287: [1976 Maroon]  # 2024 black "state" script over white with maroon hat no stripe maroon/black/white hines
+      288: [1976 Maroon]  # 2024 postseason white 85 double stripe maroon/white/white auger
+      289: [1976 Maroon]  # 2024 postseason maroon 85 over gray maroon/maroon/gray hujsak
+      290: [1976 Maroon]  # 2024 postseason white 85 double stripe maroon/white/white cjintje
+      291: [2024 Camo]  # 2024 postseason maroon 85 over white with camo hat double stripe camo/maroon/white jordan
+      292: [1976 Maroon]  # 2024 postseason ncaa maroon 85 over white double stripe maroon/maroon/white jordan
+      293: [1976 Maroon]  # 2024 postseason ncaa maroon 85 over gray maroon/maroon/gray hines
+      294: [1976 Maroon]  # 2024 postseason ncaa black "state" script over white maroon hat no stripe maroon/black/white jordan
+      295: [1976 Maroon]  # 2024 postseason ncaa black "state" script over white maroon hat no stripe maroon/black/white kohn
+      296: [1976 Maroon]  # 2025 maroon 85 over white double stripe maroon/maroon/white hines
+      297: [1976 Maroon]  # 2025 white 85 double stripe maroon/white/white sullivan
+      298: [2008 White]  # 2025 black "state" script over white with white hat double stripe white/black/white powell
+      299: [1976 Maroon]  # 2025 gray "state" script maroon/gray/gray davis
+      300: [1976 Maroon]  # 2025 white ms pinstripes maroon/whitepins/whitepins reese
+      301: [1976 Maroon]  # 2025 black "state" script over white with maroon hat double stripe maroon/black/white siary
+      302: [1976 Maroon]  # 2025 maroon "state" script over white with maroon hat double stripe maroon/maroon/white reeves
+      303: [1976 Maroon]  # 2025 gray ms pinstripes maroon/graypins/graypins chance
+      304: [1976 Maroon]  # 2025 maroon "state" script over gray with maroon hat maroon/maroon/gray sanders
+      305: [2024 Camo]  # 2025 maroon 85 over white with camo hat double stripe camo/maroon/white kohn
+      306: [1976 Maroon]  # 2025 maroon 85 over gray maroon/maroon/gray frei
+      307: [1976 Maroon]  # 2025 postseason white ms pinstripes maroon/whitepins/whitepins sullivan
+      308: [1976 Maroon]  # 2025 postseason ncaa maroon 85 over gray maroon/maroon/gray chance
+      309: [1976 Maroon]  # postseason ncaa black "state" script over white maroon hat double stripe maroon/black/white hines
+      310: [1976 Maroon]  # 2025 postseason ncaa white ms pinstripes maroon/whitepins/whitepins simmons
+      311: [1976 Maroon]  # 2025 postseason ncaa maroon 85 over white double stripe maroon/maroon/white powell
+      312: [1976 Maroon]  # 2026 maroon 85 over white double stripe maroon/maroon/white reese
+      313: [1976 Maroon]  # 2026 white 85 over white double stripe maroon/white/white chance
+      314: [1976 Maroon]  # 2026 white ms pinstripes maroon/whitepins/whitepins parker
+      315: [1976 Maroon]  # 2026 gray ms pinstripes maroon/graypins/graypins valincius
+      316: [1976 Maroon]  # 2026 black "state" script over white with maroon hat double stripe maroon/black/white frei
+      317: [1976 Maroon]  # 2026 black "state" script over white pins with maroon hat maroon/black/whitepins sullivan
+      318: [2026 Gray]  # 2026 dark gray "state" script with dark gray hat darkgray/darkgray/darkgray valincius
+      319: [1976 Maroon]  # 2026 dark gray "state" script with maroon hat maroon/darkgray/darkgray stallman
+      320: [2024 Camo]  # 2026 maroon 85 over white with camo hat double stripe camo/maroon/white milewski
+      321: [1976 Maroon]  # 2026 postseason white 85 over white double stripe maroon/white/white valincius
+      322: [1976 Maroon]  # 2026 postseason maroon 85 over white double stripe maroon/maroon/white woodson
+      323: [1976 Maroon]  # 2026 postseason ncaa maroon 85 over white double stripe maroon/maroon/white stone
+      324: [1976 Maroon]  # 2026 postseason ncaa white ms pinstripes maroon/whitepins/whitepins valincius
+      325: [1976 Maroon]  # 2026 postseason ncaa gray ms pinstripes maroon/graypins/graypins parker
+      326: [1976 Maroon]  # 2026 postseason ncaa gray ms pinstripes maroon/graypins/graypins milewski
+      327: [1976 Maroon]  # 2026 postseason ncaa white ms pinstripes maroon/whitepins/whitepins parker
+    jersey:
+      1: { elements: [2020 Gray], number: "4", player: Rowdey Jordan, file: [2020 Gray 4, 2020 Gray 4 Jordan] }  # 2020 gray "state" script maroon/gray/gray jordan
+      2: { elements: [2019 Maroon 85s], number: "28", player: Christian MacLeod, file: [2019 Maroon 85s, 2019 Maroon 85s 28] }  # 2020 maroon 85 over white double stripe maroon/maroon/white macleod
+      3: { elements: [2019 Maroon 85s], number: "55", player: Spencer Price, file: [2019 Maroon 85s Grad, 2019 Maroon 85s 55 Grad] }  # 2020 maroon 85 over white pins maroon/maroon/whitepins price
+      4: { elements: [2019 White 85s], number: "11", player: Jordan Westburg, file: [2019 White 85s, 2019 White 85s 11] }  # 2020 white 85 double stripe maroon/white/white westburg
+      5: { elements: [2019 White STATE], number: "24", player: Will Bednar }  # 2020 white state single stripe maroon/white/white bednar
+      6: { elements: [2019 White Pinstripes], number: "10", player: Josh Hatcher }  # 2020 white "state" pinstripes maroon/whitepins/whitepins hatcher
+      7: { elements: [2019 Black 85s], number: "17", player: Justin Foscue, file: [2019 Black 85s, 2019 Black 85s 17] }  # 2020 black 85 over black black/black/black foscue
+      8: { elements: [2019 White 85s], number: "2", player: Gunner Halter, file: [2019 White 85s, 2019 White 85s 2] }  # 2019 postseason white 85 single stripe maroon/white/white halter
+      9: { elements: [2019 Maroon 85s], number: "44", player: Ethan Small, file: [2019 Maroon 85s, 2019 Maroon 85s 44] }  # 2019 postseason maroon 85 over gray maroon/maroon/gray small
+      10: { elements: [2019 White 85s], number: "4", player: Rowdey Jordan, file: [2019 White 85s, 2019 White 85s 4] }  # 2019 postseason white 85 single stripe maroon/white/white jordan
+      11: { elements: [2019 White STATE], number: "4", player: Rowdey Jordan }  # 2019 postseason white state single stripe maroon/white/white jordan
+      12: { elements: [2019 Maroon 85s], number: "5", player: Tanner Allen, file: [2019 Maroon 85s, 2019 Maroon 85s 5] }  # 2019 postseason maroon 85 over white single stripe maroon/maroon/white allen
+      13: { elements: [2019 Black 85s], number: "15", player: Jake Mangum, file: [2019 Black 85s, 2019 Black 85s 15] }  # 2019 postseason black 85 over black black/black/black mangum
+      14: { elements: [2019 Black 85s], number: "8", player: Dustin Skelton, file: [2019 Black 85s, 2019 Black 85s 8] }  # 2019 postseason black 85 over black black/black/black skelton
+      15: { elements: [2019 Black 85s], number: "34", player: Marshall Gilbert, file: [2019 Black 85s CWS, 2019 Black 85s 34], patches: [CWS] }  # 2019 cws black 85 over black black/black/black gilbert
+      16: { elements: [2019 White 85s], number: "15", player: Jake Mangum, file: [2019 White 85s CWS, 2019 White 85s 15], patches: [CWS] }  # 2019 cws white 85 single stripe maroon/white/white mangum
+      17: { elements: [2019 Maroon 85s], number: "3", player: JT Ginn, file: [2019 Maroon 85s CWS CWS19, 2019 Maroon 85s 3], patches: [CWS, CWS19] }  # 2019 cws maroon 85 over gray maroon/maroon/gray ginn
+      18: { elements: [2019 Maroon 85s], number: "44", player: Ethan Small, file: [2019 Maroon 85s, 2019 Maroon 85s 44] }  # 2019 maroon 85 over white single stripe maroon/maroon/white small
+      19: { elements: [2019 Maroon 85s], number: "24", player: Cole Gordon, file: [2019 Maroon 85s Grad, 2019 Maroon 85s 24 Grad] }  # 2019 maroon 85 over gray maroon/maroon/gray gordon
+      20: { elements: [2019 White 85s], number: "17", player: Justin Foscue, file: [2019 White 85s, 2019 White 85s 17] }  # 2019 white 85 single stripe maroon/white/white foscue
+      21: { elements: [2019 White STATE], number: "15", player: Jake Mangum }  # 2019 white state single stripe maroon/white/white mangum
+      22: { elements: [2019 White Pinstripes], number: "13", player: Peyton Plumlee }  # 2019 white "state" pinstripes maroon/whitepins/whitepins plumlee
+      23: { elements: [2016 Gray Pinstripes], number: "5", player: Tanner Allen }  # 2019 gray ms pinstripes maroon/graypins/graypins allen
+      24: { elements: [2019 Gray M over S], number: "3", player: JT Ginn }  # 2019 gray ms vests maroon/gray/gray ginn
+      25: { elements: [2019 Black 85s], number: "40", player: Elijah MacNamee, file: [2019 Black 85s, 2019 Black 85s 40] }  # 2019 black 85 over black black/black/black macnamee
+      26: { elements: [2019 Teal], number: "8", player: Dustin Skelton }  # 2019 alex wilcox teal single stripe maroon/teal/white skelton
+      27: { elements: [2018 Maroon 85s], number: "8", player: Dustin Skelton, file: [2018 Maroon 85s, 2018 Maroon 85s 8] }  # 2018 postseason maroon 85 over white single stripe maroon/maroon/white skelton
+      28: { elements: [2018 Black 85s], number: "15", player: Jake Mangum, file: [2018 Black 85s, 2018 Black 85s 15] }  # 2018 postseason black 85 over black black/black/black mangum
+      29: { elements: [2016 Gray Pinstripes], number: "28", player: J.P. France, file: 2016 Gray Pinstripes 28 Grad }  # 2018 postseason gray ms pinstripes maroon/graypins/graypins france
+      30: { elements: [2018 Maroon 85s], number: "40", player: Elijah MacNamee, file: [2018 Maroon 85s, 2018 Maroon 85s 40] }  # 2018 postseason maroon 85 over white single stripe maroon/maroon/white macnamee
+      31: { elements: [2016 Gray Pinstripes], number: "7", player: Luke Alexander }  # 2018 postseason gray ms pinstripes maroon/graypins/graypins alexander
+      32: { elements: [2017 White Pinstripes], number: "7", player: Luke Alexander, file: [2017 White Pinstripes CWS, 2017 White Pinstripes 7], patches: [CWS] }  # 2018 cws white "state" pinstripes maroon/whitepins/whitepins alexander
+      33: { elements: [2016 Gray Pinstripes], number: "11", player: Jordan Westburg, file: 2016 Gray Pinstripes 11 CWS, patches: [CWS] }  # 2018 cws gray ms pinstripes maroon/graypins/graypins westburg
+      34: { elements: [2018 Maroon 85s], number: "13", player: Hunter Stovall, file: [2018 Maroon 85s CWS, 2018 Maroon 85s 13], patches: [CWS] }  # 2018 cws maroon 85 over white single stripe maroon/maroon/white Stovall
+      35: { elements: [2018 Black 85s], number: "24", player: Cole Gordon, file: [2018 Black 85s CWS, 2018 Black 85s 24 Grad], patches: [CWS] }  # 2018 cws black 85 over black black/black/black gordon
+      36: { elements: [2018 Maroon 85s], number: "5", player: Tanner Allen, file: [2018 Maroon 85s, 2018 Maroon 85s 5] }  # 2018 maroon 85 over white single stripe maroon/maroon/white allen
+      37: { elements: [2018 Maroon 85s], number: "48", player: Konnor Pilkington, file: [2018 Maroon 85s, 2018 Maroon 85s 48] }  # 2018 maroon 85 over white pins maroon/maroon/whitepins pilkington
+      38: { elements: [2018 Maroon M over S], number: "13", player: Hunter Stovall }  # 2018 maroon ms over white pins maroon/maroon/whitepins stovall
+      39: { elements: [2018 White 85s], number: "15", player: Jake Mangum }  # 2018 white 85 single stripe maroon/white/white mangum
+      40: { elements: [2017 White Pinstripes], number: "40", player: Elijah MacNamee, file: [2017 White Pinstripes, 2017 White Pinstripes 40] }  # 2018 white "state" pinstripes maroon/whitepins/whitepins macnamee
+      41: { elements: [2016 Gray Pinstripes], number: "44", player: Ethan Small }  # 2018 gray ms pinstripes maroon/graypins/graypins small
+      42: { elements: [2018 Black 85s], number: "14", player: Riley Self, file: [2018 Black 85s, 2018 Black 85s 14] }  # 2018 black 85 over white single stripe maroon/black/white self
+      43: { elements: [2018 Black 85s], number: "28", player: J.P. France, file: [2018 Black 85s Grad, 2018 Black 85s 28 Grad] }  # 2018 black 85 over black black/black/black france
+      44: { elements: [2015 Maroon M over S], number: "19", player: Brent Rooker, file: 2015 Maroon M over S 19 Grad }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white rooker
+      45: { elements: [2015 Maroon M over S], number: "48", player: Konnor Pilkington }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white pilkington
+      46: { elements: [2015 Maroon M over S], number: "24", player: Cole Gordon }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white gordon
+      47: { elements: [2016 White 85s], number: "2", player: Hunter Stovall }  # 2017 postseason inverted white 85 single stripe maroon/white/white stovall
+      48: { elements: [2016 White 85s], number: "45", player: Jacob Billingsley, file: 2016 White 85s 45 Grad }  # 2017 postseason inverted white 85 single stripe maroon/white/white billingsley
+      49: { elements: [2016 White 85s], number: "19", player: Brent Rooker, file: 2016 White 85s 19 Grad }  # 2017 postseason inverted white 85 single stripe maroon/white/white rooker
+      50: { elements: [2015 Maroon M over S], number: "15", player: Jake Mangum }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white mangum
+      51: { elements: [2016 White 85s], number: "38", player: Harrison Bragg }  # 2017 postseason inverted white 85 single stripe maroon/white/white bragg
+      52: { elements: [2015 Maroon M over S], number: "26", player: Cody Brown, file: 2015 Maroon M over S 26 Grad }  # 2017 maroon ms over white single stripe maroon/maroon/white brown
+      53: { elements: [2015 Maroon M over S], number: "10", player: Ryan Gridley }  # 2017 maroon ms over white pins maroon/maroon/whitepins gridley
+      54: { elements: [2015 Maroon M over S], number: "48", player: Konnor Pilkington }  # 2017 maroon ms over gray pins maroon/maroon/graypins pilkington
+      55: { elements: [2016 White 85s], number: "15", player: Jake Mangum }  # 2017 inverted white 85 single stripe maroon/white/white mangum
+      56: { elements: [2017 White Pinstripes], number: "19", player: Brent Rooker, file: [2017 White Pinstripes Grad, 2017 White Pinstripes 19 Grad] }  # 2017 white "state" pinstripes maroon/whitepins/whitepins rooker
+      57: { elements: [2016 Gray Pinstripes], number: "14", player: Riley Self }  # 2017 gray ms pinstripes maroon/graypins/graypins self
+      58: { elements: [2015 White M over S], number: "8", player: Gavin Collins }  # 2016 postseason white ms single stripe maroon/white/white collins
+      59: { elements: [2015 Maroon M over S], number: "10", player: Ryan Gridley }  # 2016 postseason maroon ms over white single stripe maroon/maroon/white gridley
+      60: { elements: [2015 Maroon M over S], number: "36", player: Nathaniel Lowe }  # 2016 postseason maroon ms over white single stripe maroon/maroon/white lowe
+      61: { elements: [2015 Maroon M over S], number: "19", player: Brent Rooker, file: 2015 Maroon M over S 19 }  # 2016 postseason maroon ms over white no stripe maroon/maroon/white rooker
+      62: { elements: [2016 Gray Pinstripes], number: "8", player: Gavin Collins }  # 2016 postseason gray ms pinstripes maroon/graypins/graypins collins
+      63: { elements: [2016 White 85s], number: "41", player: Zac Houston }  # 2016 postseason inverted white 85 single stripe maroon/white/white houston
+      64: { elements: [2016 Gray Pinstripes], number: "23", player: Austin Sexton }  # 2016 postseason gray ms pinstripes maroon/graypins/graypins sexton
+      65: { elements: [2015 Maroon M over S], number: "25", player: Dakota Hudson }  # 2016 maroon ms over white single stripe maroon/maroon/white hudson
+      66: { elements: [2015 White M over S], number: "23", player: Austin Sexton }  # 2016 white ms single stripe maroon/white/white sexton
+      68: { elements: [2015 Black 85s], number: "8", player: Gavin Collins }  # 2016 black 85 over white single stripe with maroon hat maroon/black/white collins
+      69: { elements: [2015 Camo], held: true, number: "19", player: Brent Rooker }  # 2016 digital camo ms over white single stripe maroon/camo/white rooker
+      70: { elements: [2015 Maroon M over S], number: "25", player: Dakota Hudson }  # 2016 maroon ms over white no stripe maroon/maroon/white hudson
+      71: { elements: [2015 White M over S], number: "23", player: Austin Sexton }  # 2016 white ms no stripe maroon/white/white sexton
+      72: { elements: [2015 White M over S], number: "12", player: Reid Humphreys }  # 2016 white ms with white panel hat no stripe maroonwhitepanel/white/white humphreys
+      73: { elements: [2016 White 85s], number: "7", player: Jacob Robson }  # 2016 inverted white 85 no stripe maroon/white/white robson
+      74: { elements: [2016 Gray Pinstripes], number: "15", player: Jake Mangum }  # 2016 gray ms pinstripes maroon/graypins/graypins mangum
+      75: { elements: [2015 Black 85s], number: "8", player: Gavin Collins }  # 2016 black 85 over white no stripe with maroon hat maroon/black/white collins
+      76: { elements: [2015 Black 85s], number: "35", player: Jack Kruger }  # 2016 black 85 over white no stripe with black hat black/black/white kruger
+      77: { elements: [2016 Camo], number: "36", player: Nathaniel Lowe }  # 2016 mossy oak camo 85 over white no stripe camo/camo/white lowe
+      78: { elements: [2015 Camo], held: true, number: "19", player: Brent Rooker }  # 2016 digital camo ms over white no stripe maroon/camo/white rooker
+      79: { elements: [2015 Maroon M over S], number: "7", player: Jacob Robson }  # 2015 maroon ms over white single stripe maroon/maroon/white robson
+      80: { elements: [2015 Maroon M over S], number: "7", player: Jacob Robson }  # 2015 maroon ms over white no stripe maroon/maroon/white robson
+      81: { elements: [2015 Maroon M over S], number: "7", player: Jacob Robson }  # 2015 maroon ms over white pins maroon/maroon/whitepins robson
+      82: { elements: [2015 Maroon M over S], number: "7", player: Jacob Robson }  # 2015 maroon ms over gray maroon/maroon/gray robson
+      83: { elements: [2015 Maroon 85s], number: "35", player: Wes Rea }  # 2015 maroon 85 over white single stripe maroon/maroon/white rea
+      84: { elements: [2015 Maroon 85s], number: "35", player: Wes Rea }  # 2015 maroon 85 over white pins maroon/maroon/whitepins rea
+      85: { elements: [2015 Maroon 85s], number: "35", player: Wes Rea }  # 2015 maroon 85 over gray maroon/maroon/gray rea
+      86: { elements: [2014 Cream], number: "10", player: Ryan Gridley, file: [2014 Cream 10, 2014 Cream 10 Gridley] }  # 2015 cream ms with maroon hat maroon/cream/cream gridley
+      87: { elements: [2014 Cream], number: "10", player: Ryan Gridley, file: [2014 Cream 10, 2014 Cream 10 Gridley] }  # 2015 cream ms with cream hat cream/cream/cream gridley
+      88: { elements: [2015 White M over S], number: "18", player: Seth Heck }  # 2015 white ms single stripe maroon/white/white heck
+      89: { elements: [2015 Gray], number: "26", player: Cody Brown }  # 2015 gray "mississippi state" script maroon/gray/gray brown
+      90: { elements: [2015 White Pinstripes], number: "15", player: Matthew Britton }  # 2015 white ms pinstripes maroon/whitepins/whitepins britton
+      91: { elements: [2015 Black 85s], number: "13", player: John Holland }  # 2015 black 85 over white no stripe blackwhitepanel/black/white holland
+      92: { elements: [2015 Black 85s], number: "13", player: John Holland }  # 2015 black 85 over black blackwhitepanel/black/black holland
+      93: { elements: [2015 Natural Wool], number: "48", player: Ross Mitchell }  # 2015 wool fauxbacks maroon/wool/wool mitchell
+      94: { elements: [2015 White St Pats], number: "46", player: Lucas Laster }  # 2015 white st pats day no stripe greenwhitepanel/white/white laster
+      95: { elements: [2015 Camo], number: "12", player: Reid Humphreys }  # 2015 digital camo ms over white single stripe maroon/camo/white humphreys
+      96: { elements: [2010 Maroon 85s], number: "18", player: Seth Heck, file: [2010 Maroon 85s 18, 2010 Maroon 85s 18 Heck] }  # 2014 postseason maroon 85 over gray maroon/maroon/gray heck
+      97: { elements: [2014 Cream], number: "10", player: C.T. Bradford, file: [2014 Cream 10, 2014 Cream 10 Bradford] }  # 2014 postseason cream ms with maroon hat maroon/cream/cream bradford
+      98: { elements: [2011 Maroon M over S], number: "22", player: Jake Vickerson }  # 2014 postseason maroon ms over white pins maroon/maroon/whitepins vickerson
+      99: { elements: [2011 Maroon M over S], number: "14", player: Jonathan Holder, file: 2011 Maroon M over S 14 }  # 2014 postseason maroon ms over gray maroon/maroon/gray holder
+      100: { elements: [2011 Maroon M over S], number: "13", player: Brett Pirtle }  # 2014 postseason maroon ms over white pins maroon/maroon/whitepins pirtle
+      101: { elements: [2010 Maroon 85s], number: "21", player: Jacob Lindgren, file: [2010 Maroon 85s 21, 2010 Maroon 85s 21 Lindgren] }  # 2014 postseason maroon 85 over white double stripe maroon/maroon/white lindgren
+      102: { elements: [2011 Maroon M over S], number: "48", player: Ross Mitchell }  # 2014 maroon ms over white single stripe maroon/maroon/white mitchell
+      104: { elements: [2011 Maroon M over S], number: "48", player: Ross Mitchell }  # 2014 maroon ms over gray maroon/maroon/gray mitchell
+      105: { elements: [2010 Maroon 85s], number: "14", player: Jonathan Holder }  # 2014 maroon 85 over white double stripe maroon/maroon/white holder
+      106: { elements: [2010 Maroon 85s], number: "14", player: Jonathan Holder }  # 2014 maroon 85 over white single stripe maroon/maroon/white holder
+      107: { elements: [2010 Maroon 85s], number: "14", player: Jonathan Holder }  # 2014 maroon 85 over white pins maroon/maroon/whitepins holder
+      108: { elements: [2010 Maroon 85s], number: "14", player: Jonathan Holder }  # 2014 maroon 85 over gray maroon/maroon/gray holder
+      109: { elements: [2012 White 85s], number: "13", player: Brett Pirtle }  # 2014 white 85 double stripe maroon/white/white pirtle
+      110: { elements: [2012 White 85s], number: "13", player: Brett Pirtle }  # 2014 white 85 with camo hat double stripe camo/white/white pirtle
+      111: { elements: [2010 White M over S], number: "21", player: Jacob Lindgren }  # 2014 white ms vests single stripe maroon/white/white lindgren
+      112: { elements: [2010 White M over S], number: "21", player: Jacob Lindgren }  # 2014 white ms vests double stripe maroon/white/white lindgren
+      113: { elements: [2013 White Pinstripes], number: "21", player: Jacob Lindgren, file: [2013 White Pinstripes, 2013 White Pinstripes 21] }  # 2014 white ms pinstripes maroon/whitepins/whitepins lindgren
+      114: { elements: [2014 Cream], number: "8", player: Gavin Collins }  # 2014 cream ms with maroon hat maroon/cream/cream collins
+      115: { elements: [2014 Cream], number: "18", player: Seth Heck }  # 2014 cream ms with cream hat cream/cream/cream heck
+      116: { elements: [2010 Black M over S], number: "3", player: Alex Detz }  # 2014 black ms over white single stripe maroon/black/white detz
+      117: { elements: [2010 Black M over S], number: "3", player: Alex Detz }  # 2014 black ms over white double stripe maroon/black/white detz
+      118: { elements: [2010 Black M over S], number: "4", player: Ben Bracewell }  # 2014 black ms over white pins maroon/black/whitepins bracewell
+      119: { elements: [2010 Black M over S], number: "10", player: C.T. Bradford }  # 2014 black ms over gray maroon/black/gray bradford
+      120: { elements: [2014 White Hail State], number: "15", player: Matthew Britton }  # 2014 white hail state maroon/white/white britton
+      121: { elements: [2014 Gray Hail State], number: "26", player: Cody Brown }  # 2014 gray hail state maroon/darkgray/darkgray brown
+      122: { elements: [2014 White Sunrise], number: "35", player: Wes Rea }  # 2014 adidas rainbow over white single stripe maroon/white/white rea
+      123: { elements: [2014 White Sunrise], number: "35", player: Wes Rea }  # 2014 adidas rainbow over white double stripe maroon/white/white rea
+      124: { elements: [2014 White Sunrise], number: "22", player: Jake Vickerson }  # 2014 adidas rainbow over white pins maroon/white/whitepins vickerson
+      125: { elements: [2014 White Mothers Day], number: "6", player: Derrick Armstrong }  # 2014 white pink mothers day double stripe maroon/white/white armstrong
+      126: { elements: [2012 White 85s], number: "29", player: Mitch Slauter }  # 2013 postseason white 85 double stripe maroon/white/white slauter
+      127: { elements: [2010 Maroon 85s], number: "35", player: Wes Rea }  # 2013 postseason maroon 85 over gray maroon/maroon/gray rea
+      128: { elements: [2010 Maroon 85s], number: "12", player: Adam Frazier, file: 2010 Maroon 85s 12 }  # 2013 postseason maroon 85 over gray maroon/maroon/gray frazier
+      129: { elements: [2011 Maroon M over S], number: "34", player: Hunter Renfroe }  # 2013 postseason maroon ms over white pins maroon/maroon/whitepins renfroe
+      130: { elements: [2011 Maroon M over S], number: "49", player: Kendall Graveman }  # 2013 postseason maroon ms over white single stripe maroon/maroon/white graveman
+      131: { elements: [2010 Maroon 85s], number: "48", player: Ross Mitchell }  # 2013 postseason maroon 85 over gray maroon/maroon/gray mitchell
+      132: { elements: [2010 Maroon 85s], number: "8", player: Sam Frost }  # 2013 postseason maroon 85 over white double stripe maroon/maroon/white frost
+      133: { elements: [2011 Maroon M over S], number: "18", player: Chad Girodo }  # 2013 postseason maroon ms over white single stripe maroon/maroon/white girodo
+      134: { elements: [2011 Maroon M over S], number: "14", player: Jonathan Holder, file: 2011 Maroon M over S 14 CWS, patches: [CWS] }  # 2013 cws maroon ms over white single stripe maroon/maroon/white holder
+      135: { elements: [2010 Maroon 85s], number: "18", player: Chad Girodo, file: [2010 Maroon 85s 18 CWS, 2010 Maroon 85s 18 Girodo CWS], patches: [CWS] }  # 2013 cws maroon 85 over white pins maroon/maroon/whitepins girodo
+      136: { elements: [2013 White Pinstripes], number: "34", player: Hunter Renfroe, file: [2013 White Pinstripes CWS, 2013 White Pinstripes 34 CWS], patches: [CWS] }  # 2013 cws white ms pinstripes maroon/whitepins/whitepins renfroe
+      137: { elements: [2013 White Pinstripes], number: "13", player: Brett Pirtle, file: [2013 White Pinstripes CWS, 2013 White Pinstripes 13 CWS], patches: [CWS] }  # 2013 cws white ms pinstripes maroon/whitepins/whitepins pirtle
+      138: { elements: [2010 Maroon 85s], number: "12", player: Adam Frazier, file: 2010 Maroon 85s 12 CWS, patches: [CWS] }  # 2013 cws maroon 85 over gray maroon/maroon/gray frazier
+      139: { elements: [2011 Maroon M over S], number: "48", player: Ross Mitchell }  # 2013 maroon ms over white single stripe maroon/maroon/white mitchell
+      140: { elements: [2011 Maroon M over S], number: "31", player: Trevor Fitts }  # 2013 maroon ms over white pins maroon/maroon/whitepins fitts
+      141: { elements: [2011 Maroon M over S], number: "49", player: Kendall Graveman }  # 2013 maroon ms over gray maroon/maroon/gray graveman
+      142: { elements: [2010 Maroon 85s], number: "12", player: Adam Frazier, file: 2010 Maroon 85s 12 }  # 2013 maroon 85 over white double stripe maroon/maroon/white frazier
+      143: { elements: [2010 Maroon 85s], number: "13", player: Brett Pirtle }  # 2013 maroon 85 over white pins maroon/maroon/whitepins pirtle
+      144: { elements: [2010 Maroon 85s], number: "18", player: Chad Girodo, file: [2010 Maroon 85s 18, 2010 Maroon 85s 18 Girodo] }  # 2013 maroon 85 over gray maroon/maroon/gray girodo
+      145: { elements: [2010 White M over S], number: "32", player: Trey Porter }  # 2013 white ms vests single stripe maroon/white/white porter
+      146: { elements: [2012 White 85s], number: "22", player: Luis Pollorena }  # 2013 white 85 double stripe maroon/white/white pollorena
+      147: { elements: [2013 White Pinstripes], number: "34", player: Hunter Renfroe, file: [2013 White Pinstripes, 2013 White Pinstripes 34] }  # 2013 white ms pinstripes maroon/whitepins/whitepins renfroe
+      148: { elements: [2013 White Pinstripes], number: "14", player: Jonathan Holder, file: [2013 White Pinstripes, 2013 White Pinstripes 14] }  # 2013 white ms pinstripes with boston strong hat maroon/whitepins/whitepins holder
+      149: { elements: [2010 Black M over S], number: "10", player: C.T. Bradford }  # 2013 black ms over white pins with maroon hat maroon/black/whitepins bradford
+      150: { elements: [2010 Black M over S], number: "17", player: Nick Ammirati }  # 2013 black ms over gray with maroon hat maroon/black/gray ammirati
+      151: { elements: [2010 Black M over S], number: "2", player: Demarcus Henderson, file: 2010 Black M over S 2 B }  # 2013 black ms over white pins with green hat green/black/whitepins henderson
+      152: { elements: [2010 Black M over S], number: "3", player: Alex Detz }  # 2013 black ms over white single stripe with black hat black/black/white detz
+      153: { elements: [2010 Black M over S], number: "35", player: Wes Rea }  # 2013 black ms over gray with black hat black/black/gray rea
+      154: { elements: [2011 Maroon M over S], number: "28", player: Chris Stratton }  # 2012 postseason maroon ms over gray maroon/maroon/gray stratton
+      155: { elements: [2011 Maroon M over S], number: "12", player: Adam Frazier }  # 2012 postseason maroon ms over gray maroon/maroon/gray frazier
+      156: { elements: [2012 White 85s], number: "34", player: Hunter Renfroe }  # 2012 postseason white 85 double stripe maroon/white/white renfroe
+      157: { elements: [2010 Maroon 85s], number: "36", player: Nick Routt }  # 2012 postseason maroon 85 over white single stripe maroon/maroon/white routt
+      158: { elements: [2010 Maroon 85s], number: "48", player: Ross Mitchell }  # 2012 postseason maroon 85 over white single stripe maroon/maroon/white mitchell
+      159: { elements: [2011 Maroon M over S], number: "34", player: Hunter Renfroe }  # 2012 maroon ms over white single stripe maroon/maroon/white renfroe
+      160: { elements: [2011 Maroon M over S], number: "35", player: Wes Rea }  # 2012 maroon ms over gray maroon/maroon/gray rea
+      161: { elements: [2010 Maroon 85s], number: "28", player: Chris Stratton }  # 2012 maroon 85 over white single stripe maroon/maroon/white stratton
+      162: { elements: [2010 Maroon 85s], number: "32", player: Trey Porter }  # 2012 maroon 85 over white double stripe with green hat green/maroon/white porter
+      163: { elements: [2012 White 85s], number: "12", player: Adam Frazier }  # 2012 white 85 double stripe maroon/white/white frazier
+      164: { elements: [2010 White M over S], number: "14", player: Jonathan Holder }  # 2012 white ms vests single stripe maroon/white/white holder
+      165: { elements: [2010 Black M over S], number: "36", player: Nick Routt }  # 2012 black ms over white single stripe maroon/black/white routt
+      166: { elements: [2010 Black M over S], number: "2", player: Demarcus Henderson, file: 2010 Black M over S 2 A }  # 2012 black ms over gray maroon/black/gray henderson
+      167: { elements: [2010 Black M over S], number: "10", player: C.T. Bradford }  # 2012 black ms over white single stripe with black hat black/black/white bradford
+      168: { elements: [2010 Black M over S], number: "22", player: Luis Pollorena }  # 2012 black ms over gray with black hat black/black/gray pollorena
+      169: { elements: [2011 Maroon M over S], number: "17", player: Luis Pollorena }  # 2011 postseason maroon ms over gray maroon/maroon/gray pollorena
+      170: { elements: [2011 Maroon M over S], number: "21", player: Nick Vickerson }  # 2011 postseason maroon ms over gray maroon/maroon/gray vickerson
+      171: { elements: [2011 Maroon M over S], number: "36", player: Nick Routt }  # 2011 postseason maroon ms over white single stripe maroon/maroon/white routt
+      172: { elements: [2011 Maroon M over S], number: "51", player: Evan Mitchell }  # 2011 maroon ms over white single stripe maroon/maroon/white mitchell
+      173: { elements: [2011 Maroon M over S], number: "36", player: Nick Routt }  # 2011 maroon ms over gray maroon/maroon/gray routt
+      174: { elements: [2010 Maroon 85s], number: "21", player: Nick Vickerson, file: [2010 Maroon 85s 21, 2010 Maroon 85s 21 Vickerson] }  # 2011 maroon 85 over white single stripe maroon/maroon/white vickerson
+      175: { elements: [2010 Maroon 85s], number: "10", player: C.T. Bradford }  # 2011 maroon 85 over gray maroon/maroon/gray bradford
+      176: { elements: [2011 Maroon M over S], number: "15", player: Jaron Shepherd }  # 2011 maroon ms over white single stripe with white american flag hat white/maroon/white shepard
+      177: { elements: [2010 White M over S], number: "17", player: Luis Pollorena }  # 2011 white ms vests single stripe maroon/white/white pollorena
+      178: { elements: [2010 Black M over S], number: "9", player: Jarrod Parks }  # 2011 black ms over white single stripe maroon/black/white parks
+      179: { elements: [2010 Black M over S], number: "42", player: Brent Brownlee }  # 2011 black ms over gray maroon/black/gray brownlee
+      180: { elements: [2007 White], number: "8", player: Edward Easley }  # 2007 postseason white state no stripe maroon/white/white easley
+      181: { elements: [2007 Maroon Script], number: "29", player: Joseph Mccaskill, file: [2007 Maroon Script, 2007 Maroon Script 29] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray mccaskill
+      182: { elements: [2007 White], number: "29", player: Joseph Mccaskill }  # 2007 postseason white state no stripe maroon/white/white mccaskill
+      183: { elements: [2007 Maroon Script], number: "6", player: Justin Pigott, file: [2007 Maroon Script, 2007 Maroon Script 6] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray pigott
+      184: { elements: [2007 White], number: "18", player: Mitch Moreland }  # 2007 postseason white state no stripe maroon/white/white moreland
+      185: { elements: [2007 White], number: "25", player: Connor Powers }  # 2007 postseason white state no stripe maroon/white/white powers
+      186: { elements: [2007 Maroon Script], number: "18", player: Mitch Moreland, file: [2007 Maroon Script, 2007 Maroon Script 18] }  # 2007 postseason maroon "state" over gray maroon/maroon/gray moreland
+      187: { elements: [2007 Maroon Script], number: "8", player: Edward Easley, file: [2007 Maroon Script CWS, 2007 Maroon Script 8 CWS], patches: [CWS] }  # 2007 cws maroon "state" over gray maroon/maroon/gray easley
+      188: { elements: [2007 White], number: "7", player: Jeffrey Rea, file: 2007 White 7 CWS, patches: [CWS] }  # 2007 cws white state no stripe maroon/white/white rea
+      189: { elements: [2007 Maroon Script], number: "7", player: Jeffrey Rea, file: [2007 Maroon Script, 2007 Maroon Script 7] }  # 2006 postseason maroon "state" over gray maroon/maroon/gray rea
+      190: { elements: [2005 White], number: "20", player: Thomas Berkery }  # 2006 postseason white state double stripe maroon/white/white berkery
+      191: { elements: [2005 Maroon STATE], number: "26", player: Brad Corley }  # 2005 postseason maroon state over white single stripe maroon/maroon/white corley
+      192: { elements: [2005 Maroon Bulldogs], number: "11", player: Jamie Gant }  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white gant
+      193: { elements: [2005 Maroon STATE], number: "2", player: Jeff Butts }  # 2005 postseason maroon state over white single stripe maroon/maroon/white butts
+      194: { elements: [2005 Maroon Bulldogs], number: "5", player: Joseph Hunter }  # 2005 postseason maroon bulldogs over white double stripe maroon/maroon/white hunter
+      195: { elements: [2005 Maroon STATE], number: "20", player: Thomas Berkery }  # 2005 postseason maroon state over gray maroon/maroon/gray berkery
+      196: { elements: [2005 Maroon Bulldogs], number: "7", player: Jeffrey Rea }  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white rea
+      197: { elements: [2005 White], number: "25", player: Jon Crosby }  # 2005 postseason white state double stripe maroon/white/white crosby
+      198: { elements: [2005 Maroon Bulldogs], number: "2", player: Jeff Butts }  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white butts
+      199: { elements: [1999 Gray Pinstripes], number: "5", player: Joseph Hunter }  # 2004 postseason gray ms pinstripe vests maroon/graypins/graypins hunter
+      200: { elements: [2002 White M over S], number: "28", player: Paul Maholm }  # 2003 postseason white ms single stripe maroon/white/white maholm
+      201: { elements: [2003 Maroon STATE], number: "26", player: Brad Corley }  # 2003 postseason maroon state over gray maroon/maroon/gray corley
+      202: { elements: [1998 Maroon Bulldogs], number: "7", player: Matthew Maniscalco }  # 2003 postseason maroon "bulldogs" over gray maroon/maroon/gray maniscalco
+      203: { elements: [2002 White M over S], number: "39", player: Craig Tatum }  # 2003 postseason white ms single stripe maroon/white/white tatum
+      204: { elements: [1998 White Pinstripes], number: "44", player: Enrico Jones }  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins jones
+      205: { elements: [1994 Maroon STATE], number: "45", player: Matthew Brinson }  # 2001 postseason maroon state over gray pins maroon/maroon/graypins brinson
+      206: { elements: [1998 White Pinstripes], number: "45", player: Matthew Brinson }  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins brinson
+      207: { elements: [1994 Maroon STATE], number: "19", player: Jonathan Papelbon }  # 2001 postseason maroon state over gray pins maroon/maroon/graypins papelbon
+      208: { elements: [1998 White Pinstripes], number: "28", player: Paul Maholm }  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins maholm
+      209: { elements: [1998 White Pinstripes], number: "21", player: Kevin Donovan }  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins donovan
+      210: { elements: [1998 Maroon Bulldogs], number: "18", player: Mark Freed }  # 2000 postseason maroon "bulldogs" over gray pins maroon/maroon/graypins freed
+      211: { elements: [1994 Maroon STATE], number: "2", player: Phillip Willingham }  # 2000 postseason maroon state over white pins maroon/maroon/whitepins willingham
+      212: { elements: [1998 White Pinstripes], number: "12", player: Ty Martin, file: 1998 White Pinstripes 12 }  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins martin
+      213: { elements: [1999 Gray Pinstripes], number: "13", player: Jamie Rock }  # 2000 postseason gray ms pinstripe vests maroon/graypins/graypins rock
+      214: { elements: [1998 White Pinstripes], number: "14", player: Travis Chapman }  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins chapman
+      215: { elements: [1998 Maroon Bulldogs], number: "24", player: Brooks Bryan, file: 1998 Maroon Bulldogs 24 CWS, patches: [CWS] }  # 1998 cws maroon "bulldogs" over gray maroon/maroon/gray bryan
+      216: { elements: [1998 Maroon Bulldogs], number: "10", player: Richard Lee, file: 1998 Maroon Bulldogs 10 CWS, patches: [CWS] }  # 1998 cws maroon "bulldogs" over gray maroon/maroon/gray lee
+      217: { elements: [1998 White Pinstripes], number: "12", player: Brad Freeman, file: 1998 White Pinstripes 12 CWS, patches: [CWS] }  # 1998 cws white ms pinstripes maroon/whitepins/whitepins freeman
+      218: { elements: [1989 Gray], number: "2", player: Damian Scioneaux, file: 1989 Gray 2 CWS, patches: [CWS] }  # 1997 cws gray "mississippi state" script maroon/gray/gray scioneaux
+      219: { elements: [1994 Maroon STATE], number: "15", player: Brian Wiese, file: [1994 Maroon STATE 15 CWS, 1994 Maroon STATE 15], patches: [CWS] }  # 1997 cws maroon state over white single stripe maroon/maroon/white wiese
+      220: { elements: [1994 Maroon STATE], number: "10", player: Richard Lee, file: [1994 Maroon STATE 10 CWS, 1994 Maroon STATE 10], patches: [CWS] }  # 1997 cws maroon state over gray maroon/maroon/gray lee
+      221: { elements: [1989 Gray], number: "20", player: Bobby Reed }  # 1990 cws gray "mississippi state" script maroon/gray/gray reed
+      222: { elements: [1989 Gray], number: "11", player: John Cohen }  # 1990 cws gray "mississippi state" script maroon/gray/gray cohen
+      223: { elements: [1988 White M over S], number: "2", player: Scott Mitchell }  # 1990 white ms single stripe maroon/white/white mitchell
+      224: { elements: [1985 White], number: "6", player: Rafael Palmeiro }  # 1985 cws white 85 no stripe maroon/white/white palmerio
+      225: { elements: [1977 Maroon], number: "23", player: Will Clark }  # 1985 cws maroon 85 over gray maroon/maroon/gray clark
+      226: { elements: [1985 White], number: "4", player: Dan Van Cleve }  # 1985 cws white 85 no stripe maroon/white/white van cleve
+      227: { elements: [1985 White], number: "13", player: Bobby Thigpen }  # 1985 cws white 85 no stripe maroon/white/white thigpen
+      228: { elements: [1977 Maroon], number: "8", player: Mark Gillaspie, file: [1977 Maroon, 1977 Maroon 8 Gillaspie] }  # 1981 cws maroon 85 over white no stripe maroon/maroon/white gillaspie
+      229: { elements: [1977 Maroon], number: "28", player: Terry Loe }  # 1981 cws maroon 85 over gray maroon/maroon/gray loe
+      230: { elements: [1977 Maroon], number: "35", player: Bruce Castoria }  # 1981 cws maroon 85 over white no stripe maroon/maroon/white castoria
+      231: { elements: [1977 Maroon], number: "18", player: Ken Kurtz }  # 1979 cws maroon 85 over white no stripe maroon/maroon/white kurtz
+      232: { elements: [1977 Maroon], number: "6", player: Boyd Conner, file: [1977 Maroon, 1977 Maroon 6 Conner] }  # 1979 cws maroon 85 over gray maroon/maroon/gray conner
+      233: { elements: [1977 Maroon], number: "36", player: Rick Dixon }  # 1979 cws maroon 85 over white no stripe maroon/maroon/white dixon
+      234: { elements: [1971 White Pinstripes], number: "17", player: Phil Still }  # 1971 cws white "state" pinstripes maroon/whitepins/whitepins still
+      235: { elements: [1971 White Pinstripes], number: "19", player: Bobby Croswell }  # 1971 cws white "state" pinstripes maroon/whitepins/whitepins croswell
+      236: { elements: [2021 White 85s], number: "4", player: Rowdey Jordan, file: [2021 White 85s, 2021 White 85s 4] }  # 2021 white 85 double stripe maroon/white/white jordan
+      237: { elements: [2019 Maroon 85s], number: "23", player: Landon Sims, file: [2019 Maroon 85s, 2019 Maroon 85s 23] }  # 2021 maroon 85 over white double stripe maroon/maroon/white sims
+      238: { elements: [2019 Maroon 85s], number: "28", player: Christian MacLeod, file: [2019 Maroon 85s, 2019 Maroon 85s 28] }  # 2021 maroon 85 over gray maroon/maroon/gray macleod
+      239: { elements: [2019 Black 85s], number: "6", player: Kamren James, file: [2019 Black 85s, 2019 Black 85s 6] }  # 2021 black 85 over black black/black/black james
+      240: { elements: [2021 White Pinstripes], number: "5", player: Tanner Allen, file: [2021 White Pinstripes, 2021 White Pinstripes 5] }  # 2021 white ms pinstripes maroon/whitepins/whitepins allen
+      241: { elements: [2021 Cream], number: "3", player: Scotty Dubrule, file: [2021 Cream Grad, 2021 Cream 3 Grad] }  # 2021 cream "state" script maroon/cream/cream dubrule
+      242: { elements: [2020 Gray], number: "24", player: Will Bednar }  # 2021 gray "state" script maroon/gray/gray bednar
+      243: { elements: [2021 Gray Pinstripes], number: "19", player: Logan Tanner, file: [2021 Gray Pinstripes, 2021 Gray Pinstripes 19] }  # 2021 gray ms pinstripes maroon/graypins/graypins tanner
+      244: { elements: [2021 White 85s], number: "15", player: Cade Smith, file: [2021 White 85s, 2021 White 85s 15] }  # 2021 postseason white 85 double stripe maroon/white/white c smith
+      245: { elements: [2019 Maroon 85s], number: "20", player: Luke Hancock, file: [2019 Maroon 85s, 2019 Maroon 85s 20] }  # 2021 postseason maroon 85 over white double stripe maroon/maroon/white hancock
+      246: { elements: [2021 White 85s], number: "6", player: Kamren James, file: [2021 White 85s, 2021 White 85s 6] }  # 2021 postseason white 85 double stripe maroon/white/white james
+      247: { elements: [2020 Gray], number: "48", player: Houston Harding }  # 2021 postseason gray "state" script maroon/gray/gray harding
+      248: { elements: [2019 Black 85s], number: "28", player: Christian MacLeod, file: [2019 Black 85s, 2019 Black 85s 28] }  # 2021 postseason black 85 over black black/black/black macleod
+      249: { elements: [2019 Maroon 85s], number: "19", player: Logan Tanner, file: [2019 Maroon 85s, 2019 Maroon 85s 19] }  # 2021 postseason maroon 85 over white double stripe maroon/maroon/white tanner
+      250: { elements: [2020 Gray], number: "24", player: Will Bednar, patches: [CWS] }  # 2021 cws gray "state" script maroon/gray/gray bednar
+      251: { elements: [2021 White 85s], number: "31", player: Tanner Leggett, file: [2021 White 85s CWS, 2021 White 85s 31], patches: [CWS] }  # 2021 cws white 85 double stripe maroon/white/white leggett
+      252: { elements: [2021 White 85s], number: "35", player: Preston Johnson, file: [2021 White 85s CWS, 2021 White 85s 35], patches: [CWS] }  # 2021 cws white 85 double stripe maroon/white/white johnson
+      253: { elements: [2019 Maroon 85s], number: "5", player: Tanner Allen, file: [2019 Maroon 85s CWS CWS21, 2019 Maroon 85s 5], patches: [CWS, CWS21] }  # 2021 cws maroon 85 over white double stripe maroon/maroon/white allen
+      254: { elements: [2019 Maroon 85s], number: "33", player: Brad Cumbest, file: [2019 Maroon 85s CWS CWS21, 2019 Maroon 85s 33], patches: [CWS, CWS21] }  # 2021 cws maroon 85 over white double stripe maroon/maroon/white cumbest
+      255: { elements: [2020 Gray], number: "6", player: Kamren James, file: [2020 Gray 6 CWS, 2020 Gray 6], patches: [CWS] }  # 2021 cws gray "state" script maroon/gray/gray james
+      256: { elements: [2019 Maroon 85s], number: "24", player: Will Bednar, file: [2019 Maroon 85s CWS CWS21, 2019 Maroon 85s 24], patches: [CWS, CWS21] }  # 2021 cws maroon 85 over white double stripe maroon/maroon/white bednar
+      257: { elements: [2022 Maroon 85s], number: "4", player: RJ Yeager, file: [2022 Maroon 85s Grad, 2022 Maroon 85s 4 Grad] }  # 2022 maroon 85 over white double stripe maroon/maroon/white yeager
+      258: { elements: [2021 White 85s], number: "44", player: Hunter Hines, file: [2021 White 85s, 2021 White 85s 44] }  # 2022 white 85 double stripe maroon/white/white hines
+      259: { elements: [2021 White Pinstripes], number: "20", player: Luke Hancock, file: [2021 White Pinstripes, 2021 White Pinstripes 20] }  # 2022 white ms pinstripes maroon/whitepins/whitepins hancock
+      260: { elements: [2021 Cream], number: "33", player: Brad Cumbest, file: [2021 Cream Grad, 2021 Cream 33 Grad] }  # 2022 cream "state" script maroon/cream/cream cumbest
+      261: { elements: [2020 Gray], number: "35", player: Preston Johnson, file: [2020 Gray 35, 2020 Gray 35 Johnson] }  # 2022 gray "state" script maroon/gray/gray johnson
+      262: { elements: [2021 Gray Pinstripes], number: "6", player: Kamren James, file: [2021 Gray Pinstripes, 2021 Gray Pinstripes 6] }  # 2022 gray ms pinstripes maroon/graypins/graypins james
+      263: { elements: [2022 Maroon STATE], number: "19", player: Logan Tanner }  # 2022 maroon state over white no stripe maroon/maroon/white tanner
+      264: { elements: [2022 Maroon 85s], number: "15", player: Cade Smith, file: [2022 Maroon 85s, 2022 Maroon 85s 15] }  # 2022 maroon 85 over white pinstipres maroon/maroon/whitepins c smith
+      265: { elements: [2022 Maroon 85s], number: "10", player: Colton Ledbetter, file: [2022 Maroon 85s, 2022 Maroon 85s 10] }  # 2023 maroon 85 over white double stripe maroon/maroon/white ledbetter
+      266: { elements: [2021 White 85s], number: "8", player: Amani Larry, file: [2021 White 85s, 2021 White 85s 8] }  # 2023 white 85 double stripe maroon/white/white larry
+      267: { elements: [2021 White Pinstripes], number: "44", player: Hunter Hines, file: [2021 White Pinstripes, 2021 White Pinstripes 44] }  # 2023 white ms pinstripes maroon/whitepins/whitepins hines
+      268: { elements: [2021 Cream], number: "20", player: Luke Hancock, file: [2021 Cream Grad Captain, 2021 Cream 20 Grad Captain] }  # 2023 cream "state" script maroon/cream/cream hancock
+      269: { elements: [2020 Gray], number: "4", player: Aaron Nixon, file: [2020 Gray 4, 2020 Gray 4 Nixon] }  # 2023 gray "state" script maroon/gray/gray nixon
+      270: { elements: [2021 Gray Pinstripes], number: "15", player: Cade Smith, file: [2021 Gray Pinstripes, 2021 Gray Pinstripes 15] }  # 2023 gray ms pinstripes maroon/graypins/graypins smith
+      271: { elements: [2023 White], number: "2", player: KC Hunt }  # 2023 white "state" script with white hat no stripe white/white/white hunt
+      272: { elements: [2023 Black], number: "50", player: Jurrangelo Cijntje }  # 2023 black "state" script over white with white hat no stripe white/black/white cijntje
+      273: { elements: [2023 White], number: "42", player: Dakota Jordan }  # 2023 white "state" script with maroon hat no stripe maroon/white/white jordan
+      274: { elements: [2023 Black], number: "25", player: Nate Dohm }  # 2023 black "state" script over white with maroon hat no stripe maroon/black/white dohm
+      275: { elements: [2022 Maroon 85s], number: "11", player: Kellum Clark, file: [2022 Maroon 85s, 2022 Maroon 85s 11] }  # 2023 maroon 85 over gray maroon/maroon/gray clark
+      277: { elements: [2021 White Pinstripes], number: "38", player: Bryce Chance, file: [2021 White Pinstripes, 2021 White Pinstripes 38] }  # 2024 white ms pinstripes maroon/whitepins/whitepins chance
+      278: { elements: [2023 Black], number: "7", player: Conner Hujsak }  # 2024 black "state" script over white with white hat no stripe white/black/white hujsak
+      279: { elements: [2022 Maroon 85s], number: "14", player: Khal Stephen, file: [2022 Maroon 85s, 2022 Maroon 85s 14] }  # 2024 maroon 85 over white with camo hat double stripe camo/maroon/white stephen
+      280: { elements: [2021 White 85s], number: "42", player: Dakota Jordan, file: [2021 White 85s, 2021 White 85s 42] }  # 2024 white 85 double stripe maroon/white/white jordan
+      281: { elements: [2024 Maroon], number: "25", player: Nate Dohm, file: [2024 Maroon, 2024 Maroon 25] }  # 2024 maroon "state" script over white with camo hat no stripe camo/maroon/white dohm
+      282: { elements: [2021 White Pinstripes], number: "26", player: Tyson Hardin, file: [2021 White Pinstripes, 2021 White Pinstripes 26] }  # 2024 white ms pinstripes with camo hat camo/whitepins/whitepins hardin
+      283: { elements: [2020 Gray], number: "50", player: Jurrangelo Cijntje }  # 2024 gray "state" script maroon/gray/gray cijntje
+      284: { elements: [2024 Maroon], number: "55", player: Joe Powell, file: [2024 Maroon, 2024 Maroon 55] }  # 2024 maroon "state" script over white with maroon hat no stripe maroon/maroon/white powell
+      285: { elements: [2021 Gray Pinstripes], number: "3", player: David Mershon, file: [2021 Gray Pinstripes, 2021 Gray Pinstripes 3] }  # 2024 gray ms pinstripes maroon/graypins/graypins mershon
+      286: { elements: [2024 Maroon], number: "45", player: Tyler Davis, file: [2024 Maroon, 2024 Maroon 45] }  # 2024 maroon "state" script over gray with maroon hat no stripe maroon/maroon/gray davis
+      287: { elements: [2023 Black], number: "44", player: Hunter Hines }  # 2024 black "state" script over white with maroon hat no stripe maroon/black/white hines
+      288: { elements: [2021 White 85s], number: "48", player: Brooks Auger, file: [2021 White 85s, 2021 White 85s 48] }  # 2024 postseason white 85 double stripe maroon/white/white auger
+      289: { elements: [2022 Maroon 85s], number: "7", player: Conner Hujsak, file: [2022 Maroon 85s, 2022 Maroon 85s 7] }  # 2024 postseason maroon 85 over gray maroon/maroon/gray hujsak
+      290: { elements: [2021 White 85s], number: "50", player: Jurrangelo Cijntje, file: [2021 White 85s, 2021 White 85s 50] }  # 2024 postseason white 85 double stripe maroon/white/white cjintje
+      291: { elements: [2022 Maroon 85s], number: "42", player: Dakota Jordan, file: [2022 Maroon 85s, 2022 Maroon 85s 42] }  # 2024 postseason maroon 85 over white with camo hat double stripe camo/maroon/white jordan
+      292: { elements: [2022 Maroon 85s], number: "42", player: Dakota Jordan, file: [2022 Maroon 85s NCAA, 2022 Maroon 85s 42], patches: [NCAA] }  # 2024 postseason ncaa maroon 85 over white double stripe maroon/maroon/white jordan
+      293: { elements: [2022 Maroon 85s], number: "44", player: Hunter Hines, file: [2022 Maroon 85s NCAA, 2022 Maroon 85s 44], patches: [NCAA] }  # 2024 postseason ncaa maroon 85 over gray maroon/maroon/gray hines
+      294: { elements: [2023 Black], number: "42", player: Dakota Jordan, file: [2023 Black 42 NCAA, 2023 Black 42], patches: [NCAA] }  # 2024 postseason ncaa black "state" script over white maroon hat no stripe maroon/black/white jordan
+      295: { elements: [2023 Black], number: "9", player: Pico Kohn, file: [2023 Black 9 NCAA, 2023 Black 9], patches: [NCAA] }  # 2024 postseason ncaa black "state" script over white maroon hat no stripe maroon/black/white kohn
+      296: { elements: [2022 Maroon 85s], number: "44", player: Hunter Hines, file: [2022 Maroon 85s, 2022 Maroon 85s 44] }  # 2025 maroon 85 over white double stripe maroon/maroon/white hines
+      297: { elements: [2021 White 85s], number: "18", player: Noah Sullivan, file: [2021 White 85s Grad, 2021 White 85s 18 Grad] }  # 2025 white 85 double stripe maroon/white/white sullivan
+      298: { elements: [2023 Black], number: "55", player: Joe Powell, file: 2023 Black 55 Grad }  # 2025 black "state" script over white with white hat double stripe white/black/white powell
+      299: { elements: [2020 Gray], number: "35", player: Ben Davis, file: [2020 Gray 35, 2020 Gray 35 Davis] }  # 2025 gray "state" script maroon/gray/gray davis
+      300: { elements: [2025 White Pinstripes], number: "3", player: Ace Reese, file: [2025 White Pinstripes, 2025 White Pinstripes 3] }  # 2025 white ms pinstripes maroon/whitepins/whitepins reese
+      301: { elements: [2023 Black], number: "12", player: Evan Siary }  # 2025 black "state" script over white with maroon hat double stripe maroon/black/white siary
+      302: { elements: [2024 Maroon], number: "2", player: Sawyer Reeves, file: [2024 Maroon Grad, 2024 Maroon 2 Grad] }  # 2025 maroon "state" script over white with maroon hat double stripe maroon/maroon/white reeves
+      303: { elements: [2025 Gray Pinstripes], number: "38", player: Bryce Chance, file: [2025 Gray Pinstripes Grad, 2025 Gray Pinstripes 38 Grad] }  # 2025 gray ms pinstripes maroon/graypins/graypins chance
+      304: { elements: [2024 Maroon], number: "49", player: Gatlin Sanders, file: [2024 Maroon, 2024 Maroon 49] }  # 2025 maroon "state" script over gray with maroon hat maroon/maroon/gray sanders
+      305: { elements: [2022 Maroon 85s], number: "9", player: Pico Kohn, file: [2022 Maroon 85s, 2022 Maroon 85s 9] }  # 2025 maroon 85 over white with camo hat double stripe camo/maroon/white kohn
+      306: { elements: [2022 Maroon 85s], number: "34", player: Gehrig Frei, file: [2022 Maroon 85s, 2022 Maroon 85s 34] }  # 2025 maroon 85 over gray maroon/maroon/gray frei
+      307: { elements: [2025 White Pinstripes], number: "18", player: Noah Sullivan, file: [2025 White Pinstripes Grad, 2025 White Pinstripes 18 Grad] }  # 2025 postseason white ms pinstripes maroon/whitepins/whitepins sullivan
+      308: { elements: [2022 Maroon 85s], number: "38", player: Bryce Chance, file: [2022 Maroon 85s Grad NCAA, 2022 Maroon 85s 38 Grad], patches: [NCAA] }  # 2025 postseason ncaa maroon 85 over gray maroon/maroon/gray chance
+      309: { elements: [2023 Black], number: "44", player: Hunter Hines, file: [2023 Black 44 NCAA, 2023 Black 44], patches: [NCAA] }  # postseason ncaa black "state" script over white maroon hat double stripe maroon/black/white hines
+      310: { elements: [2025 White Pinstripes], number: "17", player: Stone Simmons, file: [2025 White Pinstripes Grad NCAA, 2025 White Pinstripes 17 NCAA Grad], patches: [NCAA] }  # 2025 postseason ncaa white ms pinstripes maroon/whitepins/whitepins simmons
+      311: { elements: [2022 Maroon 85s], number: "55", player: Joe Powell, file: [2022 Maroon 85s Grad NCAA, 2022 Maroon 85s 55 Grad], patches: [NCAA] }  # 2025 postseason ncaa maroon 85 over white double stripe maroon/maroon/white powell
+      312: { elements: [2026 Maroon 85s], number: "3", player: Ace Reese, file: [2026 Maroon 85s, 2026 Maroon 85s 3] }  # 2026 maroon 85 over white double stripe maroon/maroon/white reese
+      313: { elements: [2026 White 85s], number: "38", player: Bryce Chance, file: [2026 White 85s Grad, 2026 White 85s 38 Grad] }  # 2026 white 85 over white double stripe maroon/white/white chance
+      314: { elements: [2025 White Pinstripes], number: "2", player: Jacob Parker, file: [2025 White Pinstripes, 2025 White Pinstripes 2] }  # 2026 white ms pinstripes maroon/whitepins/whitepins parker
+      315: { elements: [2025 Gray Pinstripes], number: "4", player: Tomas Valincius, file: [2025 Gray Pinstripes, 2025 Gray Pinstripes 4] }  # 2026 gray ms pinstripes maroon/graypins/graypins valincius
+      316: { elements: [2026 Black], number: "34", player: Gehrig Frei, file: 2026 Black 34 Grad }  # 2026 black "state" script over white with maroon hat double stripe maroon/black/white frei
+      317: { elements: [2026 Black], number: "18", player: Noah Sullivan, file: 2026 Black 18 Grad }  # 2026 black "state" script over white pins with maroon hat maroon/black/whitepins sullivan
+      318: { elements: [2026 Gray], number: "14", player: Vytas Valincius, file: 2026 Gray 14 Grad }  # 2026 dark gray "state" script with dark gray hat darkgray/darkgray/darkgray valincius
+      319: { elements: [2026 Gray], number: "7", player: Reed Stallman, file: 2026 Gray 7 Grad }  # 2026 dark gray "state" script with maroon hat maroon/darkgray/darkgray stallman
+      320: { elements: [2026 Maroon 85s], number: "21", player: Kevin Milewski, file: [2026 Maroon 85s, 2026 Maroon 85s 21] }  # 2026 maroon 85 over white with camo hat double stripe camo/maroon/white milewski
+      321: { elements: [2026 White 85s], number: "14", player: Vytas Valincius, file: [2026 White 85s Grad, 2026 White 85s 14 Grad] }  # 2026 postseason white 85 over white double stripe maroon/white/white valincius
+      322: { elements: [2026 Maroon 85s], number: "9", player: Ryder Woodson, file: [2026 Maroon 85s, 2026 Maroon 85s 9] }  # 2026 postseason maroon 85 over white double stripe maroon/maroon/white woodson
+      323: { elements: [2026 Maroon 85s], number: "11", player: Duke Stone, file: [2026 Maroon 85s NCAA, 2026 Maroon 85s 11], patches: [NCAA] }  # 2026 postseason ncaa maroon 85 over white double stripe maroon/maroon/white stone
+      324: { elements: [2025 White Pinstripes], number: "4", player: Tomas Valincius, file: [2025 White Pinstripes NCAA, 2025 White Pinstripes 4 NCAA], patches: [NCAA] }  # 2026 postseason ncaa white ms pinstripes maroon/whitepins/whitepins valincius
+      325: { elements: [2025 Gray Pinstripes], number: "2", player: Jacob Parker, file: [2025 Gray Pinstripes NCAA, 2025 Gray Pinstripes 2 NCAA], patches: [NCAA] }  # 2026 postseason ncaa gray ms pinstripes maroon/graypins/graypins parker
+      326: { elements: [2025 Gray Pinstripes], number: "21", player: Kevin Milewski, file: [2025 Gray Pinstripes NCAA, 2025 Gray Pinstripes 21 NCAA], patches: [NCAA] }  # 2026 postseason ncaa gray ms pinstripes maroon/graypins/graypins milewski
+      327: { elements: [2025 White Pinstripes], number: "2", player: Jacob Parker, file: [2025 White Pinstripes NCAA, 2025 White Pinstripes 2 NCAA], patches: [NCAA] }  # 2026 postseason ncaa white ms pinstripes maroon/whitepins/whitepins parker
+    pants:
+      1: [2020 Gray]  # 2020 gray "state" script maroon/gray/gray jordan
+      2: [2020 White]  # 2020 maroon 85 over white double stripe maroon/maroon/white macleod
+      3: [2017 White Pinstripes]  # 2020 maroon 85 over white pins maroon/maroon/whitepins price
+      4: [2020 White]  # 2020 white 85 double stripe maroon/white/white westburg
+      5: { elements: [2019 White], held: true }  # 2020 white state single stripe maroon/white/white bednar
+      6: [2017 White Pinstripes]  # 2020 white "state" pinstripes maroon/whitepins/whitepins hatcher
+      7: [2019 Black]  # 2020 black 85 over black black/black/black foscue
+      8: [2019 White]  # 2019 postseason white 85 single stripe maroon/white/white halter
+      9: [2019 Gray]  # 2019 postseason maroon 85 over gray maroon/maroon/gray small
+      10: [2019 White]  # 2019 postseason white 85 single stripe maroon/white/white jordan
+      11: [2019 White]  # 2019 postseason white state single stripe maroon/white/white jordan
+      12: [2019 White]  # 2019 postseason maroon 85 over white single stripe maroon/maroon/white allen
+      13: [2019 Black]  # 2019 postseason black 85 over black black/black/black mangum
+      14: [2019 Black]  # 2019 postseason black 85 over black black/black/black skelton
+      15: [2019 Black]  # 2019 cws black 85 over black black/black/black gilbert
+      16: [2019 White]  # 2019 cws white 85 single stripe maroon/white/white mangum
+      17: [2019 Gray]  # 2019 cws maroon 85 over gray maroon/maroon/gray ginn
+      18: [2019 White]  # 2019 maroon 85 over white single stripe maroon/maroon/white small
+      19: [2019 Gray]  # 2019 maroon 85 over gray maroon/maroon/gray gordon
+      20: [2019 White]  # 2019 white 85 single stripe maroon/white/white foscue
+      21: [2019 White]  # 2019 white state single stripe maroon/white/white mangum
+      22: [2017 White Pinstripes]  # 2019 white "state" pinstripes maroon/whitepins/whitepins plumlee
+      23: [2016 Gray Pinstripes]  # 2019 gray ms pinstripes maroon/graypins/graypins allen
+      24: [2019 Gray]  # 2019 gray ms vests maroon/gray/gray ginn
+      25: [2019 Black]  # 2019 black 85 over black black/black/black macnamee
+      26: [2019 White]  # 2019 alex wilcox teal single stripe maroon/teal/white skelton
+      27: { elements: [2010 White], held: true }  # 2018 postseason maroon 85 over white single stripe maroon/maroon/white skelton
+      28: [2018 Black]  # 2018 postseason black 85 over black black/black/black mangum
+      29: [2016 Gray Pinstripes]  # 2018 postseason gray ms pinstripes maroon/graypins/graypins france
+      30: { elements: [2010 White], held: true }  # 2018 postseason maroon 85 over white single stripe maroon/maroon/white macnamee
+      31: [2016 Gray Pinstripes]  # 2018 postseason gray ms pinstripes maroon/graypins/graypins alexander
+      32: [2017 White Pinstripes]  # 2018 cws white "state" pinstripes maroon/whitepins/whitepins alexander
+      33: [2016 Gray Pinstripes]  # 2018 cws gray ms pinstripes maroon/graypins/graypins westburg
+      34: { elements: [2010 White], held: true }  # 2018 cws maroon 85 over white single stripe maroon/maroon/white Stovall
+      35: [2018 Black]  # 2018 cws black 85 over black black/black/black gordon
+      36: { elements: [2010 White], held: true }  # 2018 maroon 85 over white single stripe maroon/maroon/white allen
+      37: [2017 White Pinstripes]  # 2018 maroon 85 over white pins maroon/maroon/whitepins pilkington
+      38: [2017 White Pinstripes]  # 2018 maroon ms over white pins maroon/maroon/whitepins stovall
+      39: { elements: [2010 White], held: true }  # 2018 white 85 single stripe maroon/white/white mangum
+      40: [2017 White Pinstripes]  # 2018 white "state" pinstripes maroon/whitepins/whitepins macnamee
+      41: [2016 Gray Pinstripes]  # 2018 gray ms pinstripes maroon/graypins/graypins small
+      42: { elements: [2010 White], held: true }  # 2018 black 85 over white single stripe maroon/black/white self
+      43: [2018 Black]  # 2018 black 85 over black black/black/black france
+      44: { elements: [2010 White], held: true }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white rooker
+      45: { elements: [2010 White], held: true }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white pilkington
+      46: { elements: [2010 White], held: true }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white gordon
+      47: { elements: [2010 White], held: true }  # 2017 postseason inverted white 85 single stripe maroon/white/white stovall
+      48: { elements: [2010 White], held: true }  # 2017 postseason inverted white 85 single stripe maroon/white/white billingsley
+      49: { elements: [2010 White], held: true }  # 2017 postseason inverted white 85 single stripe maroon/white/white rooker
+      50: { elements: [2010 White], held: true }  # 2017 postseason maroon ms over white single stripe maroon/maroon/white mangum
+      51: { elements: [2010 White], held: true }  # 2017 postseason inverted white 85 single stripe maroon/white/white bragg
+      52: { elements: [2010 White], held: true }  # 2017 maroon ms over white single stripe maroon/maroon/white brown
+      53: [2017 White Pinstripes]  # 2017 maroon ms over white pins maroon/maroon/whitepins gridley
+      54: [2016 Gray Pinstripes]  # 2017 maroon ms over gray pins maroon/maroon/graypins pilkington
+      55: { elements: [2010 White], held: true }  # 2017 inverted white 85 single stripe maroon/white/white mangum
+      56: [2017 White Pinstripes]  # 2017 white "state" pinstripes maroon/whitepins/whitepins rooker
+      57: [2016 Gray Pinstripes]  # 2017 gray ms pinstripes maroon/graypins/graypins self
+      58: { elements: [2010 White], held: true }  # 2016 postseason white ms single stripe maroon/white/white collins
+      59: { elements: [2010 White], held: true }  # 2016 postseason maroon ms over white single stripe maroon/maroon/white gridley
+      60: { elements: [2010 White], held: true }  # 2016 postseason maroon ms over white single stripe maroon/maroon/white lowe
+      61: [2015 White]  # 2016 postseason maroon ms over white no stripe maroon/maroon/white rooker
+      62: [2016 Gray Pinstripes]  # 2016 postseason gray ms pinstripes maroon/graypins/graypins collins
+      63: { elements: [2010 White], held: true }  # 2016 postseason inverted white 85 single stripe maroon/white/white houston
+      64: [2016 Gray Pinstripes]  # 2016 postseason gray ms pinstripes maroon/graypins/graypins sexton
+      65: { elements: [2010 White], held: true }  # 2016 maroon ms over white single stripe maroon/maroon/white hudson
+      66: { elements: [2010 White], held: true }  # 2016 white ms single stripe maroon/white/white sexton
+      68: { elements: [2010 White], held: true }  # 2016 black 85 over white single stripe with maroon hat maroon/black/white collins
+      69: { elements: [2010 White], held: true }  # 2016 digital camo ms over white single stripe maroon/camo/white rooker
+      70: [2015 White]  # 2016 maroon ms over white no stripe maroon/maroon/white hudson
+      71: [2015 White]  # 2016 white ms no stripe maroon/white/white sexton
+      72: [2015 White]  # 2016 white ms with white panel hat no stripe maroonwhitepanel/white/white humphreys
+      73: [2015 White]  # 2016 inverted white 85 no stripe maroon/white/white robson
+      74: [2016 Gray Pinstripes]  # 2016 gray ms pinstripes maroon/graypins/graypins mangum
+      75: [2015 White]  # 2016 black 85 over white no stripe with maroon hat maroon/black/white collins
+      76: [2015 White]  # 2016 black 85 over white no stripe with black hat black/black/white kruger
+      77: [2015 White]  # 2016 mossy oak camo 85 over white no stripe camo/camo/white lowe
+      78: [2015 White]  # 2016 digital camo ms over white no stripe maroon/camo/white rooker
+      79: { elements: [2010 White], held: true }  # 2015 maroon ms over white single stripe maroon/maroon/white robson
+      80: [2015 White]  # 2015 maroon ms over white no stripe maroon/maroon/white robson
+      81: [2015 White Pinstripes]  # 2015 maroon ms over white pins maroon/maroon/whitepins robson
+      82: { elements: [2010 Gray], held: true }  # 2015 maroon ms over gray maroon/maroon/gray robson
+      83: { elements: [2010 White], held: true }  # 2015 maroon 85 over white single stripe maroon/maroon/white rea
+      84: [2015 White Pinstripes]  # 2015 maroon 85 over white pins maroon/maroon/whitepins rea
+      85: { elements: [2010 Gray], held: true }  # 2015 maroon 85 over gray maroon/maroon/gray rea
+      86: [2014 Cream]  # 2015 cream ms with maroon hat maroon/cream/cream gridley
+      87: [2014 Cream]  # 2015 cream ms with cream hat cream/cream/cream gridley
+      88: { elements: [2010 White], held: true }  # 2015 white ms single stripe maroon/white/white heck
+      89: { elements: [2010 Gray], held: true }  # 2015 gray "mississippi state" script maroon/gray/gray brown
+      90: [2015 White Pinstripes]  # 2015 white ms pinstripes maroon/whitepins/whitepins britton
+      91: { elements: [2015 White], file: 2015 White Black Belt }  # 2015 black 85 over white no stripe blackwhitepanel/black/white holland
+      92: [2018 Black]  # 2015 black 85 over black blackwhitepanel/black/black holland
+      93: [2015 Natural Wool]  # 2015 wool fauxbacks maroon/wool/wool mitchell
+      94: { elements: [2015 White], file: 2015 White Green Belt }  # 2015 white st pats day no stripe greenwhitepanel/white/white laster
+      95: { elements: [2010 White], held: true }  # 2015 digital camo ms over white single stripe maroon/camo/white humphreys
+      96: { elements: [2010 Gray], held: true }  # 2014 postseason maroon 85 over gray maroon/maroon/gray heck
+      97: [2014 Cream]  # 2014 postseason cream ms with maroon hat maroon/cream/cream bradford
+      98: [2013 White Pinstripes]  # 2014 postseason maroon ms over white pins maroon/maroon/whitepins vickerson
+      99: { elements: [2010 Gray], held: true }  # 2014 postseason maroon ms over gray maroon/maroon/gray holder
+      100: [2013 White Pinstripes]  # 2014 postseason maroon ms over white pins maroon/maroon/whitepins pirtle
+      101: { elements: [2012 White], held: true }  # 2014 postseason maroon 85 over white double stripe maroon/maroon/white lindgren
+      102: { elements: [2010 White], held: true }  # 2014 maroon ms over white single stripe maroon/maroon/white mitchell
+      104: { elements: [2010 Gray], held: true }  # 2014 maroon ms over gray maroon/maroon/gray mitchell
+      105: { elements: [2012 White], held: true }  # 2014 maroon 85 over white double stripe maroon/maroon/white holder
+      106: { elements: [2010 White], held: true }  # 2014 maroon 85 over white single stripe maroon/maroon/white holder
+      107: [2013 White Pinstripes]  # 2014 maroon 85 over white pins maroon/maroon/whitepins holder
+      108: { elements: [2010 Gray], held: true }  # 2014 maroon 85 over gray maroon/maroon/gray holder
+      109: { elements: [2012 White], held: true }  # 2014 white 85 double stripe maroon/white/white pirtle
+      110: { elements: [2012 White], held: true }  # 2014 white 85 with camo hat double stripe camo/white/white pirtle
+      111: { elements: [2010 White], held: true }  # 2014 white ms vests single stripe maroon/white/white lindgren
+      112: { elements: [2012 White], held: true }  # 2014 white ms vests double stripe maroon/white/white lindgren
+      113: [2013 White Pinstripes]  # 2014 white ms pinstripes maroon/whitepins/whitepins lindgren
+      114: [2014 Cream]  # 2014 cream ms with maroon hat maroon/cream/cream collins
+      115: [2014 Cream]  # 2014 cream ms with cream hat cream/cream/cream heck
+      116: { elements: [2010 White], held: true }  # 2014 black ms over white single stripe maroon/black/white detz
+      117: { elements: [2012 White], held: true }  # 2014 black ms over white double stripe maroon/black/white detz
+      118: [2013 White Pinstripes]  # 2014 black ms over white pins maroon/black/whitepins bracewell
+      119: { elements: [2010 Gray], held: true }  # 2014 black ms over gray maroon/black/gray bradford
+      120: [2014 White]  # 2014 white hail state maroon/white/white britton
+      121: [2014 Gray]  # 2014 gray hail state maroon/darkgray/darkgray brown
+      122: { elements: [2010 White], held: true }  # 2014 adidas rainbow over white single stripe maroon/white/white rea
+      123: { elements: [2012 White], held: true }  # 2014 adidas rainbow over white double stripe maroon/white/white rea
+      124: [2013 White Pinstripes]  # 2014 adidas rainbow over white pins maroon/white/whitepins vickerson
+      125: { elements: [2012 White], held: true }  # 2014 white pink mothers day double stripe maroon/white/white armstrong
+      126: [2012 White]  # 2013 postseason white 85 double stripe maroon/white/white slauter
+      127: [2010 Gray]  # 2013 postseason maroon 85 over gray maroon/maroon/gray rea
+      128: [2010 Gray]  # 2013 postseason maroon 85 over gray maroon/maroon/gray frazier
+      129: [2013 White Pinstripes]  # 2013 postseason maroon ms over white pins maroon/maroon/whitepins renfroe
+      130: { elements: [2010 White], held: true }  # 2013 postseason maroon ms over white single stripe maroon/maroon/white graveman
+      131: [2010 Gray]  # 2013 postseason maroon 85 over gray maroon/maroon/gray mitchell
+      132: [2012 White]  # 2013 postseason maroon 85 over white double stripe maroon/maroon/white frost
+      133: { elements: [2010 White], held: true }  # 2013 postseason maroon ms over white single stripe maroon/maroon/white girodo
+      134: { elements: [2010 White], held: true }  # 2013 cws maroon ms over white single stripe maroon/maroon/white holder
+      135: [2013 White Pinstripes]  # 2013 cws maroon 85 over white pins maroon/maroon/whitepins girodo
+      136: [2013 White Pinstripes]  # 2013 cws white ms pinstripes maroon/whitepins/whitepins renfroe
+      137: [2013 White Pinstripes]  # 2013 cws white ms pinstripes maroon/whitepins/whitepins pirtle
+      138: [2010 Gray]  # 2013 cws maroon 85 over gray maroon/maroon/gray frazier
+      139: { elements: [2010 White], held: true }  # 2013 maroon ms over white single stripe maroon/maroon/white mitchell
+      140: [2013 White Pinstripes]  # 2013 maroon ms over white pins maroon/maroon/whitepins fitts
+      141: [2010 Gray]  # 2013 maroon ms over gray maroon/maroon/gray graveman
+      142: [2012 White]  # 2013 maroon 85 over white double stripe maroon/maroon/white frazier
+      143: [2013 White Pinstripes]  # 2013 maroon 85 over white pins maroon/maroon/whitepins pirtle
+      144: [2010 Gray]  # 2013 maroon 85 over gray maroon/maroon/gray girodo
+      145: { elements: [2010 White], held: true }  # 2013 white ms vests single stripe maroon/white/white porter
+      146: [2012 White]  # 2013 white 85 double stripe maroon/white/white pollorena
+      147: [2013 White Pinstripes]  # 2013 white ms pinstripes maroon/whitepins/whitepins renfroe
+      148: [2013 White Pinstripes]  # 2013 white ms pinstripes with boston strong hat maroon/whitepins/whitepins holder
+      149: [2013 White Pinstripes]  # 2013 black ms over white pins with maroon hat maroon/black/whitepins bradford
+      150: [2010 Gray]  # 2013 black ms over gray with maroon hat maroon/black/gray ammirati
+      151: [2013 White Pinstripes]  # 2013 black ms over white pins with green hat green/black/whitepins henderson
+      152: { elements: [2010 White], held: true }  # 2013 black ms over white single stripe with black hat black/black/white detz
+      153: [2010 Gray]  # 2013 black ms over gray with black hat black/black/gray rea
+      154: [2010 Gray]  # 2012 postseason maroon ms over gray maroon/maroon/gray stratton
+      155: [2010 Gray]  # 2012 postseason maroon ms over gray maroon/maroon/gray frazier
+      156: [2012 White]  # 2012 postseason white 85 double stripe maroon/white/white renfroe
+      157: { elements: [2010 White], held: true }  # 2012 postseason maroon 85 over white single stripe maroon/maroon/white routt
+      158: { elements: [2010 White], held: true }  # 2012 postseason maroon 85 over white single stripe maroon/maroon/white mitchell
+      159: { elements: [2010 White], held: true }  # 2012 maroon ms over white single stripe maroon/maroon/white renfroe
+      160: [2010 Gray]  # 2012 maroon ms over gray maroon/maroon/gray rea
+      161: { elements: [2010 White], held: true }  # 2012 maroon 85 over white single stripe maroon/maroon/white stratton
+      162: [2012 White]  # 2012 maroon 85 over white double stripe with green hat green/maroon/white porter
+      163: [2012 White]  # 2012 white 85 double stripe maroon/white/white frazier
+      164: { elements: [2010 White], held: true }  # 2012 white ms vests single stripe maroon/white/white holder
+      165: { elements: [2010 White], held: true }  # 2012 black ms over white single stripe maroon/black/white routt
+      166: [2010 Gray]  # 2012 black ms over gray maroon/black/gray henderson
+      167: { elements: [2010 White], held: true }  # 2012 black ms over white single stripe with black hat black/black/white bradford
+      168: [2010 Gray]  # 2012 black ms over gray with black hat black/black/gray pollorena
+      169: [2010 Gray]  # 2011 postseason maroon ms over gray maroon/maroon/gray pollorena
+      170: [2010 Gray]  # 2011 postseason maroon ms over gray maroon/maroon/gray vickerson
+      171: [2010 White]  # 2011 postseason maroon ms over white single stripe maroon/maroon/white routt
+      172: [2010 White]  # 2011 maroon ms over white single stripe maroon/maroon/white mitchell
+      173: [2010 Gray]  # 2011 maroon ms over gray maroon/maroon/gray routt
+      174: [2010 White]  # 2011 maroon 85 over white single stripe maroon/maroon/white vickerson
+      175: [2010 Gray]  # 2011 maroon 85 over gray maroon/maroon/gray bradford
+      176: [2010 White]  # 2011 maroon ms over white single stripe with white american flag hat white/maroon/white shepard
+      177: [2010 White]  # 2011 white ms vests single stripe maroon/white/white pollorena
+      178: [2010 White]  # 2011 black ms over white single stripe maroon/black/white parks
+      179: [2010 Gray]  # 2011 black ms over gray maroon/black/gray brownlee
+      180: [2007 White]  # 2007 postseason white state no stripe maroon/white/white easley
+      181: [2005 Gray]  # 2007 postseason maroon "state" over gray maroon/maroon/gray mccaskill
+      182: [2007 White]  # 2007 postseason white state no stripe maroon/white/white mccaskill
+      183: [2005 Gray]  # 2007 postseason maroon "state" over gray maroon/maroon/gray pigott
+      184: [2007 White]  # 2007 postseason white state no stripe maroon/white/white moreland
+      185: [2007 White]  # 2007 postseason white state no stripe maroon/white/white powers
+      186: [2005 Gray]  # 2007 postseason maroon "state" over gray maroon/maroon/gray moreland
+      187: [2005 Gray]  # 2007 cws maroon "state" over gray maroon/maroon/gray easley
+      188: [2007 White]  # 2007 cws white state no stripe maroon/white/white rea
+      189: [2005 Gray]  # 2006 postseason maroon "state" over gray maroon/maroon/gray rea
+      190: [2005 White B]  # 2006 postseason white state double stripe maroon/white/white berkery
+      191: [2005 White A]  # 2005 postseason maroon state over white single stripe maroon/maroon/white corley
+      192: [2005 White A]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white gant
+      193: [2005 White A]  # 2005 postseason maroon state over white single stripe maroon/maroon/white butts
+      194: [2005 White B]  # 2005 postseason maroon bulldogs over white double stripe maroon/maroon/white hunter
+      195: [2005 Gray]  # 2005 postseason maroon state over gray maroon/maroon/gray berkery
+      196: [2005 White A]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white rea
+      197: [2005 White B]  # 2005 postseason white state double stripe maroon/white/white crosby
+      198: [2005 White A]  # 2005 postseason maroon bulldogs over white single stripe maroon/maroon/white butts
+      199: [1999 Gray Pinstripes]  # 2004 postseason gray ms pinstripe vests maroon/graypins/graypins hunter
+      200: [1988 White]  # 2003 postseason white ms single stripe maroon/white/white maholm
+      201: [1989 Gray]  # 2003 postseason maroon state over gray maroon/maroon/gray corley
+      202: [1989 Gray]  # 2003 postseason maroon "bulldogs" over gray maroon/maroon/gray maniscalco
+      203: [1988 White]  # 2003 postseason white ms single stripe maroon/white/white tatum
+      204: [1998 White Pinstripes]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins jones
+      205: [1999 Gray Pinstripes]  # 2001 postseason maroon state over gray pins maroon/maroon/graypins brinson
+      206: [1998 White Pinstripes]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins brinson
+      207: [1999 Gray Pinstripes]  # 2001 postseason maroon state over gray pins maroon/maroon/graypins papelbon
+      208: [1998 White Pinstripes]  # 2001 postseason white ms pinstripes maroon/whitepins/whitepins maholm
+      209: [1998 White Pinstripes]  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins donovan
+      210: [1999 Gray Pinstripes]  # 2000 postseason maroon "bulldogs" over gray pins maroon/maroon/graypins freed
+      211: [1998 White Pinstripes]  # 2000 postseason maroon state over white pins maroon/maroon/whitepins willingham
+      212: [1998 White Pinstripes]  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins martin
+      213: [1999 Gray Pinstripes]  # 2000 postseason gray ms pinstripe vests maroon/graypins/graypins rock
+      214: [1998 White Pinstripes]  # 2000 postseason white ms pinstripes maroon/whitepins/whitepins chapman
+      215: [1989 Gray]  # 1998 cws maroon "bulldogs" over gray maroon/maroon/gray bryan
+      216: [1989 Gray]  # 1998 cws maroon "bulldogs" over gray maroon/maroon/gray lee
+      217: [1998 White Pinstripes]  # 1998 cws white ms pinstripes maroon/whitepins/whitepins freeman
+      218: [1989 Gray]  # 1997 cws gray "mississippi state" script maroon/gray/gray scioneaux
+      219: [1988 White]  # 1997 cws maroon state over white single stripe maroon/maroon/white wiese
+      220: [1989 Gray]  # 1997 cws maroon state over gray maroon/maroon/gray lee
+      221: [1989 Gray]  # 1990 cws gray "mississippi state" script maroon/gray/gray reed
+      222: [1989 Gray]  # 1990 cws gray "mississippi state" script maroon/gray/gray cohen
+      223: [1988 White]  # 1990 white ms single stripe maroon/white/white mitchell
+      224: [1975 White]  # 1985 cws white 85 no stripe maroon/white/white palmerio
+      225: [1977 Gray]  # 1985 cws maroon 85 over gray maroon/maroon/gray clark
+      226: [1975 White]  # 1985 cws white 85 no stripe maroon/white/white van cleve
+      227: [1975 White]  # 1985 cws white 85 no stripe maroon/white/white thigpen
+      228: [1975 White]  # 1981 cws maroon 85 over white no stripe maroon/maroon/white gillaspie
+      229: [1977 Gray]  # 1981 cws maroon 85 over gray maroon/maroon/gray loe
+      230: [1975 White]  # 1981 cws maroon 85 over white no stripe maroon/maroon/white castoria
+      231: [1975 White]  # 1979 cws maroon 85 over white no stripe maroon/maroon/white kurtz
+      232: [1977 Gray]  # 1979 cws maroon 85 over gray maroon/maroon/gray conner
+      233: [1975 White]  # 1979 cws maroon 85 over white no stripe maroon/maroon/white dixon
+      234: [1966 White Pinstripes]  # 1971 cws white "state" pinstripes maroon/whitepins/whitepins still
+      235: [1966 White Pinstripes]  # 1971 cws white "state" pinstripes maroon/whitepins/whitepins croswell
+      236: [2020 White]  # 2021 white 85 double stripe maroon/white/white jordan
+      237: [2020 White]  # 2021 maroon 85 over white double stripe maroon/maroon/white sims
+      238: [2020 Gray]  # 2021 maroon 85 over gray maroon/maroon/gray macleod
+      239: [2019 Black]  # 2021 black 85 over black black/black/black james
+      240: [2021 White Pinstripes]  # 2021 white ms pinstripes maroon/whitepins/whitepins allen
+      241: [2021 Cream]  # 2021 cream "state" script maroon/cream/cream dubrule
+      242: [2020 Gray]  # 2021 gray "state" script maroon/gray/gray bednar
+      243: [2021 Gray Pinstripes]  # 2021 gray ms pinstripes maroon/graypins/graypins tanner
+      244: [2020 White]  # 2021 postseason white 85 double stripe maroon/white/white c smith
+      245: [2020 White]  # 2021 postseason maroon 85 over white double stripe maroon/maroon/white hancock
+      246: [2020 White]  # 2021 postseason white 85 double stripe maroon/white/white james
+      247: [2020 Gray]  # 2021 postseason gray "state" script maroon/gray/gray harding
+      248: [2019 Black]  # 2021 postseason black 85 over black black/black/black macleod
+      249: [2020 White]  # 2021 postseason maroon 85 over white double stripe maroon/maroon/white tanner
+      250: [2020 Gray]  # 2021 cws gray "state" script maroon/gray/gray bednar
+      251: [2020 White]  # 2021 cws white 85 double stripe maroon/white/white leggett
+      252: [2020 White]  # 2021 cws white 85 double stripe maroon/white/white johnson
+      253: [2020 White]  # 2021 cws maroon 85 over white double stripe maroon/maroon/white allen
+      254: [2020 White]  # 2021 cws maroon 85 over white double stripe maroon/maroon/white cumbest
+      255: [2020 Gray]  # 2021 cws gray "state" script maroon/gray/gray james
+      256: [2020 White]  # 2021 cws maroon 85 over white double stripe maroon/maroon/white bednar
+      257: { elements: [2020 White], held: true }  # 2022 maroon 85 over white double stripe maroon/maroon/white yeager
+      258: { elements: [2020 White], held: true }  # 2022 white 85 double stripe maroon/white/white hines
+      259: [2021 White Pinstripes]  # 2022 white ms pinstripes maroon/whitepins/whitepins hancock
+      260: [2021 Cream]  # 2022 cream "state" script maroon/cream/cream cumbest
+      261: [2020 Gray]  # 2022 gray "state" script maroon/gray/gray johnson
+      262: [2021 Gray Pinstripes]  # 2022 gray ms pinstripes maroon/graypins/graypins james
+      263: [2022 White]  # 2022 maroon state over white no stripe maroon/maroon/white tanner
+      264: [2021 White Pinstripes]  # 2022 maroon 85 over white pinstipres maroon/maroon/whitepins c smith
+      265: { elements: [2020 White], held: true }  # 2023 maroon 85 over white double stripe maroon/maroon/white ledbetter
+      266: { elements: [2020 White], held: true }  # 2023 white 85 double stripe maroon/white/white larry
+      267: [2021 White Pinstripes]  # 2023 white ms pinstripes maroon/whitepins/whitepins hines
+      268: [2021 Cream]  # 2023 cream "state" script maroon/cream/cream hancock
+      269: [2020 Gray]  # 2023 gray "state" script maroon/gray/gray nixon
+      270: [2021 Gray Pinstripes]  # 2023 gray ms pinstripes maroon/graypins/graypins smith
+      271: [2023 White]  # 2023 white "state" script with white hat no stripe white/white/white hunt
+      272: [2023 White]  # 2023 black "state" script over white with white hat no stripe white/black/white cijntje
+      273: [2023 White]  # 2023 white "state" script with maroon hat no stripe maroon/white/white jordan
+      274: [2023 White]  # 2023 black "state" script over white with maroon hat no stripe maroon/black/white dohm
+      275: [2020 Gray]  # 2023 maroon 85 over gray maroon/maroon/gray clark
+      277: [2021 White Pinstripes]  # 2024 white ms pinstripes maroon/whitepins/whitepins chance
+      278: [2023 White]  # 2024 black "state" script over white with white hat no stripe white/black/white hujsak
+      279: { elements: [2020 White], held: true }  # 2024 maroon 85 over white with camo hat double stripe camo/maroon/white stephen
+      280: { elements: [2020 White], held: true }  # 2024 white 85 double stripe maroon/white/white jordan
+      281: [2023 White]  # 2024 maroon "state" script over white with camo hat no stripe camo/maroon/white dohm
+      282: [2021 White Pinstripes]  # 2024 white ms pinstripes with camo hat camo/whitepins/whitepins hardin
+      283: [2020 Gray]  # 2024 gray "state" script maroon/gray/gray cijntje
+      284: [2023 White]  # 2024 maroon "state" script over white with maroon hat no stripe maroon/maroon/white powell
+      285: [2021 Gray Pinstripes]  # 2024 gray ms pinstripes maroon/graypins/graypins mershon
+      286: [2020 Gray]  # 2024 maroon "state" script over gray with maroon hat no stripe maroon/maroon/gray davis
+      287: [2023 White]  # 2024 black "state" script over white with maroon hat no stripe maroon/black/white hines
+      288: { elements: [2020 White], held: true }  # 2024 postseason white 85 double stripe maroon/white/white auger
+      289: [2020 Gray]  # 2024 postseason maroon 85 over gray maroon/maroon/gray hujsak
+      290: { elements: [2020 White], held: true }  # 2024 postseason white 85 double stripe maroon/white/white cjintje
+      291: { elements: [2020 White], held: true }  # 2024 postseason maroon 85 over white with camo hat double stripe camo/maroon/white jordan
+      292: { elements: [2020 White], held: true }  # 2024 postseason ncaa maroon 85 over white double stripe maroon/maroon/white jordan
+      293: [2020 Gray]  # 2024 postseason ncaa maroon 85 over gray maroon/maroon/gray hines
+      294: [2023 White]  # 2024 postseason ncaa black "state" script over white maroon hat no stripe maroon/black/white jordan
+      295: [2023 White]  # 2024 postseason ncaa black "state" script over white maroon hat no stripe maroon/black/white kohn
+      296: { elements: [2020 White], held: true }  # 2025 maroon 85 over white double stripe maroon/maroon/white hines
+      297: { elements: [2020 White], held: true }  # 2025 white 85 double stripe maroon/white/white sullivan
+      298: { elements: [2020 White], held: true }  # 2025 black "state" script over white with white hat double stripe white/black/white powell
+      299: [2020 Gray]  # 2025 gray "state" script maroon/gray/gray davis
+      300: [2025 White Pinstripes]  # 2025 white ms pinstripes maroon/whitepins/whitepins reese
+      301: { elements: [2020 White], held: true }  # 2025 black "state" script over white with maroon hat double stripe maroon/black/white siary
+      302: { elements: [2020 White], held: true }  # 2025 maroon "state" script over white with maroon hat double stripe maroon/maroon/white reeves
+      303: [2025 Gray Pinstripes]  # 2025 gray ms pinstripes maroon/graypins/graypins chance
+      304: [2020 Gray]  # 2025 maroon "state" script over gray with maroon hat maroon/maroon/gray sanders
+      305: { elements: [2020 White], held: true }  # 2025 maroon 85 over white with camo hat double stripe camo/maroon/white kohn
+      306: [2020 Gray]  # 2025 maroon 85 over gray maroon/maroon/gray frei
+      307: [2025 White Pinstripes]  # 2025 postseason white ms pinstripes maroon/whitepins/whitepins sullivan
+      308: [2020 Gray]  # 2025 postseason ncaa maroon 85 over gray maroon/maroon/gray chance
+      309: { elements: [2020 White], held: true }  # postseason ncaa black "state" script over white maroon hat double stripe maroon/black/white hines
+      310: [2025 White Pinstripes]  # 2025 postseason ncaa white ms pinstripes maroon/whitepins/whitepins simmons
+      311: { elements: [2020 White], held: true }  # 2025 postseason ncaa maroon 85 over white double stripe maroon/maroon/white powell
+      312: [2026 White]  # 2026 maroon 85 over white double stripe maroon/maroon/white reese
+      313: [2026 White]  # 2026 white 85 over white double stripe maroon/white/white chance
+      314: [2025 White Pinstripes]  # 2026 white ms pinstripes maroon/whitepins/whitepins parker
+      315: [2025 Gray Pinstripes]  # 2026 gray ms pinstripes maroon/graypins/graypins valincius
+      316: [2026 White]  # 2026 black "state" script over white with maroon hat double stripe maroon/black/white frei
+      317: [2025 White Pinstripes]  # 2026 black "state" script over white pins with maroon hat maroon/black/whitepins sullivan
+      318: [2026 Gray]  # 2026 dark gray "state" script with dark gray hat darkgray/darkgray/darkgray valincius
+      319: [2026 Gray]  # 2026 dark gray "state" script with maroon hat maroon/darkgray/darkgray stallman
+      320: [2026 White]  # 2026 maroon 85 over white with camo hat double stripe camo/maroon/white milewski
+      321: [2026 White]  # 2026 postseason white 85 over white double stripe maroon/white/white valincius
+      322: [2026 White]  # 2026 postseason maroon 85 over white double stripe maroon/maroon/white woodson
+      323: [2026 White]  # 2026 postseason ncaa maroon 85 over white double stripe maroon/maroon/white stone
+      324: [2025 White Pinstripes]  # 2026 postseason ncaa white ms pinstripes maroon/whitepins/whitepins valincius
+      325: [2025 Gray Pinstripes]  # 2026 postseason ncaa gray ms pinstripes maroon/graypins/graypins parker
+      326: [2025 Gray Pinstripes]  # 2026 postseason ncaa gray ms pinstripes maroon/graypins/graypins milewski
+      327: [2025 White Pinstripes]  # 2026 postseason ncaa white ms pinstripes maroon/whitepins/whitepins parker
