@@ -74,7 +74,9 @@ sources:
       State men's basketball seasons where a page exists. Mississippi State
       women's basketball's 2026-27 games, the season after its media
       guides, and the guides' disputed games checked against the season
-      and tournament pages.
+      and tournament pages. Mississippi State baseball's 2026 games, the
+      season after its record book, and the record book's games checked
+      against the game logs its season pages have.
     games: true
   msu-football-record-book:
     name: Mississippi State Football 2026 Media Guide, Program History
@@ -85,6 +87,26 @@ sources:
       year-by-year results: neutral sites, scores, forfeits and vacated
       results, and the head coach of each season.
     retrieved: 2026-12-20
+  msu-baseball-record-book:
+    name: Mississippi State Baseball 2026 Record Book
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/bb/2026/bb_26mg.pdf
+    used_for: >-
+      Mississippi State baseball schedules from 2011 through 2025 (its
+      all-time results, pages 56-86), its postseason games before 2011
+      that the HailStateUnis Database records, and the record of each of
+      those seasons.
+    retrieved: 2026-12-20
+    games: true
+  msu-baseball-season-stats:
+    name: Mississippi State baseball season statistics, 2011-2019
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/stats/bb/2014/teamstat.htm
+    used_for: >-
+      The record book's scores, dates and innings checked for every
+      Mississippi State baseball game from 2011 through 2019, and the
+      stadiums some of its box scores name.
+    retrieved: 2026-12-21
   msu-mens-basketball-record-book:
     name: Mississippi State Men's Basketball 2026-27 Media Guide
     publisher: Mississippi State Athletics

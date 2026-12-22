@@ -1,0 +1,336 @@
+"""Tests for baseball_games.py: matching legacy baseball games to the record book's and Wikipedia's, settling, and loading.
+
+Synthetic throughout: a small teams.yaml and import config in a throwaway
+project, a dump file, a record book whose text stands in for pdftotext's,
+and a Wikipedia page in its cache. The load test needs a Postgres server
+(TEST_DATABASE_URL) and skips without one.
+"""
+
+from datetime import date
+
+import baseball_games
+import helpers
+import hs_games
+import media_guide
+import pytest
+import wikipedia
+import yaml
+from pg import Problems
+from test_cfb_games import Connection
+from test_hs_games import sql_value
+
+MS = "Mississippi State"
+TEAMS = {
+    "teams": {
+        MS: None,
+        "Troy": None,
+        "LSU": None,
+        "Southern Miss": None,
+        "Lipscomb": None,
+        "Auburn": None,
+        "UCLA": None,
+        "Memphis": None,
+        "Samford": None,
+        "Florida": None,
+    }
+}
+CONFIG = {
+    "sport": "baseball",
+    "programs": [
+        {
+            "team": MS,
+            "schema": "baseballtabledata",
+            "full_from": 2013,
+            "through": 2013,
+            "guides": [{"url": "https://example.com/pdf/Book.pdf", "pages": [1, 2], "source": "msu-baseball-record-book"}],
+            "wikipedia": "{year} Mississippi State Bulldogs baseball team",
+        }
+    ],
+    "types": {
+        "SEC Game 1": {"conference_game": True},
+        "Midweek": {"conference_game": False},
+        "CWS Opening Game": {"event": "NCAA Tournament", "sub_event": "College World Series", "round": "Opening Game"},
+        "Other": None,
+    },
+    "coaches": {MS: {2013: [{"name": "John Cohen"}, {"name": "Interim", "note": "interim", "from": date(2013, 5, 1)}]}},
+    "names": {"LIPCOMB": "Lipscomb"},
+    "decisions": [
+        {"team": MS, "date": date(2013, 4, 18), "opponent": "Auburn", "field": "missing", "keep": "legacy"},
+        {"team": MS, "date": date(2013, 4, 19), "opponent": "Auburn", "game": 2, "field": "date", "keep": "legacy"},
+        {"team": MS, "date": date(2013, 4, 30), "opponent": "Memphis", "field": "missing", "keep": "legacy"},
+        {"team": MS, "date": date(2013, 5, 2), "opponent": "Samford", "field": "missing", "keep": "source"},
+        {"team": MS, "date": date(2013, 3, 5), "opponent": "Southern Miss", "field": "side", "keep": "legacy"},
+        {"team": MS, "date": date(2013, 3, 5), "opponent": "Southern Miss", "field": "score", "keep": "source"},
+        {"team": MS, "date": date(2013, 3, 6), "opponent": "LSU", "field": "conference", "keep": "legacy"},
+    ],
+    "games": [
+        {"team": MS, "date": date(2013, 5, 22), "opponent": "Florida", "event": "SEC Tournament", "round": "First Round"},
+        {"team": MS, "date": date(2013, 3, 2), "opponent": "Lipscomb", "game": 2, "innings": 9, "scheduled_innings": 7},
+        {"team": MS, "date": date(2013, 4, 30), "opponent": "Memphis", "note": "Called off, tied 1-1.", "venue": "AutoZone Park"},
+    ],
+    "venues": {"AutoZone Park": {"city": "Memphis", "state": "TN"}, "Dudy Noble Field": {"home_team": MS}},
+}  # fmt: skip
+
+BOOK = """\
+1998 1-1 (1-0 SEC)
+Head Coach: Pat McMahon
+2/19 NOBODY STATE 19-3 W (6 1/2)
+College World Series (Omaha, Neb.)
+5/30 vs. Troy 1-2 L 9
+2013 7-1 (3-0 SEC)
+Head Coach: John Cohen
+3/2 LIPCOMB 5-4 W 9
+3/2 LIPSCOMB 3-0 W 9
+Played in Pearl, Miss.
+3/5 vs. Southern Miss. 5-1 W (10)
+3/6 at LSU 2-1 W 9
+4/18 AUBURN * 6-3 W 9
+4/19 AUBURN * 3-1 W 9
+4/20 UCLA 8-0 W 7
+SEC Tournament (Hoover, Ala.)
+5/22 vs. Florida 1-4 L 9
+"""
+WIKI = """==Schedule and results==
+{|
+! colspan=2 | Regular season
+|- bgcolor="ccffcc"
+|February 13|| Troy || No. 4 || [[Dudy Noble Field]] • [[Starkville|Starkville, MS]] || '''W''' 6–5<sup>9</sup> || a || b || c || d || e || 1–0 || –
+|- bgcolor="bbbbbb"
+|February 14|| Troy || No. 4 || Dudy Noble Field • Starkville, MS || || colspan=8| '''rain'''
+|}
+==Rankings==
+"""
+SEASON = ["yr", "head_coach", "wins", "losses", "sec_wins", "sec_losses"]
+GAME = ["gameID", "yr", "gameday", "opponentName", "result", "points_for", "points_against", "type", "location", "dh",
+        "uniformID"]  # fmt: skip
+SEASONS = [(1998, "Pat McMahon", 1, 1, 1, 0), (2013, "John Cohen", 6, 1, 3, 0), (2026, "Brian", 1, 0, 0, 0)]
+GAMES = [
+    (1, 1998, "1998-05-30", "Troy", "Loss", 1, 2, "CWS Opening Game", "ncaaCWS", 0, 1),
+    (2, 2013, "2013-03-02", "Lipscomb", "Win", 3, 0, "Midweek", "home", 1, 1),
+    (3, 2013, "2013-03-02", "Lipscomb", "Win", 5, 4, "Midweek", "home", 2, 1),
+    (4, 2013, "2013-03-05", "Southern Miss", "Win", 5, 2, "Midweek", "road", 0, 1),
+    (5, 2013, "2013-03-06", "LSU", "Win", 2, 1, "SEC Game 1", "road", 0, 1),
+    (6, 2013, "2013-04-18", "Auburn", "SUSP", 6, 3, "SEC Game 1", "home", 0, 1),
+    (7, 2013, "2013-04-19", "Auburn", "Win", 6, 3, "SEC Game 1", "home", 2, 1),
+    (8, 2013, "2013-04-19", "Auburn", "Win", 3, 1, "SEC Game 1", "home", 1, 1),
+    (9, 2013, "2013-04-30", "Memphis", "CNLD", 1, 1, "Midweek", "neutral", 0, 1),
+    (10, 2013, "2013-05-02", "Samford", "Win", 1, 0, "Other", "road", 0, 1),
+    (11, 2026, "2026-02-13", "Troy", "Win", 6, 5, "Midweek", "home", 0, 1),
+]
+
+
+def dump_file(folder, seasons=SEASONS, games=GAMES) -> None:
+    """Write baseballtabledata's dump file with its season and game tables."""
+    parts = []
+    for table, cols, rows in (("season", SEASON, seasons), ("game", GAME, games)):
+        body = ",\n".join(f"  `{c}` text" for c in cols)
+        parts.append(f"CREATE TABLE `{table}` (\n{body}\n) ENGINE=InnoDB;")
+        values = ",".join("(" + ",".join(sql_value(v) for v in r) + ")" for r in rows)
+        parts.append(f"INSERT INTO `{table}` VALUES {values};")
+    (folder / "dump-baseballtabledata-202612171821.sql").write_text("\n".join(parts) + "\n")
+
+
+@pytest.fixture
+def site(project, tmp_path, monkeypatch) -> dict:
+    """A project with the small registry and config, a dump folder, a cached record book and a Wikipedia page."""
+    (project / "configs" / "teams.yaml").write_text(yaml.safe_dump(TEAMS))
+    (project / "configs" / "imports").mkdir(exist_ok=True)
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    dump_file(dump)
+    book = media_guide.pdf_path(project / baseball_games.GUIDE_CACHE, CONFIG["programs"][0]["guides"][0]["url"])
+    book.parent.mkdir(parents=True)
+    book.write_bytes(b"%PDF")
+    monkeypatch.setattr(media_guide, "record_book_text", lambda pdf, first, last: BOOK)
+    page = wikipedia.page_path(project / wikipedia.CACHE, "2026 Mississippi State Bulldogs baseball team")
+    page.parent.mkdir(parents=True)
+    page.write_text(WIKI)
+    s = {"root": project, "dump": dump, "book": book, "page": page}
+    config(s)
+    return s
+
+
+def config(site, **changes) -> None:
+    """Rewrite the import config with `changes`."""
+    (site["root"] / baseball_games.CONFIG).write_text(yaml.safe_dump({**CONFIG, **changes}))
+
+
+def build(site) -> dict:
+    """baseball_games.build on the site."""
+    return baseball_games.build(site["root"], site["dump"])
+
+
+def problems(site) -> list:
+    """The problems build raises."""
+    with pytest.raises(Problems) as e:
+        build(site)
+    return e.value.lines
+
+
+def run(site, *args, **kw) -> int:
+    """baseball_games.main on the site."""
+    command, *rest = args
+    return baseball_games.main([command, "--root", str(site["root"]), "--dump", str(site["dump"]), *rest], **kw)
+
+
+def test_build_settles_every_difference(site):
+    """Three seasons from two sources: records stored or derived, doubleheaders, a suspended game and a cancelled one."""
+    result = build(site)
+    seasons = {s["year"]: s for s in result["seasons"]}
+    assert seasons[1998]["record"] == {
+        "wins": 1, "losses": 1, "ties": 0, "conference_wins": 1, "conference_losses": 0, "conference_ties": 0,
+    }  # fmt: skip
+    assert "record" not in seasons[2013] and len(seasons[2013]["coach"]) == 2 and seasons[2026]["coach"] == "Brian"
+    games = {(str(g["date"]), g["game_of_day"]): g for g in result["games"]}
+    assert sorted(k[0] for k in games if k[0] < "2013") == ["1998-05-30"]
+    cws = games[("1998-05-30", None)]
+    assert (cws["event"], cws["sub_event"], cws["round"], cws["neutral"]) == (
+        "NCAA Tournament", "College World Series", "Opening Game", True,
+    )  # fmt: skip
+    # The legacy database's order for the doubleheader, matched by score; the second game's innings corrected.
+    first, second = games[("2013-03-02", 1)], games[("2013-03-02", 2)]
+    assert (first["home_score"], first["innings"], second["home_score"], second["innings"]) == (3, None, 5, 9)
+    usm = games[("2013-03-05", None)]
+    assert (usm["neutral"], usm["home"], usm["away_score"], usm["home_score"], usm["innings"]) == (
+        False, "Southern Miss", 5, 1, 10,
+    )  # fmt: skip
+    assert games[("2013-03-06", None)]["conference_game"] is True
+    stopped, finished, other = games[("2013-04-18", None)], games[("2013-04-19", 2)], games[("2013-04-19", 1)]
+    assert (stopped["status"], stopped["home_score"], stopped["source"]) == ("suspended", 6, "legacy")
+    assert (finished["status"], finished["home_score"], other["home_score"]) == ("final", 6, 3)
+    called = games[("2013-04-30", None)]
+    assert (called["status"], called["home_score"], called["note"], called["neutral"], called["venue"]) == (
+        "cancelled", None, "Called off, tied 1-1.", True, "AutoZone Park",
+    )  # fmt: skip
+    assert games[("2013-05-22", None)]["event"] == "SEC Tournament"
+    wiki = games[("2026-02-13", None)]
+    assert (wiki["venue"], wiki["innings"], wiki["source"]) == ("Dudy Noble Field", None, "wikipedia")
+    assert result["venues"]["Dudy Noble Field"]["home_team"] == MS
+    assert result["dropped"] == [("baseballtabledata", 10, "Samford")]
+    assert any("not played on Wikipedia (rain)" in n for n in result["notes"])
+    assert any("stored 6-1; the games give 7-1" in n for n in result["notes"])
+
+
+def test_other_decisions(site):
+    """Keeping the legacy score, date or neutral site; a decision naming no game covers a doubleheader."""
+    changes = {("score", "Southern Miss"): "legacy", ("side", "Southern Miss"): "legacy"}
+    decisions = [{**d, "keep": changes.get((d["field"], d["opponent"]), d["keep"])} for d in CONFIG["decisions"]]
+    config(site, decisions=[{k: v for k, v in d.items() if k != "game"} for d in decisions])
+    games = [(*g[:8], "neutral", *g[9:]) if g[0] == 5 else g for g in GAMES]
+    dump_file(site["dump"], games=games)
+    assert any("side is neutral in the legacy database, away in the record book" in p for p in problems(site))
+    lsu = {"team": MS, "date": date(2013, 3, 6), "opponent": "LSU", "field": "side", "keep": "legacy"}
+    config(site, decisions=[*decisions, lsu])
+    games = {g["away"] if g["home"] == MS else g["home"]: g for g in build(site)["games"]}
+    assert games["LSU"]["neutral"] and games["Southern Miss"]["home_score"] == 2
+
+
+def test_problems_are_listed_together(site, monkeypatch):
+    """Unknown names and types, undated games, unsettled differences and unused entries, all at once."""
+    book = BOOK.replace("3/6 at LSU 2-1 W 9", "3/6 at Unknown U 2-1 W 9\n-- LSU 2-1 W 9")
+    monkeypatch.setattr(media_guide, "record_book_text", lambda pdf, first, last: book)
+    site["page"].write_text(WIKI.replace("|| Troy ||", "|| Mystery ||", 1))
+    dump_file(site["dump"], games=[*GAMES, (12, 2013, "2013-05-03", "Nowhere", "Win", 1, 0, "Midweek", "home", 0, 1),
+                                   (13, 2013, "2013-05-04", "Troy", "Win", 1, 0, "Odd", "home", 0, 1),
+                                   (14, 2013, "2013-03-02", "Memphis", "Win", 1, 0, "Midweek", "home", 0, 1)])  # fmt: skip
+    keep = {"team": MS, "date": date(2013, 3, 2), "opponent": "Memphis", "field": "missing", "keep": "legacy"}
+    config(site, coaches={MS: {1900: "X"}}, venues={**CONFIG["venues"], "V": {"home_team": "Nobody"}}, games=[],
+           decisions=[keep, *CONFIG["decisions"][3:]])  # fmt: skip
+    text = "\n".join(problems(site))
+    for expected in (
+        "Record book Mississippi State 2013: opponent 'Unknown U' is not",
+        "Record book Mississippi State 2013: a game against LSU has no date.",
+        "Record book 2013: its games give 8-1-0, its header 7-1-0",
+        "baseballtabledata game 12: opponent 'Nowhere'",
+        "baseballtabledata game 13: type 'Odd'",
+        "Wikipedia Mississippi State 2026-02-13: opponent 'Mystery'",
+        "2013-04-19 (game 2) vs. Auburn: date is",
+        "2013-04-18 vs. Auburn: in the legacy database, not in the record book.",
+        "2013-03-02: 3 games in one day.",
+        "a postseason game with no event",
+        "Coach for Mississippi State 1900: no such season",
+        "Venue V: home team is not",
+        "(conference) matched no difference.",
+    ):
+        assert expected in text, expected
+    assert "Nobody State" not in text and "NOBODY STATE" not in text
+
+
+def test_missing_sources_and_bad_config(site, monkeypatch):
+    """No record book, season or page is a problem, not a crash; a bad decision, type or program is refused."""
+    monkeypatch.setattr(media_guide, "record_book_text", lambda pdf, first, last: "")
+    site["page"].unlink()
+    text = "\n".join(problems(site))
+    assert "Record book Mississippi State: no season 2013." in text
+    assert "no season 1998, whose record is stored." in text
+    assert "No Wikipedia page for Mississippi State 2026" in text
+    site["book"].unlink()
+    assert any(p.startswith("No record book Book.pdf") for p in problems(site))
+    config(site, decisions=[{"team": MS, "field": "colour", "keep": "legacy"}])
+    assert "`field` must be one of" in problems(site)[0]
+    config(site, types={"X": {"colour": 1}})
+    assert "keys must be among" in problems(site)[0]
+    config(site, programs=[{**CONFIG["programs"][0], "wikipedia": "no year"}])
+    assert "needs a title with {year}" in problems(site)[0]
+
+
+def test_names_resolve_by_case_and_without_a_period():
+    """`names` first, then as written, by case, and without a final period; a spelling two teams share resolves to neither."""
+    names = baseball_games.Names({"Troy": "Troy", "LSU": "LSU", "Same": "A", "SAME": "B"}, {"Tory": "Troy"})
+    assert [names(n) for n in ("TORY", "TROY", "Troy.", "same", "Who")] == ["Troy", "Troy", "Troy", None, None]
+
+
+def test_main_fetch_check_and_problems(site, monkeypatch, capsys):
+    """fetch asks for the record book and each later season's page; check prints the summary; problems exit 1."""
+    asked = []
+    monkeypatch.setattr(media_guide, "fetch", lambda cache, url: asked.append(url) or True)
+    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles: asked.extend(titles) or 1)
+    assert run(site, "fetch") == 0
+    assert asked == ["https://example.com/pdf/Book.pdf", "2026 Mississippi State Bulldogs baseball team"]
+    assert "Fetched 1 record book(s) and 1 Wikipedia page(s)" in capsys.readouterr().out
+    assert run(site, "check") == 0
+    assert "3 seasons and 12 games." in capsys.readouterr().out
+    config(site, decisions=[])
+    assert run(site, "check") == 1
+    assert "problem(s) to settle" in capsys.readouterr().out
+
+
+def test_main_load_without_a_database(site, monkeypatch, capsys):
+    """load hands the result to hs_games.load: rolled back without --apply, committed with; its problems roll back."""
+    conn = Connection()
+    monkeypatch.setattr(hs_games, "load", lambda c, root, result, sport: {"games inserted": 7})
+    monkeypatch.setenv("DATABASE_URL", "postgresql://unused")
+    assert run(site, "load", connector=lambda url: conn) == 0
+    assert run(site, "load", "--apply", connector=lambda url: conn) == 0
+    assert conn.done == ["rollback", "commit"] and "games inserted: 7" in capsys.readouterr().out
+
+    def refuse(c, root, result, sport):
+        """Raise as hs_games.load does."""
+        raise Problems(["refused"])
+
+    monkeypatch.setattr(hs_games, "load", refuse)
+    assert run(site, "load", "--apply", connector=lambda url: conn) == 1
+    assert conn.done[-1] == "rollback" and "refused" in capsys.readouterr().out
+
+
+def test_load_writes_and_reruns(site, database, capsys):
+    """Both games of a doubleheader are written and found again; an incomplete season stores its record."""
+    assert run(site, "load", "--apply") == 0
+    assert "games inserted: 12" in capsys.readouterr().out
+    assert run(site, "load", "--apply") == 0
+    assert "games inserted: 0\n  games updated: 12" in capsys.readouterr().out
+    assert helpers.rows(
+        database, "SELECT label, schedule_complete, wins, conference_wins FROM seasons ORDER BY year_start"
+    ) == [("1998", False, 1, 1), ("2013", True, None, None), ("2026", True, None, None)]
+    assert helpers.rows(
+        database, "SELECT game_of_day, innings, scheduled_innings FROM games WHERE played_on = '2013-03-02' ORDER BY 1"
+    ) == [(1, None, None), (2, 9, 7)]
+
+
+def test_two_games_of_a_day_with_one_score_match_by_game():
+    """Alabama won both games of 2011's doubleheader 5-4: the game number, not the order given, tells them apart."""
+    base = {"opponent": "Alabama", "date": date(2011, 4, 30)}
+    old = [{**base, "id": n, "game_of_day": n, "score": (4, 5), "status": "final"} for n in (2, 1)]
+    web = [{**base, "game_of_day": n, "points_for": 4, "points_against": 5} for n in (1, 2)]
+    pairs, unmatched = baseball_games.pair(old, web)
+    assert not unmatched and all(g["game_of_day"] == w["game_of_day"] for g, w in pairs)

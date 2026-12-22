@@ -508,7 +508,7 @@ def build(root: Path, dump: Path, cache: Path, config: Path = CONFIG) -> dict:
 
 
 def events(games: dict, entries: list, index: dict, problems: list) -> None:
-    """Give each game its `games` entry's event and round; then a postseason game with no event is a problem.
+    """Give each game its `games` entry's event, sub-event and round; then a postseason game with no event is a problem.
 
     A game at an event is never a conference game.
     """
@@ -516,6 +516,7 @@ def events(games: dict, entries: list, index: dict, problems: list) -> None:
         game = games.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
         if game is not None:
             game["event"] = e.get("event", game["event"])
+            game["sub_event"] = e.get("sub_event", game["sub_event"])
             game["round"] = e.get("round", game["round"])
     for g in games.values():
         if g["postseason"] and not g["event"]:

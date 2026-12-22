@@ -1,0 +1,243 @@
+# The baseball import: what scripts/database/baseball_games.py loads, and
+# how each difference between the sources was settled.
+#
+# SOURCES. Seasons through a program's `through` come from its record book's
+# all-time results; later ones from its Wikipedia season pages. Both stay in
+# cache/, out of git.
+#
+# A difference with no decision stops the import, and so does a decision
+# that matches no difference: when a source changes, the import says so
+# rather than guess. Run `baseball_games.py check --dump DIR` to list them.
+#
+# Opponent names are configs/teams.yaml names (an alias is accepted), for
+# every source alike.
+
+sport: baseball
+
+# `full_from`: the first season loaded with its full schedule. Before it the
+# legacy database has only the postseason, so a season keeps those games and
+# stores the record book's record.
+programs:
+  - team: Mississippi State
+    schema: baseballtabledata
+    full_from: 2011
+    through: 2025
+    guides:
+      - url: https://static.hailstate.com/custompages/pdf/bb/2026/bb_26mg.pdf
+        pages: [56, 86]
+        source: msu-baseball-record-book
+    wikipedia: "{year} Mississippi State Bulldogs baseball team"
+
+# The legacy database's `type` for each game: a regular-season type with
+# whether it is an SEC game, a postseason one with its event, the part of it
+# and the round. "Championship Game 7" is a regional's second final, or a
+# College World Series bracket's, played when the first was lost.
+#
+# SEC Tournament rounds keep the legacy names through three formats: double
+# elimination (to 2012), whose first game is Bracket Game 1; one
+# single-elimination Play-In Game for seeds 5 to 12 before it (2013 to
+# 2024); and single elimination throughout (from 2025), First Round Game to
+# Championship Game.
+types:
+  Athens Super Regional Game 1: { event: NCAA Tournament, sub_event: Athens Super Regional, round: Game 1 }
+  Athens Super Regional Game 2: { event: NCAA Tournament, sub_event: Athens Super Regional, round: Game 2 }
+  Atlanta Regional Championship Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Championship Game }
+  Atlanta Regional Elimination Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Elimination Game }
+  Atlanta Regional Opening Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Opening Game }
+  Atlanta Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Atlanta Regional, round: Winners Bracket Game }
+  Baton Rouge Super Regional Game 1: { event: NCAA Tournament, sub_event: Baton Rouge Super Regional, round: Game 1 }
+  Baton Rouge Super Regional Game 2: { event: NCAA Tournament, sub_event: Baton Rouge Super Regional, round: Game 2 }
+  CWS Bracket Championship Game: { event: NCAA Tournament, sub_event: College World Series, round: Bracket Championship Game }
+  CWS Bracket Championship Game 7: { event: NCAA Tournament, sub_event: College World Series, round: Bracket Championship Game 7 }
+  CWS Elimination Game: { event: NCAA Tournament, sub_event: College World Series, round: Elimination Game }
+  CWS Opening Game: { event: NCAA Tournament, sub_event: College World Series, round: Opening Game }
+  CWS Winners Bracket Game: { event: NCAA Tournament, sub_event: College World Series, round: Winners Bracket Game }
+  Charlottesville Regional Championship Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Championship Game }
+  Charlottesville Regional Elimination Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Elimination Game }
+  Charlottesville Regional Opening Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Opening Game }
+  Charlottesville Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Charlottesville Regional, round: Winners Bracket Game }
+  Charlottesville Super Regional Game 1: { event: NCAA Tournament, sub_event: Charlottesville Super Regional, round: Game 1 }
+  Charlottesville Super Regional Game 2: { event: NCAA Tournament, sub_event: Charlottesville Super Regional, round: Game 2 }
+  Clemson Regional Championship Game: { event: NCAA Tournament, sub_event: Clemson Regional, round: Championship Game }
+  Clemson Regional Elimination Game: { event: NCAA Tournament, sub_event: Clemson Regional, round: Elimination Game }
+  Clemson Regional Opening Game: { event: NCAA Tournament, sub_event: Clemson Regional, round: Opening Game }
+  Clemson Super Regional Game 1: { event: NCAA Tournament, sub_event: Clemson Super Regional, round: Game 1 }
+  Clemson Super Regional Game 2: { event: NCAA Tournament, sub_event: Clemson Super Regional, round: Game 2 }
+  Columbus Regional Championship Game: { event: NCAA Tournament, sub_event: Columbus Regional, round: Championship Game }
+  Columbus Regional Opening Game: { event: NCAA Tournament, sub_event: Columbus Regional, round: Opening Game }
+  Columbus Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Columbus Regional, round: Winners Bracket Game }
+  Coral Gables Regional Championship Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Championship Game }
+  Coral Gables Regional Elimination Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Elimination Game }
+  Coral Gables Regional Opening Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Opening Game }
+  Coral Gables Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Coral Gables Regional, round: Winners Bracket Game }
+  Fullerton Super Regional Game 1: { event: NCAA Tournament, sub_event: Fullerton Super Regional, round: Game 1 }
+  Fullerton Super Regional Game 2: { event: NCAA Tournament, sub_event: Fullerton Super Regional, round: Game 2 }
+  Gainesville Super Regional Game 1: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 1 }
+  Gainesville Super Regional Game 2: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 2 }
+  Gainesville Super Regional Game 3: { event: NCAA Tournament, sub_event: Gainesville Super Regional, round: Game 3 }
+  Hattiesburg Regional Championship Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Championship Game }
+  Hattiesburg Regional Championship Game 7: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Championship Game 7 }
+  Hattiesburg Regional Elimination Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Elimination Game }
+  Hattiesburg Regional Opening Game: { event: NCAA Tournament, sub_event: Hattiesburg Regional, round: Opening Game }
+  Lafayette Regional Championship Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Championship Game }
+  Lafayette Regional Championship Game 7: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Championship Game 7 }
+  Lafayette Regional Opening Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Opening Game }
+  Lafayette Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Lafayette Regional, round: Winners Bracket Game }
+  Midweek: { conference_game: false }
+  Nashville Super Regional Game 1: { event: NCAA Tournament, sub_event: Nashville Super Regional, round: Game 1 }
+  Nashville Super Regional Game 2: { event: NCAA Tournament, sub_event: Nashville Super Regional, round: Game 2 }
+  Nashville Super Regional Game 3: { event: NCAA Tournament, sub_event: Nashville Super Regional, round: Game 3 }
+  National Championship Series Game 1: { event: NCAA Tournament, sub_event: College World Series, round: National Championship Series Game 1 }
+  National Championship Series Game 2: { event: NCAA Tournament, sub_event: College World Series, round: National Championship Series Game 2 }
+  National Championship Series Game 3: { event: NCAA Tournament, sub_event: College World Series, round: National Championship Series Game 3 }
+  Non-Conference Game 1: { conference_game: false }
+  Non-Conference Game 2: { conference_game: false }
+  Non-Conference Game 3: { conference_game: false }
+  Non-Conference Game 4: { conference_game: false }
+  SEC Game 1: { conference_game: true }
+  SEC Game 2: { conference_game: true }
+  SEC Game 3: { conference_game: true }
+  SECT Bracket Game 1: { event: SEC Tournament, round: Bracket Game 1 }
+  SECT Championship Game: { event: SEC Tournament, round: Championship Game }
+  SECT Elimination Game: { event: SEC Tournament, round: Elimination Game }
+  SECT First Round: { event: SEC Tournament, round: First Round Game }
+  SECT Play-In Game: { event: SEC Tournament, round: Play-In Game }
+  SECT Quarterfinal Game: { event: SEC Tournament, round: Quarterfinal Game }
+  SECT Second Round: { event: SEC Tournament, round: Second Round Game }
+  SECT Semifinal Game: { event: SEC Tournament, round: Semifinal Game }
+  SECT Winners Bracket Game: { event: SEC Tournament, round: Winners Bracket Game }
+  Starkville Regional Championship Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Championship Game }
+  Starkville Regional Championship Game 7: { event: NCAA Tournament, sub_event: Starkville Regional, round: Championship Game 7 }
+  Starkville Regional Elimination Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Elimination Game }
+  Starkville Regional Opening Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Opening Game }
+  Starkville Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Starkville Regional, round: Winners Bracket Game }
+  Starkville Super Regional Game 1: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 1 }
+  Starkville Super Regional Game 2: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 2 }
+  Starkville Super Regional Game 3: { event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 3 }
+  Tallahassee Regional Championship Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game }
+  Tallahassee Regional Championship Game 7: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game 7 }
+  Tallahassee Regional Elimination Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
+  Tallahassee Regional Opening Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Opening Game }
+  Tallahassee Regional Winners Bracket Game: { event: NCAA Tournament, sub_event: Tallahassee Regional, round: Winners Bracket Game }
+
+# Seasons whose head coach changed; the legacy database names only the later
+# one. The record book's notes: Gary Henderson took over on February 20,
+# 2018, after the opening weekend, and Justin Parker on April 28, 2025.
+coaches:
+  Mississippi State:
+    2018: [Andy Cannizaro, { name: Gary Henderson, note: interim, from: 2018-02-20 }]
+    2025: [Chris Lemonis, { name: Justin Parker, note: interim, from: 2025-04-28 }]
+
+# The record book's misspellings.
+names:
+  LIPCOMB: Lipscomb
+
+# Differences between the legacy database and the source, settled by the
+# baseball games review form. `keep: source` is the record book's value.
+decisions:
+  # Scores the legacy database mistyped: the record book agrees with
+  # Mississippi State's own season stats (2011, 2014) or Wikipedia (2016).
+  - { team: Mississippi State, date: 2011-05-14, opponent: Ole Miss, field: score, keep: source }
+  - { team: Mississippi State, date: 2011-06-05, opponent: Georgia Tech, field: score, keep: source }
+  - { team: Mississippi State, date: 2014-03-01, opponent: Michigan State, field: score, keep: source }
+  - { team: Mississippi State, date: 2016-02-19, opponent: FAU, field: score, keep: source }
+  - { team: Mississippi State, date: 2016-04-24, opponent: LSU, field: score, keep: source }
+  # Dates: Wikipedia (1981) and the season stats (2015) agree with the record
+  # book; the season stats put Holy Cross in a doubleheader on the 22nd.
+  - { team: Mississippi State, date: 1981-06-01, opponent: Arizona State, field: date, keep: source }
+  - { team: Mississippi State, date: 1981-06-05, opponent: South Carolina, field: date, keep: source }
+  - { team: Mississippi State, date: 2015-04-08, opponent: Memphis, field: date, keep: source }
+  - { team: Mississippi State, date: 2014-02-22, opponent: Holy Cross, game: 2, field: date, keep: legacy }
+  # Suspended games. The legacy database has a row for the day each started
+  # and one for the day it was finished, often in another uniform; the
+  # record book has one game, on the day it started. Both are kept: the
+  # first as suspended, the second as the final.
+  - { team: Mississippi State, date: 2011-03-09, opponent: UAB, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2011-04-13, opponent: UAB, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2013-04-18, opponent: Auburn, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2013-04-19, opponent: Auburn, game: 2, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2013-05-10, opponent: Ole Miss, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2013-05-11, opponent: Ole Miss, game: 1, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2013-06-09, opponent: Virginia, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2013-06-10, opponent: Virginia, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2014-04-24, opponent: Texas A&M, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2014-04-25, opponent: Texas A&M, game: 1, field: date, keep: legacy }
+  - { team: Mississippi State, date: 2015-02-21, opponent: Marshall, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2015-02-22, opponent: Marshall, game: 1, field: date, keep: legacy }
+  # Called off after they started, so uniforms were worn; not in the record book.
+  - { team: Mississippi State, date: 2018-02-26, opponent: UTRGV, field: missing, keep: legacy }
+  - { team: Mississippi State, date: 2023-05-09, opponent: Memphis, field: missing, keep: legacy }
+  # Sites. Memphis's home games at AutoZone Park and Samford's at Hoover
+  # Metropolitan Stadium are road games; Alabama State was at Riverwalk
+  # Stadium and Troy in Hoover, neutral sites. The record book prints The
+  # Citadel as a home game.
+  - { team: Mississippi State, date: 2011-05-17, opponent: Memphis, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2015-04-08, opponent: Memphis, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2022-05-10, opponent: Samford, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2018-04-11, opponent: Alabama State, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2018-05-09, opponent: Troy, field: side, keep: legacy }
+  - { team: Mississippi State, date: 2021-05-05, opponent: The Citadel, field: side, keep: legacy }
+  # The record book leaves the SEC mark off this series; the season's 17-13
+  # needs it.
+  - { team: Mississippi State, date: 2024-04-26, opponent: Vanderbilt, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2024-04-27, opponent: Vanderbilt, field: conference, keep: legacy }
+  - { team: Mississippi State, date: 2024-04-28, opponent: Vanderbilt, field: conference, keep: legacy }
+
+# What the sources lack or have wrong.
+games:
+  # Innings the record book misprints: the season stats (2018) and Wikipedia.
+  - { team: Mississippi State, date: 2018-02-24, opponent: Nicholls, innings: null }
+  - { team: Mississippi State, date: 2021-04-30, opponent: Texas A&M, innings: 12 }
+  - { team: Mississippi State, date: 2021-05-09, opponent: South Carolina, innings: 11 }
+  - { team: Mississippi State, date: 2021-05-18, opponent: Jacksonville State, innings: 5, note: Called in the fifth inning because of weather; a complete game. }
+  - { team: Mississippi State, date: 2021-05-26, opponent: Florida, innings: 7 }
+  - { team: Mississippi State, date: 2021-05-27, opponent: Tennessee, innings: 8 }
+  - { team: Mississippi State, date: 2022-04-16, opponent: Auburn, innings: null }
+  - { team: Mississippi State, date: 2024-02-27, opponent: Jackson State, innings: 7 }
+  # Doubleheader games scheduled for seven innings: played in seven but for
+  # Alabama's nine and Auburn's eight, which were extra innings.
+  - { team: Mississippi State, date: 2016-04-30, opponent: Alabama, game: 1, scheduled_innings: 7, innings: 9 }
+  - { team: Mississippi State, date: 2016-04-30, opponent: Alabama, game: 2, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2019-05-04, opponent: Texas A&M, game: 1, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2019-05-04, opponent: Texas A&M, game: 2, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2022-03-13, opponent: Princeton, game: 2, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2024-04-21, opponent: Auburn, game: 1, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2024-04-21, opponent: Auburn, game: 2, scheduled_innings: 7, innings: 8 }
+  - { team: Mississippi State, date: 2025-03-16, opponent: Texas, game: 1, scheduled_innings: 7, innings: 7 }
+  - { team: Mississippi State, date: 2025-03-16, opponent: Texas, game: 2, scheduled_innings: 7, innings: 7 }
+  # Florida State hosted the regional; the record book has it as neutral.
+  - { team: Mississippi State, date: 2025-05-31, opponent: Florida State, side: away }
+  - { team: Mississippi State, date: 2025-06-01, opponent: Florida State, game: 2, side: away }
+  # Home games away from the usual park, and the sites settled above.
+  - { team: Mississippi State, date: 2011-05-17, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2013-04-23, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2015-04-07, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2017-03-28, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2018-04-18, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2022-03-29, opponent: Memphis, venue: AutoZone Park }
+  - { team: Mississippi State, date: 2024-04-23, opponent: Memphis, venue: FedExPark }
+  - { team: Mississippi State, date: 2025-04-01, opponent: Memphis, venue: FedExPark }
+  - { team: Mississippi State, date: 2022-05-10, opponent: Samford, venue: Hoover Metropolitan Stadium }
+  - { team: Mississippi State, date: 2018-05-09, opponent: Troy, venue: Hoover Metropolitan Stadium }
+  - { team: Mississippi State, date: 2019-03-20, opponent: Samford, venue: Joe Lee Griffin Stadium }
+  - { team: Mississippi State, date: 2024-03-26, opponent: Samford, venue: Joe Lee Griffin Stadium }
+  - { team: Mississippi State, date: 2018-04-11, opponent: Alabama State, venue: Riverwalk Stadium }
+  - { team: Mississippi State, date: 2021-05-05, opponent: The Citadel, venue: Joseph P. Riley Jr. Park }
+  # Games called off part way: the score when they were.
+  - team: Mississippi State
+    date: 2018-02-26
+    opponent: UTRGV
+    note: Called off in the fourth inning because of fog, with Mississippi State ahead 4-0.
+  - team: Mississippi State
+    date: 2023-05-09
+    opponent: Memphis
+    note: Called off because of weather, tied 1-1.
+
+venues:
+  Dudy Noble Field: { city: Starkville, state: MS, home_team: Mississippi State }
+  AutoZone Park: { city: Memphis, state: TN }
+  FedExPark: { city: Memphis, state: TN, home_team: Memphis }
+  Hoover Metropolitan Stadium: { city: Hoover, state: AL }
+  Joe Lee Griffin Stadium: { city: Birmingham, state: AL, home_team: Samford }
+  Riverwalk Stadium: { city: Montgomery, state: AL }
+  Joseph P. Riley Jr. Park: { city: Charleston, state: SC, home_team: The Citadel }

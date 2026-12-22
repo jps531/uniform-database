@@ -136,9 +136,11 @@ teams:
   East Union: { mshs: true }
   East Webster: { mshs: true }
   Eastern Arizona:
+  Eastern Illinois:
   Eastern Kentucky:
   Eastern Michigan:
   Eastern Washington: { aliases: [E Washington] }
+  Elon:
   EMCC:
   Enterprise Clarke: { mshs: true }
   Enterprise Lincoln: { mshs: true }
@@ -173,7 +175,7 @@ teams:
   Georgia State:
   Georgia Tech:
   Gonzaga:
-  Grambling: { aliases: [Grambling St.] }
+  Grambling: { aliases: [Grambling St., Grambling State] }
   Grand Canyon:
   Green Bay:
   Greene County: { mshs: true }
@@ -234,7 +236,7 @@ teams:
   Lehigh:
   Liberty:
   Lipscomb:
-  Little Rock: { aliases: ["UALR • Little Rock"] }
+  Little Rock: { aliases: ["UALR • Little Rock", Arkansas-Little Rock] }
   Long Beach Dirtbags: { aliases: [Long Beach] }
   Long Beach State: { aliases: [Long Beach St.] }
   Long Island: { aliases: [Long Island University] }
@@ -267,7 +269,7 @@ teams:
   Mercer:
   MGCCC:
   Miami: { aliases: [Miami FL, Miami (FL), "Miami • Florida", Miami (Fla.)] }
-  Miami OH: { aliases: [Miami (OH), "Miami • Ohio", "Miami [OH]"] }
+  Miami OH: { aliases: [Miami (OH), "Miami • Ohio", "Miami [OH]", Miami (Ohio)] }
   Michigan:
   Michigan State:
   Middle Tennessee: { aliases: [MTSU] }
@@ -320,7 +322,7 @@ teams:
   Northern Arizona:
   Northern Colorado: { aliases: [N Colorado] }
   Northern Illinois: { aliases: [NIU] }
-  Northern Kentucky:
+  Northern Kentucky: { aliases: [N Kentucky] }
   Northside: { mshs: true }
   Northwest:
   Northwestern:
@@ -349,10 +351,11 @@ teams:
   Perry Central: { mshs: true }
   Philadelphia: { mshs: true }
   Picayune: { mshs: true }
-  Pine Bluff: { aliases: ["Arkansas • Pine Bluff", Arkansas-Pine Bluff, AUPB] }
+  Pine Bluff: { aliases: ["Arkansas • Pine Bluff", Arkansas-Pine Bluff, AUPB, UAPB] }
   Pisgah: { mshs: true }
   Pitt: { aliases: [Pittsburgh, "PITT • Pittsburgh"], display: Pittsburgh }
   Poplarville: { mshs: true }
+  Portland:
   Prairie View: { aliases: [Prarie View, Prairie View A&M] }
   Prentiss: { mshs: true }
   Presbyterian Christian: { mshs: true, aliases: [PCS] }
@@ -361,6 +364,7 @@ teams:
   Puckett: { mshs: true }
   Purdue:
   Queens:
+  Quinnipiac:
   Quitman: { mshs: true }
   Radford:
   Raleigh: { mshs: true }
@@ -373,18 +377,20 @@ teams:
   Rider:
   Rochester:
   Rutgers:
+  Sacred Heart Pioneers: { aliases: [Sacred Heart] }
   Saint Louis:
   Salem: { mshs: true }
   Sam Houston: { aliases: [Sam Houston St., Sam Houston State] }
   Samford: { aliases: ["Howard (AL)"], former_names: [{ name: Howard, last: 1964 }] }
   San Diego:
+  San Diego State:
   San Francisco:
   San Jose State:
   Santa Clara:
   Savannah State: { aliases: [Savannah St.] }
   Scott Central: { mshs: true }
   SE Louisiana: { aliases: [SELA, Southeastern Louisiana, Southeastern La.] }
-  SE Missouri State: { aliases: [SE Missouri St.] }
+  SE Missouri State: { aliases: [SE Missouri St., Southeast Missouri State] }
   Seminary: { mshs: true }
   SEMO:
   SFA: { aliases: [Stephen F. Austin] }
@@ -416,6 +422,7 @@ teams:
   "St. Peter's": { aliases: ["Saint Peter's"] }
   St. Stanislaus: { mshs: true, aliases: [St Stanislaus, Saint Stanislaus] }
   Stanford:
+  Stetson:
   Stone: { mshs: true }
   Stringer: { mshs: true }
   Sumrall: { mshs: true }
@@ -432,6 +439,7 @@ teams:
   Texas Southern:
   Texas State:
   Texas Tech:
+  The Citadel:
   Toledo: { aliases: [Toldeo] }
   Tri-County Academy: { mshs: true, engine: false, aliases: [Tri County, Tri-County] }
   Trinity: { aliases: [Trinity (Texas), "Trinity (TX)"] }
@@ -452,7 +460,9 @@ teams:
   UIC: { aliases: ["Illinois • Chicago", Illinois-Chicago] }
   ULM: { aliases: [UL Monroe, Louisiana-Monroe, "ULM • Louisiana-Monroe"], former_names: [{ name: Northeast Louisiana, last: 1998 }] }
   UMass: { aliases: [Massachusetts] }
+  UMass Lowell:
   UNC: { aliases: [North Carolina] }
+  UNC Asheville:
   UNC Wilmington:
   UNCW:
   Union: { mshs: true }
@@ -479,6 +489,7 @@ teams:
   Villanova:
   Virginia:
   Virginia Tech:
+  VMI:
   Wake Forest:
   Warren Central: { mshs: true }
   Washington:
@@ -499,6 +510,7 @@ teams:
   West Union: { mshs: true, engine: false }
   West Virginia:
   Western Carolina:
+  Western Illinois:
   Western Kentucky: { aliases: [WKU] }
   Western Michigan:
   Wichita State: { aliases: [Witchita State] }
@@ -512,3 +524,4 @@ teams:
   Wyoming:
   Xavier: { aliases: ["Xavier • Ohio"] }
   Yazoo County: { mshs: true }
+  Youngstown State: { aliases: [Youngstown St.] }
