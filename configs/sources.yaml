@@ -109,6 +109,15 @@ sources:
       2021 and 2022, and the record of each of those seasons.
     retrieved: 2026-12-22
     games: true
+  southern-miss-uniforms:
+    name: Southern Miss Uniforms' baseball records
+    publisher: Southern Miss Uniforms
+    used_for: >-
+      What Southern Miss baseball wore: every game from 2023 through 2026,
+      and the conference and NCAA Tournaments of 2019, 2021 and 2022, from
+      its season and tournament graphics and its 2023 notes. Also those
+      tournaments' round names.
+    retrieved: 2026-12-22
   msu-baseball-season-stats:
     name: Mississippi State baseball season statistics, 2011-2019
     publisher: Mississippi State Athletics
