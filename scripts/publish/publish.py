@@ -33,6 +33,12 @@ prefix (up to and including `{hash}/`), artwork path and `hash` (the
 inventory's 16 hex characters of its sha256). The playoff engine reads it and
 never parses a key. An entry keeps its `updated_at` until it changes.
 
+STADIUMS. archive/export/v1/venues.json: every venue of configs/venues.yaml
+with a `key`, which are the ones the playoff engine shares: its name to show,
+city, state, coordinates, years, and the names it had before, by date. A
+reader links a stadium by its `key`, which outlives a rename; a key once
+published can't be dropped, so one missing stops the run.
+
 SWEEP. A published image no export points to is deleted 90 days after it
 was first found unreferenced; archive/state/unreferenced.json records the
 dates, and an image referenced again is taken off it.
@@ -65,6 +71,7 @@ from common import (  # noqa: E402
     assets_root,
     load_config,
     load_teams,
+    load_venues,
     load_vocabulary,
     root_from,
     sport_slug,
@@ -351,13 +358,40 @@ def build_export(helmets: list, logos: list, teams: dict, words: dict, cfg: dict
     }
 
 
+def build_venues(venues: dict) -> dict:
+    """The stadium export, without timestamps: each registry venue with a `key`, by key; exits on one with no coordinates.
+
+    `name` is the name to show, without a place in parentheses that only
+    tells two venues apart (pg.write_venue_names stores the same). Dates are
+    ISO strings, or None where a name's start or end isn't known.
+    """
+    out = []
+    for name, v in venues.items():
+        if v["key"] is None:
+            continue
+        if None in (v["city"], v["state"], v["latitude"], v["longitude"]):
+            sys.exit(f"Venue {name!r} has a `key` in configs/venues.yaml, so it needs a city, state and coordinates.")
+        former = [
+            {"name": f["name"], **{k: f[k].isoformat() if f[k] else None for k in ("first", "last")}}
+            for f in v["former_names"]
+        ]
+        fields = {k: v[k] for k in ("city", "state", "latitude", "longitude", "opened", "closed")}
+        out.append({"key": v["key"], "name": re.sub(r" \([^)]*\)$", "", name), **fields, "former_names": former})
+    return {"version": VERSION, "venues": sorted(out, key=lambda v: v["key"])}
+
+
+def dropped_keys(export: dict, previous: dict | None) -> list:
+    """The stadium keys the published export has and `export` doesn't, sorted."""
+    return sorted({v["key"] for v in (previous or {}).get("venues", [])} - {v["key"] for v in export["venues"]})
+
+
 def stamp(export: dict, previous: dict | None, now: str) -> dict:
     """`export` with `generated_at`, and each entry's `updated_at` carried from `previous` when the entry is unchanged."""
-    old = {}
-    for section in ("helmet_designs", "logos"):
+    old, sections = {}, [s for s in ("helmet_designs", "logos", "venues") if s in export]
+    for section in sections:
         for e in (previous or {}).get(section, []):
             old[(section, e["key"])] = e
-    for section in ("helmet_designs", "logos"):
+    for section in sections:
         for e in export[section]:
             prior = old.get((section, e["key"]))
             same = prior is not None and {k: v for k, v in prior.items() if k != "updated_at"} == e
@@ -448,6 +482,11 @@ def publish(root: Path, store, inventory: Path, apply: bool, now: dt.datetime) -
         load_json(store, export_key),
         stamp_now,
     )
+    venues_key = f"{EXPORT}venues.json"
+    published = load_json(store, venues_key)
+    venues = stamp(build_venues(load_venues(root)), published, stamp_now)
+    if dropped := dropped_keys(venues, published):
+        sys.exit(f"Published stadium keys are permanent; put back in configs/venues.yaml: {', '.join(dropped)}.")
     others = [load_json(store, k) for k in sorted(store.keys(EXPORT)) if k != export_key and k.endswith(".json")]
     referenced = prefixes_in(export).union(*(prefixes_in(o) for o in others if o))
     delete, state = sweep(stored, referenced, load_json(store, STATE) or {}, now.date())
@@ -457,6 +496,7 @@ def publish(root: Path, store, inventory: Path, apply: bool, now: dt.datetime) -
         "upload": len(todo),
         "designs": len(export["helmet_designs"]),
         "logos": len(export["logos"]),
+        "venues": len(venues["venues"]),
         "delete": len(delete),
         "unreferenced": len(state),
     }
@@ -465,6 +505,7 @@ def publish(root: Path, store, inventory: Path, apply: bool, now: dt.datetime) -
         f"{counts['upload']} to upload, {counts['files'] - counts['upload']} already there."
     )
     print(f"Export {export_key}: {counts['designs']} helmet designs, {counts['logos']} logos.")
+    print(f"Export {venues_key}: {counts['venues']} stadiums.")
     print(
         f"Sweep: {counts['delete']} keys to delete; {counts['unreferenced']} images unreferenced, waiting out {SWEEP_DAYS} days."
     )
@@ -479,6 +520,7 @@ def publish(root: Path, store, inventory: Path, apply: bool, now: dt.datetime) -
         if i % PROGRESS == 0 or i == len(todo):
             print(f"Uploaded {i} of {len(todo)} files.", flush=True)
     store.put(export_key, json.dumps(export, indent=1, ensure_ascii=False).encode(), SHORT)
+    store.put(venues_key, json.dumps(venues, indent=1, ensure_ascii=False).encode(), SHORT)
     for k in delete:
         store.delete(k)
     store.put(STATE, json.dumps(state, indent=1, sort_keys=True).encode(), SHORT)

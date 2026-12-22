@@ -68,8 +68,6 @@ venues:
   Mississippi Veterans Memorial Stadium:
     city: Jackson
     state: MS
-    latitude: 32.329567
-    longitude: -90.17987
     home_team: Jackson State
     engine_location: 4
 

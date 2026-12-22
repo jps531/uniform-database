@@ -1,0 +1,217 @@
+# Region finishes in high school football's MHSAA playoffs, for
+# scripts/database/seeds.py: where Raleigh, Taylorsville and every team they
+# met finished in its own region that season. docs/schema.md, "Tournament
+# seeds", has what the kind means.
+#
+# A region is `Region {number}-{class}`. `season` is the year of the games.
+#
+# SOURCES. AHSFHS's standings for each class and year give every team's region
+# and region record, and mark the region's champion. Where records tied, the
+# playoff pairings settle the order: the first round pairs a 1 with a 4 and a
+# 2 with a 3 (from 1991 to 1998, when two teams a region went, a 1 with a 2),
+# and with 32 teams a 1-4 winner then meets a 2-3 winner. The MHSAA's own
+# bracket templates for 2016, 2023 and 2024 (misshsaa.com) agree. From 2015
+# on, every region is the one in the playoff engine's region lists, but for
+# Winona's in 2017: it was in 2A that season and moved to 3A after it, and
+# the engine's 2017-19 list has only the 3A.
+#
+# 2002: AHSFHS's region records count an extra game for some teams (Seminary's
+# 3-3, Lumberton's 5-2). Region 7's order (Seminary 3, Bay Springs 4) and
+# Region 8's (St. John 3) are the only ones that fit the champion marks and
+# both rounds' pairings. The site owner confirms them.
+#
+# 2020: AHSFHS's playoff page leaves out several games, Philadelphia's first
+# among them; its finish is its region record's alone. The site owner
+# confirms the year's finishes. The hosting rules were different that year,
+# so who hosted says nothing about a finish.
+#
+# Leake County in 2002 was named South Leake.
+
+sport: football
+
+tournaments:
+  - event: MHSAA Playoffs
+    season: 1991
+    region:
+      Region 2-2A: { Bruce: 2 }
+      Region 5-2A: { Philadelphia: 1, Ackerman: 2 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { North Forrest: 1 }
+  - event: MHSAA Playoffs
+    season: 1993
+    region:
+      Region 2-2A: { Okolona: 1 }
+      Region 5-2A: { Eupora: 1 }
+      Region 6-2A: { "St. Andrew's": 1 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { Richton: 2 }
+  - event: MHSAA Playoffs
+    season: 1994
+    region:
+      Region 2-2A: { Calhoun City: 1 }
+      Region 5-2A: { Choctaw Central: 2 }
+      Region 6-2A: { Wesson: 1 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { North Forrest: 1 }
+  - event: MHSAA Playoffs
+    season: 1995
+    region:
+      Region 2-2A: { Calhoun City: 2 }
+      Region 5-2A: { Ackerman: 2 }
+      Region 6-2A: { Loyd Star: 2 }
+      Region 7-2A: { Taylorsville: 1, Newton: 2 }
+      Region 1-3A: { Amory: 1 }
+      Region 5-3A: { Raleigh: 2 }
+      Region 6-3A: { Wilkinson County: 2 }
+      Region 7-3A: { North Forrest: 2 }
+      Region 8-3A: { Poplarville: 1 }
+  - event: MHSAA Playoffs
+    season: 1998
+    region:
+      Region 1-2A: { Booneville: 1 }
+      Region 5-2A: { Philadelphia: 2 }
+      Region 6-2A: { Hinds County AHS: 2 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { Lumberton: 2 }
+  - event: MHSAA Playoffs
+    season: 2002
+    region:
+      Region 2-2A: { Eupora: 2 }
+      Region 5-2A: { Leake County: 4 }
+      Region 7-2A: { Taylorsville: 1, Seminary: 3, Bay Springs: 4 }
+      Region 8-2A: { St. John: 3 }
+  - event: MHSAA Playoffs
+    season: 2007
+    region:
+      Region 3-2A: { West Bolivar: 1 }
+      Region 5-2A: { Forest: 2 }
+      Region 7-2A: { Taylorsville: 1, Enterprise Clarke: 3 }
+      Region 8-2A: { North Forrest: 1, Lumberton: 4 }
+  - event: MHSAA Playoffs
+    season: 2011
+    region:
+      Region 5-2A: { Leake County: 4 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { North Forrest: 3 }
+      Region 6-3A: { Raleigh: 3 }
+      Region 8-3A: { West Marion: 2 }
+  - event: MHSAA Playoffs
+    season: 2012
+    region:
+      Region 6-2A: { Puckett: 4 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { East Marion: 2, Lumberton: 3 }
+      Region 6-3A: { Raleigh: 4 }
+      Region 7-3A: { Hazlehurst: 1 }
+  - event: MHSAA Playoffs
+    season: 2013
+    region:
+      Region 5-2A: { Scott Central: 3 }
+      Region 7-2A: { Bassfield: 1, Loyd Star: 4 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2014
+    region:
+      Region 5-2A: { Union: 2 }
+      Region 6-2A: { Madison St. Joseph: 4 }
+      Region 7-2A: { Bassfield: 2 }
+      Region 8-2A: { Taylorsville: 1 }
+      Region 5-3A: { Raleigh: 3 }
+      Region 6-3A: { Collins: 1 }
+      Region 7-3A: { Hazlehurst: 2 }
+  - event: MHSAA Playoffs
+    season: 2015
+    region:
+      Region 5-2A: { Enterprise Clarke: 3 }
+      Region 6-2A: { Puckett: 1 }
+      Region 7-2A: { Bassfield: 1 }
+      Region 8-2A: { Taylorsville: 2 }
+      Region 6-3A: { Raleigh: 1 }
+      Region 7-3A: { Jefferson County: 4 }
+      Region 8-3A: { West Marion: 2 }
+  - event: MHSAA Playoffs
+    season: 2016
+    region:
+      Region 7-2A: { Prentiss: 3 }
+      Region 8-2A: { Taylorsville: 2 }
+      Region 5-3A: { Kemper County: 1, Philadelphia: 3 }
+      Region 6-3A: { Raleigh: 2 }
+      Region 7-3A: { Hazlehurst: 1 }
+      Region 8-3A: { Tylertown: 1 }
+  - event: MHSAA Playoffs
+    season: 2017
+    region:
+      Region 2-2A: { Winona: 1 }
+      Region 5-2A: { Taylorsville: 1 }
+      Region 7-2A: { Bogue Chitto: 4 }
+      Region 8-2A: { Collins: 1, Perry Central: 2, North Forrest: 3 }
+      Region 6-3A: { Raleigh: 2 }
+      Region 8-3A: { West Marion: 3 }
+  - event: MHSAA Playoffs
+    season: 2018
+    region:
+      Region 4-2A: { Scott Central: 1 }
+      Region 5-2A: { Taylorsville: 1, Bay Springs: 2 }
+      Region 6-2A: { Pisgah: 2 }
+      Region 8-2A: { Collins: 1, Perry Central: 4 }
+      Region 6-3A: { Raleigh: 3 }
+      Region 7-3A: { Jefferson County: 2 }
+      Region 8-3A: { Seminary: 1 }
+  - event: MHSAA Playoffs
+    season: 2019
+    region:
+      Region 3-2A: { Northside: 1 }
+      Region 5-2A: { Taylorsville: 1 }
+      Region 6-2A: { Philadelphia: 1, Scott Central: 2, Union: 4 }
+      Region 8-2A: { Collins: 3 }
+      Region 5-3A: { Kemper County: 2 }
+      Region 6-3A: { Raleigh: 3 }
+      Region 8-3A: { Magee: 4 }
+  - event: MHSAA Playoffs
+    season: 2020
+    region:
+      Region 2-2A: { Calhoun City: 1 }
+      Region 5-2A: { Taylorsville: 1, Enterprise Clarke: 2 }
+      Region 6-2A: { Union: 2, Philadelphia: 3 }
+      Region 7-2A: { Enterprise Lincoln: 4 }
+      Region 5-3A: { Forest: 3 }
+      Region 6-3A: { Raleigh: 1 }
+      Region 8-3A: { Magee: 1, Jefferson Davis County: 4 }
+  - event: MHSAA Playoffs
+    season: 2021
+    region:
+      Region 3-1A: { West Lowndes: 1, French Camp: 3 }
+      Region 4-1A: { Taylorsville: 2 }
+      Region 5-3A: { Morton: 2 }
+      Region 6-3A: { Raleigh: 1 }
+      Region 7-3A: { Tylertown: 1, Wilkinson County: 4 }
+      Region 8-3A: { Jefferson Davis County: 1 }
+  - event: MHSAA Playoffs
+    season: 2022
+    region:
+      Region 3-1A: { Hamilton: 1, Vardaman: 3 }
+      Region 4-1A: { Bay Springs: 1, Taylorsville: 2 }
+      Region 4-3A: { Noxubee County: 2 }
+      Region 5-3A: { Morton: 4 }
+      Region 6-3A: { Raleigh: 1, Hazlehurst: 2, Wesson: 4 }
+      Region 8-3A: { St. Stanislaus: 2 }
+  - event: MHSAA Playoffs
+    season: 2023
+    region:
+      Region 5-1A: { Simmons: 1, West Bolivar: 4 }
+      Region 6-1A: { Velma Jackson: 1 }
+      Region 7-1A: { Taylorsville: 1 }
+      Region 8-1A: { Lumberton: 3 }
+      Region 5-2A: { Scott Central: 2, Clarkdale: 3 }
+      Region 6-2A: { Raleigh: 1 }
+      Region 8-2A: { Heidelberg: 2, North Forrest: 4 }
+  - event: MHSAA Playoffs
+    season: 2024
+    region:
+      Region 6-1A: { Velma Jackson: 1, Ethel: 4 }
+      Region 7-1A: { Taylorsville: 1 }
+      Region 8-1A: { East Marion: 2 }
+      Region 5-2A: { Scott Central: 2 }
+      Region 6-2A: { Raleigh: 1 }
+      Region 7-2A: { Loyd Star: 1, Wilkinson County: 4 }
+      Region 8-2A: { Heidelberg: 1 }

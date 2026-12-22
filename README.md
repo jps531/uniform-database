@@ -270,7 +270,8 @@ uv run scripts/migration/inventory.py                          # and commit the 
 
 `publish.py` uploads artwork to the image bucket (Cloudflare R2) and writes
 the export the playoff engine reads. For now it publishes the football
-helmet marks and logos of the Mississippi high schools. Run it on the Mac,
+helmet marks and logos of the Mississippi high schools, and the stadiums
+the two sites share (`key` in `configs/venues.yaml`). Run it on the Mac,
 after the inventory is regenerated, audited and committed: it refuses any
 file that differs from the inventory.
 
@@ -404,7 +405,8 @@ uv run scripts/database/opponent_helmets.py load --dump DIR --apply    # write
 
 `seeds.py` records each team's seeds in its tournament games, from a
 reviewed list for the sport (`configs/imports/baseball_seeds.yaml`,
-`mens_basketball_seeds.yaml`, `womens_basketball_seeds.yaml`). Run it after that sport's games; it needs no dump.
+`mens_basketball_seeds.yaml`, `womens_basketball_seeds.yaml`,
+`hs_football_seeds.yaml`). Run it after that sport's games; it needs no dump.
 
 ```
 uv run scripts/database/seeds.py check --config configs/imports/baseball_seeds.yaml           # writes nothing
