@@ -72,7 +72,8 @@ sports without structural change.
    (`scripts/database/seeds.py`): baseball's and
    men's and women's basketball's are done
    (`configs/imports/baseball_seeds.yaml`, `mens_basketball_seeds.yaml`,
-   `womens_basketball_seeds.yaml`).
+   `womens_basketball_seeds.yaml`), and Raleigh's and Taylorsville's region
+   finishes in the MHSAA playoffs (`hs_football_seeds.yaml`).
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
