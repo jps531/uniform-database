@@ -217,3 +217,71 @@ def test_date_columns_split_a_page_where_dates_line_up(tmp_path):
     bbox = '<word xMin="36.5" yMin="20.0" xMax="50" yMax="30">LSU</word>\n'
     run = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout=bbox)  # noqa: E731
     assert media_guide.record_book_text(tmp_path / "g.pdf", 1, 2, run=run) == "LSU\nLSU"
+
+
+YEARLY = """\
+9 2026 Example
+2023
+Record: 3-1; Home: 1-1; Away: 1-0; Neutral:
+1-0; Sun Belt Conference: 1-0 (Second; SBC
+Tournament Champs)
+Coach Scott Berry; 14th year
+Date Opponent\tSite Streak Score
+2-17 LIBERTY\tUSM-PTP W1 3-0
+2-27 vs. Nicholls State\tBiloxi, Miss. L1 5-6 (10)
+3-17 *Texas State\tSan Marcos, Texas W1 4-2
+Sun Belt\tConference Tournament
+Riverfront Stadium,\tMontgomery, Ala.
+5-24 Troy\tMontgomery, Ala. L2 7-1
+2024
+no record here
+Date Opponent\tSite
+2-17 LIBERTY\tUSM-PTP W1 3-0
+2025
+Record: 2-0
+Coach Christian Ostrander, 2nd year
+Date Opponent
+2-17 ST. JOHN\u2019S\tUSM-PTP 3-0
+"""
+
+
+def test_parse_yearly_reads_every_line():
+    """Sites give the sides, a heading the postseason; a wrong letter is a note, a wrong record a problem."""
+    seasons, problems = media_guide.parse_yearly(YEARLY)
+    assert sorted(seasons) == [2023, 2025]
+    assert problems == ["Record book 2025: its games give 1-0-0, its header 2-0-0; a game line wasn't read."]
+    s = seasons[2023]
+    assert (s["record"], s["conference_record"], s["coach"]) == ((3, 1, 0), (1, 0, 0), "Scott Berry")
+    liberty, nicholls, texas, troy = s["games"]
+    assert (str(liberty["date"]), liberty["side"], liberty["opponent"], liberty["innings"]) == (
+        "2023-02-17", "home", "LIBERTY", None,
+    )  # fmt: skip
+    assert (nicholls["neutral"], nicholls["opponent"], nicholls["innings"]) == (True, "Nicholls State", 10)
+    assert (texas["side"], texas["conference_game"], texas["opponent"]) == ("away", True, "Texas State")
+    assert (troy["postseason"], troy["conference_game"], troy["heading"]) == (
+        True,
+        False,
+        "Sun Belt Conference Tournament",
+    )
+    assert len(s["notes"]) == 1 and "5-24 Troy" in s["notes"][0]
+    assert seasons[2025]["games"][0]["opponent"] == "ST. JOHN'S" and seasons[2025]["conference_record"] is None
+
+
+def test_yearly_lines_split_columns_at_each_record(tmp_path):
+    """A column starts at each `Record:`, a tab where its site begins; a page with none gives nothing."""
+    page = [
+        (36, 5, "Record:"), (60, 5, "1-0"), (220, 5, "Record:"), (404, 5, "All-Time"),
+        (36, 20, "2-17"), (60, 21, "TROY"), (119, 20, "USM-PTP"), (201, 20, "3-0"), (220, 20, "2-18"), (404, 20, "Big"),
+    ]  # fmt: skip
+    assert media_guide.yearly_lines(page) == [
+        "Record: 1-0",
+        "2-17 TROY\tUSM-PTP 3-0",
+        "Record:",
+        "2-18",
+        "All-Time",
+        "Big",
+    ]
+    assert media_guide.yearly_lines([(36, 5, "x")]) == []
+    bbox = '<word xMin="36" yMin="20.0" xMax="50" yMax="30">Record:</word>\n'
+    run = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout=bbox)  # noqa: E731
+    assert media_guide.yearly_text(tmp_path / "g.pdf", 1, 2, run=run) == "Record:\nRecord:"
