@@ -152,6 +152,7 @@ sources write to them:
   | `regional` | one regional or region of an NCAA tournament | its name: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball and basketball |
   | `region` | its Mississippi high school region, by finish | the region, always: `Region 5-2A` | MHSAA playoffs |
   | `world_series` | the teams at the College World Series, seeded there | none | the College World Series of 1990, 1997 and 1998, in its games alone |
+  | `division` | its division of a conference, each seeded apart | the division, always: `West Division` | the SEC Tournament in men's basketball while the SEC had divisions |
 
   LSU in the 2019 Baton Rouge Regional has two rows: `regional` 1 and
   `national` 13. `group_name` is the team's own, so in a super regional it
