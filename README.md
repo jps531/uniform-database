@@ -404,7 +404,7 @@ uv run scripts/database/opponent_helmets.py load --dump DIR --apply    # write
 
 `seeds.py` records each team's seeds in its tournament games, from a
 reviewed list for the sport (`configs/imports/baseball_seeds.yaml`,
-`mens_basketball_seeds.yaml`). Run it after that sport's games; it needs no dump.
+`mens_basketball_seeds.yaml`, `womens_basketball_seeds.yaml`). Run it after that sport's games; it needs no dump.
 
 ```
 uv run scripts/database/seeds.py check --config configs/imports/baseball_seeds.yaml           # writes nothing
