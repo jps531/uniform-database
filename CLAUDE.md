@@ -70,8 +70,9 @@ sports without structural change.
    `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
    Tournament seeds load from a reviewed config a sport
    (`scripts/database/seeds.py`): baseball's and
-   men's basketball's are done (`configs/imports/baseball_seeds.yaml`,
-   `mens_basketball_seeds.yaml`).
+   men's and women's basketball's are done
+   (`configs/imports/baseball_seeds.yaml`, `mens_basketball_seeds.yaml`,
+   `womens_basketball_seeds.yaml`).
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
