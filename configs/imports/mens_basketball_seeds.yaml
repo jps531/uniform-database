@@ -30,9 +30,8 @@
 # - 2002: Florida E3, not E2; it played in the first round, and a 2 had a bye.
 # - 2010: Vanderbilt E2, not E3; it had a first-round bye.
 #
-# `unknown`: the seed was not found. Wikipedia's NIT pages for 1979, 1990,
-# 1994, 1999 and 2001 show none; neither do the graphics. That does not
-# establish that there were none.
+# The NITs of 1979, 1990, 1994, 1999 and 2001 are `unseeded` too: the site's
+# owner confirmed it, and neither Wikipedia's pages nor the graphics show any.
 
 sport: mens_basketball
 
@@ -100,19 +99,19 @@ tournaments:
   # ---------------------------------------------- National Invitation Tournament
   - event: NIT
     season: 1978
-    unknown: [Mississippi State, Alcorn State]
+    unseeded: true
   - event: NIT
     season: 1989
-    unknown: [Mississippi State, Baylor, New Orleans]
+    unseeded: true
   - event: NIT
     season: 1993
-    unknown: [Mississippi State, Kansas State]
+    unseeded: true
   - event: NIT
     season: 1998
-    unknown: [Mississippi State, Colorado State]
+    unseeded: true
   - event: NIT
     season: 2000
-    unknown: [Mississippi State, Southern Miss, Pitt, Tulsa]
+    unseeded: true
   - event: NIT
     season: 2006
     regional:

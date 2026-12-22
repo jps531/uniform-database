@@ -873,7 +873,7 @@ output. Run it after the games; a rerun replaces the seeds.
   run changed nothing. The SEC Tournament seeded each division apart from
   1994 to 2011 (`division`). 1963's two NCAA
   games are unseeded: seeding began in 1978. The 8 NIT games of 1979, 1990,
-  1994, 1999 and 2001 have none: the pages give no seeds for those years.
+  1994, 1999 and 2001 are unseeded too, by the site owner's word.
   Checked against hailstateunis.com's postseason graphics, which differ in
   five seeds; the config says why Wikipedia's are kept.
 
