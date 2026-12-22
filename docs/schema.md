@@ -825,6 +825,23 @@ doubleheaders, given the day's other uniform. Men's basketball has six in
 one in 2012-13: white at home, maroon away. Football has none. When
 evidence turns up, take the game off the list and load again.
 
+**What Southern Miss baseball wore** (`hs_uniforms.py --config
+configs/imports/usm_baseball_uniforms.yaml`). The old database has none of
+it, so the config lists the hat, jersey and pants of each of the 282 games
+itself, from the owner's own records: graphics of every game and of the
+season's uniform records for 2024 to 2026, notes and a records graphic for
+2023, and graphics of each tournament from 2019. Each season's games were
+totaled and compared with its records graphic; the owner settled what
+differed. The number is the head coach's: 40 for Scott Berry through 2023,
+34 for Christian Ostrander since. `files` picks the drawing a jersey's games
+show: the Conference USA patch's through 2022 or the Sun Belt's in 2023, a
+lettered version by season, and the NCAA patch's on the 14 games that wore
+it (2023's super regional, 2024's to 2026's regionals). The conference
+patches are drawn but not recorded as patches, as the SEC's aren't on
+Mississippi State's. Loaded into the scratch database: 34 combinations for
+all 282 games, 14 patches and 500 drawings chosen; a second run inserted
+nothing.
+
 ## Sources
 
 `configs/sources.yaml` lists every source the database is drawn from or
