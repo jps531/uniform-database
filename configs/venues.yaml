@@ -307,6 +307,7 @@ venues:
     closed: 1989
     former_names:
       - { name: Philadelphia Municipal Stadium, last: 1963-12-31 }
+  John M. Belk Arena: { city: Davidson, state: NC, opened: 1989 }
   John Paul Jones Arena: { city: Charlottesville, state: VA, opened: 2006 }
   "Johnny \"Red\" Floyd Stadium": { city: Murfreesboro, state: TN, opened: 1933 }
   # Wikipedia: Clifford B. and Audrey Jones Stadium, 1947 to 2000
