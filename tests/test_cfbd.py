@@ -8,6 +8,11 @@ import pytest
 from test_ahsfhs import Response
 
 
+def scored_last(points: int | None, periods: int) -> list:
+    """A line score with every point in the last period, so the score was tied going into it."""
+    return [0] * (periods - 1) + [points or 0] if periods else []
+
+
 def game(start: str, home: str, away: str, hp: int | None, ap: int | None, venue=1, **kw) -> dict:
     """One game as CFBD's /games returns it, with the fields cfbd.parse reads."""
     lines = kw.pop("lines", 4)
@@ -18,8 +23,8 @@ def game(start: str, home: str, away: str, hp: int | None, ap: int | None, venue
         "awayTeam": away,
         "homePoints": hp,
         "awayPoints": ap,
-        "homeLineScores": [0] * lines,
-        "awayLineScores": [0] * lines,
+        "homeLineScores": scored_last(hp, lines),
+        "awayLineScores": scored_last(ap, lines),
         "neutralSite": kw.pop("neutral", False),
         "conferenceGame": kw.pop("conference", False),
         "homeConference": kw.pop("home_conference", "Conference USA"),

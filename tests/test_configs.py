@@ -210,9 +210,10 @@ def test_former_names_cover_seasons_once():
 
 
 def test_venue_names_cover_days_once():
-    """Every venue has a city; no name is another venue's alias; former names are bounded, in order and never overlap."""
-    venues = common.load_venues(REPO)
+    """Every venue has a city and home teams configs/teams.yaml has; no name is another venue's alias; former names are bounded, in order and never overlap."""
+    venues, teams = common.load_venues(REPO), common.load_teams(REPO)
     for name, v in venues.items():
+        assert set(v["home"]) <= set(teams), f"{name}: a home team is not in configs/teams.yaml"
         assert v["city"], name
         assert v["opened"] is None or 1850 < v["opened"] <= (v["closed"] or 2100), name
         assert not {name, *(f["name"] for f in v["former_names"])} & set(v["aliases"]), name

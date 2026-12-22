@@ -74,6 +74,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
 
 import cfbd  # noqa: E402
 import common  # noqa: E402
+import game_checks  # noqa: E402
 import hs_games  # noqa: E402
 import legacy_dump  # noqa: E402
 import wikipedia  # noqa: E402
@@ -180,8 +181,6 @@ def web_games(
         if opponent is None:
             problems.append(f"CFBD {name} {year}: opponent {w['opponent']!r} is not in configs/teams.yaml.")
             continue
-        if w["periods"] is not None and w["periods"] < 4:
-            notes.append(f"{name} {w['date']} vs. {opponent}: CFBD's line score has {w['periods']} periods.")
         place = (places or {}).get(w["venue_id"])
         out.append({**w, "opponent": opponent, "venue": place[0] if place else None})
     return out
@@ -198,6 +197,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         "score": (w["points_for"], w["points_against"]),
         "forfeit": False,
         "overtimes": w["overtimes"],
+        "line_fault": w["line_fault"],
         "conference_game": w["conference_game"],
         "conferences": (w["conference"], w["opponent_conference"]),
         "postseason": w["postseason"],
@@ -338,7 +338,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
     games = merge(views, problems)
     known = {name: details for name, details in places.values()}
     apply_extras(games, cfg["games"], {**known, **cfg["venues"]}, index, problems)
-    wikipedia_venues(root, cfg, games, out_seasons, set(known) | set(cfg["venues"]), index, problems)
+    wikipedia_details(root, cfg, games, out_seasons, set(known) | set(cfg["venues"]), index, problems)
     entries = []
     for e in cfg["games"]:
         game = games.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
@@ -375,7 +375,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
                     f"Coach {c['name']} for {s['team']} {s['year']}: `from` {c['from']} is no game of the season."
                 )
     problems += decisions.unused()
-    problems += hs_games.venue_problems(root, games.values(), venues)
+    problems += game_checks.problems(root, cfg["sport"], games.values(), venues)
     if problems:
         raise Problems(problems)
     return {
@@ -498,10 +498,14 @@ def same_name(a: str | None, b: str | None) -> bool:
     return a is not None and b is not None and a.replace("–", "-").lower() == b.replace("–", "-").lower()
 
 
-def wikipedia_venues(
+def wikipedia_details(
     root: Path, cfg: dict, games: dict, seasons: list, known: set, index: dict, problems: list
 ) -> None:
-    """Give a game with no venue the stadium its Wikipedia season page names, where a program has `wikipedia` titles.
+    """Give a game what CFBD lacks and its Wikipedia season page has, where a program has `wikipedia` titles: a stadium, overtimes.
+
+    Where both give a number of overtimes they must agree, or a `games`
+    entry's `overtimes` settle it. CFBD has no line scores before 2001, so
+    a game then has its overtimes from Wikipedia, or none recorded.
 
     The stadium is found by `wikipedia_venues` (Wikipedia's name, or its
     link, to a venue name), else by a venue of the same name, dashes aside.
@@ -521,6 +525,14 @@ def wikipedia_venues(
             mine = [g for g in games.values() if (team, season["year"]) in g["seasons"]]
             pairs, _, _ = pair_wikipedia(mine, wikipedia.schedule(text, season["year"]), names, team)
             for g, w in pairs:
+                if g["overtimes"] is None and w["overtimes"]:
+                    g["overtimes"] = w["overtimes"]
+                elif None not in (g["overtimes"], w["overtimes"]) and g["overtimes"] != w["overtimes"]:
+                    if not g.get("overtimes_settled"):
+                        problems.append(
+                            f"{game_checks.named(g)}: overtimes are {g['overtimes']} on CFBD, {w['overtimes']} on "
+                            "Wikipedia; settle it with `overtimes` in `games`."
+                        )
                 if g["venue"] or not w["stadium"]:
                     continue
                 keys = [k for k in (w["stadium_link"], w["stadium"]) if k]

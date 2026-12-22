@@ -35,6 +35,8 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from game_checks import line_score
+
 API = "https://api.collegebasketballdata.com"
 CACHE = Path("cache/cbbd")
 KEY_VARIABLE = "CBBD_API_KEY"
@@ -93,7 +95,9 @@ def parse(games: list, team: str) -> list:
     Each game: id, date, side (`home` or `away`; at a neutral site, the
     designated side), neutral, opponent (CBBD's name; `TBD` for a game
     cancelled before its opponent was known), points_for, points_against,
-    overtimes (periods past the two halves; None with no line score),
+    overtimes (periods past the two halves, or past four quarters, as in
+    the 2018 NIT; None with no line score), line_fault (what is wrong with
+    the line score, for game_checks.py to report, or None),
     conference_game, postseason (CBBD's seasonType), tournament, notes,
     venue, city, state and status (`final`, `postponed`, `canceled`, …;
     points are None for a game not played).
@@ -102,7 +106,9 @@ def parse(games: list, team: str) -> list:
     for g in sorted((g for g in games if team in (g["homeTeam"], g["awayTeam"])), key=lambda g: g["startDate"]):
         home = g["homeTeam"] == team
         us, them = (g["homePoints"], g["awayPoints"]) if home else (g["awayPoints"], g["homePoints"])
-        periods = len(g.get("homePeriodPoints") or []) or None
+        lines = [g.get(k) or [] for k in ("homePeriodPoints", "awayPeriodPoints")]
+        lines = lines if home else lines[::-1]
+        overtimes, fault = line_score(*lines, (us, them), (2, 4)) if lines[0] else (None, None)
         out.append(
             {
                 "id": g["id"],
@@ -112,7 +118,8 @@ def parse(games: list, team: str) -> list:
                 "opponent": g["awayTeam"] if home else g["homeTeam"],
                 "points_for": us,
                 "points_against": them,
-                "overtimes": None if periods is None else max(periods - 2, 0),
+                "overtimes": overtimes,
+                "line_fault": fault,
                 "conference_game": bool(g["conferenceGame"]),
                 "postseason": g["seasonType"] == "postseason",
                 "tournament": g.get("tournament"),

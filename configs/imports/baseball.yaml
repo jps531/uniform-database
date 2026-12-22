@@ -200,13 +200,16 @@ decisions:
   - { team: Mississippi State, date: 2024-04-27, opponent: Vanderbilt, field: conference, keep: legacy }
   - { team: Mississippi State, date: 2024-04-28, opponent: Vanderbilt, field: conference, keep: legacy }
 
-# What the sources lack or have wrong.
+# What the sources lack or have wrong; and `checked`, the checks
+# (scripts/database/game_checks.py) of an odd game a person has confirmed.
 games:
+  # A tie: the record book and the legacy database both have 5-5.
+  - { team: Mississippi State, date: 2016-03-06, opponent: Oklahoma, checked: [score] }
   # Innings the record book misprints: the season stats (2018) and Wikipedia.
   - { team: Mississippi State, date: 2018-02-24, opponent: Nicholls, innings: null }
   - { team: Mississippi State, date: 2021-04-30, opponent: Texas A&M, innings: 12 }
   - { team: Mississippi State, date: 2021-05-09, opponent: South Carolina, innings: 11 }
-  - { team: Mississippi State, date: 2021-05-18, opponent: Jacksonville State, innings: 5, note: Called in the fifth inning because of weather; a complete game. }
+  - { team: Mississippi State, date: 2021-05-18, opponent: Jacksonville State, innings: 5, checked: [innings], note: Called in the fifth inning because of weather; a complete game. }
   - { team: Mississippi State, date: 2021-05-26, opponent: Florida, innings: 7 }
   - { team: Mississippi State, date: 2021-05-27, opponent: Tennessee, innings: 8 }
   - { team: Mississippi State, date: 2022-04-16, opponent: Auburn, innings: null }
@@ -257,6 +260,7 @@ games:
     date: 2024-05-05
     opponent: Coastal Carolina
     innings: 7
+    checked: [innings]
     note: Ended after seven innings so that Coastal Carolina could make its flight.
   # Neutral sites; the record book marks none before 2024, and none in
   # tournaments. Each season's home, away and neutral records add up to its

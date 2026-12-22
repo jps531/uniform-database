@@ -207,6 +207,12 @@ SECTION = re.compile(r"^!\s*colspan[^\n]*$", re.MULTILINE)
 CBB_ENTRY = re.compile(r"\{\{\s*CBB schedule entry\s*\|", re.IGNORECASE)
 
 
+def overtimes(entry: dict) -> int:
+    """A schedule entry's overtimes, from its `overtime`: 1 for `OT`, 2 for `2OT`, 0 with none marked."""
+    m = re.match(r"(\d*)\s*OT", plain(entry.get("overtime", "")), re.IGNORECASE)
+    return int(m.group(1) or 1) if m else 0
+
+
 def cbb_schedule(text: str) -> list:
     """A basketball season page's games, in page order, as dicts of what each `{{CBB schedule entry}}` says.
 
@@ -221,7 +227,6 @@ def cbb_schedule(text: str) -> list:
     out = []
     for at, e in zip((m.start() for m in CBB_ENTRY.finditer(text)), templates(text, "CBB schedule entry")):
         ours, theirs, _ = score(e.get("score", ""))
-        overtime = re.match(r"(\d*)\s*OT", plain(e.get("overtime", "")), re.IGNORECASE)
         out.append(
             {
                 "date": full_date(e.get("date", "")),
@@ -229,7 +234,7 @@ def cbb_schedule(text: str) -> list:
                 "opponent": plain(e.get("opponent", "")),
                 "points_for": ours,
                 "points_against": theirs,
-                "overtimes": int(overtime.group(1) or 1) if overtime else 0,
+                "overtimes": overtimes(e),
                 "conference_game": not e.get("nonconf"),
                 "section": next((name for start, name in reversed(sections) if start < at), None),
                 "game": plain(e.get("gamename", "")) or None,
@@ -454,6 +459,7 @@ def schedule(text: str, year: int) -> list:
                 "points_for": ours,
                 "points_against": theirs,
                 "score_note": rest or None,
+                "overtimes": overtimes(e),
                 "game": plain(e.get("gamename", "")) or None,
                 "nonconference": bool(e.get("nonconf")),
             }

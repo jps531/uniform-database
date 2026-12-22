@@ -51,7 +51,13 @@ CONFIG = {
     "games": [
         {"team": "Raleigh", "date": date(2019, 9, 12), "opponent": "Bay Springs", "venue": "Wayne County"},
         {"team": "Taylorsville", "date": date(2019, 10, 2), "opponent": "Heidelberg", "score": [12, 0]},
-        {"team": "Taylorsville", "date": date(2019, 10, 9), "opponent": "Mize", "venue": "Wayne County"},
+        {
+            "team": "Taylorsville",
+            "date": date(2019, 10, 9),
+            "opponent": "Mize",
+            "venue": "Wayne County",
+            "checked": ["home"],
+        },
         {"team": "Bailey Magnet", "date": date(2019, 8, 1), "opponent": "Taylorsville", "score": [0, 12]},
         {"team": "Raleigh", "date": date(2019, 11, 8), "opponent": "Amory", "venue": "Amory Stadium"},
     ],
@@ -107,7 +113,7 @@ def site(project, tmp_path) -> dict:
     """A project with the small registry and import config, a dump folder and cached AHSFHS pages."""
     (project / "configs" / "teams.yaml").write_text(yaml.safe_dump(TEAMS))
     with (project / "configs" / "venues.yaml").open("a") as venues:
-        venues.write("  Amory Stadium: { city: Amory, state: MS }\n")
+        venues.write("  Amory Stadium: { city: Amory, state: MS, home: [Amory] }\n")
     (project / "configs" / "imports").mkdir(exist_ok=True)
     (project / hs_games.CONFIG).write_text(yaml.safe_dump(CONFIG))
     dump = tmp_path / "dump"
@@ -531,6 +537,7 @@ def test_side_and_date_corrections(site):
     with_rulings(
         site,
         [
+            CONFIG["games"][1],
             {
                 "team": "Raleigh",
                 "date": date(2019, 9, 6),
@@ -559,7 +566,11 @@ def test_a_moved_game_is_found_at_its_old_date(site, database, capsys):
     """A game loaded at one date and then given `moved_to` is updated in place, not loaded again."""
     assert run(site, "load", "--apply") == 0
     with_rulings(
-        site, [{"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "moved_to": date(2019, 9, 7)}]
+        site,
+        [
+            CONFIG["games"][1],
+            {"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "moved_to": date(2019, 9, 7)},
+        ],
     )
     capsys.readouterr()
     assert run(site, "load", "--apply") == 0
@@ -593,27 +604,26 @@ def test_coach_list_and_coach_for():
     assert hs_games.coach_for(None, "2020-10-31") is None
 
 
-def test_venue_problems(project):
-    """An unknown or shared name, a wrong city, and a game outside a venue's years are listed; a team's home ground isn't."""
-    (project / "configs" / "venues.yaml").write_text(
-        "venues:\n"
-        "  New Park: { city: Beaumont, state: TX, opened: 1964, closed: 2010,"
-        " former_names: [{ name: Cardinal Stadium, last: 1999-12-31 }, { name: Old Park, first: 2000-01-01 }] }\n"
-        "  Other Park: { city: Louisville, state: KY, former_names: [{ name: Cardinal Stadium, last: 2000-01-01 }] }\n"
-        "  Plain Park: { city: Troy }\n"
+def test_two_pages_overtimes_and_innings():
+    """What only one page gives is taken; two different numbers are a problem."""
+    view = {"team": "A", "opponent": "B", "date": date(2019, 9, 6), "side": "home", "neutral": False, "score": (3, 2),
+            "forfeit": False, "legacy": [], "season": ("A", 2019)}  # fmt: skip
+    other = {**view, "team": "B", "opponent": "A", "side": "away", "score": (2, 3), "season": ("B", 2019)}
+    problems = []
+    (game,) = hs_games.merge(
+        {1: [{**view, "overtimes": None, "innings": 10}, {**other, "overtimes": 2}]}, problems
+    ).values()
+    assert (game["overtimes"], game["innings"], problems) == (2, 10, [])
+    hs_games.merge({1: [{**view, "innings": 10}, {**other, "innings": 11}]}, problems)
+    assert problems == ["A and B disagree about their game of 2019-09-06: 10 and 11 innings."]
+
+
+def test_checked_names_a_check(site):
+    """A games entry's `checked` must be one of game_checks.CHECKS."""
+    with_rulings(site, [CONFIG["games"][1], {**CONFIG["games"][2], "checked": ["home", "weather"]}])
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(site["root"], site["dump"], site["cache"])
+    assert (
+        "Game entry for Taylorsville 2019-10-09: `checked` 'weather' is not one of home, day, score, overtimes, innings."
+        in e.value.lines
     )
-    (project / "configs" / "teams.yaml").write_text("teams:\n  Raleigh: { mshs: true }\n")
-
-    def found(name: str | None, day: str, **details) -> list:
-        """The problems with one game at `name` on `day`."""
-        return hs_games.venue_problems(project, [{"venue": name, "date": date.fromisoformat(day)}], {name: details})
-
-    assert found("Old Park", "2001-09-01", city="Beaumont", state="TX") == found(None, "2001-09-01") == []
-    assert found("Raleigh", "2001-09-01") == found("Plain Park", "1900-01-01", city="Troy") == []
-    assert "not in configs/venues.yaml" in found("Mystery Bowl", "2001-09-01")[0]
-    assert "two places have had the name" in found("Cardinal Stadium", "1974-10-12")[0]
-    assert found("New Park", "1974-10-12", city="Louisville", state="TX") == [
-        "Venue 'New Park': its city is 'Louisville', but configs/venues.yaml has 'Beaumont'."
-    ]
-    assert found("New Park", "1938-10-14") == ["Venue 'New Park': a game on 1938-10-14, but it opened in 1964."]
-    assert found("New Park", "2011-10-14") == ["Venue 'New Park': a game on 2011-10-14, but it closed in 2010."]
