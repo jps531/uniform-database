@@ -88,7 +88,7 @@ Played in Pearl, Miss.
 3/6 at LSU 2-1 W 9
 4/18 AUBURN * 6-3 W 9
 4/19 AUBURN * 3-1 W 9
-4/20 UCLA 8-0 W 7
+4/20 UCLA 10-0 W 7
 SEC Tournament (Hoover, Ala.)
 5/22 vs. Florida 1-4 L 9
 """
@@ -413,7 +413,7 @@ def test_a_program_without_legacy_problems(site, monkeypatch):
 def test_a_renamed_venue_is_one_place(site, database, capsys):
     """Rows under an old name join the current one, whichever name a source uses, and each game shows its day's name."""
     names = (
-        "venues:\n  Dudy Noble Field (MS): { city: Starkville, state: MS, aliases: [Dudy Noble Field] }\n"
+        "venues:\n  Dudy Noble Field (MS): { city: Starkville, state: MS, home: [Mississippi State], aliases: [Dudy Noble Field] }\n"
         "  Grand Park: { city: Memphis, state: TN, former_names: [{ name: AutoZone Park, last: 2013-12-31 }] }\n"
     )
     registry = site["root"] / "configs" / "venues.yaml"

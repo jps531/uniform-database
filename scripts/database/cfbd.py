@@ -36,6 +36,8 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from game_checks import line_score
+
 API = "https://api.collegefootballdata.com"
 CACHE = Path("cache/cfbd")
 KEY_VARIABLE = "CFBD_API_KEY"
@@ -130,7 +132,8 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
 
     `periods` is how many the line score has, and `overtimes` those past
     the fourth: 6 periods is double overtime. With no line score, both are
-    None.
+    None. `line_fault` is what is wrong with the line score, for
+    game_checks.py to report, or None.
     """
     out = []
     ours = [g for g in games if team in (g["homeTeam"], g["awayTeam"])]
@@ -138,7 +141,9 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
     for g in sorted(ours, key=lambda g: g["startDate"]):
         home = g["homeTeam"] == team
         us, them = (g["homePoints"], g["awayPoints"]) if home else (g["awayPoints"], g["homePoints"])
-        periods = len(g.get("homeLineScores") or []) or None
+        lines = [g.get(k) or [] for k in ("homeLineScores", "awayLineScores")]
+        lines, periods = lines if home else lines[::-1], len(lines[0]) or None
+        overtimes, fault = line_score(*lines, (us, them), (4,)) if periods and g["completed"] else (None, None)
         out.append(
             {
                 "id": g["id"],
@@ -151,7 +156,8 @@ def parse(games: list, team: str, venue_zones: dict) -> list:
                 "points_for": us,
                 "points_against": them,
                 "periods": periods,
-                "overtimes": None if periods is None else max(periods - 4, 0),
+                "overtimes": overtimes,
+                "line_fault": fault,
                 "conference_game": bool(g["conferenceGame"]),
                 "conference": g.get("homeConference" if home else "awayConference"),
                 "opponent_conference": g.get("awayConference" if home else "homeConference"),

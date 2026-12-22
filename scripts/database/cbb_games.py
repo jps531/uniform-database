@@ -89,6 +89,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
 import cbbd  # noqa: E402
 import cfb_games  # noqa: E402
 import common  # noqa: E402
+import game_checks  # noqa: E402
 import hs_games  # noqa: E402
 import legacy_dump  # noqa: E402
 import media_guide  # noqa: E402
@@ -326,6 +327,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         "score": (w["points_for"], w["points_against"]),
         "forfeit": False,
         "overtimes": w["overtimes"],
+        "line_fault": w.get("line_fault"),
         "conference_game": w["conference_game"],
         "postseason": w["postseason"],
         "heading": w["notes"],
@@ -493,10 +495,10 @@ def build(root: Path, dump: Path, cache: Path, config: Path = CONFIG) -> dict:
         venues[name] = details
     problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
     problems += decisions.unused()
-    problems += hs_games.venue_problems(root, games.values(), venues)
+    every = list(games.values()) + [c for c in out["cancelled"] if c]
+    problems += game_checks.problems(root, cfg["sport"], every, venues)
     if problems:
         raise Problems(problems)
-    every = list(games.values()) + [c for c in out["cancelled"] if c]
     return {
         "seasons": seasons,
         "games": sorted(every, key=lambda g: (g["date"], g["home"])),

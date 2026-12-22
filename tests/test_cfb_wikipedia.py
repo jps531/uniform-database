@@ -4,6 +4,7 @@ Built on test_cfb_games's site: its small registry, config, dump and CFBD
 responses, with synthetic Wikipedia pages in the cache.
 """
 
+import json
 from datetime import date
 
 import cfb_games
@@ -13,7 +14,7 @@ import pytest
 import test_cfb_games
 import wikipedia
 from pg import Problems
-from test_cfb_games import CONFIG, config
+from test_cfb_games import CFBD_2011, CONFIG, config
 
 
 @pytest.fixture
@@ -44,7 +45,7 @@ PAGE = (
     + entry("November 18", "FIU", "7–6")
     + entry("November 26", "Troy", "10–0")
     + entry("December 3", "Houston", "49–28", wl="l", side="| away = y\n")
-    + entry("December 24", "Nevada", "24–17 (OT)", stadium="Aloha Stadium")
+    + entry("December 24", "Nevada", "24–17 (OT)", side="| overtime = OT\n", stadium="Aloha Stadium")
     + entry("December 31", "Unknown U", "1–0")
 )
 
@@ -211,3 +212,34 @@ def test_venue_and_side_kinds():
     assert cfb_wikipedia.differences({**there, "us": cfb_wikipedia.ours(there, "A")}, w) == ["designated"]
     elsewhere = {**game, "venue": "Rice Stadium"}
     assert cfb_wikipedia.differences({**elsewhere, "us": cfb_wikipedia.ours(elsewhere, "A")}, w) == ["side", "venue"]
+
+
+def test_the_import_takes_overtimes_from_wikipedia(site):
+    """A game with no line score takes Wikipedia's overtimes; two different numbers stop the import until an entry settles them."""
+    marked = PAGE.replace("| opponent = UAB\n", "| opponent = UAB\n| overtime = 3OT\n")
+    no_lines = [
+        {**g, "homeLineScores": None, "awayLineScores": None} if g["awayTeam"] == "UAB" else g for g in CFBD_2011
+    ]
+    path = cfbd.games_path(site["cache"], "southern_miss", 2011)
+
+    def uab() -> dict:
+        """The UAB game, as the import has it."""
+        return next(
+            g for g in cfb_games.build(site["root"], site["dump"], site["cache"])["games"] if g["away"] == "UAB"
+        )
+
+    def overtimes(value: int) -> dict:
+        """A `games` entry giving the UAB game's overtimes."""
+        return {"team": "Southern Miss", "date": date(2011, 10, 15), "opponent": "UAB", "overtimes": value}
+
+    with pytest.raises(Problems) as e:
+        cross(site, page=marked)
+    settle = "overtimes are 0 on CFBD, 3 on Wikipedia; settle it with `overtimes` in `games`."
+    assert e.value.lines == [f"2011-10-15 UAB at Southern Miss: {settle}"]
+    cross(site, page=marked, games=[*CONFIG["games"], overtimes(0)])
+    assert uab()["overtimes"] == 0
+    path.write_text(json.dumps(no_lines))
+    # Won 30-3, which three overtimes can't allow: the check sees the number taken.
+    with pytest.raises(Problems) as e:
+        cross(site, page=marked)
+    assert "2011-10-15 UAB at Southern Miss: won by 27 in overtime" in e.value.lines[0]

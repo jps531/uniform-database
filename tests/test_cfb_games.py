@@ -33,6 +33,9 @@ TEAMS = {
     }
 }
 
+# CFBD's line score for it has three periods: called early, as a person has checked.
+STOPPED = {"team": "Southern Miss", "date": date(2011, 12, 3), "opponent": "Houston", "checked": ["score"]}
+
 CONFIG = {
     "sport": "football",
     "programs": [{"team": "Southern Miss", "schema": "usmtabledata", "cfbd": "Southern Miss"}],
@@ -55,6 +58,7 @@ CONFIG = {
         {"team": "Southern Miss", "date": date(2011, 11, 19), "opponent": "FIU", "conference_game": True},
         {"team": "Southern Miss", "date": date(2011, 9, 10), "opponent": "Rice", "venue": "Rice Stadium"},
         {"team": "Southern Miss", "date": date(2011, 11, 19), "opponent": "FIU", "event": "Shreveport Classic"},
+        STOPPED,
     ],
     "venues": {"Rice Stadium": {"city": "Houston", "state": "TX", "home_team": "Rice"}},
 }
@@ -104,7 +108,7 @@ def site(project, tmp_path) -> dict:
     (project / "configs" / "teams.yaml").write_text(yaml.safe_dump(TEAMS))
     with (project / "configs" / "venues.yaml").open("a") as venues:
         venues.write(
-            "  Roberts Stadium: { city: Hattiesburg, state: MS }\n  Shreveport Field: { city: Shreveport, state: LA }\n"
+            "  Roberts Stadium: { city: Hattiesburg, state: MS, home: [Southern Miss] }\n  Shreveport Field: { city: Shreveport, state: LA, home: [Southern Miss] }\n"
         )
     (project / "configs" / "imports").mkdir(exist_ok=True)
     (project / cfb_games.CONFIG).write_text(yaml.safe_dump(CONFIG))
@@ -179,7 +183,6 @@ def test_build_settles_every_difference(site):
     assert result["venues"] == {"Rice Stadium": {"city": "Houston", "state": "TX", "home_team": "Rice"}}
     notes = "\n".join(result["notes"])
     assert "Southern Miss 2011-12-30 vs. Tulane: not completed on CFBD; not loaded." in notes
-    assert "vs. Houston Cougars: CFBD's line score has 3 periods." in notes
     assert "Southern Miss 2011: the legacy database stored 9-2; the games give 7-0." in notes
     assert "the legacy database stored cusa 9-9; the conference games give 2-0." in notes
 
@@ -331,6 +334,8 @@ def test_main_load_without_a_database(site, monkeypatch, capsys):
 def test_a_college_opponent_recorded_as_a_high_school_is_moved(site, database, capsys):
     """An appearance first written under a high school of the same name moves to the college team, once."""
     teams = {"teams": {**TEAMS["teams"], "Rice": {"mshs": True}, "Rice Owls": {"aliases": ["Rice"]}}}
+    registry = site["root"] / "configs" / "venues.yaml"
+    registry.write_text(registry.read_text().replace("home: [Houston Cougars, Rice]", "home: [Rice Owls]"))
     (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump(teams))
     with helpers.psycopg_connect(database) as conn:
         conn.execute("INSERT INTO sports (slug, directory, label) VALUES ('football', 'Football', 'Football')")
@@ -508,7 +513,9 @@ def test_a_view_cfbd_alone_gives_defers_to_a_settled_one():
 def test_a_cfbd_venue_takes_its_name_now(site):
     """`cfbd_venues` renames a CFBD venue whose name is out of date, on its games and in the venues."""
     cfbd.venues_path(site["cache"]).write_text(json.dumps(VENUES))
-    config(site, cfbd_venues={"Roberts Stadium": "Renasant Stadium"})
+    # The Memphis game, moved to Memphis by its decision, keeps CFBD's venue for it: the visitor's own.
+    at_home = {"team": "Southern Miss", "date": date(2011, 10, 1), "opponent": "Memphis", "checked": ["home"]}
+    config(site, cfbd_venues={"Roberts Stadium": "Renasant Stadium"}, games=[*CONFIG["games"], at_home])
     result = build(site)
     assert by_opponent(result)["UAB"]["venue"] == "Renasant Stadium"
     assert "Renasant Stadium" in result["venues"] and "Roberts Stadium" not in result["venues"]
