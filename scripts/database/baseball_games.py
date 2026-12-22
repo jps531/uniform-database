@@ -635,6 +635,7 @@ def build(root: Path, dump: Path, config: Path = CONFIG) -> dict:
         venues[name] = details
     problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
     problems += decisions.unused()
+    problems += hs_games.venue_problems(root, games.values(), venues)
     if problems:
         raise Problems(problems)
     return {

@@ -412,13 +412,19 @@ def test_a_program_without_legacy_problems(site, monkeypatch):
 
 def test_a_renamed_venue_is_one_place(site, database, capsys):
     """Rows under an old name join the current one, whichever name a source uses, and each game shows its day's name."""
-    names = "venues:\n  Grand Park: { former_names: [{ name: AutoZone Park, last: 2013-12-31 }] }\n"
+    names = (
+        "venues:\n  Dudy Noble Field (MS): { city: Starkville, state: MS, aliases: [Dudy Noble Field] }\n"
+        "  Grand Park: { city: Memphis, state: TN, former_names: [{ name: AutoZone Park, last: 2013-12-31 }] }\n"
+    )
     registry = site["root"] / "configs" / "venues.yaml"
     assert run(site, "load", "--apply") == 0
     registry.write_text(names)
     assert run(site, "load", "--apply") == 0
     shown = "SELECT v.name, g.name FROM game_venues g JOIN venues v ON v.id = g.venue_id ORDER BY 1"
-    assert helpers.rows(database, shown) == [("Dudy Noble Field", "Dudy Noble Field"), ("Grand Park", "AutoZone Park")]
+    assert helpers.rows(database, shown) == [
+        ("Dudy Noble Field (MS)", "Dudy Noble Field"),
+        ("Grand Park", "AutoZone Park"),
+    ]
     assert helpers.rows(database, "SELECT count(*) FROM venues WHERE name = 'AutoZone Park'") == [(0,)]
     registry.write_text(names.replace("Grand", "Grander"))
     with helpers.psycopg_connect(database) as conn, conn.cursor() as cur:
@@ -426,3 +432,11 @@ def test_a_renamed_venue_is_one_place(site, database, capsys):
         pg.write_venue_names(cur, common.load_venues(site["root"]))
         conn.commit()
     assert helpers.rows(database, shown)[1] == ("Grander Park", "AutoZone Park")
+
+
+def test_an_events_one_site(site):
+    """`event_venues` gives an event's part its site in its seasons, where the game has none of its own."""
+    rule = {"sub_event": "College World Series", "seasons": [1950, None], "venue": "Rosenblatt Stadium"}
+    config(site, event_venues=[rule, {**rule, "seasons": [2011, 2012], "venue": "AutoZone Park"}])
+    venues = {str(g["date"]): g["venue"] for g in build(site)["games"]}
+    assert venues["1998-05-30"] == "Rosenblatt Stadium" and venues["2013-03-02"] is None

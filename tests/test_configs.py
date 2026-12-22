@@ -209,10 +209,11 @@ def test_former_names_cover_seasons_once():
 
 
 def test_venue_names_cover_days_once():
-    """No venue's name is listed as another venue's alias, and its former names are bounded, in order and never overlap."""
+    """Every venue has a city; no name is another venue's alias; former names are bounded, in order and never overlap."""
     venues = common.load_venues(REPO)
     for name, v in venues.items():
-        assert v["aliases"] or v["former_names"], f"{name} has no other name to list"
+        assert v["city"], name
+        assert v["opened"] is None or 1850 < v["opened"] <= (v["closed"] or 2100), name
         assert not {name, *(f["name"] for f in v["former_names"])} & set(v["aliases"]), name
         assert not set(v["aliases"]) & set(venues), f"{name}: an alias is another venue"
         spans = []

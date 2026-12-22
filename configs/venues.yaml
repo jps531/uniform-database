@@ -1,248 +1,594 @@
-# Stadiums and arenas that have had more than one name, by their current (or
-# last known) one: the names each had, and when.
+# Every stadium and arena a game was played at, by its current (or last
+# known) name: where it is, when it opened, and the names it had before.
 #
 # One place is one row in the database, whatever name a source uses for it,
 # and each game shows the name the place had that day (the view
-# `game_venues`). Imports may use any name listed here, except one two
-# places have had (Cardinal Stadium). A stadium that has always had one
-# name isn't listed; nor is a rename after its last game here, until a game
-# needs it. City, map position and home team stay in the import configs.
+# `game_venues`). An import stops, and says so, on a venue that isn't here,
+# on a city that isn't the one here, and on a game from before the place
+# opened or after it closed: a new stadium is added here first. An import
+# may use any name listed here, except one two places have had (Cardinal
+# Stadium).
 #
+#   city, state   where it is.
+#   opened        the year it opened; left out where not known.
+#   closed        the last year it was used, for one that is gone.
 #   former_names  names the place really had before a rename, each with its
 #                 first and last day (either may be left open). By date, not
 #                 season: a stadium can be renamed in the middle of one.
 #                 Where a source gives only a year, the last day is the end
-#                 of the year or month, and no game falls between.
+#                 of the year or month, and no game falls between. A rename
+#                 after a stadium's last game here isn't listed until a game
+#                 needs it.
 #   aliases       other spellings a source uses.
 #
 # A name ending in a place in parentheses, to tell two of one name apart
 # (Tiger Stadium (LA)), is shown without it.
 #
-# Reviewed in December 2026 (the stadium names review form); each entry's
-# comment is its source for the dates.
+# Names reviewed in December 2026 (the stadium names review form); the
+# comment on each renamed stadium is its source for the dates. Opening years
+# are from Wikipedia.
 
 venues:
+  Addition Financial Arena: { city: Orlando, state: FL }
+  Alamodome: { city: San Antonio, state: TX, opened: 1993 }
   # Wikipedia: May 2014
   Albertsons Stadium:
+    city: Boise
+    state: ID
+    opened: 1970
     former_names:
       - { name: Bronco Stadium, last: 2014-04-30 }
+  Alex Box Stadium: { city: Baton Rouge, state: LA, opened: 2009 }
+  Allen E. Paulson Stadium: { city: Statesboro, state: GA, opened: 1984 }
+  Aloha Stadium: { city: Honolulu, state: HI, opened: 1975, closed: 2020 }
+  Amalie Arena: { city: Tampa, state: FL, opened: 1996 }
+  American Airlines Center: { city: Dallas, state: TX, opened: 2001 }
+  American Bank Center: { city: Corpus Christi, state: TX, opened: 2004 }
+  AmFirst Stadium: { city: Jacksonville, state: AL, opened: 1947 }
   # Wikipedia: September 6, 2022
   Amica Mutual Pavilion:
+    city: Providence
+    state: RI
+    opened: 1972
     former_names:
       - { name: "Dunkin' Donuts Center", first: 2001-01-01, last: 2022-09-05 }
+  Amon G. Carter Stadium: { city: Fort Worth, state: TX, opened: 1930 }
+  Arizona Stadium: { city: Tucson, state: AZ, opened: 1929 }
+  Astrodome: { city: Houston, state: TX, opened: 1965, closed: 2008 }
+  AutoZone Park: { city: Memphis, state: TN, opened: 2000 }
+  Autzen Stadium: { city: Eugene, state: OR, opened: 1967 }
+  Baha Mar Convention Center: { city: Nassau }
+  Bank of America Stadium: { city: Charlotte, state: NC, opened: 1996 }
+  Baum–Walker Stadium: { city: Fayetteville, state: AR }
+  Beaver Stadium: { city: University Park, state: PA, opened: 1960 }
   # Wikipedia: 1989
   Ben Hill Griffin Stadium:
+    city: Gainesville
+    state: FL
+    opened: 1930
     former_names:
       - { name: Florida Field, last: 1989-12-31 }
   # Wikipedia: 2005
   Bill Snyder Family Stadium:
+    city: Manhattan
+    state: KS
+    opened: 1968
     former_names:
       - { name: KSU Stadium, last: 2005-10-31 }
+  Blue Bell Park: { city: College Station, state: TX }
   # Wikipedia: 1988
   Bobby Dodd Stadium:
+    city: Atlanta
+    state: GA
+    opened: 1913
     former_names:
       - { name: Grant Field, last: 1987-12-31 }
   # Wikipedia: 2002
   Boone Pickens Stadium:
+    city: Stillwater
+    state: OK
+    opened: 1920
     former_names:
       - { name: Lewis Field, last: 2002-12-31 }
+  Bridgeforth Stadium: { city: Harrisonburg, state: VA, opened: 1975 }
+  Bridgestone Arena: { city: Nashville, state: TN, opened: 1996 }
+  Broadview Arena: { city: Amherst, state: NY }
+  "Brooks Stadium (SC)": { city: Conway, state: SC, opened: 2003 }
   # Wikipedia: 1975
   Bryant-Denny Stadium:
+    city: Tuscaloosa
+    state: AL
+    opened: 1929
     former_names:
       - { name: Denny Stadium, last: 1975-12-31 }
+  Bud Metheny Ballpark: { city: Norfolk, state: VA }
+  Bud Walton Arena: { city: Fayetteville, state: AR, opened: 1993 }
+  C. M. Tad Smith Coliseum: { city: Oxford, state: MS }
   # Wikipedia: 2006 to 2022
   Cadence Bank Arena:
+    city: Tupelo
+    state: MS
+    opened: 1993
     former_names:
       - { name: BancorpSouth Arena, first: 2006-01-01, last: 2021-12-31 }
   # Wikipedia: 2011 and July 2021
   Caesars Superdome:
+    city: New Orleans
+    state: LA
+    opened: 1975
     former_names:
       - { name: Louisiana Superdome, last: 2011-10-31 }
       - { name: Mercedes-Benz Superdome, first: 2011-11-01, last: 2021-07-31 }
+  Cajun Field: { city: Lafayette, state: LA, opened: 1971 }
+  California Memorial Stadium: { city: Berkeley, state: CA, opened: 1923 }
+  Calihan Hall: { city: Detroit, state: MI, opened: 1952 }
   # Wikipedia: 1983 to 2013
   Camping World Stadium:
+    city: Orlando
+    state: FL
+    opened: 1936
     former_names:
       - { name: Florida Citrus Bowl, first: 1983-01-01, last: 2013-12-31 }
+  "Cardinal Stadium (Louisville)": { city: Louisville, state: KY, opened: 1956 }
+  Carter-Finley Stadium: { city: Raleigh, state: NC, opened: 1966 }
   # Wikipedia: 2007 to September 2012
   Centennial Bank Stadium:
+    city: Jonesboro
+    state: AR
+    opened: 1974
     former_names:
       - { name: ASU Stadium, first: 2007-07-01, last: 2012-08-31 }
+  Chamberlain Field: { city: Chattanooga, state: TN, opened: 1908, closed: 1997 }
   # Wikipedia: 2007
   Chapman Stadium:
+    city: Tulsa
+    state: OK
+    opened: 1930
     former_names:
       - { name: Skelly Field, last: 1946-12-31 }
       - { name: Skelly Stadium, first: 1947-01-01, last: 2006-12-31 }
   # Wikipedia: 2011 to 2021 or 2022, after its last College World Series under that name
   Charles Schwab Field:
+    city: Omaha
+    state: NE
+    opened: 2011
     aliases: [Charles Schwab Field Omaha]
     former_names:
       - { name: TD Ameritrade Park, last: 2021-12-31 }
+  Coleman Coliseum: { city: Tuscaloosa, state: AL, opened: 1968 }
+  Colonial Hall: { city: White Sulphur Springs, state: WV }
+  Colonial Life Arena: { city: Columbia, state: SC }
+  Comerica Center: { city: Frisco, state: TX, opened: 2003 }
+  Cotton Bowl: { city: Dallas, state: TX }
+  Cramton Bowl: { city: Montgomery, state: AL }
+  Crump Stadium: { city: Memphis, state: TN }
   # Wikipedia: Dabos bought the name in March 2026 (day not given)
   Dabos Park:
+    city: Montgomery
+    state: AL
+    opened: 2004
     former_names:
       - { name: Riverwalk Stadium, last: 2026-03-14 }
   # Wikipedia: July 31, 2023
   DATCU Stadium:
+    city: Denton
+    state: TX
+    opened: 2011
     former_names:
       - { name: Apogee Stadium, last: 2023-07-30 }
   # Wikipedia: renamed before the 2001 season
   Davis Wade Stadium:
+    city: Starkville
+    state: MS
+    opened: 1914
     former_names:
       - { name: Scott Field, last: 2000-12-31 }
+  Dee Glen Smith Spectrum: { city: Logan, state: UT, opened: 1970 }
+  Dell Diamond: { city: Round Rock, state: TX }
+  Delta Center: { city: Salt Lake City, state: UT, opened: 1991 }
+  Devlin Fieldhouse: { city: New Orleans, state: LA, opened: 1933 }
+  Dickies Arena: { city: Fort Worth, state: TX, opened: 2019 }
   # Wikipedia: 1977 to 1996
   DKR-Texas Memorial Stadium:
+    city: Austin
+    state: TX
+    opened: 1924
     former_names:
       - { name: Texas Memorial Stadium, first: 1977-01-01, last: 1995-12-31 }
+  Doak Campbell Stadium: { city: Tallahassee, state: FL, opened: 1950 }
   # East Carolina's library: April 1994
   Dowdy-Ficklen Stadium:
+    city: Greenville
+    state: NC
+    opened: 1962
     former_names:
       - { name: Ficklen Memorial Stadium, last: 1994-03-31 }
+  Dudy Noble Field: { city: Starkville, state: MS }
+  Eddie Stanky Field: { city: Mobile, state: AL }
   # Wikipedia: July 1, 2018
   Enterprise Center:
+    city: St. Louis
+    state: MO
+    opened: 1994
     former_names:
       - { name: Scottrade Center, first: 2006-01-01, last: 2018-06-30 }
   # Wikipedia: 2010 to February 2018
   EverBank Stadium:
+    city: Jacksonville
+    state: FL
+    opened: 1995
     former_names:
       - { name: EverBank Field, first: 2010-07-01, last: 2018-02-28 }
+  FAU Stadium: { city: Boca Raton, state: FL, opened: 2011 }
   # Wikipedia: 2007 to 2017
   FBC Mortgage Stadium:
+    city: Orlando
+    state: FL
+    opened: 2007
     former_names:
       - { name: Bright House Networks Stadium, last: 2016-12-31 }
+  FedExForum: { city: Memphis, state: TN, opened: 2004 }
+  FedExPark: { city: Memphis, state: TN, opened: 1972 }
+  Ferrell Center: { city: Waco, state: TX, opened: 1988 }
   # Wikipedia: rebuilt and renamed 1981; August 29, 2022
   FirstBank Stadium:
+    city: Nashville
+    state: TN
+    opened: 1922
     former_names:
       - { name: Dudley Field, last: 1980-12-31 }
       - { name: Vanderbilt Stadium, first: 1981-01-01, last: 2022-08-28 }
+  Fiserv Forum: { city: Milwaukee, state: WI }
+  Floyd Casey Stadium: { city: Waco, state: TX, opened: 1950, closed: 2013 }
   # Wikipedia: renamed in 2026 (day not given); the owner's review did not cover it
   FMOL Health/St. Francis Stadium:
+    city: Monroe
+    state: LA
+    opened: 1978
     former_names:
       - { name: Malone Stadium, last: 2026-08-31 }
+  Foley Field: { city: Athens, state: GA }
   # Tennessee: August 23, 2023
   Food City Center:
+    city: Knoxville
+    state: TN
+    opened: 1987
     former_names:
       - { name: Thompson–Boling Arena, last: 2023-08-22 }
+  Forbes Field: { city: Pittsburgh, state: PA, opened: 1909, closed: 1970 }
+  Founders Park: { city: Columbia, state: SC }
+  Gator Bowl Stadium: { city: Jacksonville, state: FL, opened: 1928, closed: 1994 }
+  Gentile Arena: { city: Chicago, state: IL, opened: 1996 }
+  Georgia Dome: { city: Atlanta, state: GA, opened: 1992, closed: 2017 }
+  Gerald J. Ford Stadium: { city: University Park, state: TX, opened: 2000 }
+  Gill Coliseum: { city: Corvallis, state: OR, opened: 1949 }
+  Gillette Stadium: { city: Foxborough, state: MA, opened: 2002 }
+  Globe Life Field: { city: Arlington, state: TX }
+  Hancock Whitney Stadium: { city: Mobile, state: AL, opened: 2020 }
   # Wikipedia: 2010 to August 2016
   Hard Rock Stadium:
+    city: Miami Gardens
+    state: FL
+    opened: 1987
     former_names:
       - { name: Sun Life Stadium, first: 2010-01-01, last: 2016-07-31 }
+  Hoover Metropolitan Stadium: { city: Hoover, state: AL, opened: 1988 }
+  Houchens Industries-L.T. Smith Stadium: { city: Bowling Green, state: KY }
+  Humphrey Coliseum: { city: Starkville, state: MS, opened: 1975 }
+  Huntington Bank Stadium: { city: Minneapolis, state: MN }
+  Huskie Stadium: { city: DeKalb, state: IL, opened: 1965 }
+  "Husky Stadium (Seattle)": { city: Seattle, state: WA, opened: 1920 }
+  Imperial Arena: { city: Nassau }
   # Wikipedia: 1981
   Independence Stadium:
+    city: Shreveport
+    state: LA
+    opened: 1924
     aliases: ["State Fair Stadium (Shreveport)"]
     former_names:
       - { name: State Fair Stadium, last: 1980-12-31 }
+  J. C. Love Field: { city: Ruston, state: LA, opened: 1971 }
+  Jerry Richardson Stadium: { city: Charlotte, state: NC, opened: 2011 }
   # Wikipedia: 1980 to 2022
   JMA Wireless Dome:
+    city: Syracuse
+    state: NY
+    opened: 1980
     former_names:
       - { name: Carrier Dome, last: 2022-04-30 }
+  Joan C. Edwards Stadium: { city: Huntington, state: WV, opened: 1991 }
+  Joe Aillet Stadium: { city: Ruston, state: LA, opened: 1968 }
+  Joe Lee Griffin Stadium: { city: Birmingham, state: AL, opened: 1958 }
   # Wikipedia: 1926 to 1964
   John F. Kennedy Stadium:
+    city: Philadelphia
+    state: PA
+    opened: 1926
+    closed: 1989
     former_names:
       - { name: Philadelphia Municipal Stadium, last: 1963-12-31 }
+  John Paul Jones Arena: { city: Charlottesville, state: VA, opened: 2006 }
+  "Johnny \"Red\" Floyd Stadium": { city: Murfreesboro, state: TN, opened: 1933 }
   # Wikipedia: Clifford B. and Audrey Jones Stadium, 1947 to 2000
   "Jones AT&T Stadium":
+    city: Lubbock
+    state: TX
+    opened: 1947
     former_names:
       - { name: Jones Stadium, last: 1999-12-31 }
   # Wikipedia: 1949; Encyclopedia of Alabama: October 6, 1973 (Wikipedia's 1973 page says September 13)
   Jordan-Hare Stadium:
+    city: Auburn
+    state: AL
+    opened: 1939
     former_names:
       - { name: Auburn Stadium, last: 1948-12-31 }
       - { name: Cliff Hare Stadium, first: 1949-01-01, last: 1973-10-05 }
+  Joseph P. Riley Jr. Park: { city: Charleston, state: SC, opened: 1997 }
   # MGM Resorts gave up the name on May 31, 2023; Keesler Federal took it on April 29, 2024
   Keesler Federal Park:
+    city: Biloxi
+    state: MS
+    opened: 2015
     former_names:
       - { name: MGM Park, last: 2023-05-31 }
       - { name: Shuckers Ballpark, first: 2023-06-01, last: 2024-04-28 }
+  Kezar Stadium: { city: San Francisco, state: CA, opened: 1925, closed: 1989 }
+  KFC Yum! Center: { city: Louisville, state: KY, opened: 2010 }
+  Kidd Brewer Stadium: { city: Boone, state: NC, opened: 1962 }
   # Wikipedia: May 1, 2017
   Kroger Field:
+    city: Lexington
+    state: KY
+    opened: 1973
     former_names:
       - { name: Commonwealth Stadium, last: 2017-04-30 }
+  Kyle Field: { city: College Station, state: TX, opened: 1905 }
   # Wikipedia: 1998 to 2018, and to 2023
   "L&N Federal Credit Union Stadium":
+    city: Louisville
+    state: KY
+    opened: 1998
     former_names:
       - { name: "Papa John's Cardinal Stadium", last: 2018-07-12 }
       - { name: Cardinal Stadium, first: 2018-07-13, last: 2022-12-31 }
+  Ladd Peebles Stadium: { city: Mobile, state: AL, opened: 1948 }
+  Lahaina Civic Center: { city: Maui, state: HI, opened: 1972 }
+  Landers Center: { city: Southaven, state: MS, opened: 2000 }
+  Lane Stadium: { city: Blacksburg, state: VA, opened: 1965 }
   # Wikipedia: renamed before his last home game, 2000
   LaVell Edwards Stadium:
+    city: Provo
+    state: UT
+    opened: 1964
     former_names:
       - { name: Cougar Stadium, last: 2000-11-17 }
+  Legion Field: { city: Birmingham, state: AL, opened: 1927 }
+  Lenovo Center: { city: Raleigh, state: NC, opened: 1999 }
+  Lindsey Nelson Stadium: { city: Knoxville, state: TN, opened: 1993 }
+  Lion Stadium: { city: Tyler, state: TX }
+  Lloyd Noble Center: { city: Norman, state: OK, opened: 1975 }
+  M. L. Tigue Moore Field: { city: Lafayette, state: LA }
+  Mackay Stadium: { city: Reno, state: NV, opened: 1966 }
+  Madison Square Garden: { city: New York, state: NY, opened: 1968 }
   # Wikipedia: 1968 to 2015
   Maverik Stadium:
+    city: Logan
+    state: UT
+    opened: 1969
     former_names:
       - { name: Romney Stadium, last: 2015-03-31 }
+  McCamish Pavilion: { city: Atlanta, state: GA, opened: 1956 }
+  "Memorial Gymnasium (TN)": { city: Nashville, state: TN, opened: 1952 }
+  "Memorial Stadium (Bloomington, IN)": { city: Bloomington, state: IN }
+  "Memorial Stadium (Champaign, IL)": { city: Champaign, state: IL, opened: 1923 }
+  "Memorial Stadium (Clemson, SC)": { city: Clemson, state: SC }
+  "Memorial Stadium (Columbia)": { city: Columbia, state: MO, opened: 1926 }
+  "Memorial Stadium (Lawrence)": { city: Lawrence, state: KS, opened: 1921 }
+  "Memorial Stadium (Lincoln, NE)": { city: Lincoln, state: NE }
+  Miami Field: { city: Miami, state: FL }
   # Wikipedia: 1949
   Miami Orange Bowl:
+    city: Miami
+    state: FL
+    opened: 1937
+    closed: 2008
     former_names:
       - { name: Burdine Stadium, last: 1948-12-31 }
+  Michie Stadium: { city: West Point, state: NY, opened: 1924 }
+  Milan Puskar Stadium: { city: Morgantown, state: WV, opened: 1980 }
+  Mississippi Coliseum: { city: Jackson, state: MS, opened: 1962 }
   # Wikipedia: rededicated 1961; renamed 1995
   Mississippi Veterans Memorial Stadium:
+    city: Jackson
+    state: MS
+    opened: 1950
     former_names:
       - { name: Hinds County War Memorial Stadium, last: 1960-12-31 }
       - { name: Mississippi Memorial Stadium, first: 1961-01-01, last: 1994-12-31 }
+  Mizzou Arena: { city: Columbia, state: MO, opened: 2004 }
+  Mohegan Sun Arena: { city: Uncasville, state: CT, opened: 2001 }
+  Moody Center: { city: Austin, state: TX }
+  Moody Coliseum: { city: Dallas, state: TX, opened: 1956 }
+  Mountain America Stadium: { city: Tempe, state: AZ, opened: 1958 }
+  Mullett Arena: { city: Tempe, state: AZ, opened: 2022 }
+  "Municipal Auditorium (MO)": { city: Kansas City, state: MO, opened: 1935 }
+  Municipal Stadium: { city: Jackson, state: MS }
+  Navy-Marine Corps Memorial Stadium: { city: Annapolis, state: MD, opened: 1959 }
   # Wikipedia: dedicated March 4, 2022
   Neville Arena:
+    city: Auburn
+    state: AL
+    opened: 2010
     former_names:
       - { name: Auburn Arena, last: 2022-03-03 }
   # Wikipedia: 1962
   Neyland Stadium:
+    city: Knoxville
+    state: TN
+    opened: 1921
     former_names:
       - { name: Shields–Watkins Field, last: 1961-12-31 }
+  Nippert Stadium: { city: Cincinnati, state: OH, opened: 1915 }
   # recalled; Mississippi State's 2011 season page says LP Field
   Nissan Stadium:
+    city: Nashville
+    state: TN
     former_names:
       - { name: LP Field, first: 2006-01-01, last: 2015-05-31 }
   # Wikipedia: 2002 to 2014 (and Reliant again from 2026)
   NRG Stadium:
+    city: Houston
+    state: TX
+    opened: 2002
     former_names:
       - { name: Reliant Stadium, last: 2014-02-28 }
+  Orleans Arena: { city: Las Vegas, state: NV, opened: 2003 }
+  Pat Kenelly Diamond: { city: Hammond, state: LA }
+  Pete Maravich Assembly Center: { city: Baton Rouge, state: LA, opened: 1972 }
+  Pete Taylor Park: { city: Hattiesburg, state: MS, opened: 1985 }
+  Pinnacle Bank Arena: { city: Lincoln, state: NE, opened: 2013 }
+  Pitt Stadium: { city: Pittsburgh, state: PA, opened: 1924, closed: 1999 }
+  Plainsman Park: { city: Auburn, state: AL, opened: 1950 }
+  Propst Arena: { city: Huntsville, state: AL }
   # Wikipedia: 1964 to the 2010 renovation
   Provost Umphrey Stadium:
+    city: Beaumont
+    state: TX
+    opened: 1964
     former_names:
       - { name: Cardinal Stadium, last: 2009-12-31 }
+  Prudential Center: { city: Newark, state: NJ, opened: 2007 }
+  Ray Stadium: { city: Meridian, state: MS }
+  Raymond James Stadium: { city: Tampa, state: FL, opened: 1998 }
+  Razorback Stadium: { city: Fayetteville, state: AR, opened: 1938 }
+  Reed Arena: { city: College Station, state: TX, opened: 1998 }
+  Reed Green Coliseum: { city: Hattiesburg, state: MS }
   # Wikipedia: Renasant bought the name in 2026 (day not given)
   Renasant Stadium:
+    city: Hattiesburg
+    state: MS
+    opened: 1932
     aliases: [M.M. Roberts Stadium]
     former_names:
       - { name: M. M. Roberts Stadium, last: 2025-12-31 }
+  Rice Stadium: { city: Houston, state: TX }
+  Riddick Stadium: { city: Raleigh, state: NC, opened: 1907, closed: 1965 }
+  Roberto Clemente Coliseum: { city: San Juan, state: Puerto Rico, opened: 1973 }
+  Robertson Stadium: { city: Houston, state: TX, opened: 1942, closed: 2012 }
+  Rosenblatt Stadium: { city: Omaha, state: NE, opened: 1948, closed: 2010 }
+  Rupp Arena: { city: Lexington, state: KY, opened: 1976 }
   # Wikipedia: July 2009 to 2018
   S.B. Ballard Stadium:
+    city: Norfolk
+    state: VA
+    opened: 1936
     former_names:
       - { name: Foreman Field at S.B. Ballard Stadium, first: 2009-07-01, last: 2018-12-31 }
+  Sanford Pentagon: { city: Sioux Falls, state: SD, opened: 2013 }
+  Sanford Stadium: { city: Athens, state: GA, opened: 1929 }
+  SAP Center at San Jose: { city: San Jose, state: CA, opened: 1993 }
+  Scott Stadium: { city: Charlottesville, state: VA, opened: 1931 }
   # Wikipedia: 1950 to 2006
   SECU Stadium:
+    city: College Park
+    state: MD
+    opened: 1950
     former_names:
       - { name: Byrd Stadium, first: 1950-01-01, last: 2006-08-31 }
   # Wikipedia: December 1975, and 2022
   Simmons Bank Liberty Stadium:
+    city: Memphis
+    state: TN
+    opened: 1965
     former_names:
       - { name: Memphis Memorial Stadium, last: 1975-12-14 }
       - { name: Liberty Bowl Memorial Stadium, first: 1975-12-15, last: 2021-12-31 }
+  Skyhawk Arena: { city: Martin, state: TN }
   # Wikipedia: 1999 to 2014
   Smoothie King Center:
+    city: New Orleans
+    state: LA
+    opened: 1999
     former_names:
       - { name: New Orleans Arena, last: 2014-01-31 }
   # Wikipedia: 1968 to 2002
   Sonny Lubick Field at Hughes Stadium:
+    city: Fort Collins
+    state: CO
+    opened: 1968
+    closed: 2016
     former_names:
       - { name: Hughes Stadium, last: 2002-12-31 }
   # Wikipedia: 1935 to 1948
   Spartan Stadium:
+    city: East Lansing
+    state: MI
+    opened: 1923
     former_names:
       - { name: Macklin Field, first: 1935-01-01, last: 1947-12-31 }
+  Spectrum Center: { city: Charlotte, state: NC, opened: 2005 }
+  Stan Sheriff Center: { city: Honolulu, state: HI, opened: 1994 }
+  State Farm Arena: { city: Atlanta, state: GA, opened: 1999 }
+  Stegeman Coliseum: { city: Athens, state: GA, opened: 1964 }
+  "Stephen C. O'Connell Center": { city: Gainesville, state: FL, opened: 1980 }
+  Stoll Field/McLean Stadium: { city: Lexington, state: KY, opened: 1916, closed: 1972 }
+  Sun Bowl: { city: El Paso, state: TX }
+  Suncoast Credit Union Arena: { city: Fort Myers, state: FL, opened: 2016 }
+  Swayze Field: { city: Oxford, state: MS, opened: 1988 }
+  T-Mobile Arena: { city: Las Vegas, state: NV, opened: 2016 }
+  T-Mobile Center: { city: Kansas City, state: MO, opened: 2007 }
+  Tampa Stadium: { city: Tampa, state: FL, opened: 1967, closed: 1998 }
+  TD Arena: { city: Charleston, state: SC, opened: 2008 }
+  Texas Stadium: { city: Irving, state: TX, opened: 1971, closed: 2008 }
+  The HTC Center: { city: Conway, state: SC }
   # Wikipedia: 2016 to 2021
   The Sandy and John Black Pavilion at Ole Miss:
+    city: Oxford
+    state: MS
+    opened: 2016
     former_names:
       - { name: The Pavilion at Ole Miss, last: 2021-06-30 }
+  The Super Pit: { city: Denton, state: TX, opened: 1973 }
+  "Tiger Stadium (LA)": { city: Baton Rouge, state: LA, opened: 1924 }
+  Titan Field House: { city: Melbourne, state: FL }
+  Tomlinson Stadium: { city: Jonesboro, state: AR }
+  Tropicana Field: { city: Saint Petersburg, state: FL, opened: 1990 }
   # Wikipedia: 2015 to 2022
   Truist Arena:
+    city: Highland Heights
+    state: KY
+    opened: 2008
     former_names:
       - { name: "BB&T Arena", first: 2015-01-01, last: 2021-12-31 }
+  Trustmark Park: { city: Pearl, state: MS, opened: 2005 }
+  Tucker Center: { city: Tallahassee, state: FL }
+  Tulane Stadium: { city: New Orleans, state: LA, opened: 1926, closed: 1979 }
+  Turchin Stadium: { city: New Orleans, state: LA }
+  UD Arena: { city: Dayton, state: OH, opened: 1969 }
+  UFCU Disch–Falk Field: { city: Austin, state: TX }
   # Texas State: May 21, 2024
   UFCU Stadium:
+    city: San Marcos
+    state: TX
+    opened: 1981
     aliases: ["Bobcat Stadium (TX)"]
     former_names:
       - { name: Bobcat Stadium, last: 2024-05-20 }
+  United Supermarkets Arena: { city: Lubbock, state: TX, opened: 1999 }
   # Wikipedia: October 12, 1982
   Vaught-Hemingway Stadium:
+    city: Oxford
+    state: MS
+    opened: 1912
     former_names:
       - { name: Hemingway Stadium, last: 1982-10-11 }
+  Veterans Memorial Park: { city: Harrisonburg, state: VA }
+  "Veterans Memorial Stadium (AL)": { city: Troy, state: AL, opened: 1950 }
+  "War Memorial Stadium (AR)": { city: Little Rock, state: AR, opened: 1948 }
+  Wells Fargo Center: { city: Philadelphia, state: PA }
+  Williams Arena: { city: Minneapolis, state: MN, opened: 1928 }
+  "Williams Stadium (VA)": { city: Lynchburg, state: VA, opened: 1989 }
+  Williams-Brice Stadium: { city: Columbia, state: SC, opened: 1934 }
+  Wintrust Arena: { city: Chicago, state: IL, opened: 2017 }
+  Yulman Stadium: { city: New Orleans, state: LA, opened: 2014 }

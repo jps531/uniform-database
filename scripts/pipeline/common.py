@@ -137,12 +137,13 @@ VENUES = Path("configs/venues.yaml")
 
 
 def load_venues(root: Path) -> dict:
-    """The venue registry, configs/venues.yaml: {current name: {"aliases", "former_names"}}.
+    """The venue registry, configs/venues.yaml: {current name: {"city", "state", "opened", "closed", "aliases", "former_names"}}.
 
-    Only a venue with another name is listed. A former name is one the
-    venue really had, shown for games of its days: {"name", "first",
-    "last"}, either date None for open-ended. An alias is only another
-    spelling a source uses.
+    Every venue a game names is listed. `opened` and `closed` are years,
+    None where not known (or still in use). A former name is one the venue
+    really had, shown for games of its days: {"name", "first", "last"},
+    either date None for open-ended. An alias is only another spelling a
+    source uses.
     """
     path = root / VENUES
     if not path.is_file():
@@ -150,6 +151,7 @@ def load_venues(root: Path) -> dict:
     data = load_yaml(path) or {}
     return {
         name: {
+            **{key: entry.get(key) for key in ("city", "state", "opened", "closed")},
             "aliases": list(entry.get("aliases", [])),
             "former_names": [
                 {"name": f["name"], "first": f.get("first"), "last": f.get("last")}
