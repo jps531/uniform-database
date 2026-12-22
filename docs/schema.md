@@ -716,6 +716,27 @@ by the review forms: the record book was right about every score, and
 unmarked only Vanderbilt's 2024 series as SEC games. Loaded into the scratch
 database: 1,025 games, a second run inserting nothing.
 
+**Southern Miss baseball** is a second program in the same config, so a
+game against Mississippi State is one game and the two schools' accounts
+of it must agree; all six from 2023 on do. The old database has none of
+it, so the program lists its `seasons` instead of a `schema`: 2023 to 2026
+in full, and the postseason of 2019, 2021 and 2022 with the record book's
+record, which is what the owner's own uniform records cover. (2020 ended
+before its postseason.) That is 282 games, 276 of them new. Seasons
+through 2025 come from the record book's year-by-year results (pages
+42-44, `layout: yearly`), 2026 from its Wikipedia page's game log. Every
+season's games add up to its header's record, and from 2023 its home, away
+and neutral records too, with the neutral sites the book doesn't mark
+given in `games`. The book misprints one score (UNCW, March 7, 2025, 3-6),
+which its own 2025 results give right.
+
+A game in no schedule is an `added` entry: Ole Miss at Pearl on March 28,
+2023, called in the fourth inning and declared no contest, is `suspended`
+at 2-1. Tournament rounds are the owner's names, and for the Sun Belt
+Tournaments and the NCAA Tournaments after 2023 follow from each bracket's
+results. Loaded into the scratch database with Mississippi State's: 1,301
+games, a second run inserting nothing.
+
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one
 `uniform` table instead of a table per piece: each row is a whole uniform,
