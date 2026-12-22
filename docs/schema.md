@@ -149,7 +149,7 @@ sources write to them:
   |---|---|---|---|
   | `tournament` | the whole field, the event's one kind of seed | none | conference tournaments, the College Football Playoff |
   | `national` | the whole field, beside or instead of a regional seed | none | NCAA baseball, softball and soccer |
-  | `regional` | one regional or region of an NCAA tournament | its name: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball and basketball |
+  | `regional` | one regional or region of an NCAA tournament or the NIT | its name, where known: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball and basketball, and the NIT |
   | `region` | its Mississippi high school region, by finish | the region, always: `Region 5-2A` | MHSAA playoffs |
   | `world_series` | the teams at the College World Series, seeded there | none | the College World Series of 1990, 1997 and 1998, in its games alone |
   | `division` | its division of a conference, each seeded apart | the division, always: `West Division` | the SEC Tournament in men's basketball while the SEC had divisions |
