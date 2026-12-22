@@ -275,13 +275,7 @@ def bsb_schedule(text: str, year: int) -> list:
         tables = [name for name, span in before if span > 2]
         postseason = any(name.startswith("Postseason") for name, span in before if span == 2)
         double = re.search(r"\(DH-([12])\)", cells[1])
-        name = plain(re.sub(r"<small>.*?</small>", "", cells[1]))
-        side = "home"
-        if re.match(r"vs\.?\s|vs\.", name):
-            side, name = "neutral", re.sub(r"^vs\.?\s*", "", name)
-        elif name.startswith("at "):
-            side, name = "away", name[3:].strip()
-        name = re.sub(r"^(?:\(\d+\)\s*)?(?:(?:No\.|#)\s*\d+\s*)?", "", name).strip()
+        side, name = bsb_opponent(cells[1])
         innings = re.search(r"<sup>\s*(\d+)\s*</sup>", cells[4])
         ours, theirs, _ = score(re.sub(r"<sup>.*?</sup>|^\s*colspan\s*=\s*\d+\s*\|", "", cells[4]))
         said = " ".join(re.sub(r"^\s*colspan\s*=\s*\d+\s*\|", "", c) for c in cells[4:6])
@@ -307,9 +301,80 @@ def bsb_schedule(text: str, year: int) -> list:
     return out
 
 
+def bsb_rows(text: str) -> list:
+    """A `game log` table's rows in page order, each a list of lines: what stands between two `|-` lines."""
+    start = text.find("baseball game log")
+    if start < 0:
+        return []
+    end = re.search(r"^==[^=]", text[start:], re.MULTILINE)
+    body = text[start : start + end.start()] if end else text[start:]
+    return [chunk.split("\n")[1:] for chunk in re.split(r"^\|-", body, flags=re.MULTILINE)]
+
+
+def bsb_log(text: str, year: int) -> list:
+    """A baseball season page's `game log`, the layout Southern Miss's 2026 page has, as `bsb_schedule` returns one.
+
+    A row's cells are date, TV, opponent, rank, stadium, score, win, loss,
+    save, attendance, overall record and conference record, some on a line
+    of their own; a cell spanning two rows (one attendance for a
+    doubleheader) is missing from the second. The last cell is a record in
+    a conference game, `—` in any other. The city is in small print after a
+    stadium's first mention. The rows after the `Postseason` one are the
+    postseason's.
+    """
+    out, postseason, section = [], False, None
+    for lines in bsb_rows(text):
+        cells = []
+        for line in lines:
+            if line.startswith("!"):
+                span = BSB_SECTION.match(line)
+                if span and int(span[1]) == 2:
+                    postseason = section_name(line).startswith("Postseason")
+                elif span:
+                    section = re.sub(r"\s*:.*$", "", bsb_section(line)) or None
+            elif line.startswith("|") and not line.startswith(("|}", "{|")):
+                cells += [c.strip() for c in line[1:].split("||")]
+        when = calendar_date(cells[0], year) if cells else None
+        if when is None or len(cells) < 6:
+            continue
+        side, name = bsb_opponent(cells[2].replace("*", ""))
+        innings = re.search(r"<sup>\s*(\d+)\s*</sup>", cells[5])
+        result = re.sub(r"<sup>.*?</sup>|^\s*colspan\s*=\s*\"?\d+\"?\s*\|", "", cells[5])
+        ours, theirs, _ = score(result)
+        city = re.search(r"<small>(.*?)</small>", cells[4])
+        out.append(
+            {
+                "date": when,
+                "side": side,
+                "opponent": name,
+                "game_of_day": None,
+                "points_for": ours,
+                "points_against": theirs,
+                "innings": int(innings.group(1)) if innings else None,
+                "conference_game": not postseason and bool(re.fullmatch(r"\d+[–-]\d+", plain(cells[-1]))),
+                "postseason": postseason,
+                "section": section,
+                "stadium": plain(re.sub(r"<small>.*?</small>", "", cells[4])) or None,
+                "city": (plain(city.group(1)) or None) if city else None,
+                "status": None if ours is not None else plain(result.replace("'''", "")) or None,
+            }
+        )
+    return out
+
+
+def bsb_opponent(cell: str) -> tuple:
+    """(side, opponent) from a baseball opponent cell: `at` away, `vs.` neutral, else home; seed, ranking and small print dropped."""
+    name, side = plain(re.sub(r"<small>.*?</small>", "", cell)), "home"
+    if re.match(r"vs\.?\s|vs\.", name):
+        side, name = "neutral", re.sub(r"^vs\.?\s*", "", name)
+    elif name.startswith("at "):
+        side, name = "away", name[3:].strip()
+    return side, re.sub(r"^(?:\(\d+\)\s*)?(?:(?:No\.|#)\s*\d+\s*)?", "", name).strip()
+
+
 def bsb_section(row: str) -> str:
     """A section row's name, its count in parentheses dropped: `{{CollegePrimaryColorLink|…|SEC Tournament}} (1–1)` is `SEC Tournament`."""
-    row = re.sub(r"\{\{\s*College\w*ColorLink\s*\|[^{}]*\|([^{}|]*)\}\}", r"\1", row)
+    row = re.sub(r"\{\{\s*(?:College\w*ColorLink|Coloredlink)\s*\|[^{}]*\|([^{}|]*)\}\}", r"\1", row)
     return re.sub(r"\s*\([\d–-]+\)\s*$", "", section_name(row))
 
 

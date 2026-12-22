@@ -334,3 +334,75 @@ def test_two_games_of_a_day_with_one_score_match_by_game():
     web = [{**base, "game_of_day": n, "points_for": 4, "points_against": 5} for n in (1, 2)]
     pairs, unmatched = baseball_games.pair(old, web)
     assert not unmatched and all(g["game_of_day"] == w["game_of_day"] for g, w in pairs)
+
+
+USM = "Southern Miss"
+YEARLY = """\
+2013
+Record: 3-1; Sun Belt Conference: 1-0
+Coach Scott Berry; 4th year
+Date Opponent
+3-5 Mississippi State\tPearl, Miss. L1 1-5 (10)
+3-7 *TROY\tUSM-PTP W1 4-3
+NCAA Regional
+6-1 LSU\tBaton Rouge, La. W2 2-1
+6-2 Lipscomb\tBaton Rouge, La. W3 2-1
+"""
+NCAA = {"team": USM, "event": "NCAA Tournament", "sub_event": "Baton Rouge Regional"}
+USM_GAMES = [
+    {"team": USM, "date": date(2013, 3, 5), "opponent": MS, "side": "neutral"},
+    {**NCAA, "date": date(2013, 6, 1), "opponent": "LSU", "round": "Opening Game"},
+    {**NCAA, "date": date(2013, 6, 2), "opponent": "Lipscomb", "round": "Final", "side": "neutral", "score": [3, 1]},
+]
+ADDED = {"team": USM, "date": date(2013, 3, 28), "opponent": "UCLA", "side": "neutral", "score": [2, 1],
+         "status": "suspended", "source": "wikipedia"}  # fmt: skip
+
+
+def with_usm(site, monkeypatch, full_from=2013, seasons=(2013,), **changes) -> None:
+    """Add Southern Miss, which has no legacy schema, to the config; its book is a yearly one."""
+    book = {"url": "https://example.com/pdf/USM.pdf", "pages": [1, 1], "source": "usm", "layout": "yearly"}
+    program = {"team": USM, "seasons": list(seasons), "full_from": full_from, "through": 2013, "guides": [book],
+               "wikipedia": "{year} Southern Miss"}  # fmt: skip
+    media_guide.pdf_path(site["root"] / baseball_games.GUIDE_CACHE, book["url"]).write_bytes(b"%PDF")
+    monkeypatch.setattr(media_guide, "yearly_text", lambda pdf, first, last: YEARLY)
+    keep = [d for d in CONFIG["decisions"] if not (d["opponent"] == USM and d["field"] == "side")]
+    keep += [{**CONFIG["decisions"][4], "keep": "source"}]
+    config(site, programs=[*CONFIG["programs"], program], decisions=keep, games=[*CONFIG["games"], *USM_GAMES],
+           **{"added": [ADDED], **changes})  # fmt: skip
+
+
+def test_a_program_the_legacy_database_lacks(site, monkeypatch):
+    """Its seasons come from the config, its coach from its book; a game between the two teams is one game, at a neutral site."""
+    with_usm(site, monkeypatch)
+    result = build(site)
+    (season,) = [s for s in result["seasons"] if s["team"] == USM]
+    assert season["coach"] == "Scott Berry" and "record" not in season
+    games = [g for g in result["games"] if (USM, 2013) in g["seasons"]]
+    by_day = {str(g["date"]): g for g in games}
+    assert len(games) == 5
+    shared = by_day["2013-03-05"]
+    assert (shared["neutral"], shared["seasons"], shared["innings"]) == (True, [(MS, 2013), (USM, 2013)], 10)
+    added = by_day["2013-03-28"]
+    assert (added["status"], added["source"], added["legacy"], added["neutral"]) == ("suspended", "wikipedia", [], True)
+    assert (added["away_score"], added["home_score"]) == (2, 1)
+    assert by_day["2013-06-01"]["round"] == "Opening Game" and by_day["2013-06-02"]["away_score"] == 3
+
+
+def test_a_program_before_its_full_schedules(site, monkeypatch):
+    """Before full_from only its postseason and added games are kept, and its record is stored."""
+    with_usm(site, monkeypatch, full_from=2014)
+    result = build(site)
+    (season,) = [s for s in result["seasons"] if s["team"] == USM]
+    assert season["record"]["wins"] == 3
+    games = [str(g["date"]) for g in result["games"] if (USM, 2013) in g["seasons"]]
+    assert games == ["2013-03-28", "2013-06-01", "2013-06-02"]
+
+
+def test_a_program_without_legacy_problems(site, monkeypatch):
+    """No coach, an unknown opponent, and a program with both a schema and seasons are refused."""
+    with_usm(site, monkeypatch, seasons=(2013, 2026), added=[{**ADDED, "opponent": "Nobody"}])
+    found = problems(site)
+    assert "Added game Southern Miss 2013-03-28: opponent 'Nobody' is not in configs/teams.yaml." in found
+    assert "Southern Miss 2026: no head coach; give one in `coaches`." in found
+    config(site, programs=[{**CONFIG["programs"][0], "seasons": [2013]}])
+    assert "give the legacy `schema`, or `seasons`" in problems(site)[0]

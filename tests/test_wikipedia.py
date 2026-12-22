@@ -314,3 +314,56 @@ def test_bsb_schedule_reads_every_row():
     assert (missouri["postseason"], missouri["conference_game"], missouri["section"]) == (True, False, "SEC Tournament")
     assert len(wikipedia.bsb_schedule(BASEBALL, 2026)) == 5
     assert wikipedia.bsb_schedule("nothing", 2026) == []
+
+
+GAME_LOG = """Intro
+{| class="toccolours"
+! colspan=2 | 2026 Example baseball game log (3–1)
+|-
+! colspan=2 | Regular season: 2–0
+|-
+|
+{| class="wikitable"
+! colspan=13 style="x" | February: 2–0 (Home: 1–0; Away: 1–0)
+|-
+! bgcolor="#DDDDFF" | Date
+|-bgcolor="bbffbb"
+| February 13 || [[ESPN+]] || No. 21 [[2026 UCSB|UCSB]]* || No. 20|| [[Pete Taylor Park]]<br><small>[[Hattiesburg, Mississippi|Hattiesburg, MS]]</small>|| '''W''' 5–1 || a || b || —
+|5,459|| 1–0 || —
+|-bgcolor="bbffbb"
+| February 14{{efn|x}} || ESPN+ || at ULM || No. 12|| Park || '''W''' 2–1<sup>11</sup>|| a || b || — || 2–0 || 1–0
+|-
+| February 15 || ESPN+ || Troy || || Park || colspan="7" | Canceled
+|-
+! colspan=14 style="x" |
+|-
+| Notes || short
+|}
+|-
+! colspan=2 | Postseason: 1–1
+|-
+|
+{| class="wikitable"
+! colspan=14 style="x" | {{Coloredlink|black|2026 tournament|SBC tournament}}: (1–1)
+|-bgcolor="bbffbb"
+| May 20 || ESPN+ || vs. (9) Troy || (1)<br>No. 8 || Park || '''L''' 6–7 || a || b || c || 320 || 41–14 || 1–0
+|}
+== Rankings ==
+| May 21 || a || b || c || d || e || f
+"""
+
+
+def test_bsb_log_reads_every_row():
+    """The game-log layout: cells on their own lines, a spanned cell missing, sections, and a game not played."""
+    ucsb, ulm, canceled, troy = wikipedia.bsb_log(GAME_LOG, 2026)
+    assert (str(ucsb["date"]), ucsb["side"], ucsb["opponent"], ucsb["points_for"], ucsb["conference_game"]) == (
+        "2026-02-13", "home", "UCSB", 5, False,
+    )  # fmt: skip
+    assert (ucsb["stadium"], ucsb["city"], ucsb["section"]) == ("Pete Taylor Park", "Hattiesburg, MS", "February")
+    assert (ulm["side"], ulm["innings"], ulm["conference_game"], ulm["city"]) == ("away", 11, True, None)
+    assert (canceled["points_for"], canceled["status"]) == (None, "Canceled")
+    assert (troy["side"], troy["opponent"], troy["postseason"], troy["conference_game"], troy["section"]) == (
+        "neutral", "Troy", True, False, "SBC tournament",
+    )  # fmt: skip
+    assert len(wikipedia.bsb_log(GAME_LOG.split("== Rankings")[0], 2026)) == 4
+    assert wikipedia.bsb_log("nothing", 2026) == []
