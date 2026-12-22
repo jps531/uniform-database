@@ -814,22 +814,38 @@ def test_row_patches_and_doubleheaders(mbk):
     assert [g["date"] for g in p["games"] if g["patches"]] == ["2018-11-06"]
 
 
-def test_a_combination_rule_for_the_usual_number():
-    """A combination's usual number is one rule over its seasons, its exceptions game rules; a tie is all game rules."""
+def test_postseason():
+    """A tournament's location is postseason; home, road, neutral and none are not."""
+    for location in ("secT", "ncaaCWS", "nitSemis", "wnit"):
+        assert hs_uniforms.postseason({"location": location})
+    for g in ({"location": "home"}, {"location": "neutral"}, {"location": None}, {}):
+        assert not hs_uniforms.postseason(g)
 
-    def game(day: str, year: int, pants: str, number: str | None) -> dict:
+
+def test_a_combination_rule_for_the_usual_number():
+    """A combination's usual number is one rule over its seasons, its exceptions game rules; a tie is all game rules.
+
+    Regular-season games decide it, even against more postseason ones, which
+    count only to break a tie or where there are no others.
+    """
+
+    def game(day: str, year: int, pants: str, number: str | None, postseason: bool = False) -> dict:
         """A game in the maroon jersey with `pants`, showing `number`."""
         return {
             "date": day,
             "year": year,
             "elements": ("H", "Maroon", pants),
             "row": {"number": number, "player": None},
+            "postseason": postseason,
         }
 
     games = [
         game("a", 2019, "White", "44"), game("b", 2019, "White", "44"), game("c", 2019, "White", "5"),
         game("d", 2019, "Gray", "24"), game("e", 2020, "White", "44"), game("f", 2020, "Gray", "3"),
         game("g", 2020, "Black", "1"), game("h", 2020, "Black", "2"), game("i", 2020, "Black", None),
+        game("j", 2021, "White", "14"), game("k", 2021, "White", "21", True), game("l", 2021, "White", "21", True),
+        game("m", 2021, "Gray", "7", True), game("n", 2021, "Gray", "8", True), game("o", 2021, "Gray", "8", True),
+        game("p", 2021, "Black", "1"), game("q", 2021, "Black", "2"), game("r", 2021, "Black", "2", True),
     ]  # fmt: skip
     rules = hs_uniforms.row_rules(games, 1)
     found = [
@@ -839,6 +855,10 @@ def test_a_combination_rule_for_the_usual_number():
         ("combination", "44", "White", None, 2019, 2020), ("combination", "24", "Gray", None, 2019, 2019),
         ("combination", "3", "Gray", None, 2020, 2020), ("game", "5", "", "c", None, None),
         ("game", "1", "", "g", None, None), ("game", "2", "", "h", None, None),
+        ("combination", "14", "White", None, 2021, 2021), ("game", "21", "", "k", None, None),
+        ("game", "21", "", "l", None, None), ("combination", "8", "Gray", None, 2021, 2021),
+        ("game", "7", "", "m", None, None), ("combination", "2", "Black", None, 2021, 2021),
+        ("game", "1", "", "p", None, None),
     ], key=str)  # fmt: skip
 
 

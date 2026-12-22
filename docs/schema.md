@@ -769,11 +769,12 @@ uniform: the College World Series patch from 1997 on, with 2019's and
 reach). The SEC patch's GRADUATE banner is the player's, so those games
 show the graduate drawing but record no patch. Where rows give one jersey
 different numbers in a season, `row_rules` gives each combination the
-number most of its games show and the other games rules of their own; a
-doubleheader's games are told apart by the dump's `dh`. Reviewed on one
-form (December 2026). Loaded into the scratch database: 130 combinations
-for all 1,025 games, 322 number rules, 44 patches and 1,058 drawings
-chosen; a second run inserted nothing.
+number most of its regular-season games show and the other games rules of
+their own; postseason games count only to break a tie, or where it was
+worn in no other game. A doubleheader's games are told apart by the
+dump's `dh`. Reviewed on one form (December 2026). Loaded into the
+scratch database: 130 combinations for all 1,025 games, 322 number rules,
+44 patches and 1,058 drawings chosen; a second run inserted nothing.
 
 ## Sources
 

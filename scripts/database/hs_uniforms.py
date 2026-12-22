@@ -303,6 +303,11 @@ def game_day(g: dict) -> str:
     return f"{g['gameday']} game {g['dh']}" if g.get("dh") else str(g["gameday"])
 
 
+def postseason(g: dict) -> bool:
+    """Whether a legacy game's `location` names a tournament (`secT`, `ncaaCWS`, `nit`, `wnit`), not a home or road game."""
+    return str(g.get("location") or "").startswith(("secT", "ncaa", "nit", "wnit"))
+
+
 def spans(worn: list) -> list:
     """[(key, first season, last season, games), …] from [(season, key), …], ordered by first season."""
     out = {}
@@ -439,12 +444,14 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                 worn_patches += [("jersey", token) for token in program["jersey"][ids["jersey"]]["patches"]]
                 games.append(
                     {"id": g["gameID"], "year": year, "date": game_day(g), "elements": key,
+                     "postseason": postseason(g),
                      "row": program["jersey"][ids["jersey"]], "patches": sorted(set(worn_patches)), "files": sorted(shown)}
                 )  # fmt: skip
         jersey = slots.index("jersey")
         program["numbers"] = program["numbers"] + row_rules(games, jersey)
         for g in games:
             g.pop("row")
+            g.pop("postseason")
             by_rule = number_for(program["numbers"], g["elements"], g["year"], g["date"], jersey)
             rule = program["numbers"][by_rule] if by_rule is not None else {}
             g.update(rule=by_rule, number=rule.get("number"), player=rule.get("player"))
@@ -524,9 +531,10 @@ def row_rules(games: list, jersey: int) -> list:
     number and player share one jersey rule, joined with the next season's
     where that continues. Where rows give one jersey in one season different
     numbers, each combination it was worn in gets a combination rule for the
-    number most of its games show, and a game showing another gets a game
-    rule (a postseason row's player, in a combination worn all year); with
-    no most common number, each of its games gets a game rule.
+    number most of its regular-season games show, and a game showing another
+    gets a game rule (a postseason row's player, in a combination worn all
+    year). Postseason games count only to break a tie, or where it was worn
+    in no other game; still tied, each of its games gets a game rule.
     """
     groups = {}
     for g in games:
@@ -557,8 +565,9 @@ def row_rules(games: list, jersey: int) -> list:
             continue
         for key in sorted({g["elements"] for g in worn}):
             same = [g for g in worn if g["elements"] == key]
-            counts = Counter(shown(g) for g in same).most_common(2)
-            usual = counts[0][0] if len(counts) == 1 or counts[0][1] > counts[1][1] else None
+            total, regular = Counter(map(shown, same)), Counter(shown(g) for g in same if not g["postseason"])
+            ranked = sorted(((regular[s], n, s) for s, n in total.items()), key=lambda r: r[:2], reverse=True)
+            usual = ranked[0][2] if len(ranked) == 1 or ranked[0][:2] > ranked[1][:2] else None
             if usual is not None:
                 span("combination", key, usual, year)
             rules += [
