@@ -28,7 +28,9 @@ sources:
     name: AHSFHS
     publisher: Alabama High School Football History Society
     url: https://www.ahsfhs.org
-    used_for: Raleigh's and Taylorsville's full football schedules.
+    used_for: >-
+      Raleigh's and Taylorsville's full football schedules, and the region
+      finishes of every team in their playoff games.
     games: true
   cfbd:
     name: CollegeFootballData

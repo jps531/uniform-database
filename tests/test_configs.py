@@ -209,6 +209,17 @@ def test_former_names_cover_seasons_once():
             spans.append((first, last))
 
 
+def test_published_venues_keep_their_keys():
+    """The stadiums the playoff engine shares keep these keys for good, one each: add to the list, never change it."""
+    keys = [v["key"] for v in common.load_venues(REPO).values() if v["key"] is not None]
+    assert sorted(keys) == [
+        "davis_wade_stadium",
+        "mississippi_veterans_memorial_stadium",
+        "renasant_stadium",
+        "vaught_hemingway_stadium",
+    ]
+
+
 def test_venue_names_cover_days_once():
     """Every venue has a city and home teams configs/teams.yaml has; no name is another venue's alias; former names are bounded, in order and never overlap."""
     venues, teams = common.load_venues(REPO), common.load_teams(REPO)

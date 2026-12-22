@@ -68,8 +68,6 @@ venues:
   Mississippi Veterans Memorial Stadium:
     city: Jackson
     state: MS
-    latitude: 32.329567
-    longitude: -90.17987
     home_team: Jackson State
     engine_location: 4
 
@@ -79,6 +77,9 @@ games:
   - { team: Taylorsville, date: 2022-08-26, opponent: Magee, venue: Wayne County }
   # Taylorsville's 2020 title game; AHSFHS gives the site as "Jackson".
   - { team: Taylorsville, date: 2020-12-05, opponent: Calhoun City, venue: Mississippi Veterans Memorial Stadium }
+  # Raleigh hosted, by the site owner's word; AHSFHS has it at Jefferson
+  # Davis County, and the legacy database gives playoff games no side.
+  - { team: Raleigh, date: 2020-11-06, opponent: Jefferson Davis County, side: home }
   # Forfeits. A game played and later forfeited keeps the score it was won
   # by on the field: Raleigh beat Morton 34-29 on 2015-10-30, and Morton
   # then forfeited it for an ineligible player. A game never played is
