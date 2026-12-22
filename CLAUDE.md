@@ -68,6 +68,9 @@ sports without structural change.
    (2023 on in full, the postseason of 2019, 2021 and 2022); and
    Mississippi State baseball's uniforms through
    `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
+   Tournament seeds load from a reviewed config a sport
+   (`scripts/database/seeds.py`): baseball's are done
+   (`configs/imports/baseball_seeds.yaml`).
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
@@ -148,7 +151,7 @@ Uniform Database/
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
-│                             opponent_helmets, cbb_games, baseball_games, with
+│                             opponent_helmets, cbb_games, baseball_games, seeds, with
 │                             pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
@@ -342,6 +345,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
                                                   game, from the dump's opponent images
+            seeds.py check|load [--config FILE] [--database-url URL] [--apply]
+                                                  both teams' tournament seeds, from a
+                                                  sport's reviewed config, onto its games
 ```
 
 **Fetched data stays out of git.** AHSFHS and Wikipedia pages and API

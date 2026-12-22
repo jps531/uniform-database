@@ -7,6 +7,7 @@ import common
 import compose
 import nest_elements
 import pytest
+import seeds
 import yaml
 from helpers import REPO
 
@@ -298,3 +299,11 @@ def test_sources_cover_every_games_source():
     for key, entry in sources.items():
         assert entry.get("name") and entry.get("used_for"), key
         assert str(entry.get("url", "https://")).startswith("https://"), key
+
+
+@pytest.mark.parametrize("config", sorted((REPO / "configs" / "imports").glob("*_seeds.yaml")), ids=lambda p: p.stem)
+def test_seeds_are_well_formed(config):
+    """Every seeds config loads: real teams, one seed of a kind each; no regional gives two teams one seed."""
+    for (event, season), t in seeds.load_config(REPO, config)["tournaments"].items():
+        given = [(kind, group, seed) for rows in t["seeds"].values() for kind, seed, group in rows]
+        assert len(given) == len(set(given)), f"{season} {event} gives a seed to two teams"
