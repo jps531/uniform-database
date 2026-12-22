@@ -91,6 +91,15 @@ export const officialResult = pgEnum("official_result", ["win", "loss", "tie", "
 /** Whether a game happened. Legacy CNLD is cancelled; SUSP is suspended. */
 export const gameStatus = pgEnum("game_status", ["scheduled", "final", "suspended", "cancelled"]);
 
+/**
+ * What a seed ranks a team among. `tournament`: the whole field, where that is the event's one kind of seed (the
+ * SEC Tournament, the College Football Playoff). `national`: the whole field, where teams are also seeded within a
+ * regional or are otherwise unseeded (the NCAA baseball, softball and soccer tournaments). `regional`: one regional
+ * or region of an NCAA tournament (1 to 4 in baseball, 1 to 16 in basketball). `region`: a Mississippi high school's
+ * finish in its region, which places it in the playoffs.
+ */
+export const seedKind = pgEnum("seed_kind", ["tournament", "national", "regional", "region"]);
+
 /** How a tag reaches a game: by hand (Homecoming), or by a rule in the loader (Thanksgiving Day). */
 export const tagSource = pgEnum("tag_source", ["manual", "rule"]);
 
@@ -642,6 +651,36 @@ export const appearanceTokens = pgTable(
       .references(() => tokens.id),
   },
   (t) => [primaryKey({ columns: [t.appearanceId, t.slot, t.tokenId] }), index().on(t.tokenId)],
+);
+
+/**
+ * A team's seed in a tournament game, for either side. By game, not season: a team can be a 2 seed in its
+ * conference tournament and a 7 seed in the NCAA's. One row per kind, so a team can have two at once: LSU in 2019's
+ * Baton Rouge Regional was its 1 seed and the No. 13 national seed. No row means unseeded, or not found.
+ */
+export const appearanceSeeds = pgTable(
+  "appearance_seeds",
+  {
+    appearanceId: integer()
+      .notNull()
+      .references(() => appearances.id, { onDelete: "cascade" }),
+    kind: seedKind().notNull(),
+    seed: smallint().notNull(),
+    /**
+     * What it was seeded within: `Baton Rouge Regional`, `East Region`, `Region 5-2A`. Always given for a high
+     * school's region; for a regional seed, where known; null for the others, which rank the whole field. It is the
+     * team's own, so it can differ from the game's `subEvent` and from its opponent's: two super regional teams
+     * come from different regionals.
+     */
+    groupName: text(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.appearanceId, t.kind] }),
+    check("seed_positive", sql`${t.seed} > 0`),
+    check("seed_group_not_empty", sql`${t.groupName} <> ''`),
+    check("seed_region_named", sql`${t.kind} <> 'region' OR ${t.groupName} IS NOT NULL`),
+    check("seed_whole_field_has_no_group", sql`${t.kind} NOT IN ('tournament', 'national') OR ${t.groupName} IS NULL`),
+  ],
 );
 
 /** A label for games: `Homecoming`, `Super Bulldog Weekend`, `Thanksgiving Day`, `Opening Weekend`. */
