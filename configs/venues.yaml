@@ -10,6 +10,14 @@
 # Stadium).
 #
 #   city, state   where it is.
+#   latitude, longitude
+#                 where it is on a map. Given here, they win over an
+#                 import's; needed for a stadium with a `key`.
+#   key           a permanent id, for a stadium shared with the playoff
+#                 engine (mshsfootball.com): publish.py publishes each one
+#                 that has it (docs/reference.md, "Publishing"). It never
+#                 changes and is never dropped, whatever the stadium is
+#                 renamed to.
 #   opened        the year it opened; left out where not known.
 #   closed        the last year it was used, for one that is gone.
 #   former_names  names the place really had before a rename, each with its
@@ -197,9 +205,12 @@ venues:
       - { name: Apogee Stadium, last: 2023-07-30 }
   # Wikipedia: renamed before the 2001 season
   Davis Wade Stadium:
+    key: davis_wade_stadium
     city: Starkville
     home: [Mississippi State]
     state: MS
+    latitude: 33.456389
+    longitude: -88.793611
     opened: 1914
     former_names:
       - { name: Scott Field, last: 2000-12-31 }
@@ -437,9 +448,12 @@ venues:
   Mississippi Coliseum: { city: Jackson, state: MS, opened: 1962 }
   # Wikipedia: rededicated 1961; renamed 1995
   Mississippi Veterans Memorial Stadium:
+    key: mississippi_veterans_memorial_stadium
     city: Jackson
     home: [Jackson State, Mississippi State, Ole Miss, Southern Miss]
     state: MS
+    latitude: 32.329567
+    longitude: -90.17987
     opened: 1950
     former_names:
       - { name: Hinds County War Memorial Stadium, last: 1960-12-31 }
@@ -507,9 +521,12 @@ venues:
   Reed Green Coliseum: { city: Hattiesburg, state: MS, home: [Southern Miss] }
   # Wikipedia: Renasant bought the name in 2026 (day not given)
   Renasant Stadium:
+    key: renasant_stadium
     city: Hattiesburg
     home: [Southern Miss]
     state: MS
+    latitude: 31.328889
+    longitude: -89.331389
     opened: 1932
     aliases: [M.M. Roberts Stadium]
     former_names:
@@ -628,9 +645,12 @@ venues:
   United Supermarkets Arena: { city: Lubbock, state: TX, opened: 1999, home: [Texas Tech] }
   # Wikipedia: October 12, 1982
   Vaught-Hemingway Stadium:
+    key: vaught_hemingway_stadium
     city: Oxford
     home: [Ole Miss]
     state: MS
+    latitude: 34.361783
+    longitude: -89.534438
     opened: 1912
     former_names:
       - { name: Hemingway Stadium, last: 1982-10-11 }

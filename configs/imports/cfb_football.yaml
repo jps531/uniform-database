@@ -260,19 +260,14 @@ venues:
   Mississippi Veterans Memorial Stadium:
     city: Jackson
     state: MS
-    latitude: 32.329567
-    longitude: -90.17987
     home_team: Jackson State
     engine_location: 4
 
   # Southern Miss's home, with the playoff engine's location (id 1, as
-  # confirmed; coordinates from its seed,
-  # sql/seeds/locations_championship_stadiums.sql).
+  # confirmed). Its coordinates are in configs/venues.yaml.
   Renasant Stadium:
     city: Hattiesburg
     state: MS
-    latitude: 31.328889
-    longitude: -89.331389
     home_team: Southern Miss
     engine_location: 1
 

@@ -306,6 +306,32 @@ def test_stamp_keeps_updated_at_of_unchanged_entries():
     )
 
 
+def venue(**fields) -> dict:
+    """A registry venue as common.load_venues gives it, with `fields`."""
+    blank = dict.fromkeys(("key", "city", "state", "latitude", "longitude", "opened", "closed"))
+    return {**blank, "home": [], "aliases": [], "former_names": [], **fields}
+
+
+def test_build_venues():
+    """Only venues with a key, by key, under the name to show, with former names' dates as ISO strings; coordinates are needed."""
+    place = {"city": "Troy", "state": "AL", "latitude": 31.8, "longitude": -85.9}
+    names = [{"name": "Old Field", "first": None, "last": dt.date(2003, 8, 31)}]
+    built = publish.build_venues(
+        {
+            "Zed Field": venue(key="zed", **place),
+            "Unshared Park": venue(city="Troy"),
+            "Memorial Stadium (AL)": venue(key="memorial", opened=1950, former_names=names, **place),
+        }
+    )
+    assert built["version"] == 1 and [v["key"] for v in built["venues"]] == ["memorial", "zed"]
+    assert built["venues"][0] == {
+        "key": "memorial", "name": "Memorial Stadium", **place, "opened": 1950, "closed": None,
+        "former_names": [{"name": "Old Field", "first": None, "last": "2003-08-31"}],
+    }  # fmt: skip
+    with pytest.raises(SystemExit, match="'Zed Field' has a `key`.*needs a city, state and coordinates"):
+        publish.build_venues({"Zed Field": venue(key="zed", city="Troy")})
+
+
 def test_sweep():
     """Unreferenced prefixes wait 90 days, then every size goes; referenced ones leave the state; exports are kept."""
     today = dt.date(2026, 12, 16)
@@ -376,6 +402,31 @@ def test_publish_then_republish(site, tmp_path, cli):
     again = cli(site, bucket, "--apply")
     assert "0 to upload, 8 already there." in again
     assert json.loads(store.get("archive/export/v1/football.json"))["helmet_designs"] == export["helmet_designs"]
+
+
+def test_stadium_export(site, tmp_path, cli):
+    """The stadiums are written beside the football export; a rename keeps the key, and a dropped key stops the run."""
+    bucket, registry = tmp_path / "bucket", site / "configs" / "venues.yaml"
+    store = publish.LocalStore(bucket)
+
+    def stadiums() -> dict:
+        """The published stadiums, by key."""
+        return {v["key"]: v for v in json.loads(store.get("archive/export/v1/venues.json"))["venues"]}
+
+    assert "Export archive/export/v1/venues.json: 4 stadiums." in cli(site, bucket, "--apply")
+    first = stadiums()
+    renasant = first["renasant_stadium"]
+    assert (renasant["name"], renasant["city"], renasant["updated_at"]) == (
+        "Renasant Stadium", "Hattiesburg", "2026-12-16T12:00:00+00:00",
+    )  # fmt: skip
+    assert renasant["former_names"] == [{"name": "M. M. Roberts Stadium", "first": None, "last": "2025-12-31"}]
+    text = registry.read_text()
+    registry.write_text(text.replace("  Renasant Stadium:\n", "  Newer Stadium:\n"))
+    cli(site, bucket, "--apply")
+    assert {**stadiums()["renasant_stadium"], "name": "Renasant Stadium"} == renasant
+    registry.write_text(text.replace("    key: renasant_stadium\n", ""))
+    with pytest.raises(SystemExit, match="permanent; put back in configs/venues.yaml: renasant_stadium"):
+        cli(site, bucket, "--apply")
 
 
 def test_progress_lines(site, tmp_path, cli, monkeypatch):
