@@ -77,7 +77,8 @@ sources:
       guides, and the guides' disputed games checked against the season
       and tournament pages. Mississippi State baseball's 2026 games, the
       season after its record book, and the record book's games checked
-      against the game logs its season pages have.
+      against the game logs its season pages have. Southern Miss baseball's
+      2026 games, and its 2023 scores checked.
     games: true
   msu-football-record-book:
     name: Mississippi State Football 2026 Media Guide, Program History
@@ -98,6 +99,16 @@ sources:
       that the HailStateUnis Database records, and the record of each of
       those seasons.
     retrieved: 2026-12-20
+    games: true
+  usm-baseball-record-book:
+    name: Southern Miss Baseball 2026 Record Book
+    publisher: Southern Miss Athletics
+    url: https://southernmiss.com/documents/download/2026/2/3/2026_Southern_Miss_Baseball_Record_Book.pdf
+    used_for: >-
+      Southern Miss baseball schedules from 2023 through 2025 (its
+      year-by-year results, pages 42-44), its postseason games in 2019,
+      2021 and 2022, and the record of each of those seasons.
+    retrieved: 2026-12-22
     games: true
   msu-baseball-season-stats:
     name: Mississippi State baseball season statistics, 2011-2019
