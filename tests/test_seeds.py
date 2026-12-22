@@ -84,8 +84,8 @@ def test_config_problems_are_listed_together(site, capsys):
         {"event": "SEC Tournament", "season": 1980},
     )
     assert problems(root) == [
-        "None NCAA Tournament: give an event, a season and seeds by kind (tournament, national, world_series, regional, region).",
-        "2019 SEC Tournament: give an event, a season and seeds by kind (tournament, national, world_series, regional, region).",
+        "None NCAA Tournament: give an event, a season and seeds by kind (tournament, national, world_series, regional, region, division).",
+        "2019 SEC Tournament: give an event, a season and seeds by kind (tournament, national, world_series, regional, region, division).",
         "2019 NCAA Tournament: 'Nowhere Tech' is not in configs/teams.yaml.",
         "2019 NCAA Tournament: LSU's regional seed 0 is not a whole number above 0.",
         "2019 NCAA Tournament: LSU has two regional seeds.",
