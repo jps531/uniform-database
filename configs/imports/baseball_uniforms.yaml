@@ -30,6 +30,10 @@
 # and 2021's maroon; the NCAA Tournament patch, which began with the 2023
 # super regionals, on Mississippi State from 2024.
 #
+# UNCONFIRMED. `unconfirmed` lists the games no photo or video was found of,
+# with why the uniform given is the likeliest. Take a game off once
+# something shows what was worn.
+#
 # Reviewed in December 2026 (the baseball uniforms review form); the comment
 # on each line is the legacy row's own name.
 
@@ -40,6 +44,16 @@ legacy: { slots: [hat, jersey, pants], table: uniform, id: uniformID, name: uNam
 programs:
   - team: Mississippi State
     schema: baseballtabledata
+    unconfirmed:
+      # at UAB, suspended by rain March 9 and finished April 13
+      - games: [2011-03-09, 2011-04-13]
+        reason: >-
+          No photo or video found of either day. The maroon MS jersey and gray pants were worn in four of the
+          season's five other midweek games away from home.
+      # Lamar, then Iowa
+      - games: [2011-02-19 game 1, 2011-03-05 game 2]
+        reason: >-
+          No photo or video found. The uniform is the one worn in the day's other game, very likely worn in both.
     numbers:
       - { number: "11", player: Jamie Gant, game: 2005-06-04 }
       - { number: "11", player: Brian LaNinfa, game: 2006-06-03 }
