@@ -27,6 +27,10 @@
 # jerseys are drawn with it. The two Final Four rows show the drawing
 # with the Final Four patch.
 #
+# UNCONFIRMED. `unconfirmed` lists the games no photo or video was found of,
+# with why the uniform given is the likeliest. Take a game off once
+# something shows what was worn.
+#
 # Reviewed row by row in December 2026 (the women's basketball uniforms
 # review form); the comment on each line is the legacy row's own name.
 
@@ -38,6 +42,16 @@ legacy: { slots: [jersey, shorts], table: uniform, id: uniformID, name: uName, i
 programs:
   - team: Mississippi State
     schema: wbktabledata
+    unconfirmed:
+      # 2010-11: South Carolina, Vanderbilt
+      - games: [2011-02-13, 2011-02-17]
+        reason: No photo or video found. White was very likely worn, as Mississippi State was the home team.
+      # 2012-13: UCF, in Puerto Vallarta
+      - games: [2012-11-22]
+        reason: No photo or video found. White was very likely worn, as Mississippi State was the designated home team.
+      # 2011-12: at Kentucky, at Arkansas
+      - games: [2012-01-08, 2012-02-19]
+        reason: No photo or video found. Maroon was very likely worn, as Mississippi State was the away team.
     event_patches: jersey
     event_patches_from: 2006
     patches:

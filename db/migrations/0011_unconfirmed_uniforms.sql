@@ -1,0 +1,3 @@
+ALTER TABLE "appearances" ADD COLUMN "unconfirmed_reason" text;--> statement-breakpoint
+ALTER TABLE "appearances" ADD CONSTRAINT "unconfirmed_needs_combination" CHECK ("appearances"."unconfirmed_reason" IS NULL OR "appearances"."combination_id" IS NOT NULL);--> statement-breakpoint
+ALTER TABLE "appearances" ADD CONSTRAINT "unconfirmed_reason_not_empty" CHECK ("appearances"."unconfirmed_reason" <> '');

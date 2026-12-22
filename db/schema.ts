@@ -570,6 +570,11 @@ export const appearances = pgTable(
     side: side().notNull(),
     score: smallint(),
     combinationId: integer().references(() => combinations.id),
+    /**
+     * Why the combination isn't certain, for a game no photo or video shows: `No photo or video found. White was
+     * very likely worn, as State was the home team.` Null when the combination is confirmed, or there is none.
+     */
+    unconfirmedReason: text(),
     seasonId: integer().references(() => seasons.id),
     coachOrdinal: smallint(),
     /**
@@ -591,6 +596,8 @@ export const appearances = pgTable(
       foreignColumns: [seasonCoaches.seasonId, seasonCoaches.ordinal],
       name: "appearances_coach_fk",
     }),
+    check("unconfirmed_needs_combination", sql`${t.unconfirmedReason} IS NULL OR ${t.combinationId} IS NOT NULL`),
+    check("unconfirmed_reason_not_empty", sql`${t.unconfirmedReason} <> ''`),
     check("coach_needs_season", sql`${t.coachOrdinal} IS NULL OR ${t.seasonId} IS NOT NULL`),
   ],
 );

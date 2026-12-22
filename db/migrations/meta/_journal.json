@@ -78,6 +78,13 @@
       "when": 1797896701743,
       "tag": "0010_scheduled_innings",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797904871355,
+      "tag": "0011_unconfirmed_uniforms",
+      "breakpoints": true
     }
   ]
 }

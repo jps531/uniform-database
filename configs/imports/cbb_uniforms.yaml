@@ -29,6 +29,10 @@
 # the SEC 75th anniversary patch on 2007-08's jerseys drawn with it; the
 # American flag on 1990-91's jersey drawn with it.
 #
+# UNCONFIRMED. `unconfirmed` lists the games no photo or video was found of,
+# with why the uniform given is the likeliest. Take a game off once
+# something shows what was worn.
+#
 # Reviewed row by row in December 2026 (the basketball uniforms review
 # form); the comment on each line is the legacy row's own name.
 
@@ -40,6 +44,14 @@ legacy: { slots: [jersey, shorts], table: uniform, id: uniformID, name: uName, i
 programs:
   - team: Mississippi State
     schema: mbktabledata
+    unconfirmed:
+      # 2009-10: Bethune-Cookman; 2010-11: Detroit Mercy, Troy, Florida Atlantic,
+      # East Tennessee State, Alabama State
+      - games: [2009-11-21, 2010-11-22, 2010-11-26, 2010-11-30, 2010-12-11, 2010-12-14]
+        reason: No photo or video found. White was very likely worn, as Mississippi State was the home team.
+      # 2010-11: Saint Mary's, in Las Vegas
+      - games: [2010-12-29]
+        reason: No photo or video found. Maroon was very likely worn, as Mississippi State was the designated away team.
     event_patches: jersey
     event_patches_from: 2006
     patches:

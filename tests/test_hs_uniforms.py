@@ -497,6 +497,11 @@ def test_extra_problems_are_listed_together(extra):
         {"patches": [{"token": "SBC", "seasons": [2015]}]},
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "slot": "hat"}]},
         {"event_patches": "socks"},
+        {"unconfirmed": {"games": ["2015-09-04"], "reason": "No photo."}},
+        {"unconfirmed": ["2015-09-04"]},
+        {"unconfirmed": [{"games": ["2015-09-04"]}]},
+        {"unconfirmed": [{"games": [], "reason": "No photo."}]},
+        {"unconfirmed": [{"games": ["2015-09-04"], "reason": " "}]},
         {"event_patches_from": "1981"},
         {"jersey": {1: {"elements": ["2015 White"], "number": "44"}}},
         {"numbers": [{"number": 44}]},
@@ -812,6 +817,54 @@ def test_row_patches_and_doubleheaders(mbk):
     assert (by_day["2020-01-01 game 1"]["number"], by_day["2020-01-01 game 2"]["number"]) == ("0", "5")
     assert by_day["2018-11-06"]["patches"] == [("jersey", "NCAA")]
     assert [g["date"] for g in p["games"] if g["patches"]] == ["2018-11-06"]
+
+
+def test_unconfirmed_games(mbk, capsys):
+    """A listed game carries its reason, one game of a doubleheader alone; a date with no game, or listed twice, is a problem."""
+    columns = [*MBK_TABLES["game"][0], "dh"]
+    games = [(*g, {3: 1, 4: 2}.get(g[0], 0)) for g in MBK_TABLES["game"][1]]
+    games = [(*g[:2], "2020-01-01", *g[3:]) if g[0] == 4 else g for g in games]
+    dump_tables(mbk["dump"], "mbktabledata", {**MBK_TABLES, "game": (columns, games)})
+    mbk_mapping(mbk, program={"unconfirmed": [{"games": ["2020-01-01 game 2"], "reason": "No photo.\n"}]})
+    result = build_mbk(mbk)
+    assert {g["date"]: g["unconfirmed"] for g in result["programs"][0]["games"] if g["unconfirmed"]} == {
+        "2020-01-01 game 2": "No photo."
+    }
+    hs_uniforms.report(result)
+    assert "  1 game(s) with an unconfirmed uniform: 2020-01-01 game 2\n" in capsys.readouterr().out
+    twice = [
+        {"games": ["2020-01-01", "2020-01-01 game 1"], "reason": "a"},
+        {"games": ["2020-01-01 game 1"], "reason": "b"},
+    ]
+    mbk_mapping(mbk, program={"unconfirmed": twice})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_mbk(mbk)
+    assert e.value.lines == [
+        "mbktabledata unconfirmed 2020-01-01: no game was played then.",
+        "mbktabledata unconfirmed 2020-01-01 game 1 is listed 2 times.",
+    ]
+
+
+UNCONFIRMED = """
+SELECT g.played_on, t.name, a.unconfirmed_reason FROM appearances a JOIN games g ON g.id = a.game_id
+JOIN teams t ON t.id = a.team_id WHERE a.unconfirmed_reason IS NOT NULL ORDER BY 1, 2
+"""
+
+
+def test_load_marks_unconfirmed_games(site, database, capsys):
+    """The team's appearance gets the reason, its opponent's none; a game taken off the list is confirmed by a rerun."""
+    assert elements.main(["load", "--apply", "--root", str(site["root"])]) == 0
+    games(database)
+    with_mapping(site, unconfirmed=[{"games": ["2016-09-02", "2018-09-07"], "reason": "No photo."}])
+    assert run(site, "load", "--apply") == 0
+    assert "unconfirmed uniforms: 2" in capsys.readouterr().out
+    assert [(str(d), t, r) for d, t, r in helpers.rows(database, UNCONFIRMED)] == [
+        ("2016-09-02", "Raleigh", "No photo."), ("2018-09-07", "Raleigh", "No photo."),
+    ]  # fmt: skip
+    with_mapping(site, unconfirmed=[{"games": ["2018-09-07"], "reason": "No photo."}])
+    assert run(site, "load", "--apply") == 0
+    assert "unconfirmed uniforms: 1" in capsys.readouterr().out
+    assert [str(d) for d, _, _ in helpers.rows(database, UNCONFIRMED)] == ["2018-09-07"]
 
 
 def test_postseason():
