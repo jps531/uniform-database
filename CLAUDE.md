@@ -157,7 +157,7 @@ Uniform Database/
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
 │                             opponent_helmets, cbb_games, baseball_games, seeds, with
-│                             pg (shared), legacy_dump (the MySQL dump),
+│                             game_checks (every game passes it), pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
@@ -360,8 +360,10 @@ pull, a moderation screen or a submitted correction: a team must be in
 `configs/teams.yaml` and a stadium in `configs/venues.yaml` (right city,
 open that year), a difference between sources is settled in a config and
 never guessed, and anything odd stops for review. Don't add a path that
-skips them. The checks, and those still to build (innings, overtime), are
-in `docs/schema.md`, "Safeguards for new games".
+skips them: it calls `game_checks.problems` (`scripts/database/game_checks.py`)
+with every game it would write, and stops on what that returns. An odd game a
+person has confirmed says so in its config entry (`checked: [score]`). The
+checks are listed in `docs/schema.md`, "Safeguards for new games".
 
 **Fetched data stays out of git.** AHSFHS and Wikipedia pages and API
 responses go in `cache/` (gitignored; CI fails if any is tracked), at

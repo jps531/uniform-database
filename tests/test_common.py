@@ -354,7 +354,8 @@ def test_load_venues_and_their_index(project):
     """Names with their dates; a name two venues have had maps to neither; no registry exits."""
     (project / "configs" / "venues.yaml").write_text(
         "venues:\n"
-        "  Keesler Federal Park: { city: Biloxi, state: MS, opened: 2015, aliases: [Keesler Park],"
+        "  Keesler Federal Park: { city: Biloxi, state: MS, opened: 2015, home: [Southern Miss], aliases: [Keesler Park],"
+        " key: keesler, latitude: 30.4, longitude: -88.9,"
         " former_names: [{ name: MGM Park, last: 2023-12-31 }] }\n"
         "  New Field: { former_names: [{ name: Old Field, first: 1950-01-01 }] }\n"
         "  Other Field: { former_names: [{ name: Old Field, last: 1949-12-31 }] }\n"
@@ -363,8 +364,12 @@ def test_load_venues_and_their_index(project):
     assert venues["Keesler Federal Park"] == {
         "city": "Biloxi",
         "state": "MS",
+        "key": "keesler",
+        "latitude": 30.4,
+        "longitude": -88.9,
         "opened": 2015,
         "closed": None,
+        "home": ["Southern Miss"],
         "aliases": ["Keesler Park"],
         "former_names": [{"name": "MGM Park", "first": None, "last": date(2023, 12, 31)}],
     }

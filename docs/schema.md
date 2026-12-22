@@ -126,7 +126,9 @@ sources write to them:
   parentheses (`Tiger Stadium (LA)`), which `display_name` drops. A
   Mississippi high school venue carries the playoff engine's location id,
   and its coordinates are copied from the engine, so both sites put it in
-  the same place.
+  the same place. A college stadium the engine also uses goes the other
+  way: its names and coordinates are `configs/venues.yaml`'s, published for
+  the engine by `publish.py`.
 - `appearances`: a team in a game, with its side, score and combination,
   and its official result where a ruling changed it. Every game has
   exactly two, one per side. A tracked team's appearance
@@ -275,14 +277,22 @@ sources write to them:
 Every way a game gets in, or changes, must run the same checks: today's
 importers, a future pull from an API, a moderation screen, a submitted
 correction. A new one calls the shared functions below rather than its own
-version, and stops for a person rather than guess.
+version, and stops for a person rather than guess. The one call every path
+makes, with every game it would write, is `game_checks.problems`
+(`scripts/database/game_checks.py`); the matching and decisions around it
+are each importer's.
 
 **In place:**
 
 | What | Check | Where |
 |---|---|---|
 | Teams | A name must be in `configs/teams.yaml`, by name or alias; one that isn't stops the import and is listed. | `hs_games.name_index`, `resolve` |
-| Stadiums | A venue must be in `configs/venues.yaml` by one of its names; the source's city and state must be the registry's; the game can't be from before it opened or after it closed. A name two places have had (Cardinal Stadium) is refused. | `hs_games.venue_problems` |
+| Stadiums | A venue must be in `configs/venues.yaml` by one of its names; the source's city and state must be the registry's; the game can't be from before it opened or after it closed. A name two places have had (Cardinal Stadium) is refused. | `game_checks.venue_problems` |
+| Home and away | A home game must be at one of the home team's stadiums (`home` in `configs/venues.yaml`), and a visitor can't be at its own, but for a postseason host. | `game_checks`, `home` |
+| Games in a day | One a day for a team, two in baseball and softball; a forfeit never played doesn't count. | `game_checks`, `day` |
+| Scores | A final game has a score, in the sport's range; no tie where the sport had none (basketball, baseball, college football since the 1995 season's bowls); a line score must be whole and add up. | `game_checks`, `score` |
+| Overtime | None before the sport had it; a margin the overtimes allow (football 8, and exactly 2 once only two-point tries are played; basketball 15 before it is looked at); a period past regulation counts only if the score was tied going into it; CFBD and Wikipedia must agree. | `game_checks`, `overtimes`; `cfb_games.wikipedia_details` |
+| Innings | A game shorter than scheduled must fit the run rule; a home team can't win by more than four in extra innings; seven scheduled innings only in a doubleheader. | `game_checks`, `innings` |
 | Two sources | A difference in date, score, side or event is listed until a config `decisions` entry settles it, and a decision that settles nothing is refused, so a source that changes later shows up. | each importer's `Decisions` |
 | Two tracked teams | Both teams' accounts of one game must agree. | `hs_games.merge` |
 | Season records | The games must add up to the record the source gives. | the record book readers |
@@ -292,19 +302,23 @@ The stadium check exists because names alone put four games in the wrong
 place: Lamar's Cardinal Stadium was taken for Louisville's, and a 1938 game
 was given a stadium that opened in 1939.
 
-**Still to build**, as checks that list a game for review, not rules that
-change it:
+A game that really was that odd is confirmed in its config's `games` entry,
+`checked: [innings]`, by the name of the check. A `checked` that excuses
+nothing is refused, so one left after a source is corrected shows up. The
+venue checks can't be excused: the registry is corrected instead.
 
-- **Innings.** A baseball or softball game shorter than nine (or its
-  scheduled) innings whose margin is less than the run rule's; one that
-  went longer with no tie possible; a doubleheader game scheduled for seven
-  that isn't marked.
-- **Overtime.** A final score that can't follow the overtimes given, or an
-  overtime game with none recorded where a second source has some.
-- **Home and away.** A home game at another team's stadium, or a team's
-  third game in a day.
-- **Scores.** A tie where the sport had none that season, or a score out of
-  range.
+Across the games imported when these were written, they found four wrong
+overtimes (the 2018 NIT was played in quarters, which CollegeBasketballData
+lists as periods) and five missing ones (CFBD has no line scores before
+2001; Wikipedia has them), and listed four games that really were odd: the
+2016 baseball tie at Oklahoma, two games shortened by weather or travel, and
+Southern Miss's 2024 football game at Kentucky, ended in the third quarter.
+
+What they can't see: a wrong number that is still possible (10 innings for
+11), where no second source has it; a high school football tie, which is let
+through; and a baseball line score, which no source read here has. A sport
+not yet loaded (soccer, volleyball) is refused until its limits are added to
+`game_checks.SCORES`.
 
 ## Where it runs
 

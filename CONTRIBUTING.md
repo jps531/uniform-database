@@ -178,9 +178,10 @@ command line.
 | A logo or graphic | Logos come in through `migrate_logos.py` (plan, review, apply), then `fix_dpi.py set … 300 --apply`. A new graphics set needs a canvas and an entry under `graphics` in `canvas_definitions.yaml`. Then the inventory, as for any artwork. |
 | A team folder (new team, or a rename) | `configs/teams.yaml`: the audit fails a team folder not listed there. Rename with `rename_team.py`, after adding the old name to the team's `aliases`. A Mississippi high school gets `mshs: true` (and `engine: false` if the playoff engine doesn't have it); `engine_names.py` checks those against the engine. docs/reference.md, "Team names", has the naming rules. |
 | Any file under `assets/` (added, removed, edited, renamed) | Run `scripts/migration/inventory.py` and commit `assets/inventory.tsv` in the same PR. |
+| A stadium the playoff engine shares (one with a `key`) | `configs/venues.yaml` alone, then publish. Never change or drop its `key`: a rename changes the name above it and adds the old one to `former_names`. |
 | The publish key layout, sizes or export fields | The playoff engine reads them: agree a change with it first, bump the export's `v1` path for anything that breaks a reader, and update docs/reference.md, "Publishing". |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
-| A stadium a game names (a new one, or one renamed) | `configs/venues.yaml`: an import stops on a stadium not listed there, or in another city. A rename adds the old name to `former_names` with its last day, under the new name. |
+| A stadium a game names (a new one, or one renamed) | `configs/venues.yaml`: an import stops on a stadium not listed there, or in another city, or on a home game of a team not in its `home` list. A rename adds the old name to `former_names` with its last day, under the new name. |
 | A new way to add or change games (an importer, an API pull, a moderation screen) | It runs the shared checks: docs/schema.md, "Safeguards for new games". |
 | A source an import draws from or is checked against (a new API, a record book, a new `games.source` value) | An entry in `configs/sources.yaml`, with what it was used for: the site cites from it, and `test_configs.py` fails a `source` with no entry. |
 

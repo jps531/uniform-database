@@ -260,19 +260,14 @@ venues:
   Mississippi Veterans Memorial Stadium:
     city: Jackson
     state: MS
-    latitude: 32.329567
-    longitude: -90.17987
     home_team: Jackson State
     engine_location: 4
 
   # Southern Miss's home, with the playoff engine's location (id 1, as
-  # confirmed; coordinates from its seed,
-  # sql/seeds/locations_championship_stadiums.sql).
+  # confirmed). Its coordinates are in configs/venues.yaml.
   Renasant Stadium:
     city: Hattiesburg
     state: MS
-    latitude: 31.328889
-    longitude: -89.331389
     home_team: Southern Miss
     engine_location: 1
 
@@ -304,8 +299,16 @@ venues:
 
 # What neither source has, by the date as decided: a venue, a score or an
 # event; and `conference_game`, set outright, for what the import's rule
-# (same conference, regular season, no event) can't see.
+# (same conference, regular season, no event) can't see. `overtimes` settles
+# a number the two sources disagree on, and `checked` names the checks
+# (scripts/database/game_checks.py) of an odd game a person has confirmed.
 games:
+  # CFBD's line score is tied 10-10 after four quarters, with a touchdown in
+  # a fifth period; Wikipedia's season page doesn't mark the overtime.
+  - { team: Mississippi State, date: 2006-09-23, opponent: UAB, overtimes: 1 }
+  # Ended for good with 9:56 left in the third quarter (Wikipedia's season
+  # page), Kentucky ahead 31-0.
+  - { team: Southern Miss, date: 2024-08-31, opponent: Kentucky, checked: [score] }
   # The legacy database files it as `gatorBowl`; that season it was the
   # TaxSlayer Bowl, as its patch has it (2017 Maroon 10 TaxSlayer Bowl).
   - { team: Mississippi State, date: 2017-12-30, opponent: Louisville, event: TaxSlayer Bowl }
@@ -361,7 +364,7 @@ games:
   - { team: Mississippi State, date: 1991-09-28, opponent: Florida, venue: Camping World Stadium }
   - { team: Mississippi State, date: 2005-09-17, opponent: Tulane, venue: Independence Stadium }
   # Arkansas's home game, played in Little Rock (CFBD's name for the stadium).
-  - { team: Mississippi State, date: 1993-11-06, opponent: Arkansas, venue: War Memorial Stadium (AR) }
+  - { team: Mississippi State, date: 1993-11-06, opponent: Arkansas, side: neutral, venue: War Memorial Stadium (AR) }
   # Arkansas's home games in Little Rock, where CFBD has Fayetteville; Wikipedia's.
   - { team: Mississippi State, date: 2007-11-17, opponent: Arkansas, venue: War Memorial Stadium (AR), side: neutral }
   - { team: Mississippi State, date: 2009-11-21, opponent: Arkansas, venue: War Memorial Stadium (AR), side: neutral }
@@ -432,7 +435,7 @@ games:
   - { team: Mississippi State, date: 1976-10-16, opponent: Memphis, forfeit: true, official: { Mississippi State: loss, Memphis: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1976-10-23, opponent: Southern Miss, forfeit: true, official: { Mississippi State: loss, Southern Miss: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1976-11-06, opponent: Auburn, forfeit: true, official: { Mississippi State: loss, Auburn: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
-  - { team: Mississippi State, date: 1976-11-13, opponent: LSU, forfeit: true, official: { Mississippi State: loss, LSU: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
+  - { team: Mississippi State, date: 1976-11-13, opponent: LSU, side: neutral, forfeit: true, official: { Mississippi State: loss, LSU: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1976-11-20, opponent: Ole Miss, forfeit: true, official: { Mississippi State: loss, Ole Miss: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1977-09-03, opponent: North Texas, forfeit: true, official: { Mississippi State: loss, North Texas: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }
   - { team: Mississippi State, date: 1977-09-10, opponent: Washington, forfeit: true, official: { Mississippi State: loss, Washington: win }, ruling: "NCAA: Mississippi State forfeited 19 games of 1975 to 1977 for playing an ineligible player." }

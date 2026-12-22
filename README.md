@@ -270,7 +270,8 @@ uv run scripts/migration/inventory.py                          # and commit the 
 
 `publish.py` uploads artwork to the image bucket (Cloudflare R2) and writes
 the export the playoff engine reads. For now it publishes the football
-helmet marks and logos of the Mississippi high schools. Run it on the Mac,
+helmet marks and logos of the Mississippi high schools, and the stadiums
+the two sites share (`key` in `configs/venues.yaml`). Run it on the Mac,
 after the inventory is regenerated, audited and committed: it refuses any
 file that differs from the inventory.
 
