@@ -152,7 +152,7 @@ sources write to them:
   | `regional` | one regional or region of an NCAA tournament or the NIT | its name, where known: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball and basketball, and the NIT |
   | `region` | its Mississippi high school region, by finish | the region, always: `Region 5-2A` | MHSAA playoffs |
   | `world_series` | the teams at the College World Series, seeded there | none | the College World Series of 1990, 1997 and 1998, in its games alone |
-  | `division` | its division of a conference, each seeded apart | the division, always: `West Division` | the SEC Tournament in men's basketball while the SEC had divisions |
+  | `division` | its division of a conference, each seeded apart | the division, always: `West Division` | the SEC Tournament in men's basketball, 1994 to 2011 |
 
   LSU in the 2019 Baton Rouge Regional has two rows: `regional` 1 and
   `national` 13. `group_name` is the team's own, so in a super regional it
@@ -854,14 +854,26 @@ not found, and a tournament the config doesn't list is named in the
 output. Run it after the games; a rerun replaces the seeds.
 
 - **Baseball** (`configs/imports/baseball_seeds.yaml`): Mississippi
-  State's 179 NCAA and SEC Tournament games, read from Wikipedia's page
-  for each tournament. Loaded into a scratch database: 426 seeds (250
-  regional, 74 national, 84 SEC Tournament, 18 College World Series), both teams seeded in all 167
-  games from 1990 on; a second run changed nothing. The 12 College World
+  State's 179 NCAA and SEC Tournament games and Southern Miss's 65 NCAA,
+  Conference USA and Sun Belt Tournament games, read from Wikipedia's page
+  for each tournament. Every seed on the Southern Miss owner's own
+  graphics agrees. Loaded into a scratch database: 576 seeds (320
+  regional, 94 national, 144 conference tournament, 18 College World
+  Series), both teams seeded in all 232 games from 1990 on; a second run
+  changed nothing. The 12 College World
   Series games of 1971, 1979, 1981 and 1985 have none: the pages give no
   seeds for those years. In 1990, 1997 and 1998 the College World Series
   also seeded its eight teams, and its 9 games carry those seeds
   (`world_series`) beside the regional ones.
+- **Men's basketball** (`configs/imports/mens_basketball_seeds.yaml`):
+  Mississippi State's 113 NCAA, NIT and SEC Tournament games, read from
+  Wikipedia's page for each tournament. Loaded into a scratch database: 205
+  seeds (78 regional, 70 division, 57 SEC Tournament), both teams seeded in
+  102 games, and Mississippi State's own in the cancelled 2020 one; a second
+  run changed nothing. The SEC Tournament seeded each division apart from
+  1994 to 2011 (`division`). 1963's two NCAA
+  games are unseeded: seeding began in 1978. The 8 NIT games of 1979, 1990,
+  1994, 1999 and 2001 have none: the pages give no seeds for those years.
 
 ## Sources
 

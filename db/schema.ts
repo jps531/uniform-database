@@ -98,7 +98,7 @@ export const gameStatus = pgEnum("game_status", ["scheduled", "final", "suspende
  * or region of an NCAA tournament or the NIT (1 to 4 in baseball, 1 to 16 in basketball). `region`: a Mississippi high school's
  * finish in its region, which places it in the playoffs. `world_series`: the teams at the College World Series, where it
  * seeded them itself (baseball's in 1990, 1997 and 1998); only its games carry one. `division`: its division of a conference, where the
- * conference tournament seeded each division apart (the SEC's men's basketball, 1992 to 2011: West 5, East 4).
+ * conference tournament seeded each division apart (the SEC's men's basketball, 1994 to 2011: West 5, East 4).
  */
 export const seedKind = pgEnum("seed_kind", ["tournament", "national", "regional", "region", "world_series", "division"]);
 
