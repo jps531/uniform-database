@@ -34,7 +34,7 @@ sports without structural change.
    (`schedule_complete` false) stores it by hand. A schema change after
    merge is a NEW migration (`npm run generate -- --name …`), never an
    edit to one already merged.
-2. **Import the MySQL dump**, under way. Raleigh and Taylorsville football
+2. **Import the MySQL dump**, done: every program it has. Raleigh and Taylorsville football
    are done (`scripts/database/hs_games.py`): AHSFHS schedules, checked
    against the dump, every difference settled in
    `configs/imports/hs_football.yaml`. Elements and their files load from
@@ -63,8 +63,10 @@ sports without structural change.
    Mississippi State baseball's games are done from its record book and,
    for 2026, Wikipedia (`scripts/database/baseball_games.py`,
    `configs/imports/baseball.yaml`): full schedules from 2011, only the
-   recorded postseason before. Its uniforms are next, then the
-   other programs. Their
+   recorded postseason before; and its uniforms through
+   `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
+   The dump has nothing for the other programs (softball, soccer,
+   volleyball, Southern Miss baseball, the rest of football). Its
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -327,7 +329,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   --config cfb_uniforms.yaml for Southern Miss
                                                   and Mississippi State football, and
                                                   cbb_uniforms.yaml for men's basketball and
-                                                  cbb_womens_uniforms.yaml for women's
+                                                  cbb_womens_uniforms.yaml for women's,
+                                                  baseball_uniforms.yaml for baseball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked

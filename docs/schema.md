@@ -752,6 +752,30 @@ Loaded into the scratch database: 61 combinations for all 553 games, 89
 number rules, 40 patches and 462 drawings chosen; a second run inserted
 nothing.
 
+**What Mississippi State baseball wore** (`hs_uniforms.py --config
+configs/imports/baseball_uniforms.yaml`). Basketball's layout with a hat:
+each row of the one `uniform` table maps to a hat, a jersey and a pants
+element. The elements came from the rows' pictures, which hold only 18
+different hats and 23 different pants: the old names' "single stripe" and
+"double stripe" are several pants over the years. Each number is read off
+the jersey back and agrees with Wikipedia's rosters for the four seasons
+that could be checked (2013, 2019, 2025, 2026). Its player is the surname
+in the row's name, found in the record book's letterwinners.
+
+A row can name its own `patches`, since many rows are one event's
+uniform: the College World Series patch from 1997 on, with 2019's and
+2021's own on the maroon jerseys, and the NCAA Tournament patch from 2024
+(it began with the 2023 super regionals, which Mississippi State didn't
+reach). The SEC patch's GRADUATE banner is the player's, so those games
+show the graduate drawing but record no patch. Where rows give one jersey
+different numbers in a season, `row_rules` gives each combination the
+number most of its regular-season games show and the other games rules of
+their own; postseason games count only to break a tie, or where it was
+worn in no other game. A doubleheader's games are told apart by the
+dump's `dh`. Reviewed on one form (December 2026). Loaded into the
+scratch database: 130 combinations for all 1,025 games, 322 number rules,
+44 patches and 1,058 drawings chosen; a second run inserted nothing.
+
 ## Sources
 
 `configs/sources.yaml` lists every source the database is drawn from or

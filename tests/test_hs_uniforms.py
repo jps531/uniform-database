@@ -169,7 +169,7 @@ def test_a_bad_mapping_is_refused(site):
     with pytest.raises(hs_uniforms.Problems) as e:
         build(site)
     assert e.value.lines == [
-        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file, by_game, number, player}."
+        "raleightabledata helmet 1: map a legacy id to a list of element names, or to {elements, held, file, by_game, number, player, patches}."
     ]
 
 
@@ -798,6 +798,70 @@ def test_a_file_for_each_view(mbk):
     assert e.value.lines == ["mbktabledata jersey 4: no element it lists has a file 'Nope'."]
 
 
+def test_row_patches_and_doubleheaders(mbk):
+    """A row's patches are on its games; the two games of a doubleheader each get their own number rule."""
+    columns = [*MBK_TABLES["game"][0], "dh"]
+    games = [(*g, {3: 1, 4: 2}.get(g[0], 0)) for g in MBK_TABLES["game"][1]]
+    games = [(*g[:2], "2020-01-01", *g[3:]) if g[0] == 4 else g for g in games]
+    dump_tables(mbk["dump"], "mbktabledata", {**MBK_TABLES, "game": (columns, games)})
+    jersey = {**MBK_MAPPING["programs"][0]["jersey"]}
+    jersey[4] = {**jersey[4], "patches": ["NCAA"]}
+    mbk_mapping(mbk, program={"jersey": jersey})
+    (p,) = build_mbk(mbk)["programs"]
+    by_day = {g["date"]: g for g in p["games"]}
+    assert (by_day["2020-01-01 game 1"]["number"], by_day["2020-01-01 game 2"]["number"]) == ("0", "5")
+    assert by_day["2018-11-06"]["patches"] == [("jersey", "NCAA")]
+    assert [g["date"] for g in p["games"] if g["patches"]] == ["2018-11-06"]
+
+
+def test_postseason():
+    """A tournament's location is postseason; home, road, neutral and none are not."""
+    for location in ("secT", "ncaaCWS", "nitSemis", "wnit"):
+        assert hs_uniforms.postseason({"location": location})
+    for g in ({"location": "home"}, {"location": "neutral"}, {"location": None}, {}):
+        assert not hs_uniforms.postseason(g)
+
+
+def test_a_combination_rule_for_the_usual_number():
+    """A combination's usual number is one rule over its seasons, its exceptions game rules; a tie is all game rules.
+
+    Regular-season games decide it, even against more postseason ones, which
+    count only to break a tie or where there are no others.
+    """
+
+    def game(day: str, year: int, pants: str, number: str | None, postseason: bool = False) -> dict:
+        """A game in the maroon jersey with `pants`, showing `number`."""
+        return {
+            "date": day,
+            "year": year,
+            "elements": ("H", "Maroon", pants),
+            "row": {"number": number, "player": None},
+            "postseason": postseason,
+        }
+
+    games = [
+        game("a", 2019, "White", "44"), game("b", 2019, "White", "44"), game("c", 2019, "White", "5"),
+        game("d", 2019, "Gray", "24"), game("e", 2020, "White", "44"), game("f", 2020, "Gray", "3"),
+        game("g", 2020, "Black", "1"), game("h", 2020, "Black", "2"), game("i", 2020, "Black", None),
+        game("j", 2021, "White", "14"), game("k", 2021, "White", "21", True), game("l", 2021, "White", "21", True),
+        game("m", 2021, "Gray", "7", True), game("n", 2021, "Gray", "8", True), game("o", 2021, "Gray", "8", True),
+        game("p", 2021, "Black", "1"), game("q", 2021, "Black", "2"), game("r", 2021, "Black", "2", True),
+    ]  # fmt: skip
+    rules = hs_uniforms.row_rules(games, 1)
+    found = [
+        (r["scope"], r["number"], (r["combination"] or ("",))[-1], r["game"], r["first"], r["last"]) for r in rules
+    ]
+    assert sorted(found, key=str) == sorted([
+        ("combination", "44", "White", None, 2019, 2020), ("combination", "24", "Gray", None, 2019, 2019),
+        ("combination", "3", "Gray", None, 2020, 2020), ("game", "5", "", "c", None, None),
+        ("game", "1", "", "g", None, None), ("game", "2", "", "h", None, None),
+        ("combination", "14", "White", None, 2021, 2021), ("game", "21", "", "k", None, None),
+        ("game", "21", "", "l", None, None), ("combination", "8", "Gray", None, 2021, 2021),
+        ("game", "7", "", "m", None, None), ("combination", "2", "Black", None, 2021, 2021),
+        ("game", "1", "", "p", None, None),
+    ], key=str)  # fmt: skip
+
+
 def test_one_table_problems(mbk):
     """An element not out by its season's end, a game naming no row, and a bad layout or seasons are refused."""
     games = [
@@ -819,6 +883,12 @@ def test_one_table_problems(mbk):
         ({"seasons": "calendar"}, "`seasons`"),
         ({"program": {"shorts": {**MBK_MAPPING["programs"][0]["shorts"], 1: {"elements": ["2020 White"], "number": "1"}}}},
          "mbktabledata: only a jersey row gives a number (1)."),
+        ({"program": {"shorts": {**MBK_MAPPING["programs"][0]["shorts"], 1: {"elements": ["2020 White"], "patches": ["NCAA"]}}}},
+         "mbktabledata: only a jersey row gives patches (1)."),
+        ({"program": {"jersey": {**MBK_MAPPING["programs"][0]["jersey"], 1: {"elements": ["2020 White"], "patches": "NCAA"}}}},
+         "mbktabledata jersey 1: map a legacy id"),
+        ({"program": {"jersey": {**MBK_MAPPING["programs"][0]["jersey"], 1: {"elements": ["2020 White"], "patches": ["Nope"]}}}},
+         "mbktabledata jersey 1: 'Nope' is not a mens_basketball patch"),
         ({"program": {"jersey": {**MBK_MAPPING["programs"][0]["jersey"], 1: {"elements": ["2020 White"], "player": "X"}}}},
          "mbktabledata jersey 1: map a legacy id"),
         ({"program": {"numbers": [{"number": "1", "combination": ["a", "b", "c"]}]}}, "mbktabledata number rule"),

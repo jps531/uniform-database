@@ -29,6 +29,11 @@ load into `number_rules`, and the view `appearance_numbers` applies them;
 the report lists each rule's games, and any piece that has neither its
 game's number drawn nor an unnumbered file.
 
+One table's rows can each be one event's uniform, so a jersey row may name
+the `patches` its games wear (baseball's College World Series rows). The
+two games of a doubleheader are told apart by the dump's `dh`: a game rule
+gives `2017-06-05 game 2`.
+
 A row may also be `held` (a throwback, or a piece kept on after a newer one
 was drawn), name a `file` its games show (`appearance_files`), and a
 program may list season `patches` and set `event_patches` (from the
@@ -116,7 +121,7 @@ def season(yr, academic: bool) -> int:
 
 
 def entry(value) -> dict | None:
-    """One row's mapping as {"elements", "held", "file", "by_game", "number", "player"}: from a list of names, or a dict with those keys; None if malformed.
+    """One row's mapping as {"elements", "held", "file", "by_game", "number", "player", "patches"}: from a list of names, or a dict with those keys; None if malformed.
 
     `held` lets a game wear the row's element after a newer one of its kind
     was out (a throwback, or a piece kept on); `file` is the file (its
@@ -128,11 +133,24 @@ def entry(value) -> dict | None:
     newest listed by its season isn't it: any older piece can come back in
     any later game (with `held`). A jersey row may give the `number` (text)
     and `player` its games show, where one row is one player's uniform (men's
-    basketball); `row_rules` turns them into number rules.
+    basketball); `row_rules` turns them into number rules. A jersey row's
+    `patches` are the tokens its games wear, where the row is one event's
+    uniform (baseball's `2019 cws maroon 85`).
     """
     if isinstance(value, list):
         value = {"elements": value}
-    if not isinstance(value, dict) or not set(value) <= {"elements", "held", "file", "by_game", "number", "player"}:
+    if not isinstance(value, dict) or not set(value) <= {
+        "elements",
+        "held",
+        "file",
+        "by_game",
+        "number",
+        "player",
+        "patches",
+    }:
+        return None
+    patches = value.get("patches") or []
+    if not isinstance(patches, list) or not all(isinstance(t, str) for t in patches):
         return None
     number, player = value.get("number"), value.get("player")
     if not (number is None or isinstance(number, str) and number) or not (
@@ -156,7 +174,7 @@ def entry(value) -> dict | None:
     ):
         return None
     return {"elements": names, "held": held, "file": file, "by_game": {str(d): n for d, n in by_game.items()},
-            "number": number, "player": player}  # fmt: skip
+            "number": number, "player": player, "patches": patches}  # fmt: skip
 
 
 SCOPES = ("game", "combination", "jersey", "season", "program")
@@ -226,13 +244,12 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
                 if not isinstance(legacy_id, int) or mapping[legacy_id] is None:
                     raise Problems(
                         [f"{program['schema']} {slot} {legacy_id!r}: map a legacy id to a list of element names, "
-                         "or to {elements, held, file, by_game, number, player}."]
+                         "or to {elements, held, file, by_game, number, player, patches}."]
                     )  # fmt: skip
             program[slot] = mapping
-        if numbered := sorted(i for slot in slots if slot != "jersey" for i, m in program[slot].items() if m["number"]):
-            raise Problems(
-                [f"{program['schema']}: only a jersey row gives a number ({', '.join(map(str, numbered))})."]
-            )
+        for key, what in (("number", "a number"), ("patches", "patches")):
+            if given := sorted(i for slot in slots if slot != "jersey" for i, m in program[slot].items() if m[key]):
+                raise Problems([f"{program['schema']}: only a jersey row gives {what} ({', '.join(map(str, given))})."])
         rules = [number_rule(r, len(slots)) for r in program.get("numbers") or []]
         if bad := [r for r, n in zip(program.get("numbers") or [], rules, strict=True) if n is None]:
             raise Problems(
@@ -279,6 +296,16 @@ def newer(name: str, known: dict, year: int) -> list:
         and o["first_year"] is not None
         and e["first_year"] < o["first_year"] <= year
     )
+
+
+def game_day(g: dict) -> str:
+    """A legacy game's date, with its number in a doubleheader (`dh`, baseball's): `2017-06-05 game 2`."""
+    return f"{g['gameday']} game {g['dh']}" if g.get("dh") else str(g["gameday"])
+
+
+def postseason(g: dict) -> bool:
+    """Whether a legacy game's `location` names a tournament (`secT`, `ncaaCWS`, `nit`, `wnit`), not a home or road game."""
+    return str(g.get("location") or "").startswith(("secT", "ncaa", "nit", "wnit"))
 
 
 def spans(worn: list) -> list:
@@ -338,6 +365,12 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
             f"{schema} patch {rule['token']!r} is not a {sport} patch in the vocabulary."
             for rule in program["patches"]
             if rule["token"] not in patches
+        ]
+        problems += [
+            f"{schema} jersey {i}: {token!r} is not a {sport} patch in the vocabulary."
+            for i, m in sorted(program["jersey"].items())
+            for token in m["patches"]
+            if token not in patches
         ]
         problems += [
             f"{schema} number rule {r['number']}: jersey {r['jersey']!r} is not a {team} jersey element."
@@ -408,14 +441,17 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
                     if first <= year <= last and (not rule.get("drawn") or rule["token"] in drawn.get(on, ())):
                         worn_patches.append((slot, rule["token"]))
                         applied.add(n)
+                worn_patches += [("jersey", token) for token in program["jersey"][ids["jersey"]]["patches"]]
                 games.append(
-                    {"id": g["gameID"], "year": year, "date": str(g["gameday"]), "elements": key,
-                     "row": program["jersey"][ids["jersey"]], "patches": sorted(worn_patches), "files": sorted(shown)}
+                    {"id": g["gameID"], "year": year, "date": game_day(g), "elements": key,
+                     "postseason": postseason(g),
+                     "row": program["jersey"][ids["jersey"]], "patches": sorted(set(worn_patches)), "files": sorted(shown)}
                 )  # fmt: skip
         jersey = slots.index("jersey")
         program["numbers"] = program["numbers"] + row_rules(games, jersey)
         for g in games:
             g.pop("row")
+            g.pop("postseason")
             by_rule = number_for(program["numbers"], g["elements"], g["year"], g["date"], jersey)
             rule = program["numbers"][by_rule] if by_rule is not None else {}
             g.update(rule=by_rule, number=rule.get("number"), player=rule.get("player"))
@@ -489,39 +525,57 @@ def legacy_rows(lay: dict, rows: dict, combos: dict, program: dict, worn: dict) 
 
 
 def row_rules(games: list, jersey: int) -> list:
-    """Number rules from the jersey rows that give a `number`: the fewest that give each of their games its number.
+    """Number rules from the jersey rows that give a `number`: few that give each of their games its number.
 
     The games of one jersey element in one season that all show the same
     number and player share one jersey rule, joined with the next season's
-    where that continues; where rows give one jersey in one season
-    different numbers (two players' gray uniforms), each of those games gets
-    a game rule.
+    where that continues. Where rows give one jersey in one season different
+    numbers, each combination it was worn in gets a combination rule for the
+    number most of its regular-season games show, and a game showing another
+    gets a game rule (a postseason row's player, in a combination worn all
+    year). Postseason games count only to break a tie, or where it was worn
+    in no other game; still tied, each of its games gets a game rule.
     """
     groups = {}
     for g in games:
         if g["row"]["number"] is not None:
-            groups.setdefault((g["elements"][jersey], g["year"]), {}).setdefault(
-                (g["row"]["number"], g["row"]["player"]), []
-            ).append(g)
+            groups.setdefault((g["elements"][jersey], g["year"]), []).append(g)
     rules, runs = [], {}
-    for (element, year), by_number in sorted(groups.items()):
-        if len(by_number) > 1:
+
+    def shown(g: dict) -> tuple:
+        """The number and player a game's row gives."""
+        return g["row"]["number"], g["row"]["player"]
+
+    def span(scope: str, key, said: tuple, year: int) -> None:
+        """A jersey or combination rule for `year`, joined with the same rule of the year before."""
+        run = runs.get((scope, key, said))
+        if run is not None and run["last"] == year - 1:
+            run["last"] = year
+            return
+        runs[(scope, key, said)] = run = {
+            "number": said[0], "player": said[1], "first": year, "last": year, "scope": scope,
+            "jersey": key if scope == "jersey" else None, "combination": key if scope == "combination" else None,
+            "game": None,
+        }  # fmt: skip
+        rules.append(run)
+
+    for (element, year), worn in sorted(groups.items()):
+        if len({shown(g) for g in worn}) == 1:
+            span("jersey", element, shown(worn[0]), year)
+            continue
+        for key in sorted({g["elements"] for g in worn}):
+            same = [g for g in worn if g["elements"] == key]
+            total, regular = Counter(map(shown, same)), Counter(shown(g) for g in same if not g["postseason"])
+            ranked = sorted(((regular[s], n, s) for s, n in total.items()), key=lambda r: r[:2], reverse=True)
+            usual = ranked[0][2] if len(ranked) == 1 or ranked[0][:2] > ranked[1][:2] else None
+            if usual is not None:
+                span("combination", key, usual, year)
             rules += [
                 {"number": n, "player": p, "first": None, "last": None, "scope": "game", "jersey": None,
                  "combination": None, "game": g["date"]}
-                for (n, p), gs in sorted(by_number.items()) for g in gs
+                for (n, p), g in sorted(((shown(g), g) for g in same), key=lambda x: (x[0][0], x[0][1] or "", x[1]["date"]))
+                if (n, p) != usual
             ]  # fmt: skip
-            continue
-        ((number, player),) = by_number
-        run = runs.get((element, number, player))
-        if run is not None and run["last"] == year - 1:
-            run["last"] = year
-            continue
-        runs[(element, number, player)] = run = {
-            "number": number, "player": player, "first": year, "last": year, "scope": "jersey", "jersey": element,
-            "combination": None, "game": None,
-        }  # fmt: skip
-        rules.append(run)
     return rules
 
 
