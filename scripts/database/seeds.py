@@ -14,9 +14,11 @@ by kind (`appearance_seeds` in docs/schema.md):
     national:   {team: seed}             the whole field's seeds beside a regional's
     regional:   {group: {team: seed}}    one regional or region of an NCAA tournament
     region:     {group: {team: seed}}    a high school's finish in its region
+    world_series: {team: seed}           the teams at the College World Series, seeded anew there
 
 A seed is given to that team in every game of the tournament the database
-has, so both sides of a game get theirs. A tournament that seeded no one
+has, so both sides of a game get theirs; a `world_series` seed only in the
+College World Series' own games (its `games.sub_event`). A tournament that seeded no one
 is `unseeded: true`, and `unseeded: [team, …]` names the teams with no seed
 in one that seeded others. `unknown: [team, …]` names teams whose seed was
 not found: they load no seed, and are listed each time.
@@ -48,8 +50,9 @@ from hs_games import name_index, resolve  # noqa: E402
 from pg import Problems, connect, database_url  # noqa: E402
 
 CONFIG = Path("configs/imports/baseball_seeds.yaml")
-FIELD = ("tournament", "national")  # {team: seed}
+FIELD = ("tournament", "national", "world_series")  # {team: seed}
 GROUPED = ("regional", "region")  # {group: {team: seed}}
+WORLD_SERIES = "College World Series"  # the sub_event whose games carry a world_series seed
 KEYS = {"event", "season", "unseeded", "unknown", *FIELD, *GROUPED}
 
 
@@ -138,14 +141,14 @@ def load(conn, cfg: dict) -> dict:
     problems, met, unlisted = [], set(), set()
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT a.id, a.game_id, g.event, t.name, "
+            "SELECT a.id, a.game_id, g.event, g.sub_event, t.name, "
             "(SELECT min(s.year_start) FROM appearances x JOIN seasons s ON s.id = x.season_id WHERE x.game_id = g.id) "
             "FROM appearances a JOIN games g ON g.id = a.game_id JOIN teams t ON t.id = a.team_id "
             "WHERE g.sport = %s AND g.event IS NOT NULL ORDER BY g.played_on, a.id",
             (cfg["sport"],),
         )
         rows, games, unknown, missing = [], set(), set(), set()
-        for appearance, game, event, team, season in cur.fetchall():
+        for appearance, game, event, sub_event, team, season in cur.fetchall():
             t = cfg["tournaments"].get((event, season))
             if t is None:
                 unlisted.add(f"{season} {event}")
@@ -154,7 +157,7 @@ def load(conn, cfg: dict) -> dict:
             games.add(game)
             cur.execute("DELETE FROM appearance_seeds WHERE appearance_id = %s", (appearance,))
             seeds = t["seeds"].get(team, [])
-            rows += [(appearance, *seed) for seed in seeds]
+            rows += [(appearance, *seed) for seed in seeds if seed[0] != "world_series" or sub_event == WORLD_SERIES]
             if team in t["unknown"]:
                 unknown.add((event, season, team))
             elif not seeds and not t["unseeded"] and team not in t["none"]:
