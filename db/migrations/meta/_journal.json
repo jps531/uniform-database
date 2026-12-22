@@ -92,6 +92,13 @@
       "when": 1797914181952,
       "tag": "0012_tournament_seeds",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797916750356,
+      "tag": "0013_world_series_seeds",
+      "breakpoints": true
     }
   ]
 }
