@@ -104,6 +104,43 @@ neutral sites, nor at tournaments, so the import's config does.
 `yearly_text` starts a column at each `Record:` and marks where the site
 begins with a tab; `parse_yearly` returns what `parse_record_book` does.
 
+ANNUAL RESULTS. Mississippi State's softball record book lists three
+seasons side by side on a page, a season by calendar year:
+
+    2014  39-21 (9-14 SEC)
+    NCAA REGIONAL
+    Home: 21-8 | Away: 9-9 | Neutral: 9-4
+    Head Coach: Vann Stuedeman
+    DATE      OPPONENT                    MSU RANK     RESULT
+    Feb. 7    ! vs. #13/10 Texas Tech     24/25        W, 3-1 (8)
+    Mar. 8    * at No. 1/1 Florida        22/22        L, 0-8 (5)
+    ! - Kajikawa Classic (Tempe, Ariz.)
+    @ - SEC Tournament (Columbia, S.C.)
+
+A home game's opponent is in capitals, `at` is a road game and `vs.` a
+neutral site, though the book also prints `vs.` for some games on the
+other team's own field; `*` is a conference game, and any other mark
+before the opponent is explained under the season's games: the event, or
+where it was played. `n/m` before the opponent or after it is the two
+polls' rankings. The score is the winner's first, so the result says
+whose it is, and the innings are in parentheses when they weren't seven.
+An exhibition (`(Exh.)`) doesn't count in the record and is left out, with
+a note. `annual_text` starts a column at each `DATE OPPONENT` line;
+`parse_annual` returns what `parse_record_book` does, and notes a season
+whose home, away and neutral games don't add up to its header's.
+
+RESULTS. A season too recent for the record book is in the game notes, a
+game to a line under `RESULTS`:
+
+    1 Feb 06, 2026   vs Wichita State   W   5-2  (8)   3-0-0   0-0-0
+    * Mar 20, 2026   at #15 Georgia     L   3-6   7   28-5-0   1-3-0
+
+The number or `*` before the date is explained below the games, as above;
+the records after the innings, overall and in conference, are as of that
+game, so the last one is the season's so far. The score is Mississippi
+State's first. A season's year is its first game's: the 2026 notes date one
+game 2025. `parse_results` returns that one season.
+
 CACHE. The PDF goes in the cache folder the caller names (cbb_games.py:
 cache/guides/), gitignored, under its own file name, and is fetched once.
 """
@@ -141,6 +178,19 @@ YEARLY_POSTSEASON = ("Conference USA Tournament", "Sun Belt Conference Tournamen
 YEARLY_COLUMNS = ("Record:", "All-Time")  # the words a column begins with, seasons and the last page's side table
 YEARLY_HOME = "USM-PTP"
 SITE = 80  # points from a column's left edge to its Site heading, less a little
+ANNUAL_HEADER = re.compile(r"^(\d{4}) (\d+)-(\d+)(?:-(\d+))?(?: \((\d+)-(\d+)(?:-(\d+))? SEC\))?$")
+ANNUAL_SITES = re.compile(r"^Home: (\d+)-(\d+)\D* \| Away: (\d+)-(\d+)\D* \| Neutral: (\d+)-(\d+)")
+ANNUAL_GAME = re.compile(
+    r"^([A-Z][a-z]+)\.? (\d{1,2}) ([^\w\s]*) ?(\S.*?)(?: \S+/\S+)? ([WLT])[,.] ?(\d+)-(\d+)(?: ?\((\d+)\))?$"
+)
+ANNUAL_KEY = re.compile(r"^([^\w\s]) - (.+)$")
+ANNUAL_POSTSEASON = ("SEC Tournament", "NCAA", "Women's College World Series")
+RESULTS_GAME = re.compile(
+    r"^(?:([\d*]) )?([A-Z][a-z]{2}) (\d{1,2}), (\d{4}) (.+?) ([WLT]) (\d+)-(\d+) \(?(\d+)\)? (\d+)-(\d+)-(\d+) (\d+)-(\d+)-(\d+) "
+)
+RESULTS_KEY = re.compile(r"^(\d) = (.+)$")
+RANKED = re.compile(r"^(?:No\. ?|#)\S+ ")
+MONTHS = ("jan", "feb", "mar", "apr", "may", "jun")
 GAP = 60  # points within which one column's dates line up
 SLACK = 12  # points a column's words may sit left of its DATE line
 LINE = 3  # points within which words are on one line
@@ -622,3 +672,139 @@ def parse_yearly(pages: str) -> tuple:
         elif plain.startswith(YEARLY_POSTSEASON):
             heading_line = plain
     return seasons, record_problems(seasons)
+
+
+def annual_text(pdf: Path, first: int, last: int, run=subprocess.run) -> str:
+    """Pages `first` to `last` of the softball record book as text, column by column, a column at each `DATE OPPONENT` line."""
+    out = []
+    for number in range(first, last + 1):
+        page = [(x, y, t.strip()) for x, y, t in words(pdf, number, run) if t.strip()]
+        out += columns(page)
+    return "\n".join(out)
+
+
+def side_of(opponent: str) -> tuple:
+    """(the opponent without its `at` or `vs.` and ranking, the side, whether the site is neutral) of a game's opponent."""
+    m = re.match(r"^(at|vs\.?) ?(.+)$", RANKED.sub("", opponent))
+    side = "home" if m is None else "away"
+    return RANKED.sub("", m[2] if m else RANKED.sub("", opponent)).strip(), side, bool(m and m[1] != "at")
+
+
+def month_day(year: int, month: str, dom: str) -> date | None:
+    """The date of a month's name, short or whole, and a day; None where there is no such date before July."""
+    short = month[:3].lower()
+    return day(year, MONTHS.index(short) + 1 if short in MONTHS else None, dom)
+
+
+def softball_game(when: date | None, mark: str, opponent: str, score: tuple, innings: str | None) -> dict:
+    """One softball game line, read: `score` is (ours, theirs), and `mark` is kept for `explain` to read."""
+    name, side, neutral = side_of(opponent)
+    conference = "*" in mark or name.endswith("*")
+    name = name.rstrip("* ")
+    double = re.search(r"-([12])$", name)
+    return {
+        "date": when,
+        "side": side,
+        "neutral": neutral,
+        "opponent": name[: double.start()] if double else name,
+        "points_for": score[0],
+        "points_against": score[1],
+        "innings": int(innings) if innings else None,
+        "game_of_day": int(double[1]) if double else None,
+        "conference_game": conference,
+        "mark": mark.replace("*", ""),
+    }
+
+
+def explain(season: dict, keys: dict, problems: list) -> None:
+    """Give each game its mark's meaning as its `heading`, and whether that is a postseason event."""
+    for g in season["games"]:
+        mark = g.pop("mark")
+        if mark and mark not in keys:
+            problems.append(f"Record book {season['label']}: the mark {mark!r} of {g['date']} isn't explained.")
+        g["heading"] = keys.get(mark)
+        g["postseason"] = bool(g["heading"] and g["heading"].startswith(ANNUAL_POSTSEASON))
+
+
+def parse_annual(pages: str) -> tuple:
+    """({year: season}, [problems]) from the softball record book's annual results, as `parse_record_book` returns them."""
+    seasons, keys, sites, problems, current = {}, {}, {}, [], None
+    for raw in pages.split("\n"):
+        line = clean(raw).replace("\u2019", "'")
+        header, site = ANNUAL_HEADER.match(line), ANNUAL_SITES.match(line)
+        if header:
+            year = int(header[1])
+            current = seasons[year] = {
+                "label": str(year),
+                "record": tuple(int(n or 0) for n in header.group(2, 3, 4)),
+                "conference_record": tuple(int(n or 0) for n in header.group(5, 6, 7)) if header[5] else None,
+                "coach": None,
+                "games": [],
+                "notes": [],
+            }
+            keys[year] = {}
+            continue
+        if current is None:
+            continue
+        m, key = ANNUAL_GAME.match(line), ANNUAL_KEY.match(line)
+        if site:
+            sites[year] = tuple(int(n) for n in site.groups())
+        elif line.startswith("Head Coach:"):
+            current["coach"] = line.split(":", 1)[1].strip()
+        elif m and "(Exh.)" in m[4]:
+            current["notes"].append(f"Record book {year}: {m[0]} was an exhibition; not loaded.")
+        elif m:
+            score = (int(m[6]), int(m[7]))
+            score = (min(score), max(score)) if m[5] == "L" else (max(score), min(score))
+            current["games"].append(softball_game(month_day(year, m[1], m[2]), m[3], m[4], score, m[8]))
+        elif key:
+            keys[year][key[1]] = key[2]
+    for year, season in seasons.items():
+        explain(season, keys[year], problems)
+        found = tuple(
+            sum(1 for g in season["games"] if at(g) == place and (g["points_for"] > g["points_against"]) == won)
+            for place in ("home", "away", "neutral")
+            for won in (True, False)
+        )
+        if year in sites and found != sites[year]:
+            season["notes"].append(
+                f"Record book {year}: its games are {by_site(found)} at home, away and neutral, its header {by_site(sites[year])}."
+            )
+    return seasons, problems + record_problems(seasons)
+
+
+def at(g: dict) -> str:
+    """Where a game was for our team: home, away or neutral."""
+    return "neutral" if g["neutral"] else g["side"]
+
+
+def by_site(record: tuple) -> str:
+    """Six numbers, wins and losses at home, away and neutral, as `17-1, 1-0, 7-2`."""
+    return ", ".join(f"{record[i]}-{record[i + 1]}" for i in (0, 2, 4))
+
+
+def results_text(pdf: Path, first: int, last: int, run=subprocess.run) -> str:
+    """Pages `first` to `last` of a season's game notes as text, each line across the page, single-spaced."""
+    args = ["pdftotext", "-layout", "-f", str(first), "-l", str(last), str(pdf), "-"]
+    out = run(args, capture_output=True, text=True, check=True).stdout
+    return "\n".join(" ".join(line.split()) for line in out.split("\n"))
+
+
+def parse_results(pages: str) -> tuple:
+    """({year: season}, [problems]) from the results in a season's game notes, as `parse_record_book` returns them."""
+    seasons, keys, problems, season = {}, {}, [], None
+    for raw in pages.split("\n"):
+        line = clean(raw).replace("\u2019", "'")
+        m, key = RESULTS_GAME.match(line + " "), RESULTS_KEY.match(line)
+        if m:
+            if season is None:
+                season = seasons[int(m[4])] = {"label": m[4], "coach": None, "games": [], "notes": []}
+            season["record"] = tuple(int(n) for n in m.group(10, 11, 12))
+            season["conference_record"] = tuple(int(n) for n in m.group(13, 14, 15))
+            when = month_day(int(season["label"]), m[2], m[3])
+            season["games"].append(softball_game(when, m[1] or "", m[5], (int(m[7]), int(m[8])), m[9]))
+        elif key and season:
+            keys[key[1]] = key[2]
+    for season in seasons.values():
+        explain(season, keys, problems)
+    return seasons, problems + record_problems(seasons)

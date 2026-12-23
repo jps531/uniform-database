@@ -65,7 +65,10 @@ sports without structural change.
    `configs/imports/baseball.yaml`): full schedules from 2011, only the
    recorded postseason before; Southern Miss baseball's, which the dump
    lacks, are in the same config from its own record book and Wikipedia
-   (2023 on in full, the postseason of 2019, 2021 and 2022); Taylorsville
+   (2023 on in full, the postseason of 2019, 2021 and 2022); Mississippi
+   State softball's, from its record book and 2026 game notes, in
+   `configs/imports/softball.yaml` (2015 on in full, the SEC and NCAA
+   tournaments from 2012; no --dump needed); Taylorsville
    baseball's playoff games (2006's final, and 2011 on) are the owner's own
    list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`); and
    Mississippi State baseball's uniforms through
@@ -81,7 +84,7 @@ sports without structural change.
    `configs/conferences.yaml`, by school year) is begun: Mississippi State
    and Southern Miss so far, every other Division I school to come.
    **Programs for the first launch, in order** (each from the owner's
-   records): Taylorsville baseball, Mississippi State softball, Taylorsville
+   records): Taylorsville baseball, Mississippi State softball (games done, uniforms next), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
@@ -348,7 +351,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             baseball_games.py fetch|check|load --dump DIR [--config FILE] [--database-url URL] [--apply]
                                                   Mississippi State and Southern Miss baseball: their
                                                   record books (read with pdftotext) and Wikipedia against
-                                                  the legacy dump, into Postgres
+                                                  the legacy dump, into Postgres; --config
+                                                  softball.yaml (no --dump) for Mississippi
+                                                  State softball
             listed_games.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   games the owner lists in full in a config
                                                   (Taylorsville baseball's playoffs), into Postgres

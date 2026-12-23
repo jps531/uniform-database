@@ -590,7 +590,7 @@ export const games = pgTable(
       .notNull()
       .references(() => sports.slug),
     playedOn: date().notNull(),
-    /** Baseball doubleheaders: 1 or 2; null otherwise. */
+    /** The game of a baseball or softball doubleheader, 1 or 2 (3 for a third, finished from the day before); null otherwise. */
     gameOfDay: smallint(),
     status: gameStatus().notNull().default("final"),
     /** Played at neither team's home. */
@@ -650,7 +650,7 @@ export const games = pgTable(
   },
   (t) => [
     index().on(t.playedOn),
-    check("game_of_day", sql`${t.gameOfDay} IN (1, 2)`),
+    check("game_of_day", sql`${t.gameOfDay} IN (1, 2, 3)`),
     check("forfeit_is_final", sql`NOT ${t.forfeit} OR ${t.status} = 'final'`),
     check("unplayed_is_forfeit", sql`${t.played} OR ${t.forfeit}`),
     check("overtimes_not_negative", sql`${t.overtimes} >= 0`),

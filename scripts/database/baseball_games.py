@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import college baseball games: the record book's and Wikipedia's schedules, checked against the legacy database.
+Import college baseball and softball games: the record book's and Wikipedia's schedules, checked against the legacy database.
 
     uv run scripts/database/baseball_games.py fetch --dump DIR            # the record book and Wikipedia into cache/
     uv run scripts/database/baseball_games.py check --dump DIR            # match, settle, report; writes nothing
@@ -8,7 +8,10 @@ Import college baseball games: the record book's and Wikipedia's schedules, chec
     uv run scripts/database/baseball_games.py load --dump DIR --apply     # write
 
 `--config` names another import config: configs/imports/baseball.yaml is
-the default.
+the default. configs/imports/softball.yaml is Mississippi State
+softball's; no program in it is in the legacy database, so it needs no
+--dump. A config's `sport` sets the regulation innings (nine, or
+softball's seven).
 
 WHAT. Every season the legacy database has is imported, keyed and
 labelled by its year. From a program's `full_from` on, a season comes
@@ -24,10 +27,12 @@ its postseason games.
 
 SOURCES. Seasons up to a program's `through` come from its record book
 (`guides`: the PDF, the pages of its all-time results, its sources.yaml
-key; media_guide.parse_record_book, or parse_yearly for one with
-`layout: yearly`), later ones from the program's
+key; media_guide.parse_record_book, or the `layout` it names: `yearly`,
+`annual` for the softball record book, `results` for the results in a
+season's game notes), later ones from the program's
 Wikipedia season pages (`wikipedia`, a title with `{year}`;
-wikipedia.bsb_schedule or bsb_log), a game not played there (moved, postponed or
+wikipedia.bsb_schedule or bsb_log; needed only where a season is after
+`through`), a game not played there (moved, postponed or
 cancelled) being left out with a note. All are cached under cache/,
 gitignored.
 
@@ -66,13 +71,15 @@ scheduled for fewer than nine (its `innings` then given too, whatever
 they are), correct the `side`, and give a `venue` or a `note`,
 with `game: 1` or `2` for one game of a doubleheader. A game no source
 schedules but one team's records have is an `added` entry: its `side`,
-`score`, `status` and `source`. Two tracked teams' own accounts of a game
+`score`, `status` and `source`. A game the record book misdates, or dates by
+the day it began when it was suspended and finished on another, is a
+`redated` entry: its `date` there and the date it is `to` have. Two tracked teams' own accounts of a game
 must agree, and a neutral site one source doesn't mark is given by its
 `side`. A game at an event never counts in the
 conference record.
 
 DOUBLEHEADERS. Two games a team played on one day are games 1 and 2
-(`game_of_day`), numbered as the legacy database has them, else as the
+(`game_of_day`; a third, finished from the day before, is 3), numbered as the legacy database has them, else as the
 source does, else in the source's order.
 
 VENUES. Besides a source's own and a `games` entry's, `event_venues` gives
@@ -116,6 +123,12 @@ SIDES = {"home": "home", "road": "away", "neutral": "neutral"}
 STATUS = {"CNLD": "cancelled", "SUSP": "suspended"}
 FIELDS = ("score", "date", "side", "missing", "opponent", "conference")
 REGULATION = 9
+LAYOUTS = {  # a guide's `layout`: how its pages are read as text, and the text as seasons
+    None: ("record_book_text", "parse_record_book"),
+    "yearly": ("yearly_text", "parse_yearly"),
+    "annual": ("annual_text", "parse_annual"),
+    "results": ("results_text", "parse_results"),
+}
 
 
 # ------------------------------------------------------------------ config
@@ -127,7 +140,7 @@ def load_config(root: Path, config: Path = CONFIG) -> dict:
     for d in cfg.get("decisions") or []:
         if d.get("field") not in FIELDS or d.get("keep") not in ("legacy", "source"):
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or source."])
-    for key in ("decisions", "games", "added", "event_venues"):
+    for key in ("decisions", "games", "added", "redated", "event_venues"):
         cfg[key] = cfg.get(key) or []
     for key in ("types", "venues", "coaches", "names"):
         cfg[key] = cfg.get(key) or {}
@@ -135,8 +148,14 @@ def load_config(root: Path, config: Path = CONFIG) -> dict:
         if entry is not None and set(entry) - {"event", "sub_event", "round", "conference_game"}:
             raise Problems([f"Type {kind!r}: keys must be among conference_game, event, sub_event and round."])
     for program in cfg["programs"]:
-        if "{year}" not in program.get("wikipedia", ""):
+        needs_page = "schema" in program or any(y > program["through"] for y in program.get("seasons", []))
+        if "{year}" not in program.get("wikipedia", "") and (needs_page or "wikipedia" in program):
             raise Problems([f"Program {program['team']}: `wikipedia` needs a title with {{year}}."])
+        for spec in program["guides"]:
+            if spec.get("layout") not in LAYOUTS:
+                raise Problems(
+                    [f"Program {program['team']}: a guide's `layout` {spec['layout']!r} is not one read here."]
+                )
         if ("schema" in program) == ("seasons" in program):
             raise Problems([f"Program {program['team']}: give the legacy `schema`, or `seasons` where it has none."])
     return cfg
@@ -213,10 +232,8 @@ def record_book(root: Path, program: dict, problems: list, notes: list) -> dict:
         if not pdf.is_file():
             problems.append(f"No record book {pdf.name} for {program['team']}: run `baseball_games.py fetch` first.")
             continue
-        if spec.get("layout") == "yearly":
-            found, bad = media_guide.parse_yearly(media_guide.yearly_text(pdf, *spec["pages"]))
-        else:
-            found, bad = media_guide.parse_record_book(media_guide.record_book_text(pdf, *spec["pages"]))
+        read, parse = (getattr(media_guide, name) for name in LAYOUTS[spec.get("layout")])
+        found, bad = parse(read(pdf, *spec["pages"]))
         for year, season in found.items():
             if year not in seasons:
                 seasons[year] = {**season, "source": spec["source"], "problems": [b for b in bad if f" {year}:" in b]}
@@ -237,11 +254,31 @@ def numbered(games: list) -> list:
     return games
 
 
-def book_games(season: dict, team: str, names: Names, problems: list) -> list:
+def redate(games: list, entries: list, team: str, names: Names) -> None:
+    """Give each source game a `redated` entry names (`date`, `opponent` and, of a doubleheader, `game`) its date `to`.
+
+    An entry is marked used, so one that names no game can be reported.
+    """
+    for e in entries:
+        if names(e["team"]) != team:
+            continue
+        same = [g for g in games if (g["date"], g["opponent"]) == (e["date"], names(e["opponent"]))]
+        if len(same) > 1:
+            same = same[e["game"] - 1 : e["game"]] if e.get("game") else []
+        for g in same:
+            g["redated"], e["used"] = e["to"], True
+    for g in games:
+        g["date"] = g.pop("redated", g["date"])
+    games.sort(key=lambda g: g["date"])
+
+
+def book_games(
+    season: dict, team: str, names: Names, problems: list, regulation: int = REGULATION, redated: tuple = ()
+) -> list:
     """One record book season's games, the opponent resolved; each names the book's sources.yaml key as its source.
 
     A game whose opponent isn't in configs/teams.yaml, or with no date, is
-    a problem and is left out.
+    a problem and is left out. `redated` is the config's.
     """
     out = []
     for g in season["games"]:
@@ -258,7 +295,7 @@ def book_games(season: dict, team: str, names: Names, problems: list) -> list:
             {
                 **g,
                 "opponent": opponent,
-                "innings": None if g["innings"] == REGULATION else g["innings"],
+                "innings": None if g["innings"] == regulation else g["innings"],
                 "venue": None,
                 "city": None,
                 "state": None,
@@ -266,10 +303,13 @@ def book_games(season: dict, team: str, names: Names, problems: list) -> list:
                 "source": season["source"],
             }
         )
+    redate(out, redated, team, names)
     return numbered(out)
 
 
-def wiki_games(text: str, year: int, team: str, names: Names, problems: list, notes: list) -> list:
+def wiki_games(
+    text: str, year: int, team: str, names: Names, problems: list, notes: list, regulation: int = REGULATION
+) -> list:
     """One Wikipedia season page's games, the opponent resolved: a game not played is left out with a note."""
     out = []
     for w in wikipedia.bsb_schedule(text, year) or wikipedia.bsb_log(text, year):
@@ -292,7 +332,7 @@ def wiki_games(text: str, year: int, team: str, names: Names, problems: list, no
                 "game_of_day": w["game_of_day"],
                 "points_for": w["points_for"],
                 "points_against": w["points_against"],
-                "innings": None if w["innings"] == REGULATION else w["innings"],
+                "innings": None if w["innings"] == regulation else w["innings"],
                 "conference_game": w["conference_game"],
                 "postseason": w["postseason"],
                 "notes": w["section"],
@@ -308,7 +348,7 @@ def wiki_games(text: str, year: int, team: str, names: Names, problems: list, no
 # ------------------------------------------------------------------ legacy
 
 
-def legacy_rows(dump: Path, program: dict) -> dict:
+def legacy_rows(dump: Path | None, program: dict) -> dict:
     """The program's legacy `season` and `game` rows; for one the legacy database lacks, its `seasons` and no games."""
     if "schema" in program:
         return legacy_dump.read_schema(dump, program["schema"])
@@ -511,21 +551,21 @@ def mark_neutral(views: list, entries: list, team: str, names: Names) -> None:
             v["neutral"] = True
 
 
-def number_days(views: list, team: str, problems: list) -> None:
+def number_days(views: list) -> None:
     """Set each view's `game_of_day` once dates are settled: 1 and 2 on a day with two games, None on any other.
 
     The legacy database's numbers win where both games have them, then the
-    source's, then the order given. Three games in a day is a problem.
+    source's, then the order given. A day with three, which game_checks
+    stops on until a person confirms it, is numbered in the order given.
     """
     by_day = {}
     for v in views:
         by_day.setdefault(v["date"], []).append(v)
-    for when, same in by_day.items():
+    for same in by_day.values():
         legacy, source = [v.pop("legacy_game") for v in same], [v["game_of_day"] for v in same]
-        numbers = next((n for n in (legacy, source) if sorted(n, key=str) == [1, 2]), [1, 2])
-        if len(same) > 2:
-            problems.append(f"{team} {when}: {len(same)} games in one day.")
-        for v, n in zip(same, numbers if len(same) == 2 else [None] * len(same), strict=True):
+        count = list(range(1, len(same) + 1))
+        numbers = next((n for n in (legacy, source) if sorted(n, key=str) == count), count)
+        for v, n in zip(same, numbers if len(same) > 1 else [None], strict=True):
             v["game_of_day"] = n
 
 
@@ -533,14 +573,20 @@ def season_views(root, cfg, program, year, legacy, book, names, decisions, out) 
     """Every view of one season's games, from its source and the legacy database; collects problems and notes in `out`."""
     team, schema = program["team"], program.get("schema")
     problems, notes = out["problems"], out["notes"]
+    full = year >= program["full_from"]
+    regulation, _ = game_checks.INNINGS[cfg["sport"]]
     if year <= program["through"]:
         if year not in book:
             problems.append(f"Record book {team}: no season {year}.")
             return []
         problems += book[year]["problems"]
         notes += book[year]["notes"]
-        # Before full_from only the legacy games are kept, so a game the book can't place matters only if one matches it.
-        web = book_games(book[year], team, names, problems if year >= program["full_from"] else [])
+        season, listed = book[year], problems
+        if not full and schema is None:
+            season = {**season, "games": [g for g in season["games"] if g["postseason"]]}
+        elif not full:  # only the legacy games are kept, so a game the book can't place matters only if one matches it
+            listed = []
+        web = book_games(season, team, names, listed, regulation, cfg["redated"])
         where = "the record book"
     else:
         title = program["wikipedia"].format(year=year)
@@ -548,12 +594,11 @@ def season_views(root, cfg, program, year, legacy, book, names, decisions, out) 
         if text is None:
             problems.append(f"No Wikipedia page for {team} {year}: run `baseball_games.py fetch` first.")
             return []
-        web, where = wiki_games(text, year, team, names, problems, notes), "Wikipedia"
+        web, where = wiki_games(text, year, team, names, problems, notes, regulation), "Wikipedia"
     old = legacy_games(legacy["game"], year, names, cfg["types"], problems, schema)
     cbb_games.correct_opponents(team, old, web, decisions)
     pairs, unmatched = pair(old, web)
     matched = {id(w): g for g, w in pairs}
-    full = year >= program["full_from"]
     kept = [w for w in web if full or id(w) in matched or (schema is None and w["postseason"])]
     views = [team_view(team, w, matched.get(id(w)), decisions, problems) for w in kept]
     views += added_views(cfg["added"], team, year, names, problems)
@@ -565,12 +610,12 @@ def season_views(root, cfg, program, year, legacy, book, names, decisions, out) 
             out["dropped"].append((g["schema"], g["id"], g["name"]))
         else:
             problems.append(f"{team} {g['date']} vs. {g['opponent']}: in the legacy database, not in {where}.")
-    number_days(views, team, problems)
+    number_days(views)
     mark_neutral(views, cfg["games"], team, names)
     return views
 
 
-def build(root: Path, dump: Path, config: Path = CONFIG) -> dict:
+def build(root: Path, dump: Path | None, config: Path = CONFIG) -> dict:
     """Everything the load writes, as hs_games.build returns it; raises Problems if anything is unsettled."""
     cfg = load_config(root, config)
     index = name_index(common.load_teams(root), college=True)
@@ -608,7 +653,7 @@ def build(root: Path, dump: Path, config: Path = CONFIG) -> dict:
     for g in games.values():
         if g["venue"]:
             venues.setdefault(g["venue"], {"city": g["city"], "state": g["state"]})
-    for n in (None, 1, 2):
+    for n in (None, 1, 2, 3):
         same = {(day, teams): g for (day, teams, k), g in games.items() if k == n}
         entries = [e for e in cfg["games"] if e.get("game") == n]
         apply_extras(same, entries, {**venues, **cfg["venues"]}, index, problems)
@@ -636,6 +681,11 @@ def build(root: Path, dump: Path, config: Path = CONFIG) -> dict:
         venues[name] = details
     problems += [f"Coach for {t} {y}: no such season is imported." for t, y in coaches]
     problems += decisions.unused()
+    problems += [
+        f"Redated game {e['team']} {e['date']} vs. {e['opponent']}: no source game matches."
+        for e in cfg["redated"]
+        if not e.get("used")
+    ]
     problems += game_checks.problems(root, cfg["sport"], games.values(), venues)
     if problems:
         raise Problems(problems)
@@ -669,7 +719,7 @@ def recorded(season: dict | None, team: str, year: int, problems: list) -> dict 
 # ------------------------------------------------------------------ main
 
 
-def wanted_pages(cfg: dict, dump: Path) -> list:
+def wanted_pages(cfg: dict, dump: Path | None) -> list:
     """The Wikipedia title of every legacy season after a program's record books."""
     out = []
     for program in cfg["programs"]:
@@ -684,16 +734,18 @@ def main(argv=None, connector=connect) -> int:
         description=__doc__.split("\n\n")[1], formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("command", choices=("fetch", "check", "load"))
-    parser.add_argument("--dump", required=True, help="the folder of legacy mysqldump files")
+    parser.add_argument("--dump", help="the folder of legacy mysqldump files, for a config with a `schema`")
     parser.add_argument("--database-url", help="for load: the database (default: DATABASE_URL)")
     parser.add_argument("--apply", action="store_true", help="for load: commit, rather than roll back")
     parser.add_argument("--config", type=Path, default=CONFIG, help=f"the import config (default: {CONFIG.as_posix()})")
     common.add_root_arg(parser)
     args = parser.parse_args(argv)
     root = common.root_from(args)
-    dump = Path(args.dump).expanduser()
+    dump = Path(args.dump).expanduser() if args.dump else None
     try:
         cfg = load_config(root, args.config)
+        if dump is None and any("schema" in p for p in cfg["programs"]):
+            parser.error("--dump is needed: a program in the config is in the legacy database")
         if args.command == "fetch":
             books = sum(media_guide.fetch(root / GUIDE_CACHE, g["url"]) for p in cfg["programs"] for g in p["guides"])
             pages = wikipedia.fetch(root / wikipedia.CACHE, wanted_pages(cfg, dump))

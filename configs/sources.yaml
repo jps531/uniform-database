@@ -107,6 +107,43 @@ sources:
       those seasons.
     retrieved: 2026-12-20
     games: true
+  msu-softball-record-book:
+    name: Mississippi State Softball 2026 Record Book
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/sb/2026/sb_26mg.pdf
+    used_for: >-
+      Mississippi State softball schedules from 2015 through 2025 (its
+      annual results, pages 93-97), its SEC and NCAA tournament games from
+      2012 through 2014, and the record of each of those seasons.
+    retrieved: 2026-12-23
+    games: true
+  msu-softball-notes-2026:
+    name: Mississippi State Softball 2026 Game Notes
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/PDF/sb/2026/26SB_NOTES_WCWS.pdf
+    used_for: >-
+      Mississippi State softball's 2026 schedule: every game through the
+      super regional from the notes before the Women's College World Series,
+      and its two games there from the notes after each.
+    retrieved: 2026-12-23
+    games: true
+  msu-softball-box-scores:
+    name: Mississippi State softball box scores
+    publisher: Mississippi State Athletics
+    url: https://hailstate.com/sports/softball
+    used_for: >-
+      The date, score, innings and site of every Mississippi State softball
+      game imported from 2012 to the 2026 super regional, checked against
+      the record book.
+    retrieved: 2026-12-23
+  hailstateunis-softball:
+    name: Hail State Unis softball history
+    publisher: Hail State Unis
+    url: https://www.hailstateunis.com/postseason-softball-uni-history.html
+    used_for: >-
+      The round of each of Mississippi State softball's SEC and NCAA
+      tournament games since 2012.
+    retrieved: 2026-12-23
   usm-baseball-record-book:
     name: Southern Miss Baseball 2026 Record Book
     publisher: Southern Miss Athletics

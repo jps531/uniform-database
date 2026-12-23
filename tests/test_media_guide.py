@@ -285,3 +285,95 @@ def test_yearly_lines_split_columns_at_each_record(tmp_path):
     bbox = '<word xMin="36" yMin="20.0" xMax="50" yMax="30">Record:</word>\n'
     run = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout=bbox)  # noqa: E731
     assert media_guide.yearly_text(tmp_path / "g.pdf", 1, 2, run=run) == "Record:\nRecord:"
+
+
+ANNUAL = """\
+RECORD BOOK | PROGRAM HISTORY
+2020 3-1
+Home: 2-0 | Away: 0-1 | Neutral: 1-0
+Head Coach: Samantha Ricketts
+DATE OPPONENT MSU RANK RESULT
+Feb. 7 ! vs. #7/8 Duke 24/25 W, 3-1 (8)
+Feb. 7 ! vs. U.S. Olympic Team (Exh.) --/RV L, 0-4
+Feb. 12 SAMFORD-1 --/RV W, 16-2 (5)
+Feb. 12 SAMFORD-2 --/RV W, 2-1
+April 9 No. 15/16 at South Alabama --/-- L. 2-3
+! - NFCA Leadoff Classic (Clearwater, Fla.)
+2021 2-1 (1-0 SEC)
+NCAA REGIONAL
+Home: 1-0 | Away: 0-1 | Neutral: 1-0
+Head Coach: Samantha Ricketts
+Mar. 8 * No. 5/5 FLORIDA RV/RV W, 1-0
+May 13 @ vs. Missouri* --/RV L, 0-9 (6)
+May 21 ^ vs. Boston University RV/RV W, 3-1
+July 1 $ TROY --/-- W, 2-0
+@ - SEC Tournament (Tuscaloosa, Ala.)
+^ - NCAA Stillwater Regional (Stillwater, Okla.)
+* - Southeastern Conference Game
+"""
+
+
+def test_parse_annual_reads_every_line():
+    """Marks are read from the key under the games, an exhibition is left out, and the score follows the result."""
+    seasons, problems = media_guide.parse_annual(ANNUAL)
+    assert problems == [
+        "Record book 2021: the mark '$' of None isn't explained.",
+        "Record book 2021: its games give 3-1-0, its header 2-1-0; a game line wasn't read.",
+    ]
+    short, full = seasons[2020], seasons[2021]
+    assert (short["record"], short["conference_record"], short["coach"]) == ((3, 1, 0), None, "Samantha Ricketts")
+    duke, first, second, alabama = short["games"]
+    assert (str(duke["date"]), duke["opponent"], duke["neutral"], duke["innings"]) == ("2020-02-07", "Duke", True, 8)
+    assert (duke["heading"], duke["postseason"]) == ("NFCA Leadoff Classic (Clearwater, Fla.)", False)
+    assert [(g["opponent"], g["side"], g["game_of_day"]) for g in (first, second)] == [
+        ("SAMFORD", "home", 1),
+        ("SAMFORD", "home", 2),
+    ]
+    assert (alabama["side"], alabama["opponent"], alabama["points_for"], alabama["points_against"]) == (
+        "away", "South Alabama", 2, 3,
+    )  # fmt: skip
+    assert len(short["notes"]) == 1 and "was an exhibition" in short["notes"][0]
+    florida, missouri, boston, _ = full["games"]
+    assert (florida["conference_game"], florida["opponent"], full["conference_record"]) == (True, "FLORIDA", (1, 0, 0))
+    assert (missouri["opponent"], missouri["postseason"], boston["postseason"]) == ("Missouri", True, True)
+    assert full["notes"] == [
+        "Record book 2021: its games are 2-0, 0-0, 1-1 at home, away and neutral, its header 1-0, 0-1, 1-0."
+    ]
+
+
+RESULTS = """\
+RESULTS
+Date Opponent Score Inns Overall SEC Pitcher of record
+1 Feb 06, 2026 vs Wichita State W 5-2 (8) 1-0-0 0-0-0 P. Goold (W 2-0)
+Mar 10, 2026 SOUTHEAST MISSOURI-1 W 9-0 5 2-0-0 0-0-0 L. Ammon (W 7-0)
+* Apr 04, 2025 at #5 Florida L 4-5 7 2-1-0 0-1-0 P. Goold (L 13-6)
+2 May 15, 2026 vs Saint Mary's (CA) W 3-2 7 3-1-0 0-1-0 A. Faircloth (W 14-7)
+1 = Getterman Classic (Waco, Texas)
+2 = NCAA Eugene Regional (Eugene, Ore.)
+"""
+
+
+def test_parse_results_reads_one_season():
+    """The season is the first game's year, whatever a later row says, and its record is the last row's."""
+    seasons, problems = media_guide.parse_results("1 = a key before any game\n" + RESULTS)
+    assert problems == [] and list(seasons) == [2026]
+    s = seasons[2026]
+    assert (s["record"], s["conference_record"], s["coach"]) == ((3, 1, 0), (0, 1, 0), None)
+    wichita, missouri, florida, marys = s["games"]
+    assert (wichita["innings"], wichita["heading"]) == (8, "Getterman Classic (Waco, Texas)")
+    assert (missouri["opponent"], missouri["game_of_day"], missouri["side"]) == ("SOUTHEAST MISSOURI", 1, "home")
+    assert (str(florida["date"]), florida["conference_game"], florida["side"]) == ("2026-04-04", True, "away")
+    assert (marys["opponent"], marys["postseason"]) == ("Saint Mary's (CA)", True)
+
+
+def test_softball_text_comes_by_column_and_by_line(tmp_path):
+    """The record book's columns start at each `DATE OPPONENT` line; the notes' lines are single-spaced."""
+    bbox = "".join(
+        f'<word xMin="{x}" yMin="{y}" xMax="0" yMax="0">{t}</word>\n'
+        for x, y, t in ((36, 5, "2014"), (300, 5, "2015"), (36, 9, "DATE\t"), (60, 9, "OPPONENT"), (80, 9, "\t"),
+                        (300, 9, "DATE"), (330, 9, "OPPONENT"))
+    )  # fmt: skip
+    run = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout=bbox)  # noqa: E731
+    assert media_guide.annual_text(tmp_path / "g.pdf", 1, 1, run=run) == "2014\nDATE OPPONENT\n2015\nDATE OPPONENT"
+    run = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout="  a   b\n c ")  # noqa: E731
+    assert media_guide.results_text(tmp_path / "g.pdf", 1, 1, run=run) == "a b\nc"

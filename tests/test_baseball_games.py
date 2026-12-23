@@ -248,7 +248,7 @@ def test_problems_are_listed_together(site, monkeypatch):
         "Wikipedia Mississippi State 2026-02-13: opponent 'Mystery'",
         "2013-04-19 (game 2) vs. Auburn: date is",
         "2013-04-18 vs. Auburn: in the legacy database, not in the record book.",
-        "2013-03-02: 3 games in one day.",
+        "Mississippi State has 3 games that day (day).",
         "a postseason game with no event",
         "Coach for Mississippi State 1900: no such season",
         "Venue V: home team is not",
@@ -440,3 +440,77 @@ def test_an_events_one_site(site):
     config(site, event_venues=[rule, {**rule, "seasons": [2011, 2012], "venue": "AutoZone Park"}])
     venues = {str(g["date"]): g["venue"] for g in build(site)["games"]}
     assert venues["1998-05-30"] == "Rosenblatt Stadium" and venues["2013-03-02"] is None
+
+
+SOFTBALL = """\
+2012 1-2
+Head Coach: Vann Stuedeman
+Feb. 9 at Nowhere --/-- W, 7-2
+May 17 ^ vs. Nobody --/-- L, 3-4 (9)
+May 18 ^ vs. Troy --/-- L, 0-2
+^ - NCAA Eugene Regional (Eugene, Ore.)
+2013 5-1
+Head Coach: Vann Stuedeman
+Feb. 14 LSU --/-- W, 3-2 (7)
+Feb. 14 TROY --/-- W, 9-1 (5)
+Feb. 14 SAMFORD --/-- W, 3-1
+Mar. 2 at UCLA --/-- W, 3-2 (8)
+Mar. 2 at UCLA --/-- W, 4-2
+Mar. 3 MEMPHIS --/-- L, 1-2
+"""
+
+
+def softball(site, monkeypatch, **changes) -> dict:
+    """Make the config a softball one, of a program the legacy database lacks, and return its program."""
+    program = {"team": MS, "seasons": [2012, 2013], "full_from": 2013, "through": 2013,
+               "guides": [{**CONFIG["programs"][0]["guides"][0], "layout": "annual"}]}  # fmt: skip
+    monkeypatch.setattr(media_guide, "annual_text", lambda pdf, first, last: SOFTBALL)
+    keys = {k: None for k in ("types", "coaches", "names", "decisions", "venues")}
+    config(site, **{**keys, "sport": "softball", "programs": [program], "games": [], **changes})
+    return program
+
+
+def test_softball_dates_innings_and_three_games_in_a_day(site, monkeypatch):
+    """Seven innings are regulation; a redated game takes its real day; a third game that day needs `checked`."""
+    ncaa = {"team": MS, "date": date(2012, 5, 18), "opponent": "Troy", "event": "NCAA Tournament", "round": "Final"}
+    softball(site, monkeypatch, names={"Nobody": "Auburn"}, games=[ncaa])
+    found = problems(site)
+    assert sum("has 3 games that day (day)" in p for p in found) == 3
+    assert any("2012-05-17" in p and "with no event" in p for p in found)
+    moved = {"team": MS, "opponent": "UCLA", "date": date(2013, 3, 2), "to": date(2013, 3, 3)}
+    other = {"team": "LSU", "opponent": MS, "date": date(2013, 3, 2), "to": date(2013, 3, 3)}
+    day = [{"team": MS, "date": date(2013, 2, 14), "opponent": o, "game": n, "checked": ["day"]}
+           for n, o in enumerate(("LSU", "Troy", "Samford"), 1)]  # fmt: skip
+    games = [ncaa, {**ncaa, "date": date(2012, 5, 17), "opponent": "Auburn"}, *day]
+    softball(site, monkeypatch, names={"Nobody": "Auburn"}, games=games, redated=[{**moved, "game": 1}, other])
+    found = problems(site)
+    assert found == ["Redated game LSU 2013-03-02 vs. Mississippi State: no source game matches."]
+    softball(site, monkeypatch, names={"Nobody": "Auburn"}, games=games, redated=[{**moved, "game": 1}])
+    played = [(str(g["date"]), g["home"], g["game_of_day"], g["innings"]) for g in build(site)["games"]]
+    assert played[2:] == [
+        ("2013-02-14", MS, 1, None), ("2013-02-14", MS, 2, 5), ("2013-02-14", MS, 3, None),
+        ("2013-03-02", "UCLA", None, None), ("2013-03-03", MS, 2, None), ("2013-03-03", "UCLA", 1, 8),
+    ]  # fmt: skip
+    softball(site, monkeypatch, redated=[moved])
+    assert any(p.startswith("Redated game Mississippi State 2013-03-02 vs. UCLA") for p in problems(site))
+
+
+def test_an_unknown_postseason_opponent_is_a_problem_before_full_from(site, monkeypatch):
+    """A program with no legacy games keeps every postseason game, so one it can't place stops the import."""
+    softball(site, monkeypatch)
+    assert "Record book Mississippi State 2012: opponent 'Nobody' is not in configs/teams.yaml." in problems(site)
+    assert not any("Nowhere" in p for p in problems(site))
+
+
+def test_the_dump_and_pages_are_needed_only_where_used(site, monkeypatch, capsys):
+    """A config with no `schema` needs no --dump, and one with no season after its books no `wikipedia`."""
+    with pytest.raises(SystemExit):
+        baseball_games.main(["check", "--root", str(site["root"])])
+    assert "--dump is needed" in capsys.readouterr().err
+    program = softball(site, monkeypatch)
+    assert baseball_games.main(["check", "--root", str(site["root"])]) == 1
+    assert "2012-05-18" in capsys.readouterr().out
+    config(site, programs=[{**program, "seasons": [2012, 2014]}])
+    assert "needs a title with {year}" in problems(site)[0]
+    config(site, programs=[{**program, "guides": [{**program["guides"][0], "layout": "odd"}]}])
+    assert "a guide's `layout` 'odd' is not one read here." in problems(site)[0]
