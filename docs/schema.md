@@ -110,7 +110,7 @@ sources write to them:
   whether it was a conference or region game, how many overtimes, for
   baseball and softball the innings played when they weren't the
   regulation length (10 for one extra inning, 7 for a game shortened by
-  weather or the run rule; null for a regulation game) and those it was
+  weather or the run rule; null for a regulation game: nine innings, seven in high school) and those it was
   scheduled for, when they weren't (7 for a shorter doubleheader game, so
   8 innings played are extra innings), its source, the playoff engine's
   `game_id`, and a note for what no other column holds.
@@ -292,7 +292,7 @@ are each importer's.
 | Games in a day | One a day for a team, two in baseball and softball; a forfeit never played doesn't count. | `game_checks`, `day` |
 | Scores | A final game has a score, in the sport's range; no tie where the sport had none (basketball, baseball, college football since the 1995 season's bowls); a line score must be whole and add up. | `game_checks`, `score` |
 | Overtime | None before the sport had it; a margin the overtimes allow (football 8, and exactly 2 once only two-point tries are played; basketball 15 before it is looked at); a period past regulation counts only if the score was tied going into it; CFBD and Wikipedia must agree. | `game_checks`, `overtimes`; `cfb_games.wikipedia_details` |
-| Innings | A game shorter than scheduled must fit the run rule; a home team can't win by more than four in extra innings; seven scheduled innings only in a doubleheader. | `game_checks`, `innings` |
+| Innings | A game shorter than scheduled must fit its level's run rule (college baseball: 10 runs after seven; high school, whose games are seven innings: 10 after five or 15 after three); a home team can't win by more than four in extra innings; seven scheduled innings only in a doubleheader. | `game_checks`, `innings` |
 | Two sources | A difference in date, score, side or event is listed until a config `decisions` entry settles it, and a decision that settles nothing is refused, so a source that changes later shows up. | each importer's `Decisions` |
 | Two tracked teams | Both teams' accounts of one game must agree. | `hs_games.merge` |
 | Season records | The games must add up to the record the source gives. | the record book readers |
@@ -348,6 +348,21 @@ A file gone from the inventory is deleted, and an element left with no
 files, unless something points at it: then the load stops and says so.
 It loads 2,352 elements and 8,295 files, in one transaction, dry-run
 until `--apply`, and can run again.
+
+**Taylorsville baseball** (`scripts/database/listed_games.py`, configured by
+`configs/imports/hs_baseball.yaml`). Every playoff game from 2011 through
+2026, and the 2006 state championship series, from the owner's own records:
+144 entries, two of them games suspended and finished another day. The
+importer is for any program whose games are listed in full in a config
+rather than matched between sources. The seasons keep only these games, so
+each stores its whole record. Each series
+is the sub-event and its game the round, as an NCAA super regional's are:
+`First Round`, `Second Round`, `Quarterfinals` (the notes' third round),
+`Semifinals` (South State) or `Championship Series`, then `Game 1` to `Game 3`.
+The first four names are the playoff engine's. The title
+series are at a named neutral stadium, the home side being the designated
+home team; other games name no stadium. Region finishes are in
+`hs_baseball_seeds.yaml`.
 
 **Raleigh and Taylorsville football** (`scripts/database/hs_games.py`,
 configured by `configs/imports/hs_football.yaml`). Every season the old

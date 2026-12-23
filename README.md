@@ -403,6 +403,15 @@ uv run scripts/database/opponent_helmets.py check --dump DIR           # match e
 uv run scripts/database/opponent_helmets.py load --dump DIR --apply    # write
 ```
 
+`listed_games.py` imports a program whose games the owner lists in full, with
+no other source to match: Taylorsville baseball's playoff games, in
+`configs/imports/hs_baseball.yaml`.
+
+```
+uv run scripts/database/listed_games.py check                   # writes nothing
+uv run scripts/database/listed_games.py load --apply            # write (without --apply: dry run)
+```
+
 `seeds.py` records each team's seeds in its tournament games, from a
 reviewed list for the sport (`configs/imports/baseball_seeds.yaml`,
 `mens_basketball_seeds.yaml`, `womens_basketball_seeds.yaml`,

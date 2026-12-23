@@ -65,7 +65,9 @@ sports without structural change.
    `configs/imports/baseball.yaml`): full schedules from 2011, only the
    recorded postseason before; Southern Miss baseball's, which the dump
    lacks, are in the same config from its own record book and Wikipedia
-   (2023 on in full, the postseason of 2019, 2021 and 2022); and
+   (2023 on in full, the postseason of 2019, 2021 and 2022); Taylorsville
+   baseball's playoff games (2006's final, and 2011 on) are the owner's own
+   list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`); and
    Mississippi State baseball's uniforms through
    `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
    Tournament seeds load from a reviewed config a sport
@@ -73,7 +75,12 @@ sports without structural change.
    men's and women's basketball's are done
    (`configs/imports/baseball_seeds.yaml`, `mens_basketball_seeds.yaml`,
    `womens_basketball_seeds.yaml`), and Raleigh's and Taylorsville's region
-   finishes in the MHSAA playoffs (`hs_football_seeds.yaml`).
+   finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
+   `hs_baseball_seeds.yaml`).
+   **Programs for the first launch, in order** (each from the owner's
+   records): Taylorsville baseball, Mississippi State softball, Taylorsville
+   softball, Mississippi State soccer and volleyball, then football for
+   Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
@@ -156,7 +163,7 @@ Uniform Database/
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
-│                             opponent_helmets, cbb_games, baseball_games, seeds, with
+│                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds, with
 │                             game_checks (every game passes it), pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
@@ -335,6 +342,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   Mississippi State and Southern Miss baseball: their
                                                   record books (read with pdftotext) and Wikipedia against
                                                   the legacy dump, into Postgres
+            listed_games.py check|load [--config FILE] [--database-url URL] [--apply]
+                                                  games the owner lists in full in a config
+                                                  (Taylorsville baseball's playoffs), into Postgres
             hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   what they wore in each game: the dump's
