@@ -242,7 +242,7 @@ teams:
   Iowa State:
   Iowa Western:
   Itawamba:
-  IUPUI: { aliases: [IU Indianapolis] }
+  IU Indianapolis: { former_names: [{ name: IUPUI, last: 2023 }] }
   Jackson Field:
   Jackson Prep: { mshs: true, engine: false }
   Jackson State: { aliases: [Jackson St.] }
