@@ -198,7 +198,7 @@ def test_build_settles_every_difference(site):
     alone = games[date(2019, 10, 20)]
     assert (alone["source"], alone["neutral"], alone["home"], alone["playoffs"]) == ("legacy", True, "Amory", False)
     playoff = games[date(2019, 11, 8)]
-    assert (playoff["round"], playoff["sub_event"], playoff["playoffs"]) == ("First Round", "South State", True)
+    assert (playoff["round"], playoff["sub_event"], playoff["playoffs"]) == ("First Round", None, True)
     assert (playoff["site"], playoff["venue"]) == ("Amory", "Amory Stadium")
     assert result["venues"]["Amory Stadium"]["engine_location"] == 7
     bailey = games[date(2019, 8, 1)]
@@ -216,6 +216,27 @@ def test_build_settles_every_difference(site):
         "Raleigh 2019: the legacy database stored 3-1; the games give 2-2.",
         "2019-10-02 Heidelberg at Taylorsville: AHSFHS gives the site as Laurel; no venue is loaded.",
     ]
+
+
+def test_quarterfinals_are_the_round_before_the_semifinals():
+    """The third round of five or the second of four; a season whose rounds don't fit its bracket is listed."""
+
+    def named(rounds: list, four: bool) -> tuple:
+        """The rounds as named, and the problems."""
+        views, problems = [{"round": r} for r in rounds], []
+        hs_games.name_rounds(views, "Raleigh", 2019, four, problems)
+        return [v["round"] for v in views], problems
+
+    five = [None, "First Round", "Second Round", "Third Round", "Semifinals", "Championship Game"]
+    assert named(five, False) == ([*five[:3], "Quarterfinals", *five[4:]], [])
+    assert named(["First Round", "Second Round", "Semifinals"], True) == (
+        ["First Round", "Quarterfinals", "Semifinals"], [],
+    )  # fmt: skip
+    assert named(["First Round", "Second Round"], False)[0] == ["First Round", "Second Round"]
+    assert named(["Second Round", "Third Round"], True)[1] == [
+        "Raleigh 2019: a third round, but `four_rounds` lists the season."
+    ]
+    assert "in the last rounds with no Quarterfinals" in named(["Second Round", "Semifinals"], False)[1][0]
 
 
 def test_unsettled_problems_are_listed_together(site):
@@ -385,7 +406,7 @@ def test_load_dry_run_then_apply_twice(site, database, capsys):
         2019,
     )
     assert first[3][:9] == (date(2019, 9, 12), "Raleigh", 7, "Bay Springs", 6, True, "Wayne County", False, 1)
-    assert first[7][9:13] == ("MHSAA Playoffs", "South State", "First Round", "ahsfhs")
+    assert first[7][9:13] == ("MHSAA Playoffs", None, "First Round", "ahsfhs")
     assert helpers.rows(database, "SELECT count(*) FROM teams") == [(len(TEAMS["teams"]),)]
     assert helpers.rows(database, "SELECT count(*), count(game_id) FROM legacy_rows WHERE \"table\" = 'game'") == [
         (9, 8)

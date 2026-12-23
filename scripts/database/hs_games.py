@@ -60,11 +60,10 @@ ROUNDS = {
     "1st Round Playoffs": "First Round",
     "2nd Round Playoffs": "Second Round",
     "3rd Round Playoffs": "Third Round",
-    "4th Round Playoffs": "Fourth Round",
     "Semi-finals Playoffs": "Semifinals",
     "Championship Game": "Championship Game",
 }
-SUB_EVENTS = {"playoffsSouthState": "South State", "playoffsNorthState": "North State"}
+PLAYOFF_LOCATIONS = ("playoffsSouthState", "playoffsNorthState")
 VENUE_KEYS = {"city", "state", "latitude", "longitude", "home_team", "engine_location"}
 FIELDS = ("score", "date", "side", "missing")
 EVENT = "MHSAA Playoffs"
@@ -215,7 +214,7 @@ def legacy_games(rows: list, year: int, index: dict, problems: list, schema: str
                 "opponent": opponent,
                 "score": (r["points_for"], r["points_against"]),
                 "side": LEGACY_SIDE.get(location),
-                "sub_event": SUB_EVENTS.get(location),
+                "playoffs": location in PLAYOFF_LOCATIONS,
             }
         )
     return out
@@ -260,7 +259,6 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
     if g is None:
         return view
     view["legacy"] = [(g["schema"], g["id"], g["name"])]
-    view["sub_event"] = g["sub_event"]
     for field, (old, new) in differences(g, w).items():
         keep = decisions.keep(team, g["date"], g["opponent"], field)
         if keep is None:
@@ -298,15 +296,34 @@ def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, droppe
         "forfeit": False,
         "overtimes": None,
         "conference_game": None,
-        "playoffs": g["sub_event"] is not None,
-        "event": EVENT if g["sub_event"] is not None else None,
+        "playoffs": g["playoffs"],
+        "event": EVENT if g["playoffs"] else None,
         "round": None,
         "site": None,
-        "sub_event": g["sub_event"],
+        "sub_event": None,
         "venue": None,
         "legacy": [(g["schema"], g["id"], g["name"])],
         "source": "legacy",
     }
+
+
+def name_rounds(views: list, team: str, year: int, four: bool, problems: list) -> None:
+    """Call the round before the Semifinals the Quarterfinals, as the playoff engine does, in one season's views.
+
+    AHSFHS numbers it: the third round of a bracket of five, the second of a
+    bracket of `four`. A season in the Semifinals or the Championship Game
+    with no Quarterfinals, or with a third round in a bracket of four, has
+    its bracket's size wrong in the config.
+    """
+    numbered = "Second Round" if four else "Third Round"
+    if four and any(v["round"] == "Third Round" for v in views):
+        problems.append(f"{team} {year}: a third round, but `four_rounds` lists the season.")
+    for v in views:
+        if v["round"] == numbered:
+            v["round"] = "Quarterfinals"
+    rounds = {v["round"] for v in views}
+    if rounds & {"Semifinals", "Championship Game"} and "Quarterfinals" not in rounds:
+        problems.append(f"{team} {year}: in the last rounds with no Quarterfinals; is it one of `four_rounds`?")
 
 
 def mirrored(view: dict) -> tuple:
@@ -363,6 +380,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
             matched = {id(w): g for g, w in pairs}
             season_views = [team_view(team, w, matched.get(id(w)), decisions, problems) for w in web]
             season_views += [v for g in unmatched if (v := legacy_only(team, g, decisions, problems, dropped))]
+            name_rounds(season_views, team, year, year in (program.get("four_rounds") or []), problems)
             for v in season_views:
                 v["season"] = (team, year)
                 views.setdefault((v["date"], frozenset((team, v["opponent"]))), []).append(v)

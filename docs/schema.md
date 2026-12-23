@@ -204,8 +204,8 @@ sources write to them:
   `Orange Bowl`.
 - **An event has three levels:** event, sub-event and round. A regional
   final in Starkville is event `NCAA Tournament`, sub-event `Starkville
-  Regional`, round `Game 7`; a Mississippi high school playoff game is event
-  `MHSAA Playoffs`, sub-event `South State`, round `Championship`. The old
+  Regional`, round `Game 7`; a Mississippi high school football playoff game
+  is event `MHSAA Playoffs`, round `Semifinals`, with no sub-event. The old
   `type` column (`SEC Game 2`, `NCAA Round of 64`) becomes these too.
 - **Results are not stored.** They come from the two scores. Legacy `CNLD`
   and `SUSP` become the status `cancelled` and `suspended`. A baseball game
@@ -388,8 +388,12 @@ AHSFHS details: `@` is away, `vs.` home, neither a neutral site; `*` marks
 a district (region) game, which becomes `conference_game`; `W (2OT)` is a
 win in double overtime; `#Won` is a forfeit. A neutral-site game with no
 designated home team takes the opponent as home. Playoff games get event
-`MHSAA Playoffs`, AHSFHS's round, and the old database's sub-event where it
-gives one (`South State`).
+`MHSAA Playoffs` and the playoff engine's round names: `First Round`, `Second
+Round`, `Quarterfinals`, `Semifinals` and `Championship Game`. AHSFHS numbers
+the rounds before the semifinals, so the last of those is the Quarterfinals:
+the third in a bracket of five rounds, the second in one of four (1991 to
+1998, and Class 1A in 2021 and 2022), which the config's `four_rounds` lists.
+The old database's `South State` is the Semifinals, and isn't kept.
 
 Every old game gets a `legacy_rows` row: the game it became, or none, with
 a note, when a decision left it out. The load runs in one transaction,

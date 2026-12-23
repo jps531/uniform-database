@@ -17,11 +17,18 @@
 sport: football
 through: 2024
 
+# `four_rounds`: the playoff seasons whose class had four rounds rather than
+# five, by the headings of AHSFHS's playoff page for the class and year. The
+# round before the Semifinals is the Quarterfinals, the playoff engine's name:
+# the second of four rounds, the third of five. 2020's pages lack some games;
+# both teams played a third round, so it had five.
 programs:
   - team: Raleigh
     schema: raleightabledata
+    four_rounds: [1995]
   - team: Taylorsville
     schema: taylorsvilletabledata
+    four_rounds: [1991, 1993, 1994, 1995, 1998, 2021, 2022]
 
 # One per difference. `date` is the legacy database's date for the game;
 # `field` is score, date, side or missing (a legacy game AHSFHS doesn't
