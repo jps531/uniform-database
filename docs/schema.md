@@ -923,6 +923,12 @@ Mississippi State's. Loaded into the scratch database: 34 combinations for
 all 282 games, 14 patches and 500 drawings chosen; a second run inserted
 nothing.
 
+**What Taylorsville baseball wore** (`hs_uniforms.py --config
+configs/imports/hs_baseball_uniforms.yaml`), the same way from the site
+owner's records: hat, jersey and pants in all 144 entries of its playoff
+games, 29 combinations. Every jersey is number 12, the owner's own from 2013
+to 2016.
+
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
 sport). The old database has no seeds, so a config lists them by
 tournament (an event and the year its season began) and kind, and the

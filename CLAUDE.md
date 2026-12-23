@@ -84,7 +84,8 @@ sports without structural change.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
-   `configs/imports/usm_baseball_uniforms.yaml` (no --dump needed). Its
+   `configs/imports/usm_baseball_uniforms.yaml` (no --dump needed), and
+   Taylorsville baseball's in `hs_baseball_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -355,7 +356,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   cbb_womens_uniforms.yaml for women's,
                                                   baseball_uniforms.yaml for baseball, and
                                                   usm_baseball_uniforms.yaml (no --dump) for
-                                                  Southern Miss baseball
+                                                  Southern Miss baseball, and
+                                                  hs_baseball_uniforms.yaml (no --dump) for
+                                                  Taylorsville baseball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
