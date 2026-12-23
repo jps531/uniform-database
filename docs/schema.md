@@ -969,12 +969,15 @@ to 2016.
 
 **What Mississippi State softball wore** (`hs_uniforms.py --config
 configs/imports/softball_uniforms.yaml`), the same way: jersey and pants in
-all 66 of its SEC and NCAA tournament entries since 2012, 26 combinations,
-from the owner's graphics on hailstateunis.com, reviewed game by game on a
-form. Each game has the number its graphic shows, with the player from
+all 66 of its SEC and NCAA tournament entries since 2012, from the owner's
+graphics on hailstateunis.com, reviewed game by game on a form, and in every
+game of 2026, whose wins and losses in each combination agree with the
+season's records graphic: 120 entries, 29 combinations. A postseason game has
+the number its own graphic shows, a regular-season one the number the
+season's uniform graphic shows in that combination, with the player from
 State's official box scores and record book. The NCAA patch was first worn
 in 2024, and the Women's College World Series' at both of 2026's games
-there. The regular seasons, 2015 on, are still to come.
+there. The regular seasons of 2015 to 2025 are still to come.
 
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
 sport). The old database has no seeds, so a config lists them by
