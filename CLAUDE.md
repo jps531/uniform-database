@@ -85,14 +85,15 @@ sports without structural change.
    basketball for every Division I school, from 1936; their other sports are
    to come (Mississippi State's and Southern Miss's are in).
    **Programs for the first launch, in order** (each from the owner's
-   records): Taylorsville baseball, Mississippi State softball (games done, uniforms next), Taylorsville
+   records): Taylorsville baseball, Mississippi State softball (games and postseason uniforms done), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
    `configs/imports/usm_baseball_uniforms.yaml` (no --dump needed), and
-   Taylorsville baseball's in `hs_baseball_uniforms.yaml`. Their
+   Taylorsville baseball's in `hs_baseball_uniforms.yaml`, and Mississippi
+   State softball's (the postseason so far) in `softball_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -370,7 +371,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   usm_baseball_uniforms.yaml (no --dump) for
                                                   Southern Miss baseball, and
                                                   hs_baseball_uniforms.yaml (no --dump) for
-                                                  Taylorsville baseball
+                                                  Taylorsville baseball, and
+                                                  softball_uniforms.yaml (no --dump) for
+                                                  Mississippi State softball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
