@@ -1701,7 +1701,7 @@ schools:
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
 
-  IUPUI:
+  IU Indianapolis:
     all:
       - { conference: Summit League, first: 1998, last: 2016 }
       - { conference: Horizon League, first: 2017 }
