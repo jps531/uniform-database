@@ -1043,16 +1043,16 @@ football's 2022 season and baseball's 2023. `sports.spring` marks the sports
 whose season's year is the one the school year ends in; `conference_names`
 keeps school years, and `program_conferences` turns them into seasons too.
 
-A year with no conference is a gap, reported and never guessed. A load checks
+A year with no conference is a gap, and is reported. A load checks
 the list against the games: a game counted as a conference game must be
 between two teams of one conference that season. One with a team whose
 conference isn't recorded yet is only counted.
 
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its
-conferences; and every Division I school's women's basketball from 2001-02,
-baseball from the 2004 season, softball from 2002, volleyball from 2020 and
-soccer from 2026. Mississippi State and Southern Miss go further back in some
+conferences; and every Division I school's women's basketball from 1992-93,
+soccer and softball from the 2002 season, baseball from 2004 and volleyball
+from 2008. Mississippi State and Southern Miss go further back in some
 of them. Wartime service teams are left out, and so are a few colleges
 whose only record is as an independent long ago.
 
@@ -1085,21 +1085,39 @@ school's basketball is in the file as that sport's own span.
   the conference each game counted in. ESPN labels no Great West game, no Ohio
   Valley game before 2012-13, no Southland game from 2002-03 to 2012-13 and no
   Summit League game before 2007-08, so those are left out. It labels the
-  Southland of 2001-02 as the Horizon League, which is left out too. The
-  conference number it gives each team fills those years with a later league,
-  and is not used.
+  Southland of 2001-02 as the Horizon League. Those years, and everything
+  before 2001-02, are the NCAA's: its 2001-02 standings, and the alignment
+  history in its 2015 record book, which gives each league's members and
+  their years to 2013-14. The history dates some leagues by the year a season
+  began and some by the year it ended, so a school's first or last season in
+  a league is taken from it only where the school's men's team agrees. It
+  lists no independents, so those are left out before 2001-02.
+- Soccer is the standings in the NCAA's record books: every season from 2002
+  to 2024 except 2007, 2009, 2022 and 2023.
 - Baseball is baseballr's list of NCAA teams, from the 2010 season, and the
   standings on Wikipedia's season pages for 2004 to 2009.
 - Softball is softballR-data to the 2025 season, and Wikipedia's page on the
-  2026 season. Volleyball is ncaavolleyballr, to 2025.
+  2026 season. Volleyball is ncaavolleyballr from 2020 to 2025, and before
+  that the NCAA's record books: 2008 to 2019 except 2010 and 2013.
 - The school year 2026-27 in baseball, softball, volleyball and soccer is
   Wikipedia's lists of Division I programs. Its soccer list shows six moves a
   year early (Fairfield, James Madison, Le Moyne, Stonehill, UC San Diego and
   UC Santa Barbara all move in 2027 or later), so those have their present
   conference.
 
-A year is left out where these disagree, or give a school in a league it had
-not joined yet.
+**Seasons filled in.** No book was found for soccer in 2007, 2009, 2022, 2023
+and 2025 or volleyball in 2010 and 2013, and a book sometimes drops a school.
+Such a season is worked out, not read: a school in one league both before and
+after is recorded there between; one that moved is dated by its basketball
+team's move between the same two leagues, or by an announcement. Wikipedia
+lists the moves of 2022 to 2025 in soccer, and all of them match.
+
+The books have misprints: volleyball's 2015 Big Ten table is the Big South's
+and its 2017 Conference USA table the Horizon League's, and soccer's 2002
+Horizon table is basketball's. The seasons either side settle those.
+
+A year is left out where the sources disagree, or give a school in a league
+it had not joined yet.
 
 Three traps. The NCAA's lists call the Big East of
 before 2013 the American. Wikipedia's dates are the calendar years a school

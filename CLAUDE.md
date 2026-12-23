@@ -82,8 +82,9 @@ sports without structural change.
    `hs_baseball_seeds.yaml`).
    Conference history (`scripts/database/conferences.py`,
    `configs/conferences.yaml`, by school year) covers Division I in all
-   seven sports: football and men's basketball from 1936, the others for
-   recent years; older years are to come.
+   seven sports: football and men's basketball from 1936, women's
+   basketball from 1992-93, the others from 2002 to 2008; older years are
+   to come.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (games and postseason uniforms done), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for

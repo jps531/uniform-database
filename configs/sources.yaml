@@ -269,13 +269,52 @@ sources:
       Every Division I school's volleyball conference by season, 2020 to
       2025, from the NCAA's list of teams.
     retrieved: 2026-12-23
+  ncaa-womens-soccer-standings:
+    name: NCAA Women's Soccer Records Books, Conference Standings
+    publisher: NCAA
+    url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/w_soccer_RB/Standings.pdf
+    used_for: >-
+      Every Division I school's soccer conference by season, 2002 to 2024,
+      from each year's edition (none was found for 2007, 2009, 2022 or 2023).
+    retrieved: 2026-12-23
+  ncaa-womens-volleyball-standings:
+    name: NCAA Women's Volleyball Records Books, Conference Standings
+    publisher: NCAA
+    url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/w_volleyball_RB/Standings.pdf
+    used_for: >-
+      Every Division I school's volleyball conference by season, 2008 to
+      2019, from each year's edition (none was found for 2010 or 2013), and
+      a check on 2020, 2021 and 2025.
+    retrieved: 2026-12-23
+  ncaa-womens-basketball-alignment:
+    name: NCAA Women's Basketball Records Book, Conference Alignment History
+    publisher: NCAA
+    url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/w_basketball_RB/2015/Conference.pdf
+    used_for: >-
+      Every Division I school's women's basketball conference from 1992-93
+      to 2000-01, and the later seasons ESPN's schedules don't label.
+    retrieved: 2026-12-23
+  ncaa-womens-basketball-2002-standings:
+    name: 2002 NCAA Women's Basketball Conference Standings
+    publisher: NCAA
+    url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/w_basketball_RB/2003/2002Standings.pdf
+    used_for: >-
+      Women's basketball conferences in 2001-02.
+    retrieved: 2026-12-23
+  ncaa-baseball-standings:
+    name: NCAA Baseball Records Books, Conference Standings
+    publisher: NCAA
+    url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/baseball_RB/Standings.pdf
+    used_for: >-
+      A check on baseball's conferences in 13 seasons from 2009 to 2025.
+    retrieved: 2026-12-23
   sportsdataverse-womens-basketball:
     name: ESPN women's college basketball schedules
     publisher: SportsDataverse
     url: https://github.com/sportsdataverse/sportsdataverse-data
     used_for: >-
-      Every Division I school's women's basketball conference by season,
-      from 2001-02, by the conference its games counted in.
+      Women's basketball conferences by season from 2001-02, by the
+      conference each game counted in.
     retrieved: 2026-12-23
   wikipedia-conferences:
     name: Wikipedia conference and team pages
@@ -285,6 +324,7 @@ sources:
       When schools joined and left the conferences CollegeBasketballData
       leaves out, a check on the rest, and the conferences' names over
       time; baseball's conferences from 2004 to 2009 and softball's in 2026,
-      from its season pages; and this school year's in baseball, softball,
+      from its season pages; soccer's moves of 2022 to 2025; the United
+      Soccer Conference's members; and this school year's in baseball, softball,
       volleyball and soccer, from its lists of programs.
     retrieved: 2026-12-23
