@@ -18,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
 import common  # noqa: E402
 from publish import slug  # noqa: E402
 
+SPRING = ("baseball", "softball")  # a season's year is the one its school year ends in
+
 
 class Problems(Exception):
     """Everything that stops an import, listed together rather than one at a time."""
@@ -51,10 +53,11 @@ def one(cur, sql: str, params: tuple):
 
 
 def write_sport(cur, sport: str, directory: str) -> None:
-    """The sport's row, keyed by slug, with its artwork directory as its label; an existing row is kept."""
+    """The sport's row, keyed by slug, with its artwork directory as its label and whether it is a SPRING one; an existing row keeps its names."""
     cur.execute(
-        "INSERT INTO sports (slug, directory, label) VALUES (%s, %s, %s) ON CONFLICT (slug) DO NOTHING",
-        (sport, directory, directory),
+        "INSERT INTO sports (slug, directory, label, spring) VALUES (%s, %s, %s, %s) "
+        "ON CONFLICT (slug) DO UPDATE SET spring = EXCLUDED.spring",
+        (sport, directory, directory, sport in SPRING),
     )
 
 
