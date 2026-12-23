@@ -561,7 +561,7 @@ export const games = pgTable(
     scheduledInnings: smallint(),
     /** The event, if any: `Orange Bowl`, `NCAA Tournament`, `MHSAA Playoffs`, `SEC Tournament`. */
     event: text(),
-    /** The part of the event, if it has parts: `Starkville Regional`, `South State`. */
+    /** The part of the event, if it has parts: `Starkville Regional`, `Hattiesburg Super Regional`. */
     subEvent: text(),
     /** The round within it: `Championship Game`, `Game 7`, `Second Round`. */
     round: text(),
