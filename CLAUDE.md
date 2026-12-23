@@ -81,8 +81,9 @@ sports without structural change.
    finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
    `hs_baseball_seeds.yaml`).
    Conference history (`scripts/database/conferences.py`,
-   `configs/conferences.yaml`, by school year) is begun: Mississippi State
-   and Southern Miss so far, every other Division I school to come.
+   `configs/conferences.yaml`, by school year) has football and men's
+   basketball for every Division I school, from 1936; their other sports are
+   to come (Mississippi State's and Southern Miss's are in).
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (games done, uniforms next), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for

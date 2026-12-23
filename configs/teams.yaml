@@ -45,8 +45,9 @@ teams:
   "Alabama A&M":
   Alabama State: { aliases: [Alabama St.] }
   Alaska Fairbanks:
-  Albany:
+  Albany: { aliases: [UAlbany] }
   Alcorn State: { aliases: [Alcorn] }
+  American University:
   Amory: { mshs: true }
   Appalachian State: { aliases: [App State, Appalachian St.] }
   Arizona:
@@ -55,16 +56,20 @@ teams:
   Arkansas:
   Arkansas State: { aliases: [Arkanas State] }
   Arkansas-Monticello: { aliases: [Arkansas Monticello, "Arkansas • Monticello"], former_names: [{ name: "Arkansas A&M", last: 1970 }] }
+  Armstrong: { aliases: [Armstrong State, Armstrong Atlantic State] }
   Army:
   Auburn:
   Auburn-Montgomery: { aliases: ["Auburn • Montgomery"] }
+  Augusta: { aliases: [Augusta State] }
   Austin Peay:
   Bailey: { mshs: true, engine: false, aliases: [Bailey Magnet] }
   Ball State:
+  Baltimore:
   Bassfield: { mshs: true }
   Bay: { mshs: true, aliases: [Bay Saint Louis, Bay St. Louis] }
   Bay Springs: { mshs: true }
   Baylor:
+  Bellarmine:
   Belmont Bruins: { aliases: [Belmont] }
   Bethune Cookman: { aliases: [Beth-Cookman, Bethune-Cookman] }
   Biggersville: { mshs: true }
@@ -80,24 +85,36 @@ teams:
   Bradley:
   Brandon: { mshs: true }
   Brookhaven: { mshs: true }
+  Brooklyn:
+  Brown:
   Bruce: { mshs: true }
   Bryant:
+  Bucknell:
   Buffalo:
   Butler:
   BYU: { aliases: ["BYU • Brigham Young"] }
   Cal Poly:
   Cal Poly Pomona: { aliases: [Cal Poly-Pomona] }
+  Cal State Bakersfield: { aliases: [CSU Bakersfield] }
   Cal State Fullerton: { aliases: [Fullerton, Cal St. Fullerton] }
+  Cal State Los Angeles: { aliases: [Cal State LA] }
   Cal State Northridge:
   Calhoun City: { mshs: true }
   California: { aliases: [Cal, "CAL • California"] }
+  California Baptist: { aliases: [Cal Baptist] }
   Campbell:
+  Canisius:
   Carthage: { mshs: true, engine: false }
+  Case Western Reserve: { aliases: [Western Reserve] }
+  Catholic:
   Centenary: { aliases: [Centenary (LA), Centenary College] }
   Central Arkansas:
+  Central Connecticut: { aliases: [Central Connecticut State] }
   Central Michigan:
+  Charleston Cougars: { aliases: [College of Charleston] }
   Charleston Southern:
   Charlotte:
+  Chicago:
   Chicago State:
   Choctaw Central: { mshs: true }
   Choctaw County: { mshs: true }
@@ -107,16 +124,20 @@ teams:
   Clarkdale: { mshs: true }
   Clayton State:
   Clemson:
+  Cleveland State:
   Co-Lin:
   Coahoma:
   Coastal Carolina: { aliases: [Coastal] }
   Colgate:
   Collins: { mshs: true }
   Colorado:
+  Colorado College:
+  Colorado School of Mines:
   Colorado State: { aliases: [Colorado St.] }
   Columbia: { mshs: true, aliases: [Colubmia] }
   Columbia Lions: { aliases: [Columbia] }
   Coppin State:
+  Cornell:
   Corpus Christi: { aliases: ["Texas A&M • Corpus Christi", "Texas A&M-Corpus Christi", TAMU CC], display: "Texas A&M - CC" }
   Creighton:
   Crystal Springs: { mshs: true }
@@ -128,9 +149,11 @@ teams:
   Delaware:
   Delaware State:
   Delta State:
+  Denver:
   DePaul:
   Detroit Mercy: { former_names: [{ name: Detroit, last: 1989 }] }
   Drake:
+  Drexel:
   Duke:
   Duquesne: { aliases: [Duquense] }
   East Carolina: { aliases: [ECU] }
@@ -179,11 +202,13 @@ teams:
   Georgia Southern:
   Georgia State:
   Georgia Tech:
+  Gettysburg:
   Gonzaga:
   Grambling: { aliases: [Grambling St., Grambling State] }
   Grand Canyon:
   Green Bay:
   Greene County: { mshs: true }
+  Grinnell:
   Gulfport: { mshs: true }
   Hamilton: { mshs: true }
   Hampton:
@@ -195,25 +220,29 @@ teams:
   Hazlehurst: { mshs: true }
   Heidelberg: { mshs: true }
   Heritage: { mshs: true, engine: false }
+  High Point:
   Hinds:
   Hinds County AHS: { mshs: true, engine: false }
   Hofstra:
   Holmes:
   Holy Cross:
+  Houston Christian: { former_names: [{ name: Houston Baptist, last: 2021 }] }
   Houston Cougars: { aliases: [Houston] }
   Howard Bison:
   Hutchinson:
   Idaho:
   Idaho State:
   Illinois:
+  Illinois State: { aliases: [Illinois St.] }
   Incarnate Word: { aliases: [UIW] }
   Indiana:
   Indiana State:
+  Iona:
   Iowa:
   Iowa State:
   Iowa Western:
   Itawamba:
-  IUPUI:
+  IUPUI: { aliases: [IU Indianapolis] }
   Jackson Field:
   Jackson Prep: { mshs: true, engine: false }
   Jackson State: { aliases: [Jackson St.] }
@@ -238,9 +267,11 @@ teams:
   Lake: { mshs: true }
   Lamar:
   Lawrence County: { mshs: true }
+  Le Moyne:
   Leake County: { mshs: true, former_names: [{ name: South Leake, last: 2010 }] }
   Lehigh:
   Liberty:
+  Lindenwood:
   Lipscomb:
   Little Rock: { aliases: ["UALR • Little Rock", Arkansas-Little Rock] }
   Long Beach Dirtbags: { aliases: [Long Beach] }
@@ -254,6 +285,7 @@ teams:
   Louisville Cardinals: { aliases: [Louisville] }
   Loyd Star: { mshs: true }
   Loyola Chicago: { aliases: ["Loyola • Chicago"] }
+  Loyola Maryland: { aliases: [Loyola (MD)] }
   Loyola Marymount:
   LSU:
   Loyola New Orleans: { aliases: [Loyola (LA), "Loyola • New Orleans"] }
@@ -275,6 +307,8 @@ teams:
   Memphis: { former_names: [{ name: Memphis State, last: 1993 }] }
   Mendenhall: { mshs: true }
   Mercer:
+  Mercyhurst:
+  Merrimack:
   MGCCC:
   Miami: { aliases: [Miami FL, Miami (FL), "Miami • Florida", Miami (Fla.)] }
   Miami OH: { aliases: [Miami (OH), "Miami • Ohio", "Miami [OH]", Miami (Ohio)] }
@@ -282,6 +316,7 @@ teams:
   Michigan State:
   Middle Tennessee: { aliases: [MTSU] }
   Millsaps:
+  Milwaukee: { aliases: [UW-Milwaukee] }
   Minnesota:
   Mississippi College:
   Mississippi State:
@@ -292,6 +327,7 @@ teams:
   Montana:
   Montana State:
   Morehead State:
+  Morgan State: { aliases: [Morgan St.] }
   Morton: { mshs: true }
   Mount Olive: { mshs: true }
   "Mount St. Mary's": { aliases: [Mount St Marys] }
@@ -299,23 +335,29 @@ teams:
   Morris Brown:
   MS Delta:
   MS Valley State: { aliases: [Mississippi Valley State, Mississippi Valley St.] }
+  Muhlenberg:
   Murray State:
   Nanih Waiya: { mshs: true }
   Navy:
   NC State: { aliases: [N.C. State] }
   Nebraska:
   Nevada:
+  New Hampshire:
+  New Haven:
   New Mexico:
   New Mexico Military:
   New Mexico State: { aliases: [New Mexico St.] }
   New Orleans: { aliases: ["LSU • New Orleans"], former_names: [{ name: LSU New Orleans, last: 1973 }, { name: LSU New Orleans, first: 2026 }] }
   Newton: { mshs: true }
   Newton County: { mshs: true }
+  Niagara:
   Nicholls: { aliases: [Nicholls State] }
+  NJIT:
   Norfolk State:
   North Alabama:
   "North Carolina A&T": { aliases: ["NC A&T"] }
   North Carolina Central: { aliases: [NC Central] }
+  North Dakota:
   North Dakota State: { aliases: [North Dakota St.] }
   North Florida:
   North Forrest: { mshs: true }
@@ -326,10 +368,12 @@ teams:
   Northeast Jones: { mshs: true }
   Northeast Lauderdale: { mshs: true }
   Northeastern:
+  Northeastern Illinois:
   Northeastern State:
   Northern Arizona:
   Northern Colorado: { aliases: [N Colorado] }
   Northern Illinois: { aliases: [NIU] }
+  Northern Iowa:
   Northern Kentucky: { aliases: [N Kentucky] }
   Northside: { mshs: true }
   Northwest:
@@ -339,9 +383,11 @@ teams:
   Noxapater: { mshs: true }
   Noxubee County: { mshs: true }
   Oak Grove: { mshs: true }
+  Oakland:
   Ohio:
   Ohio State:
   Oklahoma:
+  Oklahoma City:
   Oklahoma State:
   Okolona: { mshs: true }
   Old Dominion:
@@ -351,10 +397,11 @@ teams:
   Oregon:
   Oregon State:
   Oxford: { mshs: true }
+  Pacific:
   Pass Christian: { mshs: true }
   Pearl River: { aliases: [PRCC] }
   Pelahatchie: { mshs: true }
-  Penn:
+  Penn: { aliases: [Pennsylvania] }
   Penn State:
   Pepperdine:
   Perry Central: { mshs: true }
@@ -369,12 +416,14 @@ teams:
   Portland State:
   Prairie View: { aliases: [Prarie View, Prairie View A&M] }
   Prentiss: { mshs: true }
+  Presbyterian:
   Presbyterian Christian: { mshs: true, aliases: [PCS] }
   Princeton:
   Providence:
   Puckett: { mshs: true }
   Purdue:
-  Queens:
+  Purdue Fort Wayne: { former_names: [{ name: IPFW, last: 2017 }] }
+  Queens: { aliases: [Queens University] }
   Quinnipiac:
   Quitman: { mshs: true }
   Radford:
@@ -386,6 +435,7 @@ teams:
   Richmond:
   Richton: { mshs: true }
   Rider:
+  Robert Morris:
   Rochester:
   Rutgers:
   Sacramento State: { aliases: [Sacramento St.] }
@@ -398,19 +448,21 @@ teams:
   San Diego:
   San Diego State:
   San Francisco:
-  San Jose State:
+  San Jose State: { aliases: [San José State] }
   Santa Clara:
   Savannah State: { aliases: [Savannah St.] }
   Scott Central: { mshs: true }
   SE Louisiana: { aliases: [SELA, Southeastern Louisiana, Southeastern La.] }
-  Seattle:
+  Seattle: { aliases: [Seattle U] }
   Sebastopol: { mshs: true }
   Seminary: { mshs: true }
   SEMO: { aliases: [SE Missouri State, SE Missouri St., Southeast Missouri State, Southeast Missouri] }
+  Seton Hall:
   SFA: { aliases: [Stephen F. Austin] }
   Sewanee:
   Shaw: { mshs: true }
   Shorter:
+  Siena:
   Simmons: { mshs: true }
   Simpson Academy: { mshs: true, engine: false, aliases: [Simpson] }
   SIU Edwardsville: { aliases: [SIU-Edwardsville, SIUE] }
@@ -426,28 +478,35 @@ teams:
   Southeast Lauderdale: { mshs: true, aliases: [SE Lauderdale] }
   Southern: { aliases: [Southern University] }
   Southern Illinois: { aliases: ["Southern Illinois • Carbondale"] }
+  Southern Indiana:
   Southern Miss: { former_names: [{ name: Mississippi Southern, last: 1961 }] }
+  Southern Utah:
   Southwest:
   "St. Andrew's": { mshs: true, aliases: [Saint Andrews, "St Andrew's", Saint Andrews Episcopal] }
   St. Bonaventure:
+  St. Francis Brooklyn: { aliases: [St. Francis (NY)] }
   St. Francis PA: { aliases: [St. Francis (PA), Saint Francis (PA), Saint Francis] }
   St. John: { mshs: true, engine: false, aliases: [Saint John] }
   "St. John's": { aliases: [St Johns] }
   "St. Joseph's": { aliases: ["Saint Joseph’s", "Saint Joseph's"] }
-  "St. Mary's": { aliases: [Saint Marys, "Saint Mary's", "Saint Mary's (CA)", "Saint Mary’s"] }
+  "St. Mary's": { aliases: [Saint Marys, "Saint Mary's", "Saint Mary's (CA)", "Saint Mary’s", "St. Mary's (CA)"] }
   St. Patrick: { mshs: true, aliases: [St Patrick] }
   "St. Peter's": { aliases: ["Saint Peter's"] }
   St. Stanislaus: { mshs: true, aliases: [St Stanislaus, Saint Stanislaus] }
+  St. Thomas (MN): { aliases: [St. Thomas-Minnesota] }
   Stanford:
   Stetson:
   Stone: { mshs: true }
+  Stonehill:
   Stony Brook:
   Stringer: { mshs: true }
   Sumrall: { mshs: true }
   Syracuse:
   Tampa:
+  Tarleton State: { aliases: [Tarleton] }
   Taylorsville: { mshs: true }
   TCU: { aliases: ["TCU • Texas Christian"] }
+  Temple:
   Tennessee:
   Tennessee State:
   Tennessee Tech:
@@ -459,6 +518,7 @@ teams:
   Texas Tech:
   The Citadel:
   Toledo: { aliases: [Toldeo] }
+  Towson: { aliases: [Towson State] }
   Tri-County Academy: { mshs: true, engine: false, aliases: [Tri County, Tri-County] }
   Trinity: { aliases: [Trinity (Texas), "Trinity (TX)"] }
   Trinity Valley:
@@ -467,6 +527,7 @@ teams:
   Tulsa:
   Tupelo: { mshs: true }
   Tylertown: { mshs: true }
+  U.S. International:
   UAB: { aliases: ["UAB • Alabama-Birmingham"] }
   UC Davis:
   UC Irvine:
@@ -475,13 +536,15 @@ teams:
   UCF:
   UCLA:
   UConn: { aliases: [Connecticut, "UConn • Connecticut"] }
-  UCSB: { aliases: [UC Santa Barbara, UC-Santa Barbara] }
+  UCSB: { aliases: [UC Santa Barbara, UC-Santa Barbara, California-Santa Barbara] }
   UIC: { aliases: ["Illinois • Chicago", Illinois-Chicago] }
   ULM: { aliases: [UL Monroe, Louisiana-Monroe, "ULM • Louisiana-Monroe"], former_names: [{ name: Northeast Louisiana, last: 1998 }] }
   UMass: { aliases: [Massachusetts] }
   UMass Lowell:
+  UMBC:
   UNC: { aliases: [North Carolina] }
   UNC Asheville:
+  UNC Greensboro:
   UNC Wilmington:
   UNCW:
   Union: { mshs: true }
@@ -489,14 +552,16 @@ teams:
   USC:
   USC Upstate: { aliases: [South Carolina Upstate, SC Upstate] }
   USF: { aliases: [South Florida] }
-  UT Arlington:
+  UT Arlington: { aliases: [Texas-Arlington] }
   UT Chattanooga: { former_names: [{ name: Chattanooga, last: 1968 }] }
   UT Martin: { aliases: [UT-Martin, Tennessee-Martin, "Tennessee • Martin"] }
   Union Bulldogs: { aliases: [Union (Tennessee), "Union (TN)"] }
   Utah:
   Utah State:
+  Utah Tech: { former_names: [{ name: Dixie State, last: 2021 }] }
   Utah Valley:
   UTEP:
+  Utica:
   UTRGV: { aliases: ["UTRGV • Texas-Rio Grande Valley", Texas Rio Grande Valley, UT Rio Grande Valley], former_names: [{ name: Texas Pan-Am, last: 2014 }] }
   UTSA:
   Valdosta State:
@@ -505,19 +570,26 @@ teams:
   Vardaman: { mshs: true }
   VCU: { aliases: ["VCU • Virginia Commonwealth"] }
   Velma Jackson: { mshs: true }
+  Vermont:
   Villanova:
   Virginia:
   Virginia Tech:
   VMI:
+  Wagner:
   Wake Forest:
   Warren Central: { mshs: true }
+  Washburn:
   Washington:
+  Washington and Lee: { aliases: ["Washington & Lee"] }
   Washington State: { aliases: [Washington St.] }
+  Washington University: { aliases: [Washington St. Louis, Washington University (St. Louis)] }
   Wayne County: { mshs: true }
+  Wayne State (MI):
   Weber State: { aliases: [Weber St.] }
   Wesson: { mshs: true }
   West Alabama:
   West Bolivar: { mshs: true }
+  West Chester:
   West Florida:
   West Georgia:
   West Jones: { mshs: true }
@@ -530,6 +602,7 @@ teams:
   West Union: { mshs: true, engine: false }
   West Virginia:
   Western Carolina:
+  Western Colorado:
   Western Illinois:
   Western Kentucky: { aliases: [WKU] }
   Western Michigan:
@@ -537,11 +610,13 @@ teams:
   Wilkinson County: { mshs: true, aliases: [Wilkinson Co.] }
   "William & Mary":
   Winona: { mshs: true }
+  Winston-Salem State:
   Winthrop:
   Wisconsin:
   Wofford:
   Wright State:
   Wyoming:
   Xavier: { aliases: ["Xavier • Ohio"] }
+  Yale:
   Yazoo County: { mshs: true }
   Youngstown State: { aliases: [Youngstown St.] }
