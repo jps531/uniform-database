@@ -26,6 +26,17 @@ slots: [jersey, pants]
 programs:
   - team: Mississippi State
     numbers:
+      # The regular season: the player each season's uniform graphic shows in a jersey.
+      - { jersey: 2024 White STATE, seasons: 2026, number: "9", player: Kiarra Sells }
+      - { jersey: 2023 White Teal Trim, seasons: 2026, number: "33", player: Kinley Keller }
+      - { jersey: 2024 White Script, seasons: 2026, number: "24", player: Morgan Stiles }
+      - { jersey: 2025 White Pinstripes, seasons: 2026, number: "10", player: Nadia Barbary }
+      - { jersey: 2026 Maroon Script, seasons: 2026, number: "3", player: Peja Goold }
+      - { combination: [2026 Maroon Script, 2024 White], seasons: 2026, number: "23", player: Des Rivera }
+      - { jersey: 2026 Gray, seasons: 2026, number: "4", player: Alyssa Faircloth }
+      - { combination: [2024 Black, 2026 Black], seasons: 2026, number: "13", player: Morgan Bernardini }
+      - { combination: [2024 Black, 2023 Black], seasons: 2026, number: "2", player: Abby Grace Richardson }
+      # The postseason: the player each game's own graphic shows.
       - { game: 2012-05-10, number: "2", player: Jessica Cooley }
       - { game: 2012-05-17, number: "7", player: "Ka'ili Smith" }
       - { game: 2012-05-18, number: "26", player: Jessica Offutt }
@@ -120,6 +131,7 @@ programs:
       - { element: 2026 Maroon Script, games: [2026-05-28], file: 2026 Maroon Script 33 WCWS }
       - { element: 2025 White Pinstripes, games: [2026-05-29], file: 2025 White Pinstripes 83 WCWS }
       - { element: 2011 White, slot: pants, games: [2018-05-18], file: 2011 White Teal Belt }
+      - { element: 2024 White, slot: pants, games: ["2026-02-14 game 1", "2026-02-14 game 2", 2026-04-11], file: 2024 White Teal Belt }
     games:
       # 2012
       2012-05-10: [2011 Black, 2011 Black]  # Alabama
@@ -191,6 +203,60 @@ programs:
       "2025-05-17 game 2": [2024 White Script, 2025 Maroon]  # Washington
       2025-05-18: [2025 White Pinstripes, 2025 White Pinstripes]  # Texas Tech
       # 2026
+      2026-02-05: [2024 Black, 2023 Black]  # Baylor
+      "2026-02-06 game 1": [2026 Maroon Script, 2025 Maroon]  # Northwestern State
+      "2026-02-06 game 2": [2026 Maroon Script, 2025 Maroon]  # Wichita State
+      2026-02-07: [2024 White STATE, 2024 White]  # New Mexico
+      2026-02-10: [2025 White Pinstripes, 2025 White Pinstripes]  # Southern Miss
+      "2026-02-13 game 1": [2026 Maroon Script, 2025 Maroon]  # Murray State
+      "2026-02-13 game 2": [2026 Maroon Script, 2025 Maroon]  # Rutgers
+      "2026-02-14 game 1": [2023 White Teal Trim, 2024 White]  # Rutgers
+      "2026-02-14 game 2": [2023 White Teal Trim, 2024 White]  # North Texas
+      2026-02-15: [2026 Gray, 2026 Gray]  # North Texas
+      2026-02-18: [2024 White Script, 2025 Maroon]  # Memphis
+      "2026-02-20 game 1": [2026 Maroon Script, 2025 Maroon]  # Belmont
+      "2026-02-20 game 2": [2026 Maroon Script, 2025 Maroon]  # Samford
+      "2026-02-21 game 1": [2025 White Pinstripes, 2025 White Pinstripes]  # Belmont
+      "2026-02-21 game 2": [2025 White Pinstripes, 2025 White Pinstripes]  # Delaware State
+      2026-02-25: [2026 Gray, 2026 Gray]  # Georgia Tech
+      2026-02-27: [2026 Maroon Script, 2024 White]  # Wofford
+      "2026-02-28 game 1": [2025 White Pinstripes, 2025 White Pinstripes]  # Georgia Southern
+      "2026-02-28 game 2": [2025 White Pinstripes, 2025 White Pinstripes]  # Clemson
+      2026-03-01: [2026 Gray, 2026 Gray]  # Clemson
+      2026-03-04: [2024 White Script, 2025 Maroon]  # UAB
+      "2026-03-06 game 1": [2026 Maroon Script, 2025 Maroon]  # New Mexico
+      "2026-03-06 game 2": [2026 Maroon Script, 2025 Maroon]  # South Alabama
+      "2026-03-07 game 1": [2024 White STATE, 2024 White]  # New Mexico
+      "2026-03-07 game 2": [2024 White STATE, 2024 White]  # Samford
+      2026-03-08: [2025 White Pinstripes, 2025 White Pinstripes]  # South Alabama
+      "2026-03-10 game 1": [2026 Gray, 2026 Gray]  # SEMO
+      "2026-03-10 game 2": [2026 Gray, 2026 Gray]  # SEMO
+      2026-03-13: [2026 Maroon Script, 2025 Maroon]  # Tennessee
+      2026-03-14: [2025 White Pinstripes, 2025 White Pinstripes]  # Tennessee
+      2026-03-15: [2024 White STATE, 2024 White]  # Tennessee
+      2026-03-18: [2024 White Script, 2025 Maroon]  # UAB
+      2026-03-20: [2024 White STATE, 2024 White]  # Georgia
+      2026-03-21: [2025 White Pinstripes, 2025 White Pinstripes]  # Georgia
+      2026-03-22: [2026 Maroon Script, 2025 Maroon]  # Georgia
+      2026-03-25: [2024 Black, 2026 Black]  # UT Martin
+      2026-03-28: [2026 Maroon Script, 2025 Maroon]  # South Carolina
+      2026-03-29: [2025 White Pinstripes, 2025 White Pinstripes]  # South Carolina
+      2026-03-30: [2026 Gray, 2026 Gray]  # South Carolina
+      2026-04-03: [2026 Maroon Script, 2025 Maroon]  # Florida
+      2026-04-04: [2025 White Pinstripes, 2025 White Pinstripes]  # Florida
+      2026-04-05: [2026 Gray, 2026 Gray]  # Florida
+      2026-04-10: [2026 Maroon Script, 2025 Maroon]  # Arkansas
+      2026-04-11: [2023 White Teal Trim, 2024 White]  # Arkansas
+      2026-04-12: [2024 White Script, 2025 Maroon]  # Arkansas
+      2026-04-17: [2026 Maroon Script, 2025 Maroon]  # Texas A&M
+      2026-04-18: [2025 White Pinstripes, 2025 White Pinstripes]  # Texas A&M
+      2026-04-19: [2026 Gray, 2026 Gray]  # Texas A&M
+      2026-04-24: [2026 Maroon Script, 2025 Maroon]  # LSU
+      2026-04-25: [2025 White Pinstripes, 2025 White Pinstripes]  # LSU
+      2026-04-26: [2024 White STATE, 2024 White]  # LSU
+      2026-04-30: [2026 Maroon Script, 2025 Maroon]  # Ole Miss
+      2026-05-01: [2025 White Pinstripes, 2025 White Pinstripes]  # Ole Miss
+      2026-05-02: [2024 Black, 2026 Black]  # Ole Miss
       2026-05-05: [2025 White Pinstripes, 2025 White Pinstripes]  # Kentucky
       2026-05-06: [2026 Gray, 2026 Gray]  # Arkansas
       2026-05-15: [2025 White Pinstripes, 2025 White Pinstripes]  # St. Mary's
