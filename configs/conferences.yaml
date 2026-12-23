@@ -34,13 +34,16 @@
 # CollegeBasketballData's, which leaves out leagues that no longer exist and
 # calls their members independent: those years are from Wikipedia's page on
 # each league.
+# Women's basketball is ESPN's schedules (SportsDataverse), baseball baseballr's
+# team list and Wikipedia's season pages, softball softballR-data, volleyball
+# ncaavolleyballr, and this year's softball, baseball, volleyball and soccer
+# Wikipedia's lists of programs.
 #
-# SO FAR: football and men's basketball, from 1936, for every school that has
-# played either in Division I, and the earlier schools of its conferences;
-# Mississippi State and Southern Miss in the other sports named here. Still to
-# come: the other schools' other sports, women's basketball and soccer, and
-# Southern Miss's volleyball. Left out until they are settled: independents in
-# men's basketball before 1976, and a season the two sources disagree on.
+# SO FAR: every Division I school's football and men's basketball, from 1936,
+# with the earlier schools of their conferences; women's basketball from 2001,
+# softball from 2001, baseball from 2003, volleyball from 2020, and soccer from
+# 2026. Left out until they are settled: independents in men's basketball
+# before 1976, and any year the sources disagree on or don't give.
 
 conferences:
   America East Conference:
@@ -127,6 +130,7 @@ conferences:
       - { name: Pacific-8 Conference, short: Pac-8, last: 1977 }
       - { name: Pacific-10 Conference, short: Pac-10, last: 2010 }
   Pacific Coast Conference: { short: PCC }
+  Pacific Coast Softball Conference: { short: PCSC }
   Patriot League: { short: Patriot, former_names: [{ name: Colonial League, last: 1989 }] }
   Pioneer Football League: { short: PFL }
   Rocky Mountain Athletic Conference:
@@ -172,6 +176,11 @@ schools:
     sports:
       football: [{ first: 1964, last: 1972 }, { first: 2013 }]
       mens_basketball: [{ first: 1963, last: 1972 }, { first: 2013 }]
+      womens_basketball: 2013
+      baseball: 2013
+      softball: 2013
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2013, last: 2013 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
@@ -184,6 +193,10 @@ schools:
     sports:
       football: 1957
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1980 }]
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1957, last: 1975 }
       - { conference: Independent, first: 1979, last: 1979 }
@@ -202,6 +215,11 @@ schools:
     sports:
       football: 1980
       mens_basketball: [{ first: 1976, last: 1976 }, { first: 1979 }]
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2015 }, { first: 2018 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1990, last: 1991 }
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
@@ -212,6 +230,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
 
@@ -221,6 +244,11 @@ schools:
     sports:
       football: 1998
       mens_basketball: 1999
+      womens_basketball: 2001
+      baseball: 2003
+      softball: [{ first: 2001, last: 2012 }, { first: 2014 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, first: 1998, last: 1998 }
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
@@ -231,6 +259,11 @@ schools:
     sports:
       football: 1982
       mens_basketball: 1982
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
 
@@ -241,6 +274,11 @@ schools:
     sports:
       football: 1999
       mens_basketball: 1999
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: NEC, first: 1999, last: 2012 }
       - { conference: Coastal Athletic Association, first: 2013, last: 2019 }
@@ -253,6 +291,11 @@ schools:
     sports:
       football: [{ first: 1961, last: 1963 }, { first: 1965, last: 2019 }, { first: 2021 }]
       mens_basketball: 1962
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, first: 1961, last: 1961 }
       - { conference: Southwestern Athletic Conference, division: East, first: 1999, last: 2019 }
@@ -266,6 +309,9 @@ schools:
       - { conference: Patriot League, first: 2001 }
     sports:
       mens_basketball: 1965
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Appalachian State:
     all:
@@ -274,6 +320,11 @@ schools:
     sports:
       football: 1972
       mens_basketball: 1971
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Sun Belt Conference, division: East, first: 2018 }
 
@@ -286,6 +337,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1961, last: 1961 }
       - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
@@ -299,6 +355,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
 
@@ -309,6 +370,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwest Conference, first: 1991, last: 1991 }
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
@@ -321,6 +387,10 @@ schools:
     sports:
       football: 1964
       mens_basketball: 1963
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1987, last: 1992 }
       - { conference: Big West Conference, first: 1993, last: 1995 }
@@ -342,6 +412,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1979, last: 1997 }
@@ -355,6 +430,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
 
@@ -373,6 +453,11 @@ schools:
     sports:
       football: 1963
       mens_basketball: 1962
+      womens_basketball: 2012
+      baseball: [{ first: 2003, last: 2007 }, { first: 2009 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1997, last: 2000 }
       - { conference: Pioneer Football League, first: 2001, last: 2005 }
@@ -385,6 +470,11 @@ schools:
     sports:
       football: 1973
       mens_basketball: 1975
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-American Conference, first: 1973, last: 1974 }
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
@@ -404,6 +494,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
 
@@ -412,6 +507,11 @@ schools:
       - { conference: Atlantic Sun Conference, first: 2020 }
     sports:
       mens_basketball: 2020
+      womens_basketball: 2020
+      baseball: 2020
+      softball: 2020
+      volleyball: 2020
+      soccer: 2026
 
   Belmont Bruins:
     all:
@@ -421,6 +521,11 @@ schools:
       - { conference: Missouri Valley Conference, first: 2022 }
     sports:
       mens_basketball: 1999
+      womens_basketball: 2001
+      baseball: 2003
+      softball: [{ first: 2001, last: 2001 }, { first: 2003 }]
+      volleyball: 2020
+      soccer: 2026
 
   Bethune Cookman:
     all:
@@ -429,20 +534,40 @@ schools:
     sports:
       football: [{ first: 1980, last: 2019 }, { first: 2021 }]
       mens_basketball: [{ first: 1979, last: 2019 }, { first: 2021 }]
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Southwestern Athletic Conference, division: East, first: 2021 }
+    baseball:
+      - { conference: Mid-Eastern Athletic Conference, first: 2020, last: 2020 }
+    softball:
+      - { conference: Mid-Eastern Athletic Conference, first: 2020, last: 2020 }
+    volleyball:
+      - { conference: Mid-Eastern Athletic Conference, first: 2020, last: 2020 }
 
   Binghamton:
     all:
       - { conference: America East Conference, first: 2001 }
     sports:
       mens_basketball: 2001
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Birmingham Southern:
     all:
       - { conference: Big South Conference, first: 2001, last: 2005 }
     sports:
       mens_basketball: [{ first: 2001, last: 2005 }]
+      womens_basketball: [{ first: 2003, last: 2005 }]
+      baseball: [{ first: 2003, last: 2005 }]
+      softball: [{ first: 2001, last: 2001 }, { first: 2003, last: 2006 }]
+    softball:
+      - { conference: Big South Conference, first: 2006, last: 2006 }
 
   Boise State:
     all:
@@ -454,6 +579,11 @@ schools:
     sports:
       football: 1970
       mens_basketball: 1970
+      womens_basketball: 2001
+      baseball: [{ first: 2018, last: 2019 }]
+      softball: 2008
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
       - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
@@ -466,6 +596,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1979, last: 1990 }
@@ -481,6 +616,9 @@ schools:
     sports:
       football: [{ first: 1947, last: 1964 }]
       mens_basketball: 1971
+      womens_basketball: 2001
+      softball: 2001
+      soccer: 2026
     football:
       - { conference: Independent, first: 1947, last: 1964 }
 
@@ -490,6 +628,11 @@ schools:
     sports:
       football: 1952
       mens_basketball: 1953
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-American Conference, first: 1952, last: 1952 }
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2001 }
@@ -503,6 +646,10 @@ schools:
     sports:
       football: [{ first: 1949, last: 1951 }]
       mens_basketball: [{ first: 1948, last: 1950 }, { first: 1956 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Missouri Valley Conference, first: 1951, last: 1951 }
 
@@ -520,6 +667,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 2019 }, { first: 2021 }]
       mens_basketball: 1953
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1955 }
 
@@ -530,10 +682,17 @@ schools:
     sports:
       football: 2008
       mens_basketball: 2008
+      womens_basketball: 2009
+      baseball: 2008
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big South Conference, first: 2022, last: 2022 }
       - { conference: OVC-Big South Football Association, first: 2023, last: 2023 }
       - { conference: Coastal Athletic Association, first: 2024 }
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
 
   Bucknell:
     all:
@@ -543,6 +702,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1936 }, { first: 1938, last: 1947 }, { first: 1958, last: 1969 }, { first: 1978 }]
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1936 }
       - { conference: Independent, first: 1938, last: 1947 }
@@ -561,6 +725,11 @@ schools:
     sports:
       football: [{ first: 1957, last: 1970 }, { first: 1991 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2016 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1957, last: 1970 }
       - { conference: Independent, first: 1991, last: 1991 }
@@ -576,6 +745,11 @@ schools:
     sports:
       football: [{ first: 1948, last: 1949 }, { first: 1993 }]
       mens_basketball: [{ first: 1946, last: 1949 }, { first: 1979 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 1993 }
 
@@ -589,11 +763,19 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1938
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2005 }, { first: 2009 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
       - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1997 }
       - { conference: United Athletic Conference, division: Pacific, first: 1998, last: 1998 }
       - { conference: Independent, first: 2011, last: 2022 }
+    softball:
+      - { conference: United Athletic Conference, first: 2011, last: 2011 }
+      - { conference: Pacific Coast Softball Conference, first: 2012, last: 2012 }
 
   Cal Poly:
     all:
@@ -601,6 +783,11 @@ schools:
     sports:
       football: 1994
       mens_basketball: 1996
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: American West Conference, first: 1994, last: 1995 }
       - { conference: Independent, first: 1996, last: 2003 }
@@ -614,6 +801,16 @@ schools:
       - { conference: Big West Conference, first: 2020 }
     sports:
       mens_basketball: 2010
+      womens_basketball: 2013
+      baseball: [{ first: 2008, last: 2008 }, { first: 2012 }]
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
+      - { conference: United Athletic Conference, first: 2012, last: 2012 }
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2009, last: 2012 }
 
   Cal State Fullerton:
     all:
@@ -621,6 +818,11 @@ schools:
     sports:
       football: [{ first: 1975, last: 1992 }]
       mens_basketball: 1974
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Cal State Los Angeles:
     all:
@@ -636,6 +838,11 @@ schools:
       - { conference: Big West Conference, first: 2001 }
     sports:
       mens_basketball: [{ first: 1990, last: 1993 }, { first: 1996 }]
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   California:
     all:
@@ -645,6 +852,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
 
@@ -654,6 +866,11 @@ schools:
       - { conference: Big West Conference, first: 2026 }
     sports:
       mens_basketball: 2018
+      womens_basketball: 2018
+      baseball: 2018
+      softball: 2018
+      volleyball: 2020
+      soccer: 2026
 
   Campbell:
     all:
@@ -665,6 +882,11 @@ schools:
     sports:
       football: 2008
       mens_basketball: 1977
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 2008, last: 2017 }
 
@@ -675,6 +897,11 @@ schools:
       - { conference: Metro Conference, first: 1989 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Case Western Reserve:
     all:
@@ -698,6 +925,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1941 }]
       mens_basketball: [{ first: 1976, last: 2010 }]
+      womens_basketball: [{ first: 2007, last: 2010 }]
+      baseball: [{ first: 2003, last: 2010 }]
+      softball: [{ first: 2003, last: 2010 }]
     football:
       - { conference: Independent, first: 1936, last: 1941 }
 
@@ -709,6 +939,11 @@ schools:
     sports:
       football: 2006
       mens_basketball: 2006
+      womens_basketball: 2013
+      baseball: 2006
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2006, last: 2006 }
       - { conference: ASUN-WAC Challenge, first: 2021, last: 2021 }
@@ -725,6 +960,11 @@ schools:
     sports:
       football: [{ first: 1993, last: 2019 }, { first: 2021 }]
       mens_basketball: 1986
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1993, last: 1995 }
       - { conference: NEC, first: 1996, last: 1996 }
@@ -735,6 +975,11 @@ schools:
     sports:
       football: 1975
       mens_basketball: 1971
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
 
@@ -746,6 +991,11 @@ schools:
       - { conference: Coastal Athletic Association, first: 2013 }
     sports:
       mens_basketball: 1991
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Charleston Southern:
     all:
@@ -754,6 +1004,11 @@ schools:
     sports:
       football: 1993
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1993, last: 2001 }
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
@@ -770,6 +1025,11 @@ schools:
     sports:
       football: 2013
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2013, last: 2014 }
       - { conference: Conference USA, division: East, first: 2015, last: 2021 }
@@ -794,6 +1054,10 @@ schools:
     sports:
       football: 2026
       mens_basketball: 1984
+      womens_basketball: [{ first: 2013, last: 2021 }, { first: 2024 }]
+      baseball: [{ first: 2003, last: 2005 }, { first: 2008, last: 2019 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2026 }
 
@@ -810,6 +1074,10 @@ schools:
     sports:
       football: [{ first: 1941, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1946, last: 1952 }, { first: 1957, last: 1969 }, { first: 1975 }]
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1941, last: 1942 }
       - { conference: Independent, first: 1945, last: 1946 }
@@ -824,6 +1092,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2019
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
@@ -835,6 +1108,11 @@ schools:
       - { conference: Horizon League, first: 1994 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2010 }]
+      softball: [{ first: 2001, last: 2024 }]
+      volleyball: 2020
+      soccer: 2026
 
   Coastal Carolina:
     all:
@@ -843,6 +1121,11 @@ schools:
     sports:
       football: 2003
       mens_basketball: 1985
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2016, last: 2016 }
       - { conference: Sun Belt Conference, division: East, first: 2018 }
@@ -855,6 +1138,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1976
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1979, last: 1985 }
@@ -871,6 +1158,9 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1938
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
       - { conference: Skyline Conference (1938-1962), first: 1947, last: 1947 }
@@ -883,6 +1173,9 @@ schools:
       - { conference: Independent, first: 1943, last: 1945 }
     sports:
       football: [{ first: 1936, last: 1937 }, { first: 1943, last: 1945 }]
+      soccer: 2026
+    soccer:
+      - { conference: Mountain West Conference, first: 2026 }
 
   Colorado School of Mines:
     all:
@@ -899,6 +1192,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1938, last: 1961 }, { first: 1969 }]
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
       - { conference: Independent, first: 1962, last: 1967 }
@@ -915,6 +1212,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 2019 }, { first: 2021 }]
       mens_basketball: 1936
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1955 }
 
@@ -923,6 +1225,12 @@ schools:
       - { conference: Mid-Eastern Athletic Conference, first: 1985 }
     sports:
       mens_basketball: 1985
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+    baseball:
+      - { conference: NEC, first: 2022 }
 
   Cornell:
     all:
@@ -931,6 +1239,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1940 }, { first: 1946, last: 2019 }, { first: 2021 }]
       mens_basketball: 1936
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1940 }
       - { conference: Independent, first: 1946, last: 1955 }
@@ -941,6 +1254,11 @@ schools:
       - { conference: Southland Conference, first: 2006 }
     sports:
       mens_basketball: 2002
+      womens_basketball: [{ first: 2013, last: 2021 }, { first: 2023 }]
+      baseball: 2006
+      softball: 2006
+      volleyball: 2020
+      soccer: 2026
 
   Creighton:
     all:
@@ -951,6 +1269,21 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }]
       mens_basketball: [{ first: 1936, last: 1947 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
+
+  Dallas Baptist:
+    sports:
+      baseball: [{ first: 2008, last: 2008 }, { first: 2012 }]
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
+      - { conference: United Athletic Conference, first: 2012, last: 2012 }
+      - { conference: Missouri Valley Conference, first: 2013, last: 2021 }
+      - { conference: Conference USA, first: 2022, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
 
   Dartmouth:
     all:
@@ -959,6 +1292,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 2019 }, { first: 2021 }]
       mens_basketball: 1936
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1955 }
 
@@ -972,6 +1310,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1943 }, { first: 1946, last: 1989 }, { first: 1993 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Patriot League, first: 1987, last: 1988 }
       - { conference: Independent, first: 1993, last: 2000 }
@@ -986,6 +1328,11 @@ schools:
     sports:
       football: [{ first: 1956, last: 1976 }, { first: 1993, last: 2019 }, { first: 2021 }]
       mens_basketball: 1976
+      womens_basketball: [{ first: 2001, last: 2022 }, { first: 2024 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1956, last: 1975 }
       - { conference: Pioneer Football League, first: 1993, last: 2019 }
@@ -1001,6 +1348,11 @@ schools:
     sports:
       football: 1980
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1980, last: 1985 }
       - { conference: Yankee Conference, first: 1986, last: 1996 }
@@ -1015,8 +1367,17 @@ schools:
     sports:
       football: 1971
       mens_basketball: 1971
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-Eastern Athletic Conference, division: North, first: 2020, last: 2020 }
+    baseball:
+      - { conference: NEC, first: 2022 }
+    soccer:
+      - { conference: NEC, first: 2026 }
 
   Denver:
     all:
@@ -1029,6 +1390,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1960 }]
       mens_basketball: [{ first: 1938, last: 1961 }, { first: 1976 }]
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
 
@@ -1040,6 +1404,10 @@ schools:
       - { conference: Big East Conference, first: 2005 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Detroit Mercy:
     all:
@@ -1049,6 +1417,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945, last: 1964 }]
       mens_basketball: [{ first: 1949, last: 1956 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2003 }]
+      softball: 2001
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1942 }
       - { conference: Independent, first: 1945, last: 1948 }
@@ -1061,6 +1433,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1985 }, { first: 1993 }]
       mens_basketball: [{ first: 1936, last: 1950 }, { first: 1957 }]
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Missouri Valley Conference, first: 1951, last: 1951 }
       - { conference: Independent, first: 1952, last: 1970 }
@@ -1074,6 +1450,9 @@ schools:
       - { conference: Coastal Athletic Association, first: 2001 }
     sports:
       mens_basketball: 1958
+      womens_basketball: 2001
+      softball: 2001
+      soccer: 2026
 
   Duke:
     all:
@@ -1082,6 +1461,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2017
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
       - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
@@ -1094,6 +1478,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1947, last: 1950 }, { first: 1993 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2009 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1942 }
       - { conference: Independent, first: 1947, last: 1950 }
@@ -1111,6 +1499,11 @@ schools:
     sports:
       football: 1962
       mens_basketball: 1964
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1962, last: 1964 }
       - { conference: Independent, first: 1981, last: 1996 }
@@ -1124,6 +1517,10 @@ schools:
     sports:
       football: 2022
       mens_basketball: 2022
+      womens_basketball: 2022
+      softball: 2022
+      volleyball: 2022
+      soccer: 2026
 
   Eastern Illinois:
     all:
@@ -1133,6 +1530,11 @@ schools:
     sports:
       football: 1981
       mens_basketball: 1981
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Summit League, first: 1981, last: 1981 }
       - { conference: Missouri Valley Football Conference, first: 1985, last: 1995 }
@@ -1146,6 +1548,11 @@ schools:
     sports:
       football: 1948
       mens_basketball: 1948
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: ASUN-WAC Challenge, first: 2021, last: 2021 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
@@ -1156,6 +1563,11 @@ schools:
     sports:
       football: 1976
       mens_basketball: 1974
+      womens_basketball: 2001
+      baseball: 2003
+      softball: [{ first: 2001, last: 2018 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
 
@@ -1166,6 +1578,9 @@ schools:
     sports:
       football: 1984
       mens_basketball: 1983
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Elon:
     all:
@@ -1175,6 +1590,11 @@ schools:
     sports:
       football: 1999
       mens_basketball: 1999
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1999, last: 2001 }
       - { conference: Coastal Athletic Association, division: South, first: 2020, last: 2020 }
@@ -1188,6 +1608,11 @@ schools:
     sports:
       football: [{ first: 1957, last: 2003 }, { first: 2015 }]
       mens_basketball: 1957
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Ohio Valley Conference, first: 1978, last: 1978 }
       - { conference: Independent, first: 2015, last: 2015 }
@@ -1199,6 +1624,11 @@ schools:
       - { conference: Missouri Valley Conference, first: 1994 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Fairfield:
     all:
@@ -1206,6 +1636,11 @@ schools:
       - { conference: Metro Conference, first: 1981 }
     sports:
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Fairleigh Dickinson:
     all:
@@ -1213,6 +1648,11 @@ schools:
       - { conference: NEC, first: 1981 }
     sports:
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   FAU:
     all:
@@ -1223,6 +1663,11 @@ schools:
     sports:
       football: 2001
       mens_basketball: 1993
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2001, last: 2004 }
       - { conference: Sun Belt Conference, first: 2005, last: 2005 }
@@ -1237,6 +1682,11 @@ schools:
     sports:
       football: 2002
       mens_basketball: 1987
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2002, last: 2004 }
       - { conference: Conference USA, division: East, first: 2013, last: 2021 }
@@ -1247,6 +1697,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
 
@@ -1259,6 +1714,10 @@ schools:
     sports:
       football: [{ first: 1978, last: 2019 }, { first: 2021 }]
       mens_basketball: 1979
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Southern Intercollegiate Athletic Conference, first: 1978, last: 1978 }
       - { conference: Independent, first: 2004, last: 2004 }
@@ -1269,6 +1728,11 @@ schools:
       - { conference: Atlantic Sun Conference, first: 2007 }
     sports:
       mens_basketball: 2007
+      womens_basketball: 2007
+      baseball: 2007
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
 
   Florida State:
     all:
@@ -1277,6 +1741,11 @@ schools:
     sports:
       football: 1951
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1951, last: 1991 }
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
@@ -1290,6 +1759,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1940 }, { first: 1946, last: 1954 }, { first: 1989 }]
       mens_basketball: 1981
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1940 }
       - { conference: Independent, first: 1946, last: 1954 }
@@ -1308,6 +1782,11 @@ schools:
     sports:
       football: 1969
       mens_basketball: [{ first: 1955, last: 1956 }, { first: 1969 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1998 }
       - { conference: Mountain West Conference, division: West, first: 2013, last: 2019 }
@@ -1319,6 +1798,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2019 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Gardner Webb:
     all:
@@ -1327,6 +1811,11 @@ schools:
     sports:
       football: 2000
       mens_basketball: 2002
+      womens_basketball: 2002
+      baseball: 2003
+      softball: 2002
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2000, last: 2001 }
       - { conference: Big South Conference, first: 2002, last: 2007 }
@@ -1340,6 +1829,11 @@ schools:
       - { conference: Atlantic 10 Conference, first: 2013 }
     sports:
       mens_basketball: 1978
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   George Washington:
     all:
@@ -1348,6 +1842,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946, last: 1966 }]
       mens_basketball: [{ first: 1941, last: 1969 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2002
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1940 }
 
@@ -1358,6 +1857,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1940 }, { first: 1946, last: 1950 }, { first: 1993, last: 2019 }, { first: 2021 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2008
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1940 }
       - { conference: Independent, first: 1946, last: 1950 }
@@ -1371,6 +1875,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
 
@@ -1383,6 +1892,11 @@ schools:
     sports:
       football: 1982
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1980 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1982, last: 1991 }
       - { conference: Sun Belt Conference, division: East, first: 2018 }
@@ -1397,6 +1911,11 @@ schools:
     sports:
       football: 2010
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2010, last: 2011 }
       - { conference: Sun Belt Conference, division: East, first: 2018 }
@@ -1410,6 +1929,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1936, last: 1963 }, { first: 1975 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Independent, first: 1964, last: 1977 }
       - { conference: Independent, first: 1979, last: 1982 }
@@ -1430,6 +1953,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1941 }]
       mens_basketball: 1963
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1941 }
 
@@ -1439,6 +1966,11 @@ schools:
     sports:
       football: 1958
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
 
@@ -1448,6 +1980,11 @@ schools:
       - { conference: Mountain West Conference, first: 2025 }
     sports:
       mens_basketball: 2013
+      womens_basketball: 2013
+      baseball: 2013
+      softball: 2013
+      volleyball: 2020
+      soccer: 2026
 
   Green Bay:
     all:
@@ -1456,6 +1993,10 @@ schools:
       - { conference: Horizon League, first: 1994 }
     sports:
       mens_basketball: 1981
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Grinnell:
     all:
@@ -1472,6 +2013,10 @@ schools:
     sports:
       football: [{ first: 1995, last: 2019 }, { first: 2021 }]
       mens_basketball: 1995
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2018, last: 2018 }
 
@@ -1493,6 +2038,10 @@ schools:
       - { conference: Independent, first: 2022, last: 2022 }
     sports:
       mens_basketball: [{ first: 1984, last: 2022 }]
+      womens_basketball: [{ first: 2001, last: 2021 }]
+      baseball: [{ first: 2003, last: 2022 }]
+      softball: [{ first: 2001, last: 2022 }]
+      volleyball: [{ first: 2020, last: 2021 }]
 
   Harvard:
     all:
@@ -1501,6 +2050,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 2019 }, { first: 2021 }]
       mens_basketball: 1936
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1955 }
 
@@ -1513,6 +2067,11 @@ schools:
     sports:
       football: [{ first: 1971, last: 1971 }, { first: 1974 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1971, last: 1971 }
       - { conference: Independent, first: 1974, last: 1975 }
@@ -1528,6 +2087,10 @@ schools:
       - { conference: Big South Conference, first: 1999 }
     sports:
       mens_basketball: 1999
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   Hofstra:
     all:
@@ -1540,6 +2103,11 @@ schools:
     sports:
       football: [{ first: 2003, last: 2009 }]
       mens_basketball: 1965
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Atlantic 10 Conference, first: 2003, last: 2004 }
       - { conference: Atlantic 10 Conference, division: North, first: 2005, last: 2006 }
@@ -1555,6 +2123,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1971, last: 1971 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1979, last: 1985 }
@@ -1570,8 +2143,15 @@ schools:
     sports:
       football: 2013
       mens_basketball: [{ first: 1976, last: 1988 }, { first: 2009 }]
+      womens_basketball: 2013
+      baseball: [{ first: 2008, last: 2008 }, { first: 2010 }]
+      softball: [{ first: 2009, last: 2011 }, { first: 2013 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2013, last: 2013 }
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
 
   Houston Cougars:
     all:
@@ -1583,6 +2163,11 @@ schools:
     sports:
       football: 1950
       mens_basketball: [{ first: 1950, last: 1959 }, { first: 1975 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1950, last: 1950 }
       - { conference: Independent, first: 1960, last: 1975 }
@@ -1595,8 +2180,14 @@ schools:
     sports:
       football: 1971
       mens_basketball: 1971
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-Eastern Athletic Conference, division: North, first: 2020, last: 2020 }
+    soccer:
+      - { conference: NEC, first: 2026 }
 
   Idaho:
     all:
@@ -1608,6 +2199,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1936, last: 1958 }, { first: 1963 }]
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1959, last: 1964 }
       - { conference: Sun Belt Conference, first: 2001, last: 2004 }
@@ -1620,6 +2214,12 @@ schools:
     sports:
       football: 1963
       mens_basketball: 1963
+      womens_basketball: 2001
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2009, last: 2011 }
 
   Illinois:
     all:
@@ -1627,6 +2227,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
@@ -1638,6 +2243,11 @@ schools:
     sports:
       football: 1976
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Missouri Valley Football Conference, first: 1986 }
 
@@ -1647,6 +2257,11 @@ schools:
     sports:
       football: 2013
       mens_basketball: 2013
+      womens_basketball: 2013
+      baseball: 2013
+      softball: 2013
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2013, last: 2013 }
 
@@ -1656,6 +2271,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
@@ -1666,6 +2286,11 @@ schools:
     sports:
       football: [{ first: 1976, last: 2019 }, { first: 2021 }]
       mens_basketball: 1977
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Missouri Valley Conference, first: 1976, last: 1976 }
       - { conference: Missouri Valley Football Conference, first: 1986, last: 2019 }
@@ -1678,6 +2303,11 @@ schools:
     sports:
       football: [{ first: 2003, last: 2008 }]
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2008, last: 2008 }
 
@@ -1687,6 +2317,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
@@ -1698,6 +2333,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
 
@@ -1707,6 +2346,10 @@ schools:
       - { conference: Horizon League, first: 2017 }
     sports:
       mens_basketball: 1998
+      womens_basketball: 2007
+      softball: [{ first: 2001, last: 2001 }, { first: 2003 }]
+      volleyball: 2020
+      soccer: 2026
 
   Jackson State:
     all:
@@ -1714,6 +2357,11 @@ schools:
     sports:
       football: 1958
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
 
@@ -1724,6 +2372,11 @@ schools:
     sports:
       football: [{ first: 2003, last: 2019 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2002
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 2003, last: 2019 }
 
@@ -1736,6 +2389,11 @@ schools:
     sports:
       football: 1996
       mens_basketball: 1995
+      womens_basketball: [{ first: 2001, last: 2002 }, { first: 2012 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southland Conference, first: 1996, last: 2002 }
       - { conference: ASUN-WAC Challenge, first: 2021, last: 2021 }
@@ -1748,6 +2406,11 @@ schools:
     sports:
       football: 1980
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1980, last: 1992 }
       - { conference: Yankee Conference, first: 1993, last: 1996 }
@@ -1764,6 +2427,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
 
@@ -1775,6 +2443,10 @@ schools:
       - { conference: Summit League, first: 2020 }
     sports:
       mens_basketball: 1989
+      womens_basketball: 2007
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Kansas State:
     all:
@@ -1783,6 +2455,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
 
@@ -1793,6 +2469,11 @@ schools:
     sports:
       football: 2015
       mens_basketball: 2005
+      womens_basketball: 2005
+      baseball: 2005
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big South Conference, first: 2015, last: 2021 }
       - { conference: Independent, first: 2023, last: 2023 }
@@ -1803,6 +2484,11 @@ schools:
     sports:
       football: 1951
       mens_basketball: 1951
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
 
@@ -1812,6 +2498,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
 
@@ -1825,6 +2516,11 @@ schools:
     sports:
       football: [{ first: 2003, last: 2007 }]
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2020 }, { first: 2025 }]
+      softball: [{ first: 2001, last: 2020 }]
+      volleyball: [{ first: 2020, last: 2020 }]
+      soccer: 2026
     football:
       - { conference: Metro Conference, first: 2003, last: 2007 }
 
@@ -1836,6 +2532,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1936 }, { first: 1938, last: 1940 }, { first: 1946, last: 1950 }, { first: 1978 }]
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1936 }
       - { conference: Independent, first: 1938, last: 1940 }
@@ -1855,6 +2556,11 @@ schools:
     sports:
       football: [{ first: 1963, last: 1989 }, { first: 2010 }]
       mens_basketball: 1963
+      womens_basketball: 2013
+      baseball: 2003
+      softball: 2012
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1987, last: 1989 }
       - { conference: Independent, first: 2010, last: 2010 }
@@ -1864,6 +2570,14 @@ schools:
       - { conference: NEC, first: 2023 }
     sports:
       mens_basketball: 2023
+      womens_basketball: 2023
+      baseball: [{ first: 2003, last: 2006 }, { first: 2008, last: 2008 }, { first: 2023 }]
+      softball: 2023
+      volleyball: 2023
+      soccer: 2026
+    baseball:
+      - { conference: Metro Conference, first: 2003, last: 2006 }
+      - { conference: Independent, first: 2008, last: 2008 }
 
   Lehigh:
     all:
@@ -1873,6 +2587,11 @@ schools:
     sports:
       football: [{ first: 1958, last: 1962 }, { first: 1978 }]
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1978, last: 1985 }
       - { conference: Patriot League, first: 1986, last: 1989 }
@@ -1887,6 +2606,11 @@ schools:
     sports:
       football: 1988
       mens_basketball: 1988
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1991, last: 2001 }
       - { conference: Independent, first: 2018, last: 2022 }
@@ -1897,6 +2621,11 @@ schools:
     sports:
       football: 2022
       mens_basketball: 2022
+      womens_basketball: 2022
+      baseball: 2022
+      softball: 2022
+      volleyball: 2022
+      soccer: 2026
     football:
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
 
@@ -1905,6 +2634,11 @@ schools:
       - { conference: Atlantic Sun Conference, first: 2003 }
     sports:
       mens_basketball: 2003
+      womens_basketball: 2003
+      baseball: 2003
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   Little Rock:
     all:
@@ -1915,6 +2649,10 @@ schools:
       - { conference: United Athletic Conference, first: 2026 }
     sports:
       mens_basketball: 1978
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   Long Beach State:
     all:
@@ -1922,6 +2660,11 @@ schools:
     sports:
       football: [{ first: 1969, last: 1991 }]
       mens_basketball: 1969
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Long Island:
     all:
@@ -1930,6 +2673,11 @@ schools:
     sports:
       football: 2019
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: [{ first: 2001, last: 2010 }, { first: 2012 }]
+      volleyball: 2020
+      soccer: 2026
 
   Longwood:
     all:
@@ -1937,6 +2685,10 @@ schools:
       - { conference: Big South Conference, first: 2012 }
     sports:
       mens_basketball: 2007
+      womens_basketball: 2012
+      baseball: [{ first: 2008, last: 2008 }, { first: 2012 }]
+      softball: 2012
+      soccer: 2026
 
   Louisiana:
     all:
@@ -1947,6 +2699,11 @@ schools:
     sports:
       football: 1971
       mens_basketball: 1971
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1987, last: 1992 }
       - { conference: Big West Conference, first: 1993, last: 1995 }
@@ -1964,6 +2721,11 @@ schools:
     sports:
       football: 1971
       mens_basketball: 1971
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1987, last: 1992 }
       - { conference: Big West Conference, first: 1993, last: 1995 }
@@ -1983,6 +2745,11 @@ schools:
     sports:
       football: 1946
       mens_basketball: [{ first: 1948, last: 1948 }, { first: 1964 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1946, last: 1947 }
       - { conference: Independent, first: 1949, last: 1962 }
@@ -1999,6 +2766,10 @@ schools:
       - { conference: Atlantic 10 Conference, first: 2022 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Loyola Maryland:
     all:
@@ -2007,6 +2778,9 @@ schools:
       - { conference: Patriot League, first: 2013 }
     sports:
       mens_basketball: 1981
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Loyola Marymount:
     all:
@@ -2014,9 +2788,17 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1949, last: 1951 }]
       mens_basketball: 1955
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1942 }
       - { conference: Independent, first: 1949, last: 1951 }
+    softball:
+      - { conference: United Athletic Conference, first: 2001, last: 2002 }
+      - { conference: Pacific Coast Softball Conference, first: 2003, last: 2012 }
 
   LSU:
     all:
@@ -2024,6 +2806,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
 
@@ -2035,6 +2822,10 @@ schools:
     sports:
       football: 1947
       mens_basketball: 1947
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
     football:
       - { conference: Yankee Conference, first: 1976, last: 1992 }
       - { conference: Yankee Conference, division: New England, first: 1993, last: 1996 }
@@ -2052,6 +2843,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }]
       mens_basketball: 1981
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1942 }
 
@@ -2062,6 +2858,11 @@ schools:
     sports:
       football: [{ first: 1993, last: 2019 }, { first: 2021 }]
       mens_basketball: 1981
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1993, last: 1993 }
       - { conference: Metro Conference, first: 1994, last: 1996 }
@@ -2079,6 +2880,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1960 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1960 }
 
@@ -2094,6 +2898,11 @@ schools:
     sports:
       football: [{ first: 1948, last: 1951 }, { first: 1954 }]
       mens_basketball: [{ first: 1949, last: 1951 }, { first: 1954, last: 1968 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Ohio Valley Conference, first: 1948, last: 1948 }
       - { conference: Independent, first: 1969, last: 1975 }
@@ -2109,6 +2918,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1952, last: 1952 }
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2013 }
@@ -2119,6 +2933,12 @@ schools:
       - { conference: Mid-Eastern Athletic Conference, first: 1971 }
     sports:
       mens_basketball: [{ first: 1971, last: 1978 }, { first: 1981 }]
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+    baseball:
+      - { conference: NEC, first: 2022 }
 
   McNeese State:
     all:
@@ -2126,6 +2946,11 @@ schools:
     sports:
       football: 1972
       mens_basketball: 1972
+      womens_basketball: 2013
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Memphis:
     all:
@@ -2137,6 +2962,11 @@ schools:
     sports:
       football: 1955
       mens_basketball: [{ first: 1968, last: 1972 }, { first: 1975 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2005
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1955, last: 1967 }
       - { conference: Independent, first: 1973, last: 1995 }
@@ -2151,6 +2981,11 @@ schools:
     sports:
       football: 2013
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 2013, last: 2013 }
 
@@ -2160,6 +2995,11 @@ schools:
     sports:
       football: 2024
       mens_basketball: 2024
+      womens_basketball: 2024
+      baseball: [{ first: 2024, last: 2025 }]
+      softball: 2024
+      volleyball: 2024
+      soccer: 2026
 
   Merrimack:
     all:
@@ -2168,6 +3008,11 @@ schools:
     sports:
       football: [{ first: 1985, last: 1995 }, { first: 2019 }]
       mens_basketball: 2019
+      womens_basketball: 2019
+      baseball: 2019
+      softball: 2019
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1985, last: 1995 }
       - { conference: Independent, first: 2024 }
@@ -2180,6 +3025,10 @@ schools:
     sports:
       football: [{ first: 1942, last: 1942 }, { first: 1944 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2004
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1942, last: 1942 }
       - { conference: Independent, first: 1944, last: 1975 }
@@ -2192,6 +3041,11 @@ schools:
     sports:
       football: 1943
       mens_basketball: 1947
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1943, last: 1946 }
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
@@ -2202,6 +3056,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
@@ -2212,6 +3071,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1950
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1942 }
       - { conference: Independent, first: 1944, last: 1952 }
@@ -2226,6 +3090,11 @@ schools:
     sports:
       football: 1952
       mens_basketball: 1952
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1999, last: 2000 }
       - { conference: Conference USA, division: East, first: 2013, last: 2021 }
@@ -2237,6 +3106,10 @@ schools:
       - { conference: Horizon League, first: 1994 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2009
+      volleyball: 2020
+      soccer: 2026
 
   Minnesota:
     all:
@@ -2244,6 +3117,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
@@ -2258,6 +3136,8 @@ schools:
       baseball: 1932
       volleyball: 1981
       softball: 1996
+      womens_basketball: 2001
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
 
@@ -2269,6 +3149,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
       - { conference: Southeastern Conference, division: East, first: 2012, last: 2023 }
@@ -2281,6 +3166,11 @@ schools:
     sports:
       football: 1981
       mens_basketball: 1982
+      womens_basketball: 2001
+      baseball: [{ first: 2004, last: 2005 }, { first: 2007 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Summit League, first: 1981, last: 1981 }
       - { conference: Missouri Valley Football Conference, first: 1985, last: 2024 }
@@ -2294,6 +3184,10 @@ schools:
     sports:
       football: 1993
       mens_basketball: 1983
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
     football:
       - { conference: Independent, first: 1993, last: 1995 }
       - { conference: Independent, first: 2013, last: 2013 }
@@ -2307,6 +3201,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1936, last: 1949 }, { first: 1951, last: 1961 }, { first: 1963 }]
+      womens_basketball: 2001
+      softball: 2014
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1950, last: 1950 }
       - { conference: Independent, first: 1962, last: 1962 }
@@ -2317,6 +3215,8 @@ schools:
     sports:
       football: [{ first: 1936, last: 1936 }, { first: 1946, last: 1948 }, { first: 1963, last: 2019 }, { first: 2021 }]
       mens_basketball: 1963
+      womens_basketball: 2001
+      volleyball: 2020
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1936 }
       - { conference: Rocky Mountain Athletic Conference, first: 1946, last: 1948 }
@@ -2327,6 +3227,11 @@ schools:
     sports:
       football: 1948
       mens_basketball: 1948
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1996, last: 2000 }
       - { conference: Pioneer Football League, first: 2001 }
@@ -2338,6 +3243,9 @@ schools:
     sports:
       football: [{ first: 1971, last: 1977 }, { first: 1986, last: 2019 }, { first: 2021 }]
       mens_basketball: [{ first: 1971, last: 1978 }, { first: 1984 }]
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
 
   Morris Brown:
     all:
@@ -2352,6 +3260,10 @@ schools:
       - { conference: Metro Conference, first: 2022 }
     sports:
       mens_basketball: 1988
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
 
   MS Valley State:
     all:
@@ -2359,6 +3271,10 @@ schools:
     sports:
       football: [{ first: 1969, last: 1977 }, { first: 1979 }]
       mens_basketball: 1968
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
 
@@ -2375,6 +3291,11 @@ schools:
     sports:
       football: 1948
       mens_basketball: 1948
+      womens_basketball: 2012
+      baseball: [{ first: 2003, last: 2005 }, { first: 2007 }]
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Ohio Valley Conference, first: 2022, last: 2022 }
       - { conference: Missouri Valley Football Conference, first: 2023 }
@@ -2387,6 +3308,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1979, last: 2014 }
@@ -2400,6 +3325,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2009
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
@@ -2412,6 +3342,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
       - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
@@ -2427,6 +3362,11 @@ schools:
     sports:
       football: [{ first: 1941, last: 1953 }, { first: 1978 }]
       mens_basketball: 1969
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1941, last: 1953 }
       - { conference: Independent, first: 1978, last: 1978 }
@@ -2441,6 +3381,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1947
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: New England Conference, first: 1936, last: 1942 }
       - { conference: New England Conference, first: 1946, last: 1946 }
@@ -2460,6 +3403,11 @@ schools:
     sports:
       football: 2025
       mens_basketball: 2025
+      womens_basketball: 2025
+      baseball: [{ first: 2025, last: 2025 }]
+      softball: 2025
+      volleyball: 2025
+      soccer: 2026
 
   New Mexico:
     all:
@@ -2470,6 +3418,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1997 }
       - { conference: United Athletic Conference, division: Pacific, first: 1998, last: 1998 }
@@ -2487,6 +3440,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1943 }, { first: 1946 }]
       mens_basketball: [{ first: 1936, last: 1961 }, { first: 1972 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2002
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1962, last: 1970 }
       - { conference: Missouri Valley Conference, first: 1971, last: 1971 }
@@ -2506,6 +3464,9 @@ schools:
       - { conference: Southland Conference, first: 2013 }
     sports:
       mens_basketball: 1976
+      womens_basketball: [{ first: 2001, last: 2009 }, { first: 2013 }]
+      baseball: [{ first: 2003, last: 2009 }, { first: 2013 }]
+      volleyball: 2020
 
   Niagara:
     all:
@@ -2514,6 +3475,11 @@ schools:
       - { conference: Metro Conference, first: 1989 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Nicholls:
     all:
@@ -2524,6 +3490,11 @@ schools:
     sports:
       football: 1980
       mens_basketball: 1980
+      womens_basketball: 2013
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   NJIT:
     all:
@@ -2533,6 +3504,12 @@ schools:
       - { conference: America East Conference, first: 2020 }
     sports:
       mens_basketball: 2009
+      womens_basketball: 2015
+      baseball: [{ first: 2008, last: 2012 }, { first: 2014 }]
+      volleyball: 2020
+      soccer: 2026
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
 
   Norfolk State:
     all:
@@ -2540,8 +3517,14 @@ schools:
     sports:
       football: [{ first: 1997, last: 2019 }, { first: 2021 }]
       mens_basketball: 1997
+      womens_basketball: 2001
+      baseball: 2003
+      softball: [{ first: 2001, last: 2001 }, { first: 2003 }]
+      volleyball: 2020
     football:
       - { conference: Independent, first: 1997, last: 1998 }
+    baseball:
+      - { conference: NEC, first: 2022 }
 
   North Alabama:
     all:
@@ -2550,6 +3533,11 @@ schools:
     sports:
       football: 2018
       mens_basketball: 2018
+      womens_basketball: 2018
+      baseball: 2018
+      softball: 2018
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2018, last: 2018 }
       - { conference: Big South Conference, first: 2019, last: 2021 }
@@ -2563,6 +3551,10 @@ schools:
     sports:
       football: [{ first: 1971, last: 1978 }, { first: 1980, last: 2019 }, { first: 2021 }]
       mens_basketball: 1971
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Big South Conference, first: 2022, last: 2022 }
 
@@ -2574,9 +3566,15 @@ schools:
     sports:
       football: [{ first: 1971, last: 1977 }, { first: 2007, last: 2019 }, { first: 2021 }]
       mens_basketball: [{ first: 1971, last: 1978 }, { first: 2010 }]
+      womens_basketball: 2011
+      baseball: [{ first: 2008, last: 2008 }, { first: 2011, last: 2020 }]
+      softball: 2013
+      volleyball: 2020
     football:
       - { conference: Independent, first: 2007, last: 2009 }
       - { conference: Mid-Eastern Athletic Conference, first: 2010, last: 2010 }
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
 
   North Dakota:
     all:
@@ -2586,10 +3584,19 @@ schools:
     sports:
       football: 2008
       mens_basketball: 2009
+      womens_basketball: 2012
+      baseball: [{ first: 2008, last: 2015 }]
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Great West Conference, first: 2008, last: 2008 }
       - { conference: Independent, first: 2018, last: 2019 }
       - { conference: Missouri Valley Football Conference, first: 2020 }
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
+      - { conference: Great West Conference, first: 2012, last: 2012 }
+      - { conference: United Athletic Conference, first: 2013, last: 2015 }
 
   North Dakota State:
     all:
@@ -2597,6 +3604,11 @@ schools:
     sports:
       football: 2004
       mens_basketball: 2007
+      womens_basketball: 2007
+      baseball: 2007
+      softball: 2008
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Great West Conference, first: 2004, last: 2007 }
       - { conference: Missouri Valley Football Conference, first: 2008, last: 2025 }
@@ -2607,6 +3619,11 @@ schools:
       - { conference: Atlantic Sun Conference, first: 2005 }
     sports:
       mens_basketball: 2005
+      womens_basketball: 2005
+      baseball: 2005
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
 
   North Texas:
     all:
@@ -2620,6 +3637,10 @@ schools:
     sports:
       football: 1957
       mens_basketball: [{ first: 1957, last: 1974 }, { first: 1976, last: 1980 }, { first: 1982 }]
+      womens_basketball: 2001
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1975, last: 1975 }
       - { conference: Independent, first: 1981, last: 1982 }
@@ -2635,6 +3656,10 @@ schools:
     sports:
       football: [{ first: 2003, last: 2009 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Atlantic 10 Conference, first: 2003, last: 2004 }
       - { conference: Atlantic 10 Conference, division: North, first: 2005, last: 2006 }
@@ -2655,6 +3680,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1952 }, { first: 1970 }]
       mens_basketball: [{ first: 1936, last: 1952 }, { first: 1970 }]
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Northern Colorado:
     all:
@@ -2662,10 +3690,22 @@ schools:
     sports:
       football: [{ first: 1946, last: 1947 }, { first: 2003, last: 2019 }, { first: 2021 }]
       mens_basketball: 2006
+      womens_basketball: 2006
+      baseball: 2008
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1946, last: 1947 }
       - { conference: Independent, first: 2003, last: 2003 }
       - { conference: Great West Conference, first: 2004, last: 2005 }
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
+      - { conference: Great West Conference, first: 2009, last: 2012 }
+      - { conference: United Athletic Conference, first: 2013, last: 2020 }
+      - { conference: Summit League, first: 2021 }
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2009, last: 2011 }
 
   Northern Illinois:
     all:
@@ -2678,6 +3718,11 @@ schools:
     sports:
       football: 1969
       mens_basketball: 1975
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1969, last: 1974 }
       - { conference: Independent, first: 1990, last: 1992 }
@@ -2694,6 +3739,11 @@ schools:
     sports:
       football: 1981
       mens_basketball: 1980
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2008 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Summit League, first: 1981, last: 1981 }
       - { conference: Missouri Valley Football Conference, first: 1985 }
@@ -2704,6 +3754,11 @@ schools:
       - { conference: Horizon League, first: 2015 }
     sports:
       mens_basketball: 2012
+      womens_basketball: 2012
+      baseball: 2012
+      softball: 2012
+      volleyball: 2020
+      soccer: 2026
 
   Northwestern:
     all:
@@ -2711,6 +3766,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
@@ -2724,6 +3784,11 @@ schools:
     sports:
       football: 1978
       mens_basketball: 1976
+      womens_basketball: 2013
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1979, last: 1983 }
 
@@ -2735,6 +3800,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1995, last: 2019 }
@@ -2746,6 +3816,11 @@ schools:
       - { conference: Horizon League, first: 2013 }
     sports:
       mens_basketball: 1998
+      womens_basketball: 2007
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Ohio:
     all:
@@ -2753,6 +3828,11 @@ schools:
     sports:
       football: 1945
       mens_basketball: 1946
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1945, last: 1946 }
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
@@ -2763,6 +3843,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
@@ -2775,6 +3860,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
 
@@ -2794,6 +3884,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
     football:
       - { conference: Independent, first: 1957, last: 1959 }
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
@@ -2809,6 +3903,10 @@ schools:
     sports:
       football: [{ first: 2009, last: 2019 }, { first: 2021 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2009, last: 2010 }
       - { conference: Independent, first: 2013, last: 2013 }
@@ -2822,6 +3920,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
 
@@ -2830,6 +3933,13 @@ schools:
       - { conference: Summit League, first: 2012 }
     sports:
       mens_basketball: 2012
+      womens_basketball: 2012
+      baseball: 2012
+      softball: 2011
+      volleyball: 2020
+      soccer: 2026
+    softball:
+      - { conference: Great West Conference, first: 2011, last: 2011 }
 
   Oral Roberts:
     all:
@@ -2841,6 +3951,10 @@ schools:
       - { conference: Summit League, first: 2014 }
     sports:
       mens_basketball: 1976
+      womens_basketball: [{ first: 2007, last: 2011 }, { first: 2013 }]
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   Oregon:
     all:
@@ -2850,6 +3964,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1936, last: 1958 }, { first: 1964 }]
+      womens_basketball: 2001
+      baseball: 2008
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1959, last: 1963 }
       - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
@@ -2861,10 +3980,23 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1936, last: 1958 }, { first: 1964 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1959, last: 1963 }
       - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
     mens_basketball:
+      - { conference: West Coast Conference, first: 2024, last: 2025 }
+    womens_basketball:
+      - { conference: West Coast Conference, first: 2024, last: 2025 }
+    baseball:
+      - { conference: Independent, first: 2024, last: 2025 }
+    softball:
+      - { conference: West Coast Conference, first: 2024, last: 2025 }
+    volleyball:
       - { conference: West Coast Conference, first: 2024, last: 2025 }
 
   Pacific:
@@ -2875,6 +4007,11 @@ schools:
     sports:
       football: [{ first: 1943, last: 1943 }, { first: 1950, last: 1995 }]
       mens_basketball: 1952
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1943, last: 1943 }
       - { conference: Independent, first: 1950, last: 1968 }
@@ -2887,6 +4024,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 2019 }, { first: 2021 }]
       mens_basketball: 1936
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1955 }
 
@@ -2900,6 +4042,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1978 }
       - { conference: Independent, first: 1982, last: 1990 }
@@ -2912,6 +4059,10 @@ schools:
       - { conference: West Coast Conference, first: 1955 }
     sports:
       mens_basketball: 1955
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   Pine Bluff:
     all:
@@ -2920,6 +4071,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1969 }, { first: 1998 }]
       mens_basketball: [{ first: 1936, last: 1969 }, { first: 1997 }]
+      womens_basketball: 2001
+      baseball: 2004
+      softball: [{ first: 2001, last: 2001 }, { first: 2003 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
 
@@ -2931,6 +4087,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1990 }
       - { conference: Atlantic Coast Conference, division: Coastal, first: 2013, last: 2019 }
@@ -2942,6 +4103,10 @@ schools:
     sports:
       football: [{ first: 1946, last: 1947 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1946, last: 1947 }
 
@@ -2952,6 +4117,13 @@ schools:
     sports:
       football: [{ first: 1978, last: 1980 }, { first: 1996 }]
       mens_basketball: [{ first: 1976, last: 1980 }, { first: 1996 }]
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
+    softball:
+      - { conference: United Athletic Conference, first: 2001, last: 2002 }
+      - { conference: Pacific Coast Softball Conference, first: 2003, last: 2011 }
 
   Prairie View:
     all:
@@ -2959,6 +4131,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1989 }, { first: 1991 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
 
@@ -2968,6 +4145,11 @@ schools:
     sports:
       football: 2007
       mens_basketball: 2007
+      womens_basketball: 2008
+      baseball: 2008
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2007, last: 2007 }
       - { conference: Independent, first: 2020, last: 2020 }
@@ -2980,6 +4162,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 2019 }, { first: 2021 }]
       mens_basketball: 1936
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1955 }
 
@@ -2989,6 +4176,10 @@ schools:
       - { conference: Big East Conference, first: 1979 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Purdue:
     all:
@@ -2996,6 +4187,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
@@ -3007,12 +4203,22 @@ schools:
       - { conference: Horizon League, first: 2020 }
     sports:
       mens_basketball: 2002
+      womens_basketball: 2007
+      baseball: [{ first: 2007, last: 2024 }]
+      softball: [{ first: 2007, last: 2024 }]
+      volleyball: 2020
+      soccer: 2026
 
   Queens:
     all:
       - { conference: Atlantic Sun Conference, first: 2022 }
     sports:
       mens_basketball: 2022
+      womens_basketball: 2022
+      baseball: 2022
+      softball: 2022
+      volleyball: 2022
+      soccer: 2026
 
   Quinnipiac:
     all:
@@ -3020,6 +4226,11 @@ schools:
       - { conference: Metro Conference, first: 2013 }
     sports:
       mens_basketball: 1998
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Radford:
     all:
@@ -3027,6 +4238,11 @@ schools:
       - { conference: Big South Conference, first: 1985 }
     sports:
       mens_basketball: 1984
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Rhode Island:
     all:
@@ -3037,6 +4253,11 @@ schools:
     sports:
       football: 1947
       mens_basketball: 1947
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Yankee Conference, first: 1976, last: 1992 }
       - { conference: Yankee Conference, division: New England, first: 1993, last: 1996 }
@@ -3056,6 +4277,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
       - { conference: Conference USA, division: West, first: 2005, last: 2021 }
@@ -3069,6 +4294,9 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      soccer: 2026
     football:
       - { conference: Independent, first: 1979, last: 1985 }
       - { conference: Yankee Conference, first: 1986, last: 1992 }
@@ -3090,6 +4318,11 @@ schools:
       - { conference: Metro Conference, first: 1997 }
     sports:
       mens_basketball: 1966
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Robert Morris:
     all:
@@ -3100,6 +4333,10 @@ schools:
     sports:
       football: 1994
       mens_basketball: 1976
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1994, last: 1995 }
       - { conference: Big South Conference, first: 2020, last: 2023 }
@@ -3115,6 +4352,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1936 }, { first: 1946 }]
       mens_basketball: [{ first: 1958, last: 1961 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1936 }
       - { conference: Middle Three Conference, first: 1946, last: 1951 }
@@ -3131,9 +4373,19 @@ schools:
     sports:
       football: [{ first: 1993, last: 2019 }, { first: 2021 }]
       mens_basketball: [{ first: 1991, last: 1993 }, { first: 1996 }]
+      womens_basketball: 2001
+      baseball: 2005
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: American West Conference, first: 1993, last: 1995 }
       - { conference: Mid-American Conference, first: 2026 }
+    baseball:
+      - { conference: United Athletic Conference, first: 2005, last: 2025 }
+    softball:
+      - { conference: Big West Conference, first: 2001, last: 2002 }
+      - { conference: Pacific Coast Softball Conference, first: 2003, last: 2011 }
 
   Sacred Heart Pioneers:
     all:
@@ -3142,6 +4394,11 @@ schools:
     sports:
       football: 1998
       mens_basketball: 1999
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: NEC, first: 1998, last: 1998 }
       - { conference: Independent, first: 2024, last: 2025 }
@@ -3158,6 +4415,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945, last: 1949 }]
       mens_basketball: [{ first: 1937, last: 1973 }, { first: 1975, last: 1980 }, { first: 1982 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1936 }
 
@@ -3170,6 +4432,11 @@ schools:
     sports:
       football: 1986
       mens_basketball: 1984
+      womens_basketball: 2013
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Samford:
     all:
@@ -3180,6 +4447,11 @@ schools:
     sports:
       football: 1989
       mens_basketball: 1976
+      womens_basketball: [{ first: 2001, last: 2002 }, { first: 2008 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1989, last: 2002 }
 
@@ -3189,8 +4461,15 @@ schools:
     sports:
       football: 1993
       mens_basketball: 1979
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 1993 }
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2003, last: 2012 }
 
   San Diego State:
     all:
@@ -3201,6 +4480,11 @@ schools:
     sports:
       football: 1969
       mens_basketball: 1969
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1976, last: 1977 }
       - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1998 }
@@ -3213,6 +4497,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1943 }, { first: 1946, last: 1951 }]
       mens_basketball: 1952
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1943 }
       - { conference: Independent, first: 1946, last: 1951 }
@@ -3226,6 +4514,11 @@ schools:
     sports:
       football: 1950
       mens_basketball: 1952
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1950, last: 1968 }
       - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1998 }
@@ -3238,9 +4531,16 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946, last: 1952 }]
       mens_basketball: 1952
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1942 }
       - { conference: Independent, first: 1946, last: 1952 }
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2003, last: 2012 }
 
   Savannah State:
     all:
@@ -3249,6 +4549,9 @@ schools:
     sports:
       football: [{ first: 2003, last: 2018 }]
       mens_basketball: [{ first: 2002, last: 2018 }]
+      womens_basketball: [{ first: 2011, last: 2018 }]
+      baseball: [{ first: 2008, last: 2008 }, { first: 2011, last: 2017 }]
+      softball: [{ first: 2011, last: 2018 }]
     football:
       - { conference: Mid-Eastern Athletic Conference, first: 2010, last: 2010 }
 
@@ -3262,6 +4565,11 @@ schools:
     sports:
       football: [{ first: 1980, last: 1985 }, { first: 2003 }]
       mens_basketball: 1980
+      womens_basketball: 2013
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2003, last: 2004 }
 
@@ -3273,6 +4581,13 @@ schools:
       - { conference: West Coast Conference, first: 2025 }
     sports:
       mens_basketball: [{ first: 1971, last: 1979 }, { first: 2009 }]
+      womens_basketball: 2012
+      baseball: 2012
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2009, last: 2011 }
 
   SEMO:
     all:
@@ -3280,6 +4595,11 @@ schools:
     sports:
       football: 1991
       mens_basketball: 1991
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
 
@@ -3288,6 +4608,11 @@ schools:
       - { conference: Big East Conference, first: 1979 }
     sports:
       mens_basketball: 1979
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Sewanee:
     all:
@@ -3307,6 +4632,11 @@ schools:
     sports:
       football: 1986
       mens_basketball: 1984
+      womens_basketball: 2013
+      baseball: 2005
+      softball: [{ first: 2001, last: 2023 }, { first: 2025 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2023 }
 
@@ -3319,6 +4649,11 @@ schools:
     sports:
       football: [{ first: 2003, last: 2003 }]
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   SIU Edwardsville:
     all:
@@ -3327,6 +4662,15 @@ schools:
       - { conference: Ohio Valley Conference, first: 2011 }
     sports:
       mens_basketball: 2008
+      womens_basketball: 2012
+      baseball: [{ first: 2008, last: 2008 }, { first: 2011 }]
+      softball: 2010
+      volleyball: 2020
+      soccer: 2026
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
+    softball:
+      - { conference: Ohio Valley Conference, first: 2010, last: 2010 }
 
   SMU:
     all:
@@ -3338,6 +4682,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1986 }, { first: 1989 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
       - { conference: Conference USA, division: West, first: 2005, last: 2012 }
@@ -3349,6 +4696,11 @@ schools:
     sports:
       football: 2011
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2006
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2011, last: 2011 }
       - { conference: Sun Belt Conference, division: West, first: 2018 }
@@ -3363,6 +4715,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1936, last: 1970 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1971, last: 1975 }
       - { conference: Independent, first: 1983, last: 1991 }
@@ -3374,8 +4731,14 @@ schools:
     sports:
       football: 1971
       mens_basketball: 1971
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-Eastern Athletic Conference, division: South, first: 2020, last: 2020 }
+    soccer:
+      - { conference: Independent, first: 2026 }
 
   South Dakota:
     all:
@@ -3384,6 +4747,10 @@ schools:
     sports:
       football: 2008
       mens_basketball: 2009
+      womens_basketball: 2011
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Great West Conference, first: 2008, last: 2008 }
       - { conference: Great West Conference, first: 2011, last: 2011 }
@@ -3395,6 +4762,11 @@ schools:
     sports:
       football: 2004
       mens_basketball: 2007
+      womens_basketball: 2007
+      baseball: 2007
+      softball: 2008
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Great West Conference, first: 2004, last: 2007 }
       - { conference: Missouri Valley Football Conference, first: 2008 }
@@ -3405,6 +4777,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
 
@@ -3414,6 +4791,11 @@ schools:
     sports:
       football: 1973
       mens_basketball: 1975
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1973, last: 1976 }
       - { conference: Missouri Valley Football Conference, first: 1985 }
@@ -3423,6 +4805,11 @@ schools:
       - { conference: Ohio Valley Conference, first: 2022 }
     sports:
       mens_basketball: 2022
+      womens_basketball: 2022
+      baseball: 2022
+      softball: 2022
+      volleyball: 2022
+      soccer: 2026
 
   Southern Miss:
     all:
@@ -3436,6 +4823,9 @@ schools:
       mens_basketball: 1972
       baseball: 1995
       softball: 2000
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1912, last: 1930 }
       - { conference: Southern Intercollegiate Athletic Association, first: 1931, last: 1941 }
@@ -3460,6 +4850,11 @@ schools:
     sports:
       football: 1993
       mens_basketball: 1988
+      womens_basketball: 2007
+      baseball: [{ first: 2003, last: 2011 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: American West Conference, first: 1993, last: 1995 }
       - { conference: Independent, first: 1997, last: 2003 }
@@ -3472,6 +4867,10 @@ schools:
       - { conference: Atlantic 10 Conference, first: 1979 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
 
   St. Francis Brooklyn:
     all:
@@ -3479,6 +4878,10 @@ schools:
       - { conference: NEC, first: 1981, last: 2022 }
     sports:
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981, last: 2022 }]
+      womens_basketball: [{ first: 2001, last: 2022 }]
+      baseball: [{ first: 2003, last: 2005 }]
+      softball: [{ first: 2001, last: 2006 }]
+      volleyball: [{ first: 2020, last: 2022 }]
 
   St. Francis PA:
     all:
@@ -3488,12 +4891,20 @@ schools:
     sports:
       football: [{ first: 2003, last: 2025 }]
       mens_basketball: [{ first: 1976, last: 2025 }]
+      womens_basketball: [{ first: 2001, last: 2025 }]
+      softball: [{ first: 2001, last: 2025 }]
+      volleyball: [{ first: 2020, last: 2025 }]
 
   "St. John's":
     all:
       - { conference: Big East Conference, first: 1979 }
     sports:
       mens_basketball: 1979
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   "St. Joseph's":
     all:
@@ -3502,6 +4913,10 @@ schools:
       - { conference: Atlantic 10 Conference, first: 1982 }
     sports:
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
 
   "St. Mary's":
     all:
@@ -3509,10 +4924,17 @@ schools:
     sports:
       football: [{ first: 1936, last: 1943 }, { first: 1945, last: 1950 }, { first: 2003, last: 2003 }]
       mens_basketball: 1952
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1943 }
       - { conference: Independent, first: 1945, last: 1950 }
       - { conference: Independent, first: 2003, last: 2003 }
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2003, last: 2012 }
 
   "St. Peter's":
     all:
@@ -3521,6 +4943,11 @@ schools:
     sports:
       football: [{ first: 2003, last: 2006 }]
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   St. Thomas (MN):
     all:
@@ -3528,6 +4955,11 @@ schools:
     sports:
       football: 2021
       mens_basketball: 2021
+      womens_basketball: 2021
+      baseball: 2021
+      softball: 2021
+      volleyball: 2021
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 2021 }
 
@@ -3539,6 +4971,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
 
@@ -3549,6 +4986,11 @@ schools:
     sports:
       football: 2013
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 2013 }
 
@@ -3558,6 +5000,11 @@ schools:
     sports:
       football: 2022
       mens_basketball: 2022
+      womens_basketball: 2022
+      baseball: 2022
+      softball: 2022
+      volleyball: 2022
+      soccer: 2026
 
   Stony Brook:
     all:
@@ -3567,6 +5014,11 @@ schools:
     sports:
       football: 1999
       mens_basketball: 1999
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: NEC, first: 1999, last: 2006 }
       - { conference: Independent, first: 2007, last: 2007 }
@@ -3583,6 +5035,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1942 }
       - { conference: Independent, first: 1944, last: 1975 }
@@ -3602,6 +5058,11 @@ schools:
     sports:
       football: 2020
       mens_basketball: 2020
+      womens_basketball: 2020
+      baseball: 2020
+      softball: 2020
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2020, last: 2020 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
@@ -3616,6 +5077,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2009
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
 
@@ -3628,6 +5093,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1953 }, { first: 1958, last: 1969 }, { first: 1971 }]
       mens_basketball: 1958
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2014 }]
+      softball: [{ first: 2001, last: 2013 }]
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1953 }
       - { conference: Independent, first: 1971, last: 1990 }
@@ -3643,6 +5113,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
 
@@ -3653,6 +5128,9 @@ schools:
     sports:
       football: 1977
       mens_basketball: 1977
+      womens_basketball: 2012
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Independent, first: 1986, last: 1987 }
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
@@ -3664,6 +5142,11 @@ schools:
     sports:
       football: 1949
       mens_basketball: 1949
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
 
@@ -3675,6 +5158,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
 
@@ -3686,6 +5174,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
       - { conference: Southeastern Conference, division: West, first: 2012, last: 2023 }
@@ -3696,6 +5189,11 @@ schools:
     sports:
       football: 1955
       mens_basketball: 1954
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
 
@@ -3709,6 +5207,11 @@ schools:
     sports:
       football: 1984
       mens_basketball: 1984
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2011, last: 2011 }
       - { conference: Sun Belt Conference, division: West, first: 2018, last: 2025 }
@@ -3721,6 +5224,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1936, last: 1955 }, { first: 1957 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Border Conference, first: 1956, last: 1956 }
       - { conference: Independent, first: 1957, last: 1959 }
@@ -3732,6 +5240,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1936
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   Toledo:
     all:
@@ -3739,6 +5250,11 @@ schools:
     sports:
       football: 1952
       mens_basketball: 1951
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
 
@@ -3753,6 +5269,11 @@ schools:
     sports:
       football: [{ first: 1987, last: 2019 }, { first: 2021 }]
       mens_basketball: 1979
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1987, last: 1996 }
       - { conference: Patriot League, first: 1997, last: 2003 }
@@ -3774,6 +5295,11 @@ schools:
     sports:
       football: 1993
       mens_basketball: 1993
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1993, last: 1995 }
       - { conference: Southland Conference, first: 1996, last: 2000 }
@@ -3793,6 +5319,9 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1936, last: 1965 }, { first: 1975, last: 1987 }, { first: 1989 }]
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
     football:
       - { conference: Independent, first: 1966, last: 1984 }
       - { conference: Independent, first: 1988, last: 1995 }
@@ -3808,6 +5337,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1986, last: 1995 }
       - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
@@ -3829,6 +5362,11 @@ schools:
     sports:
       football: [{ first: 1993, last: 2014 }, { first: 2017 }]
       mens_basketball: 1979
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2006 }, { first: 2008 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1993, last: 1998 }
       - { conference: Conference USA, division: East, first: 2005, last: 2014 }
@@ -3841,6 +5379,11 @@ schools:
     sports:
       football: 2003
       mens_basketball: 2007
+      womens_basketball: 2007
+      baseball: 2007
+      softball: 2007
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2003, last: 2003 }
       - { conference: Great West Conference, first: 2004, last: 2011 }
@@ -3851,18 +5394,32 @@ schools:
       - { conference: Big West Conference, first: 1977 }
     sports:
       mens_basketball: 1977
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   UC Riverside:
     all:
       - { conference: Big West Conference, first: 2001 }
     sports:
       mens_basketball: 2001
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   UC San Diego:
     all:
       - { conference: Big West Conference, first: 2020 }
     sports:
       mens_basketball: 2020
+      womens_basketball: 2020
+      baseball: 2020
+      softball: 2020
+      volleyball: 2020
+      soccer: 2026
 
   UCF:
     all:
@@ -3876,6 +5433,11 @@ schools:
     sports:
       football: 1990
       mens_basketball: 1984
+      womens_basketball: 2001
+      baseball: 2009
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1990, last: 2001 }
       - { conference: Mid-American Conference, division: East, first: 2002, last: 2004 }
@@ -3890,6 +5452,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
 
@@ -3903,6 +5470,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944, last: 2019 }, { first: 2021 }]
       mens_basketball: 1947
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: New England Conference, first: 1936, last: 1942 }
       - { conference: New England Conference, first: 1944, last: 1946 }
@@ -3919,6 +5491,11 @@ schools:
     sports:
       football: [{ first: 1969, last: 1971 }]
       mens_basketball: [{ first: 1964, last: 1973 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   UIC:
     all:
@@ -3928,6 +5505,11 @@ schools:
       - { conference: Missouri Valley Conference, first: 2022 }
     sports:
       mens_basketball: 1981
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   ULM:
     all:
@@ -3938,6 +5520,11 @@ schools:
     sports:
       football: 1972
       mens_basketball: 1976
+      womens_basketball: 2006
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1972, last: 1975 }
       - { conference: Independent, first: 1978, last: 1981 }
@@ -3953,6 +5540,10 @@ schools:
     sports:
       football: 1947
       mens_basketball: 1947
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
     football:
       - { conference: Yankee Conference, first: 1976, last: 1996 }
       - { conference: Atlantic 10 Conference, division: North, first: 2005, last: 2006 }
@@ -3966,6 +5557,10 @@ schools:
       - { conference: America East Conference, first: 2013 }
     sports:
       mens_basketball: 2013
+      womens_basketball: 2013
+      baseball: 2013
+      softball: 2013
+      soccer: 2026
 
   UMBC:
     all:
@@ -3976,6 +5571,11 @@ schools:
       - { conference: America East Conference, first: 2003 }
     sports:
       mens_basketball: 1986
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   UNC:
     all:
@@ -3984,6 +5584,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
       - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
@@ -3993,6 +5598,10 @@ schools:
       - { conference: Big South Conference, first: 1985 }
     sports:
       mens_basketball: 1985
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
 
   UNC Greensboro:
     all:
@@ -4001,6 +5610,11 @@ schools:
       - { conference: Southern Conference, first: 1997 }
     sports:
       mens_basketball: 1991
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   UNCW:
     all:
@@ -4008,6 +5622,13 @@ schools:
       - { conference: Coastal Athletic Association, first: 1984 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
+    softball:
+      - { conference: Southern Conference, first: 2001, last: 2002 }
 
   UNLV:
     all:
@@ -4019,6 +5640,11 @@ schools:
     sports:
       football: 1978
       mens_basketball: [{ first: 1969, last: 1974 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2006 }, { first: 2009 }]
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1997 }
       - { conference: United Athletic Conference, division: Mountain, first: 1998, last: 1998 }
@@ -4033,6 +5659,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
 
@@ -4042,6 +5672,11 @@ schools:
       - { conference: Big South Conference, first: 2018 }
     sports:
       mens_basketball: 2007
+      womens_basketball: 2007
+      baseball: 2007
+      softball: 2009
+      volleyball: 2020
+      soccer: 2026
 
   USF:
     all:
@@ -4053,6 +5688,11 @@ schools:
     sports:
       football: 1997
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1997, last: 2002 }
       - { conference: American Conference, division: East, first: 2015, last: 2019 }
@@ -4066,6 +5706,10 @@ schools:
     sports:
       football: [{ first: 1971, last: 1981 }]
       mens_basketball: 1963
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Independent, first: 1971, last: 1972 }
 
@@ -4075,6 +5719,10 @@ schools:
     sports:
       football: [{ first: 1946, last: 1948 }, { first: 1950, last: 1950 }, { first: 1977 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1946, last: 1948 }
       - { conference: Independent, first: 1950, last: 1950 }
@@ -4085,6 +5733,11 @@ schools:
     sports:
       football: 1992
       mens_basketball: 1992
+      womens_basketball: 2012
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
 
@@ -4098,6 +5751,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1938
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
       - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1997 }
@@ -4115,6 +5773,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: [{ first: 1938, last: 1961 }, { first: 1976 }]
+      womens_basketball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
       - { conference: Independent, first: 1962, last: 1975 }
@@ -4130,9 +5792,16 @@ schools:
     sports:
       football: 2020
       mens_basketball: 2020
+      womens_basketball: 2021
+      baseball: 2020
+      softball: 2020
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2020, last: 2020 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+    baseball:
+      - { conference: Mountain West Conference, first: 2026 }
 
   Utah Valley:
     all:
@@ -4141,6 +5810,16 @@ schools:
       - { conference: Big West Conference, first: 2026 }
     sports:
       mens_basketball: 2009
+      womens_basketball: 2013
+      baseball: 2008
+      softball: [{ first: 2009, last: 2009 }, { first: 2011 }]
+      volleyball: 2020
+      soccer: 2026
+    baseball:
+      - { conference: Independent, first: 2008, last: 2008 }
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2009, last: 2009 }
+      - { conference: Pacific Coast Softball Conference, first: 2011, last: 2012 }
 
   UTEP:
     all:
@@ -4151,6 +5830,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: [{ first: 1936, last: 1961 }, { first: 1969 }]
+      womens_basketball: 2001
+      softball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1962, last: 1967 }
       - { conference: United Athletic Conference, first: 1968, last: 1968 }
@@ -4178,6 +5861,11 @@ schools:
     sports:
       football: 2025
       mens_basketball: 1976
+      womens_basketball: 2013
+      baseball: 2009
+      softball: [{ first: 2013, last: 2013 }]
+      volleyball: 2020
+      soccer: 2026
 
   UTSA:
     all:
@@ -4190,6 +5878,11 @@ schools:
     sports:
       football: 2011
       mens_basketball: 1981
+      womens_basketball: 2012
+      baseball: 2009
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 2011, last: 2011 }
       - { conference: Conference USA, division: West, first: 2013, last: 2021 }
@@ -4203,6 +5896,11 @@ schools:
     sports:
       football: 1993
       mens_basketball: 1976
+      womens_basketball: 2007
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pioneer Football League, first: 1993 }
 
@@ -4212,6 +5910,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2024
+      soccer: 2026
     football:
       - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
 
@@ -4224,6 +5926,10 @@ schools:
       - { conference: Atlantic 10 Conference, first: 2012 }
     sports:
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2009
+      volleyball: 2020
+      soccer: 2026
 
   Vermont:
     all:
@@ -4232,6 +5938,10 @@ schools:
       - { conference: America East Conference, first: 1979 }
     sports:
       mens_basketball: 1947
+      womens_basketball: 2001
+      baseball: [{ first: 2003, last: 2008 }]
+      softball: [{ first: 2001, last: 2009 }]
+      soccer: 2026
 
   Villanova:
     all:
@@ -4240,6 +5950,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1980 }, { first: 1985 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1980 }
       - { conference: Independent, first: 1985, last: 1987 }
@@ -4261,6 +5976,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1936, last: 1936 }, { first: 1953 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1937, last: 1953 }
       - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
@@ -4277,6 +5997,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1936, last: 1964 }, { first: 1976, last: 1976 }, { first: 1979 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1965, last: 1975 }
       - { conference: Independent, first: 1977, last: 1990 }
@@ -4292,6 +6017,8 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      baseball: 2003
+      soccer: 2026
 
   Wagner:
     all:
@@ -4300,6 +6027,10 @@ schools:
     sports:
       football: 1993
       mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      soccer: 2026
     football:
       - { conference: Independent, first: 1993, last: 1995 }
 
@@ -4310,6 +6041,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
       - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
@@ -4329,6 +6064,11 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
 
@@ -4346,10 +6086,20 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1945 }]
       mens_basketball: [{ first: 1936, last: 1958 }, { first: 1962 }]
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1959, last: 1961 }
       - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
     mens_basketball:
+      - { conference: West Coast Conference, first: 2024, last: 2025 }
+    womens_basketball:
+      - { conference: West Coast Conference, first: 2024, last: 2025 }
+    baseball:
+      - { conference: Mountain West Conference, first: 2024, last: 2025 }
+    volleyball:
       - { conference: West Coast Conference, first: 2024, last: 2025 }
 
   Washington University:
@@ -4371,6 +6121,12 @@ schools:
     sports:
       football: 1963
       mens_basketball: 1963
+      womens_basketball: 2001
+      softball: 2010
+      volleyball: 2020
+      soccer: 2026
+    softball:
+      - { conference: Pacific Coast Softball Conference, first: 2010, last: 2011 }
 
   West Chester:
     all:
@@ -4385,6 +6141,10 @@ schools:
     sports:
       football: 2026
       mens_basketball: 2026
+      womens_basketball: 2026
+      softball: 2026
+      volleyball: 2026
+      soccer: 2026
     football:
       - { conference: United Athletic Conference, first: 2026 }
 
@@ -4395,6 +6155,11 @@ schools:
     sports:
       football: 2024
       mens_basketball: 2024
+      womens_basketball: 2024
+      baseball: [{ first: 2024, last: 2025 }]
+      softball: 2024
+      volleyball: 2024
+      soccer: 2026
     football:
       - { conference: United Athletic Conference (2023-2025), first: 2024, last: 2025 }
 
@@ -4418,6 +6183,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: [{ first: 1950, last: 1967 }, { first: 1976 }]
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1949 }
       - { conference: Independent, first: 1968, last: 1990 }
@@ -4429,6 +6198,11 @@ schools:
     sports:
       football: 1977
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2005
+      volleyball: 2020
+      soccer: 2026
 
   Western Colorado:
     all:
@@ -4444,6 +6218,11 @@ schools:
     sports:
       football: 1981
       mens_basketball: 1981
+      womens_basketball: 2007
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Summit League, first: 1981, last: 1981 }
       - { conference: Missouri Valley Football Conference, first: 1985, last: 2023 }
@@ -4457,6 +6236,11 @@ schools:
     sports:
       football: 1948
       mens_basketball: 1948
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1982, last: 1998 }
       - { conference: Ohio Valley Conference, first: 1999, last: 2000 }
@@ -4470,6 +6254,11 @@ schools:
     sports:
       football: 1948
       mens_basketball: 1947
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
 
@@ -4480,6 +6269,10 @@ schools:
     sports:
       football: [{ first: 1945, last: 1986 }]
       mens_basketball: 1945
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
     football:
       - { conference: Independent, first: 1986, last: 1986 }
 
@@ -4490,6 +6283,10 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1944 }]
       mens_basketball: [{ first: 1936, last: 1976 }, { first: 1979 }]
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1977, last: 1992 }
       - { conference: Yankee Conference, division: Mid-Atlantic, first: 1993, last: 1996 }
@@ -4513,6 +6310,11 @@ schools:
       - { conference: Big South Conference, first: 1985 }
     sports:
       mens_basketball: 1985
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
 
   Wisconsin:
     all:
@@ -4520,6 +6322,10 @@ schools:
     sports:
       football: 1936
       mens_basketball: 1936
+      womens_basketball: 2001
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
       - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
@@ -4531,6 +6337,11 @@ schools:
     sports:
       football: 1995
       mens_basketball: 1995
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2023
+      volleyball: 2020
+      soccer: 2026
 
   Wright State:
     all:
@@ -4539,6 +6350,11 @@ schools:
       - { conference: Horizon League, first: 1994 }
     sports:
       mens_basketball: 1987
+      womens_basketball: 2001
+      baseball: 2003
+      softball: [{ first: 2001, last: 2019 }]
+      volleyball: 2020
+      soccer: 2026
 
   Wyoming:
     all:
@@ -4548,6 +6364,9 @@ schools:
     sports:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1938
+      womens_basketball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
       - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1997 }
@@ -4564,6 +6383,10 @@ schools:
     sports:
       football: [{ first: 1959, last: 1973 }]
       mens_basketball: 1976
+      womens_basketball: 2001
+      baseball: 2003
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1959, last: 1973 }
 
@@ -4574,6 +6397,11 @@ schools:
     sports:
       football: [{ first: 1936, last: 1940 }, { first: 1946, last: 2019 }, { first: 2021 }]
       mens_basketball: 1936
+      womens_basketball: [{ first: 2001, last: 2019 }, { first: 2021 }]
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Independent, first: 1936, last: 1940 }
       - { conference: Independent, first: 1946, last: 1955 }
@@ -4587,6 +6415,11 @@ schools:
     sports:
       football: 1978
       mens_basketball: 1981
+      womens_basketball: 2001
+      baseball: 2003
+      softball: 2001
+      volleyball: 2020
+      soccer: 2026
     football:
       - { conference: Summit League, first: 1978, last: 1980 }
       - { conference: Independent, first: 1992, last: 1996 }

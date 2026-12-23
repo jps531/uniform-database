@@ -249,8 +249,33 @@ sources:
     publisher: SportsDataverse
     url: https://github.com/sportsdataverse/softballR-data
     used_for: >-
-      Mississippi State's and Southern Miss's softball conferences by season,
-      from the NCAA's team histories.
+      Every Division I school's softball conference by season, 2002 to 2025,
+      and Mississippi State's and Southern Miss's before that, from the
+      NCAA's team histories.
+    retrieved: 2026-12-23
+  baseballr:
+    name: baseballr
+    publisher: Bill Petti and contributors
+    url: https://github.com/BillPetti/baseballr
+    used_for: >-
+      Every Division I school's baseball conference by season, 2010 to 2026,
+      from the NCAA's list of teams.
+    retrieved: 2026-12-23
+  ncaavolleyballr:
+    name: ncaavolleyballr
+    publisher: Jeffrey R. Stevens
+    url: https://github.com/JeffreyRStevens/ncaavolleyballr
+    used_for: >-
+      Every Division I school's volleyball conference by season, 2020 to
+      2025, from the NCAA's list of teams.
+    retrieved: 2026-12-23
+  sportsdataverse-womens-basketball:
+    name: ESPN women's college basketball schedules
+    publisher: SportsDataverse
+    url: https://github.com/sportsdataverse/sportsdataverse-data
+    used_for: >-
+      Every Division I school's women's basketball conference by season,
+      from 2001-02, by the conference its games counted in.
     retrieved: 2026-12-23
   wikipedia-conferences:
     name: Wikipedia conference and team pages
@@ -259,5 +284,7 @@ sources:
     used_for: >-
       When schools joined and left the conferences CollegeBasketballData
       leaves out, a check on the rest, and the conferences' names over
-      time.
+      time; baseball's conferences from 2004 to 2009 and softball's in 2026,
+      from its season pages; and this school year's in baseball, softball,
+      volleyball and soccer, from its lists of programs.
     retrieved: 2026-12-23

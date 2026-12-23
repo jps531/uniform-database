@@ -1034,8 +1034,10 @@ conference isn't recorded yet is only counted.
 
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its
-conferences; and Mississippi State and Southern Miss in the other sports the
-file names. Wartime service teams are left out, and so are a few colleges
+conferences; and every Division I school's women's basketball from 2001-02,
+baseball from the 2004 season, softball from 2002, volleyball from 2020 and
+soccer from 2026. Mississippi State and Southern Miss go further back in some
+of them. Wartime service teams are left out, and so are a few colleges
 whose only record is as an independent long ago.
 
 Football is CollegeFootballData's, every season and division. Before 1978 a
@@ -1058,7 +1060,32 @@ teams, and its softball from there and softballR-data, which republishes the
 NCAA's team histories and gives Southern Miss's softball. Southern Miss's
 baseball is from Wikipedia's pages on its conferences.
 
-Three traps for the sports to come. The NCAA's lists call the Big East of
+The other sports are where a school's teams most often split up: Coppin
+State's baseball is in the NEC and its basketball in the MEAC. Each is from a
+published dataset or a season's standings, and any year it differs from the
+school's basketball is in the file as that sport's own span.
+
+- Women's basketball is ESPN's schedules, as published by SportsDataverse:
+  the conference each game counted in. ESPN labels no Great West game, no Ohio
+  Valley game before 2012-13, no Southland game from 2002-03 to 2012-13 and no
+  Summit League game before 2007-08, so those are left out. It labels the
+  Southland of 2001-02 as the Horizon League, which is left out too. The
+  conference number it gives each team fills those years with a later league,
+  and is not used.
+- Baseball is baseballr's list of NCAA teams, from the 2010 season, and the
+  standings on Wikipedia's season pages for 2004 to 2009.
+- Softball is softballR-data to the 2025 season, and Wikipedia's page on the
+  2026 season. Volleyball is ncaavolleyballr, to 2025.
+- The school year 2026-27 in baseball, softball, volleyball and soccer is
+  Wikipedia's lists of Division I programs. Its soccer list shows six moves a
+  year early (Fairfield, James Madison, Le Moyne, Stonehill, UC San Diego and
+  UC Santa Barbara all move in 2027 or later), so those have their present
+  conference.
+
+A year is left out where these disagree, or give a school in a league it had
+not joined yet.
+
+Three traps. The NCAA's lists call the Big East of
 before 2013 the American. Wikipedia's dates are the calendar years a school
 joined and left, so its last school year is the one before. And one name can
 be two leagues: the Metro of 1975 to 1995 and today's (the MAAC until 2026),
@@ -1090,9 +1117,8 @@ the keychain or the environment. The old database's dump stays on the Mac.
 
 ## Open questions
 
-- **The rest of the conference history**: the other sports of every
-  Division I school, and the basketball years left out ("Conferences" says
-  which).
+- **Older conference history**: the years before each sport's list starts,
+  and the basketball years left out ("Conferences" says which).
 
 ## Checked
 
