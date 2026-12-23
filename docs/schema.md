@@ -75,10 +75,12 @@ sources write to them:
   program's conference over a span of seasons, as the playoff engine keeps
   regions. By program, not team, since a school's baseball can be in a
   different conference from its football. A season's conference is the
-  membership that covers it: one with no conference means independent, and
-  no membership means it isn't recorded. The view `program_conferences`
-  gives each with the conference's name at the time. "Conferences", below,
-  has how it is loaded.
+  membership that covers it: one with no conference means independent,
+  unless `known` is false, and no membership means it isn't recorded. One no
+  source gives says what it was worked out from (`unconfirmed_reason`). The
+  view `program_conferences` gives each with the conference's name at the
+  time, `Independent` or `Unknown`. "Conferences", below, has how it is
+  loaded.
 - `coaches`: a coach as a person, once, so one coach's seasons at every
   school they led can be listed together.
 - `seasons` and `season_coaches`: a program's season. `year_start` is the
@@ -1045,10 +1047,28 @@ football's 2022 season and baseball's 2023. `sports.spring` marks the sports
 whose season's year is the one the school year ends in; `conference_names`
 keeps school years, and `program_conferences` turns them into seasons too.
 
-A year with no conference is a gap, and is reported. A load checks
-the list against the games: a game counted as a conference game must be
-between two teams of one conference that season. One with a team whose
-conference isn't recorded yet is only counted.
+A load checks the list against the games: a game counted as a conference game
+must be between two teams of one conference that season. One with a team whose
+conference isn't recorded, or is unknown, is only counted.
+
+**Unknown and unconfirmed.** Nothing in the list passes for a fact that isn't
+one, and the database keeps the difference:
+
+| The season | In the config | In the database | Shown as |
+| --- | --- | --- | --- |
+| A source gives it | its conference, or `Independent` | a membership | the name |
+| Worked out from other seasons or teams | the same, and a span under `unconfirmed` with a `reason` | a membership with its `unconfirmed_reason` | the name, marked unconfirmed |
+| Known to be missing | conference `Unknown` | a membership with `known` false | `Unknown` |
+| Not covered: no team, a lower division, or before the list starts | outside the sport's years | no membership | never `Independent`; if the team has a game that season, `Unknown` |
+
+`Unknown` means that its conference, or whether it had a team, hasn't been
+found. A season no list covers for any school (soccer in 2007, 2009, 2022, 2023
+and 2025, volleyball in 2010 and 2013) is unconfirmed for all of them at once,
+except one whose entry has it as `confirmed`: Mississippi State's volleyball is
+from Wikipedia's page on the team. A year the list says a sport is recorded,
+with none of these, stops the import. A season is only worth more research when
+a team is needed: replace its `Unknown`, or remove its `unconfirmed` span or
+add a `confirmed` one, once a source gives it.
 
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its
@@ -1070,7 +1090,7 @@ Yankee Conference until 1976), so those leagues are Wikipedia's: the Big
 Eight, Southwest, Metro, Great Midwest, Border, Skyline, Yankee, East Coast,
 American South and Gulf Star. It is wrong about Nebraska (Big Eight, not
 Missouri Valley) and Old Dominion (Sun Belt from 1982 to 1990). Three things
-are left out rather than guessed: independents before 1976, a year the two
+are `Unknown` rather than guessed: independents before 1976, a year the two
 sources disagree on, and a year neither gives.
 
 Mississippi State's baseball and volleyball are from Wikipedia's pages on the
@@ -1099,7 +1119,8 @@ school's basketball is in the file as that sport's own span.
   schools whose men were in the league make it up.
 - Women's independents are the NCAA's for 1999-2000, 2000-01 and 2008-09. In
   other years the NCAA lists none, so a school in no league's list is recorded
-  as independent where its men's team was: an inference, not a source.
+  as independent where its men's team was: an inference, so those seasons are
+  unconfirmed.
 - Soccer is the standings in the NCAA's record books: every season from 2002
   to 2024 except 2007, 2009, 2022 and 2023.
 - Baseball is baseballr's list of NCAA teams, from the 2010 season, the
@@ -1121,10 +1142,10 @@ school's basketball is in the file as that sport's own span.
 
 **Seasons filled in.** No book was found for soccer in 2007, 2009, 2022, 2023
 and 2025 or volleyball in 2010 and 2013, and a book sometimes drops a school.
-Such a season is worked out, not read: a school in one league both before and
-after is recorded there between; one that moved is dated by its basketball
-team's move between the same two leagues, or by an announcement. Wikipedia
-lists the moves of 2022 to 2025 in soccer, and all of them match.
+Such a season is worked out, not read, and unconfirmed: a school in one league
+both before and after is recorded there between; one that moved is dated by its
+basketball team's move between the same two leagues, or by an announcement.
+Wikipedia lists the moves of 2022 to 2025 in soccer, and all of them match.
 
 The books have misprints: volleyball's 2015 Big Ten table is the Big South's
 and its 2017 Conference USA table the Horizon League's, and soccer's 2002
@@ -1139,7 +1160,7 @@ books put it in the Ohio Valley) and volleyball (2010), Dallas Baptist
 soccer (independent from 2019 to 2022). South Carolina State's soccer is
 recorded as independent from 2019 to 2025 because it was either side.
 
-A year is left out where the sources disagree, or give a school in a league
+A year is `Unknown` where the sources disagree, or give a school in a league
 it had not joined yet.
 
 Three traps. The NCAA's lists call the Big East of
@@ -1176,7 +1197,8 @@ the keychain or the environment. The old database's dump stays on the Mac.
 
 - **Older conference history**: the years before each sport's list starts,
   the men's basketball years left out ("Conferences" says which), and a few
-  schools' years no source was found for:
+  schools' years no source was found for. Each is `Unknown` in the config, and
+  worth looking for only when a team is needed:
   - Women's basketball: East Coast Conference members in 1992-93 other than
     Buffalo; Centenary (1995-96 to 1998-99), Denver (1992-93 to 1997-98),
     Samford (1992-93 to 1996-97), and single years of others.

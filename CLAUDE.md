@@ -84,7 +84,9 @@ sports without structural change.
    `configs/conferences.yaml`, by school year) covers Division I in all
    seven sports: football and men's basketball from 1936, women's
    basketball from 1992-93, baseball from the 1980 season, the others from
-   2002 or 2008; older years are to come.
+   2002 or 2008; older years are to come. Never enter a season as fact
+   without a source: it is `Unknown`, or `unconfirmed` with a reason, and
+   both reach the database (`known`, `unconfirmed_reason`).
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (games and postseason uniforms done), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for
