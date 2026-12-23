@@ -8,7 +8,7 @@
 # has no softball.
 #
 # GAMES. Each game's jersey and pants, by date: every postseason game, and
-# all of 2026. The other regular seasons, 2015 on, are still to come. A game
+# all of 2025 and 2026. The regular seasons of 2015 to 2024 are still to come. A game
 # suspended and finished another day is listed for both.
 #
 # NUMBERS. In the regular season, the one the season's uniform graphic shows
@@ -40,6 +40,15 @@ programs:
       - { jersey: 2026 Gray, seasons: 2026, number: "4", player: Alyssa Faircloth }
       - { combination: [2024 Black, 2026 Black], seasons: 2026, number: "13", player: Morgan Bernardini }
       - { combination: [2024 Black, 2023 Black], seasons: 2026, number: "2", player: Abby Grace Richardson }
+      - { jersey: 2023 White Teal Trim, seasons: 2025, number: "7", player: Lexi Sosa }
+      - { jersey: 2024 White STATE, seasons: 2025, number: "22", player: Jessie Blaine }
+      - { jersey: 2024 White Script, seasons: 2025, number: "25", player: Raelin Chaffin }
+      - { jersey: 2025 White Pinstripes, seasons: 2025, number: "29", player: Sierra Sacco }
+      - { jersey: 2023 Maroon, seasons: 2025, number: "10", player: Nadia Barbary }
+      - { combination: [2023 Maroon, 2023 White], seasons: 2025, number: "9", player: Kiarra Sells }
+      - { combination: [2023 Maroon, 2024 White], seasons: 2025, number: "13", player: Morgan Bernardini }
+      - { combination: [2023 Maroon, 2025 White Pinstripes], seasons: 2025, number: "67", player: Kylee Edwards }
+      - { jersey: 2024 Black, seasons: 2025, number: "48", player: Delainey Everett }
       # The postseason: the player each game's own graphic shows.
       - { game: 2012-05-10, number: "2", player: Jessica Cooley }
       - { game: 2012-05-17, number: "7", player: "Ka'ili Smith" }
@@ -136,6 +145,7 @@ programs:
       - { element: 2025 White Pinstripes, games: [2026-05-29], file: 2025 White Pinstripes 83 WCWS }
       - { element: 2011 White, slot: pants, games: [2018-05-18], file: 2011 White Teal Belt }
       - { element: 2024 White, slot: pants, games: ["2026-02-14 game 1", "2026-02-14 game 2", 2026-04-11], file: 2024 White Teal Belt }
+      - { element: 2024 White, slot: pants, games: [2025-02-15, 2025-03-30], file: 2024 White Teal Belt }
     games:
       # 2012
       2012-05-10: [2011 Black, 2011 Black]  # Alabama
@@ -201,6 +211,59 @@ programs:
       "2024-05-18 game 1": [2024 White STATE, 2024 White]  # Stanford
       "2024-05-18 game 2": [2023 Maroon, 2023 White]  # Cal State Fullerton
       # 2025
+      "2025-02-07 game 1": [2024 White STATE, 2024 White]  # Texas Tech
+      "2025-02-07 game 2": [2024 White STATE, 2024 White]  # Duke
+      "2025-02-08 game 1": [2023 Maroon, 2023 White]  # Bethune Cookman
+      "2025-02-08 game 2": [2023 Maroon, 2023 White]  # Penn State
+      2025-02-09: [2024 Black, 2023 Black]  # Nebraska
+      2025-02-13: [2024 White Script, 2025 Maroon]  # Southern Illinois
+      "2025-02-14 game 1": [2023 Maroon, 2023 White]  # North Texas
+      "2025-02-14 game 2": [2023 Maroon, 2023 White]  # Bradley
+      2025-02-15: [2023 White Teal Trim, 2024 White]  # Bradley
+      2025-02-16: [2024 Black, 2023 Black]  # Georgia Tech
+      2025-02-18: [2023 Maroon, 2025 Maroon]  # Samford
+      "2025-02-22 game 1": [2024 White Script, 2025 Maroon]  # Louisiana Tech
+      "2025-02-22 game 2": [2024 White Script, 2025 Maroon]  # North Alabama
+      "2025-02-23 game 1": [2024 Black, 2023 Black]  # Jacksonville State
+      "2025-02-23 game 2": [2024 Black, 2023 Black]  # Miami OH
+      2025-02-26: [2024 White STATE, 2024 White]  # UAB
+      "2025-02-28 game 1": [2023 Maroon, 2025 Maroon]  # Alabama State
+      "2025-02-28 game 2": [2023 Maroon, 2025 Maroon]  # New Mexico
+      "2025-03-01 game 1": [2025 White Pinstripes, 2025 White Pinstripes]  # Northwestern State
+      "2025-03-01 game 2": [2025 White Pinstripes, 2025 White Pinstripes]  # New Mexico
+      2025-03-02: [2024 Black, 2023 Black]  # Northwestern State
+      2025-03-05: [2024 White STATE, 2024 White]  # Louisiana
+      2025-03-08: [2024 White STATE, 2024 White]  # Auburn
+      2025-03-09: [2023 Maroon, 2025 Maroon]  # Auburn
+      2025-03-10: [2025 White Pinstripes, 2025 White Pinstripes]  # Auburn
+      2025-03-12: [2024 Black, 2023 Black]  # Middle Tennessee
+      "2025-03-14 game 1": [2023 Maroon, 2024 White]  # Alabama
+      "2025-03-14 game 2": [2023 Maroon, 2024 White]  # Alabama
+      2025-03-16: [2025 White Pinstripes, 2025 White Pinstripes]  # Alabama
+      2025-03-19: [2024 White STATE, 2024 White]  # UAB
+      2025-03-21: [2023 Maroon, 2025 Maroon]  # Northwestern
+      "2025-03-22 game 1": [2025 White Pinstripes, 2025 White Pinstripes]  # Northwestern
+      "2025-03-22 game 2": [2025 White Pinstripes, 2025 White Pinstripes]  # Northwestern
+      2025-03-26: [2024 White Script, 2025 Maroon]  # Southern Miss
+      "2025-03-28 game 1": [2023 Maroon, 2025 Maroon]  # Texas
+      "2025-03-28 game 2": [2023 Maroon, 2025 Maroon]  # Texas
+      2025-03-30: [2023 White Teal Trim, 2024 White]  # Texas
+      2025-04-01: [2025 White Pinstripes, 2025 White Pinstripes]  # Central Arkansas
+      2025-04-04: [2023 Maroon, 2024 White]  # Tennessee
+      "2025-04-05 game 1": [2025 White Pinstripes, 2025 White Pinstripes]  # Tennessee
+      "2025-04-05 game 2": [2025 White Pinstripes, 2025 White Pinstripes]  # Tennessee
+      2025-04-11: [2024 White Script, 2025 Maroon]  # Missouri
+      2025-04-12: [2023 Maroon, 2025 White Pinstripes]  # Missouri
+      2025-04-13: [2024 White STATE, 2024 White]  # Missouri
+      2025-04-18: [2023 Maroon, 2025 Maroon]  # Oklahoma
+      "2025-04-20 game 1": [2025 White Pinstripes, 2025 White Pinstripes]  # Oklahoma
+      "2025-04-20 game 2": [2025 White Pinstripes, 2025 White Pinstripes]  # Oklahoma
+      "2025-04-26 game 1": [2024 White Script, 2025 Maroon]  # Kentucky
+      "2025-04-26 game 2": [2024 White Script, 2025 Maroon]  # Kentucky
+      2025-04-27: [2024 Black, 2023 Black]  # Kentucky
+      2025-05-01: [2024 White Script, 2025 Maroon]  # Ole Miss
+      2025-05-02: [2023 Maroon, 2025 Maroon]  # Ole Miss
+      2025-05-03: [2025 White Pinstripes, 2025 White Pinstripes]  # Ole Miss
       2025-05-07: [2025 White Pinstripes, 2025 White Pinstripes]  # LSU
       2025-05-16: [2024 Black, 2023 Black]  # Washington
       "2025-05-17 game 1": [2023 Maroon, 2025 Maroon]  # Texas Tech
