@@ -3325,7 +3325,7 @@ schools:
     sports:
       mens_basketball: 1976
       womens_basketball: 1992
-      baseball: 1988
+      baseball: [{ first: 1988, last: 1991 }, { first: 1993 }]
       volleyball: 2008
       soccer: 2002
 
@@ -6007,13 +6007,12 @@ schools:
     sports:
       mens_basketball: 1991
       womens_basketball: 1992
-      baseball: 1990
+      baseball: [{ first: 1990, last: 1991 }, { first: 1993 }]
       softball: 2001
       volleyball: 2008
       soccer: 2002
     baseball:
       - { conference: Independent, first: 1990, last: 1990 }
-      - { conference: Independent, first: 1992, last: 1992 }
 
   UNCW:
     all:

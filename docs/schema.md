@@ -1176,11 +1176,11 @@ the keychain or the environment. The old database's dump stays on the Mac.
   the men's basketball years left out ("Conferences" says which), and a few
   schools' years no source was found for:
   - Women's basketball: East Coast Conference members in 1992-93 other than
-    Buffalo; Centenary (1995-96 to 1998-99),
-    Denver (1992-93 to 1997-98), Samford (1992-93 to 1996-97), and single
-    years of others.
+    Buffalo; Centenary (1995-96 to 1998-99), Denver (1992-93 to 1997-98),
+    Samford (1992-93 to 1996-97), and single years of others.
   - Baseball: the eastern leagues of 1984 and 1985, the Mid-Eastern Athletic
-    Conference of 1988 to 1991, and Georgia State from 1987 to 1992.
+    Conference of 1988 to 1991, Georgia State from 1987 to 1992, and UNC
+    Greensboro and Milwaukee in 1993.
 
 ## Checked
 
