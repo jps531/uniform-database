@@ -125,6 +125,15 @@ sources:
       was near, the date is from Tennessee, Texas State, East Carolina's
       library or the Encyclopedia of Alabama, for their own stadiums.
     retrieved: 2026-12-22
+  taylorsville-baseball-records:
+    name: The site owner's Taylorsville baseball records
+    publisher: HailStateUnis
+    used_for: >-
+      Taylorsville baseball's playoff games from 2011 through 2026 and its
+      2006 state championship series: dates, scores, innings, sites and
+      coaches; each season's record; and every team's region finish.
+    retrieved: 2026-12-22
+    games: true
   southern-miss-uniforms:
     name: Southern Miss Uniforms' baseball records
     publisher: Southern Miss Uniforms
@@ -133,6 +142,13 @@ sources:
       and the conference and NCAA Tournaments of 2019, 2021 and 2022, from
       its season and tournament graphics and its 2023 notes. Also those
       tournaments' round names.
+    retrieved: 2026-12-22
+  taylorsville-uniforms:
+    name: The site owner's Taylorsville uniform records
+    publisher: HailStateUnis
+    used_for: >-
+      What Taylorsville baseball wore in every playoff game from 2011
+      through 2026 and in the 2006 state championship series.
     retrieved: 2026-12-22
   msu-baseball-season-stats:
     name: Mississippi State baseball season statistics, 2011-2019

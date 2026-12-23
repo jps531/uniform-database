@@ -1,0 +1,122 @@
+# Region finishes in high school baseball's MHSAA playoffs, for
+# scripts/database/seeds.py: where Taylorsville and every team it met
+# finished in its own region that season (docs/schema.md, "Tournament seeds").
+#
+# SOURCE. The site owner's own records. Where the playoff engine's region
+# lists have the school, every region from 2016 to 2021 and from 2024 on is
+# football's too; in 2022 and 2023 baseball's Class 1A regions were its own.
+# Between 2013 and 2015 Regions 7 and 8 of Class 2A traded numbers and back,
+# as the owner confirms.
+
+sport: baseball
+
+tournaments:
+  - event: MHSAA Playoffs
+    season: 2006
+    region:
+      Region 4-2A: { Simmons: 1 }
+      Region 7-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2011
+    region:
+      Region 1-2A: { Mantachie: 1 }
+      Region 6-2A: { Loyd Star: 2, Wesson: 1 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { Bassfield: 2 }
+  - event: MHSAA Playoffs
+    season: 2012
+    region:
+      Region 2-2A: { Bruce: 1 }
+      Region 6-2A: { Union: 2, Clarkdale: 1 }
+      Region 7-2A: { Wesson: 2 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2013
+    region:
+      Region 1-2A: { East Union: 1 }
+      Region 6-2A: { Union: 3 }
+      Region 7-2A: { Wesson: 1, Loyd Star: 2 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2014
+    region:
+      Region 2-2A: { Eupora: 3 }
+      Region 5-2A: { Enterprise Clarke: 2 }
+      Region 7-2A: { Taylorsville: 1 }
+      Region 8-2A: { Loyd Star: 2, West Lincoln: 3 }
+  - event: MHSAA Playoffs
+    season: 2015
+    region:
+      Region 2-2A: { East Webster: 1 }
+      Region 5-2A: { Clarkdale: 2 }
+      Region 6-2A: { Leake County: 4, Madison St. Joseph: 1 }
+      Region 7-2A: { Loyd Star: 1 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2016
+    region:
+      Region 6-2A: { Lake: 2 }
+      Region 7-2A: { Bassfield: 4, Loyd Star: 1 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2017
+    region:
+      Region 5-2A: { Clarkdale: 2 }
+      Region 6-2A: { Puckett: 4, Madison St. Joseph: 1 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2018
+    region:
+      Region 5-2A: { Taylorsville: 2 }
+      Region 6-2A: { Madison St. Joseph: 1 }
+      Region 7-2A: { Loyd Star: 1 }
+      Region 8-2A: { St. Patrick: 3 }
+  - event: MHSAA Playoffs
+    season: 2019
+    region:
+      Region 2-2A: { Calhoun City: 1 }
+      Region 5-2A: { Taylorsville: 1 }
+      Region 6-2A: { Puckett: 4, Mize: 1, Madison St. Joseph: 2 }
+      Region 7-2A: { Enterprise Lincoln: 2 }
+  - event: MHSAA Playoffs
+    season: 2021
+    region:
+      Region 1-2A: { East Union: 1 }
+      Region 5-2A: { Taylorsville: 1, Mize: 4 }
+      Region 6-2A: { Scott Central: 3 }
+      Region 7-2A: { Loyd Star: 1 }
+      Region 8-2A: { North Forrest: 4 }
+  - event: MHSAA Playoffs
+    season: 2022
+    region:
+      Region 5-1A: { Sebastopol: 2 }
+      Region 7-1A: { Taylorsville: 1 }
+      Region 8-1A: { Salem: 4, Resurrection: 1 }
+  - event: MHSAA Playoffs
+    season: 2023
+    region:
+      Region 5-1A: { Noxapater: 4, Ethel: 1 }
+      Region 7-1A: { Taylorsville: 1 }
+      Region 8-1A: { Lumberton: 3 }
+  - event: MHSAA Playoffs
+    season: 2024
+    region:
+      Region 2-1A: { Pine Grove: 1 }
+      Region 5-1A: { Shaw: 4 }
+      Region 6-1A: { Nanih Waiya: 2 }
+      Region 7-1A: { Taylorsville: 1 }
+      Region 8-1A: { Enterprise Lincoln: 2, Resurrection: 1 }
+  - event: MHSAA Playoffs
+    season: 2025
+    region:
+      Region 4-1A: { West Union: 1 }
+      Region 6-1A: { Ethel: 4 }
+      Region 7-1A: { Taylorsville: 1 }
+      Region 8-1A: { Enterprise Lincoln: 2, Resurrection: 3, Sacred Heart: 1 }
+  - event: MHSAA Playoffs
+    season: 2026
+    region:
+      Region 2-1A: { West Union: 1 }
+      Region 5-1A: { Noxapater: 1 }
+      Region 7-1A: { West Lincoln: 2 }
+      Region 8-1A: { Taylorsville: 3, Resurrection: 2, Stringer: 1 }
