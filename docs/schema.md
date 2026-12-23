@@ -997,6 +997,13 @@ output. Run it after the games; a rerun replaces the seeds.
   seeds for those years. In 1990, 1997 and 1998 the College World Series
   also seeded its eight teams, and its 9 games carry those seeds
   (`world_series`) beside the regional ones.
+- **Softball** (`configs/imports/softball_seeds.yaml`): Mississippi State's
+  66 NCAA and SEC Tournament entries since 2012, from the owner's graphics.
+  National and SEC Tournament seeds were checked against Wikipedia's page
+  for each tournament, which corrected two; regional seeds are the
+  graphics' alone. Loaded into a
+  scratch database: 149 seeds (96 regional, 17 national, 36 SEC Tournament),
+  a second run changing nothing.
 - **Men's basketball** (`configs/imports/mens_basketball_seeds.yaml`):
   Mississippi State's 113 NCAA, NIT and SEC Tournament games, read from
   Wikipedia's page for each tournament. Loaded into a scratch database: 207
