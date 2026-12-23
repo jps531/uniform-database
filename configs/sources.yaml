@@ -134,6 +134,13 @@ sources:
       its season and tournament graphics and its 2023 notes. Also those
       tournaments' round names.
     retrieved: 2026-12-22
+  taylorsville-uniforms:
+    name: The site owner's Taylorsville uniform records
+    publisher: HailStateUnis
+    used_for: >-
+      What Taylorsville baseball wore in every playoff game from 2011
+      through 2026 and in the 2006 state championship series.
+    retrieved: 2026-12-22
   msu-baseball-season-stats:
     name: Mississippi State baseball season statistics, 2011-2019
     publisher: Mississippi State Athletics

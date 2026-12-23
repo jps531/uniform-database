@@ -276,13 +276,14 @@ def test_uniform_mapping_names_real_elements(config):
     assert missing == []
 
 
-def test_uniforms_listed_by_game_build():
+@pytest.mark.parametrize("config", ["usm_baseball_uniforms.yaml", "hs_baseball_uniforms.yaml"])
+def test_uniforms_listed_by_game_build(config):
     """A uniform config that lists its own games needs no dump, so CI builds it whole against the inventory."""
     import elements
     import hs_uniforms
 
-    config = Path("configs/imports/usm_baseball_uniforms.yaml")
-    (p,) = hs_uniforms.build(REPO, None, REPO / elements.INVENTORY, config)["programs"]
+    path = Path("configs/imports") / config
+    (p,) = hs_uniforms.build(REPO, None, REPO / elements.INVENTORY, path)["programs"]
     assert p["games"] and p["unshown"] == [] and all(g["number"] for g in p["games"])
 
 

@@ -1,0 +1,181 @@
+# What Taylorsville baseball wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/hs_baseball_uniforms.yaml.
+#
+# SOURCE. The site owner's own records of each game's hat, jersey and pants,
+# and the owner's picture of every valid combination, with which each one
+# here agrees.
+#
+# GAMES. Every playoff game in hs_baseball.yaml, by date; a game suspended
+# and finished another day is listed for both.
+#
+# NUMBERS. 12 on every jersey: the owner's own, from 2013 to 2016.
+
+sport: baseball
+reviewed_by: jps531
+slots: [hat, jersey, pants]
+
+programs:
+  - team: Taylorsville
+    numbers:
+      - { number: "12", player: Paul Sullivan }
+    games:
+      # 2006
+      2006-05-12: [2006 White, 2006 White, 2006 White]  # Simmons
+      2006-05-15: [2006 White, 2006 Green, 2006 White]  # Simmons
+      # 2011
+      2011-04-29: [2009 White, 2009 White, 2009 White]  # Bassfield
+      2011-04-30: [2010 Green, 2010 Green, 2008 Gray]  # Bassfield
+      2011-05-06: [2009 White, 2009 White, 2009 White]  # Loyd Star
+      2011-05-07: [2010 Green, 2010 Green, 2008 Gray]  # Loyd Star
+      2011-05-09: [2009 White, 2009 White, 2009 White]  # Loyd Star
+      2011-05-12: [2009 White, 2009 White, 2009 White]  # Wesson
+      2011-05-13: [2010 Green, 2010 Green, 2008 Gray]  # Wesson
+      2011-05-14: [2009 White, 2009 White, 2009 White]  # Wesson
+      2011-05-18: [2010 Green, 2010 Green, 2008 Gray]  # Mantachie
+      2011-05-20: [2009 White, 2009 White, 2009 White]  # Mantachie
+      # 2012
+      2012-04-26: [2009 White, 2012 White B, 2012 White]  # Union
+      2012-04-27: [2010 Green, 2010 Green, 2008 Gray]  # Union
+      2012-04-28: [2009 White, 2012 White B, 2012 White]  # Union
+      2012-05-04: [2009 White, 2012 White B, 2012 White]  # Wesson
+      2012-05-05: [2010 Green, 2010 Green, 2008 Gray]  # Wesson
+      2012-05-10: [2010 Green, 2010 Green, 2008 Gray]  # Clarkdale
+      2012-05-11: [2009 White, 2012 White B, 2012 White]  # Clarkdale
+      "2012-05-19 game 1": [2009 White, 2012 White B, 2012 White]  # Bruce
+      "2012-05-19 game 2": [2010 Green, 2010 Green, 2008 Gray]  # Bruce
+      # 2013
+      2013-05-04: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Union
+      2013-05-06: [2013 Green White Panel, 2012 White B, 2012 White]  # Union
+      2013-05-11: [2013 Green White Panel, 2012 White B, 2012 White]  # Wesson
+      2013-05-13: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Wesson
+      2013-05-16: [2013 Green White Panel, 2012 White B, 2012 White]  # Loyd Star
+      2013-05-18: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Loyd Star
+      2013-05-22: [2013 Green White Panel, 2013 Green, 2013 Gray]  # East Union
+      2013-05-24: [2013 Green White Panel, 2012 White B, 2012 White]  # East Union
+      # 2014
+      2014-05-01: [2013 Green White Panel, 2012 White B, 2012 White]  # Loyd Star
+      2014-05-02: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Loyd Star
+      2014-05-10: [2013 Green White Panel, 2012 White B, 2012 White]  # West Lincoln
+      2014-05-12: [2013 Green White Panel, 2013 Green, 2013 Gray]  # West Lincoln
+      2014-05-16: [2013 Green White Panel, 2012 White B, 2012 White]  # Enterprise Clarke
+      2014-05-17: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Enterprise Clarke
+      2014-05-18: [2013 Green White Panel, 2012 White B, 2012 White]  # Enterprise Clarke
+      2014-05-21: [2013 Green White Panel, 2012 White B, 2012 White]  # Eupora
+      2014-05-23: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Eupora
+      # 2015
+      "2015-04-23 game 1": [2013 Green White Panel, 2012 White B, 2012 White]  # Leake County
+      "2015-04-23 game 2": [2013 Green White Panel, 2012 White B, 2012 White]  # Leake County
+      2015-04-28: [2013 Green White Panel, 2012 White B, 2012 White]  # Clarkdale
+      2015-05-01: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Clarkdale
+      2015-05-05: [2013 Green White Panel, 2012 White B, 2012 White]  # Madison St. Joseph
+      2015-05-07: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Madison St. Joseph
+      2015-05-08: [2013 Green White Panel, 2012 White B, 2012 White]  # Madison St. Joseph
+      2015-05-12: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Loyd Star
+      2015-05-14: [2013 Green White Panel, 2012 White B, 2012 White]  # Loyd Star
+      2015-05-20: [2013 Green White Panel, 2013 Green, 2013 Gray]  # East Webster
+      2015-05-21: [2013 Green White Panel, 2012 White B, 2012 White]  # East Webster
+      2015-05-23: [2013 Green White Panel, 2012 White B, 2012 White]  # East Webster
+      # 2016
+      2016-04-22: [2013 Green White Panel, 2012 White B, 2012 White]  # Bassfield
+      2016-04-23: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Bassfield
+      2016-04-29: [2013 Green White Panel, 2012 White B, 2012 White]  # Lake
+      2016-05-02: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Lake
+      2016-05-06: [2013 Green White Panel, 2013 Green, 2013 Gray]  # Loyd Star
+      2016-05-07: [2013 Green White Panel, 2012 White B, 2012 White]  # Loyd Star
+      2016-05-09: [2013 Green White Panel, 2014 Gold, 2013 Gray]  # Loyd Star
+      # 2017
+      2017-04-21: [2013 Green White Panel, 2017 White, 2017 White]  # Puckett
+      2017-04-22: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Puckett
+      2017-04-28: [2013 Green White Panel, 2017 White, 2017 White]  # Clarkdale
+      2017-04-29: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Clarkdale
+      2017-05-05: [2013 Green White Panel, 2017 White, 2017 White]  # Madison St. Joseph
+      2017-05-06: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Madison St. Joseph
+      # 2018
+      2018-04-20: [2013 Green White Panel, 2017 White, 2017 White]  # St. Patrick
+      2018-04-21: [2013 Green White Panel, 2017 Green, 2017 Gray]  # St. Patrick
+      2018-04-27: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Loyd Star
+      2018-04-28: [2013 Green White Panel, 2017 White, 2017 White]  # Loyd Star
+      2018-05-03: [2013 Green White Panel, 2018 Gray, 2018 Gray]  # Madison St. Joseph
+      2018-05-04: [2013 Green White Panel, 2017 White, 2017 White]  # Madison St. Joseph
+      2018-05-07: [2013 Green White Panel, 2017 Green, 2017 White]  # Madison St. Joseph
+      # 2019
+      2019-04-19: [2013 Green White Panel, 2017 White, 2017 White]  # Puckett
+      2019-04-20: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Puckett
+      2019-04-26: [2013 Green White Panel, 2017 White, 2017 White]  # Enterprise Lincoln
+      2019-04-27: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Enterprise Lincoln
+      2019-04-29: [2013 Green White Panel, 2017 White, 2017 White]  # Enterprise Lincoln
+      2019-05-02: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Mize
+      2019-05-03: [2013 Green White Panel, 2017 White, 2017 White]  # Mize
+      2019-05-10: [2013 Green White Panel, 2017 White, 2017 White]  # Madison St. Joseph
+      2019-05-11: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Madison St. Joseph
+      2019-05-15: [2013 Green White Panel, 2017 Green, 2017 Gray]  # Calhoun City
+      2019-05-17: [2013 Green White Panel, 2017 White, 2017 White]  # Calhoun City
+      2019-05-18: [2013 Green White Panel, 2017 White, 2017 White]  # Calhoun City
+      # 2021
+      "2021-04-29 game 1": [2021 White, 2020 White, 2017 White]  # North Forrest
+      "2021-04-29 game 2": [2021 White, 2020 White, 2017 White]  # North Forrest
+      2021-05-06: [2021 White, 2020 White, 2017 White]  # Scott Central
+      2021-05-07: [2021 Green, 2017 Green, 2017 Gray]  # Scott Central
+      2021-05-14: [2021 White, 2020 White, 2017 White]  # Mize
+      2021-05-15: [2021 Green, 2017 Green, 2017 Gray]  # Mize
+      2021-05-21: [2021 Green, 2021 Gold, 2017 Gray]  # Loyd Star
+      2021-05-22: [2021 White, 2020 White, 2017 White]  # Loyd Star
+      2021-05-24: [2021 Green, 2017 Green, 2017 Gray]  # Loyd Star
+      2021-06-02: [2021 Green, 2017 Green, 2017 Gray]  # East Union
+      2021-06-04: [2021 White, 2020 White, 2017 White]  # East Union
+      # 2022
+      2022-04-22: [2021 White, 2022 White Pinstripes, 2022 White Pinstripes]  # Salem
+      2022-04-23: [2021 Green, 2022 Green, 2017 Gray]  # Salem
+      2022-04-29: [2021 White, 2022 White Pinstripes, 2022 White Pinstripes]  # Sebastopol
+      2022-04-30: [2021 White, 2022 Green, 2017 White]  # Sebastopol
+      2022-05-06: [2021 White, 2022 White Pinstripes, 2022 White Pinstripes]  # Resurrection
+      2022-05-07: [2021 Green, 2022 Green, 2017 Gray]  # Resurrection
+      2022-05-09: [2021 White, 2022 White Pinstripes, 2022 White Pinstripes]  # Resurrection
+      # 2023
+      2023-04-25: [2021 White, 2022 White Pinstripes, 2022 White Pinstripes]  # Noxapater
+      2023-04-28: [2021 Green, 2021 Gold, 2017 Gray]  # Noxapater
+      2023-05-02: [2021 White, 2020 White, 2017 White]  # Lumberton
+      2023-05-08: [2021 White, 2022 Green, 2017 White]  # Lumberton
+      2023-05-11: [2021 White, 2020 White, 2017 White]  # Ethel
+      2023-05-13: [2021 Green, 2021 Gold, 2017 Gray]  # Ethel
+      2023-05-15: [2021 White, 2022 Green, 2017 White]  # Ethel
+      # 2024
+      "2024-04-19 game 1": [2024 Green White Panel, 2022 Green, 2017 White]  # Shaw
+      "2024-04-19 game 2": [2024 Green White Panel, 2022 Green, 2017 White]  # Shaw
+      2024-04-26: [2024 Green White Panel, 2022 White Pinstripes, 2022 White Pinstripes]  # Nanih Waiya
+      2024-04-27: [2024 Green White Panel, 2022 Green, 2017 White]  # Nanih Waiya
+      2024-05-02: [2024 Green White Panel, 2022 White Pinstripes, 2022 White Pinstripes]  # Enterprise Lincoln
+      2024-05-03: [2024 Green White Panel, 2021 Gold, 2017 Gray]  # Enterprise Lincoln
+      2024-05-04: [2024 Green White Panel, 2022 Green, 2017 White]  # Enterprise Lincoln
+      2024-05-10: [2024 Green White Panel, 2022 White Pinstripes, 2022 White Pinstripes]  # Resurrection
+      2024-05-11: [2024 Green White Panel, 2022 Green, 2017 White]  # Resurrection
+      2024-05-13: [2024 Green White Panel, 2022 White Pinstripes, 2022 White Pinstripes]  # Resurrection
+      2024-05-22: [2024 Green White Panel, 2022 White Pinstripes, 2022 White Pinstripes]  # Pine Grove
+      "2024-05-23 game 1": [2024 Green White Panel, 2021 Gold, 2017 White]  # Pine Grove
+      "2024-05-23 game 2": [2024 Green White Panel, 2021 Gold, 2022 White Pinstripes]  # Pine Grove
+      # 2025
+      2025-04-17: [2025 Green, 2025 White, 2025 White]  # Ethel
+      2025-04-18: [2025 Green, 2025 Gray, 2025 Gray]  # Ethel
+      2025-04-26: [2025 Green, 2025 White, 2025 White]  # Enterprise Lincoln
+      2025-04-27: [2025 Green, 2025 Gray, 2025 Gray]  # Enterprise Lincoln
+      2025-05-02: [2025 Green, 2025 White, 2025 White]  # Resurrection
+      2025-05-05: [2025 Green, 2025 Gray, 2025 Gray]  # Resurrection
+      2025-05-12: [2025 Green, 2025 Gray, 2025 Gray]  # Sacred Heart
+      2025-05-13: [2025 Green, 2025 White, 2025 White]  # Sacred Heart
+      2025-05-14: [2025 Green White Panel, 2021 Gold, 2017 Gray]  # Sacred Heart
+      2025-05-20: [2025 Green, 2025 Gray, 2025 Gray]  # West Union
+      2025-05-23: [2025 Green, 2025 White, 2025 White]  # West Union
+      # 2026
+      2026-04-17: [2026 Camo, 2025 Gray, 2025 Gray]  # West Lincoln
+      2026-04-18: [2026 Camo, 2021 Gold, 2017 White]  # West Lincoln
+      2026-04-23: [2026 Camo, 2025 Gray, 2025 Gray]  # Noxapater
+      2026-04-24: [2026 Camo, 2021 Gold, 2017 White]  # Noxapater
+      2026-04-27: [2026 Camo, 2021 Gold, 2017 White]  # Noxapater
+      2026-05-02: [2026 Camo, 2025 Gray, 2025 Gray]  # Resurrection
+      2026-05-04: [2026 Camo, 2021 Gold, 2017 White]  # Resurrection
+      2026-05-11: [2026 Camo, 2025 Gray, 2025 Gray]  # Stringer
+      2026-05-12: [2026 Camo, 2021 Gold, 2017 White]  # Stringer
+      2026-05-13: [2026 Camo, 2021 Gold, 2017 Gray]  # Stringer
+      2026-05-20: [2026 Camo, 2021 Gold, 2017 White]  # West Union
+      2026-05-21: [2026 Camo, 2025 Gray, 2025 Gray]  # West Union
+      2026-05-23: [2026 Camo, 2025 Gray, 2025 Gray]  # West Union
