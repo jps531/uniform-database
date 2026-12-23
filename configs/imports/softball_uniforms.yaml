@@ -8,7 +8,7 @@
 # has no softball.
 #
 # GAMES. Each game's jersey and pants, by date: every postseason game, and
-# all of 2024 to 2026. The regular seasons of 2015 to 2023 are still to come. A game
+# all of 2023 to 2026. The regular seasons of 2015 to 2022 are still to come. A game
 # suspended and finished another day is listed for both.
 #
 # NUMBERS. In the regular season, the one the season's uniform graphic shows
@@ -54,6 +54,15 @@ programs:
       - { jersey: 2024 White Script, seasons: 2024, number: "28", player: Aspen Wesley }
       - { jersey: 2023 Maroon, seasons: 2024, number: "74", player: Ella Wesolowski }
       - { jersey: 2024 Black, seasons: 2024, number: "29", player: Sierra Sacco }
+      - { jersey: 2022 White, seasons: 2023, number: "55", player: Josey Marron }
+      - { jersey: 2023 Maroon, seasons: 2023, number: "6", player: Paige Cook }
+      - { combination: [2023 Maroon, 2022 Maroon], seasons: 2023, number: "34", player: Matalasi Faapito }
+      - { jersey: 2021 Black, seasons: 2023, number: "20", player: Aquana Brownlee }
+      - { jersey: 2018 White STATE, seasons: 2023, number: "14", player: "Chloe Malau'ulu" }
+      - { combination: [2018 White STATE, 2023 White], seasons: 2023, number: "1", player: Macy Graf }
+      - { jersey: 2019 Teal, seasons: 2023, number: "28", player: Aspen Wesley }
+      - { jersey: 2023 White Teal Trim, seasons: 2023, number: "44", player: Jackie McKenna }
+      - { jersey: 2021 Maroon, seasons: 2023, number: "12", player: Brylie St. Clair }
       # The postseason: the player each game's own graphic shows.
       - { game: 2012-05-10, number: "2", player: Jessica Cooley }
       - { game: 2012-05-17, number: "7", player: "Ka'ili Smith" }
@@ -152,6 +161,7 @@ programs:
       - { element: 2024 White, slot: pants, games: ["2026-02-14 game 1", "2026-02-14 game 2", 2026-04-11], file: 2024 White Teal Belt }
       - { element: 2024 White, slot: pants, games: [2025-02-15, 2025-03-30], file: 2024 White Teal Belt }
       - { element: 2024 White, slot: pants, games: ["2024-02-09 game 1", "2024-02-09 game 2", 2024-04-13], file: 2024 White Teal Belt }
+      - { element: 2018 White STATE, games: [2023-02-18, 2023-02-26, 2023-03-19], file: 2018 White STATE 14 Captain }
     games:
       # 2012
       2012-05-10: [2011 Black, 2011 Black]  # Alabama
@@ -210,6 +220,58 @@ programs:
       2022-05-27: [2022 White, 2022 Maroon]  # Arizona
       2022-05-28: [2021 Maroon, 2022 Maroon]  # Arizona
       # 2023
+      2023-02-09: [2022 White, 2022 Maroon]  # FAU
+      "2023-02-10 game 1": [2023 Maroon, 2023 White]  # Loyola Chicago
+      "2023-02-10 game 2": [2023 Maroon, 2023 White]  # Bethune Cookman
+      "2023-02-11 game 1": [2021 Black, 2023 Black]  # Iowa
+      "2023-02-11 game 2": [2021 Black, 2023 Black]  # Stony Brook
+      "2023-02-17 game 1": [2022 White, 2022 Maroon]  # Indiana
+      "2023-02-17 game 2": [2022 White, 2022 Maroon]  # Arizona
+      2023-02-18: [2018 White STATE, 2011 White]  # Michigan
+      "2023-02-19 game 1": [2023 Maroon, 2023 White]  # USF
+      "2023-02-19 game 2": [2023 Maroon, 2023 White]  # UCF
+      "2023-02-24 game 1": [2022 White, 2022 Maroon]  # Tulsa
+      "2023-02-24 game 2": [2022 White, 2022 Maroon]  # South Alabama
+      "2023-02-25 game 1": [2023 Maroon, 2023 White]  # Louisiana Tech
+      "2023-02-25 game 2": [2023 Maroon, 2023 White]  # Furman
+      2023-02-26: [2018 White STATE, 2011 White]  # Furman
+      2023-02-28: [2023 Maroon, 2022 Maroon]  # MS Valley State
+      "2023-03-03 game 1": [2023 Maroon, 2023 White]  # Dartmouth
+      "2023-03-03 game 2": [2023 Maroon, 2023 White]  # Abilene Christian
+      "2023-03-04 game 1": [2019 Teal, 2019 White Teal Trim]  # Murray State
+      "2023-03-04 game 2": [2019 Teal, 2019 White Teal Trim]  # Abilene Christian
+      2023-03-05: [2021 Black, 2023 Black]  # Murray State
+      2023-03-09: [2021 Black, 2023 Black]  # SE Louisiana
+      2023-03-10: [2023 Maroon, 2023 White]  # Oklahoma
+      "2023-03-11 game 1": [2022 White, 2022 Maroon]  # Oklahoma
+      "2023-03-11 game 2": [2022 White, 2022 Maroon]  # Omaha
+      2023-03-14: [2021 Maroon, 2022 Maroon]  # North Dakota State
+      2023-03-15: [2021 Black, 2023 Black]  # Purdue
+      2023-03-17: [2022 White, 2022 Maroon]  # South Carolina
+      2023-03-18: [2023 Maroon, 2023 White]  # South Carolina
+      2023-03-19: [2018 White STATE, 2011 White]  # South Carolina
+      2023-03-24: [2023 Maroon, 2023 White]  # Georgia
+      2023-03-25: [2022 White, 2022 Maroon]  # Georgia
+      2023-03-29: [2022 White, 2022 Maroon]  # ULM
+      2023-03-31: [2022 White, 2022 Maroon]  # Arkansas
+      2023-04-01: [2023 Maroon, 2022 Maroon]  # Arkansas
+      2023-04-02: [2018 White STATE, 2023 White]  # Arkansas
+      2023-04-08: [2023 Maroon, 2023 White]  # Texas A&M
+      2023-04-09: [2022 White, 2022 Maroon]  # Texas A&M
+      2023-04-10: [2021 Black, 2023 Black]  # Texas A&M
+      2023-04-14: [2022 White, 2022 Maroon]  # Alabama
+      2023-04-15: [2023 Maroon, 2023 White]  # Alabama
+      2023-04-16: [2021 Black, 2023 Black]  # Alabama
+      2023-04-19: [2021 Black, 2023 Black]  # Memphis
+      2023-04-21: [2023 Maroon, 2022 Maroon]  # LSU
+      2023-04-22: [2023 White Teal Trim, 2019 White Teal Trim]  # LSU
+      2023-04-23: [2022 White, 2022 Maroon]  # LSU
+      2023-04-28: [2022 White, 2022 Maroon]  # Kentucky
+      2023-04-29: [2023 Maroon, 2023 White]  # Kentucky
+      2023-04-30: [2021 Black, 2023 Black]  # Kentucky
+      2023-05-05: [2022 White, 2022 Maroon]  # Auburn
+      2023-05-06: [2023 Maroon, 2023 White]  # Auburn
+      2023-05-07: [2021 Black, 2023 Black]  # Auburn
       2023-05-09: [2022 White, 2022 Maroon]  # Missouri
       # 2024
       "2024-02-09 game 1": [2023 White Teal Trim, 2024 White]  # UAB

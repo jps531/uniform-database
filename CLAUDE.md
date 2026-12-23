@@ -85,7 +85,7 @@ sports without structural change.
    basketball for every Division I school, from 1936; their other sports are
    to come (Mississippi State's and Southern Miss's are in).
    **Programs for the first launch, in order** (each from the owner's
-   records): Taylorsville baseball, Mississippi State softball (games, postseason uniforms and 2024 to 2026 done), Taylorsville
+   records): Taylorsville baseball, Mississippi State softball (games, postseason uniforms and 2023 to 2026 done), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
@@ -93,7 +93,7 @@ sports without structural change.
    come from the owner's own records, listed game by game in
    `configs/imports/usm_baseball_uniforms.yaml` (no --dump needed), and
    Taylorsville baseball's in `hs_baseball_uniforms.yaml`, and Mississippi
-   State softball's (the postseason and 2024 to 2026 so far) in `softball_uniforms.yaml`. Their
+   State softball's (the postseason and 2023 to 2026 so far) in `softball_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
