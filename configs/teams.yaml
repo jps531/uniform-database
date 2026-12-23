@@ -545,8 +545,7 @@ teams:
   UNC: { aliases: [North Carolina] }
   UNC Asheville:
   UNC Greensboro:
-  UNC Wilmington:
-  UNCW:
+  UNCW: { aliases: [UNC Wilmington] }
   Union: { mshs: true }
   UNLV:
   USC:

@@ -4002,7 +4002,7 @@ schools:
     sports:
       mens_basketball: 1991
 
-  UNC Wilmington:
+  UNCW:
     all:
       - { conference: Independent, first: 1976, last: 1983 }
       - { conference: Coastal Athletic Association, first: 1984 }
