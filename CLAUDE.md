@@ -74,9 +74,9 @@ sports without structural change.
    Mississippi State baseball's uniforms through
    `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
    Tournament seeds load from a reviewed config a sport
-   (`scripts/database/seeds.py`): baseball's and
+   (`scripts/database/seeds.py`): baseball's, softball's and
    men's and women's basketball's are done
-   (`configs/imports/baseball_seeds.yaml`, `mens_basketball_seeds.yaml`,
+   (`configs/imports/baseball_seeds.yaml`, `softball_seeds.yaml`, `mens_basketball_seeds.yaml`,
    `womens_basketball_seeds.yaml`), and Raleigh's and Taylorsville's region
    finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
    `hs_baseball_seeds.yaml`).
