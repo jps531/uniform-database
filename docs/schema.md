@@ -54,8 +54,10 @@ sources write to them:
 - `team_aliases`: other spellings. An alias can be another team's name, so
   it is never unique.
 - `team_names`: names a team really had before a rename, each over a span
-  of seasons (Memphis was Memphis State through 1993), from `former_names`
-  in `teams.yaml`. A game shows the name the team had that season: the
+  of school years, by the year each began (Memphis was Memphis State
+  through 1993), from `former_names` in `teams.yaml`. A spring sport's
+  season falls in the school year before: IUPUI, renamed in July 2024,
+  through 2023, is football's 2023 season and softball's 2024. A game shows the name the team had that season: the
   view `appearance_names` gives each appearance its name, the former name
   whose seasons cover the game's season, else its display name, else its
   folder name. The game's season is the appearance's, or the other side's
