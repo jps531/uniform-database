@@ -26,7 +26,7 @@ say something:
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
-| `conferences`, `conference_memberships` | a conference history, source still to be chosen |
+| `conferences`, `conference_names`, `conference_memberships` | `configs/conferences.yaml`, by `conferences.py` |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
 | `tags`, `game_tags` | by hand, and by rules in the loader |
 | `legacy_rows` | the legacy MySQL database |
@@ -69,10 +69,14 @@ sources write to them:
   recalled and were confirmed in review.
 - `programs`: a team in a sport. Seasons, elements and combinations belong
   to one.
-- `conferences` and `conference_memberships`: a program's conference over
-  a span of seasons, as the playoff engine keeps regions. By program, not
-  team, since a school's baseball can be in a different conference from
-  its football. A season's conference is the membership that covers it.
+- `conferences`, `conference_names` and `conference_memberships`: a
+  program's conference over a span of seasons, as the playoff engine keeps
+  regions. By program, not team, since a school's baseball can be in a
+  different conference from its football. A season's conference is the
+  membership that covers it: one with no conference means independent, and
+  no membership means it isn't recorded. The view `program_conferences`
+  gives each with the conference's name at the time. "Conferences", below,
+  has how it is loaded.
 - `coaches`: a coach as a person, once, so one coach's seasons at every
   school they led can be listed together.
 - `seasons` and `season_coaches`: a program's season. `year_start` is the
@@ -981,6 +985,37 @@ output. Run it after the games; a rerun replaces the seeds.
   pairings; the config says how. Loaded into a scratch database: 232 seeds,
   both teams seeded in every game; a second run changed nothing.
 
+### Conferences
+
+`conferences.py` loads `configs/conferences.yaml`, a reviewed list: each
+conference with its names over time, and each college's conference in every
+sport recorded. The list is by school year (2022 is 2022-23), because schools
+move in the summer and take most of their sports with them: one line for `all`
+of them, and a sport's own spans where it differs. The loader writes each
+sport's own seasons, so Southern Miss's move to the Sun Belt in 2022 is
+football's 2022 season and baseball's 2023. `sports.spring` marks the sports
+whose season's year is the one the school year ends in; `conference_names`
+keeps school years, and `program_conferences` turns them into seasons too.
+
+A year with no conference is a gap, reported and never guessed. A load checks
+the list against the games: a game counted as a conference game must be
+between two teams of one conference that season. One with a team whose
+conference isn't recorded yet is only counted.
+
+Recorded so far are Mississippi State and Southern Miss, in the sports and
+from the years the file gives. Their football is CollegeFootballData's in
+every season from 1936 to 2026, divisions included, and their men's
+basketball CollegeBasketballData's, except Southern Miss's from 1982-83 to
+1994-95, which it leaves out: Wikipedia's page on the Metro Conference gives
+those. Mississippi State's baseball and volleyball are from Wikipedia's pages
+on the teams, and its softball from there and softballR-data, which
+republishes the NCAA's team histories and gives Southern Miss's softball.
+Southern Miss's baseball is from Wikipedia's pages on its conferences.
+
+Two traps for the schools to come. The NCAA's lists call the Big East of
+before 2013 the American. And Wikipedia's dates are the calendar years a
+school joined and left, so its last school year is the one before.
+
 ## Sources
 
 `configs/sources.yaml` lists every source the database is drawn from or
@@ -1006,9 +1041,8 @@ the keychain or the environment. The old database's dump stays on the Mac.
 
 ## Open questions
 
-- **A source for conference history** for every D1 program, not just the
-  tracked ones. To check: whether CollegeFootballData and
-  CollegeBasketballData give a team's conference by season.
+- **The rest of the conference history**: every Division I program, not
+  just the tracked ones ("Conferences" says what is recorded so far).
 
 ## Checked
 

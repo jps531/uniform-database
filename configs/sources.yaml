@@ -38,7 +38,8 @@ sources:
     url: https://collegefootballdata.com
     used_for: >-
       Mississippi State's (from 1936) and Southern Miss's (from 1987)
-      football schedules, scores, sites and venues.
+      football schedules, scores, sites and venues, and their football
+      conferences and divisions from 1936.
     games: true
   cbbd:
     name: CollegeBasketballData
@@ -46,7 +47,8 @@ sources:
     url: https://collegebasketballdata.com
     used_for: >-
       Mississippi State men's basketball schedules, scores, sites and
-      venues from 2010-11 on.
+      venues from 2010-11 on, and Mississippi State's and Southern Miss's
+      men's basketball conferences.
     games: true
   engine:
     name: Mississippi High School Football
@@ -205,3 +207,19 @@ sources:
       Every Southern Miss football game from 1987 checked against its
       all-time results: bowls, forfeits, scores, and head coaches.
     retrieved: 2026-12-20
+  softballr-data:
+    name: softballR-data
+    publisher: SportsDataverse
+    url: https://github.com/sportsdataverse/softballR-data
+    used_for: >-
+      Mississippi State's and Southern Miss's softball conferences by season,
+      from the NCAA's team histories.
+    retrieved: 2026-12-23
+  wikipedia-conferences:
+    name: Wikipedia conference and team pages
+    publisher: Wikipedia
+    url: https://en.wikipedia.org
+    used_for: >-
+      When Mississippi State and Southern Miss joined and left their
+      conferences, and the conferences' names over time.
+    retrieved: 2026-12-23

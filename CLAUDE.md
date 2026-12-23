@@ -77,6 +77,9 @@ sports without structural change.
    `womens_basketball_seeds.yaml`), and Raleigh's and Taylorsville's region
    finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
    `hs_baseball_seeds.yaml`).
+   Conference history (`scripts/database/conferences.py`,
+   `configs/conferences.yaml`, by school year) is begun: Mississippi State
+   and Southern Miss so far, every other Division I school to come.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball, Taylorsville
    softball, Mississippi State soccer and volleyball, then football for
@@ -149,6 +152,8 @@ Uniform Database/
 │                             and its former names over seasons
 │   venues.yaml               every stadium: city, years open, and its names
 │                             over time
+│   conferences.yaml          college conferences, their names over time, and
+│                             each school's by sport and school year
 │   sources.yaml              every source drawn from or checked against,
 │                             for the site's citations
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
@@ -164,7 +169,8 @@ Uniform Database/
 │                             the export the playoff engine reads
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
-│                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds, with
+│                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
+│                             conferences, with
 │                             game_checks (every game passes it), pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
@@ -366,6 +372,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             seeds.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   both teams' tournament seeds, from a
                                                   sport's reviewed config, onto its games
+            conferences.py check|load [--database-url URL] [--apply]
+                                                  each college program's conference by season,
+                                                  from configs/conferences.yaml
 ```
 
 **Every way games get in runs the same checks.** An importer, an API
