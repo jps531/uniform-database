@@ -41,7 +41,14 @@ coaches:
     2017: Vann Stuedeman
     2018: Vann Stuedeman
     2019: Vann Stuedeman
-    2026: Samantha Ricketts  # the notes' results don't name the coach
+    # The record book names her through 2025; the 2026 notes' results name no coach.
+    2020: Samantha Ricketts
+    2021: Samantha Ricketts
+    2022: Samantha Ricketts
+    2023: Samantha Ricketts
+    2024: Samantha Ricketts
+    2025: Samantha Ricketts
+    2026: Samantha Ricketts
 
 # The record book's misspellings.
 names:
