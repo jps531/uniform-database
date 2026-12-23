@@ -30,21 +30,2224 @@
 # A year with no conference is reported as a gap: it means not found, and is
 # never filled in. Independent is said outright.
 #
-# SO FAR: the two Division I schools the site tracks. Every other Division I
-# school, women's basketball and soccer, Southern Miss's volleyball, and the
-# divisions of sports other than football are still to come.
+# SOURCES. Football is CollegeFootballData's, by season. Men's basketball is
+# CollegeBasketballData's, which leaves out leagues that no longer exist and
+# calls their members independent: those years are from Wikipedia's page on
+# each league.
+#
+# SO FAR: football and men's basketball, from 1936, for every school that has
+# played either in Division I, and the earlier schools of its conferences;
+# Mississippi State and Southern Miss in the other sports named here. Still to
+# come: the other schools' other sports, women's basketball and soccer, and
+# Southern Miss's volleyball. Left out until they are settled: independents in
+# men's basketball before 1976, and a season the two sources disagree on.
 
 conferences:
-  Conference USA:
-    short: CUSA
-    former_names: [{ name: Conference USA, short: C-USA, last: 2022 }]
+  America East Conference:
+    short: America East
+    former_names:
+      - { name: ECAC North, last: 1987 }
+      - { name: North Atlantic Conference, last: 1995 }
+  American Conference:
+    short: American
+    former_names:
+      - { name: American Athletic Conference, short: American, last: 2024 }
+  American South Conference: {}
+  American West Conference: {}
+  ASUN-WAC Challenge: {}
+  Atlantic 10 Conference:
+    short: A-10
+    former_names:
+      - { name: Eastern Collegiate Basketball League, last: 1976 }
+      - { name: Eastern Athletic Association, last: 1981 }
+  Atlantic Coast Conference: { short: ACC }
+  Atlantic Sun Conference:
+    short: ASUN
+    former_names:
+      - { name: Trans America Athletic Conference, short: TAAC, last: 2000 }
+      - { name: Atlantic Sun Conference, last: 2015 }
+      - { name: ASUN Conference, short: ASUN, last: 2022 }
+  Big 12 Conference: { short: Big 12 }
+  Big East Conference: { short: Big East }
+  Big Eight Conference:
+    short: Big Eight
+    former_names:
+      - { name: Big Six Conference, short: Big Six, last: 1947 }
+      - { name: Big Seven Conference, short: Big Seven, last: 1956 }
+  Big Sky Conference: { short: Big Sky }
+  Big South Conference: { short: Big South }
+  Big Ten Conference: { short: Big Ten }
+  Big West Conference:
+    short: Big West
+    former_names:
+      - { name: Pacific Coast Athletic Association, short: PCAA, last: 1987 }
+  Border Conference: {}
+  Coastal Athletic Association:
+    short: CAA
+    former_names:
+      - { name: ECAC South, last: 1984 }
+      - { name: Colonial Athletic Association, short: CAA, last: 2022 }
+  Conference USA: { short: CUSA, former_names: [{ name: Conference USA, short: C-USA, last: 2022 }] }
+  East Coast Conference: {}
+  Eastern Intercollegiate Basketball League: { short: EIBL }
+  Great Midwest Conference: {}
+  Great West Conference: { former_names: [{ name: Great West Football Conference, last: 2007 }] }
+  Gulf Star Conference: {}
   Gulf States Conference: {}
+  Horizon League:
+    short: Horizon
+    former_names:
+      - { name: Midwestern City Conference, last: 1984 }
+      - { name: Midwestern Collegiate Conference, last: 2000 }
+  Ivy League: { short: Ivy }
   Metro Conference (1975-1995): { display: Metro Conference, short: Metro }
+  Metro Conference:
+    short: Metro
+    former_names:
+      - { name: Metro Atlantic Athletic Conference, short: MAAC, last: 2025 }
+  Mid-American Conference: { short: MAC }
+  Mid-Eastern Athletic Conference: { short: MEAC }
+  Middle Atlantic Conferences: {}
+  Middle Three Conference: {}
+  Missouri Valley Conference: { short: MVC }
+  Missouri Valley Football Conference:
+    short: MVFC
+    former_names:
+      - { name: Gateway Collegiate Athletic Conference, last: 1991 }
+      - { name: Gateway Football Conference, last: 2007 }
+  Mountain West Conference: { short: Mountain West }
+  NEC: { former_names: [{ name: ECAC Metro, last: 1987 }, { name: Northeast Conference, short: NEC, last: 2024 }] }
+  New England Conference: {}
+  Ohio Valley Conference: { short: OVC }
+  OVC-Big South Football Association: {}
+  Pac-12 Conference:
+    short: Pac-12
+    former_names:
+      - { name: Athletic Association of Western Universities, short: AAWU, last: 1967 }
+      - { name: Pacific-8 Conference, short: Pac-8, last: 1977 }
+      - { name: Pacific-10 Conference, short: Pac-10, last: 2010 }
+  Pacific Coast Conference: { short: PCC }
+  Patriot League: { short: Patriot, former_names: [{ name: Colonial League, last: 1989 }] }
+  Pioneer Football League: { short: PFL }
+  Rocky Mountain Athletic Conference:
+    short: RMAC
+    former_names:
+      - { name: Rocky Mountain Faculty Athletic Conference, last: 1966 }
+  Skyline Conference (1938-1962):
+    display: Skyline Conference
+    former_names:
+      - { name: Mountain States Conference, last: 1947 }
   Southeastern Conference: { short: SEC }
+  Southern Conference: { short: SoCon }
   Southern Intercollegiate Athletic Association: { short: SIAA }
+  Southern Intercollegiate Athletic Conference: { short: SIAC }
+  Southland Conference: { short: Southland }
+  Southwest Conference: { short: SWC }
+  Southwestern Athletic Conference: { short: SWAC }
+  Summit League:
+    short: Summit
+    former_names:
+      - { name: Mid-Continent Athletic Association, last: 1981 }
+      - { name: Association of Mid-Continent Universities, last: 1988 }
+      - { name: Mid-Continent Conference, last: 2006 }
   Sun Belt Conference: { short: Sun Belt }
+  United Athletic Conference (2023-2025): { display: United Athletic Conference, short: UAC }
+  United Athletic Conference:
+    short: UAC
+    former_names:
+      - { name: Western Athletic Conference, short: WAC, last: 2025 }
+  West Coast Conference:
+    short: WCC
+    former_names:
+      - { name: California Basketball Association, last: 1955 }
+      - { name: West Coast Athletic Conference, last: 1988 }
+  Yankee Conference: { short: Yankee }
 
 schools:
+  Abilene Christian:
+    all:
+      - { conference: Southland Conference, first: 1963, last: 1972 }
+      - { conference: Southland Conference, first: 2013, last: 2020 }
+      - { conference: United Athletic Conference, first: 2021 }
+    sports:
+      football: [{ first: 1964, last: 1972 }, { first: 2013 }]
+      mens_basketball: [{ first: 1963, last: 1972 }, { first: 2013 }]
+    football:
+      - { conference: Independent, first: 2013, last: 2013 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  Air Force:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: United Athletic Conference, first: 1980, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999 }
+    sports:
+      football: 1957
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1980 }]
+    football:
+      - { conference: Independent, first: 1957, last: 1975 }
+      - { conference: Independent, first: 1979, last: 1979 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1998, last: 1998 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
+
+  Akron:
+    all:
+      - { conference: Independent, first: 1976, last: 1979 }
+      - { conference: Ohio Valley Conference, first: 1980, last: 1986 }
+      - { conference: Independent, first: 1987, last: 1989 }
+      - { conference: Summit League, first: 1990, last: 1991 }
+      - { conference: Mid-American Conference, first: 1992 }
+    sports:
+      football: 1980
+      mens_basketball: [{ first: 1976, last: 1976 }, { first: 1979 }]
+    football:
+      - { conference: Independent, first: 1990, last: 1991 }
+      - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
+
+  Alabama:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
+
+  "Alabama A&M":
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1999 }
+    sports:
+      football: 1998
+      mens_basketball: 1999
+    football:
+      - { conference: Southwestern Athletic Conference, first: 1998, last: 1998 }
+      - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
+
+  Alabama State:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1982 }
+    sports:
+      football: 1982
+      mens_basketball: 1982
+    football:
+      - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
+
+  Albany:
+    all:
+      - { conference: Independent, first: 1999, last: 2000 }
+      - { conference: America East Conference, first: 2001 }
+    sports:
+      football: 1999
+      mens_basketball: 1999
+    football:
+      - { conference: NEC, first: 1999, last: 2012 }
+      - { conference: Coastal Athletic Association, first: 2013, last: 2019 }
+      - { conference: Coastal Athletic Association, division: North, first: 2020, last: 2020 }
+      - { conference: Coastal Athletic Association, first: 2021 }
+
+  Alcorn State:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1962 }
+    sports:
+      football: [{ first: 1961, last: 1963 }, { first: 1965, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1962
+    football:
+      - { conference: Southwestern Athletic Conference, first: 1961, last: 1961 }
+      - { conference: Southwestern Athletic Conference, division: East, first: 1999, last: 2019 }
+      - { conference: Southwestern Athletic Conference, division: West, first: 2021 }
+
+  American University:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1965, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1983 }
+      - { conference: Coastal Athletic Association, first: 1984, last: 2000 }
+      - { conference: Patriot League, first: 2001 }
+    sports:
+      mens_basketball: 1965
+
+  Appalachian State:
+    all:
+      - { conference: Southern Conference, first: 1971, last: 2013 }
+      - { conference: Sun Belt Conference, first: 2014 }
+    sports:
+      football: 1972
+      mens_basketball: 1971
+    football:
+      - { conference: Sun Belt Conference, division: East, first: 2018 }
+
+  Arizona:
+    all:
+      - { conference: Border Conference, first: 1936, last: 1961 }
+      - { conference: United Athletic Conference, first: 1962, last: 1977 }
+      - { conference: Pac-12 Conference, first: 1978, last: 2023 }
+      - { conference: Big 12 Conference, first: 2024 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1961, last: 1961 }
+      - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
+
+  Arizona State:
+    all:
+      - { conference: Border Conference, first: 1936, last: 1961 }
+      - { conference: United Athletic Conference, first: 1962, last: 1977 }
+      - { conference: Pac-12 Conference, first: 1978, last: 2023 }
+      - { conference: Big 12 Conference, first: 2024 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
+
+  Arkansas:
+    all:
+      - { conference: Southwest Conference, first: 1936, last: 1990 }
+      - { conference: Southeastern Conference, first: 1991 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Southwest Conference, first: 1991, last: 1991 }
+      - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
+
+  Arkansas State:
+    all:
+      - { conference: Southland Conference, first: 1963, last: 1986 }
+      - { conference: American South Conference, first: 1987, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991 }
+    sports:
+      football: 1964
+      mens_basketball: 1963
+    football:
+      - { conference: Independent, first: 1987, last: 1992 }
+      - { conference: Big West Conference, first: 1993, last: 1995 }
+      - { conference: Independent, first: 1996, last: 1998 }
+      - { conference: Big West Conference, first: 1999, last: 2000 }
+      - { conference: Sun Belt Conference, division: West, first: 2018 }
+
+  Armstrong:
+    all:
+      - { conference: Big South Conference, first: 1985, last: 1986 }
+    sports:
+      mens_basketball: [{ first: 1985, last: 1986 }]
+
+  Army:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Metro Conference, first: 1981, last: 1989 }
+      - { conference: Patriot League, first: 1990 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1975 }
+      - { conference: Independent, first: 1979, last: 1997 }
+      - { conference: Conference USA, first: 1998, last: 2004 }
+      - { conference: Independent, first: 2005, last: 2023 }
+      - { conference: American Conference, first: 2024 }
+
+  Auburn:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
+
+  Augusta:
+    all:
+      - { conference: Independent, first: 1984, last: 1984 }
+      - { conference: Big South Conference, first: 1985, last: 1989 }
+    sports:
+      mens_basketball: [{ first: 1984, last: 1989 }]
+
+  Austin Peay:
+    all:
+      - { conference: Ohio Valley Conference, first: 1962, last: 2021 }
+      - { conference: Atlantic Sun Conference, first: 2022, last: 2025 }
+      - { conference: United Athletic Conference, first: 2026 }
+    sports:
+      football: 1963
+      mens_basketball: 1962
+    football:
+      - { conference: Independent, first: 1997, last: 2000 }
+      - { conference: Pioneer Football League, first: 2001, last: 2005 }
+      - { conference: Independent, first: 2006, last: 2006 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  Ball State:
+    all:
+      - { conference: Mid-American Conference, first: 1975 }
+    sports:
+      football: 1973
+      mens_basketball: 1975
+    football:
+      - { conference: Mid-American Conference, first: 1973, last: 1974 }
+      - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
+
+  Baltimore:
+    all:
+      - { conference: Independent, first: 1978, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 1980 }
+      - { conference: NEC, first: 1981, last: 1982 }
+    sports:
+      mens_basketball: [{ first: 1978, last: 1982 }]
+
+  Baylor:
+    all:
+      - { conference: Southwest Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
+
+  Bellarmine:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2020 }
+    sports:
+      mens_basketball: 2020
+
+  Belmont Bruins:
+    all:
+      - { conference: Independent, first: 1999, last: 2000 }
+      - { conference: Atlantic Sun Conference, first: 2001, last: 2011 }
+      - { conference: Ohio Valley Conference, first: 2012, last: 2021 }
+      - { conference: Missouri Valley Conference, first: 2022 }
+    sports:
+      mens_basketball: 1999
+
+  Bethune Cookman:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1979, last: 2019 }
+      - { conference: Southwestern Athletic Conference, first: 2021 }
+    sports:
+      football: [{ first: 1980, last: 2019 }, { first: 2021 }]
+      mens_basketball: [{ first: 1979, last: 2019 }, { first: 2021 }]
+    football:
+      - { conference: Southwestern Athletic Conference, division: East, first: 2021 }
+
+  Binghamton:
+    all:
+      - { conference: America East Conference, first: 2001 }
+    sports:
+      mens_basketball: 2001
+
+  Birmingham Southern:
+    all:
+      - { conference: Big South Conference, first: 2001, last: 2005 }
+    sports:
+      mens_basketball: [{ first: 2001, last: 2005 }]
+
+  Boise State:
+    all:
+      - { conference: Big Sky Conference, first: 1970, last: 1995 }
+      - { conference: Big West Conference, first: 1996, last: 2000 }
+      - { conference: United Athletic Conference, first: 2001, last: 2010 }
+      - { conference: Mountain West Conference, first: 2011, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
+    sports:
+      football: 1970
+      mens_basketball: 1970
+    football:
+      - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
+
+  Boston College:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Big East Conference, first: 1979, last: 2004 }
+      - { conference: Atlantic Coast Conference, first: 2005 }
+    sports:
+      football: 1936
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1975 }
+      - { conference: Independent, first: 1979, last: 1990 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
+
+  Boston University:
+    all:
+      - { conference: Yankee Conference, first: 1971, last: 1975 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979, last: 2012 }
+      - { conference: Patriot League, first: 2013 }
+    sports:
+      football: [{ first: 1947, last: 1964 }]
+      mens_basketball: 1971
+    football:
+      - { conference: Independent, first: 1947, last: 1964 }
+
+  Bowling Green:
+    all:
+      - { conference: Mid-American Conference, first: 1953 }
+    sports:
+      football: 1952
+      mens_basketball: 1953
+    football:
+      - { conference: Mid-American Conference, first: 1952, last: 1952 }
+      - { conference: Mid-American Conference, division: East, first: 1997, last: 2001 }
+      - { conference: Mid-American Conference, division: West, first: 2002, last: 2004 }
+      - { conference: Mid-American Conference, division: East, first: 2005, last: 2023 }
+
+  Bradley:
+    all:
+      - { conference: Missouri Valley Conference, first: 1948, last: 1950 }
+      - { conference: Missouri Valley Conference, first: 1956 }
+    sports:
+      football: [{ first: 1949, last: 1951 }]
+      mens_basketball: [{ first: 1948, last: 1950 }, { first: 1956 }]
+    football:
+      - { conference: Missouri Valley Conference, first: 1951, last: 1951 }
+
+  Brooklyn:
+    all:
+      - { conference: Independent, first: 1976, last: 1990 }
+      - { conference: East Coast Conference, first: 1991, last: 1991 }
+    sports:
+      mens_basketball: [{ first: 1976, last: 1991 }]
+
+  Brown:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1953, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1953
+    football:
+      - { conference: Independent, first: 1936, last: 1955 }
+
+  Bryant:
+    all:
+      - { conference: NEC, first: 2008, last: 2021 }
+      - { conference: America East Conference, first: 2022 }
+    sports:
+      football: 2008
+      mens_basketball: 2008
+    football:
+      - { conference: Big South Conference, first: 2022, last: 2022 }
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2023 }
+      - { conference: Coastal Athletic Association, first: 2024 }
+
+  Bucknell:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1989 }
+      - { conference: Patriot League, first: 1990 }
+    sports:
+      football: [{ first: 1936, last: 1936 }, { first: 1938, last: 1947 }, { first: 1958, last: 1969 }, { first: 1978 }]
+      mens_basketball: 1958
+    football:
+      - { conference: Independent, first: 1936, last: 1936 }
+      - { conference: Independent, first: 1938, last: 1947 }
+      - { conference: Independent, first: 1978, last: 1985 }
+      - { conference: Patriot League, first: 1986, last: 1989 }
+      - { conference: Patriot League, division: South, first: 2020, last: 2020 }
+
+  Buffalo:
+    all:
+      - { conference: Independent, first: 1976, last: 1990 }
+      - { conference: East Coast Conference, first: 1991, last: 1991 }
+      - { conference: Independent, first: 1992, last: 1992 }
+      - { conference: East Coast Conference, first: 1993, last: 1993 }
+      - { conference: Summit League, first: 1994, last: 1997 }
+      - { conference: Mid-American Conference, first: 1998 }
+    sports:
+      football: [{ first: 1957, last: 1970 }, { first: 1991 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1957, last: 1970 }
+      - { conference: Independent, first: 1991, last: 1991 }
+      - { conference: Independent, first: 1993, last: 1998 }
+      - { conference: Mid-American Conference, division: East, first: 1999, last: 2023 }
+
+  Butler:
+    all:
+      - { conference: Mid-American Conference, first: 1946, last: 1949 }
+      - { conference: Horizon League, first: 1979, last: 2011 }
+      - { conference: Atlantic 10 Conference, first: 2012, last: 2012 }
+      - { conference: Big East Conference, first: 2013 }
+    sports:
+      football: [{ first: 1948, last: 1949 }, { first: 1993 }]
+      mens_basketball: [{ first: 1946, last: 1949 }, { first: 1979 }]
+    football:
+      - { conference: Pioneer Football League, first: 1993 }
+
+  BYU:
+    all:
+      - { conference: Skyline Conference (1938-1962), first: 1938, last: 1961 }
+      - { conference: United Athletic Conference, first: 1962, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999, last: 2010 }
+      - { conference: West Coast Conference, first: 2011, last: 2022 }
+      - { conference: Big 12 Conference, first: 2023 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1938
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1998, last: 1998 }
+      - { conference: Independent, first: 2011, last: 2022 }
+
+  Cal Poly:
+    all:
+      - { conference: Big West Conference, first: 1996 }
+    sports:
+      football: 1994
+      mens_basketball: 1996
+    football:
+      - { conference: American West Conference, first: 1994, last: 1995 }
+      - { conference: Independent, first: 1996, last: 2003 }
+      - { conference: Great West Conference, first: 2004, last: 2011 }
+      - { conference: Big Sky Conference, first: 2012 }
+
+  Cal State Bakersfield:
+    all:
+      - { conference: Independent, first: 2010, last: 2012 }
+      - { conference: United Athletic Conference, first: 2013, last: 2019 }
+      - { conference: Big West Conference, first: 2020 }
+    sports:
+      mens_basketball: 2010
+
+  Cal State Fullerton:
+    all:
+      - { conference: Big West Conference, first: 1974 }
+    sports:
+      football: [{ first: 1975, last: 1992 }]
+      mens_basketball: 1974
+
+  Cal State Los Angeles:
+    all:
+      - { conference: Big West Conference, first: 1969, last: 1973 }
+    sports:
+      football: [{ first: 1969, last: 1971 }]
+      mens_basketball: [{ first: 1969, last: 1973 }]
+
+  Cal State Northridge:
+    all:
+      - { conference: Independent, first: 1990, last: 1993 }
+      - { conference: Big Sky Conference, first: 1996, last: 2000 }
+      - { conference: Big West Conference, first: 2001 }
+    sports:
+      mens_basketball: [{ first: 1990, last: 1993 }, { first: 1996 }]
+
+  California:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1959, last: 2023 }
+      - { conference: Atlantic Coast Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
+
+  California Baptist:
+    all:
+      - { conference: United Athletic Conference, first: 2018, last: 2025 }
+      - { conference: Big West Conference, first: 2026 }
+    sports:
+      mens_basketball: 2018
+
+  Campbell:
+    all:
+      - { conference: Independent, first: 1977, last: 1984 }
+      - { conference: Big South Conference, first: 1985, last: 1993 }
+      - { conference: Atlantic Sun Conference, first: 1994, last: 2010 }
+      - { conference: Big South Conference, first: 2011, last: 2022 }
+      - { conference: Coastal Athletic Association, first: 2023 }
+    sports:
+      football: 2008
+      mens_basketball: 1977
+    football:
+      - { conference: Pioneer Football League, first: 2008, last: 2017 }
+
+  Canisius:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979, last: 1988 }
+      - { conference: Metro Conference, first: 1989 }
+    sports:
+      mens_basketball: 1976
+
+  Case Western Reserve:
+    all:
+      - { conference: Mid-American Conference, first: 1946, last: 1954 }
+    sports:
+      mens_basketball: [{ first: 1946, last: 1954 }]
+
+  Catholic:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 1980 }
+    sports:
+      mens_basketball: [{ first: 1976, last: 1980 }]
+
+  Centenary:
+    all:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 1998 }
+      - { conference: Independent, first: 1999, last: 2002 }
+      - { conference: Summit League, first: 2003, last: 2010 }
+    sports:
+      football: [{ first: 1936, last: 1941 }]
+      mens_basketball: [{ first: 1976, last: 2010 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1941 }
+
+  Central Arkansas:
+    all:
+      - { conference: Southland Conference, first: 2006, last: 2020 }
+      - { conference: Atlantic Sun Conference, first: 2021, last: 2025 }
+      - { conference: United Athletic Conference, first: 2026 }
+    sports:
+      football: 2006
+      mens_basketball: 2006
+    football:
+      - { conference: Independent, first: 2006, last: 2006 }
+      - { conference: ASUN-WAC Challenge, first: 2021, last: 2021 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  Central Connecticut:
+    all:
+      - { conference: Independent, first: 1986, last: 1989 }
+      - { conference: East Coast Conference, first: 1990, last: 1991 }
+      - { conference: Independent, first: 1992, last: 1992 }
+      - { conference: East Coast Conference, first: 1993, last: 1993 }
+      - { conference: Summit League, first: 1994, last: 1996 }
+      - { conference: NEC, first: 1997 }
+    sports:
+      football: [{ first: 1993, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1986
+    football:
+      - { conference: Independent, first: 1993, last: 1995 }
+      - { conference: NEC, first: 1996, last: 1996 }
+
+  Central Michigan:
+    all:
+      - { conference: Mid-American Conference, first: 1971 }
+    sports:
+      football: 1975
+      mens_basketball: 1971
+    football:
+      - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
+
+  Charleston Cougars:
+    all:
+      - { conference: Independent, first: 1991, last: 1991 }
+      - { conference: Atlantic Sun Conference, first: 1992, last: 1997 }
+      - { conference: Southern Conference, first: 1998, last: 2012 }
+      - { conference: Coastal Athletic Association, first: 2013 }
+    sports:
+      mens_basketball: 1991
+
+  Charleston Southern:
+    all:
+      - { conference: Independent, first: 1976, last: 1984 }
+      - { conference: Big South Conference, first: 1985 }
+    sports:
+      football: 1993
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1993, last: 2001 }
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+      - { conference: Ohio Valley Conference, first: 2026 }
+
+  Charlotte:
+    all:
+      - { conference: Sun Belt Conference, first: 1976, last: 1990 }
+      - { conference: Metro Conference (1975-1995), first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2004 }
+      - { conference: Atlantic 10 Conference, first: 2005, last: 2012 }
+      - { conference: Conference USA, first: 2013, last: 2022 }
+      - { conference: American Conference, first: 2023 }
+    sports:
+      football: 2013
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 2013, last: 2014 }
+      - { conference: Conference USA, division: East, first: 2015, last: 2021 }
+
+  Chicago:
+    all:
+      - { conference: Big Ten Conference, first: 1936, last: 1945 }
+    sports:
+      football: [{ first: 1936, last: 1939 }]
+      mens_basketball: [{ first: 1936, last: 1945 }]
+
+  Chicago State:
+    all:
+      - { conference: Independent, first: 1984, last: 1992 }
+      - { conference: East Coast Conference, first: 1993, last: 1993 }
+      - { conference: Summit League, first: 1994, last: 2005 }
+      - { conference: Independent, first: 2006, last: 2008 }
+      - { conference: Great West Conference, first: 2009, last: 2012 }
+      - { conference: United Athletic Conference, first: 2013, last: 2021 }
+      - { conference: Independent, first: 2022, last: 2023 }
+      - { conference: NEC, first: 2024 }
+    sports:
+      football: 2026
+      mens_basketball: 1984
+    football:
+      - { conference: Independent, first: 2026 }
+
+  Cincinnati:
+    all:
+      - { conference: Mid-American Conference, first: 1946, last: 1952 }
+      - { conference: Missouri Valley Conference, first: 1957, last: 1969 }
+      - { conference: Metro Conference (1975-1995), first: 1975, last: 1990 }
+      - { conference: Great Midwest Conference, first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2004 }
+      - { conference: Big East Conference, first: 2005, last: 2012 }
+      - { conference: American Conference, first: 2013, last: 2022 }
+      - { conference: Big 12 Conference, first: 2023 }
+    sports:
+      football: [{ first: 1941, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1946, last: 1952 }, { first: 1957, last: 1969 }, { first: 1975 }]
+    football:
+      - { conference: Independent, first: 1941, last: 1942 }
+      - { conference: Independent, first: 1945, last: 1946 }
+      - { conference: Independent, first: 1953, last: 1956 }
+      - { conference: Independent, first: 1970, last: 1995 }
+      - { conference: American Conference, division: East, first: 2015, last: 2019 }
+
+  Clemson:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1952 }
+      - { conference: Atlantic Coast Conference, first: 1953 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
+
+  Cleveland State:
+    all:
+      - { conference: Independent, first: 1976, last: 1981 }
+      - { conference: Summit League, first: 1982, last: 1993 }
+      - { conference: Horizon League, first: 1994 }
+    sports:
+      mens_basketball: 1976
+
+  Coastal Carolina:
+    all:
+      - { conference: Big South Conference, first: 1985, last: 2015 }
+      - { conference: Sun Belt Conference, first: 2016 }
+    sports:
+      football: 2003
+      mens_basketball: 1985
+    football:
+      - { conference: Independent, first: 2016, last: 2016 }
+      - { conference: Sun Belt Conference, division: East, first: 2018 }
+
+  Colgate:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979, last: 1989 }
+      - { conference: Patriot League, first: 1990 }
+    sports:
+      football: 1936
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1975 }
+      - { conference: Independent, first: 1979, last: 1985 }
+      - { conference: Patriot League, first: 1986, last: 1989 }
+      - { conference: Patriot League, division: North, first: 2020, last: 2020 }
+
+  Colorado:
+    all:
+      - { conference: Skyline Conference (1938-1962), first: 1938, last: 1946 }
+      - { conference: Big Eight Conference, first: 1947, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996, last: 2010 }
+      - { conference: Pac-12 Conference, first: 2011, last: 2023 }
+      - { conference: Big 12 Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1938
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+      - { conference: Skyline Conference (1938-1962), first: 1947, last: 1947 }
+      - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
+      - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
+
+  Colorado College:
+    all:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+      - { conference: Independent, first: 1943, last: 1945 }
+    sports:
+      football: [{ first: 1936, last: 1937 }, { first: 1943, last: 1945 }]
+
+  Colorado School of Mines:
+    all:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+    sports:
+      football: [{ first: 1936, last: 1937 }]
+
+  Colorado State:
+    all:
+      - { conference: Skyline Conference (1938-1962), first: 1938, last: 1961 }
+      - { conference: United Athletic Conference, first: 1969, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1938, last: 1961 }, { first: 1969 }]
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+      - { conference: Independent, first: 1962, last: 1967 }
+      - { conference: United Athletic Conference, first: 1968, last: 1968 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1998, last: 1998 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
+
+  Columbia Lions:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1936, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1936, last: 1955 }
+
+  Coppin State:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1985 }
+    sports:
+      mens_basketball: 1985
+
+  Cornell:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1936, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 1940 }, { first: 1946, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1936, last: 1940 }
+      - { conference: Independent, first: 1946, last: 1955 }
+
+  Corpus Christi:
+    all:
+      - { conference: Independent, first: 2002, last: 2005 }
+      - { conference: Southland Conference, first: 2006 }
+    sports:
+      mens_basketball: 2002
+
+  Creighton:
+    all:
+      - { conference: Missouri Valley Conference, first: 1936, last: 1947 }
+      - { conference: Independent, first: 1976, last: 1976 }
+      - { conference: Missouri Valley Conference, first: 1977, last: 2012 }
+      - { conference: Big East Conference, first: 2013 }
+    sports:
+      football: [{ first: 1936, last: 1942 }]
+      mens_basketball: [{ first: 1936, last: 1947 }, { first: 1976 }]
+
+  Dartmouth:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1936, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1936, last: 1955 }
+
+  Davidson:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1987 }
+      - { conference: Independent, first: 1988, last: 1989 }
+      - { conference: Big South Conference, first: 1990, last: 1991 }
+      - { conference: Southern Conference, first: 1992, last: 2013 }
+      - { conference: Atlantic 10 Conference, first: 2014 }
+    sports:
+      football: [{ first: 1936, last: 1943 }, { first: 1946, last: 1989 }, { first: 1993 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Patriot League, first: 1987, last: 1988 }
+      - { conference: Independent, first: 1993, last: 2000 }
+      - { conference: Pioneer Football League, first: 2001 }
+
+  Dayton:
+    all:
+      - { conference: Independent, first: 1976, last: 1987 }
+      - { conference: Horizon League, first: 1988, last: 1992 }
+      - { conference: Great Midwest Conference, first: 1993, last: 1994 }
+      - { conference: Atlantic 10 Conference, first: 1995 }
+    sports:
+      football: [{ first: 1956, last: 1976 }, { first: 1993, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1956, last: 1975 }
+      - { conference: Pioneer Football League, first: 1993, last: 2019 }
+      - { conference: Pioneer Football League, first: 2021 }
+
+  Delaware:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1990 }
+      - { conference: America East Conference, first: 1991, last: 2000 }
+      - { conference: Coastal Athletic Association, first: 2001, last: 2024 }
+      - { conference: Conference USA, first: 2025 }
+    sports:
+      football: 1980
+      mens_basketball: 1958
+    football:
+      - { conference: Independent, first: 1980, last: 1985 }
+      - { conference: Yankee Conference, first: 1986, last: 1996 }
+      - { conference: Atlantic 10 Conference, first: 1997, last: 2004 }
+      - { conference: Atlantic 10 Conference, division: South, first: 2005, last: 2006 }
+      - { conference: Coastal Athletic Association, division: South, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, division: North, first: 2020, last: 2020 }
+
+  Delaware State:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1971 }
+    sports:
+      football: 1971
+      mens_basketball: 1971
+    football:
+      - { conference: Mid-Eastern Athletic Conference, division: North, first: 2020, last: 2020 }
+
+  Denver:
+    all:
+      - { conference: Skyline Conference (1938-1962), first: 1938, last: 1961 }
+      - { conference: Independent, first: 1976, last: 1998 }
+      - { conference: Sun Belt Conference, first: 1999, last: 2011 }
+      - { conference: United Athletic Conference, first: 2012, last: 2012 }
+      - { conference: Summit League, first: 2013, last: 2025 }
+      - { conference: West Coast Conference, first: 2026 }
+    sports:
+      football: [{ first: 1936, last: 1960 }]
+      mens_basketball: [{ first: 1938, last: 1961 }, { first: 1976 }]
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+
+  DePaul:
+    all:
+      - { conference: Independent, first: 1976, last: 1990 }
+      - { conference: Great Midwest Conference, first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2004 }
+      - { conference: Big East Conference, first: 2005 }
+    sports:
+      mens_basketball: 1976
+
+  Detroit Mercy:
+    all:
+      - { conference: Missouri Valley Conference, first: 1949, last: 1956 }
+      - { conference: Independent, first: 1976, last: 1979 }
+      - { conference: Horizon League, first: 1980 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945, last: 1964 }]
+      mens_basketball: [{ first: 1949, last: 1956 }, { first: 1976 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1942 }
+      - { conference: Independent, first: 1945, last: 1948 }
+      - { conference: Independent, first: 1957, last: 1964 }
+
+  Drake:
+    all:
+      - { conference: Missouri Valley Conference, first: 1936, last: 1950 }
+      - { conference: Missouri Valley Conference, first: 1957 }
+    sports:
+      football: [{ first: 1936, last: 1985 }, { first: 1993 }]
+      mens_basketball: [{ first: 1936, last: 1950 }, { first: 1957 }]
+    football:
+      - { conference: Missouri Valley Conference, first: 1951, last: 1951 }
+      - { conference: Independent, first: 1952, last: 1970 }
+      - { conference: Pioneer Football League, first: 1993 }
+
+  Drexel:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1990 }
+      - { conference: America East Conference, first: 1991, last: 2000 }
+      - { conference: Coastal Athletic Association, first: 2001 }
+    sports:
+      mens_basketball: 1958
+
+  Duke:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1952 }
+      - { conference: Atlantic Coast Conference, first: 1953 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
+
+  Duquesne:
+    all:
+      - { conference: Atlantic 10 Conference, first: 1976, last: 1991 }
+      - { conference: Horizon League, first: 1992, last: 1992 }
+      - { conference: Atlantic 10 Conference, first: 1993 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1947, last: 1950 }, { first: 1993 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1942 }
+      - { conference: Independent, first: 1947, last: 1950 }
+      - { conference: Independent, first: 1993, last: 1993 }
+      - { conference: Metro Conference, first: 1994, last: 2007 }
+      - { conference: NEC, first: 2008 }
+
+  East Carolina:
+    all:
+      - { conference: Southern Conference, first: 1964, last: 1976 }
+      - { conference: Independent, first: 1977, last: 1980 }
+      - { conference: Coastal Athletic Association, first: 1981, last: 2000 }
+      - { conference: Conference USA, first: 2001, last: 2013 }
+      - { conference: American Conference, first: 2014 }
+    sports:
+      football: 1962
+      mens_basketball: 1964
+    football:
+      - { conference: Independent, first: 1962, last: 1964 }
+      - { conference: Independent, first: 1981, last: 1996 }
+      - { conference: Conference USA, first: 1997, last: 2000 }
+      - { conference: Conference USA, division: East, first: 2005, last: 2013 }
+      - { conference: American Conference, division: East, first: 2015, last: 2019 }
+
+  "East Texas A&M":
+    all:
+      - { conference: Southland Conference, first: 2022 }
+    sports:
+      football: 2022
+      mens_basketball: 2022
+
+  Eastern Illinois:
+    all:
+      - { conference: Independent, first: 1981, last: 1981 }
+      - { conference: Summit League, first: 1982, last: 1995 }
+      - { conference: Ohio Valley Conference, first: 1996 }
+    sports:
+      football: 1981
+      mens_basketball: 1981
+    football:
+      - { conference: Summit League, first: 1981, last: 1981 }
+      - { conference: Missouri Valley Football Conference, first: 1985, last: 1995 }
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+
+  Eastern Kentucky:
+    all:
+      - { conference: Ohio Valley Conference, first: 1948, last: 2020 }
+      - { conference: Atlantic Sun Conference, first: 2021, last: 2025 }
+      - { conference: United Athletic Conference, first: 2026 }
+    sports:
+      football: 1948
+      mens_basketball: 1948
+    football:
+      - { conference: ASUN-WAC Challenge, first: 2021, last: 2021 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  Eastern Michigan:
+    all:
+      - { conference: Mid-American Conference, first: 1974 }
+    sports:
+      football: 1976
+      mens_basketball: 1974
+    football:
+      - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
+
+  Eastern Washington:
+    all:
+      - { conference: Independent, first: 1983, last: 1986 }
+      - { conference: Big Sky Conference, first: 1987 }
+    sports:
+      football: 1984
+      mens_basketball: 1983
+
+  Elon:
+    all:
+      - { conference: Big South Conference, first: 1999, last: 2002 }
+      - { conference: Southern Conference, first: 2003, last: 2013 }
+      - { conference: Coastal Athletic Association, first: 2014 }
+    sports:
+      football: 1999
+      mens_basketball: 1999
+    football:
+      - { conference: Independent, first: 1999, last: 2001 }
+      - { conference: Coastal Athletic Association, division: South, first: 2020, last: 2020 }
+
+  ETSU:
+    all:
+      - { conference: Ohio Valley Conference, first: 1957, last: 1977 }
+      - { conference: Southern Conference, first: 1978, last: 2004 }
+      - { conference: Atlantic Sun Conference, first: 2005, last: 2013 }
+      - { conference: Southern Conference, first: 2014 }
+    sports:
+      football: [{ first: 1957, last: 2003 }, { first: 2015 }]
+      mens_basketball: 1957
+    football:
+      - { conference: Ohio Valley Conference, first: 1978, last: 1978 }
+      - { conference: Independent, first: 2015, last: 2015 }
+
+  Evansville:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Horizon League, first: 1979, last: 1993 }
+      - { conference: Missouri Valley Conference, first: 1994 }
+    sports:
+      mens_basketball: 1976
+
+  Fairfield:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Metro Conference, first: 1981 }
+    sports:
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+
+  Fairleigh Dickinson:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: NEC, first: 1981 }
+    sports:
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+
+  FAU:
+    all:
+      - { conference: Atlantic Sun Conference, first: 1993, last: 2005 }
+      - { conference: Sun Belt Conference, first: 2006, last: 2012 }
+      - { conference: Conference USA, first: 2013, last: 2022 }
+      - { conference: American Conference, first: 2023 }
+    sports:
+      football: 2001
+      mens_basketball: 1993
+    football:
+      - { conference: Independent, first: 2001, last: 2004 }
+      - { conference: Sun Belt Conference, first: 2005, last: 2005 }
+      - { conference: Conference USA, division: East, first: 2013, last: 2021 }
+
+  FIU:
+    all:
+      - { conference: Independent, first: 1987, last: 1990 }
+      - { conference: Atlantic Sun Conference, first: 1991, last: 1997 }
+      - { conference: Sun Belt Conference, first: 1998, last: 2012 }
+      - { conference: Conference USA, first: 2013 }
+    sports:
+      football: 2002
+      mens_basketball: 1987
+    football:
+      - { conference: Independent, first: 2002, last: 2004 }
+      - { conference: Conference USA, division: East, first: 2013, last: 2021 }
+
+  Florida:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
+
+  "Florida A&M":
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1979, last: 1983 }
+      - { conference: Independent, first: 1984, last: 1985 }
+      - { conference: Mid-Eastern Athletic Conference, first: 1986, last: 2020 }
+      - { conference: Southwestern Athletic Conference, first: 2021 }
+    sports:
+      football: [{ first: 1978, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1979
+    football:
+      - { conference: Southern Intercollegiate Athletic Conference, first: 1978, last: 1978 }
+      - { conference: Independent, first: 2004, last: 2004 }
+      - { conference: Southwestern Athletic Conference, division: East, first: 2021 }
+
+  Florida Gulf Coast:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2007 }
+    sports:
+      mens_basketball: 2007
+
+  Florida State:
+    all:
+      - { conference: Metro Conference (1975-1995), first: 1976, last: 1990 }
+      - { conference: Atlantic Coast Conference, first: 1991 }
+    sports:
+      football: 1951
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1951, last: 1991 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
+
+  Fordham:
+    all:
+      - { conference: Metro Conference, first: 1981, last: 1989 }
+      - { conference: Patriot League, first: 1990, last: 1994 }
+      - { conference: Atlantic 10 Conference, first: 1995 }
+    sports:
+      football: [{ first: 1936, last: 1940 }, { first: 1946, last: 1954 }, { first: 1989 }]
+      mens_basketball: 1981
+    football:
+      - { conference: Independent, first: 1936, last: 1940 }
+      - { conference: Independent, first: 1946, last: 1954 }
+      - { conference: Independent, first: 1989, last: 1989 }
+      - { conference: Patriot League, first: 1995, last: 2019 }
+      - { conference: Patriot League, division: North, first: 2020, last: 2020 }
+      - { conference: Patriot League, first: 2021 }
+
+  Fresno State:
+    all:
+      - { conference: West Coast Conference, first: 1955, last: 1956 }
+      - { conference: Big West Conference, first: 1969, last: 1991 }
+      - { conference: United Athletic Conference, first: 1992, last: 2011 }
+      - { conference: Mountain West Conference, first: 2012, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
+    sports:
+      football: 1969
+      mens_basketball: [{ first: 1955, last: 1956 }, { first: 1969 }]
+    football:
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1998 }
+      - { conference: Mountain West Conference, division: West, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: West, first: 2021, last: 2022 }
+
+  Furman:
+    all:
+      - { conference: Southern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1936
+
+  Gardner Webb:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2002, last: 2007 }
+      - { conference: Big South Conference, first: 2008 }
+    sports:
+      football: 2000
+      mens_basketball: 2002
+    football:
+      - { conference: Independent, first: 2000, last: 2001 }
+      - { conference: Big South Conference, first: 2002, last: 2007 }
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+      - { conference: Ohio Valley Conference, first: 2026 }
+
+  George Mason:
+    all:
+      - { conference: Independent, first: 1978, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 2012 }
+      - { conference: Atlantic 10 Conference, first: 2013 }
+    sports:
+      mens_basketball: 1978
+
+  George Washington:
+    all:
+      - { conference: Southern Conference, first: 1941, last: 1969 }
+      - { conference: Atlantic 10 Conference, first: 1976 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946, last: 1966 }]
+      mens_basketball: [{ first: 1941, last: 1969 }, { first: 1976 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1940 }
+
+  Georgetown:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Big East Conference, first: 1979 }
+    sports:
+      football: [{ first: 1936, last: 1940 }, { first: 1946, last: 1950 }, { first: 1993, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1940 }
+      - { conference: Independent, first: 1946, last: 1950 }
+      - { conference: Metro Conference, first: 1993, last: 2000 }
+      - { conference: Patriot League, first: 2001, last: 2019 }
+      - { conference: Patriot League, first: 2021 }
+
+  Georgia:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
+
+  Georgia Southern:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Atlantic Sun Conference, first: 1980, last: 1991 }
+      - { conference: Southern Conference, first: 1992, last: 2013 }
+      - { conference: Sun Belt Conference, first: 2014 }
+    sports:
+      football: 1982
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1980 }]
+    football:
+      - { conference: Independent, first: 1982, last: 1991 }
+      - { conference: Sun Belt Conference, division: East, first: 2018 }
+
+  Georgia State:
+    all:
+      - { conference: Sun Belt Conference, first: 1976, last: 1980 }
+      - { conference: Independent, first: 1981, last: 1982 }
+      - { conference: Atlantic Sun Conference, first: 1983, last: 2004 }
+      - { conference: Coastal Athletic Association, first: 2005, last: 2012 }
+      - { conference: Sun Belt Conference, first: 2013 }
+    sports:
+      football: 2010
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 2010, last: 2011 }
+      - { conference: Sun Belt Conference, division: East, first: 2018 }
+
+  Georgia Tech:
+    all:
+      - { conference: Southeastern Conference, first: 1936, last: 1963 }
+      - { conference: Metro Conference (1975-1995), first: 1975, last: 1977 }
+      - { conference: Independent, first: 1978, last: 1978 }
+      - { conference: Atlantic Coast Conference, first: 1979 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1936, last: 1963 }, { first: 1975 }]
+    football:
+      - { conference: Independent, first: 1964, last: 1977 }
+      - { conference: Independent, first: 1979, last: 1982 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
+
+  Gettysburg:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+    sports:
+      mens_basketball: [{ first: 1958, last: 1973 }]
+
+  Gonzaga:
+    all:
+      - { conference: Big Sky Conference, first: 1963, last: 1978 }
+      - { conference: West Coast Conference, first: 1979, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
+    sports:
+      football: [{ first: 1936, last: 1941 }]
+      mens_basketball: 1963
+    football:
+      - { conference: Independent, first: 1936, last: 1941 }
+
+  Grambling:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1958 }
+    sports:
+      football: 1958
+      mens_basketball: 1958
+    football:
+      - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
+
+  Grand Canyon:
+    all:
+      - { conference: United Athletic Conference, first: 2013, last: 2024 }
+      - { conference: Mountain West Conference, first: 2025 }
+    sports:
+      mens_basketball: 2013
+
+  Green Bay:
+    all:
+      - { conference: Independent, first: 1981, last: 1981 }
+      - { conference: Summit League, first: 1982, last: 1993 }
+      - { conference: Horizon League, first: 1994 }
+    sports:
+      mens_basketball: 1981
+
+  Grinnell:
+    all:
+      - { conference: Missouri Valley Conference, first: 1936, last: 1938 }
+    sports:
+      football: [{ first: 1936, last: 1936 }]
+      mens_basketball: [{ first: 1936, last: 1938 }]
+
+  Hampton:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1995, last: 2017 }
+      - { conference: Big South Conference, first: 2018, last: 2021 }
+      - { conference: Coastal Athletic Association, first: 2022 }
+    sports:
+      football: [{ first: 1995, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1995
+    football:
+      - { conference: Independent, first: 2018, last: 2018 }
+
+  Hardin-Simmons:
+    all:
+      - { conference: Border Conference, first: 1941, last: 1961 }
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 1989 }
+    sports:
+      football: [{ first: 1939, last: 1942 }, { first: 1946, last: 1962 }]
+      mens_basketball: [{ first: 1941, last: 1961 }, { first: 1976, last: 1989 }]
+    football:
+      - { conference: Independent, first: 1939, last: 1940 }
+      - { conference: Independent, first: 1962, last: 1962 }
+
+  Hartford:
+    all:
+      - { conference: America East Conference, first: 1984, last: 2021 }
+      - { conference: Independent, first: 2022, last: 2022 }
+    sports:
+      mens_basketball: [{ first: 1984, last: 2022 }]
+
+  Harvard:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1936, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1936, last: 1955 }
+
+  Hawaii:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: United Athletic Conference, first: 1979, last: 2011 }
+      - { conference: Big West Conference, first: 2012, last: 2025 }
+      - { conference: Mountain West Conference, first: 2026 }
+    sports:
+      football: [{ first: 1971, last: 1971 }, { first: 1974 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1971, last: 1971 }
+      - { conference: Independent, first: 1974, last: 1975 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1998 }
+      - { conference: Mountain West Conference, first: 2012, last: 2012 }
+      - { conference: Mountain West Conference, division: West, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, first: 2020, last: 2020 }
+      - { conference: Mountain West Conference, division: West, first: 2021, last: 2022 }
+      - { conference: Mountain West Conference, first: 2023, last: 2025 }
+
+  High Point:
+    all:
+      - { conference: Big South Conference, first: 1999 }
+    sports:
+      mens_basketball: 1999
+
+  Hofstra:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1965, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1991 }
+      - { conference: Independent, first: 1992, last: 1992 }
+      - { conference: East Coast Conference, first: 1993, last: 1993 }
+      - { conference: America East Conference, first: 1994, last: 2000 }
+      - { conference: Coastal Athletic Association, first: 2001 }
+    sports:
+      football: [{ first: 2003, last: 2009 }]
+      mens_basketball: 1965
+    football:
+      - { conference: Atlantic 10 Conference, first: 2003, last: 2004 }
+      - { conference: Atlantic 10 Conference, division: North, first: 2005, last: 2006 }
+      - { conference: Coastal Athletic Association, division: North, first: 2007, last: 2009 }
+
+  Holy Cross:
+    all:
+      - { conference: Yankee Conference, first: 1971, last: 1971 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979, last: 1982 }
+      - { conference: Metro Conference, first: 1983, last: 1989 }
+      - { conference: Patriot League, first: 1990 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1971, last: 1971 }, { first: 1976 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1975 }
+      - { conference: Independent, first: 1979, last: 1985 }
+      - { conference: Patriot League, first: 1986, last: 1989 }
+      - { conference: Patriot League, division: North, first: 2020, last: 2020 }
+
+  Houston Christian:
+    all:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 1988 }
+      - { conference: Great West Conference, first: 2009, last: 2012 }
+      - { conference: Southland Conference, first: 2013 }
+    sports:
+      football: 2013
+      mens_basketball: [{ first: 1976, last: 1988 }, { first: 2009 }]
+    football:
+      - { conference: Independent, first: 2013, last: 2013 }
+
+  Houston Cougars:
+    all:
+      - { conference: Missouri Valley Conference, first: 1950, last: 1959 }
+      - { conference: Southwest Conference, first: 1975, last: 1995 }
+      - { conference: Conference USA, first: 1996, last: 2012 }
+      - { conference: American Conference, first: 2013, last: 2022 }
+      - { conference: Big 12 Conference, first: 2023 }
+    sports:
+      football: 1950
+      mens_basketball: [{ first: 1950, last: 1959 }, { first: 1975 }]
+    football:
+      - { conference: Independent, first: 1950, last: 1950 }
+      - { conference: Independent, first: 1960, last: 1975 }
+      - { conference: Conference USA, division: West, first: 2005, last: 2012 }
+      - { conference: American Conference, division: West, first: 2015, last: 2019 }
+
+  Howard Bison:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1971 }
+    sports:
+      football: 1971
+      mens_basketball: 1971
+    football:
+      - { conference: Mid-Eastern Athletic Conference, division: North, first: 2020, last: 2020 }
+
+  Idaho:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Big Sky Conference, first: 1963, last: 1995 }
+      - { conference: Big West Conference, first: 1996, last: 2004 }
+      - { conference: United Athletic Conference, first: 2005, last: 2013 }
+      - { conference: Big Sky Conference, first: 2014 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1936, last: 1958 }, { first: 1963 }]
+    football:
+      - { conference: Independent, first: 1959, last: 1964 }
+      - { conference: Sun Belt Conference, first: 2001, last: 2004 }
+      - { conference: Independent, first: 2013, last: 2013 }
+      - { conference: Sun Belt Conference, first: 2014, last: 2017 }
+
+  Idaho State:
+    all:
+      - { conference: Big Sky Conference, first: 1963 }
+    sports:
+      football: 1963
+      mens_basketball: 1963
+
+  Illinois:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
+
+  Illinois State:
+    all:
+      - { conference: Independent, first: 1976, last: 1980 }
+      - { conference: Missouri Valley Conference, first: 1981 }
+    sports:
+      football: 1976
+      mens_basketball: 1976
+    football:
+      - { conference: Missouri Valley Football Conference, first: 1986 }
+
+  Incarnate Word:
+    all:
+      - { conference: Southland Conference, first: 2013 }
+    sports:
+      football: 2013
+      mens_basketball: 2013
+    football:
+      - { conference: Independent, first: 2013, last: 2013 }
+
+  Indiana:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
+
+  Indiana State:
+    all:
+      - { conference: Missouri Valley Conference, first: 1977 }
+    sports:
+      football: [{ first: 1976, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1977
+    football:
+      - { conference: Missouri Valley Conference, first: 1976, last: 1976 }
+      - { conference: Missouri Valley Football Conference, first: 1986, last: 2019 }
+      - { conference: Missouri Valley Football Conference, first: 2021 }
+
+  Iona:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Metro Conference, first: 1981 }
+    sports:
+      football: [{ first: 2003, last: 2008 }]
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+    football:
+      - { conference: Independent, first: 2008, last: 2008 }
+
+  Iowa:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
+
+  Iowa State:
+    all:
+      - { conference: Big Eight Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
+
+  IUPUI:
+    all:
+      - { conference: Summit League, first: 1998, last: 2016 }
+      - { conference: Horizon League, first: 2017 }
+    sports:
+      mens_basketball: 1998
+
+  Jackson State:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1958 }
+    sports:
+      football: 1958
+      mens_basketball: 1958
+    football:
+      - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
+
+  Jacksonville:
+    all:
+      - { conference: Sun Belt Conference, first: 1976, last: 1997 }
+      - { conference: Atlantic Sun Conference, first: 1998 }
+    sports:
+      football: [{ first: 2003, last: 2019 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Pioneer Football League, first: 2003, last: 2019 }
+
+  Jacksonville State:
+    all:
+      - { conference: Atlantic Sun Conference, first: 1995, last: 2002 }
+      - { conference: Ohio Valley Conference, first: 2003, last: 2020 }
+      - { conference: Atlantic Sun Conference, first: 2021, last: 2022 }
+      - { conference: Conference USA, first: 2023 }
+    sports:
+      football: 1996
+      mens_basketball: 1995
+    football:
+      - { conference: Southland Conference, first: 1996, last: 2002 }
+      - { conference: ASUN-WAC Challenge, first: 2021, last: 2021 }
+
+  James Madison:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 2021 }
+      - { conference: Sun Belt Conference, first: 2022 }
+    sports:
+      football: 1980
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1980, last: 1992 }
+      - { conference: Yankee Conference, first: 1993, last: 1996 }
+      - { conference: Atlantic 10 Conference, first: 1997, last: 2004 }
+      - { conference: Atlantic 10 Conference, division: South, first: 2005, last: 2006 }
+      - { conference: Coastal Athletic Association, division: South, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, division: South, first: 2020, last: 2020 }
+      - { conference: Sun Belt Conference, division: East, first: 2022 }
+
+  Kansas:
+    all:
+      - { conference: Big Eight Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
+
+  Kansas City:
+    all:
+      - { conference: Independent, first: 1989, last: 1993 }
+      - { conference: Summit League, first: 1994, last: 2012 }
+      - { conference: United Athletic Conference, first: 2013, last: 2019 }
+      - { conference: Summit League, first: 2020 }
+    sports:
+      mens_basketball: 1989
+
+  Kansas State:
+    all:
+      - { conference: Big Eight Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
+
+  Kennesaw State:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2005, last: 2023 }
+      - { conference: Conference USA, first: 2024 }
+    sports:
+      football: 2015
+      mens_basketball: 2005
+    football:
+      - { conference: Big South Conference, first: 2015, last: 2021 }
+      - { conference: Independent, first: 2023, last: 2023 }
+
+  Kent State:
+    all:
+      - { conference: Mid-American Conference, first: 1951 }
+    sports:
+      football: 1951
+      mens_basketball: 1951
+    football:
+      - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
+
+  Kentucky:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
+
+  La Salle:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1982 }
+      - { conference: Metro Conference, first: 1983, last: 1991 }
+      - { conference: Horizon League, first: 1992, last: 1994 }
+      - { conference: Atlantic 10 Conference, first: 1995 }
+    sports:
+      football: [{ first: 2003, last: 2007 }]
+      mens_basketball: 1958
+    football:
+      - { conference: Metro Conference, first: 2003, last: 2007 }
+
+  Lafayette Leopards:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1989 }
+      - { conference: Patriot League, first: 1990 }
+    sports:
+      football: [{ first: 1936, last: 1936 }, { first: 1938, last: 1940 }, { first: 1946, last: 1950 }, { first: 1978 }]
+      mens_basketball: 1958
+    football:
+      - { conference: Independent, first: 1936, last: 1936 }
+      - { conference: Independent, first: 1938, last: 1940 }
+      - { conference: Independent, first: 1946, last: 1950 }
+      - { conference: Independent, first: 1978, last: 1985 }
+      - { conference: Patriot League, first: 1986, last: 1989 }
+      - { conference: Patriot League, division: South, first: 2020, last: 2020 }
+
+  Lamar:
+    all:
+      - { conference: Southland Conference, first: 1963, last: 1986 }
+      - { conference: American South Conference, first: 1987, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991, last: 1997 }
+      - { conference: Southland Conference, first: 1998, last: 2020 }
+      - { conference: United Athletic Conference, first: 2021, last: 2021 }
+      - { conference: Southland Conference, first: 2022 }
+    sports:
+      football: [{ first: 1963, last: 1989 }, { first: 2010 }]
+      mens_basketball: 1963
+    football:
+      - { conference: Independent, first: 1987, last: 1989 }
+      - { conference: Independent, first: 2010, last: 2010 }
+
+  Le Moyne:
+    all:
+      - { conference: NEC, first: 2023 }
+    sports:
+      mens_basketball: 2023
+
+  Lehigh:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1989 }
+      - { conference: Patriot League, first: 1990 }
+    sports:
+      football: [{ first: 1958, last: 1962 }, { first: 1978 }]
+      mens_basketball: 1958
+    football:
+      - { conference: Independent, first: 1978, last: 1985 }
+      - { conference: Patriot League, first: 1986, last: 1989 }
+      - { conference: Patriot League, division: South, first: 2020, last: 2020 }
+
+  Liberty:
+    all:
+      - { conference: Independent, first: 1988, last: 1990 }
+      - { conference: Big South Conference, first: 1991, last: 2017 }
+      - { conference: Atlantic Sun Conference, first: 2018, last: 2022 }
+      - { conference: Conference USA, first: 2023 }
+    sports:
+      football: 1988
+      mens_basketball: 1988
+    football:
+      - { conference: Independent, first: 1991, last: 2001 }
+      - { conference: Independent, first: 2018, last: 2022 }
+
+  Lindenwood:
+    all:
+      - { conference: Ohio Valley Conference, first: 2022 }
+    sports:
+      football: 2022
+      mens_basketball: 2022
+    football:
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+
+  Lipscomb:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2003 }
+    sports:
+      mens_basketball: 2003
+
+  Little Rock:
+    all:
+      - { conference: Independent, first: 1978, last: 1978 }
+      - { conference: Atlantic Sun Conference, first: 1979, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991, last: 2021 }
+      - { conference: Ohio Valley Conference, first: 2022, last: 2025 }
+      - { conference: United Athletic Conference, first: 2026 }
+    sports:
+      mens_basketball: 1978
+
+  Long Beach State:
+    all:
+      - { conference: Big West Conference, first: 1969 }
+    sports:
+      football: [{ first: 1969, last: 1991 }]
+      mens_basketball: 1969
+
+  Long Island:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: NEC, first: 1981 }
+    sports:
+      football: 2019
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+
+  Longwood:
+    all:
+      - { conference: Independent, first: 2007, last: 2011 }
+      - { conference: Big South Conference, first: 2012 }
+    sports:
+      mens_basketball: 2007
+
+  Louisiana:
+    all:
+      - { conference: Southland Conference, first: 1971, last: 1981 }
+      - { conference: Independent, first: 1982, last: 1986 }
+      - { conference: American South Conference, first: 1987, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991 }
+    sports:
+      football: 1971
+      mens_basketball: 1971
+    football:
+      - { conference: Independent, first: 1987, last: 1992 }
+      - { conference: Big West Conference, first: 1993, last: 1995 }
+      - { conference: Independent, first: 1996, last: 2000 }
+      - { conference: Sun Belt Conference, division: West, first: 2018 }
+
+  Louisiana Tech:
+    all:
+      - { conference: Southland Conference, first: 1971, last: 1986 }
+      - { conference: American South Conference, first: 1987, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991, last: 2000 }
+      - { conference: United Athletic Conference, first: 2001, last: 2012 }
+      - { conference: Conference USA, first: 2013, last: 2025 }
+      - { conference: Sun Belt Conference, first: 2026 }
+    sports:
+      football: 1971
+      mens_basketball: 1971
+    football:
+      - { conference: Independent, first: 1987, last: 1992 }
+      - { conference: Big West Conference, first: 1993, last: 1995 }
+      - { conference: Independent, first: 1996, last: 2000 }
+      - { conference: Conference USA, division: West, first: 2013, last: 2021 }
+      - { conference: Sun Belt Conference, division: West, first: 2026 }
+
+  Louisville Cardinals:
+    all:
+      - { conference: Ohio Valley Conference, first: 1948, last: 1948 }
+      - { conference: Missouri Valley Conference, first: 1964, last: 1974 }
+      - { conference: Metro Conference (1975-1995), first: 1975, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2004 }
+      - { conference: Big East Conference, first: 2005, last: 2012 }
+      - { conference: American Conference, first: 2013, last: 2013 }
+      - { conference: Atlantic Coast Conference, first: 2014 }
+    sports:
+      football: 1946
+      mens_basketball: [{ first: 1948, last: 1948 }, { first: 1964 }]
+    football:
+      - { conference: Independent, first: 1946, last: 1947 }
+      - { conference: Independent, first: 1949, last: 1962 }
+      - { conference: Missouri Valley Conference, first: 1963, last: 1963 }
+      - { conference: Independent, first: 1975, last: 1995 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2014, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
+
+  Loyola Chicago:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Horizon League, first: 1979, last: 2012 }
+      - { conference: Missouri Valley Conference, first: 2013, last: 2021 }
+      - { conference: Atlantic 10 Conference, first: 2022 }
+    sports:
+      mens_basketball: 1976
+
+  Loyola Maryland:
+    all:
+      - { conference: NEC, first: 1981, last: 1988 }
+      - { conference: Metro Conference, first: 1989, last: 2012 }
+      - { conference: Patriot League, first: 2013 }
+    sports:
+      mens_basketball: 1981
+
+  Loyola Marymount:
+    all:
+      - { conference: West Coast Conference, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1949, last: 1951 }]
+      mens_basketball: 1955
+    football:
+      - { conference: Independent, first: 1936, last: 1942 }
+      - { conference: Independent, first: 1949, last: 1951 }
+
+  LSU:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
+
+  Maine:
+    all:
+      - { conference: Yankee Conference, first: 1947, last: 1975 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979 }
+    sports:
+      football: 1947
+      mens_basketball: 1947
+    football:
+      - { conference: Yankee Conference, first: 1976, last: 1992 }
+      - { conference: Yankee Conference, division: New England, first: 1993, last: 1996 }
+      - { conference: Atlantic 10 Conference, division: New England, first: 1997, last: 1998 }
+      - { conference: Atlantic 10 Conference, first: 1999, last: 2003 }
+      - { conference: Atlantic 10 Conference, division: North, first: 2004, last: 2006 }
+      - { conference: Coastal Athletic Association, division: North, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, first: 2010, last: 2019 }
+      - { conference: Coastal Athletic Association, division: North, first: 2020, last: 2020 }
+      - { conference: Coastal Athletic Association, first: 2021 }
+
+  Manhattan:
+    all:
+      - { conference: Metro Conference, first: 1981 }
+    sports:
+      football: [{ first: 1936, last: 1942 }]
+      mens_basketball: 1981
+    football:
+      - { conference: Independent, first: 1936, last: 1942 }
+
+  Marist:
+    all:
+      - { conference: NEC, first: 1981, last: 1996 }
+      - { conference: Metro Conference, first: 1997 }
+    sports:
+      football: [{ first: 1993, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1981
+    football:
+      - { conference: Independent, first: 1993, last: 1993 }
+      - { conference: Metro Conference, first: 1994, last: 1996 }
+      - { conference: Independent, first: 2008, last: 2008 }
+      - { conference: Pioneer Football League, first: 2009, last: 2019 }
+      - { conference: Pioneer Football League, first: 2021 }
+
+  Marquette:
+    all:
+      - { conference: Independent, first: 1976, last: 1988 }
+      - { conference: Horizon League, first: 1989, last: 1990 }
+      - { conference: Great Midwest Conference, first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2004 }
+      - { conference: Big East Conference, first: 2005 }
+    sports:
+      football: [{ first: 1936, last: 1960 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1960 }
+
+  Marshall:
+    all:
+      - { conference: Ohio Valley Conference, first: 1949, last: 1951 }
+      - { conference: Mid-American Conference, first: 1954, last: 1968 }
+      - { conference: Independent, first: 1976, last: 1976 }
+      - { conference: Southern Conference, first: 1977, last: 1996 }
+      - { conference: Mid-American Conference, first: 1997, last: 2004 }
+      - { conference: Conference USA, first: 2005, last: 2021 }
+      - { conference: Sun Belt Conference, first: 2022 }
+    sports:
+      football: [{ first: 1948, last: 1951 }, { first: 1954 }]
+      mens_basketball: [{ first: 1949, last: 1951 }, { first: 1954, last: 1968 }, { first: 1976 }]
+    football:
+      - { conference: Ohio Valley Conference, first: 1948, last: 1948 }
+      - { conference: Independent, first: 1969, last: 1975 }
+      - { conference: Mid-American Conference, division: East, first: 1997, last: 2004 }
+      - { conference: Conference USA, division: East, first: 2005, last: 2021 }
+      - { conference: Sun Belt Conference, division: East, first: 2022 }
+
+  Maryland:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1952 }
+      - { conference: Atlantic Coast Conference, first: 1953, last: 2013 }
+      - { conference: Big Ten Conference, first: 2014 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1952, last: 1952 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2013 }
+      - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
+
+  Maryland Eastern Shore:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1971 }
+    sports:
+      mens_basketball: [{ first: 1971, last: 1978 }, { first: 1981 }]
+
+  McNeese State:
+    all:
+      - { conference: Southland Conference, first: 1972 }
+    sports:
+      football: 1972
+      mens_basketball: 1972
+
+  Memphis:
+    all:
+      - { conference: Missouri Valley Conference, first: 1968, last: 1972 }
+      - { conference: Metro Conference (1975-1995), first: 1975, last: 1990 }
+      - { conference: Great Midwest Conference, first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2012 }
+      - { conference: American Conference, first: 2013 }
+    sports:
+      football: 1955
+      mens_basketball: [{ first: 1968, last: 1972 }, { first: 1975 }]
+    football:
+      - { conference: Independent, first: 1955, last: 1967 }
+      - { conference: Independent, first: 1973, last: 1995 }
+      - { conference: Conference USA, division: East, first: 2005, last: 2012 }
+      - { conference: American Conference, division: West, first: 2015, last: 2019 }
+
+  Mercer:
+    all:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 2013 }
+      - { conference: Southern Conference, first: 2014 }
+    sports:
+      football: 2013
+      mens_basketball: 1976
+    football:
+      - { conference: Pioneer Football League, first: 2013, last: 2013 }
+
+  Mercyhurst:
+    all:
+      - { conference: NEC, first: 2024 }
+    sports:
+      football: 2024
+      mens_basketball: 2024
+
+  Merrimack:
+    all:
+      - { conference: NEC, first: 2019, last: 2023 }
+      - { conference: Metro Conference, first: 2024 }
+    sports:
+      football: [{ first: 1985, last: 1995 }, { first: 2019 }]
+      mens_basketball: 2019
+    football:
+      - { conference: Independent, first: 1985, last: 1995 }
+      - { conference: Independent, first: 2024 }
+
+  Miami:
+    all:
+      - { conference: Independent, first: 1976, last: 1990 }
+      - { conference: Big East Conference, first: 1991, last: 2003 }
+      - { conference: Atlantic Coast Conference, first: 2004 }
+    sports:
+      football: [{ first: 1942, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1942, last: 1942 }
+      - { conference: Independent, first: 1944, last: 1975 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
+
+  Miami OH:
+    all:
+      - { conference: Mid-American Conference, first: 1947 }
+    sports:
+      football: 1943
+      mens_basketball: 1947
+    football:
+      - { conference: Independent, first: 1943, last: 1946 }
+      - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
+
+  Michigan:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
+
+  Michigan State:
+    all:
+      - { conference: Big Ten Conference, first: 1950 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1950
+    football:
+      - { conference: Independent, first: 1936, last: 1942 }
+      - { conference: Independent, first: 1944, last: 1952 }
+      - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
+
+  Middle Tennessee:
+    all:
+      - { conference: Ohio Valley Conference, first: 1952, last: 1999 }
+      - { conference: Sun Belt Conference, first: 2000, last: 2012 }
+      - { conference: Conference USA, first: 2013 }
+    sports:
+      football: 1952
+      mens_basketball: 1952
+    football:
+      - { conference: Independent, first: 1999, last: 2000 }
+      - { conference: Conference USA, division: East, first: 2013, last: 2021 }
+
+  Milwaukee:
+    all:
+      - { conference: Independent, first: 1976, last: 1992 }
+      - { conference: Summit League, first: 1993, last: 1993 }
+      - { conference: Horizon League, first: 1994 }
+    sports:
+      mens_basketball: 1976
+
+  Minnesota:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
+
   Mississippi State:
     all:
       - { conference: Southeastern Conference, first: 1932 }
@@ -58,19 +2261,1184 @@ schools:
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
 
+  Missouri:
+    all:
+      - { conference: Big Eight Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996, last: 2011 }
+      - { conference: Southeastern Conference, first: 2012 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
+      - { conference: Southeastern Conference, division: East, first: 2012, last: 2023 }
+
+  Missouri State:
+    all:
+      - { conference: Summit League, first: 1982, last: 1989 }
+      - { conference: Missouri Valley Conference, first: 1990, last: 2024 }
+      - { conference: Conference USA, first: 2025 }
+    sports:
+      football: 1981
+      mens_basketball: 1982
+    football:
+      - { conference: Summit League, first: 1981, last: 1981 }
+      - { conference: Missouri Valley Football Conference, first: 1985, last: 2024 }
+
+  Monmouth:
+    all:
+      - { conference: Independent, first: 1983, last: 1984 }
+      - { conference: NEC, first: 1985, last: 2012 }
+      - { conference: Metro Conference, first: 2013, last: 2021 }
+      - { conference: Coastal Athletic Association, first: 2022 }
+    sports:
+      football: 1993
+      mens_basketball: 1983
+    football:
+      - { conference: Independent, first: 1993, last: 1995 }
+      - { conference: Independent, first: 2013, last: 2013 }
+      - { conference: Big South Conference, first: 2014, last: 2021 }
+
+  Montana:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1949 }
+      - { conference: Skyline Conference (1938-1962), first: 1951, last: 1961 }
+      - { conference: Big Sky Conference, first: 1963 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1936, last: 1949 }, { first: 1951, last: 1961 }, { first: 1963 }]
+    football:
+      - { conference: Independent, first: 1950, last: 1950 }
+      - { conference: Independent, first: 1962, last: 1962 }
+
+  Montana State:
+    all:
+      - { conference: Big Sky Conference, first: 1963 }
+    sports:
+      football: [{ first: 1936, last: 1936 }, { first: 1946, last: 1948 }, { first: 1963, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1963
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1936 }
+      - { conference: Rocky Mountain Athletic Conference, first: 1946, last: 1948 }
+
+  Morehead State:
+    all:
+      - { conference: Ohio Valley Conference, first: 1948 }
+    sports:
+      football: 1948
+      mens_basketball: 1948
+    football:
+      - { conference: Independent, first: 1996, last: 2000 }
+      - { conference: Pioneer Football League, first: 2001 }
+
+  Morgan State:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1971, last: 1978 }
+      - { conference: Mid-Eastern Athletic Conference, first: 1984 }
+    sports:
+      football: [{ first: 1971, last: 1977 }, { first: 1986, last: 2019 }, { first: 2021 }]
+      mens_basketball: [{ first: 1971, last: 1978 }, { first: 1984 }]
+
+  Morris Brown:
+    all:
+      - { conference: Independent, first: 2001, last: 2002 }
+    sports:
+      mens_basketball: [{ first: 2001, last: 2002 }]
+
+  "Mount St. Mary's":
+    all:
+      - { conference: Independent, first: 1988, last: 1988 }
+      - { conference: NEC, first: 1989, last: 2021 }
+      - { conference: Metro Conference, first: 2022 }
+    sports:
+      mens_basketball: 1988
+
+  MS Valley State:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1968 }
+    sports:
+      football: [{ first: 1969, last: 1977 }, { first: 1979 }]
+      mens_basketball: 1968
+    football:
+      - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
+
+  Muhlenberg:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1963 }
+    sports:
+      mens_basketball: [{ first: 1958, last: 1963 }]
+
+  Murray State:
+    all:
+      - { conference: Ohio Valley Conference, first: 1948, last: 2021 }
+      - { conference: Missouri Valley Conference, first: 2022 }
+    sports:
+      football: 1948
+      mens_basketball: 1948
+    football:
+      - { conference: Ohio Valley Conference, first: 2022, last: 2022 }
+      - { conference: Missouri Valley Football Conference, first: 2023 }
+
+  Navy:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 1990 }
+      - { conference: Patriot League, first: 1991 }
+    sports:
+      football: 1936
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1975 }
+      - { conference: Independent, first: 1979, last: 2014 }
+      - { conference: American Conference, division: West, first: 2015, last: 2019 }
+      - { conference: American Conference, first: 2020 }
+
+  NC State:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1952 }
+      - { conference: Atlantic Coast Conference, first: 1953 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
+
+  Nebraska:
+    all:
+      - { conference: Big Eight Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996, last: 2010 }
+      - { conference: Big Ten Conference, first: 2011 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
+      - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
+
+  Nevada:
+    all:
+      - { conference: West Coast Conference, first: 1969, last: 1978 }
+      - { conference: Big Sky Conference, first: 1979, last: 1991 }
+      - { conference: Big West Conference, first: 1992, last: 1999 }
+      - { conference: United Athletic Conference, first: 2000, last: 2011 }
+      - { conference: Mountain West Conference, first: 2012 }
+    sports:
+      football: [{ first: 1941, last: 1953 }, { first: 1978 }]
+      mens_basketball: 1969
+    football:
+      - { conference: Independent, first: 1941, last: 1953 }
+      - { conference: Independent, first: 1978, last: 1978 }
+      - { conference: Mountain West Conference, division: West, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: West, first: 2021, last: 2022 }
+
+  New Hampshire:
+    all:
+      - { conference: Yankee Conference, first: 1947, last: 1975 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1947
+    football:
+      - { conference: New England Conference, first: 1936, last: 1942 }
+      - { conference: New England Conference, first: 1946, last: 1946 }
+      - { conference: Yankee Conference, first: 1976, last: 1992 }
+      - { conference: Yankee Conference, division: New England, first: 1993, last: 1996 }
+      - { conference: Atlantic 10 Conference, division: New England, first: 1997, last: 1998 }
+      - { conference: Atlantic 10 Conference, first: 1999, last: 2003 }
+      - { conference: Atlantic 10 Conference, division: North, first: 2004, last: 2006 }
+      - { conference: Coastal Athletic Association, division: North, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, first: 2010, last: 2019 }
+      - { conference: Coastal Athletic Association, division: North, first: 2020, last: 2020 }
+      - { conference: Coastal Athletic Association, first: 2021 }
+
+  New Haven:
+    all:
+      - { conference: NEC, first: 2025 }
+    sports:
+      football: 2025
+      mens_basketball: 2025
+
+  New Mexico:
+    all:
+      - { conference: Border Conference, first: 1936, last: 1950 }
+      - { conference: Skyline Conference (1938-1962), first: 1951, last: 1961 }
+      - { conference: United Athletic Conference, first: 1962, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1998, last: 1998 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
+
+  New Mexico State:
+    all:
+      - { conference: Border Conference, first: 1936, last: 1961 }
+      - { conference: Missouri Valley Conference, first: 1972, last: 1982 }
+      - { conference: Big West Conference, first: 1983, last: 1999 }
+      - { conference: Sun Belt Conference, first: 2000, last: 2004 }
+      - { conference: United Athletic Conference, first: 2005, last: 2022 }
+      - { conference: Conference USA, first: 2023 }
+    sports:
+      football: [{ first: 1936, last: 1943 }, { first: 1946 }]
+      mens_basketball: [{ first: 1936, last: 1961 }, { first: 1972 }]
+    football:
+      - { conference: Independent, first: 1962, last: 1970 }
+      - { conference: Missouri Valley Conference, first: 1971, last: 1971 }
+      - { conference: Missouri Valley Conference, first: 1983, last: 1983 }
+      - { conference: Big West Conference, first: 2000, last: 2000 }
+      - { conference: Independent, first: 2013, last: 2013 }
+      - { conference: Sun Belt Conference, first: 2014, last: 2017 }
+      - { conference: Independent, first: 2018, last: 2022 }
+
+  New Orleans:
+    all:
+      - { conference: Sun Belt Conference, first: 1976, last: 1979 }
+      - { conference: Independent, first: 1980, last: 1986 }
+      - { conference: American South Conference, first: 1987, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991, last: 2009 }
+      - { conference: Independent, first: 2010, last: 2012 }
+      - { conference: Southland Conference, first: 2013 }
+    sports:
+      mens_basketball: 1976
+
+  Niagara:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979, last: 1988 }
+      - { conference: Metro Conference, first: 1989 }
+    sports:
+      mens_basketball: 1976
+
+  Nicholls:
+    all:
+      - { conference: Independent, first: 1980, last: 1983 }
+      - { conference: Gulf Star Conference, first: 1984, last: 1986 }
+      - { conference: Independent, first: 1987, last: 1990 }
+      - { conference: Southland Conference, first: 1991 }
+    sports:
+      football: 1980
+      mens_basketball: 1980
+
+  NJIT:
+    all:
+      - { conference: Great West Conference, first: 2009, last: 2012 }
+      - { conference: Independent, first: 2013, last: 2014 }
+      - { conference: Atlantic Sun Conference, first: 2015, last: 2019 }
+      - { conference: America East Conference, first: 2020 }
+    sports:
+      mens_basketball: 2009
+
+  Norfolk State:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1997 }
+    sports:
+      football: [{ first: 1997, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1997
+    football:
+      - { conference: Independent, first: 1997, last: 1998 }
+
+  North Alabama:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2018, last: 2025 }
+      - { conference: United Athletic Conference, first: 2026 }
+    sports:
+      football: 2018
+      mens_basketball: 2018
+    football:
+      - { conference: Independent, first: 2018, last: 2018 }
+      - { conference: Big South Conference, first: 2019, last: 2021 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  "North Carolina A&T":
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1971, last: 2020 }
+      - { conference: Big South Conference, first: 2021, last: 2021 }
+      - { conference: Coastal Athletic Association, first: 2022 }
+    sports:
+      football: [{ first: 1971, last: 1978 }, { first: 1980, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1971
+    football:
+      - { conference: Big South Conference, first: 2022, last: 2022 }
+
+  North Carolina Central:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1971, last: 1978 }
+      - { conference: Independent, first: 2010, last: 2010 }
+      - { conference: Mid-Eastern Athletic Conference, first: 2011 }
+    sports:
+      football: [{ first: 1971, last: 1977 }, { first: 2007, last: 2019 }, { first: 2021 }]
+      mens_basketball: [{ first: 1971, last: 1978 }, { first: 2010 }]
+    football:
+      - { conference: Independent, first: 2007, last: 2009 }
+      - { conference: Mid-Eastern Athletic Conference, first: 2010, last: 2010 }
+
+  North Dakota:
+    all:
+      - { conference: Great West Conference, first: 2009, last: 2011 }
+      - { conference: Big Sky Conference, first: 2012, last: 2017 }
+      - { conference: Summit League, first: 2018 }
+    sports:
+      football: 2008
+      mens_basketball: 2009
+    football:
+      - { conference: Great West Conference, first: 2008, last: 2008 }
+      - { conference: Independent, first: 2018, last: 2019 }
+      - { conference: Missouri Valley Football Conference, first: 2020 }
+
+  North Dakota State:
+    all:
+      - { conference: Summit League, first: 2007 }
+    sports:
+      football: 2004
+      mens_basketball: 2007
+    football:
+      - { conference: Great West Conference, first: 2004, last: 2007 }
+      - { conference: Missouri Valley Football Conference, first: 2008, last: 2025 }
+      - { conference: Mountain West Conference, first: 2026 }
+
+  North Florida:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2005 }
+    sports:
+      mens_basketball: 2005
+
+  North Texas:
+    all:
+      - { conference: Missouri Valley Conference, first: 1957, last: 1974 }
+      - { conference: Independent, first: 1976, last: 1980 }
+      - { conference: Southland Conference, first: 1982, last: 1995 }
+      - { conference: Big West Conference, first: 1996, last: 1999 }
+      - { conference: Sun Belt Conference, first: 2000, last: 2012 }
+      - { conference: Conference USA, first: 2013, last: 2022 }
+      - { conference: American Conference, first: 2023 }
+    sports:
+      football: 1957
+      mens_basketball: [{ first: 1957, last: 1974 }, { first: 1976, last: 1980 }, { first: 1982 }]
+    football:
+      - { conference: Independent, first: 1975, last: 1975 }
+      - { conference: Independent, first: 1981, last: 1982 }
+      - { conference: Independent, first: 1995, last: 1995 }
+      - { conference: Big West Conference, first: 2000, last: 2000 }
+      - { conference: Conference USA, division: West, first: 2013, last: 2021 }
+
+  Northeastern:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979, last: 2004 }
+      - { conference: Coastal Athletic Association, first: 2005 }
+    sports:
+      football: [{ first: 2003, last: 2009 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Atlantic 10 Conference, first: 2003, last: 2004 }
+      - { conference: Atlantic 10 Conference, division: North, first: 2005, last: 2006 }
+      - { conference: Coastal Athletic Association, division: North, first: 2007, last: 2009 }
+
+  Northeastern Illinois:
+    all:
+      - { conference: Independent, first: 1990, last: 1992 }
+      - { conference: East Coast Conference, first: 1993, last: 1993 }
+      - { conference: Summit League, first: 1994, last: 1997 }
+    sports:
+      mens_basketball: [{ first: 1990, last: 1997 }]
+
+  Northern Arizona:
+    all:
+      - { conference: Border Conference, first: 1936, last: 1952 }
+      - { conference: Big Sky Conference, first: 1970 }
+    sports:
+      football: [{ first: 1936, last: 1952 }, { first: 1970 }]
+      mens_basketball: [{ first: 1936, last: 1952 }, { first: 1970 }]
+
+  Northern Colorado:
+    all:
+      - { conference: Big Sky Conference, first: 2006 }
+    sports:
+      football: [{ first: 1946, last: 1947 }, { first: 2003, last: 2019 }, { first: 2021 }]
+      mens_basketball: 2006
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1946, last: 1947 }
+      - { conference: Independent, first: 2003, last: 2003 }
+      - { conference: Great West Conference, first: 2004, last: 2005 }
+
+  Northern Illinois:
+    all:
+      - { conference: Mid-American Conference, first: 1975, last: 1985 }
+      - { conference: Independent, first: 1986, last: 1989 }
+      - { conference: Summit League, first: 1990, last: 1993 }
+      - { conference: Horizon League, first: 1994, last: 1996 }
+      - { conference: Mid-American Conference, first: 1997, last: 2025 }
+      - { conference: Horizon League, first: 2026 }
+    sports:
+      football: 1969
+      mens_basketball: 1975
+    football:
+      - { conference: Independent, first: 1969, last: 1974 }
+      - { conference: Independent, first: 1990, last: 1992 }
+      - { conference: Big West Conference, first: 1993, last: 1995 }
+      - { conference: Independent, first: 1996, last: 1996 }
+      - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
+      - { conference: Mountain West Conference, first: 2026 }
+
+  Northern Iowa:
+    all:
+      - { conference: Independent, first: 1980, last: 1981 }
+      - { conference: Summit League, first: 1982, last: 1990 }
+      - { conference: Missouri Valley Conference, first: 1991 }
+    sports:
+      football: 1981
+      mens_basketball: 1980
+    football:
+      - { conference: Summit League, first: 1981, last: 1981 }
+      - { conference: Missouri Valley Football Conference, first: 1985 }
+
+  Northern Kentucky:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2012, last: 2014 }
+      - { conference: Horizon League, first: 2015 }
+    sports:
+      mens_basketball: 2012
+
+  Northwestern:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Legends, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
+
+  Northwestern State:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Atlantic Sun Conference, first: 1979, last: 1983 }
+      - { conference: Gulf Star Conference, first: 1984, last: 1986 }
+      - { conference: Southland Conference, first: 1987 }
+    sports:
+      football: 1978
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1979, last: 1983 }
+
+  Notre Dame:
+    all:
+      - { conference: Independent, first: 1976, last: 1994 }
+      - { conference: Big East Conference, first: 1995, last: 2012 }
+      - { conference: Atlantic Coast Conference, first: 2013 }
+    sports:
+      football: 1936
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1975 }
+      - { conference: Independent, first: 1995, last: 2019 }
+      - { conference: Independent, first: 2021 }
+
+  Oakland:
+    all:
+      - { conference: Summit League, first: 1998, last: 2012 }
+      - { conference: Horizon League, first: 2013 }
+    sports:
+      mens_basketball: 1998
+
+  Ohio:
+    all:
+      - { conference: Mid-American Conference, first: 1946 }
+    sports:
+      football: 1945
+      mens_basketball: 1946
+    football:
+      - { conference: Independent, first: 1945, last: 1946 }
+      - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
+
+  Ohio State:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
+
+  Oklahoma:
+    all:
+      - { conference: Big Eight Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996, last: 2023 }
+      - { conference: Southeastern Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
+
+  Oklahoma City:
+    all:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 1978 }
+      - { conference: Horizon League, first: 1979, last: 1984 }
+    sports:
+      mens_basketball: [{ first: 1976, last: 1984 }]
+
+  Oklahoma State:
+    all:
+      - { conference: Missouri Valley Conference, first: 1936, last: 1957 }
+      - { conference: Big Eight Conference, first: 1958, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1957, last: 1959 }
+      - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
+
+  Old Dominion:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 1981 }
+      - { conference: Sun Belt Conference, first: 1982, last: 1990 }
+      - { conference: Coastal Athletic Association, first: 1991, last: 2012 }
+      - { conference: Conference USA, first: 2013, last: 2021 }
+      - { conference: Sun Belt Conference, first: 2022 }
+    sports:
+      football: [{ first: 2009, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 2009, last: 2010 }
+      - { conference: Independent, first: 2013, last: 2013 }
+      - { conference: Conference USA, division: East, first: 2014, last: 2019 }
+      - { conference: Conference USA, division: East, first: 2021, last: 2021 }
+      - { conference: Sun Belt Conference, division: East, first: 2022 }
+
+  Ole Miss:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
+
+  Omaha:
+    all:
+      - { conference: Summit League, first: 2012 }
+    sports:
+      mens_basketball: 2012
+
+  Oral Roberts:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Horizon League, first: 1979, last: 1986 }
+      - { conference: Independent, first: 1987, last: 1996 }
+      - { conference: Summit League, first: 1997, last: 2011 }
+      - { conference: Southland Conference, first: 2012, last: 2013 }
+      - { conference: Summit League, first: 2014 }
+    sports:
+      mens_basketball: 1976
+
+  Oregon:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1964, last: 2023 }
+      - { conference: Big Ten Conference, first: 2024 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1936, last: 1958 }, { first: 1964 }]
+    football:
+      - { conference: Independent, first: 1959, last: 1963 }
+      - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
+
+  Oregon State:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1964 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1936, last: 1958 }, { first: 1964 }]
+    football:
+      - { conference: Independent, first: 1959, last: 1963 }
+      - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
+    mens_basketball:
+      - { conference: West Coast Conference, first: 2024, last: 2025 }
+
+  Pacific:
+    all:
+      - { conference: West Coast Conference, first: 1952, last: 1970 }
+      - { conference: Big West Conference, first: 1971, last: 2012 }
+      - { conference: West Coast Conference, first: 2013 }
+    sports:
+      football: [{ first: 1943, last: 1943 }, { first: 1950, last: 1995 }]
+      mens_basketball: 1952
+    football:
+      - { conference: Independent, first: 1943, last: 1943 }
+      - { conference: Independent, first: 1950, last: 1968 }
+      - { conference: Big West Conference, first: 1969, last: 1970 }
+
+  Penn:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1936, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1936, last: 1955 }
+
+  Penn State:
+    all:
+      - { conference: Atlantic 10 Conference, first: 1976, last: 1978 }
+      - { conference: Independent, first: 1979, last: 1981 }
+      - { conference: Atlantic 10 Conference, first: 1982, last: 1990 }
+      - { conference: Independent, first: 1991, last: 1991 }
+      - { conference: Big Ten Conference, first: 1992 }
+    sports:
+      football: 1936
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1978 }
+      - { conference: Independent, first: 1982, last: 1990 }
+      - { conference: Independent, first: 1992, last: 1992 }
+      - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
+
+  Pepperdine:
+    all:
+      - { conference: West Coast Conference, first: 1955 }
+    sports:
+      mens_basketball: 1955
+
+  Pine Bluff:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1936, last: 1969 }
+      - { conference: Southwestern Athletic Conference, first: 1997 }
+    sports:
+      football: [{ first: 1936, last: 1969 }, { first: 1998 }]
+      mens_basketball: [{ first: 1936, last: 1969 }, { first: 1997 }]
+    football:
+      - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
+
+  Pitt:
+    all:
+      - { conference: Atlantic 10 Conference, first: 1976, last: 1981 }
+      - { conference: Big East Conference, first: 1982, last: 2012 }
+      - { conference: Atlantic Coast Conference, first: 2013 }
+    sports:
+      football: 1936
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1990 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2013, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
+
+  Portland:
+    all:
+      - { conference: West Coast Conference, first: 1976 }
+    sports:
+      football: [{ first: 1946, last: 1947 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1946, last: 1947 }
+
+  Portland State:
+    all:
+      - { conference: Independent, first: 1976, last: 1980 }
+      - { conference: Big Sky Conference, first: 1996 }
+    sports:
+      football: [{ first: 1978, last: 1980 }, { first: 1996 }]
+      mens_basketball: [{ first: 1976, last: 1980 }, { first: 1996 }]
+
+  Prairie View:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1989 }, { first: 1991 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
+
+  Presbyterian:
+    all:
+      - { conference: Big South Conference, first: 2007 }
+    sports:
+      football: 2007
+      mens_basketball: 2007
+    football:
+      - { conference: Independent, first: 2007, last: 2007 }
+      - { conference: Independent, first: 2020, last: 2020 }
+      - { conference: Pioneer Football League, first: 2021 }
+
+  Princeton:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1936, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1936, last: 1955 }
+
+  Providence:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Big East Conference, first: 1979 }
+    sports:
+      mens_basketball: 1976
+
+  Purdue:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
+
+  Purdue Fort Wayne:
+    all:
+      - { conference: Independent, first: 2002, last: 2006 }
+      - { conference: Summit League, first: 2007, last: 2019 }
+      - { conference: Horizon League, first: 2020 }
+    sports:
+      mens_basketball: 2002
+
+  Queens:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2022 }
+    sports:
+      mens_basketball: 2022
+
+  Quinnipiac:
+    all:
+      - { conference: NEC, first: 1998, last: 2012 }
+      - { conference: Metro Conference, first: 2013 }
+    sports:
+      mens_basketball: 1998
+
+  Radford:
+    all:
+      - { conference: Independent, first: 1984, last: 1984 }
+      - { conference: Big South Conference, first: 1985 }
+    sports:
+      mens_basketball: 1984
+
+  Rhode Island:
+    all:
+      - { conference: Yankee Conference, first: 1947, last: 1975 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979, last: 1979 }
+      - { conference: Atlantic 10 Conference, first: 1980 }
+    sports:
+      football: 1947
+      mens_basketball: 1947
+    football:
+      - { conference: Yankee Conference, first: 1976, last: 1992 }
+      - { conference: Yankee Conference, division: New England, first: 1993, last: 1996 }
+      - { conference: Atlantic 10 Conference, division: New England, first: 1997, last: 1998 }
+      - { conference: Atlantic 10 Conference, division: North, first: 2004, last: 2006 }
+      - { conference: Coastal Athletic Association, division: North, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, first: 2010, last: 2019 }
+      - { conference: Coastal Athletic Association, division: North, first: 2020, last: 2020 }
+      - { conference: Coastal Athletic Association, first: 2021 }
+
+  Rice:
+    all:
+      - { conference: Southwest Conference, first: 1936, last: 1995 }
+      - { conference: United Athletic Conference, first: 1996, last: 2004 }
+      - { conference: Conference USA, first: 2005, last: 2022 }
+      - { conference: American Conference, first: 2023 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
+      - { conference: Conference USA, division: West, first: 2005, last: 2021 }
+
+  Richmond:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1975 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 2000 }
+      - { conference: Atlantic 10 Conference, first: 2001 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1979, last: 1985 }
+      - { conference: Yankee Conference, first: 1986, last: 1992 }
+      - { conference: Yankee Conference, division: Mid-Atlantic, first: 1993, last: 1996 }
+      - { conference: Atlantic 10 Conference, division: Mid-Atlantic, first: 1997, last: 1998 }
+      - { conference: Atlantic 10 Conference, first: 1999, last: 2000 }
+      - { conference: Atlantic 10 Conference, division: South, first: 2004, last: 2006 }
+      - { conference: Coastal Athletic Association, division: South, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, first: 2010, last: 2019 }
+      - { conference: Coastal Athletic Association, division: South, first: 2020, last: 2020 }
+      - { conference: Coastal Athletic Association, first: 2021, last: 2024 }
+      - { conference: Patriot League, first: 2025 }
+
+  Rider:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1966, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1991 }
+      - { conference: NEC, first: 1992, last: 1996 }
+      - { conference: Metro Conference, first: 1997 }
+    sports:
+      mens_basketball: 1966
+
+  Robert Morris:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 1980 }
+      - { conference: NEC, first: 1981, last: 2019 }
+      - { conference: Horizon League, first: 2020 }
+    sports:
+      football: 1994
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1994, last: 1995 }
+      - { conference: Big South Conference, first: 2020, last: 2023 }
+      - { conference: NEC, first: 2024 }
+
+  Rutgers:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1961 }
+      - { conference: Atlantic 10 Conference, first: 1976, last: 1994 }
+      - { conference: Big East Conference, first: 1995, last: 2012 }
+      - { conference: American Conference, first: 2013, last: 2013 }
+      - { conference: Big Ten Conference, first: 2014 }
+    sports:
+      football: [{ first: 1936, last: 1936 }, { first: 1946 }]
+      mens_basketball: [{ first: 1958, last: 1961 }, { first: 1976 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1936 }
+      - { conference: Middle Three Conference, first: 1946, last: 1951 }
+      - { conference: Independent, first: 1952, last: 1957 }
+      - { conference: Independent, first: 1962, last: 1990 }
+      - { conference: Big East Conference, first: 1991, last: 1994 }
+      - { conference: Big Ten Conference, division: East, first: 2014, last: 2023 }
+
+  Sacramento State:
+    all:
+      - { conference: Independent, first: 1991, last: 1993 }
+      - { conference: Big Sky Conference, first: 1996, last: 2025 }
+      - { conference: Big West Conference, first: 2026 }
+    sports:
+      football: [{ first: 1993, last: 2019 }, { first: 2021 }]
+      mens_basketball: [{ first: 1991, last: 1993 }, { first: 1996 }]
+    football:
+      - { conference: American West Conference, first: 1993, last: 1995 }
+      - { conference: Mid-American Conference, first: 2026 }
+
+  Sacred Heart Pioneers:
+    all:
+      - { conference: NEC, first: 1999, last: 2023 }
+      - { conference: Metro Conference, first: 2024 }
+    sports:
+      football: 1998
+      mens_basketball: 1999
+    football:
+      - { conference: NEC, first: 1998, last: 1998 }
+      - { conference: Independent, first: 2024, last: 2025 }
+      - { conference: Coastal Athletic Association, first: 2026 }
+
+  Saint Louis:
+    all:
+      - { conference: Missouri Valley Conference, first: 1937, last: 1973 }
+      - { conference: Metro Conference (1975-1995), first: 1975, last: 1980 }
+      - { conference: Horizon League, first: 1982, last: 1990 }
+      - { conference: Great Midwest Conference, first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2004 }
+      - { conference: Atlantic 10 Conference, first: 2005 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945, last: 1949 }]
+      mens_basketball: [{ first: 1937, last: 1973 }, { first: 1975, last: 1980 }, { first: 1982 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1936 }
+
+  Sam Houston:
+    all:
+      - { conference: Gulf Star Conference, first: 1984, last: 1986 }
+      - { conference: Southland Conference, first: 1987, last: 2020 }
+      - { conference: United Athletic Conference, first: 2021, last: 2022 }
+      - { conference: Conference USA, first: 2023 }
+    sports:
+      football: 1986
+      mens_basketball: 1984
+
+  Samford:
+    all:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 2002 }
+      - { conference: Ohio Valley Conference, first: 2003, last: 2007 }
+      - { conference: Southern Conference, first: 2008 }
+    sports:
+      football: 1989
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1989, last: 2002 }
+
+  San Diego:
+    all:
+      - { conference: West Coast Conference, first: 1979 }
+    sports:
+      football: 1993
+      mens_basketball: 1979
+    football:
+      - { conference: Pioneer Football League, first: 1993 }
+
+  San Diego State:
+    all:
+      - { conference: Big West Conference, first: 1969, last: 1977 }
+      - { conference: United Athletic Conference, first: 1978, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
+    sports:
+      football: 1969
+      mens_basketball: 1969
+    football:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1998 }
+      - { conference: Mountain West Conference, division: West, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: West, first: 2021, last: 2022 }
+
+  San Francisco:
+    all:
+      - { conference: West Coast Conference, first: 1952 }
+    sports:
+      football: [{ first: 1936, last: 1943 }, { first: 1946, last: 1951 }]
+      mens_basketball: 1952
+    football:
+      - { conference: Independent, first: 1936, last: 1943 }
+      - { conference: Independent, first: 1946, last: 1951 }
+
+  San Jose State:
+    all:
+      - { conference: West Coast Conference, first: 1952, last: 1968 }
+      - { conference: Big West Conference, first: 1969, last: 1995 }
+      - { conference: United Athletic Conference, first: 1996, last: 2012 }
+      - { conference: Mountain West Conference, first: 2013 }
+    sports:
+      football: 1950
+      mens_basketball: 1952
+    football:
+      - { conference: Independent, first: 1950, last: 1968 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1998 }
+      - { conference: Mountain West Conference, division: West, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: West, first: 2021, last: 2022 }
+
+  Santa Clara:
+    all:
+      - { conference: West Coast Conference, first: 1952 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946, last: 1952 }]
+      mens_basketball: 1952
+    football:
+      - { conference: Independent, first: 1936, last: 1942 }
+      - { conference: Independent, first: 1946, last: 1952 }
+
+  Savannah State:
+    all:
+      - { conference: Independent, first: 2002, last: 2010 }
+      - { conference: Mid-Eastern Athletic Conference, first: 2011, last: 2018 }
+    sports:
+      football: [{ first: 2003, last: 2018 }]
+      mens_basketball: [{ first: 2002, last: 2018 }]
+    football:
+      - { conference: Mid-Eastern Athletic Conference, first: 2010, last: 2010 }
+
+  SE Louisiana:
+    all:
+      - { conference: Independent, first: 1980, last: 1983 }
+      - { conference: Gulf Star Conference, first: 1984, last: 1986 }
+      - { conference: Independent, first: 1987, last: 1990 }
+      - { conference: Atlantic Sun Conference, first: 1991, last: 1996 }
+      - { conference: Southland Conference, first: 1997 }
+    sports:
+      football: [{ first: 1980, last: 1985 }, { first: 2003 }]
+      mens_basketball: 1980
+    football:
+      - { conference: Independent, first: 2003, last: 2004 }
+
+  Seattle:
+    all:
+      - { conference: West Coast Conference, first: 1971, last: 1979 }
+      - { conference: Independent, first: 2009, last: 2011 }
+      - { conference: United Athletic Conference, first: 2012, last: 2024 }
+      - { conference: West Coast Conference, first: 2025 }
+    sports:
+      mens_basketball: [{ first: 1971, last: 1979 }, { first: 2009 }]
+
+  SEMO:
+    all:
+      - { conference: Ohio Valley Conference, first: 1991 }
+    sports:
+      football: 1991
+      mens_basketball: 1991
+    football:
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+
+  Seton Hall:
+    all:
+      - { conference: Big East Conference, first: 1979 }
+    sports:
+      mens_basketball: 1979
+
+  Sewanee:
+    all:
+      - { conference: Southeastern Conference, first: 1936, last: 1939 }
+    sports:
+      football: [{ first: 1936, last: 1941 }]
+      mens_basketball: [{ first: 1936, last: 1939 }]
+    football:
+      - { conference: Independent, first: 1940, last: 1941 }
+
+  SFA:
+    all:
+      - { conference: Gulf Star Conference, first: 1984, last: 1986 }
+      - { conference: Southland Conference, first: 1987, last: 2020 }
+      - { conference: United Athletic Conference, first: 2021, last: 2023 }
+      - { conference: Southland Conference, first: 2024 }
+    sports:
+      football: 1986
+      mens_basketball: 1984
+    football:
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2023 }
+
+  Siena:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: NEC, first: 1981, last: 1983 }
+      - { conference: America East Conference, first: 1984, last: 1988 }
+      - { conference: Metro Conference, first: 1989 }
+    sports:
+      football: [{ first: 2003, last: 2003 }]
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+
+  SIU Edwardsville:
+    all:
+      - { conference: Ohio Valley Conference, first: 2008, last: 2009 }
+      - { conference: Independent, first: 2010, last: 2010 }
+      - { conference: Ohio Valley Conference, first: 2011 }
+    sports:
+      mens_basketball: 2008
+
+  SMU:
+    all:
+      - { conference: Southwest Conference, first: 1936, last: 1995 }
+      - { conference: United Athletic Conference, first: 1996, last: 2004 }
+      - { conference: Conference USA, first: 2005, last: 2012 }
+      - { conference: American Conference, first: 2013, last: 2023 }
+      - { conference: Atlantic Coast Conference, first: 2024 }
+    sports:
+      football: [{ first: 1936, last: 1986 }, { first: 1989 }]
+      mens_basketball: 1936
+    football:
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
+      - { conference: Conference USA, division: West, first: 2005, last: 2012 }
+      - { conference: American Conference, division: West, first: 2015, last: 2019 }
+
+  South Alabama:
+    all:
+      - { conference: Sun Belt Conference, first: 1976 }
+    sports:
+      football: 2011
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 2011, last: 2011 }
+      - { conference: Sun Belt Conference, division: West, first: 2018 }
+
+  South Carolina:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1952 }
+      - { conference: Atlantic Coast Conference, first: 1953, last: 1970 }
+      - { conference: Independent, first: 1976, last: 1982 }
+      - { conference: Metro Conference (1975-1995), first: 1983, last: 1990 }
+      - { conference: Southeastern Conference, first: 1991 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1936, last: 1970 }, { first: 1976 }]
+    football:
+      - { conference: Independent, first: 1971, last: 1975 }
+      - { conference: Independent, first: 1983, last: 1991 }
+      - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
+
+  South Carolina State:
+    all:
+      - { conference: Mid-Eastern Athletic Conference, first: 1971 }
+    sports:
+      football: 1971
+      mens_basketball: 1971
+    football:
+      - { conference: Mid-Eastern Athletic Conference, division: South, first: 2020, last: 2020 }
+
+  South Dakota:
+    all:
+      - { conference: Great West Conference, first: 2009, last: 2010 }
+      - { conference: Summit League, first: 2011 }
+    sports:
+      football: 2008
+      mens_basketball: 2009
+    football:
+      - { conference: Great West Conference, first: 2008, last: 2008 }
+      - { conference: Great West Conference, first: 2011, last: 2011 }
+      - { conference: Missouri Valley Football Conference, first: 2012 }
+
+  South Dakota State:
+    all:
+      - { conference: Summit League, first: 2007 }
+    sports:
+      football: 2004
+      mens_basketball: 2007
+    football:
+      - { conference: Great West Conference, first: 2004, last: 2007 }
+      - { conference: Missouri Valley Football Conference, first: 2008 }
+
+  Southern:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
+
+  Southern Illinois:
+    all:
+      - { conference: Missouri Valley Conference, first: 1975 }
+    sports:
+      football: 1973
+      mens_basketball: 1975
+    football:
+      - { conference: Independent, first: 1973, last: 1976 }
+      - { conference: Missouri Valley Football Conference, first: 1985 }
+
+  Southern Indiana:
+    all:
+      - { conference: Ohio Valley Conference, first: 2022 }
+    sports:
+      mens_basketball: 2022
+
   Southern Miss:
     all:
       - { conference: Metro Conference (1975-1995), first: 1982, last: 1994 }
       - { conference: Conference USA, first: 1995, last: 2021 }
       - { conference: Sun Belt Conference, first: 2022 }
     sports:
-      # CollegeFootballData, from 1936. No team from 1943 to 1945.
-      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      # The owner's list to 1935, and CollegeFootballData from 1936. No team in
+      # 1917 and 1918, or from 1943 to 1945.
+      football: [{ first: 1912, last: 1916 }, { first: 1919, last: 1942 }, { first: 1946 }]
       mens_basketball: 1972
       baseball: 1995
       softball: 2000
     football:
-      - { conference: Southern Intercollegiate Athletic Association, first: 1936, last: 1941 }
+      - { conference: Independent, first: 1912, last: 1930 }
+      - { conference: Southern Intercollegiate Athletic Association, first: 1931, last: 1941 }
       - { conference: Independent, first: 1942, last: 1942 }
       - { conference: Independent, first: 1946, last: 1947 }
       - { conference: Gulf States Conference, first: 1948, last: 1951 }
@@ -81,3 +3449,1145 @@ schools:
       - { conference: Sun Belt Conference, division: West, first: 2022 }
     mens_basketball:
       - { conference: Independent, first: 1972, last: 1981 }
+
+  Southern Utah:
+    all:
+      - { conference: Independent, first: 1988, last: 1996 }
+      - { conference: Summit League, first: 1997, last: 2011 }
+      - { conference: Big Sky Conference, first: 2012, last: 2021 }
+      - { conference: United Athletic Conference, first: 2022, last: 2025 }
+      - { conference: Big Sky Conference, first: 2026 }
+    sports:
+      football: 1993
+      mens_basketball: 1988
+    football:
+      - { conference: American West Conference, first: 1993, last: 1995 }
+      - { conference: Independent, first: 1997, last: 2003 }
+      - { conference: Great West Conference, first: 2004, last: 2011 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  St. Bonaventure:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Atlantic 10 Conference, first: 1979 }
+    sports:
+      mens_basketball: 1976
+
+  St. Francis Brooklyn:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: NEC, first: 1981, last: 2022 }
+    sports:
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981, last: 2022 }]
+
+  St. Francis PA:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Coastal Athletic Association, first: 1979, last: 1980 }
+      - { conference: NEC, first: 1981, last: 2025 }
+    sports:
+      football: [{ first: 2003, last: 2025 }]
+      mens_basketball: [{ first: 1976, last: 2025 }]
+
+  "St. John's":
+    all:
+      - { conference: Big East Conference, first: 1979 }
+    sports:
+      mens_basketball: 1979
+
+  "St. Joseph's":
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1981 }
+      - { conference: Atlantic 10 Conference, first: 1982 }
+    sports:
+      mens_basketball: 1958
+
+  "St. Mary's":
+    all:
+      - { conference: West Coast Conference, first: 1952 }
+    sports:
+      football: [{ first: 1936, last: 1943 }, { first: 1945, last: 1950 }, { first: 2003, last: 2003 }]
+      mens_basketball: 1952
+    football:
+      - { conference: Independent, first: 1936, last: 1943 }
+      - { conference: Independent, first: 1945, last: 1950 }
+      - { conference: Independent, first: 2003, last: 2003 }
+
+  "St. Peter's":
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Metro Conference, first: 1981 }
+    sports:
+      football: [{ first: 2003, last: 2006 }]
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+
+  St. Thomas (MN):
+    all:
+      - { conference: Summit League, first: 2021 }
+    sports:
+      football: 2021
+      mens_basketball: 2021
+    football:
+      - { conference: Pioneer Football League, first: 2021 }
+
+  Stanford:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1959, last: 2023 }
+      - { conference: Atlantic Coast Conference, first: 2024 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
+
+  Stetson:
+    all:
+      - { conference: Independent, first: 1976, last: 1984 }
+      - { conference: Atlantic Sun Conference, first: 1985 }
+    sports:
+      football: 2013
+      mens_basketball: 1976
+    football:
+      - { conference: Pioneer Football League, first: 2013 }
+
+  Stonehill:
+    all:
+      - { conference: NEC, first: 2022 }
+    sports:
+      football: 2022
+      mens_basketball: 2022
+
+  Stony Brook:
+    all:
+      - { conference: Independent, first: 1999, last: 2000 }
+      - { conference: America East Conference, first: 2001, last: 2021 }
+      - { conference: Coastal Athletic Association, first: 2022 }
+    sports:
+      football: 1999
+      mens_basketball: 1999
+    football:
+      - { conference: NEC, first: 1999, last: 2006 }
+      - { conference: Independent, first: 2007, last: 2007 }
+      - { conference: Big South Conference, first: 2008, last: 2012 }
+      - { conference: Coastal Athletic Association, first: 2013, last: 2019 }
+      - { conference: Coastal Athletic Association, division: North, first: 2020, last: 2020 }
+      - { conference: Coastal Athletic Association, first: 2021, last: 2021 }
+
+  Syracuse:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Big East Conference, first: 1979, last: 2012 }
+      - { conference: Atlantic Coast Conference, first: 2013 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1942 }
+      - { conference: Independent, first: 1944, last: 1975 }
+      - { conference: Independent, first: 1979, last: 1990 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2013, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
+
+  Tampa:
+    all:
+      - { conference: Independent, first: 1966, last: 1974 }
+    sports:
+      football: [{ first: 1966, last: 1968 }, { first: 1971, last: 1974 }]
+
+  Tarleton State:
+    all:
+      - { conference: United Athletic Conference, first: 2020 }
+    sports:
+      football: 2020
+      mens_basketball: 2020
+    football:
+      - { conference: Independent, first: 2020, last: 2020 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  TCU:
+    all:
+      - { conference: Southwest Conference, first: 1936, last: 1995 }
+      - { conference: United Athletic Conference, first: 1996, last: 2000 }
+      - { conference: Conference USA, first: 2001, last: 2004 }
+      - { conference: Mountain West Conference, first: 2005, last: 2011 }
+      - { conference: Big 12 Conference, first: 2012 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
+
+  Temple:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1981 }
+      - { conference: Atlantic 10 Conference, first: 1982, last: 2012 }
+      - { conference: American Conference, first: 2013 }
+    sports:
+      football: [{ first: 1936, last: 1953 }, { first: 1958, last: 1969 }, { first: 1971 }]
+      mens_basketball: 1958
+    football:
+      - { conference: Independent, first: 1936, last: 1953 }
+      - { conference: Independent, first: 1971, last: 1990 }
+      - { conference: Big East Conference, first: 1991, last: 2004 }
+      - { conference: Independent, first: 2005, last: 2006 }
+      - { conference: Mid-American Conference, division: East, first: 2007, last: 2011 }
+      - { conference: Big East Conference, first: 2012, last: 2012 }
+      - { conference: American Conference, division: East, first: 2015, last: 2019 }
+
+  Tennessee:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
+
+  Tennessee State:
+    all:
+      - { conference: Independent, first: 1977, last: 1985 }
+      - { conference: Ohio Valley Conference, first: 1986 }
+    sports:
+      football: 1977
+      mens_basketball: 1977
+    football:
+      - { conference: Independent, first: 1986, last: 1987 }
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+
+  Tennessee Tech:
+    all:
+      - { conference: Ohio Valley Conference, first: 1949, last: 2025 }
+      - { conference: Southern Conference, first: 2026 }
+    sports:
+      football: 1949
+      mens_basketball: 1949
+    football:
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+
+  Texas:
+    all:
+      - { conference: Southwest Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996, last: 2023 }
+      - { conference: Southeastern Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
+
+  "Texas A&M":
+    all:
+      - { conference: Southwest Conference, first: 1936, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996, last: 2011 }
+      - { conference: Southeastern Conference, first: 2012 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
+      - { conference: Southeastern Conference, division: West, first: 2012, last: 2023 }
+
+  Texas Southern:
+    all:
+      - { conference: Southwestern Athletic Conference, first: 1954 }
+    sports:
+      football: 1955
+      mens_basketball: 1954
+    football:
+      - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
+
+  Texas State:
+    all:
+      - { conference: Gulf Star Conference, first: 1984, last: 1986 }
+      - { conference: Southland Conference, first: 1987, last: 2011 }
+      - { conference: United Athletic Conference, first: 2012, last: 2012 }
+      - { conference: Sun Belt Conference, first: 2013, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
+    sports:
+      football: 1984
+      mens_basketball: 1984
+    football:
+      - { conference: Independent, first: 2011, last: 2011 }
+      - { conference: Sun Belt Conference, division: West, first: 2018, last: 2025 }
+
+  Texas Tech:
+    all:
+      - { conference: Border Conference, first: 1936, last: 1955 }
+      - { conference: Southwest Conference, first: 1957, last: 1995 }
+      - { conference: Big 12 Conference, first: 1996 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1936, last: 1955 }, { first: 1957 }]
+    football:
+      - { conference: Border Conference, first: 1956, last: 1956 }
+      - { conference: Independent, first: 1957, last: 1959 }
+      - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
+
+  The Citadel:
+    all:
+      - { conference: Southern Conference, first: 1936 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1936
+
+  Toledo:
+    all:
+      - { conference: Mid-American Conference, first: 1951 }
+    sports:
+      football: 1952
+      mens_basketball: 1951
+    football:
+      - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
+
+  Towson:
+    all:
+      - { conference: Coastal Athletic Association, first: 1979, last: 1980 }
+      - { conference: NEC, first: 1981, last: 1981 }
+      - { conference: East Coast Conference, first: 1982, last: 1991 }
+      - { conference: Big South Conference, first: 1992, last: 1994 }
+      - { conference: America East Conference, first: 1995, last: 2000 }
+      - { conference: Coastal Athletic Association, first: 2001 }
+    sports:
+      football: [{ first: 1987, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1979
+    football:
+      - { conference: Independent, first: 1987, last: 1996 }
+      - { conference: Patriot League, first: 1997, last: 2003 }
+      - { conference: Atlantic 10 Conference, division: South, first: 2004, last: 2006 }
+      - { conference: Coastal Athletic Association, division: South, first: 2007, last: 2009 }
+
+  Trinity:
+    all:
+      - { conference: Southland Conference, first: 1963, last: 1971 }
+    sports:
+      mens_basketball: [{ first: 1963, last: 1971 }]
+
+  Troy:
+    all:
+      - { conference: East Coast Conference, first: 1993, last: 1993 }
+      - { conference: Summit League, first: 1994, last: 1996 }
+      - { conference: Atlantic Sun Conference, first: 1997, last: 2004 }
+      - { conference: Sun Belt Conference, first: 2005 }
+    sports:
+      football: 1993
+      mens_basketball: 1993
+    football:
+      - { conference: Independent, first: 1993, last: 1995 }
+      - { conference: Southland Conference, first: 1996, last: 2000 }
+      - { conference: Independent, first: 2001, last: 2003 }
+      - { conference: Sun Belt Conference, first: 2004, last: 2004 }
+      - { conference: Sun Belt Conference, division: East, first: 2018, last: 2021 }
+      - { conference: Sun Belt Conference, division: West, first: 2022 }
+
+  Tulane:
+    all:
+      - { conference: Southeastern Conference, first: 1936, last: 1965 }
+      - { conference: Metro Conference (1975-1995), first: 1975, last: 1984 }
+      - { conference: Independent, first: 1985, last: 1987 }
+      - { conference: Metro Conference (1975-1995), first: 1989, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2013 }
+      - { conference: American Conference, first: 2014 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1936, last: 1965 }, { first: 1975, last: 1987 }, { first: 1989 }]
+    football:
+      - { conference: Independent, first: 1966, last: 1984 }
+      - { conference: Independent, first: 1988, last: 1995 }
+      - { conference: Conference USA, division: West, first: 2005, last: 2013 }
+      - { conference: American Conference, division: West, first: 2015, last: 2019 }
+
+  Tulsa:
+    all:
+      - { conference: Missouri Valley Conference, first: 1936, last: 1995 }
+      - { conference: United Athletic Conference, first: 1996, last: 2004 }
+      - { conference: Conference USA, first: 2005, last: 2013 }
+      - { conference: American Conference, first: 2014 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1986, last: 1995 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1998 }
+      - { conference: Conference USA, division: West, first: 2005, last: 2013 }
+      - { conference: American Conference, division: West, first: 2015, last: 2019 }
+
+  U.S. International:
+    all:
+      - { conference: Independent, first: 1981, last: 1990 }
+    sports:
+      mens_basketball: [{ first: 1981, last: 1990 }]
+
+  UAB:
+    all:
+      - { conference: Sun Belt Conference, first: 1979, last: 1990 }
+      - { conference: Great Midwest Conference, first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2022 }
+      - { conference: American Conference, first: 2023 }
+    sports:
+      football: [{ first: 1993, last: 2014 }, { first: 2017 }]
+      mens_basketball: 1979
+    football:
+      - { conference: Independent, first: 1993, last: 1998 }
+      - { conference: Conference USA, division: East, first: 2005, last: 2014 }
+      - { conference: Conference USA, division: West, first: 2017, last: 2021 }
+
+  UC Davis:
+    all:
+      - { conference: Big West Conference, first: 2007, last: 2025 }
+      - { conference: Mountain West Conference, first: 2026 }
+    sports:
+      football: 2003
+      mens_basketball: 2007
+    football:
+      - { conference: Independent, first: 2003, last: 2003 }
+      - { conference: Great West Conference, first: 2004, last: 2011 }
+      - { conference: Big Sky Conference, first: 2012 }
+
+  UC Irvine:
+    all:
+      - { conference: Big West Conference, first: 1977 }
+    sports:
+      mens_basketball: 1977
+
+  UC Riverside:
+    all:
+      - { conference: Big West Conference, first: 2001 }
+    sports:
+      mens_basketball: 2001
+
+  UC San Diego:
+    all:
+      - { conference: Big West Conference, first: 2020 }
+    sports:
+      mens_basketball: 2020
+
+  UCF:
+    all:
+      - { conference: Independent, first: 1984, last: 1989 }
+      - { conference: American South Conference, first: 1990, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991, last: 1991 }
+      - { conference: Atlantic Sun Conference, first: 1992, last: 2004 }
+      - { conference: Conference USA, first: 2005, last: 2012 }
+      - { conference: American Conference, first: 2013, last: 2022 }
+      - { conference: Big 12 Conference, first: 2023 }
+    sports:
+      football: 1990
+      mens_basketball: 1984
+    football:
+      - { conference: Independent, first: 1990, last: 2001 }
+      - { conference: Mid-American Conference, division: East, first: 2002, last: 2004 }
+      - { conference: Conference USA, division: East, first: 2005, last: 2012 }
+      - { conference: American Conference, division: East, first: 2015, last: 2019 }
+
+  UCLA:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1959, last: 2023 }
+      - { conference: Big Ten Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
+
+  UConn:
+    all:
+      - { conference: Yankee Conference, first: 1947, last: 1975 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Big East Conference, first: 1979, last: 2012 }
+      - { conference: American Conference, first: 2013, last: 2019 }
+      - { conference: Big East Conference, first: 2020 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1947
+    football:
+      - { conference: New England Conference, first: 1936, last: 1942 }
+      - { conference: New England Conference, first: 1944, last: 1946 }
+      - { conference: Yankee Conference, first: 1976, last: 1996 }
+      - { conference: Atlantic 10 Conference, first: 1997, last: 1999 }
+      - { conference: Independent, first: 2000, last: 2003 }
+      - { conference: American Conference, division: East, first: 2015, last: 2019 }
+      - { conference: Independent, first: 2021 }
+
+  UCSB:
+    all:
+      - { conference: West Coast Conference, first: 1964, last: 1968 }
+      - { conference: Big West Conference, first: 1969 }
+    sports:
+      football: [{ first: 1969, last: 1971 }]
+      mens_basketball: [{ first: 1964, last: 1973 }, { first: 1976 }]
+
+  UIC:
+    all:
+      - { conference: Independent, first: 1981, last: 1981 }
+      - { conference: Summit League, first: 1982, last: 1993 }
+      - { conference: Horizon League, first: 1994, last: 2021 }
+      - { conference: Missouri Valley Conference, first: 2022 }
+    sports:
+      mens_basketball: 1981
+
+  ULM:
+    all:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 1981 }
+      - { conference: Southland Conference, first: 1982, last: 2005 }
+      - { conference: Sun Belt Conference, first: 2006 }
+    sports:
+      football: 1972
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1972, last: 1975 }
+      - { conference: Independent, first: 1978, last: 1981 }
+      - { conference: Independent, first: 1994, last: 2000 }
+      - { conference: Sun Belt Conference, first: 2001, last: 2005 }
+      - { conference: Sun Belt Conference, division: West, first: 2018 }
+
+  UMass:
+    all:
+      - { conference: Yankee Conference, first: 1947, last: 1975 }
+      - { conference: Atlantic 10 Conference, first: 1976, last: 2024 }
+      - { conference: Mid-American Conference, first: 2025 }
+    sports:
+      football: 1947
+      mens_basketball: 1947
+    football:
+      - { conference: Yankee Conference, first: 1976, last: 1996 }
+      - { conference: Atlantic 10 Conference, division: North, first: 2005, last: 2006 }
+      - { conference: Coastal Athletic Association, division: North, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, first: 2010, last: 2011 }
+      - { conference: Mid-American Conference, division: East, first: 2012, last: 2015 }
+      - { conference: Independent, first: 2016, last: 2024 }
+
+  UMass Lowell:
+    all:
+      - { conference: America East Conference, first: 2013 }
+    sports:
+      mens_basketball: 2013
+
+  UMBC:
+    all:
+      - { conference: Independent, first: 1986, last: 1989 }
+      - { conference: East Coast Conference, first: 1990, last: 1991 }
+      - { conference: Big South Conference, first: 1992, last: 1997 }
+      - { conference: NEC, first: 1998, last: 2002 }
+      - { conference: America East Conference, first: 2003 }
+    sports:
+      mens_basketball: 1986
+
+  UNC:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1952 }
+      - { conference: Atlantic Coast Conference, first: 1953 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
+
+  UNC Asheville:
+    all:
+      - { conference: Big South Conference, first: 1985 }
+    sports:
+      mens_basketball: 1985
+
+  UNC Greensboro:
+    all:
+      - { conference: Independent, first: 1991, last: 1991 }
+      - { conference: Big South Conference, first: 1992, last: 1996 }
+      - { conference: Southern Conference, first: 1997 }
+    sports:
+      mens_basketball: 1991
+
+  UNC Wilmington:
+    all:
+      - { conference: Independent, first: 1976, last: 1983 }
+      - { conference: Coastal Athletic Association, first: 1984 }
+    sports:
+      mens_basketball: 1976
+
+  UNLV:
+    all:
+      - { conference: West Coast Conference, first: 1969, last: 1974 }
+      - { conference: Independent, first: 1976, last: 1981 }
+      - { conference: Big West Conference, first: 1982, last: 1995 }
+      - { conference: United Athletic Conference, first: 1996, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999 }
+    sports:
+      football: 1978
+      mens_basketball: [{ first: 1969, last: 1974 }, { first: 1976 }]
+    football:
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1998, last: 1998 }
+      - { conference: Mountain West Conference, division: West, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: West, first: 2021, last: 2022 }
+
+  USC:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1959, last: 2023 }
+      - { conference: Big Ten Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
+
+  USC Upstate:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2007, last: 2017 }
+      - { conference: Big South Conference, first: 2018 }
+    sports:
+      mens_basketball: 2007
+
+  USF:
+    all:
+      - { conference: Sun Belt Conference, first: 1976, last: 1990 }
+      - { conference: Metro Conference (1975-1995), first: 1991, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2004 }
+      - { conference: Big East Conference, first: 2005, last: 2012 }
+      - { conference: American Conference, first: 2013 }
+    sports:
+      football: 1997
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1997, last: 2002 }
+      - { conference: American Conference, division: East, first: 2015, last: 2019 }
+
+  UT Arlington:
+    all:
+      - { conference: Southland Conference, first: 1963, last: 2011 }
+      - { conference: United Athletic Conference, first: 2012, last: 2012 }
+      - { conference: Sun Belt Conference, first: 2013, last: 2021 }
+      - { conference: United Athletic Conference, first: 2022 }
+    sports:
+      football: [{ first: 1971, last: 1981 }]
+      mens_basketball: 1963
+    football:
+      - { conference: Independent, first: 1971, last: 1972 }
+
+  UT Chattanooga:
+    all:
+      - { conference: Southern Conference, first: 1976 }
+    sports:
+      football: [{ first: 1946, last: 1948 }, { first: 1950, last: 1950 }, { first: 1977 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1946, last: 1948 }
+      - { conference: Independent, first: 1950, last: 1950 }
+
+  UT Martin:
+    all:
+      - { conference: Ohio Valley Conference, first: 1992 }
+    sports:
+      football: 1992
+      mens_basketball: 1992
+    football:
+      - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
+
+  Utah:
+    all:
+      - { conference: Skyline Conference (1938-1962), first: 1938, last: 1961 }
+      - { conference: United Athletic Conference, first: 1962, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999, last: 2010 }
+      - { conference: Pac-12 Conference, first: 2011, last: 2023 }
+      - { conference: Big 12 Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1938
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1998, last: 1998 }
+      - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
+
+  Utah State:
+    all:
+      - { conference: Skyline Conference (1938-1962), first: 1938, last: 1961 }
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Big West Conference, first: 1978, last: 2004 }
+      - { conference: United Athletic Conference, first: 2005, last: 2012 }
+      - { conference: Mountain West Conference, first: 2013, last: 2025 }
+      - { conference: Pac-12 Conference, first: 2026 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: [{ first: 1938, last: 1961 }, { first: 1976 }]
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+      - { conference: Independent, first: 1962, last: 1975 }
+      - { conference: Independent, first: 2001, last: 2002 }
+      - { conference: Sun Belt Conference, first: 2003, last: 2004 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
+
+  Utah Tech:
+    all:
+      - { conference: United Athletic Conference, first: 2020, last: 2025 }
+      - { conference: Big Sky Conference, first: 2026 }
+    sports:
+      football: 2020
+      mens_basketball: 2020
+    football:
+      - { conference: Independent, first: 2020, last: 2020 }
+      - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+
+  Utah Valley:
+    all:
+      - { conference: Great West Conference, first: 2009, last: 2012 }
+      - { conference: United Athletic Conference, first: 2013, last: 2025 }
+      - { conference: Big West Conference, first: 2026 }
+    sports:
+      mens_basketball: 2009
+
+  UTEP:
+    all:
+      - { conference: Border Conference, first: 1936, last: 1961 }
+      - { conference: United Athletic Conference, first: 1969, last: 2004 }
+      - { conference: Conference USA, first: 2005, last: 2025 }
+      - { conference: Mountain West Conference, first: 2026 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: [{ first: 1936, last: 1961 }, { first: 1969 }]
+    football:
+      - { conference: Independent, first: 1962, last: 1967 }
+      - { conference: United Athletic Conference, first: 1968, last: 1968 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1998, last: 1998 }
+      - { conference: Conference USA, division: West, first: 2005, last: 2021 }
+
+  Utica:
+    all:
+      - { conference: Independent, first: 1981, last: 1986 }
+    sports:
+      mens_basketball: [{ first: 1981, last: 1986 }]
+
+  UTRGV:
+    all:
+      - { conference: Independent, first: 1976, last: 1977 }
+      - { conference: Atlantic Sun Conference, first: 1978, last: 1979 }
+      - { conference: Independent, first: 1980, last: 1986 }
+      - { conference: American South Conference, first: 1987, last: 1990 }
+      - { conference: Sun Belt Conference, first: 1991, last: 1997 }
+      - { conference: Independent, first: 1998, last: 2008 }
+      - { conference: Great West Conference, first: 2009, last: 2012 }
+      - { conference: United Athletic Conference, first: 2013, last: 2023 }
+      - { conference: Southland Conference, first: 2024 }
+    sports:
+      football: 2025
+      mens_basketball: 1976
+
+  UTSA:
+    all:
+      - { conference: Independent, first: 1981, last: 1985 }
+      - { conference: Atlantic Sun Conference, first: 1986, last: 1990 }
+      - { conference: Southland Conference, first: 1991, last: 2011 }
+      - { conference: United Athletic Conference, first: 2012, last: 2012 }
+      - { conference: Conference USA, first: 2013, last: 2022 }
+      - { conference: American Conference, first: 2023 }
+    sports:
+      football: 2011
+      mens_basketball: 1981
+    football:
+      - { conference: Independent, first: 2011, last: 2011 }
+      - { conference: Conference USA, division: West, first: 2013, last: 2021 }
+
+  Valparaiso:
+    all:
+      - { conference: Independent, first: 1976, last: 1981 }
+      - { conference: Summit League, first: 1982, last: 2006 }
+      - { conference: Horizon League, first: 2007, last: 2016 }
+      - { conference: Missouri Valley Conference, first: 2017 }
+    sports:
+      football: 1993
+      mens_basketball: 1976
+    football:
+      - { conference: Pioneer Football League, first: 1993 }
+
+  Vanderbilt:
+    all:
+      - { conference: Southeastern Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
+
+  VCU:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Sun Belt Conference, first: 1979, last: 1990 }
+      - { conference: Metro Conference (1975-1995), first: 1991, last: 1994 }
+      - { conference: Coastal Athletic Association, first: 1995, last: 2011 }
+      - { conference: Atlantic 10 Conference, first: 2012 }
+    sports:
+      mens_basketball: 1976
+
+  Vermont:
+    all:
+      - { conference: Yankee Conference, first: 1947, last: 1975 }
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: America East Conference, first: 1979 }
+    sports:
+      mens_basketball: 1947
+
+  Villanova:
+    all:
+      - { conference: Atlantic 10 Conference, first: 1976, last: 1979 }
+      - { conference: Big East Conference, first: 1980 }
+    sports:
+      football: [{ first: 1936, last: 1980 }, { first: 1985 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1936, last: 1980 }
+      - { conference: Independent, first: 1985, last: 1987 }
+      - { conference: Yankee Conference, first: 1988, last: 1992 }
+      - { conference: Yankee Conference, division: Mid-Atlantic, first: 1993, last: 1996 }
+      - { conference: Atlantic 10 Conference, division: Mid-Atlantic, first: 1997, last: 1998 }
+      - { conference: Atlantic 10 Conference, first: 1999, last: 2003 }
+      - { conference: Atlantic 10 Conference, division: South, first: 2004, last: 2006 }
+      - { conference: Coastal Athletic Association, division: South, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, first: 2010, last: 2019 }
+      - { conference: Coastal Athletic Association, division: North, first: 2020, last: 2020 }
+      - { conference: Coastal Athletic Association, first: 2021, last: 2025 }
+      - { conference: Patriot League, first: 2026 }
+
+  Virginia:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1936 }
+      - { conference: Atlantic Coast Conference, first: 1953 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1936, last: 1936 }, { first: 1953 }]
+    football:
+      - { conference: Independent, first: 1937, last: 1953 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
+
+  Virginia Tech:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1964 }
+      - { conference: Independent, first: 1976, last: 1976 }
+      - { conference: Metro Conference (1975-1995), first: 1979, last: 1994 }
+      - { conference: Atlantic 10 Conference, first: 1995, last: 1999 }
+      - { conference: Big East Conference, first: 2000, last: 2003 }
+      - { conference: Atlantic Coast Conference, first: 2004 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1936, last: 1964 }, { first: 1976, last: 1976 }, { first: 1979 }]
+    football:
+      - { conference: Independent, first: 1965, last: 1975 }
+      - { conference: Independent, first: 1977, last: 1990 }
+      - { conference: Big East Conference, first: 1991, last: 1999 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Coastal, first: 2021, last: 2022 }
+
+  VMI:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 2002 }
+      - { conference: Big South Conference, first: 2003, last: 2013 }
+      - { conference: Southern Conference, first: 2014 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+
+  Wagner:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: NEC, first: 1981 }
+    sports:
+      football: 1993
+      mens_basketball: [{ first: 1976, last: 1978 }, { first: 1981 }]
+    football:
+      - { conference: Independent, first: 1993, last: 1995 }
+
+  Wake Forest:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1952 }
+      - { conference: Atlantic Coast Conference, first: 1953 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2005, last: 2019 }
+      - { conference: Atlantic Coast Conference, division: Atlantic, first: 2021, last: 2022 }
+
+  Washburn:
+    all:
+      - { conference: Missouri Valley Conference, first: 1936, last: 1942 }
+    sports:
+      football: [{ first: 1936, last: 1940 }]
+      mens_basketball: [{ first: 1936, last: 1942 }]
+
+  Washington:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1959, last: 2023 }
+      - { conference: Big Ten Conference, first: 2024 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
+
+  Washington and Lee:
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1957 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946, last: 1953 }]
+      mens_basketball: [{ first: 1936, last: 1957 }]
+
+  Washington State:
+    all:
+      - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
+      - { conference: Pac-12 Conference, first: 1962 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1945 }]
+      mens_basketball: [{ first: 1936, last: 1958 }, { first: 1962 }]
+    football:
+      - { conference: Independent, first: 1959, last: 1961 }
+      - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
+    mens_basketball:
+      - { conference: West Coast Conference, first: 2024, last: 2025 }
+
+  Washington University:
+    all:
+      - { conference: Missouri Valley Conference, first: 1936, last: 1946 }
+    sports:
+      football: [{ first: 1936, last: 1942 }]
+      mens_basketball: [{ first: 1936, last: 1946 }]
+
+  Wayne State (MI):
+    all:
+      - { conference: Mid-American Conference, first: 1946, last: 1946 }
+    sports:
+      mens_basketball: [{ first: 1946, last: 1946 }]
+
+  Weber State:
+    all:
+      - { conference: Big Sky Conference, first: 1963 }
+    sports:
+      football: 1963
+      mens_basketball: 1963
+
+  West Chester:
+    all:
+      - { conference: Middle Atlantic Conferences, first: 1969, last: 1973 }
+      - { conference: East Coast Conference, first: 1974, last: 1981 }
+    sports:
+      mens_basketball: [{ first: 1969, last: 1981 }]
+
+  West Florida:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2026 }
+    sports:
+      football: 2026
+      mens_basketball: 2026
+    football:
+      - { conference: United Athletic Conference, first: 2026 }
+
+  West Georgia:
+    all:
+      - { conference: Atlantic Sun Conference, first: 2024, last: 2025 }
+      - { conference: United Athletic Conference, first: 2026 }
+    sports:
+      football: 2024
+      mens_basketball: 2024
+    football:
+      - { conference: United Athletic Conference (2023-2025), first: 2024, last: 2025 }
+
+  "West Texas A&M":
+    all:
+      - { conference: Border Conference, first: 1941, last: 1961 }
+      - { conference: Missouri Valley Conference, first: 1972, last: 1985 }
+    sports:
+      football: [{ first: 1941, last: 1942 }, { first: 1944, last: 1985 }]
+      mens_basketball: [{ first: 1941, last: 1961 }, { first: 1972, last: 1985 }]
+    football:
+      - { conference: Independent, first: 1962, last: 1970 }
+      - { conference: Missouri Valley Conference, first: 1971, last: 1971 }
+
+  West Virginia:
+    all:
+      - { conference: Southern Conference, first: 1950, last: 1967 }
+      - { conference: Atlantic 10 Conference, first: 1976, last: 1994 }
+      - { conference: Big East Conference, first: 1995, last: 2011 }
+      - { conference: Big 12 Conference, first: 2012 }
+    sports:
+      football: 1936
+      mens_basketball: [{ first: 1950, last: 1967 }, { first: 1976 }]
+    football:
+      - { conference: Independent, first: 1936, last: 1949 }
+      - { conference: Independent, first: 1968, last: 1990 }
+      - { conference: Big East Conference, first: 1991, last: 1994 }
+
+  Western Carolina:
+    all:
+      - { conference: Southern Conference, first: 1976 }
+    sports:
+      football: 1977
+      mens_basketball: 1976
+
+  Western Colorado:
+    all:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+    sports:
+      football: [{ first: 1936, last: 1937 }]
+
+  Western Illinois:
+    all:
+      - { conference: Independent, first: 1981, last: 1981 }
+      - { conference: Summit League, first: 1982, last: 2022 }
+      - { conference: Ohio Valley Conference, first: 2023 }
+    sports:
+      football: 1981
+      mens_basketball: 1981
+    football:
+      - { conference: Summit League, first: 1981, last: 1981 }
+      - { conference: Missouri Valley Football Conference, first: 1985, last: 2023 }
+      - { conference: OVC-Big South Football Association, first: 2024, last: 2025 }
+
+  Western Kentucky:
+    all:
+      - { conference: Ohio Valley Conference, first: 1948, last: 1981 }
+      - { conference: Sun Belt Conference, first: 1982, last: 2013 }
+      - { conference: Conference USA, first: 2014 }
+    sports:
+      football: 1948
+      mens_basketball: 1948
+    football:
+      - { conference: Independent, first: 1982, last: 1998 }
+      - { conference: Ohio Valley Conference, first: 1999, last: 2000 }
+      - { conference: Missouri Valley Football Conference, first: 2001, last: 2006 }
+      - { conference: Independent, first: 2007, last: 2008 }
+      - { conference: Conference USA, division: East, first: 2014, last: 2021 }
+
+  Western Michigan:
+    all:
+      - { conference: Mid-American Conference, first: 1947 }
+    sports:
+      football: 1948
+      mens_basketball: 1947
+    football:
+      - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
+
+  Wichita State:
+    all:
+      - { conference: Missouri Valley Conference, first: 1945, last: 2016 }
+      - { conference: American Conference, first: 2017 }
+    sports:
+      football: [{ first: 1945, last: 1986 }]
+      mens_basketball: 1945
+    football:
+      - { conference: Independent, first: 1986, last: 1986 }
+
+  "William & Mary":
+    all:
+      - { conference: Southern Conference, first: 1936, last: 1976 }
+      - { conference: Coastal Athletic Association, first: 1979 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: [{ first: 1936, last: 1976 }, { first: 1979 }]
+    football:
+      - { conference: Independent, first: 1977, last: 1992 }
+      - { conference: Yankee Conference, division: Mid-Atlantic, first: 1993, last: 1996 }
+      - { conference: Atlantic 10 Conference, division: Mid-Atlantic, first: 1997, last: 1998 }
+      - { conference: Atlantic 10 Conference, first: 1999, last: 2003 }
+      - { conference: Atlantic 10 Conference, division: South, first: 2004, last: 2006 }
+      - { conference: Coastal Athletic Association, division: South, first: 2007, last: 2009 }
+      - { conference: Coastal Athletic Association, division: South, first: 2020, last: 2020 }
+      - { conference: Patriot League, first: 2026 }
+
+  Winston-Salem State:
+    all:
+      - { conference: Independent, first: 2003, last: 2006 }
+      - { conference: Mid-Eastern Athletic Conference, first: 2007, last: 2007 }
+      - { conference: Independent, first: 2008, last: 2009 }
+    sports:
+      football: [{ first: 2003, last: 2009 }]
+
+  Winthrop:
+    all:
+      - { conference: Big South Conference, first: 1985 }
+    sports:
+      mens_basketball: 1985
+
+  Wisconsin:
+    all:
+      - { conference: Big Ten Conference, first: 1936 }
+    sports:
+      football: 1936
+      mens_basketball: 1936
+    football:
+      - { conference: Big Ten Conference, division: Leaders, first: 2011, last: 2013 }
+      - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
+
+  Wofford:
+    all:
+      - { conference: Independent, first: 1995, last: 1996 }
+      - { conference: Southern Conference, first: 1997 }
+    sports:
+      football: 1995
+      mens_basketball: 1995
+
+  Wright State:
+    all:
+      - { conference: Independent, first: 1987, last: 1990 }
+      - { conference: Summit League, first: 1991, last: 1993 }
+      - { conference: Horizon League, first: 1994 }
+    sports:
+      mens_basketball: 1987
+
+  Wyoming:
+    all:
+      - { conference: Skyline Conference (1938-1962), first: 1938, last: 1961 }
+      - { conference: United Athletic Conference, first: 1962, last: 1998 }
+      - { conference: Mountain West Conference, first: 1999 }
+    sports:
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1938
+    football:
+      - { conference: Rocky Mountain Athletic Conference, first: 1936, last: 1937 }
+      - { conference: United Athletic Conference, division: Pacific, first: 1996, last: 1997 }
+      - { conference: United Athletic Conference, division: Mountain, first: 1998, last: 1998 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
+      - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
+
+  Xavier:
+    all:
+      - { conference: Independent, first: 1976, last: 1978 }
+      - { conference: Horizon League, first: 1979, last: 1994 }
+      - { conference: Atlantic 10 Conference, first: 1995, last: 2012 }
+      - { conference: Big East Conference, first: 2013 }
+    sports:
+      football: [{ first: 1959, last: 1973 }]
+      mens_basketball: 1976
+    football:
+      - { conference: Independent, first: 1959, last: 1973 }
+
+  Yale:
+    all:
+      - { conference: Eastern Intercollegiate Basketball League, first: 1936, last: 1954 }
+      - { conference: Ivy League, first: 1955 }
+    sports:
+      football: [{ first: 1936, last: 1940 }, { first: 1946, last: 2019 }, { first: 2021 }]
+      mens_basketball: 1936
+    football:
+      - { conference: Independent, first: 1936, last: 1940 }
+      - { conference: Independent, first: 1946, last: 1955 }
+
+  Youngstown State:
+    all:
+      - { conference: Ohio Valley Conference, first: 1981, last: 1987 }
+      - { conference: Independent, first: 1988, last: 1991 }
+      - { conference: Summit League, first: 1992, last: 2000 }
+      - { conference: Horizon League, first: 2001 }
+    sports:
+      football: 1978
+      mens_basketball: 1981
+    football:
+      - { conference: Summit League, first: 1978, last: 1980 }
+      - { conference: Independent, first: 1992, last: 1996 }
+      - { conference: Missouri Valley Football Conference, first: 1997 }

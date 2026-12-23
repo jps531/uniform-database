@@ -1032,19 +1032,38 @@ the list against the games: a game counted as a conference game must be
 between two teams of one conference that season. One with a team whose
 conference isn't recorded yet is only counted.
 
-Recorded so far are Mississippi State and Southern Miss, in the sports and
-from the years the file gives. Their football is CollegeFootballData's in
-every season from 1936 to 2026, divisions included, and their men's
-basketball CollegeBasketballData's, except Southern Miss's from 1982-83 to
-1994-95, which it leaves out: Wikipedia's page on the Metro Conference gives
-those. Mississippi State's baseball and volleyball are from Wikipedia's pages
-on the teams, and its softball from there and softballR-data, which
-republishes the NCAA's team histories and gives Southern Miss's softball.
-Southern Miss's baseball is from Wikipedia's pages on its conferences.
+Recorded so far are football and men's basketball, from 1936, for every
+school that has played either in Division I and the earlier schools of its
+conferences; and Mississippi State and Southern Miss in the other sports the
+file names. Wartime service teams are left out, and so are a few colleges
+whose only record is as an independent long ago.
 
-Two traps for the schools to come. The NCAA's lists call the Big East of
-before 2013 the American. And Wikipedia's dates are the calendar years a
-school joined and left, so its last school year is the one before.
+Football is CollegeFootballData's, every season and division. Before 1978 a
+school is included in its conference's lower-division years too; after that,
+only its seasons in the FBS or FCS. Southern Miss's football from 1912 to
+1935 is the owner's list.
+
+Men's basketball is CollegeBasketballData's, checked against the membership
+timelines on Wikipedia's page for each conference. It leaves out leagues that
+no longer exist, or calls their members independent (Connecticut, in the
+Yankee Conference until 1976), so those leagues are Wikipedia's: the Big
+Eight, Southwest, Metro, Great Midwest, Border, Skyline, Yankee, East Coast,
+American South and Gulf Star. It is wrong about Nebraska (Big Eight, not
+Missouri Valley) and Old Dominion (Sun Belt from 1982 to 1990). Three things
+are left out rather than guessed: independents before 1976, a year the two
+sources disagree on, and a year neither gives.
+
+Mississippi State's baseball and volleyball are from Wikipedia's pages on the
+teams, and its softball from there and softballR-data, which republishes the
+NCAA's team histories and gives Southern Miss's softball. Southern Miss's
+baseball is from Wikipedia's pages on its conferences.
+
+Three traps for the sports to come. The NCAA's lists call the Big East of
+before 2013 the American. Wikipedia's dates are the calendar years a school
+joined and left, so its last school year is the one before. And one name can
+be two leagues: the Metro of 1975 to 1995 and today's (the MAAC until 2026),
+or the football-only United Athletic Conference of 2023 to 2025 and today's
+(the WAC until 2026).
 
 ## Sources
 
@@ -1071,8 +1090,9 @@ the keychain or the environment. The old database's dump stays on the Mac.
 
 ## Open questions
 
-- **The rest of the conference history**: every Division I program, not
-  just the tracked ones ("Conferences" says what is recorded so far).
+- **The rest of the conference history**: the other sports of every
+  Division I school, and the basketball years left out ("Conferences" says
+  which).
 
 ## Checked
 
