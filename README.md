@@ -422,6 +422,16 @@ uv run scripts/database/seeds.py check --config configs/imports/baseball_seeds.y
 uv run scripts/database/seeds.py load --config configs/imports/baseball_seeds.yaml --apply    # write
 ```
 
+`conferences.py` loads each college program's conference by season from
+`configs/conferences.yaml`, which gives it by school year. When a school
+moves, edit its entry there: end the old span and start the new one. Run it
+after the games, so it can check their conference games; it needs no dump.
+
+```
+uv run scripts/database/conferences.py check           # writes nothing
+uv run scripts/database/conferences.py load --apply    # write
+```
+
 ## Before you change artwork
 
 Two rules that have cost artwork when broken

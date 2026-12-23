@@ -1,0 +1,83 @@
+# College conferences, and every school's conference in each sport by year.
+# The site's one source for "what conference was this team in?":
+# scripts/database/conferences.py checks this file and loads it, and
+# docs/schema.md, "Conferences", describes the tables.
+#
+# YEARS. Every year here is a SCHOOL YEAR, by the year it began: 2022 is
+# 2022-23. The loader turns it into each sport's own season, so a move in 2022
+# is football's 2022 season and baseball's 2023. `first` and `last` are the
+# first and last school years of a span, both counted; no `last` means it still
+# holds. (A page that says a school was in a conference "1995-2022" left in
+# the summer of 2022: its last school year is 2021.)
+#
+# conferences   {name: …}. The name is today's, or the conference's last. Where
+#               two conferences have had one name, the earlier one's key adds
+#               its years, and `display` is the name shown.
+#   short         as shown where space is short.
+#   former_names  names it had before, oldest first, each with the `last`
+#                 school year it had it, and its own `short`. The next name
+#                 starts the year after.
+#
+# schools       {name in configs/teams.yaml: …}.
+#   all           the school's conference, as spans in order: `conference` (a
+#                 key above, or `Independent`), `first`, `last`.
+#   sports        the sports recorded, each with the first school year it is
+#                 recorded from (not always the program's first), or a list of
+#                 spans where it stopped and started again.
+#   {sport}       spans that replace `all` in that sport for the years they
+#                 cover, and only those. They can give a `division`.
+#
+# A year with no conference is reported as a gap: it means not found, and is
+# never filled in. Independent is said outright.
+#
+# SO FAR: the two Division I schools the site tracks. Every other Division I
+# school, women's basketball and soccer, Southern Miss's volleyball, and the
+# divisions of sports other than football are still to come.
+
+conferences:
+  Conference USA:
+    short: CUSA
+    former_names: [{ name: Conference USA, short: C-USA, last: 2022 }]
+  Gulf States Conference: {}
+  Metro Conference (1975-1995): { display: Metro Conference, short: Metro }
+  Southeastern Conference: { short: SEC }
+  Southern Intercollegiate Athletic Association: { short: SIAA }
+  Sun Belt Conference: { short: Sun Belt }
+
+schools:
+  Mississippi State:
+    all:
+      - { conference: Southeastern Conference, first: 1932 }
+    sports:
+      # CollegeFootballData, from 1936. No team in 1943.
+      football: [{ first: 1936, last: 1942 }, { first: 1944 }]
+      mens_basketball: 1932
+      baseball: 1932
+      volleyball: 1981
+      softball: 1996
+    football:
+      - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
+
+  Southern Miss:
+    all:
+      - { conference: Metro Conference (1975-1995), first: 1982, last: 1994 }
+      - { conference: Conference USA, first: 1995, last: 2021 }
+      - { conference: Sun Belt Conference, first: 2022 }
+    sports:
+      # CollegeFootballData, from 1936. No team from 1943 to 1945.
+      football: [{ first: 1936, last: 1942 }, { first: 1946 }]
+      mens_basketball: 1972
+      baseball: 1995
+      softball: 2000
+    football:
+      - { conference: Southern Intercollegiate Athletic Association, first: 1936, last: 1941 }
+      - { conference: Independent, first: 1942, last: 1942 }
+      - { conference: Independent, first: 1946, last: 1947 }
+      - { conference: Gulf States Conference, first: 1948, last: 1951 }
+      # Conference USA's first football season was 1996.
+      - { conference: Independent, first: 1952, last: 1995 }
+      - { conference: Conference USA, division: East, first: 2005, last: 2013 }
+      - { conference: Conference USA, division: West, first: 2014, last: 2021 }
+      - { conference: Sun Belt Conference, division: West, first: 2022 }
+    mens_basketball:
+      - { conference: Independent, first: 1972, last: 1981 }

@@ -120,7 +120,7 @@ uv run pytest tests/test_compose.py    # one script's tests (no coverage)
 uv run python tests/coverage_gate.py   # 95% or more for every script
 ```
 
-The database load tests (`tests/test_elements.py`, `tests/test_hs_games.py`, `tests/test_hs_uniforms.py`, `tests/test_opponent_helmets.py`, `tests/test_seeds.py`) need a Postgres server:
+The database load tests (`tests/test_elements.py`, `tests/test_hs_games.py`, `tests/test_hs_uniforms.py`, `tests/test_opponent_helmets.py`, `tests/test_seeds.py`, `tests/test_conferences.py`) need a Postgres server:
 set `TEST_DATABASE_URL` to one you can create databases on (CI runs one).
 Each test makes its own database, applies `db/migrations`, and drops it.
 Without the variable they skip, and the coverage gate fails, so set it
@@ -181,6 +181,7 @@ command line.
 | A stadium the playoff engine shares (one with a `key`) | `configs/venues.yaml` alone, then publish. Never change or drop its `key`: a rename changes the name above it and adds the old one to `former_names`. |
 | The publish key layout, sizes or export fields | The playoff engine reads them: agree a change with it first, bump the export's `v1` path for anything that breaks a reader, and update docs/reference.md, "Publishing". |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
+| A school's conference, or a conference's name | `configs/conferences.yaml` alone, by school year: end the old span and start the new one. A renamed conference takes the new name as its key, and the old one goes under `former_names`. |
 | A stadium a game names (a new one, or one renamed) | `configs/venues.yaml`: an import stops on a stadium not listed there, or in another city, or on a home game of a team not in its `home` list. A rename adds the old name to `former_names` with its last day, under the new name. |
 | A new way to add or change games (an importer, an API pull, a moderation screen) | It runs the shared checks: docs/schema.md, "Safeguards for new games". |
 | A source an import draws from or is checked against (a new API, a record book, a new `games.source` value) | An entry in `configs/sources.yaml`, with what it was used for: the site cites from it, and `test_configs.py` fails a `source` with no entry. |

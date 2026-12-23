@@ -7,6 +7,7 @@ from pathlib import Path
 
 import common
 import compose
+import conferences
 import nest_elements
 import pytest
 import seeds
@@ -349,3 +350,9 @@ def test_seeds_are_well_formed(config):
             assert n <= allowed or (kind, group) == ("regional", None), (
                 f"{season} {event}: {n} teams with {kind} {seed}"
             )
+
+
+def test_conferences_are_well_formed():
+    """The real conference list loads, with no year a listed sport is missing its conference."""
+    cfg = conferences.load_config(REPO)
+    assert cfg["programs"] and cfg["gaps"] == []
