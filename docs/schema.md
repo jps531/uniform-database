@@ -355,8 +355,11 @@ until `--apply`, and can run again.
 144 entries, two of them games suspended and finished another day. The
 importer is for any program whose games are listed in full in a config
 rather than matched between sources. The seasons keep only these games, so
-each stores its whole record. A round is named with its game: `Second Round
-Game 1`, `South State` with `Game 2`, `Championship Series Game 3`. The title
+each stores its whole record. Each series
+is the sub-event and its game the round, as an NCAA super regional's are:
+`First Round`, `Second Round`, `Quarterfinals` (the notes' third round),
+`Semifinals` (South State) or `Championship Series`, then `Game 1` to `Game 3`.
+The first four names are the playoff engine's. The title
 series are at a named neutral stadium, the home side being the designated
 home team; other games name no stadium. Region finishes are in
 `hs_baseball_seeds.yaml`.

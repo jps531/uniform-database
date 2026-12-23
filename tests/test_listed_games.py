@@ -20,7 +20,7 @@ VENUES = (
     "venues:\n  Trustmark Park: { city: Pearl, state: MS }\n  Union Field: { city: Union, state: MS, home: [Union] }\n"
 )
 GAMES = [
-    {"date": date(2012, 4, 26), "opponent": "Union", "side": "home", "score": [2, 0], "round": "Second Round Game 1"},
+    {"date": date(2012, 4, 26), "opponent": "Union", "side": "home", "score": [2, 0], "sub_event": "Second Round", "round": "Game 1"},
     {"date": date(2012, 4, 27), "opponent": "Union", "side": "away", "score": [0, 4], "venue": "Union Field"},
     {"date": date(2012, 5, 19), "game": 1, "opponent": "Sacred Heart", "side": "home", "score": [2, 3],
      "venue": "Trustmark Park", "innings": 9},
