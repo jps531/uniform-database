@@ -29,9 +29,10 @@ STATE = {
 def site(project):
     """A function that writes a conferences config of the schools given, and returns the project."""
 
-    def write(schools, listed=LISTED):
+    def write(schools, listed=LISTED, unconfirmed=None):
         """Write the config."""
-        (project / conferences.CONFIG).write_text(yaml.safe_dump({"conferences": listed, "schools": schools}))
+        cfg = {"unconfirmed": unconfirmed, "conferences": listed, "schools": schools}
+        (project / conferences.CONFIG).write_text(yaml.safe_dump(cfg))
         return project
 
     return write
@@ -50,42 +51,97 @@ def test_a_sports_own_span_wins_for_its_years(site):
     sec = "Southeastern Conference"
     assert cfg["programs"] == {
         ("Mississippi State", "football"): [
-            (1941, 1942, sec, None),
-            (1944, 1991, sec, None),
-            (1992, 2023, sec, "West"),
-            (2024, None, sec, None),
+            (1941, 1942, sec, None, None),
+            (1944, 1991, sec, None, None),
+            (1992, 2023, sec, "West", None),
+            (2024, None, sec, None, None),
         ],
-        ("Mississippi State", "baseball"): [(1990, None, sec, None)],
+        ("Mississippi State", "baseball"): [(1990, None, sec, None, None)],
     }
-    assert cfg["gaps"] == []
 
 
-def test_gaps_are_reported_and_independence_is_said(site, capsys):
-    """A year with no conference is a gap, open-ended or not; an independent one isn't."""
-    root = site(
-        {
-            "Southern Miss": {
-                "all": [
-                    {"conference": "Independent", "first": 1980, "last": 1981},
-                    {"conference": "Southeastern Conference", "first": 1985, "last": 1990},
-                    {"conference": "Southeastern Conference", "first": 1992, "last": 1995},
-                ],
-                "sports": {"baseball": 1980},
-            }
-        }
-    )
-    assert conferences.load_config(root)["programs"][("Southern Miss", "baseball")] == [
-        (1980, 1981, "Independent", None),
-        (1985, 1990, "Southeastern Conference", None),
-        (1992, 1995, "Southeastern Conference", None),
+USM = [
+    {"conference": "Independent", "first": 1980, "last": 1981},
+    {"conference": "Southeastern Conference", "first": 1985, "last": 1990},
+    {"conference": "Southeastern Conference", "first": 1992, "last": 1995},
+]
+DOUBTS = {
+    "reasons": {"between": "The seasons either side.", "no_list": "No list."},
+    "seasons": {"baseball": [{"first": 1986, "last": 1987, "reason": "no_list"}]},
+}
+
+
+def test_a_gap_stops_the_import(site):
+    """A year with no conference is a problem, open-ended or not; an independent one isn't."""
+    assert problems(site({"Southern Miss": {"all": USM, "sports": {"baseball": 1980}}})) == [
+        f"Southern Miss, baseball: no conference {gap}; give one, Independent or Unknown."
+        for gap in ("1982 to 1984", "1991", "from 1996")
     ]
+
+
+def test_unknown_and_unconfirmed_are_said(site, capsys):
+    """An unknown season is one of its own; an unconfirmed one keeps its conference with why, a school's own reason first."""
+    unknown = [{"conference": "Unknown", "first": y, "last": z} for y, z in ((1982, 1984), (1991, 1991))]
+    school = {
+        "all": USM,
+        "sports": {"baseball": [{"first": 1980, "last": 1995}], "softball": [{"first": 1986, "last": 1986}]},
+        "baseball": unknown,
+        "unconfirmed": {"baseball": [{"first": 1987, "last": 1988, "reason": "between"}]},
+    }
+    sure = {
+        "all": USM[1:2],
+        "sports": {"baseball": [{"first": 1985, "last": 1987}]},
+        "confirmed": {"baseball": [{"first": 1986, "last": 1986}]},
+    }
+    root = site({"Southern Miss": school, "LSU": sure}, unconfirmed=DOUBTS)
+    sec, either, none = "Southeastern Conference", "The seasons either side.", "No list."
+    assert conferences.load_config(root)["programs"] == {
+        ("Southern Miss", "baseball"): [
+            (1980, 1981, "Independent", None, None),
+            (1982, 1984, "Unknown", None, None),
+            (1985, 1985, sec, None, None),
+            (1986, 1986, sec, None, none),
+            (1987, 1988, sec, None, either),
+            (1989, 1990, sec, None, None),
+            (1991, 1991, "Unknown", None, None),
+            (1992, 1995, sec, None, None),
+        ],
+        ("Southern Miss", "softball"): [(1986, 1986, sec, None, None)],
+        ("LSU", "baseball"): [(1985, 1986, sec, None, None), (1987, 1987, sec, None, none)],
+    }
     assert conferences.main(["check", "--root", str(root)]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        "3 conferences; 1 schools.",
-        "  baseball: 1",
-        "  gap: Southern Miss, baseball: no conference 1982 to 1984.",
-        "  gap: Southern Miss, baseball: no conference 1991.",
-        "  gap: Southern Miss, baseball: no conference from 1996.",
+        "3 conferences; 2 schools.",
+        "  baseball: 2, 1 with a season unknown and 2 with one unconfirmed",
+        "  softball: 1, 0 with a season unknown and 0 with one unconfirmed",
+    ]
+
+
+def test_an_unconfirmed_season_needs_a_reason_and_a_conference(site):
+    """A reason not listed, a sport not recorded, and an unconfirmed year that is unknown or not recorded are problems."""
+    school = {
+        "all": [{"conference": "Unknown", "first": 1990, "last": 1990}, *USM[2:]],
+        "sports": {"baseball": [{"first": 1990, "last": 1990}, {"first": 1992, "last": 1995}]},
+        "unconfirmed": {"baseball": [{"first": 1990, "last": 1992, "reason": "between"}]},
+    }
+    other = {"all": USM[2:], "sports": {"baseball": [{"first": 1992, "last": 1995}]}}
+    guessed = {**other, "unconfirmed": {"baseball": [{"first": 1993, "reason": "guess"}, 1994]}}
+    doubts = {
+        "reasons": {"between": "The seasons either side.", "empty": ""},
+        "seasons": {"cricket": [{"first": 1990, "reason": "between"}]},
+    }
+    schools = {"Southern Miss": school, "Georgia": guessed, "LSU": {**other, "unconfirmed": {"soccer": []}}}
+    schools["Tulane"] = {**other, "confirmed": {"baseball": [{"first": 1993}]}}
+    sports = ", ".join(conferences.SPORTS)
+    assert problems(site(schools, unconfirmed=doubts)) == [
+        "unconfirmed: has `reasons`, each a key and its text, and `seasons`.",
+        f"unconfirmed: cricket is not one of {sports}.",
+        "Georgia, unconfirmed, baseball: {'first': 1993, 'reason': 'guess'} needs a `reason`, one of between, empty.",
+        "Georgia, unconfirmed, baseball: 1994 needs a `reason`, one of between, empty.",
+        f"LSU: `sports` lists each sport recorded, of {sports}, and any with its own spans.",
+        "Southern Miss, baseball: 1990 is unconfirmed, but has no conference to confirm.",
+        "Southern Miss, baseball: 1991 is unconfirmed, but has no conference to confirm.",
+        "Tulane, baseball: 1993 is confirmed, but `unconfirmed` has no such season.",
     ]
 
 
@@ -107,8 +163,8 @@ def test_config_problems_are_listed_together(site, capsys):
                     {"conference": sec, "first": 1980, "last": 1970},
                 ],
             },
-            "Northwestern State": {"sports": {"football": 1990}},
-            "Northwestern St.": {"sports": {"football": 1990}},
+            "Northwestern State": {"all": [{"conference": sec, "first": 1990}], "sports": {"football": 1990}},
+            "Northwestern St.": {"all": [{"conference": sec, "first": 1990}], "sports": {"football": 1990}},
         },
         {
             **LISTED,
@@ -126,7 +182,7 @@ def test_config_problems_are_listed_together(site, capsys):
         "Georgia: `sports` lists each sport recorded",
         "Mississippi State, all: the span from 1950 overlaps",
         "Mississippi State, football: 'Big Nowhere' is not one of `conferences`.",
-        "Mississippi State, football: an independent has no division (1960).",
+        "Mississippi State, football: Independent has no division (1960).",
         "Mississippi State, football: {'conference': 'Southeastern Conference', 'first': 1980, 'last': 1970} needs",
         "Mississippi State, sports, baseball: '1990' is not a list of spans.",
         "Mississippi State, sports, softball: {'last': 1990} needs",
@@ -198,6 +254,40 @@ def test_load_writes_each_sports_seasons_and_the_names_of_the_time(site, databas
     assert conferences.main([*argv, "--apply"]) == 0
     assert helpers.rows(database, "SELECT name FROM conferences") == [("Southeastern Conference",)]
     assert {r[0] for r in helpers.rows(database, SHOWN)} == {"Mississippi State"}
+
+
+def test_the_database_says_unknown_and_why_unconfirmed(site, database, capsys):
+    """An unknown season shows as Unknown, never Independent, and stops no game; an unconfirmed one carries its reason."""
+    school = {
+        "all": [
+            {"conference": "Unknown", "first": 1980, "last": 1984},
+            {"conference": "Independent", "first": 1985, "last": 1985},
+            {"conference": "Southeastern Conference", "first": 1986},
+        ],
+        "sports": {"baseball": 1980},
+    }
+    sec = {"all": [{"conference": "Southeastern Conference", "first": 1932}], "sports": {"baseball": 1932}}
+    root = site({"Southern Miss": school, "LSU": sec}, unconfirmed=DOUBTS)
+    argv = ["load", "--root", str(root), "--apply"]
+    assert conferences.main(argv) == 0
+    out = capsys.readouterr().out
+    assert "of them unknown: 1" in out and "of them unconfirmed: 2" in out
+    shown = (
+        "SELECT c.name, c.year_start, c.year_end, c.known, c.unconfirmed_reason FROM program_conferences c "
+        "JOIN teams t ON t.id = c.team_id WHERE t.name = 'Southern Miss' ORDER BY 2"
+    )
+    assert helpers.rows(database, shown) == [
+        ("Unknown", 1981, 1985, False, None),
+        ("Independent", 1986, 1986, True, None),
+        ("Southeastern Conference", 1987, 1988, True, "No list."),
+        ("Southeastern Conference", 1989, None, True, None),
+    ]
+    game(database, "baseball", 1983, "LSU", "Southern Miss")
+    game(database, "baseball", 1987, "LSU", "Southern Miss")
+    capsys.readouterr()
+    assert conferences.main(argv) == 0
+    out = capsys.readouterr().out
+    assert "conference games checked: 1" in out and "conference games not checked: 1" in out
 
 
 def test_conference_games_are_checked_against_it(site, database, capsys):
