@@ -1,0 +1,203 @@
+# What Mississippi State softball wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/softball_uniforms.yaml.
+#
+# SOURCE. The owner's own records: the graphic of each SEC and NCAA
+# Tournament since 2012 on hailstateunis.com, reviewed game by game on a form
+# (December 2026). The legacy database has no softball.
+#
+# GAMES. Each game's jersey and pants, by date: every postseason game. The
+# regular seasons, 2015 on, are still to come. A game suspended and finished
+# another day is listed for both.
+#
+# NUMBERS. The one each game's graphic shows, and its player, from State's
+# official box scores and its record book's letterwinners.
+#
+# PATCHES. The NCAA Tournament's, worn from 2024; the Women's College World
+# Series', on both of 2026's games there in place of it.
+#
+# FILES. The patched drawings, with the plain back where there is no patched
+# one; the Grad drawings, for a player drawn with a graduate's patch; and the
+# teal-belted pants of 2018's regional opener.
+
+sport: softball
+reviewed_by: jps531
+slots: [jersey, pants]
+
+programs:
+  - team: Mississippi State
+    numbers:
+      - { game: 2012-05-10, number: "2", player: Jessica Cooley }
+      - { game: 2012-05-17, number: "7", player: "Ka'ili Smith" }
+      - { game: 2012-05-18, number: "26", player: Jessica Offutt }
+      - { game: 2013-05-17, number: "21", player: Briana Bell }
+      - { game: "2013-05-18 game 1", number: "4", player: Alison Owen }
+      - { game: "2013-05-18 game 2", number: "7", player: Logan Foulks }
+      - { game: 2014-05-07, number: "3", player: Katie Anne Bailey }
+      - { game: 2014-05-16, number: "8", player: Alexis Silkwood }
+      - { game: "2014-05-17 game 1", number: "9", player: Kayla Winkfield }
+      - { game: "2014-05-17 game 2", number: "4", player: Alison Owen }
+      - { game: 2015-05-06, number: "13", player: Mackenzie Toler }
+      - { game: 2015-05-15, number: "15", player: Caroline Seitz }
+      - { game: 2015-05-16, number: "8", player: Alexis Silkwood }
+      - { game: "2015-05-17 game 1", number: "8", player: Alexis Silkwood }
+      - { game: "2015-05-17 game 2", number: "9", player: Kayla Winkfield }
+      - { game: 2016-05-11, number: "13", player: Mackenzie Toler }
+      - { game: 2017-05-10, number: "12", player: Olivia Golden }
+      - { game: 2017-05-18, number: "21", player: Sarai Niu }
+      - { game: 2017-05-19, number: "11", player: Emily Heimberger }
+      - { game: 2018-05-09, number: "14", player: Holly Ward }
+      - { game: 2018-05-10, number: "31", player: Carmen Carter }
+      - { game: 2018-05-18, number: "21", player: Sarai Niu }
+      - { game: "2018-05-19 game 1", number: "31", player: Carmen Carter }
+      - { game: "2018-05-19 game 2", number: "7", player: Reggie Harrison }
+      - { game: 2018-05-20, number: "33", player: Mia Davidson }
+      - { game: 2019-05-08, number: "58", player: Emily Williams }
+      - { game: 2019-05-09, number: "3", player: Candace Denis }
+      - { game: 2019-05-17, number: "58", player: Emily Williams }
+      - { game: "2019-05-18 game 1", number: "2", player: Kat Moore }
+      - { game: "2019-05-18 game 2", number: "32", player: Montana Davidson }
+      - { game: 2019-05-19, number: "31", player: Grace Fagan }
+      - { game: 2021-05-12, number: "17", player: Carter Spexarth }
+      - { game: 2021-05-13, number: "44", player: Jackie McKenna }
+      - { game: 2021-05-21, number: "18", player: Madisyn Kennedy }
+      - { game: "2021-05-22 game 1", number: "88", player: Christian Quinn }
+      - { game: "2021-05-22 game 2", number: "17", player: Carter Spexarth }
+      - { game: 2021-05-23, number: "24", player: Fa Leilua }
+      - { game: 2022-05-11, number: "42", player: Shea Moreno }
+      - { game: 2022-05-12, number: "53", player: Kenley Hawk }
+      - { game: 2022-05-20, number: "6", player: Paige Cook }
+      - { game: "2022-05-21 game 1", number: "14", player: "Chloe Malau'ulu" }
+      - { game: "2022-05-21 game 2", number: "12", player: Brylie St. Clair }
+      - { game: "2022-05-22 game 1", number: "28", player: Aspen Wesley }
+      - { game: "2022-05-22 game 2", number: "29", player: Annie Willis }
+      - { game: 2022-05-27, number: "34", player: Matalasi Faapito }
+      - { game: 2022-05-28, number: "33", player: Mia Davidson }
+      - { game: 2023-05-09, number: "15", player: Reis Beuerlein }
+      - { game: 2024-05-08, number: "18", player: Madisyn Kennedy }
+      - { game: 2024-05-17, number: "28", player: Aspen Wesley }
+      - { game: "2024-05-18 game 1", number: "29", player: Sierra Sacco }
+      - { game: "2024-05-18 game 2", number: "18", player: Madisyn Kennedy }
+      - { game: 2025-05-07, number: "74", player: Ella Wesolowski }
+      - { game: 2025-05-16, number: "10", player: Nadia Barbary }
+      - { game: "2025-05-17 game 1", number: "24", player: Morgan Stiles }
+      - { game: "2025-05-17 game 2", number: "22", player: Jessie Blaine }
+      - { game: 2025-05-18, number: "74", player: Ella Wesolowski }
+      - { game: 2026-05-05, number: "41", player: Taylor Troutman }
+      - { game: 2026-05-06, number: "4", player: Alyssa Faircloth }
+      - { game: 2026-05-15, number: "10", player: Nadia Barbary }
+      - { game: 2026-05-16, number: "4", player: Alyssa Faircloth }
+      - { game: 2026-05-17, number: "4", player: Alyssa Faircloth }
+      - { game: 2026-05-22, number: "48", player: Delainey Everett }
+      - { game: 2026-05-23, number: "24", player: Morgan Stiles }
+      - { game: 2026-05-24, number: "48", player: Delainey Everett }
+      - { game: 2026-05-28, number: "33", player: Kinley Keller }
+      - { game: 2026-05-29, number: "83", player: Xiane Romero }
+    patches:
+      - { token: NCAA, games: [2024-05-17, "2024-05-18 game 1", "2024-05-18 game 2"] }
+      - { token: NCAA, games: [2025-05-16, "2025-05-17 game 1", "2025-05-17 game 2", 2025-05-18] }
+      - { token: NCAA, games: [2026-05-15, 2026-05-16, 2026-05-17, 2026-05-22, 2026-05-23, 2026-05-24] }
+      - { token: WCWS, games: [2026-05-28, 2026-05-29] }
+    files:
+      - { element: 2016 Maroon STATE, games: [2018-05-10, "2018-05-19 game 1"], file: 2016 Maroon STATE 31 Grad }
+      - { element: 2016 White M-State, games: ["2018-05-19 game 2"], file: 2016 White M-State 7 Grad }
+      - { element: 2021 Maroon, games: ["2021-05-22 game 1"], file: 2021 Maroon 88 Grad }
+      - { element: 2018 White STATE, games: [2021-05-23], file: 2018 White STATE 24 Grad }
+      - { element: 2016 White M-State, games: ["2022-05-22 game 2"], file: 2016 White M-State 29 Grad }
+      - { element: 2021 Maroon, games: [2022-05-28], file: 2021 Maroon 33 Grad }
+      - { element: 2024 White Script, games: [2024-05-17], file: [2024 White Script 28 NCAA, 2024 White Script 28] }
+      - { element: 2024 White STATE, games: ["2024-05-18 game 1"], file: [2024 White STATE 29 NCAA, 2024 White STATE 29] }
+      - { element: 2023 Maroon, games: ["2024-05-18 game 2"], file: [2023 Maroon 18 NCAA, 2023 Maroon 18] }
+      - { element: 2024 Black, games: [2025-05-16], file: [2024 Black 10 NCAA, 2024 Black 10] }
+      - { element: 2023 Maroon, games: ["2025-05-17 game 1"], file: [2023 Maroon 24 NCAA, 2023 Maroon 24] }
+      - { element: 2024 White Script, games: ["2025-05-17 game 2"], file: [2024 White Script 22 NCAA, 2024 White Script 22] }
+      - { element: 2025 White Pinstripes, games: [2025-05-18], file: [2025 White Pinstripes 74 NCAA, 2025 White Pinstripes 74] }
+      - { element: 2025 White Pinstripes, games: [2026-05-15], file: [2025 White Pinstripes 10 NCAA, 2025 White Pinstripes 10] }
+      - { element: 2026 Maroon Script, games: [2026-05-16], file: [2026 Maroon Script 4 NCAA, 2026 Maroon Script 4] }
+      - { element: 2026 Gray, games: [2026-05-17], file: [2026 Gray 4 NCAA, 2026 Gray 4] }
+      - { element: 2026 Maroon Script, games: [2026-05-22], file: [2026 Maroon Script 48 NCAA, 2026 Maroon Script 48] }
+      - { element: 2026 Gray, games: [2026-05-23], file: [2026 Gray 24 NCAA, 2026 Gray 24] }
+      - { element: 2025 White Pinstripes, games: [2026-05-24], file: [2025 White Pinstripes 48 NCAA, 2025 White Pinstripes 48] }
+      - { element: 2026 Maroon Script, games: [2026-05-28], file: 2026 Maroon Script 33 WCWS }
+      - { element: 2025 White Pinstripes, games: [2026-05-29], file: 2025 White Pinstripes 83 WCWS }
+      - { element: 2011 White, slot: pants, games: [2018-05-18], file: 2011 White Teal Belt }
+    games:
+      # 2012
+      2012-05-10: [2011 Black, 2011 Black]  # Alabama
+      2012-05-17: [2011 Black, 2011 Black]  # BYU
+      2012-05-18: [2011 Maroon, 2011 White]  # Portland State
+      # 2013
+      2013-05-17: [2011 Black, 2011 Black]  # Florida State
+      "2013-05-18 game 1": [2011 White, 2011 Maroon]  # Mississippi Valley State
+      "2013-05-18 game 2": [2011 White, 2011 Maroon]  # South Alabama
+      # 2014
+      2014-05-07: [2011 Black, 2011 Black]  # Kentucky
+      2014-05-16: [2011 Black, 2011 Black]  # Texas
+      "2014-05-17 game 1": [2011 White, 2011 Maroon]  # Texas Southern
+      "2014-05-17 game 2": [2011 White, 2011 Maroon]  # Texas
+      # 2015
+      2015-05-06: [2013 Gray, 2013 Gray]  # Missouri
+      2015-05-15: [2014 Maroon, 2015 White]  # Baylor
+      2015-05-16: [2012 White, 2011 White]  # Weber State, suspended
+      "2015-05-17 game 1": [2013 Gray, 2013 Gray]  # Weber State
+      "2015-05-17 game 2": [2013 Gray, 2013 Gray]  # Baylor
+      # 2016
+      2016-05-11: [2016 Maroon Banner, 2016 White]  # Alabama
+      # 2017
+      2017-05-10: [2016 Maroon STATE, 2016 Maroon]  # Ole Miss
+      2017-05-18: [2016 Maroon Banner, 2016 White]  # BYU
+      2017-05-19: [2016 Maroon STATE, 2016 Maroon]  # Fordham
+      # 2018
+      2018-05-09: [2016 Maroon STATE, 2016 Maroon]  # Texas A&M
+      2018-05-10: [2016 Maroon STATE, 2016 Maroon]  # South Carolina
+      2018-05-18: [2016 White Teal Trim, 2011 White]  # North Dakota State
+      "2018-05-19 game 1": [2016 Maroon STATE, 2016 Maroon]  # St. Francis PA
+      "2018-05-19 game 2": [2016 White M-State, 2016 Maroon]  # North Dakota State
+      2018-05-20: [2018 White STATE, 2011 White]  # Arizona
+      # 2019
+      2019-05-08: [2018 White STATE, 2011 White]  # Texas A&M
+      2019-05-09: [2016 Maroon STATE, 2016 Maroon]  # Ole Miss
+      2019-05-17: [2018 White STATE, 2011 White]  # Seattle
+      "2019-05-18 game 1": [2019 Teal, 2019 White Teal Trim]  # Washington
+      "2019-05-18 game 2": [2019 Teal, 2019 White Teal Trim]  # Seattle
+      2019-05-19: [2016 Maroon Banner, 2016 White]  # Washington
+      # 2021
+      2021-05-12: [2021 Black, 2021 Black]  # Ole Miss
+      2021-05-13: [2021 Black, 2021 Black]  # Florida
+      2021-05-21: [2021 Black, 2021 Black]  # Boston University
+      "2021-05-22 game 1": [2021 Maroon, 2016 Maroon]  # Oklahoma State
+      "2021-05-22 game 2": [2021 Maroon, 2016 Maroon]  # Campbell
+      2021-05-23: [2018 White STATE, 2011 White]  # Oklahoma State
+      # 2022
+      2022-05-11: [2021 Maroon, 2022 Maroon]  # LSU
+      2022-05-12: [2021 Maroon, 2022 Maroon]  # Tennessee
+      2022-05-20: [2022 White, 2022 Maroon]  # South Florida
+      "2022-05-21 game 1": [2021 Maroon, 2022 Maroon]  # Howard
+      "2022-05-21 game 2": [2021 Maroon, 2022 Maroon]  # South Florida
+      "2022-05-22 game 1": [2021 Maroon, 2022 Maroon]  # Florida State
+      "2022-05-22 game 2": [2016 White M-State, 2022 Maroon]  # Florida State
+      2022-05-27: [2022 White, 2022 Maroon]  # Arizona
+      2022-05-28: [2021 Maroon, 2022 Maroon]  # Arizona
+      # 2023
+      2023-05-09: [2022 White, 2022 Maroon]  # Missouri
+      # 2024
+      2024-05-08: [2024 White Script, 2022 Maroon]  # South Carolina
+      2024-05-17: [2024 White Script, 2022 Maroon]  # Cal State Fullerton
+      "2024-05-18 game 1": [2024 White STATE, 2024 White]  # Stanford
+      "2024-05-18 game 2": [2023 Maroon, 2023 White]  # Cal State Fullerton
+      # 2025
+      2025-05-07: [2025 White Pinstripes, 2025 White Pinstripes]  # LSU
+      2025-05-16: [2024 Black, 2023 Black]  # Washington
+      "2025-05-17 game 1": [2023 Maroon, 2025 Maroon]  # Texas Tech
+      "2025-05-17 game 2": [2024 White Script, 2025 Maroon]  # Washington
+      2025-05-18: [2025 White Pinstripes, 2025 White Pinstripes]  # Texas Tech
+      # 2026
+      2026-05-05: [2025 White Pinstripes, 2025 White Pinstripes]  # Kentucky
+      2026-05-06: [2026 Gray, 2026 Gray]  # Arkansas
+      2026-05-15: [2025 White Pinstripes, 2025 White Pinstripes]  # St. Mary's
+      2026-05-16: [2026 Maroon Script, 2025 Maroon]  # Oregon
+      2026-05-17: [2026 Gray, 2026 Gray]  # St. Mary's
+      2026-05-22: [2026 Maroon Script, 2025 Maroon]  # Oklahoma
+      2026-05-23: [2026 Gray, 2026 Gray]  # Oklahoma
+      2026-05-24: [2025 White Pinstripes, 2025 White Pinstripes]  # Oklahoma
+      2026-05-28: [2026 Maroon Script, 2025 Maroon]  # Texas Tech
+      2026-05-29: [2025 White Pinstripes, 2025 White Pinstripes]  # Texas
