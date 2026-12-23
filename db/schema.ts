@@ -165,7 +165,8 @@ export const teamAliases = pgTable(
  * A name a team really had before a rename, shown for its games in those
  * seasons: Memphis was Memphis State through 1993. Loaded from
  * `former_names` in configs/teams.yaml; a spelling or short name is an alias
- * instead. Either season may be open-ended, not both. A team can have had
+ * instead. The seasons are school years, by the year each began: a spring
+ * sport's 2024 season is in 2023's. Either may be open-ended, not both. A team can have had
  * one name twice (LSU New Orleans through 1973, and again from 2026).
  */
 export const teamNames = pgTable(
@@ -877,12 +878,16 @@ export const appearanceNames = pgView("appearance_names", {
   sql`SELECT a.id AS appearance_id, a.team_id, COALESCE(n.name, t.display_name, t.name) AS name
       FROM appearances a
       JOIN teams t ON t.id = a.team_id
+      JOIN games g ON g.id = a.game_id
+      JOIN sports sp ON sp.slug = g.sport
       LEFT JOIN seasons s ON s.id = COALESCE(
         a.season_id,
         (SELECT o.season_id FROM appearances o WHERE o.game_id = a.game_id AND o.id <> a.id)
       )
       LEFT JOIN team_names n ON n.team_id = a.team_id
-        AND s.year_start BETWEEN COALESCE(n.first_season, s.year_start) AND COALESCE(n.last_season, s.year_start)`,
+        AND s.year_start - sp.spring::int
+          BETWEEN COALESCE(n.first_season, s.year_start - sp.spring::int)
+          AND COALESCE(n.last_season, s.year_start - sp.spring::int)`,
 );
 
 /** Each game's venue by the name it had that day: the former name whose dates cover the game, else its current one. */
