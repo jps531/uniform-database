@@ -822,6 +822,36 @@ Tournaments and the NCAA Tournaments after 2023 follow from each bracket's
 results. Loaded into the scratch database with Mississippi State's: 1,301
 games, a second run inserting nothing.
 
+**Mississippi State softball** (`baseball_games.py --config
+configs/imports/softball.yaml`, no `--dump`: the old database has none of
+it). Fifteen seasons, 2012 to 2026: 684 games. From 2015 on a season has its
+full schedule; 2012 to 2014 keep their SEC and NCAA tournament games and
+store the record book's record. Seasons through 2025 come from the 2026
+record book's annual results (pages 93-97, `layout: annual`), three seasons
+side by side, whose marks (`^ - NCAA Eugene Regional (Eugene, Ore.)`) say
+which games were at an event. 2026 comes from the results in State's notes
+before the Women's College World Series (`layout: results`) and its two games
+there from the notes after each. Every season's games add up to its header's
+record.
+
+Every game from 2012 to the 2026 super regional was checked against State's
+official box score for its date, score, innings and home or away. The record
+book, some of whose own lists disagree, has four dates wrong (two of them
+Florida's doubleheader of April 21, 2018), one site (South Alabama in 2015),
+two scores (Arkansas in 2023, North Alabama in 2025) and the innings of seven
+games, corrected in the config's `redated` and `games`. It also prints `vs.`
+for four tournament games on the host's own field, given their `side` there.
+
+`innings` is null for seven. An exhibition against the U.S. Olympic Team in
+2020 is left out, as the record leaves it out. A game suspended one day and
+finished the next is two rows, as in baseball: the record book has one, so
+the first day is an `added` entry and, where the book dates the game by it,
+the final a `redated` one. Ohio's, suspended by rain on March 1, 2019, was
+finished between two others, so State finished three games on March 2:
+`game_of_day` may be 3, and `checked: [day]` confirms the day. Tournament
+rounds are the owner's, from hailstateunis.com, with baseball's names.
+Loaded into the scratch database: 684 games, a second run inserting nothing.
+
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one
 `uniform` table instead of a table per piece: each row is a whole uniform,

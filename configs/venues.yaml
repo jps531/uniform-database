@@ -218,6 +218,7 @@ venues:
   Dell Diamond: { city: Round Rock, state: TX }
   Delta Center: { city: Salt Lake City, state: UT, opened: 1991 }
   Devlin Fieldhouse: { city: New Orleans, state: LA, opened: 1933, home: [Tulane] }
+  Devon Park: { city: Oklahoma City, state: OK }
   Dickies Arena: { city: Fort Worth, state: TX, opened: 2019 }
   # Wikipedia: 1977 to 1996
   DKR-Texas Memorial Stadium:

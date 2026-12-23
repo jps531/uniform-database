@@ -75,11 +75,13 @@ teams:
   Boise State:
   Booneville: { mshs: true }
   Boston College:
+  Boston University:
   Bowling Green:
   Bradley:
   Brandon: { mshs: true }
   Brookhaven: { mshs: true }
   Bruce: { mshs: true }
+  Bryant:
   Buffalo:
   Butler:
   BYU: { aliases: ["BYU • Brigham Young"] }
@@ -120,6 +122,7 @@ teams:
   Crystal Springs: { mshs: true }
   "D'Iberville": { mshs: true, aliases: [DIberville] }
   Dallas Baptist:
+  Dartmouth:
   Davidson:
   Dayton:
   Delaware:
@@ -159,6 +162,7 @@ teams:
   Florida Gulf Coast: { aliases: [FL Gulf Coast] }
   Florida State: { aliases: ["FSU • Florida State"] }
   Florida Tech:
+  Fordham:
   Forest: { mshs: true }
   Forest Hill: { mshs: true }
   Franklin County: { mshs: true }
@@ -202,6 +206,7 @@ teams:
   Idaho:
   Idaho State:
   Illinois:
+  Incarnate Word: { aliases: [UIW] }
   Indiana:
   Indiana State:
   Iowa:
@@ -241,6 +246,7 @@ teams:
   Long Beach Dirtbags: { aliases: [Long Beach] }
   Long Beach State: { aliases: [Long Beach St.] }
   Long Island: { aliases: [Long Island University] }
+  Longwood:
   Louisiana: { former_names: [{ name: Southwestern Louisiana, last: 1998 }, { name: Louisiana-Lafayette, first: 1999, last: 2016 }], aliases: ["ULL • Louisiana-Lafayette"] }
   Louisiana College:
   Louisiana Tech: { aliases: [La Tech] }
@@ -360,6 +366,7 @@ teams:
   Pitt: { aliases: [Pittsburgh, "PITT • Pittsburgh"], display: Pittsburgh }
   Poplarville: { mshs: true }
   Portland:
+  Portland State:
   Prairie View: { aliases: [Prarie View, Prairie View A&M] }
   Prentiss: { mshs: true }
   Presbyterian Christian: { mshs: true, aliases: [PCS] }
@@ -381,6 +388,7 @@ teams:
   Rider:
   Rochester:
   Rutgers:
+  Sacramento State: { aliases: [Sacramento St.] }
   Sacred Heart: { mshs: true }
   Sacred Heart Pioneers: { aliases: [Sacred Heart] }
   Saint Louis:
@@ -395,16 +403,17 @@ teams:
   Savannah State: { aliases: [Savannah St.] }
   Scott Central: { mshs: true }
   SE Louisiana: { aliases: [SELA, Southeastern Louisiana, Southeastern La.] }
-  SE Missouri State: { aliases: [SE Missouri St., Southeast Missouri State] }
+  Seattle:
   Sebastopol: { mshs: true }
   Seminary: { mshs: true }
-  SEMO:
+  SEMO: { aliases: [SE Missouri State, SE Missouri St., Southeast Missouri State, Southeast Missouri] }
   SFA: { aliases: [Stephen F. Austin] }
   Sewanee:
   Shaw: { mshs: true }
   Shorter:
   Simmons: { mshs: true }
   Simpson Academy: { mshs: true, engine: false, aliases: [Simpson] }
+  SIU Edwardsville: { aliases: [SIU-Edwardsville, SIUE] }
   SMU:
   South Alabama:
   South Carolina:
@@ -421,16 +430,18 @@ teams:
   Southwest:
   "St. Andrew's": { mshs: true, aliases: [Saint Andrews, "St Andrew's", Saint Andrews Episcopal] }
   St. Bonaventure:
+  St. Francis PA: { aliases: [St. Francis (PA), Saint Francis (PA), Saint Francis] }
   St. John: { mshs: true, engine: false, aliases: [Saint John] }
   "St. John's": { aliases: [St Johns] }
   "St. Joseph's": { aliases: ["Saint Joseph’s", "Saint Joseph's"] }
-  "St. Mary's": { aliases: [Saint Marys, "Saint Mary's", "Saint Mary’s"] }
+  "St. Mary's": { aliases: [Saint Marys, "Saint Mary's", "Saint Mary's (CA)", "Saint Mary’s"] }
   St. Patrick: { mshs: true, aliases: [St Patrick] }
   "St. Peter's": { aliases: ["Saint Peter's"] }
   St. Stanislaus: { mshs: true, aliases: [St Stanislaus, Saint Stanislaus] }
   Stanford:
   Stetson:
   Stone: { mshs: true }
+  Stony Brook:
   Stringer: { mshs: true }
   Sumrall: { mshs: true }
   Syracuse:
@@ -459,6 +470,7 @@ teams:
   UAB: { aliases: ["UAB • Alabama-Birmingham"] }
   UC Davis:
   UC Irvine:
+  UC Riverside:
   UC San Diego:
   UCF:
   UCLA:
@@ -479,7 +491,7 @@ teams:
   USF: { aliases: [South Florida] }
   UT Arlington:
   UT Chattanooga: { former_names: [{ name: Chattanooga, last: 1968 }] }
-  UT Martin: { aliases: [Tennessee-Martin, "Tennessee • Martin"] }
+  UT Martin: { aliases: [UT-Martin, Tennessee-Martin, "Tennessee • Martin"] }
   Union Bulldogs: { aliases: [Union (Tennessee), "Union (TN)"] }
   Utah:
   Utah State:
@@ -502,6 +514,7 @@ teams:
   Washington:
   Washington State: { aliases: [Washington St.] }
   Wayne County: { mshs: true }
+  Weber State: { aliases: [Weber St.] }
   Wesson: { mshs: true }
   West Alabama:
   West Bolivar: { mshs: true }

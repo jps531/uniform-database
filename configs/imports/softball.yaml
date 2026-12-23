@@ -1,0 +1,171 @@
+# The softball import: what scripts/database/baseball_games.py loads with
+# --config configs/imports/softball.yaml, and how each difference between
+# the sources was settled. configs/imports/baseball.yaml explains the keys.
+#
+# SOURCES. Mississippi State's 2026 record book (2012-2025), which lists
+# every game twice more, by opponent and among its ranked, extra-inning and
+# run-rule games; its game notes for the 2026 season; and its official box
+# scores, which settled every game its own lists disagree on. All stay in
+# cache/, out of git. The rounds are the owner's, from hailstateunis.com.
+#
+# The legacy database has no softball, so no --dump is needed.
+
+sport: softball
+
+# Every game from 2015; before it, the SEC and NCAA tournaments, with the
+# record book's record stored.
+programs:
+  - team: Mississippi State
+    seasons: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    full_from: 2015
+    through: 2026
+    guides:
+      - url: https://static.hailstate.com/custompages/pdf/sb/2026/sb_26mg.pdf
+        pages: [93, 97]
+        layout: annual
+        source: msu-softball-record-book
+      # Through the super regional; the World Series is under `added`.
+      - url: https://static.hailstate.com/custompages/PDF/sb/2026/26SB_NOTES_WCWS.pdf
+        pages: [13, 13]
+        layout: results
+        source: msu-softball-notes-2026
+
+coaches:
+  Mississippi State:
+    # The record book misspells Stuedeman.
+    2012: Vann Stuedeman
+    2013: Vann Stuedeman
+    2014: Vann Stuedeman
+    2015: Vann Stuedeman
+    2016: Vann Stuedeman
+    2017: Vann Stuedeman
+    2018: Vann Stuedeman
+    2019: Vann Stuedeman
+    2026: Samantha Ricketts  # the notes' results don't name the coach
+
+# The record book's misspellings.
+names:
+  Tennesee: Tennessee
+  St. Francis: St. Francis PA  # its series history says which
+  MISSISSIPPI VALLEY ST.: Mississippi Valley State
+
+# Games the record book has on the wrong day, by the official box scores and
+# both schools' reports.
+redated:
+  - { team: Mississippi State, date: 2015-02-14, opponent: Illinois, to: 2015-02-15 }
+  - { team: Mississippi State, date: 2018-04-22, opponent: Florida, game: 1, to: 2018-04-21 }
+  - { team: Mississippi State, date: 2018-04-22, opponent: Florida, game: 2, to: 2018-04-21 }
+  - { team: Mississippi State, date: 2024-03-15, opponent: Texas A&M, to: 2024-03-16 }
+  # Suspended and finished the next day, in another uniform: the day it began
+  # is under `added`.
+  - { team: Mississippi State, date: 2015-05-16, opponent: Weber State, to: 2015-05-17 }
+
+games:
+  # -------------------------------------------- the record book, corrected
+  # Each is as the official box score has it; the book's own lists disagree
+  # on some of them.
+  - { team: Mississippi State, date: 2015-02-06, opponent: Middle Tennessee, innings: 6 }
+  - { team: Mississippi State, date: 2015-03-28, opponent: Florida, innings: 5 }
+  - { team: Mississippi State, date: 2015-04-15, opponent: South Alabama, side: home }
+  - { team: Mississippi State, date: 2015-04-19, opponent: Tennessee, innings: 6 }
+  - { team: Mississippi State, date: 2017-04-05, opponent: Jackson State, innings: 5 }
+  - { team: Mississippi State, date: 2023-03-31, opponent: Arkansas, score: [2, 4] }
+  - { team: Mississippi State, date: 2023-04-08, opponent: Texas A&M, innings: 6 }
+  - { team: Mississippi State, date: 2025-02-22, opponent: North Alabama, game: 2, score: [6, 2] }
+  - { team: Mississippi State, date: 2025-03-28, opponent: Texas, game: 2, innings: 8 }
+  # Called because of weather.
+  - team: Mississippi State
+    date: 2015-02-21
+    opponent: Penn State
+    game: 2
+    checked: [innings]
+    note: Called in the sixth inning because of rain.
+  - team: Mississippi State
+    date: 2023-04-29
+    opponent: Kentucky
+    checked: [innings]
+    note: Called after six innings because of weather.
+  # Three games in a day: Ohio's was suspended by rain the day before.
+  - { team: Mississippi State, date: 2019-03-02, opponent: Kansas, game: 1, checked: [day] }
+  - { team: Mississippi State, date: 2019-03-02, opponent: Duke, game: 2, checked: [day] }
+  - { team: Mississippi State, date: 2019-03-02, opponent: Ohio, game: 3, checked: [day] }
+  # -------------------------------------------- the SEC and NCAA tournaments
+  - { team: Mississippi State, date: 2012-05-10, opponent: Alabama, side: away, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2012-05-17, opponent: BYU, event: NCAA Tournament, sub_event: Eugene Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2012-05-18, opponent: Portland State, event: NCAA Tournament, sub_event: Eugene Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2013-05-17, opponent: Florida State, event: NCAA Tournament, sub_event: Mobile Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2013-05-18, opponent: Mississippi Valley State, game: 1, event: NCAA Tournament, sub_event: Mobile Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2013-05-18, opponent: South Alabama, game: 2, event: NCAA Tournament, sub_event: Mobile Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2014-05-07, opponent: Kentucky, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2014-05-16, opponent: Texas, event: NCAA Tournament, sub_event: Lafayette Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2014-05-17, opponent: Texas Southern, game: 1, event: NCAA Tournament, sub_event: Lafayette Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2014-05-17, opponent: Texas, game: 2, event: NCAA Tournament, sub_event: Lafayette Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2015-05-06, opponent: Missouri, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2015-05-15, opponent: Baylor, event: NCAA Tournament, sub_event: Lafayette Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2015-05-16, opponent: Weber State, event: NCAA Tournament, sub_event: Lafayette Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2015-05-17, opponent: Weber State, game: 1, event: NCAA Tournament, sub_event: Lafayette Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2015-05-17, opponent: Baylor, game: 2, event: NCAA Tournament, sub_event: Lafayette Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2016-05-11, opponent: Alabama, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2017-05-10, opponent: Ole Miss, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2017-05-18, opponent: BYU, event: NCAA Tournament, sub_event: Salt Lake City Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2017-05-19, opponent: Fordham, event: NCAA Tournament, sub_event: Salt Lake City Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2018-05-09, opponent: Texas A&M, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2018-05-10, opponent: South Carolina, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2018-05-18, opponent: North Dakota State, event: NCAA Tournament, sub_event: Tucson Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2018-05-19, opponent: St. Francis PA, game: 1, event: NCAA Tournament, sub_event: Tucson Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2018-05-19, opponent: North Dakota State, game: 2, event: NCAA Tournament, sub_event: Tucson Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2018-05-20, opponent: Arizona, event: NCAA Tournament, sub_event: Tucson Regional, round: Championship Game }
+  - { team: Mississippi State, date: 2019-05-08, opponent: Texas A&M, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2019-05-09, opponent: Ole Miss, event: SEC Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2019-05-17, opponent: Seattle, event: NCAA Tournament, sub_event: Seattle Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2019-05-18, opponent: Washington, game: 1, event: NCAA Tournament, sub_event: Seattle Regional, round: Winners Bracket Game }
+  - { team: Mississippi State, date: 2019-05-18, opponent: Seattle, game: 2, event: NCAA Tournament, sub_event: Seattle Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2019-05-19, opponent: Washington, event: NCAA Tournament, sub_event: Seattle Regional, round: Championship Game }
+  - { team: Mississippi State, date: 2021-05-12, opponent: Ole Miss, event: SEC Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2021-05-13, opponent: Florida, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2021-05-21, opponent: Boston University, event: NCAA Tournament, sub_event: Stillwater Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2021-05-22, opponent: Oklahoma State, game: 1, event: NCAA Tournament, sub_event: Stillwater Regional, round: Winners Bracket Game }
+  - { team: Mississippi State, date: 2021-05-22, opponent: Campbell, game: 2, event: NCAA Tournament, sub_event: Stillwater Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2021-05-23, opponent: Oklahoma State, event: NCAA Tournament, sub_event: Stillwater Regional, round: Championship Game }
+  - { team: Mississippi State, date: 2022-05-11, opponent: LSU, event: SEC Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2022-05-12, opponent: Tennessee, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2022-05-20, opponent: South Florida, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2022-05-21, opponent: Howard, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2022-05-21, opponent: South Florida, game: 2, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2022-05-22, opponent: Florida State, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game }
+  - { team: Mississippi State, date: 2022-05-22, opponent: Florida State, game: 2, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game 7 }
+  - { team: Mississippi State, date: 2022-05-27, opponent: Arizona, event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 1 }
+  - { team: Mississippi State, date: 2022-05-28, opponent: Arizona, event: NCAA Tournament, sub_event: Starkville Super Regional, round: Game 2 }
+  - { team: Mississippi State, date: 2023-05-09, opponent: Missouri, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2024-05-08, opponent: South Carolina, event: SEC Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2024-05-17, opponent: Cal State Fullerton, event: NCAA Tournament, sub_event: Stanford Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2024-05-18, opponent: Stanford, game: 1, side: away, event: NCAA Tournament, sub_event: Stanford Regional, round: Winners Bracket Game }
+  - { team: Mississippi State, date: 2024-05-18, opponent: Cal State Fullerton, game: 2, event: NCAA Tournament, sub_event: Stanford Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2025-05-07, opponent: LSU, event: SEC Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2025-05-16, opponent: Washington, event: NCAA Tournament, sub_event: Lubbock Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2025-05-17, opponent: Texas Tech, game: 1, side: away, innings: 6, event: NCAA Tournament, sub_event: Lubbock Regional, round: Winners Bracket Game }
+  - { team: Mississippi State, date: 2025-05-17, opponent: Washington, game: 2, event: NCAA Tournament, sub_event: Lubbock Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2025-05-18, opponent: Texas Tech, side: away, event: NCAA Tournament, sub_event: Lubbock Regional, round: Championship Game }
+  - { team: Mississippi State, date: 2026-05-05, opponent: Kentucky, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2026-05-06, opponent: Arkansas, event: SEC Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2026-05-15, opponent: "St. Mary's", event: NCAA Tournament, sub_event: Eugene Regional, round: Opening Game }
+  - { team: Mississippi State, date: 2026-05-16, opponent: Oregon, event: NCAA Tournament, sub_event: Eugene Regional, round: Winners Bracket Game }
+  - { team: Mississippi State, date: 2026-05-17, opponent: "St. Mary's", event: NCAA Tournament, sub_event: Eugene Regional, round: Championship Game }
+  - { team: Mississippi State, date: 2026-05-22, opponent: Oklahoma, event: NCAA Tournament, sub_event: Norman Super Regional, round: Game 1 }
+  - { team: Mississippi State, date: 2026-05-23, opponent: Oklahoma, event: NCAA Tournament, sub_event: Norman Super Regional, round: Game 2 }
+  - { team: Mississippi State, date: 2026-05-24, opponent: Oklahoma, event: NCAA Tournament, sub_event: Norman Super Regional, round: Game 3 }
+  - { team: Mississippi State, date: 2026-05-28, opponent: Texas Tech, innings: 5, event: NCAA Tournament, sub_event: Women's College World Series, round: Opening Game }
+  - { team: Mississippi State, date: 2026-05-29, opponent: Texas, event: NCAA Tournament, sub_event: Women's College World Series, round: Elimination Game }
+
+added:
+  # Suspended games, on the day each began, with the score when it stopped
+  # (from the box scores' innings). Weber State's stopped after four
+  # innings, by the owner's records; Ohio's in the middle of the fifth.
+  - { team: Mississippi State, date: 2015-05-16, opponent: Weber State, side: neutral, score: [1, 0], status: suspended, source: msu-softball-record-book }
+  - { team: Mississippi State, date: 2019-03-01, opponent: Ohio, side: neutral, score: [3, 2], status: suspended, source: msu-softball-record-book }
+  # The 2026 World Series, after the notes' results: State's postgame notes.
+  - { team: Mississippi State, date: 2026-05-28, opponent: Texas Tech, side: neutral, score: [0, 8], status: final, source: msu-softball-notes-2026 }
+  - { team: Mississippi State, date: 2026-05-29, opponent: Texas, side: neutral, score: [0, 4], status: final, source: msu-softball-notes-2026 }
+
+event_venues:
+  - { sub_event: Women's College World Series, seasons: [2026, 2026], venue: Devon Park }

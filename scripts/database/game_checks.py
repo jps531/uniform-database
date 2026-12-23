@@ -19,7 +19,8 @@ WHAT IS CHECKED.
              that year (never excused: the registry is what's corrected).
   home       A home game is at a stadium the home team has played home games
              at (`home` in the registry), and a visitor isn't at its own.
-  day        A team plays once a day; in baseball and softball, twice.
+  day        A team plays once a day; in baseball and softball, twice (a third,
+             finished from the day before, is one a person confirms).
   score      A final game has both scores, a game cancelled has none; each
              is one the sport can give; no tie where the sport had none; and
              a line score, where the source has one, is whole and adds up.
