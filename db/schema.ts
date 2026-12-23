@@ -114,6 +114,11 @@ export const sports = pgTable("sports", {
   /** The artwork directory name: `Men's Basketball`. */
   directory: text().notNull().unique(),
   label: text().notNull(),
+  /**
+   * Its season is played in the spring, and its `year_start` is the year the school year ends in: baseball's 2023 is
+   * the school year 2022-23, football's 2023 the year 2023-24.
+   */
+  spring: boolean().notNull().default(false),
 });
 
 /**
@@ -196,19 +201,48 @@ export const programs = pgTable(
   (t) => [unique().on(t.teamId, t.sport)],
 );
 
-/** A conference, or a high school region: `SEC`, `Conference USA`, `Region 4-3A`. */
+/**
+ * A conference, or a high school region: `Southeastern Conference`, `Region 4-3A`. `name` is its key in
+ * configs/conferences.yaml: today's name, or its last, with its years where another conference has the name too.
+ */
 export const conferences = pgTable("conferences", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: text().notNull().unique(),
-  /** As shown where space is short: `C-USA`. */
+  /** The name shown, where it isn't `name`: `Metro Conference` for `Metro Conference (1975-1995)`. */
+  displayName: text(),
+  /** As shown where space is short: `CUSA`. */
   shortName: text(),
 });
+
+/**
+ * A name a conference had for a span of school years, each by the year it began (2025 for 2025-26), either end open:
+ * the Metro Conference was the Metro Atlantic Athletic Conference through 2025. The view `program_conferences` shows it.
+ */
+export const conferenceNames = pgTable(
+  "conference_names",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    conferenceId: integer()
+      .notNull()
+      .references(() => conferences.id, { onDelete: "cascade" }),
+    name: text().notNull(),
+    shortName: text(),
+    firstYear: smallint(),
+    lastYear: smallint(),
+  },
+  (t) => [
+    unique().on(t.conferenceId, t.name, t.shortName, t.firstYear).nullsNotDistinct(),
+    check("conference_name_span", sql`num_nonnulls(${t.firstYear}, ${t.lastYear}) > 0`),
+    check("conference_name_order", sql`${t.lastYear} IS NULL OR ${t.firstYear} IS NULL OR ${t.firstYear} <= ${t.lastYear}`),
+  ],
+);
 
 /**
  * A program's conference over a span of seasons, like the playoff engine's
  * region files. By program, not team: a school's baseball can play in a
  * different conference from its football. A season's conference is the
- * membership whose span holds its `year_start`.
+ * membership whose span holds its `year_start`; no such membership means
+ * its conference isn't recorded, never that it was independent.
  */
 export const conferenceMemberships = pgTable(
   "conference_memberships",
@@ -216,10 +250,9 @@ export const conferenceMemberships = pgTable(
     programId: integer()
       .notNull()
       .references(() => programs.id, { onDelete: "cascade" }),
-    conferenceId: integer()
-      .notNull()
-      .references(() => conferences.id),
-    /** The first season in it. */
+    /** Null where it was independent. */
+    conferenceId: integer().references(() => conferences.id),
+    /** The first season in it that is recorded. */
     yearStart: smallint().notNull(),
     /** The last season in it; null while it still is. */
     yearEnd: smallint(),
@@ -229,7 +262,43 @@ export const conferenceMemberships = pgTable(
   (t) => [
     primaryKey({ columns: [t.programId, t.yearStart] }),
     check("membership_span", sql`${t.yearEnd} IS NULL OR ${t.yearEnd} >= ${t.yearStart}`),
+    check("membership_division", sql`${t.division} IS NULL OR ${t.conferenceId} IS NOT NULL`),
   ],
+);
+
+/**
+ * Each membership with the conference's name as it was, one row for each name it had in the span, and `Independent`
+ * where there was no conference. A season's is the row whose years hold its `year_start`.
+ */
+export const programConferences = pgView("program_conferences", {
+  programId: integer().notNull(),
+  teamId: integer().notNull(),
+  sport: text().notNull(),
+  conferenceId: integer(),
+  name: text().notNull(),
+  shortName: text(),
+  division: text(),
+  yearStart: smallint().notNull(),
+  yearEnd: smallint(),
+}).as(
+  sql`WITH named AS (
+        SELECT n.conference_id, n.name, n.short_name, COALESCE(n.first_year, 0) AS first_year, n.last_year
+        FROM conference_names n
+        UNION ALL
+        SELECT c.id, COALESCE(c.display_name, c.name), c.short_name,
+          COALESCE((SELECT max(n.last_year) + 1 FROM conference_names n WHERE n.conference_id = c.id), 0), NULL
+        FROM conferences c
+      )
+      SELECT m.program_id, p.team_id, p.sport, m.conference_id, COALESCE(n.name, 'Independent') AS name, n.short_name,
+        m.division,
+        GREATEST(m.year_start, n.first_year + s.spring::int)::smallint AS year_start,
+        LEAST(m.year_end, n.last_year + s.spring::int)::smallint AS year_end
+      FROM conference_memberships m
+      JOIN programs p ON p.id = m.program_id
+      JOIN sports s ON s.slug = p.sport
+      LEFT JOIN named n ON n.conference_id = m.conference_id
+        AND n.first_year + s.spring::int <= COALESCE(m.year_end, 32767)
+        AND COALESCE(n.last_year + s.spring::int, 32767) >= m.year_start`,
 );
 
 /**

@@ -1,5 +1,5 @@
 {
-  "id": "7d5caefa-ca33-4c73-aa6d-75cfed0572e6",
+  "id": "0c7954db-8568-49e8-b8ef-a6d962101318",
   "prevId": "5da80b3a-bb0f-4748-a59a-4ce786274019",
   "version": "7",
   "dialect": "postgresql",
@@ -708,7 +708,7 @@
           "name": "conference_id",
           "type": "integer",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "year_start": {
           "name": "year_start",
@@ -773,6 +773,104 @@
         "membership_span": {
           "name": "membership_span",
           "value": "\"conference_memberships\".\"year_end\" IS NULL OR \"conference_memberships\".\"year_end\" >= \"conference_memberships\".\"year_start\""
+        },
+        "membership_division": {
+          "name": "membership_division",
+          "value": "\"conference_memberships\".\"division\" IS NULL OR \"conference_memberships\".\"conference_id\" IS NOT NULL"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.conference_names": {
+      "name": "conference_names",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "conference_names_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "conference_id": {
+          "name": "conference_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "short_name": {
+          "name": "short_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_year": {
+          "name": "first_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_year": {
+          "name": "last_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "conference_names_conference_id_conferences_id_fk": {
+          "name": "conference_names_conference_id_conferences_id_fk",
+          "tableFrom": "conference_names",
+          "tableTo": "conferences",
+          "columnsFrom": [
+            "conference_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "conference_names_conferenceId_name_shortName_firstYear_unique": {
+          "name": "conference_names_conferenceId_name_shortName_firstYear_unique",
+          "nullsNotDistinct": true,
+          "columns": [
+            "conference_id",
+            "name",
+            "short_name",
+            "first_year"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "conference_name_span": {
+          "name": "conference_name_span",
+          "value": "num_nonnulls(\"conference_names\".\"first_year\", \"conference_names\".\"last_year\") > 0"
+        },
+        "conference_name_order": {
+          "name": "conference_name_order",
+          "value": "\"conference_names\".\"last_year\" IS NULL OR \"conference_names\".\"first_year\" IS NULL OR \"conference_names\".\"first_year\" <= \"conference_names\".\"last_year\""
         }
       },
       "isRLSEnabled": false
@@ -803,6 +901,12 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "short_name": {
           "name": "short_name",
@@ -1498,7 +1602,7 @@
       "checkConstraints": {
         "game_of_day": {
           "name": "game_of_day",
-          "value": "\"games\".\"game_of_day\" IN (1, 2, 3)"
+          "value": "\"games\".\"game_of_day\" IN (1, 2)"
         },
         "forfeit_is_final": {
           "name": "forfeit_is_final",
@@ -2279,6 +2383,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "spring": {
+          "name": "spring",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         }
       },
       "indexes": {},
@@ -3112,6 +3223,69 @@
       },
       "definition": "SELECT g.id AS game_id, v.id AS venue_id, COALESCE(n.name, v.display_name, v.name) AS name\n      FROM games g\n      JOIN venues v ON v.id = g.venue_id\n      LEFT JOIN venue_names n ON n.venue_id = v.id\n        AND g.played_on BETWEEN COALESCE(n.first_date, g.played_on) AND COALESCE(n.last_date, g.played_on)",
       "name": "game_venues",
+      "schema": "public",
+      "isExisting": false,
+      "materialized": false
+    },
+    "public.program_conferences": {
+      "columns": {
+        "programId": {
+          "name": "programId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "teamId": {
+          "name": "teamId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sport": {
+          "name": "sport",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "conferenceId": {
+          "name": "conferenceId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "shortName": {
+          "name": "shortName",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "division": {
+          "name": "division",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "yearStart": {
+          "name": "yearStart",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "yearEnd": {
+          "name": "yearEnd",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "definition": "WITH named AS (\n        SELECT n.conference_id, n.name, n.short_name, COALESCE(n.first_year, 0) AS first_year, n.last_year\n        FROM conference_names n\n        UNION ALL\n        SELECT c.id, COALESCE(c.display_name, c.name), c.short_name,\n          COALESCE((SELECT max(n.last_year) + 1 FROM conference_names n WHERE n.conference_id = c.id), 0), NULL\n        FROM conferences c\n      )\n      SELECT m.program_id, p.team_id, p.sport, m.conference_id, COALESCE(n.name, 'Independent') AS name, n.short_name,\n        m.division,\n        GREATEST(m.year_start, n.first_year + s.spring::int)::smallint AS year_start,\n        LEAST(m.year_end, n.last_year + s.spring::int)::smallint AS year_end\n      FROM conference_memberships m\n      JOIN programs p ON p.id = m.program_id\n      JOIN sports s ON s.slug = p.sport\n      LEFT JOIN named n ON n.conference_id = m.conference_id\n        AND n.first_year + s.spring::int <= COALESCE(m.year_end, 32767)\n        AND COALESCE(n.last_year + s.spring::int, 32767) >= m.year_start",
+      "name": "program_conferences",
       "schema": "public",
       "isExisting": false,
       "materialized": false
