@@ -1051,7 +1051,7 @@ conference isn't recorded yet is only counted.
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its
 conferences; and every Division I school's women's basketball from 1992-93,
-soccer and softball from the 2002 season, baseball from 2004 and volleyball
+baseball from the 1980 season, soccer and softball from 2002 and volleyball
 from 2008. Mississippi State and Southern Miss go further back in some
 of them. Wartime service teams are left out, and so are a few colleges
 whose only record is as an independent long ago.
@@ -1086,16 +1086,28 @@ school's basketball is in the file as that sport's own span.
   Valley game before 2012-13, no Southland game from 2002-03 to 2012-13 and no
   Summit League game before 2007-08, so those are left out. It labels the
   Southland of 2001-02 as the Horizon League. Those years, and everything
-  before 2001-02, are the NCAA's: its 2001-02 standings, and the alignment
-  history in its 2015 record book, which gives each league's members and
+  before 2001-02, are the NCAA's: its standings for 1999-2000 to 2001-02 and
+  2008-09, and the alignment history in its 2015 record book, which gives each league's members and
   their years to 2013-14. The history dates some leagues by the year a season
   began and some by the year it ended, so a school's first or last season in
-  a league is taken from it only where the school's men's team agrees. It
-  lists no independents, so those are left out before 2001-02.
+  a league is taken from it only where the school's men's team agrees. The
+  NCAA's lists of champions say how many teams each league had, and from
+  1992-93 to 2000-01 that count matches ours in all but two (the Trans
+  America of 1993-94 and the East Coast of 1992-93). Where it was short, the
+  schools whose men were in the league make it up.
+- Women's independents are the NCAA's for 1999-2000, 2000-01 and 2008-09. In
+  other years the NCAA lists none, so a school in no league's list is recorded
+  as independent where its men's team was: an inference, not a source.
 - Soccer is the standings in the NCAA's record books: every season from 2002
   to 2024 except 2007, 2009, 2022 and 2023.
-- Baseball is baseballr's list of NCAA teams, from the 2010 season, and the
-  standings on Wikipedia's season pages for 2004 to 2009.
+- Baseball is baseballr's list of NCAA teams, from the 2010 season, the
+  standings on Wikipedia's season pages for 2004 to 2009, and Boyd's World's
+  standings for 1980 to 2003, which Wikipedia's pages for those seasons cite.
+  The seasons before 1986 are incomplete, and 1984 and 1985 lack most eastern
+  leagues. The Ivy League played as the Eastern Intercollegiate
+  Baseball League, with Army and Navy, until 1992; the ECAC and two
+  California associations were leagues of their own. The ECAC's New England
+  and upstate New York divisions of 1989 are listed without its name.
 - Softball is softballR-data to the 2025 season, and Wikipedia's page on the
   2026 season. Volleyball is ncaavolleyballr from 2020 to 2025, and before
   that the NCAA's record books: 2008 to 2019 except 2010 and 2013.
@@ -1115,6 +1127,15 @@ lists the moves of 2022 to 2025 in soccer, and all of them match.
 The books have misprints: volleyball's 2015 Big Ten table is the Big South's
 and its 2017 Conference USA table the Horizon League's, and soccer's 2002
 Horizon table is basketball's. The seasons either side settle those.
+
+Baseball and softball seasons a list drops are filled in the same way, and a
+baseball team between two seasons, one of them independent, is independent
+where its men's basketball team was. Five are from the schools' own or press
+accounts: SIU Edwardsville's baseball (independent to 2011, though the NCAA's
+books put it in the Ohio Valley) and volleyball (2010), Dallas Baptist
+(independent to 2012), Miami (independent to 2004) and Delaware State's
+soccer (independent from 2019 to 2022). South Carolina State's soccer is
+recorded as independent from 2019 to 2025 because it was either side.
 
 A year is left out where the sources disagree, or give a school in a league
 it had not joined yet.
@@ -1152,7 +1173,14 @@ the keychain or the environment. The old database's dump stays on the Mac.
 ## Open questions
 
 - **Older conference history**: the years before each sport's list starts,
-  and the basketball years left out ("Conferences" says which).
+  the men's basketball years left out ("Conferences" says which), and a few
+  schools' years no source was found for:
+  - Women's basketball: East Coast Conference members in 1992-93 other than
+    Buffalo; Centenary (1995-96 to 1998-99),
+    Denver (1992-93 to 1997-98), Samford (1992-93 to 1996-97), and single
+    years of others.
+  - Baseball: the eastern leagues of 1984 and 1985, the Mid-Eastern Athletic
+    Conference of 1988 to 1991, and Georgia State from 1987 to 1992.
 
 ## Checked
 

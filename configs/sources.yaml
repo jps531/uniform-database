@@ -292,21 +292,31 @@ sources:
     url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/w_basketball_RB/2015/Conference.pdf
     used_for: >-
       Every Division I school's women's basketball conference from 1992-93
-      to 2000-01, and the later seasons ESPN's schedules don't label.
+      to 1998-99, and the later seasons ESPN's schedules don't label.
     retrieved: 2026-12-23
-  ncaa-womens-basketball-2002-standings:
-    name: 2002 NCAA Women's Basketball Conference Standings
+  ncaa-womens-basketball-standings:
+    name: NCAA Women's Basketball Records Books, Conference Standings
     publisher: NCAA
     url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/w_basketball_RB/2003/2002Standings.pdf
     used_for: >-
-      Women's basketball conferences in 2001-02.
+      Women's basketball conferences and independents in 1999-2000, 2000-01,
+      2001-02 and 2008-09, from each year's edition, and how many teams each
+      conference had from 1992-93.
     retrieved: 2026-12-23
   ncaa-baseball-standings:
     name: NCAA Baseball Records Books, Conference Standings
     publisher: NCAA
     url: https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/baseball_RB/Standings.pdf
     used_for: >-
-      A check on baseball's conferences in 13 seasons from 2009 to 2025.
+      A check on baseball's conferences in 13 seasons from 2009 to 2025, and
+      some independents.
+    retrieved: 2026-12-23
+  boydsworld:
+    name: College Baseball Conference Standings, 1980 to 2003
+    # No url: the site, www.boydsworld.com, answers only over http.
+    publisher: Boyd's World
+    used_for: >-
+      Baseball's conferences by season from 1980 to 2003.
     retrieved: 2026-12-23
   sportsdataverse-womens-basketball:
     name: ESPN women's college basketball schedules
@@ -323,7 +333,8 @@ sources:
     used_for: >-
       When schools joined and left the conferences CollegeBasketballData
       leaves out, a check on the rest, and the conferences' names over
-      time; baseball's conferences from 2004 to 2009 and softball's in 2026,
+      time; baseball's conferences from 2004 to 2009 and a check on 1992 to
+      2003, softball's in 2026,
       from its season pages; soccer's moves of 2022 to 2025; the United
       Soccer Conference's members; and this school year's in baseball, softball,
       volleyball and soccer, from its lists of programs.
