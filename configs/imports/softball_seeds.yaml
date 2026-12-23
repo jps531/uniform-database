@@ -1,0 +1,96 @@
+# Tournament seeds in softball, for scripts/database/seeds.py: each team's
+# seed in the tournaments the database has games of, for both sides of a
+# game. docs/schema.md, "Tournament seeds", has what each kind means.
+#
+# Every seed is from the owner's graphics of Mississippi State's postseason
+# (hailstateunis.com). National and SEC Tournament seeds were checked against
+# Wikipedia's page for that year's tournament (`{year} NCAA Division I
+# softball tournament`, `{year} SEC softball tournament`), which corrected
+# two; only Texas A&M's in 2019 isn't on its page. Wikipedia gives no
+# regional seeds, so those are the graphics' alone; each opening game pairs
+# the seeds it should (2 and 3). Other regionals' hosts and winners that State met
+# later are given theirs: Arizona's is on the graphic, the 2026 hosts' too.
+# A team with a regional seed and no national one was not one of the 16.
+#
+# In 2026 the committee also seeded the next 16 teams, in pods of four.
+# Mississippi State's pod isn't kept here: it is not a seed of its own.
+
+sport: softball
+
+tournaments:
+  # ---------------------------------------------------------- NCAA Tournament
+  - event: NCAA Tournament
+    season: 2012
+    regional:
+      Eugene Regional: { BYU: 2, Mississippi State: 3, Portland State: 4 }
+  - event: NCAA Tournament
+    season: 2013
+    regional:
+      Mobile Regional: { South Alabama: 1, Florida State: 2, Mississippi State: 3, Mississippi Valley State: 4 }
+    national: { South Alabama: 13 }  # the graphic has 15
+  - event: NCAA Tournament
+    season: 2014
+    regional:
+      Lafayette Regional: { Texas: 2, Mississippi State: 3, Texas Southern: 4 }
+  - event: NCAA Tournament
+    season: 2015
+    regional:
+      Lafayette Regional: { Baylor: 2, Mississippi State: 3, Weber State: 4 }
+  - event: NCAA Tournament
+    season: 2017
+    regional:
+      Salt Lake City Regional: { BYU: 2, Mississippi State: 3, Fordham: 4 }
+  - event: NCAA Tournament
+    season: 2018
+    regional:
+      Tucson Regional: { Arizona: 1, Mississippi State: 2, North Dakota State: 3, St. Francis PA: 4 }
+    national: { Arizona: 14 }
+  - event: NCAA Tournament
+    season: 2019
+    regional:
+      Seattle Regional: { Washington: 1, Mississippi State: 2, Seattle: 3 }
+    national: { Washington: 3 }
+  - event: NCAA Tournament
+    season: 2021
+    regional:
+      Stillwater Regional: { Oklahoma State: 1, Mississippi State: 2, Boston University: 3, Campbell: 4 }
+    national: { Oklahoma State: 5 }
+  - event: NCAA Tournament
+    season: 2022
+    regional:
+      Tallahassee Regional: { Florida State: 1, Mississippi State: 2, South Florida: 3, Howard: 4 }
+      Columbia Regional: { Arizona: 3 }
+    national: { Florida State: 2 }
+  - event: NCAA Tournament
+    season: 2024
+    regional:
+      Stanford Regional: { Stanford: 1, Mississippi State: 2, Cal State Fullerton: 3 }
+    national: { Stanford: 8 }
+  - event: NCAA Tournament
+    season: 2025
+    regional:
+      Lubbock Regional: { Texas Tech: 1, Mississippi State: 2, Washington: 3 }
+    national: { Texas Tech: 12 }
+  - event: NCAA Tournament
+    season: 2026
+    regional:
+      Eugene Regional: { Oregon: 1, Mississippi State: 2, St. Mary's: 3 }
+      Norman Regional: { Oklahoma: 1 }
+      Lubbock Regional: { Texas Tech: 1 }
+      Austin Regional: { Texas: 1 }
+    national: { Texas: 2, Oklahoma: 3, Texas Tech: 11, Oregon: 14 }
+
+  # ----------------------------------------------------------- SEC Tournament
+  - { event: SEC Tournament, season: 2012, tournament: { Alabama: 1, Mississippi State: 8 } }
+  - { event: SEC Tournament, season: 2014, tournament: { Kentucky: 7, Mississippi State: 10 } }
+  - { event: SEC Tournament, season: 2015, tournament: { Missouri: 7, Mississippi State: 10 } }
+  - { event: SEC Tournament, season: 2016, tournament: { Alabama: 5, Mississippi State: 12 } }  # the graphic has 8
+  - { event: SEC Tournament, season: 2017, tournament: { Ole Miss: 8, Mississippi State: 9 } }
+  - { event: SEC Tournament, season: 2018, tournament: { South Carolina: 3, Texas A&M: 6, Mississippi State: 11 } }
+  - { event: SEC Tournament, season: 2019, tournament: { Ole Miss: 5, Mississippi State: 12, Texas A&M: 13 } }
+  - { event: SEC Tournament, season: 2021, tournament: { Florida: 1, Ole Miss: 8, Mississippi State: 9 } }
+  - { event: SEC Tournament, season: 2022, tournament: { Tennessee: 3, LSU: 6, Mississippi State: 11 } }
+  - { event: SEC Tournament, season: 2023, tournament: { Mississippi State: 12, Missouri: 13 } }
+  - { event: SEC Tournament, season: 2024, tournament: { Mississippi State: 6, South Carolina: 11 } }
+  - { event: SEC Tournament, season: 2025, tournament: { Mississippi State: 8, LSU: 9 } }
+  - { event: SEC Tournament, season: 2026, tournament: { Arkansas: 7, Mississippi State: 10, Kentucky: 15 } }
