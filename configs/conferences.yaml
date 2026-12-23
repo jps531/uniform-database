@@ -64,8 +64,8 @@ unconfirmed:
     basketball: No source gives this team's season. It is the conference, or the independence, of the school's men's basketball team.
     side: No source gives this season. It is worked out from the seasons nearest to it.
   seasons:
-    volleyball: [{ first: 2010, last: 2010, reason: no_list }, { first: 2013, last: 2013, reason: no_list }]
-    soccer: [{ first: 2007, last: 2007, reason: no_list }, { first: 2009, last: 2009, reason: no_list }, { first: 2022, last: 2023, reason: no_list }, { first: 2025, last: 2025, reason: no_list }]
+    volleyball: [{ first: 2010, last: 2010, reason: no_list }]
+    soccer: [{ first: 2007, last: 2007, reason: no_list }]
 
 conferences:
   America East Conference:
@@ -208,7 +208,7 @@ schools:
       womens_basketball: 2013
       baseball: 2013
       softball: 2013
-      volleyball: 2014
+      volleyball: 2013
       soccer: 2013
     football:
       - { conference: Independent, first: 2013, last: 2013 }
@@ -812,7 +812,7 @@ schools:
       baseball: 2008
       softball: 2009
       volleyball: 2008
-      soccer: 2010
+      soccer: 2009
     football:
       - { conference: Big South Conference, first: 2022, last: 2022 }
       - { conference: OVC-Big South Football Association, first: 2023, last: 2023 }
@@ -961,7 +961,7 @@ schools:
       baseball: 2008
       softball: 2009
       volleyball: 2008
-      soccer: 2012
+      soccer: 2009
     womens_basketball:
       - { conference: Independent, first: 2008, last: 2009 }
     baseball:
@@ -971,7 +971,10 @@ schools:
       - { conference: Pacific Coast Softball Conference, first: 2009, last: 2012 }
     volleyball:
       - { conference: Independent, first: 2008, last: 2009 }
+    soccer:
+      - { conference: Independent, first: 2009, last: 2009 }
     unconfirmed:
+      soccer: [{ first: 2010, last: 2011, reason: between }]
       womens_basketball: [{ first: 2009, last: 2009, reason: side }, { first: 2010, last: 2012, reason: basketball }]
       baseball: [{ first: 2011, last: 2011, reason: basketball }]
 
@@ -1290,6 +1293,7 @@ schools:
     baseball:
       - { conference: Independent, first: 1993, last: 1993 }
     unconfirmed:
+      soccer: [{ first: 2022, last: 2023, reason: basketball }]
       womens_basketball: [{ first: 1993, last: 1994, reason: basketball }, { first: 2006, last: 2007, reason: basketball }, { first: 2009, last: 2009, reason: basketball }, { first: 2022, last: 2023, reason: basketball }]
       baseball: [{ first: 1989, last: 1989, reason: between }, { first: 2006, last: 2007, reason: basketball }]
 
@@ -1683,8 +1687,6 @@ schools:
     unconfirmed:
       baseball: [{ first: 1988, last: 1988, reason: between }]
       soccer: [{ first: 2008, last: 2008, reason: side }]
-    confirmed:
-      soccer: [{ first: 2022, last: 2022 }]
 
   Denver:
     all:
@@ -1996,7 +1998,6 @@ schools:
       - { conference: Unknown, first: 1979, last: 1980 }
     unconfirmed:
       baseball: [{ first: 1983, last: 1984, reason: between }]
-      soccer: [{ first: 2026, reason: basketball }]
 
   Fairleigh Dickinson:
     all:
@@ -2404,7 +2405,7 @@ schools:
       womens_basketball: 2013
       baseball: [{ first: 1990, last: 1998 }, { first: 2013 }]
       softball: 2013
-      volleyball: 2014
+      volleyball: 2013
       soccer: 2013
     baseball:
       - { conference: Independent, first: 1990, last: 1993 }
@@ -2483,6 +2484,7 @@ schools:
     baseball:
       - { conference: Eastern College Athletic Conference, first: 1985, last: 1988 }
     unconfirmed:
+      soccer: [{ first: 2022, last: 2022, reason: basketball }]
       womens_basketball: [{ first: 2022, last: 2022, reason: basketball }]
 
   Harvard:
@@ -2612,7 +2614,7 @@ schools:
       baseball: 2008
       softball: 2009
       volleyball: 2009
-      soccer: 2010
+      soccer: 2009
     football:
       - { conference: Independent, first: 2013, last: 2013 }
     mens_basketball:
@@ -2755,7 +2757,7 @@ schools:
       womens_basketball: 2013
       baseball: 2013
       softball: 2013
-      volleyball: 2014
+      volleyball: 2013
       soccer: 2013
     football:
       - { conference: Independent, first: 2013, last: 2013 }
@@ -2938,8 +2940,6 @@ schools:
     baseball:
       - { conference: Eastern College Athletic Conference, first: 1979, last: 1982 }
       - { conference: Unknown, first: 1983, last: 1984 }
-    unconfirmed:
-      soccer: [{ first: 2026, reason: basketball }]
 
   Kansas:
     all:
@@ -2967,7 +2967,7 @@ schools:
       womens_basketball: 1992
       softball: 2001
       volleyball: 2008
-      soccer: 2010
+      soccer: 2009
     unconfirmed:
       womens_basketball: [{ first: 1992, last: 1994, reason: basketball }]
 
@@ -3113,14 +3113,13 @@ schools:
       baseball: [{ first: 1987, last: 2010 }, { first: 2023 }]
       softball: 2023
       volleyball: 2023
-      soccer: 2024
+      soccer: 2023
     baseball:
       - { conference: Eastern College Athletic Conference, first: 1987, last: 1988 }
       - { conference: Metro Conference, first: 1989, last: 2006 }
       - { conference: Independent, first: 2007, last: 2010 }
     unconfirmed:
       baseball: [{ first: 2007, last: 2007, reason: side }]
-      soccer: [{ first: 2026, reason: basketball }]
 
   Lehigh:
     all:
@@ -3795,8 +3794,8 @@ schools:
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
     confirmed:
-      volleyball: [{ first: 2010, last: 2010 }, { first: 2013, last: 2013 }]
-      soccer: [{ first: 2007, last: 2007 }, { first: 2009, last: 2009 }, { first: 2022, last: 2023 }, { first: 2025, last: 2025 }]
+      volleyball: [{ first: 2010, last: 2010 }]
+      soccer: [{ first: 2007, last: 2007 }]
 
   Missouri:
     all:
@@ -3941,7 +3940,7 @@ schools:
       baseball: 1985
       softball: 2001
       volleyball: 2008
-      soccer: [{ first: 2003, last: 2024 }]
+      soccer: [{ first: 2003, last: 2025 }]
     football:
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
 
@@ -4138,7 +4137,7 @@ schools:
       baseball: 1979
       softball: 2002
       volleyball: 2008
-      soccer: 2010
+      soccer: 2009
     football:
       - { conference: Independent, first: 1962, last: 1970 }
       - { conference: Missouri Valley Conference, first: 1971, last: 1971 }
@@ -4320,7 +4319,7 @@ schools:
       baseball: [{ first: 2008, last: 2015 }]
       softball: 2009
       volleyball: 2009
-      soccer: 2010
+      soccer: 2009
     football:
       - { conference: Great West Conference, first: 2008, last: 2008 }
       - { conference: Independent, first: 2018, last: 2019 }
@@ -4791,8 +4790,6 @@ schools:
       - { conference: Pac-12 Conference, division: North, first: 2011, last: 2021 }
     mens_basketball:
       - { conference: Unknown, first: 1959, last: 1963 }
-    unconfirmed:
-      soccer: [{ first: 2017, last: 2017, reason: between }]
 
   Oregon State:
     all:
@@ -5537,7 +5534,7 @@ schools:
       baseball: 2009
       softball: 2009
       volleyball: 2008
-      soccer: 2010
+      soccer: 2009
     mens_basketball:
       - { conference: Unknown, first: 1952, last: 1970 }
     womens_basketball:
@@ -5641,7 +5638,7 @@ schools:
       baseball: 2008
       softball: 2010
       volleyball: 2008
-      soccer: 2010
+      soccer: 2009
     womens_basketball:
       - { conference: Ohio Valley Conference, first: 2010, last: 2010 }
     baseball:
@@ -5732,7 +5729,7 @@ schools:
       - { conference: Great West Conference, first: 2009, last: 2012 }
       - { conference: Independent, first: 2013 }
     unconfirmed:
-      soccer: [{ first: 2017, last: 2017, reason: between }, { first: 2019, last: 2021, reason: between }, { first: 2024, last: 2024, reason: between }]
+      soccer: [{ first: 2017, last: 2017, reason: between }, { first: 2019, last: 2025, reason: between }]
 
   South Dakota:
     all:
@@ -5744,7 +5741,7 @@ schools:
       womens_basketball: 2008
       softball: 2009
       volleyball: 2009
-      soccer: 2010
+      soccer: 2009
     football:
       - { conference: Great West Conference, first: 2008, last: 2008 }
       - { conference: Great West Conference, first: 2011, last: 2011 }
@@ -5754,7 +5751,7 @@ schools:
     unconfirmed:
       womens_basketball: [{ first: 2009, last: 2009, reason: basketball }]
       volleyball: [{ first: 2019, last: 2019, reason: between }]
-      soccer: [{ first: 2014, last: 2014, reason: between }, { first: 2017, last: 2017, reason: between }]
+      soccer: [{ first: 2014, last: 2014, reason: between }]
 
   South Dakota State:
     all:
@@ -5851,7 +5848,7 @@ schools:
       baseball: [{ first: 2005, last: 2005, reason: between }]
       volleyball: [{ first: 2017, last: 2017, reason: between }]
     confirmed:
-      soccer: [{ first: 2007, last: 2007 }, { first: 2009, last: 2009 }, { first: 2022, last: 2023 }, { first: 2025, last: 2025 }]
+      soccer: [{ first: 2007, last: 2007 }]
 
   Southern Utah:
     all:
@@ -5904,7 +5901,7 @@ schools:
       baseball: [{ first: 1985, last: 2005 }]
       softball: [{ first: 2001, last: 2006 }]
       volleyball: [{ first: 2008, last: 2022 }]
-      soccer: [{ first: 2019, last: 2021 }]
+      soccer: [{ first: 2019, last: 2022 }]
     mens_basketball:
       - { conference: Unknown, first: 1936, last: 1975 }
       - { conference: Unknown, first: 1979, last: 1980 }
@@ -5922,7 +5919,7 @@ schools:
       womens_basketball: [{ first: 1992, last: 2025 }]
       softball: [{ first: 2001, last: 2025 }]
       volleyball: [{ first: 2008, last: 2025 }]
-      soccer: [{ first: 2002, last: 2024 }]
+      soccer: [{ first: 2002, last: 2025 }]
     mens_basketball:
       - { conference: Unknown, first: 1955, last: 1975 }
     unconfirmed:
@@ -6056,8 +6053,6 @@ schools:
       softball: 2022
       volleyball: 2022
       soccer: 2022
-    unconfirmed:
-      soccer: [{ first: 2026, reason: basketball }]
 
   Stony Brook:
     all:
@@ -6119,7 +6114,7 @@ schools:
       baseball: 2020
       softball: 2020
       volleyball: 2020
-      soccer: 2024
+      soccer: 2022
     football:
       - { conference: Independent, first: 2020, last: 2020 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
@@ -6230,7 +6225,7 @@ schools:
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
     unconfirmed:
-      soccer: [{ first: 2014, last: 2014, reason: between }, { first: 2017, last: 2018, reason: between }]
+      soccer: [{ first: 2018, last: 2018, reason: between }]
 
   "Texas A&M":
     all:
@@ -6522,8 +6517,6 @@ schools:
       softball: 2020
       volleyball: 2020
       soccer: 2020
-    unconfirmed:
-      soccer: [{ first: 2026, reason: basketball }]
 
   UCF:
     all:
@@ -6614,8 +6607,6 @@ schools:
       - { conference: Unknown, first: 1974, last: 1975 }
     baseball:
       - { conference: Southern California Baseball Association, first: 1979, last: 1983 }
-    unconfirmed:
-      soccer: [{ first: 2026, reason: basketball }]
 
   UIC:
     all:
@@ -6687,7 +6678,7 @@ schools:
       womens_basketball: 2013
       baseball: 2013
       softball: 2013
-      volleyball: [{ first: 2014, last: 2018 }]
+      volleyball: [{ first: 2013, last: 2018 }]
       soccer: 2013
 
   UMBC:
