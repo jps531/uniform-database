@@ -257,6 +257,7 @@ teams:
   Magee: { mshs: true }
   Maine:
   Manhattan:
+  Mantachie: { mshs: true }
   Marist: { aliases: [Marist College] }
   Marquette:
   Marshall:
@@ -329,6 +330,7 @@ teams:
   Northwestern:
   Northwestern State: { aliases: [Northwestern St.] }
   Notre Dame:
+  Noxapater: { mshs: true }
   Noxubee County: { mshs: true }
   Oak Grove: { mshs: true }
   Ohio:
@@ -353,6 +355,7 @@ teams:
   Philadelphia: { mshs: true }
   Picayune: { mshs: true }
   Pine Bluff: { aliases: ["Arkansas • Pine Bluff", Arkansas-Pine Bluff, AUPB, UAPB] }
+  Pine Grove: { mshs: true, engine: false }
   Pisgah: { mshs: true }
   Pitt: { aliases: [Pittsburgh, "PITT • Pittsburgh"], display: Pittsburgh }
   Poplarville: { mshs: true }
@@ -378,6 +381,7 @@ teams:
   Rider:
   Rochester:
   Rutgers:
+  Sacred Heart: { mshs: true }
   Sacred Heart Pioneers: { aliases: [Sacred Heart] }
   Saint Louis:
   Salem: { mshs: true }
@@ -392,10 +396,12 @@ teams:
   Scott Central: { mshs: true }
   SE Louisiana: { aliases: [SELA, Southeastern Louisiana, Southeastern La.] }
   SE Missouri State: { aliases: [SE Missouri St., Southeast Missouri State] }
+  Sebastopol: { mshs: true }
   Seminary: { mshs: true }
   SEMO:
   SFA: { aliases: [Stephen F. Austin] }
   Sewanee:
+  Shaw: { mshs: true }
   Shorter:
   Simmons: { mshs: true }
   Simpson Academy: { mshs: true, engine: false, aliases: [Simpson] }

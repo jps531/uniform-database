@@ -1,0 +1,234 @@
+# Taylorsville baseball's playoff games, for scripts/database/listed_games.py:
+# every one from 2011 on, and the 2006 state championship series.
+#
+# SOURCE. The site owner's own records, checked with them where something
+# didn't fit (dates out of order, innings the run rule doesn't explain).
+#
+# SEASONS. Only these games are kept, so each season stores its whole record
+# (wins, losses, ties), given here, and isn't complete. No playoffs were
+# played in 2020. The first round was a bye from 2011 to 2014. Each season's
+# seeds are in hs_baseball_seeds.yaml.
+#
+# GAMES. `score` is Taylorsville's first. `side` is home or away, and at a
+# `venue` neither team calls home, the designated home or away team. A home or
+# away game was at that team's own field, which isn't named. High school games
+# are seven innings; `innings` is given for any other length. A series game
+# suspended one day and finished another is listed for both days, under one
+# game number (docs/schema.md).
+
+sport: baseball
+programs:
+  - team: Taylorsville
+    level: high_school
+    source: taylorsville-baseball-records
+    event: MHSAA Playoffs
+    seasons:
+      2006:
+        record: [29, 5]
+        coach: Chris McCardle
+        games:
+          - { date: 2006-05-12, opponent: Simmons, side: home, venue: Trustmark Park, score: [12, 2], innings: 5, round: Championship Series Game 1 }
+          - { date: 2006-05-15, opponent: Simmons, side: away, venue: Trustmark Park, score: [9, 1], round: Championship Series Game 2 }
+      2011:
+        record: [23, 12]
+        coach: Dusty Hillman
+        games:
+          - { date: 2011-04-29, opponent: Bassfield, side: home, score: [7, 3], round: Second Round Game 1 }
+          - { date: 2011-04-30, opponent: Bassfield, side: away, score: [25, 0], innings: 3, round: Second Round Game 2 }
+          - { date: 2011-05-06, opponent: Loyd Star, side: home, score: [6, 0], round: Third Round Game 1 }
+          - { date: 2011-05-07, opponent: Loyd Star, side: away, score: [3, 10], round: Third Round Game 2 }
+          - { date: 2011-05-09, opponent: Loyd Star, side: home, score: [9, 4], round: Third Round Game 3 }
+          - { date: 2011-05-12, opponent: Wesson, side: home, score: [3, 7], sub_event: South State, round: Game 1 }
+          - { date: 2011-05-13, opponent: Wesson, side: away, score: [4, 2], sub_event: South State, round: Game 2 }
+          - { date: 2011-05-14, opponent: Wesson, side: home, score: [9, 2], sub_event: South State, round: Game 3 }
+          - { date: 2011-05-18, opponent: Mantachie, side: away, venue: Smith-Wills Stadium, score: [9, 5], innings: 8, round: Championship Series Game 1 }
+          - { date: 2011-05-20, opponent: Mantachie, side: home, venue: Trustmark Park, score: [3, 2], innings: 10, round: Championship Series Game 2 }
+      2012:
+        record: [26, 7]
+        coach: Dusty Hillman
+        games:
+          - { date: 2012-04-26, opponent: Union, side: home, score: [2, 0], round: Second Round Game 1 }
+          - { date: 2012-04-27, opponent: Union, side: away, score: [0, 4], round: Second Round Game 2 }
+          - { date: 2012-04-28, opponent: Union, side: home, score: [10, 0], innings: 5, round: Second Round Game 3 }
+          - { date: 2012-05-04, opponent: Wesson, side: home, score: [8, 0], round: Third Round Game 1 }
+          - { date: 2012-05-05, opponent: Wesson, side: away, score: [2, 1], innings: 8, round: Third Round Game 2 }
+          - { date: 2012-05-10, opponent: Clarkdale, side: away, score: [13, 1], innings: 5, sub_event: South State, round: Game 1 }
+          - { date: 2012-05-11, opponent: Clarkdale, side: home, score: [3, 2], sub_event: South State, round: Game 2 }
+          - { date: 2012-05-19, game: 1, opponent: Bruce, side: home, venue: Smith-Wills Stadium, score: [2, 3], innings: 9, round: Championship Series Game 1 }
+          - { date: 2012-05-19, game: 2, opponent: Bruce, side: away, venue: Smith-Wills Stadium, score: [3, 7], round: Championship Series Game 2 }
+      2013:
+        record: [30, 4]
+        coach: Dusty Hillman
+        games:
+          - { date: 2013-05-04, opponent: Union, side: away, score: [7, 2], round: Second Round Game 1 }
+          - { date: 2013-05-06, opponent: Union, side: home, score: [2, 1], round: Second Round Game 2 }
+          - { date: 2013-05-11, opponent: Wesson, side: home, score: [4, 0], round: Third Round Game 1 }
+          - { date: 2013-05-13, opponent: Wesson, side: away, score: [15, 2], round: Third Round Game 2 }
+          - { date: 2013-05-16, opponent: Loyd Star, side: home, score: [11, 3], sub_event: South State, round: Game 1 }
+          - { date: 2013-05-18, opponent: Loyd Star, side: away, score: [4, 0], sub_event: South State, round: Game 2 }
+          - { date: 2013-05-22, opponent: East Union, side: away, venue: Trustmark Park, score: [12, 1], round: Championship Series Game 1 }
+          - { date: 2013-05-24, opponent: East Union, side: home, venue: Trustmark Park, score: [5, 3], round: Championship Series Game 2 }
+      2014:
+        record: [27, 7]
+        coach: Dusty Hillman
+        games:
+          - { date: 2014-05-01, opponent: Loyd Star, side: home, score: [10, 1], round: Second Round Game 1 }
+          - { date: 2014-05-02, opponent: Loyd Star, side: away, score: [4, 2], round: Second Round Game 2 }
+          - { date: 2014-05-10, opponent: West Lincoln, side: home, score: [2, 0], round: Third Round Game 1 }
+          - { date: 2014-05-12, opponent: West Lincoln, side: away, score: [17, 3], innings: 5, round: Third Round Game 2 }
+          - { date: 2014-05-16, opponent: Enterprise Clarke, side: home, score: [10, 0], innings: 6, sub_event: South State, round: Game 1 }
+          - { date: 2014-05-17, opponent: Enterprise Clarke, side: away, score: [0, 3], sub_event: South State, round: Game 2 }
+          - { date: 2014-05-18, opponent: Enterprise Clarke, side: home, score: [11, 1], innings: 6, sub_event: South State, round: Game 3 }
+          - { date: 2014-05-21, opponent: Eupora, side: home, venue: Trustmark Park, score: [10, 6], round: Championship Series Game 1 }
+          - { date: 2014-05-23, opponent: Eupora, side: away, venue: Trustmark Park, score: [7, 1], round: Championship Series Game 2 }
+      2015:
+        record: [28, 11, 1]
+        coach: Dusty Hillman
+        games:
+          - { date: 2015-04-23, game: 1, opponent: Leake County, side: home, score: [21, 1], innings: 3, round: First Round Game 1 }
+          - { date: 2015-04-23, game: 2, opponent: Leake County, side: home, score: [15, 0], innings: 3, round: First Round Game 2 }
+          - { date: 2015-04-28, opponent: Clarkdale, side: home, score: [6, 3], round: Second Round Game 1 }
+          - { date: 2015-05-01, opponent: Clarkdale, side: away, score: [11, 8], round: Second Round Game 2 }
+          - { date: 2015-05-05, opponent: Madison St. Joseph, side: home, score: [18, 2], innings: 5, round: Third Round Game 1 }
+          - { date: 2015-05-07, opponent: Madison St. Joseph, side: away, score: [1, 3], round: Third Round Game 2 }
+          - { date: 2015-05-08, opponent: Madison St. Joseph, side: home, score: [5, 1], round: Third Round Game 3 }
+          - { date: 2015-05-12, opponent: Loyd Star, side: away, score: [2, 1], sub_event: South State, round: Game 1 }
+          - { date: 2015-05-14, opponent: Loyd Star, side: home, score: [14, 4], innings: 6, sub_event: South State, round: Game 2 }
+          - { date: 2015-05-20, opponent: East Webster, side: away, venue: Trustmark Park, score: [3, 4], round: Championship Series Game 1 }
+          - { date: 2015-05-21, opponent: East Webster, side: home, venue: Trustmark Park, score: [3, 2], round: Championship Series Game 2 }
+          - { date: 2015-05-23, opponent: East Webster, side: home, venue: Trustmark Park, score: [2, 12], innings: 5, round: Championship Series Game 3 }
+      2016:
+        record: [12, 16]
+        coach: Dusty Hillman
+        games:
+          - { date: 2016-04-22, opponent: Bassfield, side: home, score: [18, 8], innings: 6, round: First Round Game 1 }
+          - { date: 2016-04-23, opponent: Bassfield, side: away, score: [18, 11], round: First Round Game 2 }
+          - { date: 2016-04-29, opponent: Lake, side: home, score: [2, 1], round: Second Round Game 1 }
+          - { date: 2016-05-02, opponent: Lake, side: away, score: [3, 0], round: Second Round Game 2 }
+          - { date: 2016-05-06, opponent: Loyd Star, side: away, score: [1, 11], innings: 6, round: Third Round Game 1 }
+          - { date: 2016-05-07, opponent: Loyd Star, side: home, score: [10, 5], round: Third Round Game 2 }
+          - { date: 2016-05-09, opponent: Loyd Star, side: away, score: [4, 8], round: Third Round Game 3 }
+      2017:
+        record: [16, 14]
+        coach: Dusty Hillman
+        games:
+          - { date: 2017-04-21, opponent: Puckett, side: home, score: [7, 4], round: First Round Game 1 }
+          - { date: 2017-04-22, opponent: Puckett, side: away, score: [10, 5], round: First Round Game 2 }
+          - { date: 2017-04-28, opponent: Clarkdale, side: home, score: [2, 1], innings: 11, round: Second Round Game 1 }
+          - { date: 2017-04-29, opponent: Clarkdale, side: away, score: [6, 4], round: Second Round Game 2 }
+          - { date: 2017-05-05, opponent: Madison St. Joseph, side: home, score: [2, 7], innings: 8, round: Third Round Game 1 }
+          - { date: 2017-05-06, opponent: Madison St. Joseph, side: away, score: [5, 14], round: Third Round Game 2 }
+      2018:
+        record: [18, 12]
+        coach: Dusty Hillman
+        games:
+          - { date: 2018-04-20, opponent: St. Patrick, side: home, score: [4, 2], round: First Round Game 1 }
+          - { date: 2018-04-21, opponent: St. Patrick, side: away, score: [13, 1], innings: 6, round: First Round Game 2 }
+          - { date: 2018-04-27, opponent: Loyd Star, side: away, score: [12, 7], round: Second Round Game 1 }
+          - { date: 2018-04-28, opponent: Loyd Star, side: home, score: [4, 3], round: Second Round Game 2 }
+          - { date: 2018-05-03, opponent: Madison St. Joseph, side: away, score: [1, 11], innings: 5, round: Third Round Game 1 }
+          - { date: 2018-05-04, opponent: Madison St. Joseph, side: home, score: [16, 6], innings: 5, round: Third Round Game 2 }
+          - { date: 2018-05-07, opponent: Madison St. Joseph, side: away, score: [7, 8], round: Third Round Game 3 }
+      2019:
+        record: [27, 11]
+        coach: Dusty Hillman
+        games:
+          - { date: 2019-04-19, opponent: Puckett, side: home, score: [12, 1], innings: 5, round: First Round Game 1 }
+          - { date: 2019-04-20, opponent: Puckett, side: away, score: [13, 2], innings: 5, round: First Round Game 2 }
+          - { date: 2019-04-26, opponent: Enterprise Lincoln, side: home, score: [10, 0], innings: 6, round: Second Round Game 1 }
+          - { date: 2019-04-27, opponent: Enterprise Lincoln, side: away, score: [1, 5], round: Second Round Game 2 }
+          - { date: 2019-04-29, opponent: Enterprise Lincoln, side: home, score: [11, 1], innings: 6, round: Second Round Game 3 }
+          - { date: 2019-05-02, opponent: Mize, side: away, score: [6, 2], round: Third Round Game 1 }
+          - { date: 2019-05-03, opponent: Mize, side: home, score: [9, 6], round: Third Round Game 2 }
+          - { date: 2019-05-10, opponent: Madison St. Joseph, side: home, score: [3, 2], sub_event: South State, round: Game 1 }
+          - { date: 2019-05-11, opponent: Madison St. Joseph, side: away, score: [8, 7], innings: 8, sub_event: South State, round: Game 2 }
+          - { date: 2019-05-15, opponent: Calhoun City, side: away, venue: Trustmark Park, score: [8, 1], round: Championship Series Game 1 }
+          - { date: 2019-05-17, opponent: Calhoun City, side: home, venue: Trustmark Park, score: [2, 10], round: Championship Series Game 2 }
+          - { date: 2019-05-18, opponent: Calhoun City, side: home, venue: Trustmark Park, score: [4, 14], round: Championship Series Game 3 }
+      2021:
+        record: [28, 9]
+        coach: Dusty Hillman
+        games:
+          - { date: 2021-04-29, game: 1, opponent: North Forrest, side: home, score: [20, 2], innings: 3, round: First Round Game 1 }
+          - { date: 2021-04-29, game: 2, opponent: North Forrest, side: home, score: [20, 0], innings: 3, round: First Round Game 2 }
+          - { date: 2021-05-06, opponent: Scott Central, side: home, score: [14, 3], innings: 5, round: Second Round Game 1 }
+          - { date: 2021-05-07, opponent: Scott Central, side: away, score: [8, 2], round: Second Round Game 2 }
+          - { date: 2021-05-14, opponent: Mize, side: home, score: [11, 1], innings: 6, round: Third Round Game 1 }
+          - { date: 2021-05-15, opponent: Mize, side: away, score: [13, 8], round: Third Round Game 2 }
+          - { date: 2021-05-21, opponent: Loyd Star, side: away, score: [1, 3], sub_event: South State, round: Game 1 }
+          - { date: 2021-05-22, opponent: Loyd Star, side: home, score: [17, 0], innings: 5, sub_event: South State, round: Game 2 }
+          - { date: 2021-05-24, opponent: Loyd Star, side: away, score: [9, 7], sub_event: South State, round: Game 3 }
+          - { date: 2021-06-02, opponent: East Union, side: away, venue: Trustmark Park, score: [5, 1], round: Championship Series Game 1 }
+          - { date: 2021-06-04, opponent: East Union, side: home, venue: Trustmark Park, score: [8, 0], round: Championship Series Game 2 }
+      2022:
+        record: [20, 9]
+        coach: Laine Jordan
+        games:
+          - { date: 2022-04-22, opponent: Salem, side: home, score: [10, 0], innings: 5, round: First Round Game 1 }
+          - { date: 2022-04-23, opponent: Salem, side: away, score: [10, 0], innings: 5, round: First Round Game 2 }
+          - { date: 2022-04-29, opponent: Sebastopol, side: home, score: [7, 0], round: Second Round Game 1 }
+          - { date: 2022-04-30, opponent: Sebastopol, side: away, score: [13, 12], round: Second Round Game 2 }
+          - { date: 2022-05-06, opponent: Resurrection, side: home, score: [7, 3], round: Third Round Game 1 }
+          - { date: 2022-05-07, opponent: Resurrection, side: away, score: [0, 3], round: Third Round Game 2 }
+          - { date: 2022-05-09, opponent: Resurrection, side: home, score: [2, 10], round: Third Round Game 3 }
+      2023:
+        record: [19, 14]
+        coach: Laine Jordan
+        games:
+          - { date: 2023-04-25, opponent: Noxapater, side: home, score: [1, 0], round: First Round Game 1 }
+          - { date: 2023-04-28, opponent: Noxapater, side: away, score: [18, 0], innings: 4, round: First Round Game 2 }
+          - { date: 2023-05-02, opponent: Lumberton, side: home, score: [11, 0], innings: 5, round: Second Round Game 1 }
+          - { date: 2023-05-08, opponent: Lumberton, side: away, score: [12, 2], innings: 5, round: Second Round Game 2 }
+          - { date: 2023-05-11, opponent: Ethel, side: home, score: [10, 9], round: Third Round Game 1 }
+          - { date: 2023-05-13, opponent: Ethel, side: away, score: [2, 4], round: Third Round Game 2 }
+          - { date: 2023-05-15, opponent: Ethel, side: home, score: [1, 3], round: Third Round Game 3 }
+      2024:
+        record: [21, 12]
+        coach: Laine Jordan
+        games:
+          # The owner confirms four innings, then one.
+          - { date: 2024-04-19, game: 1, opponent: Shaw, side: home, score: [14, 0], innings: 4, round: First Round Game 1, checked: [innings] }
+          - { date: 2024-04-19, game: 2, opponent: Shaw, side: home, score: [10, 0], innings: 1, round: First Round Game 2, checked: [innings] }
+          - { date: 2024-04-26, opponent: Nanih Waiya, side: home, score: [8, 1], round: Second Round Game 1 }
+          - { date: 2024-04-27, opponent: Nanih Waiya, side: away, score: [10, 6], round: Second Round Game 2 }
+          - { date: 2024-05-02, opponent: Enterprise Lincoln, side: home, score: [10, 0], innings: 5, round: Third Round Game 1 }
+          - { date: 2024-05-03, opponent: Enterprise Lincoln, side: away, score: [5, 0], status: suspended, round: Third Round Game 2 }
+          - { date: 2024-05-04, opponent: Enterprise Lincoln, side: away, score: [9, 0], round: Third Round Game 2 }
+          - { date: 2024-05-10, opponent: Resurrection, side: home, score: [2, 1], sub_event: South State, round: Game 1 }
+          - { date: 2024-05-11, opponent: Resurrection, side: away, score: [0, 8], sub_event: South State, round: Game 2 }
+          - { date: 2024-05-13, opponent: Resurrection, side: home, score: [8, 0], sub_event: South State, round: Game 3 }
+          - { date: 2024-05-22, opponent: Pine Grove, side: home, venue: Trustmark Park, score: [6, 0], round: Championship Series Game 1 }
+          - { date: 2024-05-23, game: 1, opponent: Pine Grove, side: away, venue: Trustmark Park, score: [7, 8], round: Championship Series Game 2 }
+          - { date: 2024-05-23, game: 2, opponent: Pine Grove, side: home, venue: Trustmark Park, score: [11, 4], round: Championship Series Game 3 }
+      2025:
+        record: [21, 13]
+        coach: Laine Jordan
+        games:
+          - { date: 2025-04-17, opponent: Ethel, side: home, score: [11, 1], innings: 5, round: First Round Game 1 }
+          - { date: 2025-04-18, opponent: Ethel, side: away, score: [16, 4], innings: 5, round: First Round Game 2 }
+          - { date: 2025-04-26, opponent: Enterprise Lincoln, side: home, score: [9, 2], round: Second Round Game 1 }
+          - { date: 2025-04-27, opponent: Enterprise Lincoln, side: away, score: [19, 7], innings: 5, round: Second Round Game 2 }
+          - { date: 2025-05-02, opponent: Resurrection, side: home, score: [1, 0], round: Third Round Game 1 }
+          - { date: 2025-05-05, opponent: Resurrection, side: away, score: [13, 10], round: Third Round Game 2 }
+          - { date: 2025-05-12, opponent: Sacred Heart, side: away, score: [4, 7], sub_event: South State, round: Game 1 }
+          - { date: 2025-05-13, opponent: Sacred Heart, side: home, score: [16, 5], innings: 5, sub_event: South State, round: Game 2 }
+          - { date: 2025-05-14, opponent: Sacred Heart, side: away, score: [7, 1], sub_event: South State, round: Game 3 }
+          - { date: 2025-05-20, opponent: West Union, side: away, venue: Trustmark Park, score: [2, 4], round: Championship Series Game 1 }
+          - { date: 2025-05-23, opponent: West Union, side: home, venue: Trustmark Park, score: [1, 4], round: Championship Series Game 2 }
+      2026:
+        record: [17, 19]
+        coach: Nicholas Crotwell
+        games:
+          - { date: 2026-04-17, opponent: West Lincoln, side: away, score: [6, 1], round: First Round Game 1 }
+          - { date: 2026-04-18, opponent: West Lincoln, side: home, score: [15, 0], innings: 5, round: First Round Game 2 }
+          - { date: 2026-04-23, opponent: Noxapater, side: away, score: [8, 4], round: Second Round Game 1 }
+          - { date: 2026-04-24, opponent: Noxapater, side: home, score: [4, 5], status: suspended, round: Second Round Game 2 }
+          - { date: 2026-04-27, opponent: Noxapater, side: home, score: [6, 5], round: Second Round Game 2 }
+          - { date: 2026-05-02, opponent: Resurrection, side: away, score: [14, 2], innings: 5, round: Third Round Game 1 }
+          - { date: 2026-05-04, opponent: Resurrection, side: home, score: [9, 5], round: Third Round Game 2 }
+          - { date: 2026-05-11, opponent: Stringer, side: away, score: [0, 3], sub_event: South State, round: Game 1 }
+          - { date: 2026-05-12, opponent: Stringer, side: home, score: [7, 6], sub_event: South State, round: Game 2 }
+          - { date: 2026-05-13, opponent: Stringer, side: away, score: [6, 4], sub_event: South State, round: Game 3 }
+          - { date: 2026-05-20, opponent: West Union, side: home, venue: Trustmark Park, score: [3, 8], round: Championship Series Game 1 }
+          - { date: 2026-05-21, opponent: West Union, side: away, venue: Trustmark Park, score: [10, 8], round: Championship Series Game 2 }
+          - { date: 2026-05-23, opponent: West Union, side: away, venue: Trustmark Park, score: [1, 2], round: Championship Series Game 3 }

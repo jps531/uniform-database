@@ -567,6 +567,7 @@ venues:
       - { name: Memphis Memorial Stadium, last: 1975-12-14 }
       - { name: Liberty Bowl Memorial Stadium, first: 1975-12-15, last: 2021-12-31 }
   Skyhawk Arena: { city: Martin, state: TN, home: [UT Martin] }
+  Smith-Wills Stadium: { city: Jackson, state: MS }
   # Wikipedia: 1999 to 2014
   Smoothie King Center:
     city: New Orleans
