@@ -25,7 +25,7 @@ WHAT IS CHECKED.
              a line score, where the source has one, is whole and adds up.
   overtimes  Only in a sport with overtime, once it had it, and with a
              margin the overtimes allow.
-  innings    A shortened game ended by the run rule; a home team can win an
+  innings    A shortened game ended by its level's run rule; a home team can win an
              extra-inning game by four at most; seven scheduled innings are
              a doubleheader's.
 """
@@ -49,8 +49,10 @@ SCORES = {
     "baseball": (0, 35),
     "softball": (0, 35),
 }
-# Regulation innings, the run rule's margin, and how many innings before the last scheduled it can end a game.
-INNINGS = {"baseball": (9, 10, 2), "softball": (7, 8, 2)}
+# Regulation innings, and the run rules: {margin: how many innings before the last scheduled it can end a game}.
+INNINGS = {"baseball": (9, {10: 2}), "softball": (7, {8: 2})}
+# A Mississippi high school's: seven innings, ended by 10 runs after five or 15 after three.
+HIGH_SCHOOL_INNINGS = {"baseball": (7, {10: 2, 15: 4})}
 # The first college football games with overtime were the 1995 season's bowls; every season since has had no ties.
 COLLEGE_OVERTIME = date(1995, 12, 1)
 # From these seasons, college football's overtimes from this one on are two-point tries alone, so won by two.
@@ -127,12 +129,12 @@ def overtime_faults(sport: str, g: dict, college: bool) -> list:
     return []
 
 
-def innings_faults(sport: str, g: dict) -> list:
+def innings_faults(sport: str, g: dict, college: bool = True) -> list:
     """What is wrong with a game's innings: shortened with no run rule, too wide an extra-inning win, or misrecorded."""
     innings, scheduled = g.get("innings"), g.get("scheduled_innings")
     if sport not in INNINGS:
         return ["it has innings, which the sport doesn't"] if innings or scheduled else []
-    regular, run_rule, early = INNINGS[sport]
+    regular, run_rules = INNINGS[sport] if college else HIGH_SCHOOL_INNINGS.get(sport, INNINGS[sport])
     out = []
     if scheduled and not innings:
         out.append(f"scheduled for {scheduled} innings, with no innings played")
@@ -143,7 +145,7 @@ def innings_faults(sport: str, g: dict) -> list:
     if not innings:
         return out
     full, margin = scheduled or regular, g["home_score"] - g["away_score"]
-    if innings < full and (abs(margin) < run_rule or innings < full - early):
+    if innings < full and not any(abs(margin) >= runs and innings >= full - early for runs, early in run_rules.items()):
         out.append(f"ended after {innings} of {full} innings, won by {abs(margin)}: not by the run rule")
     if innings > full and not g["neutral"] and margin > WALK_OFF:
         out.append(f"the home team won by {margin} in extra innings, where it can't by more than {WALK_OFF}")
@@ -205,7 +207,7 @@ def problems(root: Path, sport: str, games, venues: dict) -> list:
             found["score"] = score_faults(sport, g, college)
             if g.get("status", "final") == "final" and None not in (g["home_score"], g["away_score"]):
                 found["overtimes"] = overtime_faults(sport, g, college)
-                found["innings"] = innings_faults(sport, g)
+                found["innings"] = innings_faults(sport, g, college)
         checked = g.get("checked") or []
         for check, faults in found.items():
             if check not in checked:

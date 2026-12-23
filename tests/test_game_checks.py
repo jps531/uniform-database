@@ -136,6 +136,18 @@ def test_innings(checks):
     assert one(20, 9, "football") == ["it has innings, which the sport doesn't (innings)."]
 
 
+def test_high_school_innings(checks):
+    """A high school's game is seven innings, ended early by 10 runs after five or 15 after three."""
+
+    def one(margin: int, innings: int | None) -> list:
+        """The problems with a high school's home win by `margin` in `innings`."""
+        return checks("baseball", {"home": "Raleigh", "home_score": margin, "away_score": 0, "innings": innings})
+
+    assert one(1, None) == one(10, 5) == one(15, 3) == one(18, 4) == one(1, 8) == []
+    assert "ended after 4 of 7 innings, won by 14" in one(14, 4)[0] and len(one(9, 6)) == len(one(20, 2)) == 1
+    assert "7 innings are the regulation length" in one(1, 7)[0]
+
+
 def test_home_stadiums(checks):
     """A home game elsewhere, a visitor at its own stadium, and what passes: a neutral site, an event, a home ground."""
 

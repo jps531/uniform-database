@@ -125,6 +125,15 @@ sources:
       was near, the date is from Tennessee, Texas State, East Carolina's
       library or the Encyclopedia of Alabama, for their own stadiums.
     retrieved: 2026-12-22
+  taylorsville-baseball-records:
+    name: The site owner's Taylorsville baseball records
+    publisher: HailStateUnis
+    used_for: >-
+      Taylorsville baseball's playoff games from 2011 through 2026 and its
+      2006 state championship series: dates, scores, innings, sites and
+      coaches; each season's record; and every team's region finish.
+    retrieved: 2026-12-22
+    games: true
   southern-miss-uniforms:
     name: Southern Miss Uniforms' baseball records
     publisher: Southern Miss Uniforms
