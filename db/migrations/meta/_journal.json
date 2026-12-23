@@ -127,6 +127,13 @@
       "when": 1797994726131,
       "tag": "0017_third_game_of_day",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798007777370,
+      "tag": "0018_spring_team_names",
+      "breakpoints": true
     }
   ]
 }

@@ -514,3 +514,17 @@ def test_the_dump_and_pages_are_needed_only_where_used(site, monkeypatch, capsys
     assert "needs a title with {year}" in problems(site)[0]
     config(site, programs=[{**program, "guides": [{**program["guides"][0], "layout": "odd"}]}])
     assert "a guide's `layout` 'odd' is not one read here." in problems(site)[0]
+
+
+def test_a_spring_season_takes_the_name_of_its_school_year(site, database):
+    """A former name through 2025 covers school year 2025-26, so baseball's 2026 season; one through 2024 doesn't."""
+    shown = (
+        "SELECT n.name FROM appearance_names n JOIN teams t ON t.id = n.team_id "
+        "JOIN appearances a ON a.id = n.appearance_id JOIN games g ON g.id = a.game_id "
+        "WHERE t.name = 'Troy' AND g.played_on >= '2026-01-01'"
+    )
+    for last, name in ((2025, "Troy State"), (2024, "Troy")):
+        teams = {**TEAMS["teams"], "Troy": {"former_names": [{"name": "Troy State", "last": last}]}}
+        (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump({"teams": teams}))
+        assert run(site, "load", "--apply") == 0
+        assert helpers.rows(database, shown) == [(name,)]

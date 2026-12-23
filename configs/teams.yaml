@@ -27,8 +27,10 @@
 #             (Louisville, Columbia), so a tool that maps one says so.
 #   former_names
 #             names the school really had before a rename, each with the
-#             seasons it covers (`first`, `last`; either may be left open):
-#             a game shows the name the team had that season. A spelling,
+#             school years it covers, by the year each began (`first`,
+#             `last`; either may be left open): 2023 is football's 2023
+#             season and baseball's 2024. A game shows the name the team
+#             had that season. A spelling,
 #             short name or disambiguation (Miami (FL)) is an alias instead.
 #             Imports accept a former name as they do an alias.
 #   display   the name the site shows, where it isn't the folder name:

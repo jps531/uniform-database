@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 
 import common  # noqa: E402
 from hs_games import name_index, resolve  # noqa: E402
-from pg import Problems, Programs, connect, database_url, one, write_sport, write_teams  # noqa: E402
+from pg import SPRING, Problems, Programs, connect, database_url, one, write_sport, write_teams  # noqa: E402
 
 CONFIG = Path("configs/conferences.yaml")
 SPORTS = {  # slug: artwork directory
@@ -47,7 +47,6 @@ SPORTS = {  # slug: artwork directory
     "soccer": "Soccer",
     "volleyball": "Volleyball",
 }
-SPRING = ("baseball", "softball")  # a season's year is the one its school year ends in
 INDEPENDENT = "Independent"
 CONFERENCE_KEYS = {"short", "display", "former_names"}
 NAME_KEYS = {"name", "short", "last"}
@@ -234,7 +233,6 @@ def load(conn, root: Path, cfg: dict) -> dict:
     with conn.cursor() as cur:
         for sport, directory in SPORTS.items():
             write_sport(cur, sport, directory)
-            cur.execute("UPDATE sports SET spring = %s WHERE slug = %s", (sport in SPRING, sport))
         programs = Programs(cur, write_teams(cur, root))
         cur.execute(f"DELETE FROM conference_memberships WHERE program_id IN ({COLLEGE})")
         cur.execute(
