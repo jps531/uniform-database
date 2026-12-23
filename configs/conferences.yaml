@@ -728,8 +728,6 @@ schools:
     baseball:
       - { conference: Independent, first: 1985, last: 1988 }
       - { conference: Eastern College Athletic Conference, first: 1989, last: 1989 }
-    unconfirmed:
-      soccer: [{ first: 2016, last: 2016, reason: between }]
 
   Bowling Green:
     all:
@@ -4150,8 +4148,6 @@ schools:
       - { conference: Unknown, first: 1962, last: 1971 }
     baseball:
       - { conference: Independent, first: 1983, last: 1990 }
-    unconfirmed:
-      soccer: [{ first: 2016, last: 2016, reason: between }]
 
   New Orleans:
     all:
@@ -4351,8 +4347,6 @@ schools:
     soccer:
       - { conference: Independent, first: 2004, last: 2005 }
       - { conference: United Soccer Conference, first: 2006, last: 2006 }
-    unconfirmed:
-      soccer: [{ first: 2014, last: 2014, reason: between }]
 
   North Florida:
     all:
@@ -5751,7 +5745,6 @@ schools:
     unconfirmed:
       womens_basketball: [{ first: 2009, last: 2009, reason: basketball }]
       volleyball: [{ first: 2019, last: 2019, reason: between }]
-      soccer: [{ first: 2014, last: 2014, reason: between }]
 
   South Dakota State:
     all:
@@ -5772,7 +5765,6 @@ schools:
       - { conference: United Soccer Conference, first: 2006, last: 2006 }
     unconfirmed:
       volleyball: [{ first: 2009, last: 2009, reason: between }]
-      soccer: [{ first: 2014, last: 2014, reason: between }]
 
   Southern:
     all:
@@ -6224,8 +6216,6 @@ schools:
       soccer: 2002
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
-    unconfirmed:
-      soccer: [{ first: 2018, last: 2018, reason: between }]
 
   "Texas A&M":
     all:

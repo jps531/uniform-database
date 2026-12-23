@@ -1124,7 +1124,8 @@ school's basketball is in the file as that sport's own span.
   unconfirmed.
 - Soccer is the standings in the NCAA's record books, every season from 2002 to
   2024 except 2007, 2022 and 2023, and the standings on Wikipedia's season
-  pages for 2022, 2023, 2025 and 2026. For 2024, which both give, all 347
+  pages for 2022, 2023, 2025 and 2026 and for a few schools the books drop in
+  2014 to 2018. For 2024, which both give, all 347
   schools on Wikipedia's page match.
 - Baseball is baseballr's list of NCAA teams, from the 2010 season, the
   standings on Wikipedia's season pages for 2004 to 2009, and Boyd's World's
@@ -1151,8 +1152,7 @@ basketball team's move between the same two leagues, or by an announcement.
 That worked where it could be tested: soccer in 2009, 2022, 2023 and 2025 and
 volleyball in 2013 were filled in this way before their lists were found, and
 not one conference was wrong, though 19 team seasons were missing. The 64 teams
-of the 2007 NCAA tournament, whose
-conferences Wikipedia gives, match too.
+of the 2007 NCAA tournament, whose conferences Wikipedia gives, match too.
 
 The books have misprints: volleyball's 2015 Big Ten table is the Big South's
 and its 2017 Conference USA table the Horizon League's, and soccer's 2002
