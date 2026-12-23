@@ -1065,10 +1065,11 @@ one, and the database keeps the difference:
 found. A season no list covers for any school (soccer in 2007, 2009, 2022, 2023
 and 2025, volleyball in 2010 and 2013) is unconfirmed for all of them at once,
 except one whose entry has it as `confirmed`: Mississippi State's volleyball is
-from Wikipedia's page on the team. A year the list says a sport is recorded,
-with none of these, stops the import. A season is only worth more research when
-a team is needed: replace its `Unknown`, or remove its `unconfirmed` span or
-add a `confirmed` one, once a source gives it.
+from Wikipedia's page on the team, and its soccer and Southern Miss's are
+confirmed by the owner. A year the list says a sport is recorded, with none of
+these, stops the import. A season is only worth more research when a team is
+needed: replace its `Unknown`, or remove its `unconfirmed` span or add a
+`confirmed` one, once a source gives it.
 
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its

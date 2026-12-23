@@ -3796,6 +3796,7 @@ schools:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
     confirmed:
       volleyball: [{ first: 2010, last: 2010 }, { first: 2013, last: 2013 }]
+      soccer: [{ first: 2007, last: 2007 }, { first: 2009, last: 2009 }, { first: 2022, last: 2023 }, { first: 2025, last: 2025 }]
 
   Missouri:
     all:
@@ -5849,6 +5850,8 @@ schools:
     unconfirmed:
       baseball: [{ first: 2005, last: 2005, reason: between }]
       volleyball: [{ first: 2017, last: 2017, reason: between }]
+    confirmed:
+      soccer: [{ first: 2007, last: 2007 }, { first: 2009, last: 2009 }, { first: 2022, last: 2023 }, { first: 2025, last: 2025 }]
 
   Southern Utah:
     all:
