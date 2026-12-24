@@ -1062,8 +1062,8 @@ one, and the database keeps the difference:
 | Not covered: no team, a lower division, or before the list starts | outside the sport's years | no membership | never `Independent`; if the team has a game that season, `Unknown` |
 
 `Unknown` means that its conference, or whether it had a team, hasn't been
-found. A season no list covers for any school (soccer in 2007, 2009, 2022, 2023
-and 2025, volleyball in 2010 and 2013) is unconfirmed for all of them at once,
+found. A season no list covers for any school (soccer in 2007 and volleyball in
+2010) is unconfirmed for all of them at once,
 except one whose entry has it as `confirmed`: Mississippi State's volleyball is
 from Wikipedia's page on the team, and its soccer and Southern Miss's are
 confirmed by the owner. A year the list says a sport is recorded, with none of
@@ -1132,8 +1132,11 @@ school's basketball is in the file as that sport's own span.
   other years the NCAA lists none, so a school in no league's list is recorded
   as independent where its men's team was: an inference, so those seasons are
   unconfirmed.
-- Soccer is the standings in the NCAA's record books: every season from 2002
-  to 2024 except 2007, 2009, 2022 and 2023.
+- Soccer is the standings in the NCAA's record books, every season from 2002 to
+  2024 except 2007, 2022 and 2023, and the standings on Wikipedia's season
+  pages for 2022, 2023, 2025 and 2026 and for a few schools the books drop in
+  2014 to 2018. For 2024, which both give, all 347
+  schools on Wikipedia's page match.
 - Baseball is baseballr's list of NCAA teams, from the 2010 season, the
   standings on Wikipedia's season pages for 2004 to 2009, and Boyd's World's
   standings for 1980 to 2003, which Wikipedia's pages for those seasons cite.
@@ -1144,19 +1147,22 @@ school's basketball is in the file as that sport's own span.
   and upstate New York divisions of 1989 are listed without its name.
 - Softball is softballR-data to the 2025 season, and Wikipedia's page on the
   2026 season. Volleyball is ncaavolleyballr from 2020 to 2025, and before
-  that the NCAA's record books: 2008 to 2019 except 2010 and 2013.
+  that the NCAA's record books: 2008 to 2019 except 2010.
 - The school year 2026-27 in baseball, softball, volleyball and soccer is
   Wikipedia's lists of Division I programs. Its soccer list shows six moves a
   year early (Fairfield, James Madison, Le Moyne, Stonehill, UC San Diego and
-  UC Santa Barbara all move in 2027 or later), so those have their present
-  conference.
+  UC Santa Barbara all move in 2027 or later); its 2026 season page has each in
+  its present conference, which is what is recorded.
 
-**Seasons filled in.** No book was found for soccer in 2007, 2009, 2022, 2023
-and 2025 or volleyball in 2010 and 2013, and a book sometimes drops a school.
+**Seasons filled in.** No list was found for soccer in 2007 or volleyball in
+2010, and a list sometimes drops a school.
 Such a season is worked out, not read, and unconfirmed: a school in one league
 both before and after is recorded there between; one that moved is dated by its
 basketball team's move between the same two leagues, or by an announcement.
-Wikipedia lists the moves of 2022 to 2025 in soccer, and all of them match.
+That worked where it could be tested: soccer in 2009, 2022, 2023 and 2025 and
+volleyball in 2013 were filled in this way before their lists were found, and
+not one conference was wrong, though 19 team seasons were missing. The 64 teams
+of the 2007 NCAA tournament, whose conferences Wikipedia gives, match too.
 
 The books have misprints: volleyball's 2015 Big Ten table is the Big South's
 and its 2017 Conference USA table the Horizon League's, and soccer's 2002
