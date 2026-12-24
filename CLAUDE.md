@@ -81,8 +81,8 @@ sports without structural change.
    `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
    Tournament seeds load from a reviewed config a sport
    (`scripts/database/seeds.py`): baseball's, softball's,
-   soccer's and men's and women's basketball's are done
-   (`configs/imports/baseball_seeds.yaml`, `softball_seeds.yaml`, `soccer_seeds.yaml`, `mens_basketball_seeds.yaml`,
+   soccer's, volleyball's and men's and women's basketball's are done
+   (`configs/imports/baseball_seeds.yaml`, `softball_seeds.yaml`, `soccer_seeds.yaml`, `volleyball_seeds.yaml`, `mens_basketball_seeds.yaml`,
    `womens_basketball_seeds.yaml`), and Raleigh's and Taylorsville's region
    finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
    `hs_baseball_seeds.yaml`, `hs_softball_seeds.yaml`).
@@ -98,7 +98,7 @@ sports without structural change.
    CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
-   softball (done), Mississippi State soccer (done) and volleyball (games done), then football for
+   softball (done), Mississippi State soccer (done) and volleyball (games and seeds done), then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
