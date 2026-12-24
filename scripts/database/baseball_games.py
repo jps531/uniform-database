@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import college baseball and softball games: the record book's and Wikipedia's schedules, checked against the legacy database.
+Import college baseball, softball and soccer games: the record book's and Wikipedia's schedules, checked against the legacy database.
 
     uv run scripts/database/baseball_games.py fetch --dump DIR            # the record book and Wikipedia into cache/
     uv run scripts/database/baseball_games.py check --dump DIR            # match, settle, report; writes nothing
@@ -10,8 +10,10 @@ Import college baseball and softball games: the record book's and Wikipedia's sc
 `--config` names another import config: configs/imports/baseball.yaml is
 the default. configs/imports/softball.yaml is Mississippi State
 softball's; no program in it is in the legacy database, so it needs no
---dump. A config's `sport` sets the regulation innings (nine, or
-softball's seven).
+--dump. A config's `sport` sets the regulation innings (nine,
+softball's seven, or none for soccer). configs/imports/soccer.yaml is
+Mississippi State soccer's, whose matches have overtimes and shootouts
+instead; a season is the fall's, with the spring matches of 2020-21.
 
 WHAT. Every season the legacy database has is imported, keyed and
 labelled by its year. From a program's `full_from` on, a season comes
@@ -29,7 +31,8 @@ SOURCES. Seasons up to a program's `through` come from its record book
 (`guides`: the PDF, the pages of its all-time results, its sources.yaml
 key; media_guide.parse_record_book, or the `layout` it names: `yearly`,
 `annual` for the softball record book, `results` for the results in a
-season's game notes), later ones from the program's
+season's game notes, and `soccer`, `soccer_results` and
+`soccer_schedule` for soccer's three), later ones from the program's
 Wikipedia season pages (`wikipedia`, a title with `{year}`;
 wikipedia.bsb_schedule or bsb_log; needed only where a season is after
 `through`), a game not played there (moved, postponed or
@@ -68,7 +71,7 @@ game the legacy database doesn't have needs a `games` entry giving its
 `event`, `sub_event` and `round`; an entry can also correct the
 `score` or the `innings` (null for nine), give the `scheduled_innings` of a game
 scheduled for fewer than nine (its `innings` then given too, whatever
-they are), correct the `side`, and give a `venue` or a `note`,
+they are), correct the `side` or whether it was a `conference_game`, and give a `venue` or a `note`,
 with `game: 1` or `2` for one game of a doubleheader. A game no source
 schedules but one team's records have is an `added` entry: its `side`,
 `score`, `status` and `source`. A game the record book misdates, or dates by
@@ -84,7 +87,8 @@ source does, else in the source's order.
 
 VENUES. Besides a source's own and a `games` entry's, `event_venues` gives
 the one site of an event's part over its `seasons`: the College World
-Series.
+Series. `home_venues` gives the stadium of each host's home games, where it
+had one in every season imported.
 
 COACHES. A season's head coach is the legacy database's, or the record
 book's for a program without one, or the config's
@@ -128,6 +132,9 @@ LAYOUTS = {  # a guide's `layout`: how its pages are read as text, and the text 
     "yearly": ("yearly_text", "parse_yearly"),
     "annual": ("annual_text", "parse_annual"),
     "results": ("results_text", "parse_results"),
+    "soccer": ("annual_text", "parse_soccer"),
+    "soccer_results": ("results_text", "parse_soccer_results"),
+    "soccer_schedule": ("results_text", "parse_soccer_schedule"),
 }
 
 
@@ -142,7 +149,7 @@ def load_config(root: Path, config: Path = CONFIG) -> dict:
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or source."])
     for key in ("decisions", "games", "added", "redated", "event_venues"):
         cfg[key] = cfg.get(key) or []
-    for key in ("types", "venues", "coaches", "names"):
+    for key in ("types", "venues", "coaches", "names", "home_venues"):
         cfg[key] = cfg.get(key) or {}
     for kind, entry in cfg["types"].items():
         if entry is not None and set(entry) - {"event", "sub_event", "round", "conference_game"}:
@@ -443,7 +450,8 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         "neutral": w["neutral"],
         "score": (w["points_for"], w["points_against"]),
         "forfeit": False,
-        "overtimes": None,
+        "overtimes": w.get("overtimes"),
+        "shootout": w.get("shootout"),
         "innings": w["innings"],
         "status": "final",
         "conference_game": w["conference_game"],
@@ -574,7 +582,7 @@ def season_views(root, cfg, program, year, legacy, book, names, decisions, out) 
     team, schema = program["team"], program.get("schema")
     problems, notes = out["problems"], out["notes"]
     full = year >= program["full_from"]
-    regulation, _ = game_checks.INNINGS[cfg["sport"]]
+    regulation, _ = game_checks.INNINGS.get(cfg["sport"], (None, None))
     if year <= program["through"]:
         if year not in book:
             problems.append(f"Record book {team}: no season {year}.")
@@ -661,12 +669,22 @@ def build(root: Path, dump: Path | None, config: Path = CONFIG) -> dict:
         for e in entries:
             game = same.get((e["date"], frozenset((resolve(index, e["team"]), resolve(index, e["opponent"])))))
             if game is not None:
-                game.update({k: e[k] for k in ("innings", "scheduled_innings", "note") if k in e})
+                game.update({k: e[k] for k in ("innings", "scheduled_innings", "note", "conference_game") if k in e})
     for rule in cfg["event_venues"]:
         first, last = rule["seasons"]
         for g in games.values():
             if g["sub_event"] == rule["sub_event"] and first <= g["date"].year <= (last or g["date"].year):
                 g["venue"] = g["venue"] or rule["venue"]
+    hosts = {}
+    for name, venue in cfg["home_venues"].items():
+        if (host := names(name)) is None:
+            problems.append(f"Home venue {venue}: {name!r} is not in configs/teams.yaml.")
+        hosts[host] = venue
+    for g in games.values():
+        if not g["neutral"]:
+            g["venue"] = g["venue"] or hosts.get(g["home"])
+    used = {g["home"] for g in games.values() if not g["neutral"]}
+    problems += [f"Home venue {v}: {h} has no home game imported." for h, v in hosts.items() if h and h not in used]
     for s in seasons:
         legacy_season = s.pop("legacy")
         if "record" not in s and legacy_season is not None:

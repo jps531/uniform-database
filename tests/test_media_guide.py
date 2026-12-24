@@ -377,3 +377,105 @@ def test_softball_text_comes_by_column_and_by_line(tmp_path):
     assert media_guide.annual_text(tmp_path / "g.pdf", 1, 1, run=run) == "2014\nDATE OPPONENT\n2015\nDATE OPPONENT"
     run = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout="  a   b\n c ")  # noqa: E731
     assert media_guide.results_text(tmp_path / "g.pdf", 1, 1, run=run) == "a b\nc"
+
+
+SOCCER = """\
+Aug. 1 at Nowhere -- W, 1-0
+2018 1-1-0 (0-0-0 SEC)
+Home: 1-1-0 | Away: 0-0-0 | Neutral: 0-0-0
+Head Coach: Tom Anagnost
+Aug. 16 SOUTHERN MISS -- W, 3-0
+Nov. 9 ! LIPSCOMB -- L, 0-1 (2OT)
+! - NCAA Tournament First Round (Starkville, Miss.)
+2020 (COVID-19)^ 1-0-3 (1-0-2 SEC)
+SEC TOURNAMENT
+Home: 2-0-1 | Away: 0-0-1 | Neutral: 0-0-1
+Head Coach: James Armstrong
+DATE OPPONENT MSU RANK RESULT
+Sept. 18 * at Auburn -- T, 1-1 (2OT)
+Oct. 4 * No. 1 ARKANSAS 7 W, 1-0 (OT)
+Oct. 31 @ vs. No. 24 Alabama 18 T, 1-1 (2OT
+MSU Adv., 2-0 PKs)
+Feb. 28 LOUISIANA -- T, 0-0 (20T)
+@ - SEC Tournament (Orange Beach, Ala.)
+* - Southeastern Conference Match
+"""
+
+
+def test_parse_soccer_reads_every_line():
+    """Overtimes, a shootout on the next line, a spring match in the next year, and what the headers don't match."""
+    seasons, problems = media_guide.parse_soccer("MSU Adv., 9-0 PKs\n" + SOCCER)
+    assert problems == [] and list(seasons) == [2018, 2020]
+    first, covid = seasons[2018], seasons[2020]
+    assert (first["record"], first["conference_record"], first["coach"]) == ((1, 1, 0), (0, 0, 0), "Tom Anagnost")
+    assert first["notes"] == [] and first["games"][1]["postseason"] and first["games"][1]["overtimes"] == 2
+    auburn, arkansas, alabama, louisiana = covid["games"]
+    assert (auburn["side"], auburn["conference_game"], auburn["overtimes"], auburn["shootout"]) == (
+        "away",
+        True,
+        2,
+        None,
+    )
+    assert (arkansas["opponent"], arkansas["side"], arkansas["overtimes"]) == ("ARKANSAS", "home", 1)
+    assert (alabama["neutral"], alabama["shootout"], alabama["heading"]) == (
+        True, (2, 0), "SEC Tournament (Orange Beach, Ala.)",
+    )  # fmt: skip
+    assert (str(louisiana["date"]), louisiana["overtimes"], louisiana["innings"]) == ("2021-02-28", 2, None)
+    assert covid["notes"] == [
+        "Record book 2020: its games are (1, 0, 1, 0, 0, 1, 0, 0, 1) at home, away and neutral, "
+        "its header (2, 0, 1, 0, 0, 1, 0, 0, 1).",
+        "2020: its matches marked as SEC ones are (1, 0, 1), its record (1, 0, 2).",
+    ]
+
+
+def test_parse_soccer_results_reads_the_last_season():
+    """The record is the last row's, a star a conference match and `vs` a neutral one, the SEC Tournament's."""
+    text = """\
+    Date Opponent Score Overall Conf Att. Goals Scored
+    08/21/2025 Jacksonville St. W 3-0 1-0-0 0-0-0 685 Main, Zoe
+    Schoefberger, Naila
+    * 09/18/2025 at Texas L 0-3 1-1-0 0-1-0 687 -
+    11/02/2025 vs Oklahoma W 1-0 2-1-0 0-1-0 1045 Borman, Tatum
+    """
+    seasons, problems = media_guide.parse_soccer_results(text)
+    assert problems == [] and list(seasons) == [2025] and seasons[2025]["notes"] == []
+    assert (seasons[2025]["record"], seasons[2025]["conference_record"]) == ((2, 1, 0), (0, 1, 0))
+    jacksonville, texas, oklahoma = seasons[2025]["games"]
+    assert (jacksonville["side"], jacksonville["postseason"], jacksonville["points_for"]) == ("home", False, 3)
+    assert (texas["side"], texas["conference_game"], texas["points_against"]) == ("away", True, 3)
+    assert (oklahoma["neutral"], oklahoma["postseason"]) == (True, True)
+
+
+def test_parse_soccer_schedule_reads_a_column_beside_other_text():
+    """Each match is read from the end of its line, and its number explained by the line under that number."""
+    text = """\
+    MISSISSIPPI STATE (2-1-2, 0-0-1 SEC) AT #6/3 NOTRE DAME (11-2-6, 8-1-1 ACC) 2026 SCHEDULE & RECORD
+    HEAD COACH AUGUST (2-1-0)
+    Career Record: 165-83-44 (15th Year) 5 #21/16 MEMPHIS (Exh.)
+    12 SOUTH ALABAMA SEC Network+ W, 3-0
+    6 Goals, 33 Shots, .182 SH% 16 at UAB ESPN+ L, 1-2
+    20 ARKANSAS STATE SEC Network+ CANCELED
+    18 at #21/24 Auburn * SEC Network+ T, 0-0
+    NOVEMBER (1-0-1)
+    8 vs. Texas 1 SEC Network T, 0-0 (2OT)
+    LAST TIME OUT Elim. on PKs, 4-5
+    the first 10 minutes 20 SAMFORD 2 ESPN+ W, 2-0
+    history. 1
+    SEC Tournament (Pensacola, Fla.)
+    Alabama. 2
+    NCAA Tournament (Starkville, Miss.)
+    """
+    seasons, problems = media_guide.parse_soccer_schedule(text)
+    assert problems == [] and seasons[2026]["notes"] == [] and seasons[2026]["coach"] is None
+    south, uab, auburn, texas, samford = seasons[2026]["games"]
+    assert (str(south["date"]), south["opponent"], south["side"]) == ("2026-08-12", "SOUTH ALABAMA", "home")
+    assert (uab["opponent"], uab["side"], uab["points_for"]) == ("UAB", "away", 1)
+    assert (auburn["opponent"], auburn["conference_game"], auburn["postseason"]) == ("Auburn", True, False)
+    assert (str(texas["date"]), texas["neutral"], texas["overtimes"], texas["shootout"]) == (
+        "2026-11-08",
+        True,
+        2,
+        (4, 5),
+    )
+    assert (samford["heading"], samford["postseason"]) == ("NCAA Tournament (Starkville, Miss.)", True)
+    assert media_guide.parse_soccer_schedule("nothing here") == ({}, [])

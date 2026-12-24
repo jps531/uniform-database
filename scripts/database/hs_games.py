@@ -344,12 +344,15 @@ def as_game(view: dict) -> dict:
     home, away = (view["team"], view["opponent"]) if side == "home" else (view["opponent"], view["team"])
     us, them = view["score"]
     scores = {view["team"]: us, view["opponent"]: them}
+    kicks = dict(zip((view["team"], view["opponent"]), view.get("shootout") or (None, None), strict=True))
     return {
-        **{k: v for k, v in view.items() if k not in ("team", "opponent", "side", "score")},
+        **{k: v for k, v in view.items() if k not in ("team", "opponent", "side", "score", "shootout")},
         "home": home,
         "away": away,
         "home_score": scores[home],
         "away_score": scores[away],
+        "home_shootout": kicks[home],
+        "away_shootout": kicks[away],
         "played": True,
         "ruling": None,
         "official": {},
@@ -535,6 +538,7 @@ def set_side(game: dict, team: str, side: str, problems: list, where: str) -> No
     if (game["home"] == team) != (side == "home"):
         game["home"], game["away"] = game["away"], game["home"]
         game["home_score"], game["away_score"] = game["away_score"], game["home_score"]
+        game["home_shootout"], game["away_shootout"] = game.get("away_shootout"), game.get("home_shootout")
 
 
 def ruled(game: dict, e: dict, index: dict, problems: list) -> None:
@@ -592,7 +596,8 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
     on a legacy game left out. A season with a `record` (baseball_games.py's
     before its full schedules begin) stores it and is not complete; every
     other season is, and its record is derived. A game may carry
-    `innings`, `scheduled_innings` and `game_of_day`, baseball's. A venue is
+    `innings`, `scheduled_innings` and `game_of_day`, baseball's, or a
+    `home_shootout` and `away_shootout`, soccer's. A venue is
     stored under its current name whatever name its source uses, and its
     former names with it (configs/venues.yaml).
     """
@@ -698,12 +703,12 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                     continue
                 season = next((season_ids[s] for s in g["seasons"] if s[0] == team), None)
                 cur.execute(
-                    "INSERT INTO appearances (game_id, team_id, side, score, season_id, official_result, coach_ordinal) "
-                    "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (game_id, team_id) DO UPDATE SET score = EXCLUDED.score, "
-                    "season_id = EXCLUDED.season_id, official_result = EXCLUDED.official_result, "
+                    "INSERT INTO appearances (game_id, team_id, side, score, season_id, official_result, coach_ordinal, shootout_score) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (game_id, team_id) DO UPDATE SET score = EXCLUDED.score, "
+                    "shootout_score = EXCLUDED.shootout_score, season_id = EXCLUDED.season_id, official_result = EXCLUDED.official_result, "
                     "coach_ordinal = EXCLUDED.coach_ordinal",
                     (gid, team_ids[team], side, score, season, g["official"].get(team),
-                     coach_for(season_staff.get(season), g["date"])),
+                     coach_for(season_staff.get(season), g["date"]), g.get(f"{side}_shootout")),
                 )  # fmt: skip
             for schema, legacy_id, name in g["legacy"]:
                 cur.execute(

@@ -42,9 +42,9 @@ def checks(project):
 
 def test_a_plain_game_passes(checks):
     """A game with nothing odd has no problems in any sport with limits."""
-    assert [checks(sport, {"home_score": 25, "away_score": 20}) for sport in game_checks.SCORES] == [[]] * len(
-        game_checks.SCORES
-    )
+    for sport in game_checks.SCORES:
+        score = {"home_score": 2, "away_score": 1} if sport == "soccer" else {"home_score": 25, "away_score": 20}
+        assert checks(sport, score) == []
 
 
 def test_a_sport_without_limits_is_refused(checks):
@@ -112,6 +112,33 @@ def test_overtimes(checks):
     assert one("mens_basketball", 15, 1) == []
     assert one("womens_basketball", 23, 2) == ["won by 23 in overtime (overtimes)."]
     assert "extra innings are `innings`" in one("baseball", 1, 1)[0]
+
+
+def test_soccer(checks):
+    """Ties, overtime before and after golden goals ended in 2022, and a shootout for a tournament tie alone."""
+
+    def one(margin: int, overtimes: int | None = None, year: int = 2019, **game) -> list:
+        """The problems with a match of `year` won by `margin`."""
+        when = date(year, 9, 10)
+        found = checks("soccer", {"date": when, "home_score": margin, "away_score": 0, "overtimes": overtimes, **game})
+        return [f.split(": ", 1)[1].removesuffix(" (overtimes).") for f in found]
+
+    cup, kicks = {"event": "SEC Tournament"}, {"home_shootout": 4, "away_shootout": 5}
+    assert one(3) == one(1, 1) == one(1, 2) == one(0, 2) == one(0, year=2023) == one(1, 2, 2023, **cup) == []
+    assert one(0, 2, 2023, **cup, **kicks) == one(0, 2, **cup, **kicks) == []
+    assert one(1, 2, 2023, date=date(2022, 3, 1)) == []  # a spring match belongs to the season before
+    assert one(1, 3) == ["3 overtimes, more than the two there are"]
+    assert one(2, 1) == ["won by 2 in overtime, which one goal ended"]
+    assert one(0, 1) == ["a tie after 1 overtime(s), where two are played"]
+    assert one(1, 2, 2023) == ["overtime in a regular season match, which had none from 2022"]
+    assert one(1, 1, 2023, **cup) == ["one overtime, but both are played out from 2022"]
+    assert one(0, 2, **cup) == ["a tournament tie, with no shootout"]
+    stray = "a shootout, but it isn't a tournament match that was tied"
+    assert one(0, 2, **kicks) == one(1, **cup, **kicks) == [stray]
+    assert one(0, 2, **cup, home_shootout=4, away_shootout=4) == ["a shootout of 4-4, which no one won"]
+    assert one(0, 2, **cup, home_shootout=4) == ["a shootout of 4-None, which no one won"]
+    assert checks("soccer", {"home_score": 13, "away_score": 0})[0].endswith("out of range (0 to 12) (score).")
+    assert "a shootout, which football doesn't" in checks("football", kicks)[0]
 
 
 def test_innings(checks):

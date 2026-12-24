@@ -366,7 +366,8 @@ uv run scripts/database/baseball_games.py load --dump DIR --apply  # write (with
 With `--config configs/imports/softball.yaml` it imports Mississippi State
 softball: every game from 2015 on, and the SEC and NCAA tournaments from
 2012, all from State's own record book and game notes. The old database has
-no softball, so it needs no `--dump`.
+no softball, so it needs no `--dump`. `--config configs/imports/soccer.yaml`
+imports its soccer the same way: every match from 2018 on.
 
 `cfb_wikipedia.py` checks the import against Wikipedia's season pages
 (Mississippi State, 1936 to 2026): results and rulings, dates, sides,

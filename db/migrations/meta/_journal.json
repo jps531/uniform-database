@@ -148,6 +148,13 @@
       "when": 1798073461858,
       "tag": "0020_competition_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798087791709,
+      "tag": "0021_soccer_shootouts",
+      "breakpoints": true
     }
   ]
 }

@@ -107,6 +107,35 @@ sources:
       those seasons.
     retrieved: 2026-12-20
     games: true
+  msu-soccer-record-book:
+    name: Mississippi State Soccer 2026 Record Book
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/soc/soc_26mg.pdf
+    used_for: >-
+      Mississippi State soccer schedules from 2018 through 2025 (its annual
+      results, pages 47-48, and 2025's results table, page 21), and each
+      season's coach.
+    retrieved: 2026-12-24
+    games: true
+  msu-soccer-notes-2026:
+    name: Mississippi State Soccer 2026 Match Notes
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/soc/2026/26SOC_NOTES_GM21_ND_NCAAT.pdf
+    used_for: >-
+      Mississippi State soccer's 2026 schedule, through the first round of
+      the NCAA Tournament.
+    retrieved: 2026-12-24
+    games: true
+  msu-soccer-box-scores:
+    name: Mississippi State soccer box scores
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/stats/soc/2018/ms0816.pdf
+    used_for: >-
+      The date, score, overtimes and site of every Mississippi State soccer
+      match since 2018, checked against the record book and notes; and the
+      last match of 2026.
+    retrieved: 2026-12-24
+    games: true
   msu-softball-record-book:
     name: Mississippi State Softball 2026 Record Book
     publisher: Mississippi State Athletics
@@ -153,6 +182,14 @@ sources:
       tournament games since 2012, and the round of each; and each season
       since 2015's combinations, with their records and the numbers shown.
     retrieved: 2026-12-23
+  hailstateunis-soccer:
+    name: Hail State Unis soccer history
+    publisher: Hail State Unis
+    url: https://www.hailstateunis.com/postseason-soccer-uni-history.html
+    used_for: >-
+      The round of each of Mississippi State soccer's SEC and NCAA
+      tournament matches since 2018.
+    retrieved: 2026-12-24
   usm-baseball-record-book:
     name: Southern Miss Baseball 2026 Record Book
     publisher: Southern Miss Athletics
