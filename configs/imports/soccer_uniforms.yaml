@@ -12,7 +12,7 @@
 # which can depend on the keeper's kit worn beside it; and in the
 # postseason, the one the match's own graphic shows. The players are from
 # State's record books and match notes.
-# 2025's match with Alabama shows the keeper who started it, as the owner
+# 2025's matches with Alabama and Georgia show the keeper who started them, as the owner
 # decided, where the season's graphic shows 1.
 #
 # SHORTS. A pair kept from an earlier year keeps that year's name: 2026's
@@ -107,6 +107,7 @@ programs:
         - { jersey: 2025 Pink Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
         - { jersey: 2024 Blue Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
         - { game: 2025-10-19, number: "0", player: Jenny Harrison }
+        - { game: 2025-10-26, number: "0", player: Jenny Harrison }
         - { game: 2025-11-02, number: "0", player: Jenny Harrison }
         - { game: 2025-11-04, number: "0", player: Jenny Harrison }
         - { game: 2025-11-06, number: "0", player: Jenny Harrison }
