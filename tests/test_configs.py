@@ -355,6 +355,8 @@ def test_seeds_are_well_formed(config):
 
 
 def test_conferences_are_well_formed():
-    """The real conference list loads, with no year a listed sport is missing its conference."""
+    """The real conference list loads: every year a listed sport is recorded has a conference, or says it is unknown."""
     cfg = conferences.load_config(REPO)
-    assert cfg["programs"] and cfg["gaps"] == []
+    assert cfg["programs"]
+    reasons = common.load_yaml(REPO / conferences.CONFIG)["unconfirmed"]["reasons"]
+    assert {why for rows in cfg["programs"].values() for *_, why in rows} == {None, *reasons.values()}

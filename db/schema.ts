@@ -243,7 +243,9 @@ export const conferenceNames = pgTable(
  * region files. By program, not team: a school's baseball can play in a
  * different conference from its football. A season's conference is the
  * membership whose span holds its `year_start`; no such membership means
- * its conference isn't recorded, never that it was independent.
+ * nothing is recorded for it, never that it was independent. A season known
+ * to be missing says so (`known`), and one no source gives, worked out from
+ * others, says how (`unconfirmed_reason`): neither may be shown as a fact.
  */
 export const conferenceMemberships = pgTable(
   "conference_memberships",
@@ -251,8 +253,12 @@ export const conferenceMemberships = pgTable(
     programId: integer()
       .notNull()
       .references(() => programs.id, { onDelete: "cascade" }),
-    /** Null where it was independent. */
+    /** Null where it was independent, or where `known` is false. */
     conferenceId: integer().references(() => conferences.id),
+    /** False where its conference, or whether it had a team, hasn't been found. */
+    known: boolean().notNull().default(true),
+    /** Why the conference given isn't certain: what it was worked out from. Null where a source gives it. */
+    unconfirmedReason: text(),
     /** The first season in it that is recorded. */
     yearStart: smallint().notNull(),
     /** The last season in it; null while it still is. */
@@ -264,12 +270,15 @@ export const conferenceMemberships = pgTable(
     primaryKey({ columns: [t.programId, t.yearStart] }),
     check("membership_span", sql`${t.yearEnd} IS NULL OR ${t.yearEnd} >= ${t.yearStart}`),
     check("membership_division", sql`${t.division} IS NULL OR ${t.conferenceId} IS NOT NULL`),
+    check("membership_unknown", sql`${t.known} OR num_nonnulls(${t.conferenceId}, ${t.unconfirmedReason}) = 0`),
+    check("membership_unconfirmed_reason_not_empty", sql`${t.unconfirmedReason} <> ''`),
   ],
 );
 
 /**
  * Each membership with the conference's name as it was, one row for each name it had in the span, and `Independent`
- * where there was no conference. A season's is the row whose years hold its `year_start`.
+ * where there was no conference, or `Unknown` where it hasn't been found. A season's is the row whose years hold its
+ * `year_start`; a season with no row is unknown too. Show a row's `unconfirmed_reason` wherever its name is shown.
  */
 export const programConferences = pgView("program_conferences", {
   programId: integer().notNull(),
@@ -281,6 +290,8 @@ export const programConferences = pgView("program_conferences", {
   division: text(),
   yearStart: smallint().notNull(),
   yearEnd: smallint(),
+  known: boolean().notNull(),
+  unconfirmedReason: text(),
 }).as(
   sql`WITH named AS (
         SELECT n.conference_id, n.name, n.short_name, COALESCE(n.first_year, 0) AS first_year, n.last_year
@@ -290,10 +301,12 @@ export const programConferences = pgView("program_conferences", {
           COALESCE((SELECT max(n.last_year) + 1 FROM conference_names n WHERE n.conference_id = c.id), 0), NULL
         FROM conferences c
       )
-      SELECT m.program_id, p.team_id, p.sport, m.conference_id, COALESCE(n.name, 'Independent') AS name, n.short_name,
+      SELECT m.program_id, p.team_id, p.sport, m.conference_id,
+        CASE WHEN m.known THEN COALESCE(n.name, 'Independent') ELSE 'Unknown' END AS name, n.short_name,
         m.division,
         GREATEST(m.year_start, n.first_year + s.spring::int)::smallint AS year_start,
-        LEAST(m.year_end, n.last_year + s.spring::int)::smallint AS year_end
+        LEAST(m.year_end, n.last_year + s.spring::int)::smallint AS year_end,
+        m.known, m.unconfirmed_reason
       FROM conference_memberships m
       JOIN programs p ON p.id = m.program_id
       JOIN sports s ON s.slug = p.sport

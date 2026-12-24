@@ -15,11 +15,13 @@ year later: baseball's 2023 season is in the school year 2022-23.
 
 CHECKS. Every school must be a college in configs/teams.yaml, every
 conference listed, and every span in order and clear of the others, so a
-team has one conference a season. A year a sport is recorded with no
-conference is a gap: it is reported, and never filled in or taken for
-independence. After the rows are written, every game the database counts as
+team has one conference a season. A year a sport is recorded must have a
+conference, `Independent` or `Unknown`; one with none stops the import. A
+season no source gives, worked out from others, is `unconfirmed` with its
+reason, and both are stored with the row. After the rows are written, every game the database counts as
 a conference game must be between two teams in one conference that season;
-one with a team whose conference isn't recorded is counted as not checked.
+one with a team whose conference isn't recorded, or is unknown, is counted
+as not checked.
 
 LOAD. One transaction: the conferences and college memberships become the
 config's, so a rerun replaces them. A high school's region is left alone.
@@ -48,6 +50,7 @@ SPORTS = {  # slug: artwork directory
     "volleyball": "Volleyball",
 }
 INDEPENDENT = "Independent"
+UNKNOWN = "Unknown"  # a season known to be missing: its conference, or whether it had a team, hasn't been found
 CONFERENCE_KEYS = {"short", "display", "former_names"}
 NAME_KEYS = {"name", "short", "last"}
 
@@ -66,8 +69,10 @@ def read_conferences(listed: dict, problems: list) -> dict:
     for name, entry in listed.items():
         entry = entry or {}
         former, first = [], None
-        if name == INDEPENDENT or not set(entry) <= CONFERENCE_KEYS:
-            problems.append(f"{name}: a conference has {', '.join(sorted(CONFERENCE_KEYS))}, and isn't {INDEPENDENT}.")
+        if name in (INDEPENDENT, UNKNOWN) or not set(entry) <= CONFERENCE_KEYS:
+            problems.append(
+                f"{name}: a conference has {', '.join(sorted(CONFERENCE_KEYS))}, and isn't {INDEPENDENT} or {UNKNOWN}."
+            )
             continue
         for f in entry.get("former_names") or []:
             last = f.get("last")
@@ -98,14 +103,26 @@ def read_spans(where: str, spans, problems: list, conferences: dict | None = Non
         if not is_year(first) or not (last is None or is_year(last) and first <= last) or not set(s) <= allowed:
             problems.append(f"{where}: {s} needs a `first` school year, and any `last` no earlier.")
             continue
-        if conferences is not None and conference != INDEPENDENT and conference not in conferences:
+        if conferences is not None and conference not in (INDEPENDENT, UNKNOWN) and conference not in conferences:
             problems.append(f"{where}: {conference!r} is not one of `conferences`.")
             continue
-        if conference == INDEPENDENT and s.get("division"):
-            problems.append(f"{where}: an independent has no division ({first}).")
+        if conference in (INDEPENDENT, UNKNOWN) and s.get("division"):
+            problems.append(f"{where}: {conference} has no division ({first}).")
         if out and (out[-1][1] is None or first <= out[-1][1]):
             problems.append(f"{where}: the span from {first} overlaps the one before it, or is out of order.")
         out.append((first, last, (conference, s.get("division"))))
+    return out
+
+
+def read_unconfirmed(where: str, spans, problems: list, reasons: dict) -> list:
+    """`spans` as [(first, last or None, why), …], `why` being the text of its `reason`, a key of `reasons`."""
+    out = []
+    for s in spans if isinstance(spans, list) else [spans]:
+        if not isinstance(s, dict) or s.get("reason") not in reasons:
+            problems.append(f"{where}: {s!r} needs a `reason`, one of {', '.join(reasons)}.")
+            continue
+        years = read_spans(where, [{k: v for k, v in s.items() if k != "reason"}], problems)
+        out += [(first, last, reasons[s["reason"]]) for first, last, _ in years]
     return out
 
 
@@ -114,20 +131,23 @@ def covering(spans: list, year: int):
     return next((given for first, last, given in spans if first <= year and (last is None or year <= last)), None)
 
 
-def memberships(recorded: list, everyone: list, own: list) -> tuple:
-    """One sport's ([(first, last or None, conference, division), …], [gap, …]) over its `recorded` spans, in school years.
+def memberships(recorded: list, everyone: list, own: list, unconfirmed: list) -> tuple:
+    """One sport's ([(first, last or None, conference, division, why unconfirmed), …], [gap, …]) over its `recorded` spans.
 
-    A sport's `own` span wins over `everyone`'s for the years it covers. The
-    year after the last one any span names stands for all to come.
+    Years are school years. A sport's `own` span wins over `everyone`'s for
+    the years it covers, and the first `unconfirmed` span holding a year
+    gives why, or an empty string where the year is confirmed after all. The year after the last one any span names stands for all to
+    come.
     """
-    ahead = (
-        max(y for spans in (recorded, everyone, own) for first, last, _ in spans for y in (first, last or first)) + 1
-    )
+    named = (recorded, everyone, own, unconfirmed)
+    ahead = max(y for spans in named for first, last, _ in spans for y in (first, last or first)) + 1
     rows, gaps = [], []
     for start, stop, _ in recorded:
         run = None
         for year in range(start, (ahead if stop is None else stop) + 1):
             given = covering(own, year) or covering(everyone, year)
+            if given is not None:
+                given = (*given, None if given[0] == UNKNOWN else covering(unconfirmed, year) or None)
             if run and run[2] == given:
                 run[1] = year
             else:
@@ -138,16 +158,27 @@ def memberships(recorded: list, everyone: list, own: list) -> tuple:
 
 
 def load_config(root: Path) -> dict:
-    """The config as {"conferences": {…}, "programs": {(team, sport): [(first, last, conference, division), …]}, "gaps": […]}.
+    """The config as {"conferences": {…}, "programs": {(team, sport): [(first, last, conference, division, why), …]}}.
 
-    Years are school years, and an independent's conference is INDEPENDENT.
+    Years are school years, `why` is why the conference is unconfirmed, or
+    None, and an independent's conference is INDEPENDENT, a missing one's
+    UNKNOWN.
     Raises Problems, listing everything wrong together.
     """
     cfg = common.load_yaml(root / CONFIG)
     teams = common.load_teams(root)
     index = name_index(teams, college=True)
-    problems, programs, gaps = [], {}, []
+    problems, programs = [], {}
     conferences = read_conferences(cfg.get("conferences") or {}, problems)
+    unconfirmed = cfg.get("unconfirmed") or {}
+    reasons = unconfirmed.get("reasons") or {}
+    if not set(unconfirmed) <= {"reasons", "seasons"} or not all(isinstance(r, str) and r for r in reasons.values()):
+        problems.append("unconfirmed: has `reasons`, each a key and its text, and `seasons`.")
+    everywhere = {}
+    for sport, spans in (unconfirmed.get("seasons") or {}).items():
+        everywhere[sport] = read_unconfirmed(f"unconfirmed, {sport}", spans, problems, reasons)
+        if sport not in SPORTS:
+            problems.append(f"unconfirmed: {sport} is not one of {', '.join(SPORTS)}.")
     seen = set()
     for said, entry in (cfg.get("schools") or {}).items():
         team = resolve(index, said)
@@ -158,31 +189,53 @@ def load_config(root: Path) -> dict:
             problems.append(f"{said}: {team} is listed twice.")
         seen.add(team)
         recorded = entry.get("sports") or {}
-        if not recorded or not set(recorded) <= set(SPORTS) or not set(entry) - {"all", "sports"} <= set(recorded):
+        doubted, sure = entry.get("unconfirmed") or {}, entry.get("confirmed") or {}
+        named = (set(entry) - {"all", "sports", "unconfirmed", "confirmed"}) | set(doubted) | set(sure)
+        if not recorded or not set(recorded) <= set(SPORTS) or not named <= set(recorded):
             problems.append(
                 f"{said}: `sports` lists each sport recorded, of {', '.join(SPORTS)}, and any with its own spans."
             )
             continue
+        before = len(problems)
         everyone = read_spans(f"{said}, all", entry.get("all") or [], problems, conferences)
         for sport, years in recorded.items():
             years = read_spans(f"{said}, sports, {sport}", years, problems)
             own = read_spans(f"{said}, {sport}", entry.get(sport) or [], problems, conferences)
-            if years:
-                programs[(team, sport)], missing = memberships(years, everyone, own)
-                gaps += [f"{team}, {sport}: no conference {gap}." for gap in missing]
+            why = read_unconfirmed(f"{said}, unconfirmed, {sport}", doubted.get(sport) or [], problems, reasons)
+            sourced = read_spans(f"{said}, confirmed, {sport}", sure.get(sport) or [], problems)
+            if len(problems) > before:  # its spans are wrong, so any gap in them may be too
+                continue
+            rows, gaps = memberships(
+                years, everyone, own, why + [(a, b, "") for a, b, _ in sourced] + everywhere.get(sport, [])
+            )
+            programs[(team, sport)] = rows
+            problems += [f"{team}, {sport}: no conference {gap}; give one, {INDEPENDENT} or {UNKNOWN}." for gap in gaps]
+            given = [(first, last, conference) for first, last, conference, *_ in rows]
+            problems += [
+                f"{team}, {sport}: {year} is unconfirmed, but has no conference to confirm."
+                for first, last, _ in why
+                for year in range(first, (last or first) + 1)
+                if covering(given, year) in (None, UNKNOWN)
+            ]
+            problems += [
+                f"{team}, {sport}: {year} is confirmed, but `unconfirmed` has no such season."
+                for first, last, _ in sourced
+                for year in range(first, (last or first) + 1)
+                if covering(everywhere.get(sport, []), year) is None
+            ]
     if problems:
         raise Problems(problems)
-    return {"conferences": conferences, "programs": programs, "gaps": gaps}
+    return {"conferences": conferences, "programs": programs}
 
 
 def report(cfg: dict, log=print) -> None:
-    """Print how much the config covers, by sport, and every gap."""
+    """Print how much the config covers, by sport, and how many schools have a season unknown or unconfirmed."""
     log(f"{len(cfg['conferences'])} conferences; {len({t for t, _ in cfg['programs']})} schools.")
     for sport in SPORTS:
-        if n := sum(1 for _, s in cfg["programs"] if s == sport):
-            log(f"  {sport}: {n}")
-    for gap in cfg["gaps"]:
-        log(f"  gap: {gap}")
+        if programs := [rows for (_, s), rows in cfg["programs"].items() if s == sport]:
+            unknown = sum(any(r[2] == UNKNOWN for r in rows) for rows in programs)
+            unconfirmed = sum(any(r[4] for r in rows) for rows in programs)
+            log(f"  {sport}: {len(programs)}, {unknown} with a season unknown and {unconfirmed} with one unconfirmed")
 
 
 # ------------------------------------------------------------------ load
@@ -190,7 +243,7 @@ def report(cfg: dict, log=print) -> None:
 COLLEGE = "SELECT p.id FROM programs p JOIN teams t ON t.id = p.team_id WHERE NOT t.mshs"
 
 CONFERENCE_GAMES = """
-SELECT g.sport, g.played_on::text, a.name, b.name, x.program_id IS NOT NULL AND y.program_id IS NOT NULL,
+SELECT g.sport, g.played_on::text, a.name, b.name, COALESCE(x.known AND y.known, false),
   COALESCE(x.name, '?'), COALESCE(y.name, '?'), x.conference_id = y.conference_id
 FROM games g
 JOIN appearances h ON h.game_id = g.id AND h.side = 'home' JOIN teams a ON a.id = h.team_id
@@ -206,8 +259,8 @@ ORDER BY 2, 1, 3
 
 
 def write_conferences(cur, conferences: dict) -> dict:
-    """The conferences and their former names; returns {name: id}, with None for INDEPENDENT."""
-    ids = {INDEPENDENT: None}
+    """The conferences and their former names; returns {name: id}, with None for INDEPENDENT and UNKNOWN."""
+    ids = {INDEPENDENT: None, UNKNOWN: None}
     for name, c in conferences.items():
         ids[name] = one(
             cur,
@@ -239,16 +292,27 @@ def load(conn, root: Path, cfg: dict) -> dict:
             "DELETE FROM conferences WHERE id NOT IN (SELECT conference_id FROM conference_memberships WHERE conference_id IS NOT NULL)"
         )
         ids = write_conferences(cur, cfg["conferences"])
-        written = 0
+        written = unknown = unconfirmed = 0
         for (team, sport), rows in cfg["programs"].items():
             later = int(sport in SPRING)
-            for first, last, conference, division in rows:
+            for first, last, conference, division, why in rows:
                 cur.execute(
-                    "INSERT INTO conference_memberships (program_id, conference_id, year_start, year_end, division) "
-                    "VALUES (%s, %s, %s, %s, %s)",
-                    (programs.id(team, sport), ids[conference], first + later, last and last + later, division),
+                    "INSERT INTO conference_memberships "
+                    "(program_id, conference_id, year_start, year_end, division, known, unconfirmed_reason) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+                    (
+                        programs.id(team, sport),
+                        ids[conference],
+                        first + later,
+                        last and last + later,
+                        division,
+                        conference != UNKNOWN,
+                        why,
+                    ),
                 )
                 written += 1
+                unknown += conference == UNKNOWN
+                unconfirmed += why is not None
         cur.execute(CONFERENCE_GAMES)
         games = cur.fetchall()
     problems = [
@@ -263,6 +327,8 @@ def load(conn, root: Path, cfg: dict) -> dict:
         "conferences": len(cfg["conferences"]),
         "programs": len(cfg["programs"]),
         "memberships": written,
+        "of them unknown": unknown,
+        "of them unconfirmed": unconfirmed,
         "conference games checked": checked,
         "conference games not checked": len(games) - checked,
     }

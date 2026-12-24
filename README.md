@@ -429,8 +429,10 @@ uv run scripts/database/seeds.py load --config configs/imports/baseball_seeds.ya
 
 `conferences.py` loads each college program's conference by season from
 `configs/conferences.yaml`, which gives it by school year. When a school
-moves, edit its entry there: end the old span and start the new one. Run it
-after the games, so it can check their conference games; it needs no dump.
+moves, edit its entry there: end the old span and start the new one. A season
+no source gives is `Unknown`, or `unconfirmed` with a reason, and the database
+keeps that. Run it after the games, so it can check their conference games; it
+needs no dump.
 
 ```
 uv run scripts/database/conferences.py check           # writes nothing
