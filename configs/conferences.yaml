@@ -19,8 +19,8 @@
 #                 under `levels`; or spans, each a `level`, `first`, `last`.
 #                 The levels: University Division and College Division
 #                 (1956-57 to 1972-73), Division I, II and III since,
-#                 FBS and FCS in football from 1978 (called I-A and I-AA until
-#                 2006), NAIA, Junior College, and Unknown. A season before
+#                 FBS and FCS in football from 1978, always by those names
+#                 here (`level_names` has what they were called), NAIA, Junior College, and Unknown. A season before
 #                 1956-57 needs none: there were no levels.
 #   former_names  names it had before, oldest first, each with the `last`
 #                 school year it had it, and its own `short`. The next name
@@ -76,6 +76,25 @@ unconfirmed:
   seasons:
     volleyball: [{ first: 2010, last: 2010, reason: no_list }]
     soccer: [{ first: 2007, last: 2007, reason: no_list }]
+
+# What each level is called, and any former name with the last season it had
+# it. The two in football were renamed before the 2006 season.
+level_names:
+  University Division: { name: University Division }
+  College Division: { name: College Division }
+  Division I: { name: Division I }
+  FBS:
+    name: Football Bowl Subdivision
+    short: FBS
+    former_names: [{ name: Division I-A, short: I-A, last: 2005 }]
+  FCS:
+    name: Football Championship Subdivision
+    short: FCS
+    former_names: [{ name: Division I-AA, short: I-AA, last: 2005 }]
+  Division II: { name: Division II }
+  Division III: { name: Division III }
+  NAIA: { name: NAIA }
+  Junior College: { name: Junior College }
 
 # What the levels are, and the runs of them many conferences share. A
 # conference with teams at two levels has the higher; a team that differed

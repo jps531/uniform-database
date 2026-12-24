@@ -26,7 +26,7 @@ say something:
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
-| `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels` | `configs/conferences.yaml`, by `conferences.py` |
+| `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels`, `level_names` | `configs/conferences.yaml`, by `conferences.py` |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
 | `tags`, `game_tags` | by hand, and by rules in the loader |
 | `legacy_rows` | the legacy MySQL database |
@@ -80,7 +80,8 @@ sources write to them:
   source gives says what it was worked out from (`unconfirmed_reason`). The
   view `program_conferences` gives each with the conference's name at the
   time, `Independent` or `Unknown`. `conference_levels` and `program_levels`
-  give the level each played at (FBS, Division II, NAIA). "Conferences", below, has how it is
+  give the level each played at (FBS, Division II, NAIA), and
+  `level_names` what it was called at the time. "Conferences", below, has how it is
   loaded.
 - `coaches`: a coach as a person, once, so one coach's seasons at every
   school they led can be listed together.
@@ -1082,10 +1083,15 @@ exceptions worked in. A null `level` is one not found yet.
 | --- | --- | --- |
 | University Division, College Division | `university_division`, `college_division` | 1956-57 to 1972-73 |
 | Division I | `division_1` | from 1973-74; in football to 1977 |
-| FBS, FCS | `fbs`, `fcs` | football, from 1978; called Division I-A and I-AA until 2006 |
+| FBS, FCS | `fbs`, `fcs` | football, from 1978 |
 | Division II, Division III | `division_2`, `division_3` | from 1973-74 |
 | NAIA, Junior College | `naia`, `juco` | |
 | No levels yet | `none` | before 1956-57 |
+
+`level_names` has what each level is called and was, so a page can show the
+name of the time: the FBS is Division I-A through 2005, and the FCS Division
+I-AA. The view `program_level_names` gives each program's level with its name
+by season; read it, rather than naming a level in the site's code.
 
 A few conferences had teams at two levels at once. The conference has the
 higher, and the others have their own: the Missouri Valley's football from 1982
@@ -1103,7 +1109,7 @@ only a check. Cincinnati is FBS in 1982 and 1983: it was moved down with most
 of the Mid-American and stayed up after going to court. Wikipedia tells major
 independents from the rest from 1956, but gives small football conferences the
 College Division only from 1962; before that it is an inference for the Ohio
-Valley, Yankee, Southwestern, Gulf States and Middle Atlantic, from
+Valley, Yankee, Southwestern and Middle Atlantic, from
 CollegeFootballData's labels or from what they were in 1962. Basketball's are
 from the notes and standings on Wikipedia's season pages: the Southland moved
 up in 1968-69, the Southwestern in 1977-78 and the Mid-Eastern in 1979-80.

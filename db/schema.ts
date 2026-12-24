@@ -44,8 +44,8 @@ export const level = pgEnum("level", ["college", "juco", "high_school"]);
 
 /**
  * The level a conference or a program competed at in a season, highest first in each era: the NCAA's University and
- * College Divisions (1956-57 to 1972-73), its numbered divisions since, and football's two subdivisions from 1978, which
- * were called Division I-A and I-AA until 2006. `none`: before there were levels.
+ * College Divisions (1956-57 to 1972-73), its numbered divisions since, and football's two subdivisions from 1978.
+ * `none`: before there were levels. What each was called, and when, is in `level_names`.
  */
 export const competitionLevel = pgEnum("competition_level", [
   "university_division",
@@ -301,6 +301,50 @@ export const programLevels = pgTable(
     primaryKey({ columns: [t.programId, t.yearStart] }),
     check("program_level_span", sql`${t.yearEnd} IS NULL OR ${t.yearEnd} >= ${t.yearStart}`),
   ],
+);
+
+/**
+ * What a level is called, and was, by season, either end open: `fbs` is `Division I-A` through 2005 and the `Football
+ * Bowl Subdivision` since. `none` has no name. The view `program_level_names` gives each program's.
+ */
+export const levelNames = pgTable(
+  "level_names",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    level: competitionLevel().notNull(),
+    name: text().notNull(),
+    /** As shown where space is short: `FBS`. */
+    shortName: text(),
+    firstYear: smallint(),
+    lastYear: smallint(),
+  },
+  (t) => [
+    unique().on(t.level, t.firstYear).nullsNotDistinct(),
+    check("level_name_order", sql`${t.lastYear} IS NULL OR ${t.firstYear} IS NULL OR ${t.firstYear} <= ${t.lastYear}`),
+  ],
+);
+
+/**
+ * Each program's level with its name as it was, one row for each name it had in the span: a season's is the row whose
+ * years hold its `year_start`. `name` is null where `level` is (not found yet) or is `none` (before there were levels).
+ */
+export const programLevelNames = pgView("program_level_names", {
+  programId: integer().notNull(),
+  teamId: integer().notNull(),
+  sport: text().notNull(),
+  level: competitionLevel(),
+  name: text(),
+  shortName: text(),
+  yearStart: smallint().notNull(),
+  yearEnd: smallint(),
+}).as(
+  sql`SELECT l.program_id, p.team_id, p.sport, l.level, n.name, n.short_name,
+        GREATEST(l.year_start, n.first_year) AS year_start, LEAST(l.year_end, n.last_year) AS year_end
+      FROM program_levels l
+      JOIN programs p ON p.id = l.program_id
+      LEFT JOIN level_names n ON n.level = l.level
+        AND COALESCE(n.first_year, 0) <= COALESCE(l.year_end, 32767)
+        AND COALESCE(n.last_year, 32767) >= l.year_start`,
 );
 
 /**

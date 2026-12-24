@@ -16,7 +16,7 @@ year later: baseball's 2023 season is in the school year 2022-23.
 LEVELS. The config also gives each conference's level in each sport, by
 school year: the NCAA's University and College Divisions from 1956-57, its
 numbered divisions from 1973-74, football's two subdivisions from 1978, NAIA
-or junior college. A team's is its conference's, or the `independents` one,
+or junior college. `level_names` has what each is called and was. A team's is its conference's, or the `independents` one,
 unless the school's own entry says otherwise. A year before 1956-57 with
 none given is before there were levels.
 
@@ -108,6 +108,32 @@ def read_conferences(listed: dict, histories: dict, problems: list) -> dict:
             "former_names": former,
             "levels": levels_by_sport(name, entry.get("levels"), histories, problems),
         }
+    return out
+
+
+def read_level_names(listed: dict, problems: list) -> list:
+    """`level_names` as [(level, name, short, first or None, last or None), …], each level's oldest first.
+
+    The years are a sport's own seasons. Every level needs a name, and a
+    former name the last season it had it.
+    """
+    out = []
+    if set(listed) != set(LEVELS):
+        problems.append(f"level_names: names each of {', '.join(LEVELS)}, and nothing else.")
+    for level, entry in listed.items():
+        entry = entry or {}
+        former, first = entry.get("former_names") or [], None
+        if not entry.get("name") or not set(entry) <= {"name", "short", "former_names"}:
+            problems.append(f"level_names, {level}: has a name, and any `short` and `former_names`.")
+            continue
+        for f in former:
+            last = f.get("last")
+            if not f.get("name") or not is_year(last) or not set(f) <= NAME_KEYS or (first and last < first):
+                problems.append(f"level_names, {level}: a former name has a name and its last season, oldest first.")
+                break
+            out.append((level, f["name"], f.get("short"), first, last))
+            first = last + 1
+        out.append((level, entry["name"], entry.get("short"), first, None))
     return out
 
 
@@ -305,7 +331,7 @@ def memberships(recorded: list, everyone: list, own: list, unconfirmed: list) ->
 
 
 def load_config(root: Path) -> dict:
-    """The config: its "conferences", "programs", "program_levels" and "conference_levels".
+    """The config: its "conferences", "programs", "program_levels", "conference_levels" and "level_names".
 
     "programs" is {(team, sport): [(first, last, conference, division, why), …]}, and the levels are resolve_levels's.
 
@@ -320,6 +346,7 @@ def load_config(root: Path) -> dict:
     problems, programs, own_levels = [], {}, {}
     histories = cfg.get("levels") or {}
     conferences = read_conferences(cfg.get("conferences") or {}, histories, problems)
+    level_names = read_level_names(cfg.get("level_names") or {}, problems)
     independents = levels_by_sport("independents", cfg.get("independents"), histories, problems)
     unconfirmed = cfg.get("unconfirmed") or {}
     reasons = unconfirmed.get("reasons") or {}
@@ -389,6 +416,7 @@ def load_config(root: Path) -> dict:
         "programs": programs,
         "program_levels": by_team,
         "conference_levels": by_conference,
+        "level_names": level_names,
     }
 
 
@@ -509,6 +537,11 @@ def load(conn, root: Path, cfg: dict) -> dict:
                 unknown += conference == UNKNOWN
                 unconfirmed += why is not None
         levels = write_levels(cur, cfg, programs, ids)
+        cur.execute("DELETE FROM level_names")
+        cur.executemany(
+            "INSERT INTO level_names (level, name, short_name, first_year, last_year) VALUES (%s, %s, %s, %s, %s)",
+            [(LEVELS[level][0], *rest) for level, *rest in cfg["level_names"]],
+        )
         cur.execute(CONFERENCE_GAMES)
         games = cur.fetchall()
     problems = [

@@ -19,6 +19,9 @@ HISTORIES = {
     "top_football": [TOP[0], {**TOP[1], "last": 1977}, {"level": "FBS", "first": 1978}],
 }
 LEVELS = {"all": "top", "football": "top_football"}
+NAMES = {level: {"name": level} for level in conferences.LEVELS} | {
+    "FBS": {"name": "Bowl", "short": "FBS", "former_names": [{"name": "Division I-A", "short": "I-A", "last": 2005}]}
+}
 LISTED = {
     "Metro Conference": {
         "short": "Metro",
@@ -39,10 +42,10 @@ STATE = {
 def site(project):
     """A function that writes a conferences config of the schools given, and returns the project."""
 
-    def write(schools, listed=LISTED, unconfirmed=None, independents=LEVELS):
+    def write(schools, listed=LISTED, unconfirmed=None, independents=LEVELS, names=NAMES):
         """Write the config."""
         cfg = {"unconfirmed": unconfirmed, "conferences": listed, "schools": schools}
-        cfg |= {"levels": HISTORIES, "independents": independents}
+        cfg |= {"levels": HISTORIES, "independents": independents, "level_names": names}
         (project / conferences.CONFIG).write_text(yaml.safe_dump(cfg))
         return project
 
@@ -298,6 +301,26 @@ def test_a_wrong_level_is_a_problem(site):
     assert "`sports` lists each sport recorded" in problems(site({"LSU": {**school, "levels": {"soccer": TOP}}}))[0]
 
 
+def test_a_wrong_level_name_is_a_problem(site):
+    """Every level is named, and each former name has its last season, oldest first."""
+    old = {"name": "I-A", "last": 2005}
+    names = {
+        **NAMES,
+        "NAIA": None,
+        "FBS": {"name": "Bowl", "former_names": [old, {"name": "Major", "last": 1980}]},
+        "NCAA": {"name": "NCAA"},
+    }
+    path = site(
+        {"LSU": {"all": [{"conference": "Independent", "first": 1990}], "sports": {"football": 1990}}}, names=names
+    )
+    found = problems(path)
+    assert found[0].startswith("level_names: names each of University Division, ")
+    assert found[1:] == [
+        "level_names, FBS: a former name has a name and its last season, oldest first.",
+        "level_names, NAIA: has a name, and any `short` and `former_names`.",
+    ]
+
+
 # ------------------------------------------------------------------ Postgres
 
 LEVEL_ROWS = """
@@ -363,6 +386,15 @@ def test_load_writes_each_sports_seasons_and_the_names_of_the_time(site, databas
         ("Mississippi State", "baseball", 2021, None, "division_1"),
         ("Mississippi State", "football", 2020, None, "fbs"),
         ("Southern Miss", "football", 1982, None, "fbs"),
+    ]
+    named = (
+        "SELECT t.name, n.level::text, n.name, n.short_name, n.year_start, n.year_end FROM program_level_names n "
+        "JOIN teams t ON t.id = n.team_id WHERE n.sport = 'football' ORDER BY 1, 5"
+    )
+    assert helpers.rows(database, named) == [
+        ("Mississippi State", "fbs", "Bowl", "FBS", 2020, None),
+        ("Southern Miss", "fbs", "Division I-A", "I-A", 1982, 2005),
+        ("Southern Miss", "fbs", "Bowl", "FBS", 2006, None),
     ]
     league = (
         "SELECT c.name, l.sport, l.year_start, l.year_end, l.level::text FROM conference_levels l "
