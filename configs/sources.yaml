@@ -136,6 +136,25 @@ sources:
       last match of 2026.
     retrieved: 2026-12-24
     games: true
+  jones-athletics-schedules:
+    name: Jones College football schedules
+    publisher: Jones College Athletics
+    url: https://jcbobcats.com/sports/football/schedule/2018
+    used_for: >-
+      Jones football's schedule, date, site and result of every game since
+      2010, a page to a season; and, from its recaps and box scores, the
+      stadium of each road game and the playoff rounds.
+    retrieved: 2026-12-24
+    games: true
+  jones-football-media-guide:
+    name: Jones College Football 2026 Media Guide
+    publisher: Jones College Athletics
+    url: https://indd.adobe.com/view/publication/842f2a9a-23e9-4144-b197-5b99a6228c02/1/publication-web-resources/pdf/2026_JC_Football_program.pdf
+    used_for: >-
+      Checking the score of every Jones football game from 2010 through 2025
+      (its year-by-year results, page 106, and series records, pages 16-19);
+      and its head coaches.
+    retrieved: 2026-12-24
   msu-volleyball-statistics:
     name: Mississippi State volleyball season statistics
     publisher: Mississippi State Athletics

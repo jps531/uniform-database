@@ -66,7 +66,8 @@
 # SO FAR, every Division I school: football and men's basketball from 1936,
 # women's basketball from 1992-93, baseball from the 1980 season (mostly
 # complete from 1986), soccer and softball from 2002 and volleyball from 2008;
-# Mississippi State and Southern Miss further back in some. Unknown until
+# Mississippi State and Southern Miss further back in some. Junior colleges:
+# Mississippi's, in football from 2010, whose divisions are the site owner's. Unknown until
 # they are settled: independents in men's basketball before 1976, some of
 # women's before 1999-2000, and a season the sources disagree on.
 
@@ -251,6 +252,11 @@ conferences:
   Middle Atlantic Conferences:
     levels: { all: top, football: College Division }
   Middle Three Conference: {}
+  Mississippi Association of Community Colleges Conference:
+    short: MACCC
+    former_names:
+      - { name: Mississippi Association of Community and Junior Colleges, short: MACJC, last: 2019 }
+    levels: { football: Junior College }
   Missouri Valley Conference:
     short: MVC
     levels: { all: top, football: top_football }
@@ -1632,6 +1638,18 @@ schools:
       womens_basketball: [{ first: 1994, last: 1994, reason: basketball }]
       volleyball: [{ first: 2017, last: 2017, reason: between }]
 
+  Co-Lin:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: South, first: 2010 }
+    sports:
+      football: 2010
+
+  Coahoma:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: North, first: 2010 }
+    sports:
+      football: 2010
+
   Coastal Carolina:
     all:
       - { conference: Big South Conference, first: 1985, last: 2015 }
@@ -2152,6 +2170,12 @@ schools:
       - { conference: Eastern College Athletic Conference, first: 1981, last: 1981 }
       - { conference: Unknown, first: 1982, last: 1984 }
 
+  East Central Warriors:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: South, first: 2010 }
+    sports:
+      football: 2010
+
   "East Texas A&M":
     all:
       - { conference: Southland Conference, first: 2022 }
@@ -2259,6 +2283,12 @@ schools:
     baseball:
       - { conference: Independent, first: 1997, last: 1997 }
       - { conference: Big South Conference, first: 1998, last: 1998 }
+
+  EMCC:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: North, first: 2010 }
+    sports:
+      football: 2010
 
   ETSU:
     all:
@@ -2889,6 +2919,12 @@ schools:
     baseball:
       - { conference: Big South Conference, first: 1998, last: 1998 }
 
+  Hinds:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: South, first: 2010 }
+    sports:
+      football: 2010
+
   Hofstra:
     all:
       - { conference: Middle Atlantic Conferences, first: 1965, last: 1973 }
@@ -2916,6 +2952,12 @@ schools:
       - { conference: Diamond Conference, first: 1992, last: 1993 }
     unconfirmed:
       womens_basketball: [{ first: 1993, last: 1994, reason: basketball }]
+
+  Holmes:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: North, first: 2010 }
+    sports:
+      football: 2010
 
   Holy Cross:
     all:
@@ -3204,6 +3246,12 @@ schools:
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
 
+  Itawamba:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: North, first: 2010 }
+    sports:
+      football: 2010
+
   IU Indianapolis:
     all:
       - { conference: Summit League, first: 1998, last: 2016 }
@@ -3307,6 +3355,12 @@ schools:
     baseball:
       - { conference: Eastern College Athletic Conference, first: 1979, last: 1982 }
       - { conference: Unknown, first: 1983, last: 1984 }
+
+  Jones:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: South, first: 2010 }
+    sports:
+      football: 2010
 
   Kansas:
     all:
@@ -4074,6 +4128,12 @@ schools:
       - { conference: Independent, first: 1985, last: 1995 }
       - { conference: Independent, first: 2024 }
 
+  MGCCC:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: South, first: 2010 }
+    sports:
+      football: 2010
+
   Miami:
     all:
       - { conference: Independent, first: 1976, last: 1990 }
@@ -4373,6 +4433,12 @@ schools:
       baseball: 1989
       softball: 2001
       soccer: 2002
+
+  MS Delta:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: North, first: 2010 }
+    sports:
+      football: 2010
 
   MS Valley State:
     all:
@@ -4858,6 +4924,12 @@ schools:
     unconfirmed:
       volleyball: [{ first: 2017, last: 2017, reason: between }]
 
+  Northeast:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: North, first: 2010 }
+    sports:
+      football: 2010
+
   Northeastern:
     all:
       - { conference: Independent, first: 1976, last: 1978 }
@@ -5005,6 +5077,12 @@ schools:
       soccer: 2012
     unconfirmed:
       volleyball: [{ first: 2017, last: 2017, reason: between }]
+
+  Northwest:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: North, first: 2010 }
+    sports:
+      football: 2010
 
   Northwestern:
     all:
@@ -5318,6 +5396,12 @@ schools:
       - { conference: Unknown, first: 1943, last: 1943 }
     baseball:
       - { conference: Northern California Baseball Association, first: 1979, last: 1983 }
+
+  Pearl River:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: South, first: 2010 }
+    sports:
+      football: 2010
 
   Penn:
     all:
@@ -6387,6 +6471,12 @@ schools:
     unconfirmed:
       womens_basketball: [{ first: 1992, last: 1993, reason: basketball }, { first: 1994, last: 1994, reason: side }, { first: 1996, last: 1997, reason: basketball }]
       baseball: [{ first: 1995, last: 1995, reason: between }]
+
+  Southwest:
+    all:
+      - { conference: Mississippi Association of Community Colleges Conference, division: South, first: 2010 }
+    sports:
+      football: 2010
 
   St. Bonaventure:
     all:

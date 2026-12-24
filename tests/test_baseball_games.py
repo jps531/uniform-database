@@ -10,16 +10,19 @@ from datetime import date
 
 import baseball_games
 import common
+import conferences
 import helpers
 import hs_games
 import media_guide
 import pg
 import pytest
+import sidearm
 import wikipedia
 import yaml
 from pg import Problems
 from test_cfb_games import Connection
 from test_hs_games import sql_value
+from test_sidearm import listed, schedule
 
 MS = "Mississippi State"
 TEAMS = {
@@ -289,7 +292,7 @@ def test_main_fetch_check_and_problems(site, monkeypatch, capsys):
     monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles: asked.extend(titles) or 1)
     assert run(site, "fetch") == 0
     assert asked == ["https://example.com/pdf/Book.pdf", "2026 Mississippi State Bulldogs baseball team"]
-    assert "Fetched 1 record book(s) and 1 Wikipedia page(s)" in capsys.readouterr().out
+    assert "Fetched 1 record book(s) and 1 web page(s)" in capsys.readouterr().out
     assert run(site, "check") == 0
     assert "3 seasons and 12 games." in capsys.readouterr().out
     config(site, decisions=[])
@@ -398,6 +401,39 @@ def test_a_program_before_its_full_schedules(site, monkeypatch):
     assert season["record"]["wins"] == 3
     games = [str(g["date"]) for g in result["games"] if (USM, 2013) in g["seasons"]]
     assert games == ["2013-03-28", "2013-06-01", "2013-06-02"]
+
+
+def test_conference_games_from_the_members(tmp_path, monkeypatch):
+    """A game no source marks is a conference game between two of one conference that season, a spring one's school year the year before."""
+    members = {
+        ("Troy", "baseball"): [(2012, 2012, "SBC", None, None), (2013, None, "Independent", None, None)],
+        ("LSU", "baseball"): [(2012, 2012, "SBC", "West", None), (2013, None, "Independent", None, None)],
+        ("UCLA", "baseball"): [(2012, None, "Pac-12", None, None)],
+    }
+    monkeypatch.setattr(conferences, "load_config", lambda root: {"programs": members})
+
+    def said(away, year=2013, **extra):
+        """The `conference_game` a Troy home game against `away` is given."""
+        g = {"home": "Troy", "away": away, "date": date(year, 4, 1), "event": None, "conference_game": None, **extra}
+        baseball_games.conference_games(tmp_path, "baseball", [g])
+        return g["conference_game"]
+
+    assert said("LSU") is True
+    assert said("LSU", event="SEC Tournament") is False
+    assert said("LSU", conference_game=False) is False
+    assert said("UCLA") is False
+    assert said("Memphis") is False
+    assert said("LSU", year=2014) is False  # both independent
+
+
+def test_conference_games_setting(site, monkeypatch):
+    """`conference_games: members` is applied by the build, leaving the games a source marks; anything else is refused."""
+    seen = []
+    monkeypatch.setattr(baseball_games, "conference_games", lambda root, sport, games: seen.append((sport, len(games))))
+    config(site, conference_games="members")
+    assert seen == [("baseball", len(build(site)["games"]))]
+    config(site, conference_games="all")
+    assert problems(site) == ["`conference_games` is `members`, or left out."]
 
 
 def test_a_program_without_legacy_problems(site, monkeypatch):
@@ -541,6 +577,38 @@ def test_soccer_keeps_a_shootout_with_each_side(site, monkeypatch, database):
         "JOIN games g ON g.id = a.game_id WHERE g.event IS NOT NULL ORDER BY 1"
     )
     assert helpers.rows(database, query) == [("Auburn", 1, 0, 2), (MS, 1, 2, 2)]
+
+
+def test_a_schedule_page_gives_the_seasons_the_guides_do_not(site, monkeypatch, capsys):
+    """A program's `schedule` is fetched and read a season at a time, with no record book; a page not cached is a problem."""
+    url = "https://example.com/schedule/{year}"
+    program = {"team": MS, "seasons": [2012, 2013], "full_from": 2012, "through": 2013,
+               "schedule": {"url": url, "source": "own-site"}}  # fmt: skip
+    keys = {k: None for k in ("types", "names", "decisions", "venues", "games")}
+    coaches = {MS: {2012: "John Cohen", 2013: "John Cohen"}}
+    football = {**keys, "sport": "football", "programs": [program], "coaches": coaches}
+    config(site, **football)
+    cache = site["root"] / sidearm.CACHE
+    assert problems(site)[0] == (
+        f"No schedule page {url.format(year=2012)} for {MS}: run `baseball_games.py fetch` first."
+    )
+    page = schedule(listed("Sep 1 (Sat)", "Troy", "W, 24-20"), overall="1-0", away="0-0", neutral="0-0")
+    monkeypatch.setattr(sidearm, "download", lambda url: page)
+    monkeypatch.setattr(sidearm.fetch, "__defaults__", (lambda url: page, lambda seconds: None, print))
+    assert baseball_games.main(["fetch", "--root", str(site["root"])]) == 0
+    assert "Fetched 0 record book(s) and 2 web page(s)" in capsys.readouterr().out
+    first, second = build(site)["games"]
+    assert (first["date"], first["home"], first["away"], first["home_score"]) == (date(2012, 9, 1), MS, "Troy", 24)
+    assert (first["conference_game"], first["source"], second["date"]) == (None, "own-site", date(2013, 9, 1))
+    # A season a record book gives is the record book's.
+    book = {**CONFIG["programs"][0]["guides"][0]}
+    monkeypatch.setattr(media_guide, "record_book_text", lambda pdf, first, last: "2013 0-0\nHead Coach: A B\n")
+    config(site, **{**football, "programs": [{**program, "guides": [book]}]})
+    assert [g["date"].year for g in build(site)["games"]] == [2012]
+    sidearm.page_path(cache, url.format(year=2012)).write_text(page.replace("1-0", "9-0", 1))
+    assert "Schedule 2012: its games give 1-0-0 (Overall), its record 9-0-0." in problems(site)
+    config(site, **{**football, "programs": [{**program, "schedule": {"url": url}}]})
+    assert "its `schedule` needs a `url` and a `source`" in problems(site)[0]
 
 
 def test_an_unknown_postseason_opponent_is_a_problem_before_full_from(site, monkeypatch):

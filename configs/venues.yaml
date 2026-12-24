@@ -44,6 +44,7 @@
 # are from Wikipedia.
 
 venues:
+  A.L. May Stadium: { city: Perkinston, state: MS, home: [MGCCC] }
   Addition Financial Arena: { city: Orlando, state: FL, home: [UCF] }
   Alabama Soccer Complex: { city: Tuscaloosa, state: AL, home: [Alabama] }
   Alamodome: { city: San Antonio, state: TX, opened: 1993, home: [UTSA] }
@@ -83,6 +84,7 @@ venues:
   Autzen Stadium: { city: Eugene, state: OR, opened: 1967, home: [Oregon] }
   Avron B. Fogelman Arena: { city: New Orleans, state: LA, home: [Tulane] }
   Baha Mar Convention Center: { city: Nassau }
+  Bailey Stadium: { city: Decatur, state: MS, home: [East Central Warriors] }
   Bank of America Stadium: { city: Charlotte, state: NC, opened: 1996 }
   Barnhill Arena: { city: Fayetteville, state: AR, home: [Arkansas] }
   Bartow Arena: { city: Birmingham, state: AL, home: [UAB] }
@@ -115,6 +117,8 @@ venues:
     opened: 1913
     former_names:
       - { name: Grant Field, last: 1987-12-31 }
+  Bobby Franklin Field: { city: Senatobia, state: MS, home: [Northwest] }
+  Bobcat Stadium/Sim Cooley Field: { city: Ellisville, state: MS, home: [Jones] }
   # Wikipedia: 2002
   Boone Pickens Stadium:
     city: Stillwater
@@ -244,6 +248,7 @@ venues:
     former_names:
       - { name: Texas Memorial Stadium, first: 1977-01-01, last: 1995-12-31 }
   Doak Campbell Stadium: { city: Tallahassee, state: FL, opened: 1950, home: [Florida State] }
+  Dobie Holden Stadium: { city: Poplarville, state: MS, home: [Pearl River] }
   Donald R. Dizney Stadium: { city: Gainesville, state: FL, home: [Florida] }
   # East Carolina's library: April 1994
   Dowdy-Ficklen Stadium:
@@ -255,6 +260,7 @@ venues:
       - { name: Ficklen Memorial Stadium, last: 1994-03-31 }
   Dudy Noble Field: { city: Starkville, state: MS, home: [Mississippi State] }
   Earl K. Long Gymnasium: { city: Lafayette, state: LA, home: [Louisiana] }
+  Eaton Field: { city: Fulton, state: MS, home: [Itawamba] }
   Eddie Stanky Field: { city: Mobile, state: AL, home: [South Alabama] }
   Elizabeth Lyle Robbie Stadium: { city: St. Paul, state: MN, home: [Minnesota] }
   Ellis Field: { city: College Station, state: TX, home: [Texas A&M] }
@@ -331,6 +337,7 @@ venues:
   Gillom Athletics Performance Center: { city: Oxford, state: MS, home: [Ole Miss] }
   Globe Life Field: { city: Arlington, state: TX }
   Gregory Gymnasium: { city: Austin, state: TX, home: [Texas] }
+  H.L. Stone Stadium: { city: Wesson, state: MS, home: [Co-Lin] }
   Hancock Whitney Stadium: { city: Mobile, state: AL, opened: 2020, home: [South Alabama] }
   # Wikipedia: 2010 to August 2016
   Hard Rock Stadium:
@@ -360,7 +367,9 @@ venues:
   Iowa Soccer Complex: { city: Iowa City, state: IA, home: [Iowa] }
   J. C. Love Field: { city: Ruston, state: LA, opened: 1971, home: [Louisiana Tech] }
   Jaguar Gymnasium: { city: Mobile, state: AL, home: [South Alabama] }
+  James E. Miller Stadium: { city: Clarksdale, state: MS, home: [Coahoma] }
   Jerry Richardson Stadium: { city: Charlotte, state: NC, opened: 2011, home: [Charlotte] }
+  Jim Randall Stadium: { city: Moorhead, state: MS, home: [MS Delta] }
   # Wikipedia: 1980 to 2022
   JMA Wireless Dome:
     city: Syracuse
@@ -372,6 +381,7 @@ venues:
   Joan C. Edwards Stadium: { city: Huntington, state: WV, opened: 1991, home: [Marshall] }
   Joe Aillet Stadium: { city: Ruston, state: LA, opened: 1968, home: [Louisiana Tech] }
   Joe Lee Griffin Stadium: { city: Birmingham, state: AL, opened: 1958, home: [Samford] }
+  Joe Renfroe Stadium: { city: Raymond, state: MS, home: [Hinds] }
   John Crain Field: { city: Norman, state: OK, home: [Oklahoma] }
   # Wikipedia: 1926 to 1964
   John F. Kennedy Stadium:
@@ -381,6 +391,7 @@ venues:
     closed: 1989
     former_names:
       - { name: Philadelphia Municipal Stadium, last: 1963-12-31 }
+  John I. Hurst Stadium: { city: Summit, state: MS, home: [Southwest] }
   John M. Belk Arena: { city: Davidson, state: NC, opened: 1989, home: [Davidson] }
   John Paul Jones Arena: { city: Charlottesville, state: VA, opened: 2006, home: [Virginia] }
   "Johnny \"Red\" Floyd Stadium": { city: Murfreesboro, state: TN, opened: 1933, home: [Middle Tennessee] }
@@ -567,6 +578,7 @@ venues:
   Prudential Center: { city: Newark, state: NJ, opened: 2007 }
   Purcell Pavilion at the Joyce Center: { city: Notre Dame, state: IN, home: [Notre Dame] }
   Ramsey Center: { city: Athens, state: GA, home: [Georgia] }
+  Ras Branch Stadium: { city: Goodman, state: MS, home: [Holmes] }
   Ray Stadium: { city: Meridian, state: MS }
   Raymond James Stadium: { city: Tampa, state: FL, opened: 1998, home: [USF] }
   Razorback Field: { city: Fayetteville, state: AR, home: [Arkansas] }
@@ -591,6 +603,7 @@ venues:
   Riddick Stadium: { city: Raleigh, state: NC, opened: 1907, closed: 1965, home: [NC State] }
   Roberto Clemente Coliseum: { city: San Juan, state: Puerto Rico, opened: 1973 }
   Robertson Stadium: { city: Houston, state: TX, opened: 1942, closed: 2012, home: [Houston Cougars] }
+  Robinson-Hale Stadium: { city: Clinton, state: MS }
   Rosenblatt Stadium: { city: Omaha, state: NE, opened: 1948, closed: 2010 }
   Rupp Arena: { city: Lexington, state: KY, opened: 1976, home: [Kentucky] }
   # Wikipedia: July 2009 to 2018
@@ -660,6 +673,7 @@ venues:
   "Stephen C. O'Connell Center": { city: Gainesville, state: FL, opened: 1980, home: [Florida] }
   Stoll Field/McLean Stadium: { city: Lexington, state: KY, opened: 1916, closed: 1972, home: [Kentucky] }
   Stone Stadium: { city: Columbia, state: SC, home: [South Carolina] }
+  Sullivan-Windham Field: { city: Scooba, state: MS, home: [EMCC] }
   Sun Bowl: { city: El Paso, state: TX, home: [UTEP] }
   Sun Devil Soccer Stadium: { city: Tempe, state: AZ, home: [Arizona State] }
   Suncoast Credit Union Arena: { city: Fort Myers, state: FL, opened: 2016 }
@@ -682,6 +696,7 @@ venues:
   The Super Pit: { city: Denton, state: TX, opened: 1973 }
   The Venue at UCF: { city: Orlando, state: FL, home: [UCF] }
   "Tiger Stadium (LA)": { city: Baton Rouge, state: LA, opened: 1924, home: [LSU] }
+  Tiger Stadium (MS): { city: Booneville, state: MS, home: [Northeast] }
   Titan Field House: { city: Melbourne, state: FL }
   Tomlinson Stadium: { city: Jonesboro, state: AR, home: [Arkansas State] }
   Transamerica Field: { city: Charlotte, state: NC, home: [Charlotte] }
