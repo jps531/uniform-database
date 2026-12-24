@@ -25,7 +25,7 @@ say something:
 | `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
-| `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
+| `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_keepers`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
 | `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels`, `level_names` | `configs/conferences.yaml`, by `conferences.py` |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
 | `tags`, `game_tags` | by hand, and by rules in the loader |
@@ -147,6 +147,11 @@ sources write to them:
   coach coached that game. Where no photo or video shows what it wore,
   `unconfirmed_reason` says so, and why the combination given is the
   likeliest; null means confirmed.
+- `appearance_keepers`: in soccer, the goalkeeper's kit, worn beside the
+  team's: a combination of the same program, with the number and player to
+  show on it, and why it isn't certain, if it isn't. No row means it isn't
+  known. A row of `appearance_files` or `appearance_tokens` marked `keeper`
+  is about this kit.
 - `appearance_files`: which file to show for one game in place of the
   combination's, one per slot and view: a player's number and name on the
   day he had a memorable game, or one bowl's drawing where an element has

@@ -841,6 +841,34 @@ export const appearances = pgTable(
 );
 
 /**
+ * Soccer: the goalkeeper's kit in a game, worn beside the team's (`appearances.combination_id`): a combination of the
+ * same program, and the number and player to show on it. No row means it isn't known. A shootout or a change of
+ * keeper doesn't add a second.
+ */
+export const appearanceKeepers = pgTable(
+  "appearance_keepers",
+  {
+    appearanceId: integer()
+      .primaryKey()
+      .references(() => appearances.id, { onDelete: "cascade" }),
+    combinationId: integer()
+      .notNull()
+      .references(() => combinations.id),
+    /** Opaque: `00` is not `0`. Never cast to a number. */
+    number: text(),
+    player: text(),
+    /** Why the kit isn't certain, as `appearances.unconfirmed_reason` says for the team's. */
+    unconfirmedReason: text(),
+  },
+  (t) => [
+    index().on(t.combinationId),
+    check("keeper_number_not_empty", sql`${t.number} <> ''`),
+    check("keeper_player_needs_number", sql`${t.player} IS NULL OR ${t.number} IS NOT NULL`),
+    check("keeper_unconfirmed_reason_not_empty", sql`${t.unconfirmedReason} <> ''`),
+  ],
+);
+
+/**
  * Which file to show for an appearance in one view of one slot, in place of
  * the combination's choice: a player's number and name on the day he had a
  * memorable game, or one bowl's drawing where an element has two. The file
@@ -853,13 +881,15 @@ export const appearanceFiles = pgTable(
     appearanceId: integer()
       .notNull()
       .references(() => appearances.id, { onDelete: "cascade" }),
+    /** Whether it is the goalkeeper's kit it shows (`appearance_keepers`), not the team's. */
+    keeper: boolean().notNull().default(false),
     slot: slot().notNull(),
     viewpoint: viewpoint().notNull(),
     fileId: integer()
       .notNull()
       .references(() => elementFiles.id),
   },
-  (t) => [primaryKey({ columns: [t.appearanceId, t.slot, t.viewpoint] })],
+  (t) => [primaryKey({ columns: [t.appearanceId, t.keeper, t.slot, t.viewpoint] })],
 );
 
 /**
@@ -874,12 +904,14 @@ export const appearanceTokens = pgTable(
     appearanceId: integer()
       .notNull()
       .references(() => appearances.id, { onDelete: "cascade" }),
+    /** Whether the goalkeeper's kit wore it (`appearance_keepers`), not the team's. */
+    keeper: boolean().notNull().default(false),
     slot: slot().notNull(),
     tokenId: integer()
       .notNull()
       .references(() => tokens.id),
   },
-  (t) => [primaryKey({ columns: [t.appearanceId, t.slot, t.tokenId] }), index().on(t.tokenId)],
+  (t) => [primaryKey({ columns: [t.appearanceId, t.keeper, t.slot, t.tokenId] }), index().on(t.tokenId)],
 );
 
 /**

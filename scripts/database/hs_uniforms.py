@@ -29,6 +29,12 @@ records, one element per slot. `files` says which drawing an element's
 games show, by season, game or the patch worn. Such a config needs no
 --dump.
 
+A soccer program that lists its games also gives its goalkeepers' kits in a
+`keeper` section, with its own `numbers`, `files`, `patches`, `games` and
+`unconfirmed`, checked the same way; a game it leaves out has a keeper's kit
+that isn't known. It loads into `appearance_keepers`, each kit with the
+number and player its rules give it.
+
 NUMBERS. A program's `numbers` rules (see hs_uniforms.yaml) give each game
 a number and, where known, its player: the narrowest rule that covers the
 game, of game, combination, jersey, seasons and the program's default. They
@@ -103,6 +109,7 @@ LEGACY = {
 }
 COMBINATION = ("combination", "comboID", "cName", "cImage")
 KIND = ("colorway", "finish", "design", "sequence")
+FALL = ("football", "soccer", "volleyball")  # a season is the fall's, with the games after New Year's
 
 
 # ------------------------------------------------------------------ config
@@ -308,8 +315,9 @@ def worn_program(program: dict, slots: list) -> dict:
         wrong.append(f"{team} unconfirmed: list groups of games (their dates) and a reason.")
     if wrong:
         raise Problems(wrong)
+    keeper = program.get("keeper")
     return {**program, "numbers": rules, "games": games, "files": files, "patches": patches,
-            "unconfirmed": unconfirmed}  # fmt: skip
+            "unconfirmed": unconfirmed, "keeper": worn_program({**keeper, "team": team}, slots) if keeper else None}  # fmt: skip
 
 
 def load_config(root: Path, path: Path = CONFIG) -> dict:
@@ -437,7 +445,7 @@ def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: 
             if not named(by_element, (team, sport, rule["slot"], rule["element"]), stem):
                 problems.append(f"{team} {rule['slot']} {rule['element']!r} has no file {stem!r}.")
     for day, names in sorted(program["games"].items()):
-        year = int(day[:4])
+        year = int(day[:4]) - (sport in FALL and int(day[5:7]) < 7)
         if bad := [(s, e) for s, e in zip(slots, names, strict=True) if e not in known[s]]:
             problems += [f"{team} {day}: {e!r} is not a {team} {s} element in the inventory." for s, e in bad]
             continue
@@ -470,8 +478,15 @@ def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: 
     ]
     problems += [f"{team} unconfirmed {d}: no game was played then." for d, _ in program["unconfirmed"] if d not in program["games"]]  # fmt: skip
     problems += rule_problems(team, program["numbers"], games)
+    keeper = None
+    if program["keeper"]:
+        keeper, wrong = build_worn(program["keeper"], slots, sport, known, by_element, patches)
+        problems += [f"Keeper: {line}" for line in wrong]
+        stray = sorted(set(program["keeper"]["games"]) - set(program["games"]))
+        problems += [f"Keeper: {team} {day}: the team has no uniform listed that day." for day in stray]
     return {
         "team": team,
+        "keeper": keeper,
         "schema": None,
         "event_patches": None,
         "event_patches_from": None,
@@ -655,6 +670,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
         programs.append(
             {
                 "team": team,
+                "keeper": None,
                 "schema": schema,
                 "event_patches": program.get("event_patches"),
                 "event_patches_from": program.get("event_patches_from"),
@@ -854,12 +870,12 @@ def row_note(row: dict) -> str | None:
 
 
 def report(result: dict, log=print) -> None:
-    """Print what an import would write, program by program, with each split row."""
-    for p in result["programs"]:
+    """Print what an import would write, program by program and its keepers' kits, with each split row."""
+    for p, keeper in kits(result):
         rows = p["legacy_rows"]
         unworn = [r for r in rows if not r["spans"]]
         log(
-            f"{p['team']}: {len(p['games'])} games, {len(p['combinations'])} combinations, "
+            f"{p['team']}{' keepers' if keeper else ''}: {len(p['games'])} games, {len(p['combinations'])} combinations, "
             f"from {sum(1 for r in rows if r['kind'] == 'combination')} legacy combinations."
         )
         for r in rows:
@@ -893,6 +909,13 @@ def report(result: dict, log=print) -> None:
 
 
 # ------------------------------------------------------------------ load
+
+
+def kits(result: dict) -> list:
+    """[(what was worn, whether it is the keepers')]: each program, then its keepers' kits if it has them."""
+    return [
+        (worn, keeper) for p in result["programs"] for worn, keeper in ((p, False), (p.get("keeper"), True)) if worn
+    ]
 
 
 def element_ids(cur, team: str, sport: str) -> dict:
@@ -974,12 +997,14 @@ def load(conn, result: dict) -> dict:
     `appearance_tokens`, and a row's chosen file in `appearance_files`. The
     import owns both for every appearance it gives a combination: a rerun
     replaces them with what the config says, so a correction to one of
-    these games goes in the config.
+    these games goes in the config. The keepers' kits, written after the
+    team's, are the same: writing a game's team uniform clears its keeper's.
     """
     sport = result["sport"]
     counts = {
         "combinations inserted": 0,
         "appearances given a combination": 0,
+        "keeper kits recorded": 0,
         "games not in the database": 0,
         "unconfirmed uniforms": 0,
         "patches recorded": 0,
@@ -989,7 +1014,7 @@ def load(conn, result: dict) -> dict:
         "number rules for games not in the database": 0,
     }
     with conn.cursor() as cur:
-        for p in result["programs"]:
+        for p, keeper in kits(result):
             program = one(
                 cur,
                 "SELECT p.id FROM programs p JOIN teams t ON t.id = p.team_id WHERE t.name = %s AND p.sport = %s",
@@ -1031,15 +1056,23 @@ def load(conn, result: dict) -> dict:
                 if game is None:
                     counts["games not in the database"] += 1
                     continue
-                cur.execute(
-                    "UPDATE appearances SET combination_id = %s, unconfirmed_reason = %s "
-                    "WHERE game_id = %s AND team_id = %s RETURNING id",
-                    (combos[g["elements"]], g["unconfirmed"], game, team),
-                )
+                if keeper:
+                    cur.execute(
+                        "INSERT INTO appearance_keepers (appearance_id, combination_id, number, player, unconfirmed_reason) "
+                        "SELECT id, %s, %s, %s, %s FROM appearances WHERE game_id = %s AND team_id = %s "
+                        "RETURNING appearance_id",
+                        (combos[g["elements"]], g["number"], g["player"], g["unconfirmed"], game, team),
+                    )
+                else:
+                    cur.execute(
+                        "UPDATE appearances SET combination_id = %s, unconfirmed_reason = %s "
+                        "WHERE game_id = %s AND team_id = %s RETURNING id",
+                        (combos[g["elements"]], g["unconfirmed"], game, team),
+                    )
                 appearance = cur.fetchone()
                 if appearance is None:
                     continue
-                counts["appearances given a combination"] += 1
+                counts["keeper kits recorded" if keeper else "appearances given a combination"] += 1
                 counts["unconfirmed uniforms"] += g["unconfirmed"] is not None
                 appearances[g["date"]] = appearance[0]
                 worn = [(s, tokens[t]) for s, t in g["patches"]]
@@ -1060,20 +1093,24 @@ def load(conn, result: dict) -> dict:
                             (element, token),
                         )
                         counts["event patches not drawn on the element"] += not drawn
-                cur.execute("DELETE FROM appearance_tokens WHERE appearance_id = %s", (appearance[0],))
-                cur.execute("DELETE FROM appearance_files WHERE appearance_id = %s", (appearance[0],))
+                if not keeper:
+                    for table in ("appearance_tokens", "appearance_files", "appearance_keepers"):
+                        cur.execute(f"DELETE FROM {table} WHERE appearance_id = %s", (appearance[0],))
                 for slot, view, path in g["files"]:
                     cur.execute(
-                        "INSERT INTO appearance_files (appearance_id, slot, viewpoint, file_id) VALUES (%s, %s, %s, %s)",
-                        (appearance[0], slot, view, files[path]),
+                        "INSERT INTO appearance_files (appearance_id, keeper, slot, viewpoint, file_id) "
+                        "VALUES (%s, %s, %s, %s, %s)",
+                        (appearance[0], keeper, slot, view, files[path]),
                     )
                     counts["files shown"] += 1
                 for slot, token in sorted(set(worn)):
                     cur.execute(
-                        "INSERT INTO appearance_tokens (appearance_id, slot, token_id) VALUES (%s, %s, %s)",
-                        (appearance[0], slot, token),
+                        "INSERT INTO appearance_tokens (appearance_id, keeper, slot, token_id) VALUES (%s, %s, %s, %s)",
+                        (appearance[0], keeper, slot, token),
                     )
                     counts["patches recorded"] += 1
+            if keeper:  # each kit has its own number
+                continue
             write_numbers(cur, program, p["numbers"], ids, combos, appearances, counts)
             for r in p["legacy_rows"]:
                 first = r["spans"][0][0] if r["spans"] else None
@@ -1092,6 +1129,7 @@ def load(conn, result: dict) -> dict:
             "DELETE FROM combinations c WHERE c.program_id IN (SELECT p.id FROM programs p JOIN teams t ON t.id = p.team_id "
             "WHERE t.name = ANY(%s) AND p.sport = %s) "
             "AND NOT EXISTS (SELECT 1 FROM appearances a WHERE a.combination_id = c.id) "
+            "AND NOT EXISTS (SELECT 1 FROM appearance_keepers k WHERE k.combination_id = c.id) "
             "AND NOT EXISTS (SELECT 1 FROM legacy_rows l WHERE l.combination_id = c.id)",
             ([p["team"] for p in result["programs"]], sport),
         )
