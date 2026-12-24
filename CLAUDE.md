@@ -87,7 +87,9 @@ sports without structural change.
    basketball from 1992-93, baseball from the 1980 season, the others from
    2002 or 2008; older years are to come. Never enter a season as fact
    without a source: it is `Unknown`, or `unconfirmed` with a reason, and
-   both reach the database (`known`, `unconfirmed_reason`).
+   both reach the database (`known`, `unconfirmed_reason`). Every July 1 it
+   needs checking for the new school year's conference and level changes:
+   CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (games and postseason uniforms done), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for

@@ -186,6 +186,37 @@ command line.
 | A new way to add or change games (an importer, an API pull, a moderation screen) | It runs the shared checks: docs/schema.md, "Safeguards for new games". |
 | A source an import draws from or is checked against (a new API, a record book, a new `games.source` value) | An entry in `configs/sources.yaml`, with what it was used for: the site cites from it, and `test_configs.py` fails a `source` with no entry. |
 
+## Every July 1: conference and level changes
+
+Most moves between conferences or levels take effect on July 1, when a new
+school year begins. `configs/conferences.yaml` carries each school's last entry
+forward until someone ends it, so a missed move is shown as a fact. Check it
+around July 1 every year, for all seven sports:
+
+1. **Moves.** Every school that joined, left or changed conference, in all
+   sports or only some, and every one that became independent.
+2. **Levels.** Schools moving between Division II and Division I, or FCS and
+   FBS, and any conference that changed level. A school whose level isn't its
+   conference's, or an independent below the top level, needs its own `levels`.
+3. **Conferences.** New ones, ones that ended or stopped playing a sport, new
+   names (the old one goes under `former_names`), new or dropped divisions,
+   and new names for the levels themselves (`level_names`).
+4. **Schools.** Sports added or dropped (`sports`), and new names
+   (`configs/teams.yaml`).
+
+Where to look: CollegeFootballData's teams for the new season, which have each
+one's conference and classification; CollegeBasketballData's; and Wikipedia's
+page on each sport's new season, most with a section on conference changes.
+Compare them with the config, and confirm each move with the school or the
+conference. A list can still show last year's in July, so one that shows no
+change doesn't prove there was none: look again when each season starts.
+
+Enter a move in the year it takes effect, never when it is announced: a move on
+July 1, 2027 ends the old span with `last: 2026` and starts the new one with
+`first: 2027`, which is football's 2027 season and baseball's 2028. Then run
+`conferences.py check`, and open a pull request with a source for each change.
+If nothing changed, say so to the owner; there is nothing to commit.
+
 ## Branches
 
 Trunk-based: `main` is the current state, and every change reaches it

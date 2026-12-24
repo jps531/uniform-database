@@ -10,6 +10,9 @@
 # holds. (A page that says a school was in a conference "1995-2022" left in
 # the summer of 2022: its last school year is 2021.)
 #
+# EVERY JULY 1, check what changed for the new school year: a span with no
+# `last` runs on until someone ends it. CONTRIBUTING.md has the steps.
+#
 # conferences   {name: …}. The name is today's, or the conference's last. Where
 #               two conferences have had one name, the earlier one's key adds
 #               its years, and `display` is the name shown.
