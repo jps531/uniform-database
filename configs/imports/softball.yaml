@@ -50,10 +50,11 @@ coaches:
     2025: Samantha Ricketts
     2026: Samantha Ricketts
 
-# The record book's misspellings.
+# The record book's misspellings, and names that need saying which school.
 names:
   Tennesee: Tennessee
   St. Francis: St. Francis PA  # its series history says which
+  Howard: Howard Bison  # Howard University; Howard alone is Samford's former name
   MISSISSIPPI VALLEY ST.: Mississippi Valley State
 
 # Games the record book has on the wrong day, by the official box scores and
@@ -137,7 +138,7 @@ games:
   - { team: Mississippi State, date: 2022-05-11, opponent: LSU, event: SEC Tournament, round: Second Round Game }
   - { team: Mississippi State, date: 2022-05-12, opponent: Tennessee, event: SEC Tournament, round: Quarterfinal Game }
   - { team: Mississippi State, date: 2022-05-20, opponent: South Florida, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Opening Game }
-  - { team: Mississippi State, date: 2022-05-21, opponent: Howard, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2022-05-21, opponent: Howard Bison, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
   - { team: Mississippi State, date: 2022-05-21, opponent: South Florida, game: 2, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
   - { team: Mississippi State, date: 2022-05-22, opponent: Florida State, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game }
   - { team: Mississippi State, date: 2022-05-22, opponent: Florida State, game: 2, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game 7 }
