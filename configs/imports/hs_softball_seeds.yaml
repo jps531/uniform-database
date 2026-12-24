@@ -3,7 +3,9 @@
 # state championship finished in their own regions that season
 # (docs/schema.md, "Tournament seeds").
 #
-# SOURCE. The site owner's own records.
+# SOURCE. The site owner's own records. In 2014 softball had Taylorsville in
+# Region 8 of Class 2A and baseball in Region 7 (hs_baseball_seeds.yaml), as
+# the owner confirms.
 
 sport: softball
 
