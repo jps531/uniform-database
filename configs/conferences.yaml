@@ -79,6 +79,7 @@ conferences:
       - { name: American Athletic Conference, short: American, last: 2024 }
   American South Conference: {}
   American West Conference: {}
+  Arkansas Intercollegiate Conference: { short: AIC }
   ASUN-WAC Challenge: {}
   Atlantic 10 Conference:
     short: A-10
@@ -107,6 +108,7 @@ conferences:
     former_names:
       - { name: Pacific Coast Athletic Association, short: PCAA, last: 1987 }
   Border Conference: {}
+  California Collegiate Athletic Association: { short: CCAA }
   Coastal Athletic Association:
     short: CAA
     former_names:
@@ -121,6 +123,9 @@ conferences:
   Eastern Intercollegiate Basketball League: { short: EIBL }
   Great Midwest Conference: {}
   Great West Conference: { former_names: [{ name: Great West Football Conference, last: 2007 }] }
+  Gulf Coast Athletic Conference: { short: GCAC }
+  Gulf Coast Conference: {}
+  Gulf South Conference: { short: GSC }
   Gulf Star Conference: {}
   Gulf States Conference: {}
   Horizon League:
@@ -129,6 +134,8 @@ conferences:
       - { name: Midwestern City Conference, last: 1984 }
       - { name: Midwestern Collegiate Conference, last: 2000 }
   Ivy League: { short: Ivy }
+  Kentucky Intercollegiate Athletic Conference: { short: KIAC }
+  Louisiana Intercollegiate Conference: { short: LIC }
   Metro Conference (1975-1995): { display: Metro Conference, short: Metro }
   Metro Conference:
     short: Metro
@@ -159,7 +166,9 @@ conferences:
       - { name: Pacific-10 Conference, short: Pac-10, last: 2010 }
   Pacific Coast Conference: { short: PCC }
   Pacific Coast Softball Conference: { short: PCSC }
+  Pacific West Conference: { short: PacWest }
   Patriot League: { short: Patriot, former_names: [{ name: Colonial League, last: 1989 }] }
+  Peach Belt Conference: { short: PBC }
   Pioneer Football League: { short: PFL }
   Rocky Mountain Athletic Conference:
     short: RMAC
@@ -174,6 +183,7 @@ conferences:
   Southern Conference: { short: SoCon }
   Southern Intercollegiate Athletic Association: { short: SIAA }
   Southern Intercollegiate Athletic Conference: { short: SIAC }
+  Southern States Conference: {}
   Southland Conference: { short: Southland }
   Southwest Conference: { short: SWC }
   Southwestern Athletic Conference: { short: SWAC }
@@ -184,6 +194,8 @@ conferences:
       - { name: Association of Mid-Continent Universities, last: 1988 }
       - { name: Mid-Continent Conference, last: 2006 }
   Sun Belt Conference: { short: Sun Belt }
+  Sunshine State Conference: { short: SSC }
+  Tennessee Collegiate Athletic Conference: { short: TCAC }
   United Athletic Conference (2023-2025): { display: United Athletic Conference, short: UAC }
   United Athletic Conference:
     short: UAC
@@ -291,11 +303,13 @@ schools:
     sports:
       football: 1998
       mens_basketball: 1999
-      womens_basketball: 1999
+      womens_basketball: 1998
       baseball: 1998
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    womens_basketball:
+      - { conference: Independent, first: 1998, last: 1998 } # the site owner; moving up from Division II
     football:
       - { conference: Southwestern Athletic Conference, first: 1998, last: 1998 }
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
@@ -319,6 +333,12 @@ schools:
       soccer: 2004
     football:
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
+
+  Alaska Fairbanks:
+    all:
+      - { conference: Pacific West Conference, first: 1997, last: 1997 } # https://thepacwest.com/sports/2018/9/20/_0920181752.aspx
+    sports:
+      mens_basketball: [{ first: 1997, last: 1997 }]
 
   Albany:
     all:
@@ -445,18 +465,30 @@ schools:
       - { conference: American South Conference, first: 1987, last: 1990 }
       - { conference: Sun Belt Conference, first: 1991 }
     sports:
-      football: 1964
+      football: [{ first: 1950, last: 1961 }, { first: 1964 }]
       mens_basketball: 1963
       womens_basketball: 1992
       baseball: 1979
       volleyball: 2008
       soccer: 2002
     football:
+      # 1950 is the owner's decision: Wikipedia's page on the conference has
+      # them leaving a year earlier.
+      - { conference: Arkansas Intercollegiate Conference, first: 1950, last: 1950 } # https://en.wikipedia.org/wiki/1950_Arkansas_State_Indians_football_team
+      - { conference: Independent, first: 1951, last: 1961 } # https://en.wikipedia.org/wiki/Arkansas_State_Red_Wolves_football
       - { conference: Independent, first: 1987, last: 1992 }
       - { conference: Big West Conference, first: 1993, last: 1995 }
       - { conference: Independent, first: 1996, last: 1998 }
       - { conference: Big West Conference, first: 1999, last: 2000 }
       - { conference: Sun Belt Conference, division: West, first: 2018 }
+
+  Arkansas-Monticello:
+    all:
+      - { conference: Independent, first: 1944, last: 1944 } # https://en.wikipedia.org/wiki/Arkansas%E2%80%93Monticello_Boll_Weevils_football
+      - { conference: Arkansas Intercollegiate Conference, first: 1962, last: 1962 } # the school's year-by-year men's basketball records
+    sports:
+      football: [{ first: 1944, last: 1944 }]
+      mens_basketball: [{ first: 1962, last: 1962 }]
 
   Armstrong:
     all:
@@ -503,6 +535,12 @@ schools:
       soccer: 2002
     football:
       - { conference: Southeastern Conference, division: West, first: 1992, last: 2023 }
+
+  Auburn-Montgomery:
+    all:
+      - { conference: Southern States Conference, first: 1978, last: 1978 } # the school's men's basketball record book
+    sports:
+      mens_basketball: [{ first: 1978, last: 1978 }]
 
   Augusta:
     all:
@@ -595,14 +633,18 @@ schools:
       - { conference: Ohio Valley Conference, first: 2012, last: 2021 }
       - { conference: Missouri Valley Conference, first: 2022 }
     sports:
-      mens_basketball: 1999
-      womens_basketball: 1999
+      mens_basketball: 1998
+      womens_basketball: [{ first: 1997, last: 1997 }, { first: 1999 }]
       baseball: 1997
       softball: 2001
       volleyball: 2008
       soccer: 2005
     baseball:
       - { conference: Independent, first: 1997, last: 1998 }
+    mens_basketball:
+      - { conference: Independent, first: 1998, last: 1998 } # https://en.wikipedia.org/wiki/Belmont_Bruins_men%27s_basketball
+    womens_basketball:
+      - { conference: Independent, first: 1997, last: 1997 } # the school's women's basketball record book
     unconfirmed:
       baseball: [{ first: 1999, last: 1999, reason: between }]
       softball: [{ first: 2002, last: 2002, reason: between }]
@@ -951,6 +993,12 @@ schools:
     unconfirmed:
       womens_basketball: [{ first: 1994, last: 1994, reason: side }]
 
+  Cal Poly Pomona:
+    all:
+      - { conference: California Collegiate Athletic Association, first: 1976, last: 1976 } # https://en.wikipedia.org/wiki/1976_NCAA_Division_II_football_season
+    sports:
+      football: [{ first: 1976, last: 1976 }]
+
   Cal State Bakersfield:
     all:
       - { conference: Independent, first: 2010, last: 2012 }
@@ -1298,6 +1346,13 @@ schools:
       womens_basketball: [{ first: 1993, last: 1994, reason: basketball }, { first: 2006, last: 2007, reason: basketball }, { first: 2009, last: 2009, reason: basketball }, { first: 2022, last: 2023, reason: basketball }]
       baseball: [{ first: 1989, last: 1989, reason: between }, { first: 2006, last: 2007, reason: basketball }]
 
+  Christian Brothers:
+    all:
+      - { conference: Independent, first: 1962, last: 1962 } # https://static.cbubucs.com/custompages/Stats/MBB/CAREER/histresu.htm
+      - { conference: Tennessee Collegiate Athletic Conference, first: 1989, last: 1989 } # https://en.wikipedia.org/wiki/Christian_Brothers_Buccaneers_and_Lady_Buccaneers
+    sports:
+      mens_basketball: [{ first: 1962, last: 1962 }, { first: 1989, last: 1989 }]
+
   Cincinnati:
     all:
       - { conference: Mid-American Conference, first: 1946, last: 1952 }
@@ -1325,6 +1380,12 @@ schools:
       - { conference: Unknown, first: 1937, last: 1945 }
       - { conference: Unknown, first: 1953, last: 1956 }
       - { conference: Unknown, first: 1970, last: 1974 }
+
+  Clayton State:
+    all:
+      - { conference: Peach Belt Conference, first: 2014, last: 2014 } # https://en.wikipedia.org/wiki/Clayton_State_Lakers
+    sports:
+      mens_basketball: [{ first: 2014, last: 2014 }]
 
   Clemson:
     all:
@@ -1483,6 +1544,12 @@ schools:
       - { conference: Eastern Intercollegiate Baseball League, first: 1979, last: 1991 }
     unconfirmed:
       womens_basketball: [{ first: 2020, last: 2020, reason: between }]
+
+  Columbus State:
+    all:
+      - { conference: Peach Belt Conference, first: 2020, last: 2020 } # https://en.wikipedia.org/wiki/Columbus_State_Cougars
+    sports:
+      soccer: [{ first: 2020, last: 2020 }]
 
   Coppin State:
     all:
@@ -1688,6 +1755,17 @@ schools:
     unconfirmed:
       baseball: [{ first: 1988, last: 1988, reason: between }]
       soccer: [{ first: 2008, last: 2008, reason: side }]
+
+  Delta State:
+    all:
+      # 1937 is the owner's decision: Wikipedia's page on the Southern
+      # Intercollegiate Athletic Association lists them, its standings don't.
+      - { conference: Independent, first: 1937, last: 1937 } # the site owner
+      - { conference: Independent, first: 1962, last: 1962 } # the school's 2019-20 men's basketball guide
+      - { conference: Gulf South Conference, first: 1990, last: 1991 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+    sports:
+      football: [{ first: 1937, last: 1937 }, { first: 1990, last: 1991 }]
+      mens_basketball: [{ first: 1962, last: 1962 }]
 
   Denver:
     all:
@@ -2131,6 +2209,12 @@ schools:
       - { conference: Unknown, first: 1956, last: 1975 }
     baseball:
       - { conference: Independent, first: 1979, last: 1981 }
+
+  Florida Tech:
+    all:
+      - { conference: Sunshine State Conference, first: 1993, last: 1993 } # https://en.wikipedia.org/wiki/Sunshine_State_Conference
+    sports:
+      mens_basketball: [{ first: 1993, last: 1993 }]
 
   Fordham:
     all:
@@ -2864,6 +2948,12 @@ schools:
       softball: [{ first: 2002, last: 2002, reason: between }]
       volleyball: [{ first: 2017, last: 2017, reason: basketball }]
 
+  Jackson Field:
+    all:
+      - { conference: Independent, first: 1944, last: 1944 } # the site owner
+    sports:
+      football: [{ first: 1944, last: 1944 }]
+
   Jackson State:
     all:
       - { conference: Southwestern Athletic Conference, first: 1958 }
@@ -3275,7 +3365,7 @@ schools:
       - { conference: American South Conference, first: 1987, last: 1990 }
       - { conference: Sun Belt Conference, first: 1991 }
     sports:
-      football: 1971
+      football: [{ first: 1940, last: 1940 }, { first: 1945, last: 1945 }, { first: 1971 }]
       mens_basketball: 1971
       womens_basketball: 1992
       baseball: 1979
@@ -3283,10 +3373,18 @@ schools:
       volleyball: 2008
       soccer: 2002
     football:
+      - { conference: Louisiana Intercollegiate Conference, first: 1940, last: 1940 } # https://en.wikipedia.org/wiki/Louisiana_Intercollegiate_Conference
+      - { conference: Louisiana Intercollegiate Conference, first: 1945, last: 1945 } # https://en.wikipedia.org/wiki/Louisiana_Intercollegiate_Conference
       - { conference: Independent, first: 1987, last: 1992 }
       - { conference: Big West Conference, first: 1993, last: 1995 }
       - { conference: Independent, first: 1996, last: 2000 }
       - { conference: Sun Belt Conference, division: West, first: 2018 }
+
+  Louisiana College:
+    all:
+      - { conference: Independent, first: 1962, last: 1962 } # https://www.lcwildcats.net/sports/mens-basketball/schedule/1962-63
+    sports:
+      mens_basketball: [{ first: 1962, last: 1962 }]
 
   Louisiana Tech:
     all:
@@ -3297,14 +3395,16 @@ schools:
       - { conference: Conference USA, first: 2013, last: 2025 }
       - { conference: Sun Belt Conference, first: 2026 }
     sports:
-      football: 1971
-      mens_basketball: 1971
+      football: [{ first: 1938, last: 1938 }, { first: 1968, last: 1968 }, { first: 1971 }]
+      mens_basketball: [{ first: 1962, last: 1962 }, { first: 1971 }]
       womens_basketball: 1992
       baseball: 1979
       softball: 2001
       volleyball: 2008
       soccer: 2004
     football:
+      - { conference: Southern Intercollegiate Athletic Association, first: 1938, last: 1938 } # https://en.wikipedia.org/wiki/Louisiana_Tech_Bulldogs_football
+      - { conference: Gulf States Conference, first: 1968, last: 1968 } # https://en.wikipedia.org/wiki/Louisiana_Tech_Bulldogs_football
       - { conference: Independent, first: 1987, last: 1992 }
       - { conference: Big West Conference, first: 1993, last: 1995 }
       - { conference: Independent, first: 1996, last: 2000 }
@@ -3312,6 +3412,8 @@ schools:
       - { conference: Sun Belt Conference, division: West, first: 2026 }
     soccer:
       - { conference: Independent, first: 2004, last: 2004 }
+    mens_basketball:
+      - { conference: Gulf States Conference, first: 1962, last: 1962 } # the school's 2009-10 men's basketball guide
     unconfirmed:
       volleyball: [{ first: 2017, last: 2017, reason: between }]
 
@@ -3400,7 +3502,10 @@ schools:
     all:
       - { conference: Dixie Conference, first: 1936, last: 1939 }
     sports:
+      mens_basketball: [{ first: 1996, last: 1996 }]
       football: [{ first: 1936, last: 1939 }]
+    mens_basketball:
+      - { conference: Gulf Coast Athletic Conference, first: 1996, last: 1996 } # https://en.wikipedia.org/wiki/Loyola_Wolf_Pack
 
   LSU:
     all:
@@ -3574,6 +3679,12 @@ schools:
       womens_basketball: [{ first: 2020, last: 2020, reason: between }]
       volleyball: [{ first: 2018, last: 2018, reason: between }]
 
+  Maxwell Field:
+    all:
+      - { conference: Independent, first: 1945, last: 1945 } # the site owner
+    sports:
+      football: [{ first: 1945, last: 1945 }]
+
   McNeese State:
     all:
       - { conference: Southland Conference, first: 1972 }
@@ -3594,7 +3705,7 @@ schools:
       - { conference: Conference USA, first: 1995, last: 2012 }
       - { conference: American Conference, first: 2013 }
     sports:
-      football: 1955
+      football: [{ first: 1951, last: 1951 }, { first: 1953 }]
       mens_basketball: 1942
       womens_basketball: 1992
       baseball: 1982
@@ -3602,6 +3713,8 @@ schools:
       volleyball: 2008
       soccer: 2002
     football:
+      - { conference: Independent, first: 1951, last: 1951 } # https://en.wikipedia.org/wiki/Memphis_Tigers_football
+      - { conference: Independent, first: 1953, last: 1954 } # https://en.wikipedia.org/wiki/Memphis_Tigers_football
       - { conference: Independent, first: 1955, last: 1967 }
       - { conference: Independent, first: 1973, last: 1995 }
       - { conference: Conference USA, division: East, first: 2005, last: 2012 }
@@ -3761,7 +3874,9 @@ schools:
     all:
       - { conference: Dixie Conference, first: 1936, last: 1941 }
     sports:
-      football: [{ first: 1936, last: 1941 }]
+      football: [{ first: 1936, last: 1941 }, { first: 1944, last: 1944 }]
+    football:
+      - { conference: Independent, first: 1944, last: 1944 } # https://en.wikipedia.org/wiki/1944_Millsaps_Majors_football_team
 
   Milwaukee:
     all:
@@ -3938,8 +4053,6 @@ schools:
     sports:
       mens_basketball: [{ first: 2001, last: 2002 }]
       womens_basketball: [{ first: 2001, last: 2001 }]
-    unconfirmed:
-      womens_basketball: [{ first: 2001, last: 2001, reason: basketball }]
 
   "Mount St. Mary's":
     all:
@@ -3980,7 +4093,7 @@ schools:
       - { conference: Ohio Valley Conference, first: 1948, last: 2021 }
       - { conference: Missouri Valley Conference, first: 2022 }
     sports:
-      football: 1948
+      football: [{ first: 1946, last: 1946 }, { first: 1948 }]
       mens_basketball: 1948
       womens_basketball: 1992
       baseball: 1979
@@ -3988,6 +4101,7 @@ schools:
       volleyball: 2008
       soccer: 2002
     football:
+      - { conference: Kentucky Intercollegiate Athletic Conference, first: 1946, last: 1946 } # https://en.wikipedia.org/wiki/1946_college_football_season
       - { conference: Ohio Valley Conference, first: 2022, last: 2022 }
       - { conference: Missouri Valley Football Conference, first: 2023 }
     unconfirmed:
@@ -4276,7 +4390,7 @@ schools:
       - { conference: United Athletic Conference, first: 2026 }
     sports:
       football: 2018
-      mens_basketball: 2018
+      mens_basketball: [{ first: 2008, last: 2008 }, { first: 2018 }]
       womens_basketball: 2018
       baseball: 2018
       softball: 2018
@@ -4286,6 +4400,8 @@ schools:
       - { conference: Independent, first: 2018, last: 2018 }
       - { conference: Big South Conference, first: 2019, last: 2021 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
+    mens_basketball:
+      - { conference: Gulf South Conference, first: 2008, last: 2008 } # the school's 2009-10 men's basketball guide
 
   "North Carolina A&T":
     all:
@@ -4384,6 +4500,12 @@ schools:
       volleyball: 2008
       soccer: 2005
 
+  North Georgia:
+    all:
+      - { conference: Peach Belt Conference, first: 2017, last: 2017 } # https://en.wikipedia.org/wiki/North_Georgia_Nighthawks
+    sports:
+      mens_basketball: [{ first: 2017, last: 2017 }]
+
   North Texas:
     all:
       - { conference: Missouri Valley Conference, first: 1957, last: 1974 }
@@ -4394,7 +4516,7 @@ schools:
       - { conference: Conference USA, first: 2013, last: 2022 }
       - { conference: American Conference, first: 2023 }
     sports:
-      football: 1957
+      football: [{ first: 1952, last: 1955 }, { first: 1957 }]
       mens_basketball: 1957
       womens_basketball: 1992
       baseball: [{ first: 1983, last: 1987 }]
@@ -4402,6 +4524,7 @@ schools:
       volleyball: 2008
       soccer: 2002
     football:
+      - { conference: Gulf Coast Conference, first: 1952, last: 1955 } # https://en.wikipedia.org/wiki/North_Texas_Mean_Green_football
       - { conference: Independent, first: 1975, last: 1975 }
       - { conference: Independent, first: 1981, last: 1982 }
       - { conference: Independent, first: 1995, last: 1995 }
@@ -4581,7 +4704,7 @@ schools:
       - { conference: Gulf Star Conference, first: 1984, last: 1986 }
       - { conference: Southland Conference, first: 1987 }
     sports:
-      football: 1978
+      football: [{ first: 1945, last: 1946 }, { first: 1978 }]
       mens_basketball: 1976
       womens_basketball: 1992
       baseball: 1979
@@ -4589,6 +4712,7 @@ schools:
       volleyball: 2008
       soccer: 2002
     football:
+      - { conference: Louisiana Intercollegiate Conference, first: 1945, last: 1946 } # https://en.wikipedia.org/wiki/Louisiana_Intercollegiate_Conference
       - { conference: Independent, first: 1979, last: 1983 }
     baseball:
       - { conference: Unknown, first: 1984, last: 1984 }
@@ -4940,7 +5064,6 @@ schools:
     football:
       - { conference: Southwestern Athletic Conference, division: West, first: 1999 }
     unconfirmed:
-      womens_basketball: [{ first: 1997, last: 1997, reason: basketball }]
       softball: [{ first: 2002, last: 2002, reason: between }]
 
   Pitt:
@@ -5394,7 +5517,7 @@ schools:
       - { conference: Ohio Valley Conference, first: 2003, last: 2007 }
       - { conference: Southern Conference, first: 2008 }
     sports:
-      football: [{ first: 1936, last: 1941 }, { first: 1989 }]
+      football: [{ first: 1936, last: 1941 }, { first: 1963, last: 1963 }, { first: 1989 }]
       mens_basketball: 1972
       womens_basketball: 1992
       baseball: 1982
@@ -5403,6 +5526,7 @@ schools:
       soccer: 2003
     football:
       - { conference: Dixie Conference, first: 1936, last: 1941 }
+      - { conference: Independent, first: 1963, last: 1963 } # https://en.wikipedia.org/wiki/1963_NCAA_College_Division_football_season
       - { conference: Independent, first: 1989, last: 2002 }
     mens_basketball:
       - { conference: Unknown, first: 1972, last: 1975 }
@@ -5526,7 +5650,7 @@ schools:
     football:
       - { conference: Mid-Eastern Athletic Conference, first: 2010, last: 2010 }
     unconfirmed:
-      womens_basketball: [{ first: 2002, last: 2007, reason: basketball }, { first: 2009, last: 2010, reason: basketball }]
+      womens_basketball: [{ first: 2002, last: 2005, reason: basketball }, { first: 2007, last: 2007, reason: basketball }, { first: 2009, last: 2010, reason: basketball }]
 
   SE Louisiana:
     all:
@@ -5849,7 +5973,7 @@ schools:
       # The owner's list to 1935, and CollegeFootballData from 1936. No team in
       # 1917 and 1918, or from 1943 to 1945.
       football: [{ first: 1912, last: 1916 }, { first: 1919, last: 1942 }, { first: 1946 }]
-      mens_basketball: 1972
+      mens_basketball: [{ first: 1962, last: 1962 }, { first: 1972 }]
       baseball: 1982
       softball: 2000
       womens_basketball: 1992
@@ -5867,6 +5991,7 @@ schools:
       - { conference: Conference USA, division: West, first: 2014, last: 2021 }
       - { conference: Sun Belt Conference, division: West, first: 2022 }
     mens_basketball:
+      - { conference: Independent, first: 1962, last: 1962 } # the school's 2025-26 men's basketball guide
       - { conference: Independent, first: 1972, last: 1981 }
     unconfirmed:
       baseball: [{ first: 2005, last: 2005, reason: between }]
@@ -6126,7 +6251,9 @@ schools:
     all:
       - { conference: Independent, first: 1966, last: 1974 }
     sports:
-      football: [{ first: 1966, last: 1968 }, { first: 1971, last: 1974 }]
+      football: [{ first: 1965, last: 1968 }, { first: 1971, last: 1974 }]
+    football:
+      - { conference: Independent, first: 1965, last: 1965 } # https://en.wikipedia.org/wiki/1965_NCAA_College_Division_football_season
 
   Tarleton State:
     all:
@@ -6379,9 +6506,12 @@ schools:
     all:
       - { conference: Southland Conference, first: 1963, last: 1971 }
     sports:
+      football: [{ first: 1956, last: 1956 }]
       mens_basketball: [{ first: 1963, last: 1972 }]
     mens_basketball:
       - { conference: Unknown, first: 1972, last: 1972 }
+    football:
+      - { conference: Gulf Coast Conference, first: 1956, last: 1956 } # https://en.wikipedia.org/wiki/1956_college_football_season
 
   Troy:
     all:
@@ -6407,7 +6537,7 @@ schools:
     baseball:
       - { conference: Independent, first: 1993, last: 1993 }
     unconfirmed:
-      womens_basketball: [{ first: 1993, last: 1994, reason: basketball }, { first: 1997, last: 1997, reason: basketball }]
+      womens_basketball: [{ first: 1993, last: 1994, reason: basketball }]
 
   Tulane:
     all:
@@ -6655,7 +6785,7 @@ schools:
       - { conference: Sun Belt Conference, first: 2006 }
     sports:
       football: 1972
-      mens_basketball: 1973
+      mens_basketball: [{ first: 1962, last: 1962 }, { first: 1973 }]
       womens_basketball: 1992
       baseball: 1979
       softball: 2001
@@ -6668,6 +6798,7 @@ schools:
       - { conference: Sun Belt Conference, first: 2001, last: 2005 }
       - { conference: Sun Belt Conference, division: West, first: 2018 }
     mens_basketball:
+      - { conference: Gulf States Conference, first: 1962, last: 1962 } # https://ulmwarhawks.com/news/2015/9/28/210375994
       - { conference: Unknown, first: 1973, last: 1975 }
 
   UMass:
@@ -6777,6 +6908,12 @@ schools:
       soccer: 2002
     softball:
       - { conference: Southern Conference, first: 2001, last: 2002 }
+
+  Union Bulldogs:
+    all:
+      - { conference: Southern Intercollegiate Athletic Association, first: 1941, last: 1942 } # https://en.wikipedia.org/wiki/1941_college_football_season
+    sports:
+      football: [{ first: 1941, last: 1942 }]
 
   UNLV:
     all:
@@ -6979,7 +7116,7 @@ schools:
       - { conference: Big West Conference, first: 2026 }
     sports:
       mens_basketball: 2009
-      womens_basketball: 2009
+      womens_basketball: 2008
       baseball: 2008
       softball: 2009
       volleyball: 2009
@@ -6991,8 +7128,9 @@ schools:
     soccer:
       - { conference: Independent, first: 2004, last: 2005 }
       - { conference: United Soccer Conference, first: 2006, last: 2008 }
+    womens_basketball:
+      - { conference: Independent, first: 2008, last: 2008 } # https://gouvu.com/sports/womens-basketball/schedule/2008-09
     unconfirmed:
-      womens_basketball: [{ first: 2009, last: 2009, reason: basketball }]
       softball: [{ first: 2010, last: 2010, reason: between }]
 
   UTEP:
@@ -7053,7 +7191,7 @@ schools:
     baseball:
       - { conference: Independent, first: 1979, last: 1979 }
     unconfirmed:
-      womens_basketball: [{ first: 1998, last: 1998, reason: basketball }, { first: 2002, last: 2007, reason: between }, { first: 2009, last: 2009, reason: basketball }]
+      womens_basketball: [{ first: 1998, last: 1998, reason: basketball }, { first: 2003, last: 2007, reason: between }, { first: 2009, last: 2009, reason: basketball }]
       baseball: [{ first: 1999, last: 1999, reason: between }, { first: 2001, last: 2007, reason: between }]
 
   UTSA:

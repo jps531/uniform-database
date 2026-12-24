@@ -1076,8 +1076,8 @@ school that has played either in Division I and the earlier schools of its
 conferences; and every Division I school's women's basketball from 1992-93,
 baseball from the 1980 season, soccer and softball from 2002 and volleyball
 from 2008. Mississippi State and Southern Miss go further back in some
-of them. Wartime service teams are left out, and so are a few colleges
-whose only record is as an independent long ago.
+of them. Other wartime service teams than Jackson Field and Maxwell Field are left
+out, and so are a few colleges whose only record is as an independent long ago.
 
 A season outside those years is recorded where Mississippi State played the
 team and Wikipedia gives its conference: BYU and Tulsa baseball in 1971,
@@ -1176,6 +1176,17 @@ books put it in the Ohio Valley) and volleyball (2010), Dallas Baptist
 (independent to 2012), Miami (independent to 2004) and Delaware State's
 soccer (independent from 2019 to 2022). South Carolina State's soccer is
 recorded as independent from 2019 to 2025 because it was either side.
+
+The years the lists don't reach, for schools a game was played against, were
+looked up one at a time by the site's owner: the small-college leagues, the
+early independents, and two wartime service teams, Jackson Field and Maxwell
+Field, as independents. Each says in the config where it came from. Only the
+years asked about, or that the page cited covers, are recorded, so a school's
+years either side are still to come. A league is named without its level
+(NCAA Division II or NAIA), which the file has no place for.
+Sources disagree on two, which the owner settled: Arkansas State football in
+1950 is in the Arkansas Intercollegiate Conference, and Delta State football in
+1937 is independent.
 
 A year is `Unknown` where the sources disagree, or give a school in a league
 it had not joined yet.
