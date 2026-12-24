@@ -1,12 +1,12 @@
 # What Mississippi State soccer wore, for scripts/database/hs_uniforms.py
 # --config configs/imports/soccer_uniforms.yaml.
 #
-# SOURCE. The owner's own records: a graphic of each season's matches, whose
-# totals agree with the season's uniform records graphic on
+# SOURCE. The owner's own records: a graphic or a list of each season's
+# matches, whose totals agree with the season's uniform records graphic on
 # hailstateunis.com. The legacy database has no soccer.
 #
 # GAMES. Each match's jersey and shorts, by date, the team's and, under
-# `keeper`, the goalkeeper's: every match of 2024 to 2026. The seasons of 2018 to 2023 are still to come.
+# `keeper`, the goalkeeper's: every match of 2023 to 2026. The seasons of 2018 to 2022 are still to come.
 #
 # NUMBERS. The one the season's uniform graphic shows in that combination,
 # which can depend on the keeper's kit worn beside it; and in the
@@ -66,14 +66,54 @@ programs:
       - { game: 2024-10-30, number: "4", player: Macey Hodge }
       - { game: 2024-11-07, number: "5", player: Ally Perry }
       - { combination: [2022 Maroon, 2022 Maroon], seasons: 2024, number: "29", player: Aitana Martinez-Montoya }
+      - { combination: [2023 White, 2023 White], seasons: 2023, number: "4", player: Macey Hodge }
+      - { game: 2023-08-24, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-08-27, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-09-03, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-09-10, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-10-19, number: "29", player: Aitana Martinez-Montoya }
+      - { combination: [2021 Black, 2021 Black], seasons: 2023, number: "23", player: Ilana Izquierdo }
+      - { game: 2023-10-08, number: "21", player: Maggie Wadsworth }
+      - { game: 2023-10-22, number: "21", player: Maggie Wadsworth }
+      - { game: 2023-10-26, number: "21", player: Maggie Wadsworth }
+      - { game: 2023-11-19, number: "21", player: Maggie Wadsworth }
+      - { combination: [2022 Maroon, 2022 Maroon], seasons: 2023, number: "11", player: Hannah Johnson }
     patches:
       - { token: NCAA, games: [2025-11-15] }
       - { token: NCAA, games: [2024-11-16, 2024-11-22, 2024-11-24] }
+      - { token: NCAA, games: [2023-11-11, 2023-11-17, 2023-11-19] }
     files:
       - { element: 2025 Black, games: [2025-11-15], file: 2025 Black 7 NCAA }
       - { element: 2021 Black, games: [2024-11-16], file: 2021 Black 23 NCAA }
       - { element: 2023 White, games: [2024-11-22, 2024-11-24], file: 2023 White 16 NCAA }
+      - { element: 2023 White, games: [2023-11-11], file: 2023 White 4 NCAA }
+      - { element: 2021 Black, games: [2023-11-17], file: 2021 Black 23 NCAA }
+      - { element: 2021 Black, games: [2023-11-19], file: 2021 Black 21 NCAA }
     games:
+      # 2023
+      2023-08-17: [2023 White, 2023 White]  # Grand Canyon
+      2023-08-20: [2021 Black, 2021 Black]  # Arizona State
+      2023-08-24: [2023 White, 2023 White]  # Northwestern State
+      2023-08-27: [2023 White, 2023 White]  # FIU
+      2023-08-31: [2022 Maroon, 2022 Maroon]  # Iowa
+      2023-09-03: [2023 White, 2023 White]  # Miami
+      2023-09-07: [2023 White, 2023 White]  # South Alabama
+      2023-09-10: [2023 White, 2023 White]  # ULM
+      2023-09-15: [2023 White, 2023 White]  # Auburn
+      2023-09-21: [2023 White, 2023 White]  # Texas A&M
+      2023-09-24: [2022 Maroon, 2022 Maroon]  # LSU
+      2023-09-29: [2021 Black, 2021 Black]  # Tennessee
+      2023-10-05: [2022 Maroon, 2022 Maroon]  # Florida
+      2023-10-08: [2021 Black, 2021 Black]  # Ole Miss
+      2023-10-15: [2022 Maroon, 2022 Maroon]  # Kentucky
+      2023-10-19: [2023 White, 2023 White]  # Vanderbilt
+      2023-10-22: [2021 Black, 2021 Black]  # Alabama
+      2023-10-26: [2021 Black, 2021 Black]  # Arkansas
+      2023-10-31: [2023 White, 2023 White]  # Alabama
+      2023-11-02: [2021 Black, 2021 Black]  # Arkansas
+      2023-11-11: [2023 White, 2023 White]  # Providence
+      2023-11-17: [2021 Black, 2021 Black]  # Brown
+      2023-11-19: [2021 Black, 2021 Black]  # Stanford
       # 2024
       2024-08-15: [2021 Black, 2021 Black]  # Baylor
       2024-08-18: [2023 White, 2023 White]  # Northwestern State
@@ -156,14 +196,44 @@ programs:
         - { jersey: 2023 Green Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
         - { jersey: 2021 Pink Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
         - { jersey: 2024 Blue Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
+        - { jersey: 2023 Green Keeper, seasons: 2023, number: "1", player: Maddy Anderson }
+        - { jersey: 2021 Pink Keeper, seasons: 2023, number: "1", player: Maddy Anderson }
+        - { jersey: 2022 Purple Keeper, seasons: 2023, number: "1", player: Maddy Anderson }
       patches:
         - { token: NCAA, games: [2025-11-15] }
         - { token: NCAA, games: [2024-11-16, 2024-11-22, 2024-11-24] }
+        - { token: NCAA, games: [2023-11-11, 2023-11-17, 2023-11-19] }
       files:
         - { element: 2025 Pink Keeper, games: [2025-11-15], file: 2025 Pink Keeper 0 NCAA }
         - { element: 2021 Pink Keeper, games: [2024-11-16], file: 2021 Pink Keeper 1 NCAA }
         - { element: 2024 Blue Keeper, games: [2024-11-22, 2024-11-24], file: 2024 Blue Keeper 1 NCAA }
+        - { element: 2023 Green Keeper, games: [2023-11-11, 2023-11-19], file: 2023 Green Keeper 1 NCAA }
+        - { element: 2021 Pink Keeper, games: [2023-11-17], file: 2021 Pink Keeper 1 NCAA }
       games:
+        # 2023
+        2023-08-17: [2023 Green Keeper, 2023 Green]  # Grand Canyon
+        2023-08-20: [2021 Pink Keeper, 2021 Pink]  # Arizona State
+        2023-08-24: [2021 Pink Keeper, 2021 Pink]  # Northwestern State
+        2023-08-27: [2021 Pink Keeper, 2021 Pink]  # FIU
+        2023-08-31: [2023 Green Keeper, 2023 Green]  # Iowa
+        2023-09-03: [2021 Pink Keeper, 2021 Pink]  # Miami
+        2023-09-07: [2023 Green Keeper, 2023 Green]  # South Alabama
+        2023-09-10: [2021 Pink Keeper, 2021 Pink]  # ULM
+        2023-09-15: [2023 Green Keeper, 2023 Green]  # Auburn
+        2023-09-21: [2023 Green Keeper, 2023 Green]  # Texas A&M
+        2023-09-24: [2023 Green Keeper, 2023 Green]  # LSU
+        2023-09-29: [2021 Pink Keeper, 2021 Pink]  # Tennessee
+        2023-10-05: [2022 Purple Keeper, 2022 Purple]  # Florida
+        2023-10-08: [2023 Green Keeper, 2023 Green]  # Ole Miss
+        2023-10-15: [2023 Green Keeper, 2023 Green]  # Kentucky
+        2023-10-19: [2021 Pink Keeper, 2021 Pink]  # Vanderbilt
+        2023-10-22: [2023 Green Keeper, 2023 Green]  # Alabama
+        2023-10-26: [2023 Green Keeper, 2023 Green]  # Arkansas
+        2023-10-31: [2023 Green Keeper, 2023 Green]  # Alabama
+        2023-11-02: [2021 Pink Keeper, 2021 Pink]  # Arkansas
+        2023-11-11: [2023 Green Keeper, 2023 Green]  # Providence
+        2023-11-17: [2021 Pink Keeper, 2021 Pink]  # Brown
+        2023-11-19: [2023 Green Keeper, 2023 Green]  # Stanford
         # 2024
         2024-08-15: [2021 Pink Keeper, 2021 Pink]  # Baylor
         2024-08-18: [2023 Green Keeper, 2023 Green]  # Northwestern State
