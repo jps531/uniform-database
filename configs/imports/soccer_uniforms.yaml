@@ -1,0 +1,89 @@
+# What Mississippi State soccer wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/soccer_uniforms.yaml.
+#
+# SOURCE. The owner's own records: a graphic of each season's matches, whose
+# totals agree with the season's uniform records graphic on
+# hailstateunis.com. The legacy database has no soccer.
+#
+# GAMES. Each match's jersey and shorts, by date, the team's and, under
+# `keeper`, the goalkeeper's: every match of 2026. The seasons of 2018 to 2025 are still to come.
+#
+# NUMBERS. The one the season's uniform graphic shows in that combination,
+# which can depend on the keeper's kit worn beside it; and in the
+# postseason, the one the match's own graphic shows. The players are from
+# State's record books and match notes.
+#
+# SHORTS. A pair kept from an earlier year keeps that year's name: 2026's
+# maroon and black shorts are 2025's, carried over, as the owner confirms.
+#
+# PATCHES. The NCAA Tournament's, in the years its graphic shows one: 2026's
+# doesn't.
+
+sport: soccer
+reviewed_by: jps531
+slots: [jersey, shorts]
+
+programs:
+  - team: Mississippi State
+    numbers:
+      - { combination: [2026 White, 2026 White], seasons: 2026, number: "19", player: Hailey Johnson }
+      - { game: 2026-09-06, number: "4", player: Kara Harris }
+      - { game: 2026-09-24, number: "4", player: Kara Harris }
+      - { game: 2026-10-02, number: "4", player: Kara Harris }
+      - { game: 2026-10-09, number: "4", player: Kara Harris }
+      - { combination: [2026 Maroon, 2025 Maroon], seasons: 2026, number: "18", player: Kati Anne Shepherd }
+      - { game: 2026-09-11, number: "27", player: Elsa Johnson }
+      - { game: 2026-09-27, number: "17", player: Reganne Morris }
+      - { game: 2026-10-18, number: "27", player: Elsa Johnson }
+      - { combination: [2026 White, 2025 Maroon], seasons: 2026, number: "21", player: Kyli Switalski }
+      - { combination: [2025 Black, 2025 Black], seasons: 2026, number: "25", player: Laila Murillo }
+      - { game: 2026-11-20, number: "24", player: Chiara Tappe }
+    games:
+      # 2026
+      2026-08-12: [2026 White, 2026 White]  # South Alabama
+      2026-08-16: [2026 Maroon, 2025 Maroon]  # UAB
+      2026-08-23: [2026 Maroon, 2025 Maroon]  # Southern Miss
+      2026-08-27: [2026 White, 2025 Maroon]  # Oklahoma State
+      2026-08-30: [2026 Maroon, 2025 Maroon]  # Alcorn State
+      2026-09-03: [2026 White, 2026 White]  # Louisiana
+      2026-09-06: [2026 White, 2026 White]  # Charlotte
+      2026-09-11: [2026 Maroon, 2025 Maroon]  # Ole Miss
+      2026-09-18: [2025 Black, 2025 Black]  # Florida
+      2026-09-24: [2026 White, 2026 White]  # Tennessee
+      2026-09-27: [2026 Maroon, 2025 Maroon]  # Kentucky
+      2026-10-02: [2026 White, 2026 White]  # South Carolina
+      2026-10-09: [2026 White, 2026 White]  # Texas A&M
+      2026-10-15: [2026 White, 2026 White]  # Oklahoma
+      2026-10-18: [2026 Maroon, 2025 Maroon]  # Auburn
+      2026-10-25: [2026 Maroon, 2025 Maroon]  # LSU
+      2026-11-01: [2026 White, 2025 Maroon]  # Alabama
+      2026-11-08: [2026 White, 2026 White]  # Texas
+      2026-11-20: [2025 Black, 2025 Black]  # Samford
+      2026-11-27: [2025 Black, 2025 Black]  # Notre Dame
+    keeper:
+      numbers:
+        - { jersey: 2026 Blue Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
+        - { jersey: 2026 Pink Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
+        - { jersey: 2026 Green Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
+      games:
+        # 2026
+        2026-08-12: [2026 Blue Keeper, 2026 Blue]  # South Alabama
+        2026-08-16: [2026 Blue Keeper, 2026 Blue]  # UAB
+        2026-08-23: [2026 Blue Keeper, 2026 Blue]  # Southern Miss
+        2026-08-27: [2026 Blue Keeper, 2026 Blue]  # Oklahoma State
+        2026-08-30: [2026 Blue Keeper, 2026 Blue]  # Alcorn State
+        2026-09-03: [2026 Blue Keeper, 2026 Blue]  # Louisiana
+        2026-09-06: [2026 Pink Keeper, 2026 Pink]  # Charlotte
+        2026-09-11: [2026 Pink Keeper, 2026 Pink]  # Ole Miss
+        2026-09-18: [2026 Pink Keeper, 2026 Pink]  # Florida
+        2026-09-24: [2026 Pink Keeper, 2026 Pink]  # Tennessee
+        2026-09-27: [2026 Green Keeper, 2026 Green]  # Kentucky
+        2026-10-02: [2026 Pink Keeper, 2026 Pink]  # South Carolina
+        2026-10-09: [2026 Pink Keeper, 2026 Pink]  # Texas A&M
+        2026-10-15: [2026 Blue Keeper, 2026 Blue]  # Oklahoma
+        2026-10-18: [2026 Pink Keeper, 2026 Pink]  # Auburn
+        2026-10-25: [2026 Blue Keeper, 2026 Blue]  # LSU
+        2026-11-01: [2026 Blue Keeper, 2026 Blue]  # Alabama
+        2026-11-08: [2026 Blue Keeper, 2026 Blue]  # Texas
+        2026-11-20: [2026 Blue Keeper, 2026 Blue]  # Samford
+        2026-11-27: [2026 Pink Keeper, 2026 Pink]  # Notre Dame

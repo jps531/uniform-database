@@ -1027,6 +1027,14 @@ State's official box scores, record book and 2018 media guide. The NCAA patch wa
 in 2024, and the Women's College World Series' at both of 2026's games
 there.
 
+**What Mississippi State soccer wore** (`hs_uniforms.py --config
+configs/imports/soccer_uniforms.yaml`), the same way, with the goalkeeper's
+kit beside the team's: jersey and shorts of both in every match of 2026,
+from the owner's season graphics, whose wins, losses and ties in each
+combination agree with the season's records graphic. The seasons of 2018 to
+2025 are still to come. The number can depend on the keeper's kit worn with
+a combination, so some matches have a rule of their own.
+
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
 sport). The old database has no seeds, so a config lists them by
 tournament (an event and the year its season began) and kind, and the
