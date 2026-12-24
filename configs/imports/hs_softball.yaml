@@ -1,0 +1,46 @@
+# Taylorsville softball's state championship series of 2014, 2016, 2017 and
+# 2022, for scripts/database/listed_games.py. hs_baseball.yaml explains the
+# keys, the rounds and the sides.
+#
+# SOURCE. The site owner's own records.
+#
+# SEASONS. Only these games are kept, so each season stores its whole record
+# (wins, losses, ties), given here, and isn't complete. Each season's seeds
+# are in hs_softball_seeds.yaml.
+#
+# GAMES. `score` is Taylorsville's first. Every game was at a stadium neither
+# team calls home, so `side` is the designated home or away team. High school
+# games are seven innings.
+
+sport: softball
+programs:
+  - team: Taylorsville
+    level: high_school
+    source: taylorsville-softball-records
+    event: MHSAA Playoffs
+    seasons:
+      2014:
+        record: [22, 6]
+        coach: Mike Robertson
+        games:
+          - { date: 2014-05-16, opponent: East Webster, side: away, venue: Freedom Ridge Park, score: [2, 3], sub_event: Championship Series, round: Game 1 }
+          - { date: 2014-05-17, opponent: East Webster, side: home, venue: Freedom Ridge Park, score: [4, 12], sub_event: Championship Series, round: Game 2 }
+      2016:
+        record: [25, 4]
+        coach: Mason Grissom
+        games:
+          - { date: 2016-05-12, opponent: East Webster, side: away, venue: Freedom Ridge Park, score: [4, 0], sub_event: Championship Series, round: Game 1 }
+          - { date: 2016-05-13, opponent: East Webster, side: home, venue: Freedom Ridge Park, score: [1, 0], sub_event: Championship Series, round: Game 2 }
+      2017:
+        record: [23, 7]
+        coach: Mason Grissom
+        games:
+          - { date: 2017-05-10, opponent: Mantachie, side: home, venue: Freedom Ridge Park, score: [1, 0], sub_event: Championship Series, round: Game 1 }
+          - { date: 2017-05-11, opponent: Mantachie, side: away, venue: Freedom Ridge Park, score: [8, 2], sub_event: Championship Series, round: Game 2 }
+      2022:
+        record: [23, 7, 2]
+        coach: Adam Evans
+        games:
+          - { date: 2022-05-17, opponent: Vardaman, side: home, venue: Southern Miss Softball Complex, score: [2, 4], sub_event: Championship Series, round: Game 1 }
+          - { date: 2022-05-19, opponent: Vardaman, side: away, venue: Southern Miss Softball Complex, score: [7, 4], sub_event: Championship Series, round: Game 2 }
+          - { date: 2022-05-20, opponent: Vardaman, side: home, venue: Southern Miss Softball Complex, score: [9, 5], sub_event: Championship Series, round: Game 3 }

@@ -295,6 +295,7 @@ venues:
       - { name: Thompson–Boling Arena, last: 2023-08-22 }
   Forbes Field: { city: Pittsburgh, state: PA, opened: 1909, closed: 1970, home: [Duquesne] }
   Founders Park: { city: Columbia, state: SC, home: [South Carolina] }
+  Freedom Ridge Park: { city: Ridgeland, state: MS }
   Gator Bowl Stadium: { city: Jacksonville, state: FL, opened: 1928, closed: 1994 }
   Gentile Arena: { city: Chicago, state: IL, opened: 1996, home: [Loyola Chicago] }
   Georgia Dome: { city: Atlanta, state: GA, opened: 1992, closed: 2017 }
@@ -585,6 +586,7 @@ venues:
     closed: 2016
     former_names:
       - { name: Hughes Stadium, last: 2002-12-31 }
+  Southern Miss Softball Complex: { city: Hattiesburg, state: MS, opened: 2002, home: [Southern Miss] }  # opened: southernmiss.com, April 2, 2002
   # Wikipedia: 1935 to 1948
   Spartan Stadium:
     city: East Lansing

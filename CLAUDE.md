@@ -70,7 +70,9 @@ sports without structural change.
    `configs/imports/softball.yaml` (2015 on in full, the SEC and NCAA
    tournaments from 2012; no --dump needed); Taylorsville
    baseball's playoff games (2006's final, and 2011 on) are the owner's own
-   list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`); and
+   list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`),
+   and so are Taylorsville softball's state championship series
+   (`--config configs/imports/hs_softball.yaml`); and
    Mississippi State baseball's uniforms through
    `hs_uniforms.py --config configs/imports/baseball_uniforms.yaml`.
    Tournament seeds load from a reviewed config a sport
@@ -79,7 +81,7 @@ sports without structural change.
    (`configs/imports/baseball_seeds.yaml`, `softball_seeds.yaml`, `mens_basketball_seeds.yaml`,
    `womens_basketball_seeds.yaml`), and Raleigh's and Taylorsville's region
    finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
-   `hs_baseball_seeds.yaml`).
+   `hs_baseball_seeds.yaml`, `hs_softball_seeds.yaml`).
    Conference history (`scripts/database/conferences.py`,
    `configs/conferences.yaml`, by school year, with each conference's level:
    FBS, Division II, NAIA) covers Division I in all
@@ -92,14 +94,15 @@ sports without structural change.
    CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
-   softball, Mississippi State soccer and volleyball, then football for
+   softball (done), Mississippi State soccer and volleyball, then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
    `configs/imports/usm_baseball_uniforms.yaml` (no --dump needed), and
-   Taylorsville baseball's in `hs_baseball_uniforms.yaml`, and Mississippi
-   State softball's in `softball_uniforms.yaml`. Their
+   Taylorsville baseball's in `hs_baseball_uniforms.yaml`, its softball's in
+   `hs_softball_uniforms.yaml`, and Mississippi State softball's in
+   `softball_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -364,7 +367,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   State softball
             listed_games.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   games the owner lists in full in a config
-                                                  (Taylorsville baseball's playoffs), into Postgres
+                                                  (Taylorsville baseball's playoffs; --config
+                                                  hs_softball.yaml for its softball's state
+                                                  championship series), into Postgres
             hs_uniforms.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   what they wore in each game: the dump's
@@ -379,7 +384,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   hs_baseball_uniforms.yaml (no --dump) for
                                                   Taylorsville baseball, and
                                                   softball_uniforms.yaml (no --dump) for
-                                                  Mississippi State softball
+                                                  Mississippi State softball, and
+                                                  hs_softball_uniforms.yaml (no --dump) for
+                                                  Taylorsville softball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked

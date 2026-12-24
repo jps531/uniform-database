@@ -1,0 +1,32 @@
+# What Taylorsville softball wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/hs_softball_uniforms.yaml.
+#
+# SOURCE. The site owner's own records of each game's jersey and pants.
+#
+# GAMES. Every state championship game in hs_softball.yaml, by date.
+#
+# NUMBERS. 26 on every jersey, by the owner's choice: Lauren Stringer's, who
+# played from 2014 to 2018.
+
+sport: softball
+reviewed_by: jps531
+slots: [jersey, pants]
+
+programs:
+  - team: Taylorsville
+    numbers:
+      - { number: "26", player: Lauren Stringer }
+    games:
+      # 2014
+      2014-05-16: [2014 Green, 2014 White]  # East Webster
+      2014-05-17: [2014 White, 2014 White]  # East Webster
+      # 2016
+      2016-05-12: [2016 Green, 2016 White]  # East Webster
+      2016-05-13: [2016 White, 2016 White]  # East Webster
+      # 2017
+      2017-05-10: [2016 White, 2016 White]  # Mantachie
+      2017-05-11: [2016 Green, 2016 White]  # Mantachie
+      # 2022
+      2022-05-17: [2022 White, 2022 Green]  # Vardaman
+      2022-05-19: [2022 Gray Pinstripes, 2022 Gray Pinstripes]  # Vardaman
+      2022-05-20: [2022 Gray Pinstripes, 2022 Gray Pinstripes]  # Vardaman

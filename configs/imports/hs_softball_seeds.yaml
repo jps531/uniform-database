@@ -1,0 +1,32 @@
+# Region finishes in high school softball's MHSAA playoffs, for
+# scripts/database/seeds.py: where Taylorsville and the team it met for the
+# state championship finished in their own regions that season
+# (docs/schema.md, "Tournament seeds").
+#
+# SOURCE. The site owner's own records. In 2014 softball had Taylorsville in
+# Region 8 of Class 2A and baseball in Region 7 (hs_baseball_seeds.yaml), as
+# the owner confirms.
+
+sport: softball
+
+tournaments:
+  - event: MHSAA Playoffs
+    season: 2014
+    region:
+      Region 4-2A: { East Webster: 1 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2016
+    region:
+      Region 4-2A: { East Webster: 1 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2017
+    region:
+      Region 1-2A: { Mantachie: 1 }
+      Region 8-2A: { Taylorsville: 1 }
+  - event: MHSAA Playoffs
+    season: 2022
+    region:
+      Region 4-1A: { Vardaman: 1 }
+      Region 7-1A: { Taylorsville: 1 }
