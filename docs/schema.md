@@ -1048,6 +1048,8 @@ sport's own seasons, so Southern Miss's move to the Sun Belt in 2022 is
 football's 2022 season and baseball's 2023. `sports.spring` marks the sports
 whose season's year is the one the school year ends in; `conference_names`
 keeps school years, and `program_conferences` turns them into seasons too.
+A span with no end runs on until someone ends it, so the list is checked for the
+new year's moves every July 1 (CONTRIBUTING.md, "Every July 1").
 
 A load checks the list against the games: a game counted as a conference game
 must be between two teams of one conference that season. One with a team whose
