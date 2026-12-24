@@ -327,14 +327,15 @@ sources:
       conference each game counted in.
     retrieved: 2026-12-23
   owner-conference-research:
-    name: The site owner's research on opponents' conferences
+    name: The site owner's research on opponents' conferences and levels
     # No url: the page or guide behind each season is beside it in
     # configs/conferences.yaml.
     publisher: Uniform Database
     used_for: >-
       The conferences of opponents in seasons no list covers, from school
-      record books, media guides and web pages, and from Wikipedia.
-    retrieved: 2026-12-23
+      record books, media guides and web pages, and from Wikipedia; and the
+      level of six opponents no source gave.
+    retrieved: 2026-12-24
   wikipedia-conferences:
     name: Wikipedia conference and team pages
     publisher: Wikipedia
