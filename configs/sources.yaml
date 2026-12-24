@@ -182,6 +182,14 @@ sources:
       tournament games since 2012, and the round of each; and each season
       since 2015's combinations, with their records and the numbers shown.
     retrieved: 2026-12-23
+  hailstateunis-soccer:
+    name: Hail State Unis soccer history
+    publisher: Hail State Unis
+    url: https://www.hailstateunis.com/postseason-soccer-uni-history.html
+    used_for: >-
+      The round of each of Mississippi State soccer's SEC and NCAA
+      tournament matches since 2018.
+    retrieved: 2026-12-24
   usm-baseball-record-book:
     name: Southern Miss Baseball 2026 Record Book
     publisher: Southern Miss Athletics

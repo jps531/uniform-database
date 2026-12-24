@@ -884,7 +884,7 @@ score (LSU in 2024) and one match's overtimes (Texas A&M in 2022), and the
 notes leave the conference star off 2026's win over Alabama, all corrected in
 the config.
 
-Every match has its stadium, by the box scores: `home_venues` gives each
+Tournament rounds are the owner's, from hailstateunis.com. Every match has its stadium, by the box scores: `home_venues` gives each
 host's, one apiece in these seasons, and a neutral site is on its `games`
 entry.
 
