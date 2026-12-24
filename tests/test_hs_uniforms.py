@@ -1081,6 +1081,39 @@ def test_a_program_that_lists_its_own_games_problems(mbk):
     assert "with --dump" in e.value.lines[0]
 
 
+KEEPER = {
+    "numbers": [{"jersey": "2020 White", "number": "00", "player": "Mac Titus"}],
+    "patches": [{"token": "NCAA", "games": ["2020-01-01 game 2"]}],
+    "files": [{"element": "2020 White", "file": "2020 White 1"}],
+    "unconfirmed": [{"games": ["2020-01-01 game 2"], "reason": "Not seen."}],
+    "games": {"2020-01-01 game 2": ["2020 White", "2020 White"]},
+}
+
+
+def test_keepers_kits_are_checked_as_the_teams_are(mbk, capsys):
+    """A `keeper` section has its own rules and games; its problems say so, and its games are among the team's."""
+    result = own(mbk, keeper=KEEPER)
+    (p,) = result["programs"]
+    (kit,) = p["keeper"]["games"]
+    assert (kit["number"], kit["player"], kit["patches"]) == ("00", "Mac Titus", [("jersey", "NCAA")])
+    assert own(mbk)["programs"][0]["keeper"] is None
+    hs_uniforms.report(result)
+    assert "Mississippi State keepers: 1 games, 1 combinations" in capsys.readouterr().out
+    text = own_problems(mbk, keeper={**KEEPER, "games": {"2020-02-02": ["No Such", "2020 White"]}})
+    assert "Keeper: Mississippi State 2020-02-02: 'No Such' is not a" in text
+    assert "Keeper: Mississippi State 2020-02-02: the team has no uniform listed that day." in text
+
+
+def test_a_fall_sports_spring_game_is_in_its_season():
+    """Soccer's match of February 2021 takes 2020's number rules, where softball's game takes 2021's."""
+    rule = hs_uniforms.number_rule({"number": "7", "seasons": 2020}, 1)
+    program = {"team": "X", "numbers": [rule], "files": [], "patches": [], "unconfirmed": [], "keeper": None,
+               "games": {"2020-09-18": ["2020 Maroon"], "2021-02-28": ["2020 Maroon"]}}  # fmt: skip
+    for sport, numbers in (("soccer", ["7", "7"]), ("softball", ["7", None])):
+        worn, _ = hs_uniforms.build_worn(program, ["jersey"], sport, {"jersey": {"2020 Maroon": {}}}, {}, set())
+        assert [g["number"] for g in worn["games"]] == numbers
+
+
 def test_a_program_that_lists_its_own_games_loads(mbk, database, capsys):
     """A game is found by its date and doubleheader game; one the database lacks is counted; no dump is needed."""
     own(mbk)
@@ -1104,3 +1137,19 @@ def test_a_program_that_lists_its_own_games_loads(mbk, database, capsys):
         database,
         "SELECT g.game_of_day, a.unconfirmed_reason FROM appearances a JOIN games g ON g.id = a.game_id ORDER BY 1",
     ) == [(1, "No photo."), (2, None)]
+    # The keeper's kit goes beside the team's, with its own patch, file and number; a rerun without one clears it.
+    kits = (
+        "SELECT g.game_of_day, k.number, k.player, k.unconfirmed_reason, k.combination_id = a.combination_id "
+        "FROM appearance_keepers k JOIN appearances a ON a.id = k.appearance_id JOIN games g ON g.id = a.game_id"
+    )
+    marks = "SELECT (SELECT count(*) FROM {0} WHERE keeper), (SELECT count(*) FROM {0} WHERE NOT keeper)"
+    own(mbk, keeper=KEEPER)
+    for _ in range(2):
+        assert hs_uniforms.main(run) == 0
+        assert "keeper kits recorded: 1" in capsys.readouterr().out
+        assert helpers.rows(database, kits) == [(2, "00", "Mac Titus", "Not seen.", True)]
+        assert helpers.rows(database, marks.format("appearance_tokens")) == [(1, 1)]
+        assert helpers.rows(database, marks.format("appearance_files"))[0][0] > 0
+    own(mbk)
+    assert hs_uniforms.main(run) == 0
+    assert helpers.rows(database, kits) == [] and helpers.rows(database, marks.format("appearance_tokens")) == [(0, 1)]
