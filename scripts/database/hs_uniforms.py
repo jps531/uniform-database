@@ -33,7 +33,8 @@ A soccer program that lists its games also gives its goalkeepers' kits in a
 `keeper` section, with its own `numbers`, `files`, `patches`, `games` and
 `unconfirmed`, checked the same way; a game it leaves out has a keeper's kit
 that isn't known. It loads into `appearance_keepers`, each kit with the
-number and player its rules give it.
+number and player its rules give it. A volleyball program gives its
+libero's jersey the same way, in a `libero` section, into the same table.
 
 NUMBERS. A program's `numbers` rules (see hs_uniforms.yaml) give each game
 a number and, where known, its player: the narrowest rule that covers the
@@ -109,6 +110,10 @@ LEGACY = {
 }
 COMBINATION = ("combination", "comboID", "cName", "cImage")
 KIND = ("colorway", "finish", "design", "sequence")
+BESIDE = (
+    "keeper",
+    "libero",
+)  # the section for the kit worn beside the team's: soccer's goalkeeper, volleyball's libero
 FALL = ("football", "soccer", "volleyball")  # a season is the fall's, with the games after New Year's
 
 
@@ -315,9 +320,10 @@ def worn_program(program: dict, slots: list) -> dict:
         wrong.append(f"{team} unconfirmed: list groups of games (their dates) and a reason.")
     if wrong:
         raise Problems(wrong)
-    keeper = program.get("keeper")
+    beside = next((section for section in BESIDE if program.get(section)), None)
+    keeper = program.get(beside)
     return {**program, "numbers": rules, "games": games, "files": files, "patches": patches,
-            "unconfirmed": unconfirmed, "keeper": worn_program({**keeper, "team": team}, slots) if keeper else None}  # fmt: skip
+            "unconfirmed": unconfirmed, "beside": beside, "keeper": worn_program({**keeper, "team": team}, slots) if keeper else None}  # fmt: skip
 
 
 def load_config(root: Path, path: Path = CONFIG) -> dict:
@@ -481,12 +487,14 @@ def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: 
     keeper = None
     if program["keeper"]:
         keeper, wrong = build_worn(program["keeper"], slots, sport, known, by_element, patches)
-        problems += [f"Keeper: {line}" for line in wrong]
+        label = program["beside"].title()
+        problems += [f"{label}: {line}" for line in wrong]
         stray = sorted(set(program["keeper"]["games"]) - set(program["games"]))
-        problems += [f"Keeper: {team} {day}: the team has no uniform listed that day." for day in stray]
+        problems += [f"{label}: {team} {day}: the team has no uniform listed that day." for day in stray]
     return {
         "team": team,
         "keeper": keeper,
+        "beside": program["beside"],
         "schema": None,
         "event_patches": None,
         "event_patches_from": None,
@@ -671,6 +679,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
             {
                 "team": team,
                 "keeper": None,
+                "beside": None,
                 "schema": schema,
                 "event_patches": program.get("event_patches"),
                 "event_patches_from": program.get("event_patches_from"),
@@ -870,12 +879,13 @@ def row_note(row: dict) -> str | None:
 
 
 def report(result: dict, log=print) -> None:
-    """Print what an import would write, program by program and its keepers' kits, with each split row."""
+    """Print what an import would write, program by program and its keepers' or liberos' kits, with each split row."""
+    beside = {p["team"]: p.get("beside") for p in result["programs"]}
     for p, keeper in kits(result):
         rows = p["legacy_rows"]
         unworn = [r for r in rows if not r["spans"]]
         log(
-            f"{p['team']}{' keepers' if keeper else ''}: {len(p['games'])} games, {len(p['combinations'])} combinations, "
+            f"{p['team']}{f' {beside[p["team"]]}s' if keeper else ''}: {len(p['games'])} games, {len(p['combinations'])} combinations, "
             f"from {sum(1 for r in rows if r['kind'] == 'combination')} legacy combinations."
         )
         for r in rows:

@@ -151,7 +151,8 @@ sources write to them:
   team's: a combination of the same program, with the number and player to
   show on it, and why it isn't certain, if it isn't. No row means it isn't
   known. A row of `appearance_files` or `appearance_tokens` marked `keeper`
-  is about this kit.
+  is about this kit. In volleyball it is the libero's jersey, one of the
+  team's own in another color.
 - `appearance_files`: which file to show for one game in place of the
   combination's, one per slot and view: a player's number and name on the
   day he had a memorable game, or one bowl's drawing where an element has
@@ -1051,6 +1052,13 @@ kit beside the team's: jersey and shorts of both in every match of 2018 to
 2026, from the owner's season graphics and notes, whose wins, losses and ties
 in each combination agree with the season's records graphic. The number can depend on the keeper's kit worn with
 a combination, so some matches have a rule of their own.
+
+**What Mississippi State volleyball wore** (`hs_uniforms.py --config
+configs/imports/volleyball_uniforms.yaml`), the same way, with the libero's
+jersey beside the team's (`libero`, loaded into `appearance_keepers`): both
+jerseys in every match of 2021 to 2026, from the owner's season graphics and
+notes, whose wins and losses in each combination agree with the season's
+records graphic.
 
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
 sport). The old database has no seeds, so a config lists them by
