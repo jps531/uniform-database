@@ -1,0 +1,142 @@
+# The volleyball import: what scripts/database/baseball_games.py loads with
+# --config configs/imports/volleyball.yaml, and how each difference between
+# the sources was settled. configs/imports/baseball.yaml explains the keys.
+#
+# SOURCES. Mississippi State's own statistics, one PDF a season (2025's are in
+# its final match notes), which list every match with its sets. They were
+# checked against State's 2026 record book, match by match, and give each
+# season's stated record. All stay in cache/, out of git. The tournaments'
+# rounds are the owner's, from hailstateunis.com.
+#
+# A match's score is the sets each team won.
+#
+# THE RECORD BOOK, where it differs: it lists two exhibitions, at Southern
+# Miss on 2021-08-20 and against Louisiana on 2022-08-20, which its records
+# leave out; it leaves out Auburn on 2024-10-13, which its record counts; and
+# it has UAB on 2024-08-31 as a neutral site, though it was at UAB's arena,
+# and 2025's two matches in Hattiesburg as home ones.
+#
+# The legacy database has no volleyball, so no --dump is needed.
+
+sport: volleyball
+
+programs:
+  - team: Mississippi State
+    seasons: [2021, 2022, 2023, 2024, 2025, 2026]
+    full_from: 2021
+    through: 2026
+    guides:
+      - { url: "https://static.hailstate.com/custompages/stats/vb/2021/vb_stats_2021.pdf", pages: [1, 1], layout: volleyball, source: msu-volleyball-statistics }
+      - { url: "https://static.hailstate.com/custompages/stats/vb/2022/vb_stats_2022.pdf", pages: [1, 1], layout: volleyball, source: msu-volleyball-statistics }
+      - { url: "https://static.hailstate.com/custompages/stats/vb/2023/vb_stats_2023.pdf", pages: [1, 1], layout: volleyball, source: msu-volleyball-statistics }
+      - { url: "https://static.hailstate.com/custompages/stats/vb/2024/vb_stats_2024.pdf", pages: [1, 1], layout: volleyball, source: msu-volleyball-statistics }
+      - { url: "https://static.hailstate.com/custompages/pdf/vb/2025/1217_FinalNotes.pdf", pages: [3, 3], layout: volleyball, source: msu-volleyball-notes-2025 }
+      # Conference matches, then the others.
+      - { url: "https://static.hailstate.com/custompages/stats/vb/2026/vb_stats_2026.pdf", pages: [1, 2], layout: volleyball, source: msu-volleyball-statistics }
+
+# The statistics name no coach; the record book and the notes do.
+coaches:
+  Mississippi State:
+    2021: Julie Darty Dennis
+    2022: Julie Darty Dennis
+    2023: Julie Darty Dennis
+    2024: Julie Darty Dennis
+    2025: Julie Darty Dennis
+    2026: Julie Darty Dennis
+
+names:
+  Ball St.: Ball State
+  Eastern Ky.: Eastern Kentucky
+  Georgia St.: Georgia State
+  La.-Monroe: ULM
+  Middle Tenn.: Middle Tennessee
+  North Ala.: North Alabama
+  Southeast Mo. St.: Southeast Missouri State
+  Western Mich.: Western Michigan
+
+# Where each host played, by the box scores and, for 2025, the match notes.
+home_venues:
+  Alabama: Foster Auditorium
+  Arkansas: Barnhill Arena
+  Auburn: Neville Arena
+  Florida: "Stephen C. O'Connell Center"
+  Georgia: Stegeman Coliseum
+  Georgia Tech: "O'Keefe Gymnasium"
+  Houston Cougars: Fertitta Center
+  Kennesaw State: KSU Convocation Center
+  Kentucky: Memorial Coliseum (KY)
+  LSU: Pete Maravich Assembly Center
+  Lipscomb: Allen Arena
+  Louisiana: Earl K. Long Gymnasium
+  Memphis: Elma Roane Fieldhouse
+  Michigan: Cliff Keen Arena
+  Middle Tennessee: Alumni Memorial Gym
+  Mississippi State: Newell-Grissom Building
+  Missouri: Hearnes Center
+  Notre Dame: Purcell Pavilion at the Joyce Center
+  Oklahoma: McCasland Field House
+  Ole Miss: Gillom Athletics Performance Center
+  Samford: Pete Hanna Center
+  South Alabama: Jaguar Gymnasium
+  South Carolina: Carolina Volleyball Center
+  Southern Miss: Southern Miss Wellness Center
+  Tennessee: Food City Center
+  Texas: Gregory Gymnasium
+  Texas A&M: Reed Arena
+  Tulane: Avron B. Fogelman Arena
+  UAB: Bartow Arena
+  UCF: The Venue at UCF
+  Vanderbilt: Memorial Gymnasium (TN)
+  Wake Forest: Reynolds Gymnasium
+
+# Neutral sites.
+venues:
+  Alaska Airlines Arena: { city: Seattle, state: WA }
+  Allen Arena: { city: Nashville, state: TN }
+  Alumni Memorial Gym: { city: Murfreesboro, state: TN }
+  Avron B. Fogelman Arena: { city: New Orleans, state: LA }
+  Cliff Keen Arena: { city: Ann Arbor, state: MI }
+  Earl K. Long Gymnasium: { city: Lafayette, state: LA }
+  Elma Roane Fieldhouse: { city: Memphis, state: TN }
+  Enmarket Arena: { city: Savannah, state: GA }
+  Fertitta Center: { city: Houston, state: TX }
+  Jaguar Gymnasium: { city: Mobile, state: AL }
+  KSU Convocation Center: { city: Kennesaw, state: GA }
+  "O'Keefe Gymnasium": { city: Atlanta, state: GA }
+  Purcell Pavilion at the Joyce Center: { city: Notre Dame, state: IN }
+  Ramsey Center: { city: Athens, state: GA }
+  Rupp Arena: { city: Lexington, state: KY }
+  Southern Miss Wellness Center: { city: Hattiesburg, state: MS }
+  The Venue at UCF: { city: Orlando, state: FL }
+
+games:
+  # -------------------------------------------- hosts away from their usual floor
+  - { team: Mississippi State, date: 2024-11-20, opponent: Kentucky, venue: Rupp Arena }
+  - { team: Mississippi State, date: 2025-10-19, opponent: Georgia, venue: Ramsey Center }
+  # -------------------------------------------- neutral sites
+  - { team: Mississippi State, date: 2021-09-03, opponent: McNeese State, game: 1, venue: Fertitta Center }
+  - { team: Mississippi State, date: 2021-09-04, opponent: ULM, venue: Fertitta Center }
+  # Its box score names no site; the host's match that night and the next day's were here.
+  - { team: Mississippi State, date: 2021-09-09, opponent: Indiana, game: 1, venue: "O'Keefe Gymnasium" }
+  - { team: Mississippi State, date: 2021-09-10, opponent: Oklahoma, venue: "O'Keefe Gymnasium" }
+  - { team: Mississippi State, date: 2022-08-26, opponent: Milwaukee, venue: Purcell Pavilion at the Joyce Center }
+  - { team: Mississippi State, date: 2022-09-03, opponent: Oklahoma, game: 1, venue: Allen Arena }
+  - { team: Mississippi State, date: 2022-09-03, opponent: Ball State, game: 2, venue: Allen Arena }
+  - { team: Mississippi State, date: 2022-09-15, opponent: Bowling Green, venue: Cliff Keen Arena }
+  - { team: Mississippi State, date: 2023-09-02, opponent: FIU, venue: The Venue at UCF }
+  - { team: Mississippi State, date: 2023-09-08, opponent: Western Michigan, venue: KSU Convocation Center }
+  - { team: Mississippi State, date: 2023-09-10, opponent: Wake Forest, venue: KSU Convocation Center }
+  - { team: Mississippi State, date: 2024-09-14, opponent: ULM, venue: Avron B. Fogelman Arena }
+  - { team: Mississippi State, date: 2024-09-15, opponent: Grambling, venue: Avron B. Fogelman Arena }
+  - { team: Mississippi State, date: 2025-09-05, opponent: UT Martin, venue: Alumni Memorial Gym }
+  - { team: Mississippi State, date: 2025-09-07, opponent: Marist, venue: Alumni Memorial Gym }
+  - { team: Mississippi State, date: 2025-09-13, opponent: Mercer, venue: Southern Miss Wellness Center }
+  - { team: Mississippi State, date: 2026-08-28, opponent: Georgia State, venue: Jaguar Gymnasium }
+  - { team: Mississippi State, date: 2026-08-30, opponent: Rice, venue: Jaguar Gymnasium }
+  - { team: Mississippi State, date: 2026-09-11, opponent: Alcorn State, venue: Elma Roane Fieldhouse }
+  - { team: Mississippi State, date: 2026-09-18, opponent: Jackson State, venue: Earl K. Long Gymnasium }
+  - { team: Mississippi State, date: 2026-09-19, opponent: UT Arlington, venue: Earl K. Long Gymnasium }
+  # -------------------------------------------- the SEC and NCAA tournaments
+  - { team: Mississippi State, date: 2021-12-03, opponent: Hawaii, venue: Alaska Airlines Arena, event: NCAA Tournament, round: Round of 64 }
+  - { team: Mississippi State, date: 2025-11-21, opponent: Vanderbilt, venue: Enmarket Arena, event: SEC Tournament, round: First Round }
+  - { team: Mississippi State, date: 2026-11-21, opponent: Georgia, venue: Enmarket Arena, event: SEC Tournament, round: Second Round }

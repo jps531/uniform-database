@@ -47,6 +47,7 @@ venues:
   Addition Financial Arena: { city: Orlando, state: FL, home: [UCF] }
   Alabama Soccer Complex: { city: Tuscaloosa, state: AL, home: [Alabama] }
   Alamodome: { city: San Antonio, state: TX, opened: 1993, home: [UTSA] }
+  Alaska Airlines Arena: { city: Seattle, state: WA }
   # Wikipedia: May 2014
   Albertsons Stadium:
     city: Boise
@@ -56,8 +57,10 @@ venues:
     former_names:
       - { name: Bronco Stadium, last: 2014-04-30 }
   Alex Box Stadium: { city: Baton Rouge, state: LA, opened: 2009, home: [LSU] }
+  Allen Arena: { city: Nashville, state: TN, home: [Lipscomb] }
   Allen E. Paulson Stadium: { city: Statesboro, state: GA, opened: 1984, home: [Georgia Southern] }
   Aloha Stadium: { city: Honolulu, state: HI, opened: 1975, closed: 2020 }
+  Alumni Memorial Gym: { city: Murfreesboro, state: TN, home: [Middle Tennessee] }
   Alumni Stadium (IN): { city: South Bend, state: IN, home: [Notre Dame] }
   Amalie Arena: { city: Tampa, state: FL, opened: 1996 }
   American Airlines Center: { city: Dallas, state: TX, opened: 2001 }
@@ -78,8 +81,11 @@ venues:
   Auburn Soccer Complex: { city: Auburn, state: AL, home: [Auburn] }
   AutoZone Park: { city: Memphis, state: TN, opened: 2000, home: [Memphis] }
   Autzen Stadium: { city: Eugene, state: OR, opened: 1967, home: [Oregon] }
+  Avron B. Fogelman Arena: { city: New Orleans, state: LA, home: [Tulane] }
   Baha Mar Convention Center: { city: Nassau }
   Bank of America Stadium: { city: Charlotte, state: NC, opened: 1996 }
+  Barnhill Arena: { city: Fayetteville, state: AR, home: [Arkansas] }
+  Bartow Arena: { city: Birmingham, state: AL, home: [UAB] }
   Baum–Walker Stadium: { city: Fayetteville, state: AR, home: [Arkansas] }
   Beaver Stadium: { city: University Park, state: PA, opened: 1960, home: [Penn State] }
   Bell Soccer Complex: { city: Lexington, state: KY, home: [Kentucky], aliases: [Wendell & Vickie Bell Soccer Complex] }
@@ -160,6 +166,7 @@ venues:
     former_names:
       - { name: Florida Citrus Bowl, first: 1983-01-01, last: 2013-12-31 }
   "Cardinal Stadium (Louisville)": { city: Louisville, state: KY, opened: 1956, home: [Louisville Cardinals] }
+  Carolina Volleyball Center: { city: Columbia, state: SC, home: [South Carolina] }
   Carter-Finley Stadium: { city: Raleigh, state: NC, opened: 1966, home: [NC State] }
   # Wikipedia: 2007 to September 2012
   Centennial Bank Stadium:
@@ -187,6 +194,7 @@ venues:
     aliases: [Charles Schwab Field Omaha]
     former_names:
       - { name: TD Ameritrade Park, last: 2021-12-31 }
+  Cliff Keen Arena: { city: Ann Arbor, state: MI, home: [Michigan] }
   Cobb Stadium: { city: Coral Gables, state: FL, home: [Miami] }
   Coleman Coliseum: { city: Tuscaloosa, state: AL, opened: 1968, home: [Alabama] }
   Colonial Hall: { city: White Sulphur Springs, state: WV }
@@ -246,9 +254,12 @@ venues:
     former_names:
       - { name: Ficklen Memorial Stadium, last: 1994-03-31 }
   Dudy Noble Field: { city: Starkville, state: MS, home: [Mississippi State] }
+  Earl K. Long Gymnasium: { city: Lafayette, state: LA, home: [Louisiana] }
   Eddie Stanky Field: { city: Mobile, state: AL, home: [South Alabama] }
   Elizabeth Lyle Robbie Stadium: { city: St. Paul, state: MN, home: [Minnesota] }
   Ellis Field: { city: College Station, state: TX, home: [Texas A&M] }
+  Elma Roane Fieldhouse: { city: Memphis, state: TN, home: [Memphis] }
+  Enmarket Arena: { city: Savannah, state: GA }
   # Wikipedia: July 1, 2018
   Enterprise Center:
     city: St. Louis
@@ -276,6 +287,7 @@ venues:
   FedExForum: { city: Memphis, state: TN, opened: 2004, home: [Memphis] }
   FedExPark: { city: Memphis, state: TN, opened: 1972, home: [Memphis] }
   Ferrell Center: { city: Waco, state: TX, opened: 1988, home: [Baylor] }
+  Fertitta Center: { city: Houston, state: TX, home: [Houston Cougars] }
   # Wikipedia: rebuilt and renamed 1981; August 29, 2022
   FirstBank Stadium:
     city: Nashville
@@ -306,6 +318,7 @@ venues:
     former_names:
       - { name: Thompson–Boling Arena, last: 2023-08-22 }
   Forbes Field: { city: Pittsburgh, state: PA, opened: 1909, closed: 1970, home: [Duquesne] }
+  Foster Auditorium: { city: Tuscaloosa, state: AL, home: [Alabama] }
   Founders Park: { city: Columbia, state: SC, home: [South Carolina] }
   Freedom Ridge Park: { city: Ridgeland, state: MS }
   Gator Bowl Stadium: { city: Jacksonville, state: FL, opened: 1928, closed: 1994 }
@@ -315,7 +328,9 @@ venues:
   Gerald J. Ford Stadium: { city: University Park, state: TX, opened: 2000, home: [SMU] }
   Gill Coliseum: { city: Corvallis, state: OR, opened: 1949, home: [Oregon State] }
   Gillette Stadium: { city: Foxborough, state: MA, opened: 2002, home: [UMass] }
+  Gillom Athletics Performance Center: { city: Oxford, state: MS, home: [Ole Miss] }
   Globe Life Field: { city: Arlington, state: TX }
+  Gregory Gymnasium: { city: Austin, state: TX, home: [Texas] }
   Hancock Whitney Stadium: { city: Mobile, state: AL, opened: 2020, home: [South Alabama] }
   # Wikipedia: 2010 to August 2016
   Hard Rock Stadium:
@@ -325,6 +340,7 @@ venues:
     opened: 1987
     former_names:
       - { name: Sun Life Stadium, first: 2010-01-01, last: 2016-07-31 }
+  Hearnes Center: { city: Columbia, state: MO, home: [Missouri] }
   Hoover Metropolitan Stadium: { city: Hoover, state: AL, opened: 1988, home: [Samford] }
   Houchens Industries-L.T. Smith Stadium: { city: Bowling Green, state: KY, home: [Western Kentucky] }
   Humphrey Coliseum: { city: Starkville, state: MS, opened: 1975, home: [Mississippi State] }
@@ -343,6 +359,7 @@ venues:
       - { name: State Fair Stadium, last: 1980-12-31 }
   Iowa Soccer Complex: { city: Iowa City, state: IA, home: [Iowa] }
   J. C. Love Field: { city: Ruston, state: LA, opened: 1971, home: [Louisiana Tech] }
+  Jaguar Gymnasium: { city: Mobile, state: AL, home: [South Alabama] }
   Jerry Richardson Stadium: { city: Charlotte, state: NC, opened: 2011, home: [Charlotte] }
   # Wikipedia: 1980 to 2022
   JMA Wireless Dome:
@@ -405,6 +422,7 @@ venues:
     opened: 1973
     former_names:
       - { name: Commonwealth Stadium, last: 2017-04-30 }
+  KSU Convocation Center: { city: Kennesaw, state: GA, home: [Kennesaw State] }
   Kyle Field: { city: College Station, state: TX, opened: 1905, home: [Texas A&M] }
   # Wikipedia: 1998 to 2018, and to 2023
   "L&N Federal Credit Union Stadium":
@@ -447,6 +465,8 @@ venues:
     former_names:
       - { name: Romney Stadium, last: 2015-03-31 }
   McCamish Pavilion: { city: Atlanta, state: GA, opened: 1956, home: [Georgia Tech] }
+  McCasland Field House: { city: Norman, state: OK, home: [Oklahoma] }
+  Memorial Coliseum (KY): { city: Lexington, state: KY, home: [Kentucky] }
   "Memorial Gymnasium (TN)": { city: Nashville, state: TN, opened: 1952, home: [Vanderbilt] }
   "Memorial Stadium (Bloomington, IN)": { city: Bloomington, state: IN, home: [Indiana] }
   "Memorial Stadium (Champaign, IL)": { city: Champaign, state: IL, opened: 1923, home: [Illinois] }
@@ -500,6 +520,7 @@ venues:
     opened: 2010
     former_names:
       - { name: Auburn Arena, last: 2022-03-03 }
+  Newell-Grissom Building: { city: Starkville, state: MS, home: [Mississippi State] }
   # Wikipedia: 1962
   Neyland Stadium:
     city: Knoxville
@@ -522,10 +543,12 @@ venues:
     opened: 2002
     former_names:
       - { name: Reliant Stadium, last: 2014-02-28 }
+  "O'Keefe Gymnasium": { city: Atlanta, state: GA, home: [Georgia Tech] }
   Ole Miss Soccer Stadium: { city: Oxford, state: MS, home: [Ole Miss] }
   Orange Beach Sportsplex: { city: Orange Beach, state: AL }
   Orleans Arena: { city: Las Vegas, state: NV, opened: 2003 }
   Pat Kenelly Diamond: { city: Hammond, state: LA, home: [SE Louisiana] }
+  Pete Hanna Center: { city: Homewood, state: AL, home: [Samford] }
   Pete Maravich Assembly Center: { city: Baton Rouge, state: LA, opened: 1972, home: [LSU] }
   Pete Taylor Park: { city: Hattiesburg, state: MS, opened: 1985, home: [Southern Miss] }
   Pinnacle Bank Arena: { city: Lincoln, state: NE, opened: 2013 }
@@ -542,6 +565,8 @@ venues:
     former_names:
       - { name: Cardinal Stadium, last: 2009-12-31 }
   Prudential Center: { city: Newark, state: NJ, opened: 2007 }
+  Purcell Pavilion at the Joyce Center: { city: Notre Dame, state: IN, home: [Notre Dame] }
+  Ramsey Center: { city: Athens, state: GA, home: [Georgia] }
   Ray Stadium: { city: Meridian, state: MS }
   Raymond James Stadium: { city: Tampa, state: FL, opened: 1998, home: [USF] }
   Razorback Field: { city: Fayetteville, state: AR, home: [Arkansas] }
@@ -561,6 +586,7 @@ venues:
     aliases: [M.M. Roberts Stadium]
     former_names:
       - { name: M. M. Roberts Stadium, last: 2025-12-31 }
+  Reynolds Gymnasium: { city: Winston-Salem, state: NC, home: [Wake Forest] }
   Rice Stadium: { city: Houston, state: TX, home: [Houston Cougars, Rice] }
   Riddick Stadium: { city: Raleigh, state: NC, opened: 1907, closed: 1965, home: [NC State] }
   Roberto Clemente Coliseum: { city: San Juan, state: Puerto Rico, opened: 1973 }
@@ -617,6 +643,7 @@ venues:
       - { name: Hughes Stadium, last: 2002-12-31 }
   Southern Miss Soccer Complex: { city: Hattiesburg, state: MS, home: [Southern Miss] }
   Southern Miss Softball Complex: { city: Hattiesburg, state: MS, opened: 2002, home: [Southern Miss] }  # opened: southernmiss.com, April 2, 2002
+  Southern Miss Wellness Center: { city: Hattiesburg, state: MS, home: [Southern Miss] }
   # Wikipedia: 1935 to 1948
   Spartan Stadium:
     city: East Lansing
@@ -653,6 +680,7 @@ venues:
     former_names:
       - { name: The Pavilion at Ole Miss, last: 2021-06-30 }
   The Super Pit: { city: Denton, state: TX, opened: 1973 }
+  The Venue at UCF: { city: Orlando, state: FL, home: [UCF] }
   "Tiger Stadium (LA)": { city: Baton Rouge, state: LA, opened: 1924, home: [LSU] }
   Titan Field House: { city: Melbourne, state: FL }
   Tomlinson Stadium: { city: Jonesboro, state: AR, home: [Arkansas State] }

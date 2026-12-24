@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import college baseball, softball and soccer games: the record book's and Wikipedia's schedules, checked against the legacy database.
+Import college baseball, softball, soccer and volleyball games: the record book's and Wikipedia's schedules, checked against the legacy database.
 
     uv run scripts/database/baseball_games.py fetch --dump DIR            # the record book and Wikipedia into cache/
     uv run scripts/database/baseball_games.py check --dump DIR            # match, settle, report; writes nothing
@@ -14,6 +14,8 @@ softball's; no program in it is in the legacy database, so it needs no
 softball's seven, or none for soccer). configs/imports/soccer.yaml is
 Mississippi State soccer's, whose matches have overtimes and shootouts
 instead; a season is the fall's, with the spring matches of 2020-21.
+configs/imports/volleyball.yaml is Mississippi State volleyball's: a
+match's score is the sets each team won.
 
 WHAT. Every season the legacy database has is imported, keyed and
 labelled by its year. From a program's `full_from` on, a season comes
@@ -32,7 +34,8 @@ SOURCES. Seasons up to a program's `through` come from its record book
 key; media_guide.parse_record_book, or the `layout` it names: `yearly`,
 `annual` for the softball record book, `results` for the results in a
 season's game notes, and `soccer`, `soccer_results` and
-`soccer_schedule` for soccer's three), later ones from the program's
+`soccer_schedule` for soccer's three, and `volleyball` for a volleyball
+season's statistics), later ones from the program's
 Wikipedia season pages (`wikipedia`, a title with `{year}`;
 wikipedia.bsb_schedule or bsb_log; needed only where a season is after
 `through`), a game not played there (moved, postponed or
@@ -135,6 +138,7 @@ LAYOUTS = {  # a guide's `layout`: how its pages are read as text, and the text 
     "soccer": ("annual_text", "parse_soccer"),
     "soccer_results": ("results_text", "parse_soccer_results"),
     "soccer_schedule": ("results_text", "parse_soccer_schedule"),
+    "volleyball": ("results_text", "parse_volleyball"),
 }
 
 

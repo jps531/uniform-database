@@ -43,7 +43,9 @@ def checks(project):
 def test_a_plain_game_passes(checks):
     """A game with nothing odd has no problems in any sport with limits."""
     for sport in game_checks.SCORES:
-        score = {"home_score": 2, "away_score": 1} if sport == "soccer" else {"home_score": 25, "away_score": 20}
+        low = {"soccer": (2, 1), "volleyball": (3, 1)}
+        home, away = low.get(sport, (25, 20))
+        score = {"home_score": home, "away_score": away}
         assert checks(sport, score) == []
 
 
@@ -112,6 +114,26 @@ def test_overtimes(checks):
     assert one("mens_basketball", 15, 1) == []
     assert one("womens_basketball", 23, 2) == ["won by 23 in overtime (overtimes)."]
     assert "extra innings are `innings`" in one("baseball", 1, 1)[0]
+
+
+def test_volleyball(checks):
+    """A match ends when a team has three sets, never level or in overtime; a team can play two in a day, not three."""
+
+    def match(ours: int, theirs: int, **game) -> dict:
+        """A match with the sets each side won, the home side's first."""
+        return {"home_score": ours, "away_score": theirs, **game}
+
+    assert checks("volleyball", match(3, 2)) == [] == checks("volleyball", match(0, 3))
+    for sets in ((2, 1), (2, 2)):
+        assert checks("volleyball", match(*sets)) == ["2022-09-10 Troy at Rice: neither team won 3 sets (score)."]
+    assert checks("volleyball", match(3, 3)) == ["2022-09-10 Troy at Rice: both teams won 3 sets (score)."]
+    assert checks("volleyball", match(4, 1))[0].endswith("out of range (0 to 3) (score).")
+    assert checks("volleyball", match(3, 2, overtimes=1)) == [
+        "2022-09-10 Troy at Rice: it has overtimes, which volleyball doesn't (overtimes)."
+    ]
+    day = [match(3, 0), match(3, 1, home="Alabama"), match(3, 1, home="Raleigh")]  # Troy is at all three
+    assert checks("volleyball", *day[:2]) == []
+    assert "Troy has 3 games that day" in checks("volleyball", *day)[0]
 
 
 def test_soccer(checks):

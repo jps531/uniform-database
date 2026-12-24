@@ -136,6 +136,41 @@ sources:
       last match of 2026.
     retrieved: 2026-12-24
     games: true
+  msu-volleyball-statistics:
+    name: Mississippi State volleyball season statistics
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/stats/vb/2026/vb_stats_2026.pdf
+    used_for: >-
+      Mississippi State volleyball schedules of 2021 to 2024 and 2026, with
+      every match's sets.
+    retrieved: 2026-12-24
+    games: true
+  msu-volleyball-notes-2025:
+    name: Mississippi State Volleyball 2025 Final Match Notes
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/vb/2025/1217_FinalNotes.pdf
+    used_for: >-
+      Mississippi State volleyball's 2025 schedule, from the season's
+      statistics on page 3; the season's other match notes give where its road
+      matches were played.
+    retrieved: 2026-12-24
+    games: true
+  msu-volleyball-record-book:
+    name: Mississippi State Volleyball 2026 Record Book
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/vb/2026/vb_26mg.pdf
+    used_for: >-
+      Checking every Mississippi State volleyball match from 2021 through 2025
+      (its annual results, pages 53-54), and each season's coach.
+    retrieved: 2026-12-24
+  msu-volleyball-box-scores:
+    name: Mississippi State volleyball box scores
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/stats/vb/2024/ms0830.pdf
+    used_for: >-
+      Where Mississippi State volleyball's matches were played, in every season
+      since 2021 but 2025.
+    retrieved: 2026-12-24
   msu-softball-record-book:
     name: Mississippi State Softball 2026 Record Book
     publisher: Mississippi State Athletics

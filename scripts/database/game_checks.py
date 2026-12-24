@@ -19,11 +19,13 @@ WHAT IS CHECKED.
              that year (never excused: the registry is what's corrected).
   home       A home game is at a stadium the home team has played home games
              at (`home` in the registry), and a visitor isn't at its own.
-  day        A team plays once a day; in baseball and softball, twice (a third,
-             finished from the day before, is one a person confirms).
+  day        A team plays once a day; in baseball, softball and
+             volleyball, twice (a third, finished from the day before, is
+             one a person confirms).
   score      A final game has both scores, a game cancelled has none; each
-             is one the sport can give; no tie where the sport had none; and
-             a line score, where the source has one, is whole and adds up.
+             is one the sport can give (in volleyball, sets: the winner has
+             three); no tie where the sport had none; and a line score, where
+             the source has one, is whole and adds up.
   overtimes  Only in a sport with overtime, once it had it, and with a
              margin the overtimes allow. In college soccer, a tie went two
              and a golden goal won by one, until 2022; since then only a
@@ -53,6 +55,7 @@ SCORES = {
     "baseball": (0, 35),
     "softball": (0, 35),
     "soccer": (0, 12),
+    "volleyball": (0, 3),
 }
 # Regulation innings, and the run rules: {margin: how many innings before the last scheduled it can end a game}.
 INNINGS = {"baseball": (9, {10: 2}), "softball": (7, {8: 2})}
@@ -65,6 +68,8 @@ TWO_POINT_OVERTIMES = ((2021, 3), (2019, 5))
 FOOTBALL_MARGIN = 8  # the most one overtime possession can win by: a touchdown and two points
 BASKETBALL_MARGIN = 15
 SOCCER_OVERTIMES = 2
+SETS = 3  # the sets that win a volleyball match, whose score is sets
+TWICE_A_DAY = ("baseball", "softball", "volleyball")  # sports a team can play two games a day in
 SOCCER_RULES = 2022  # from this season, no overtime but in a tournament, and none ended by a golden goal
 WALK_OFF = 4  # the most a home team can win by in extra innings: a grand slam from a tie
 
@@ -111,9 +116,13 @@ def score_faults(sport: str, g: dict, college: bool) -> list:
     out += [f"a score of {s} is out of range ({low} to {high})" for s in scores if not low <= s <= high]
     if sport == "football" and 1 in scores:
         out.append("a team can't score 1")
+    if sport == "volleyball" and SETS not in scores:
+        out.append(f"neither team won {SETS} sets")
+    if sport == "volleyball" and scores == (SETS, SETS):
+        out.append(f"both teams won {SETS} sets")
     if (
         scores[0] == scores[1]
-        and sport != "soccer"
+        and sport not in ("soccer", "volleyball")  # volleyball's is said above
         and not (sport == "football" and (not college or g["date"] < COLLEGE_OVERTIME))
     ):
         out.append("a tie, and the sport had none then")
@@ -131,6 +140,8 @@ def overtime_faults(sport: str, g: dict, college: bool) -> list:
         return []
     if sport in INNINGS:
         return [f"it has overtimes, which {sport} doesn't; extra innings are `innings`"]
+    if sport == "volleyball":
+        return ["it has overtimes, which volleyball doesn't"]
     if sport != "football":
         return [f"won by {margin} in overtime"] if margin > BASKETBALL_MARGIN else []
     if college and g["date"] < COLLEGE_OVERTIME:
@@ -213,7 +224,7 @@ def home_faults(g: dict, registry: dict, current: dict, teams: dict) -> list:
 
 def day_faults(sport: str, games: list) -> dict:
     """{a game's place in `games`: what is wrong}, for each game past what a team can play in a day; a forfeit never played takes no day."""
-    most, days, out = 2 if sport in INNINGS else 1, defaultdict(list), {}
+    most, days, out = 2 if sport in TWICE_A_DAY else 1, defaultdict(list), {}
     for i, g in enumerate(games):
         for team in (g["home"], g["away"]):
             if team is not None and g["played"]:

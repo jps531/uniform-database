@@ -446,6 +446,40 @@ def test_parse_soccer_results_reads_the_last_season():
     assert (oklahoma["neutral"], oklahoma["postseason"]) == (True, True)
 
 
+VOLLEYBALL = """\
+Overall Conference Home Away Neutral
+1 - 1 1-1 1-0 0-1 0-0
+Date Opponent Score Score-by-set Att.
+Kills 662 732 * 11/01/2026 LSU W 3-2 25-21,25-20,20-25,22-25,15-10 1067
+* 10/02/2026 at Texas L 0-3 16-25,21-25,19-25 4088
+Overall Conference Home Away Neutral
+1 - 0 0-0 0-0 0-0 1-0
+Attack Pct .258 .175 08/28/2026 vs Georgia St. W 3-0 25-20,25-21,25-22 68
+"""
+
+
+def test_parse_volleyball_adds_up_its_pages():
+    """A conference page and the rest make one season, in order, with its record; a match is read beside other text."""
+    seasons, problems = media_guide.parse_volleyball(VOLLEYBALL)
+    assert problems == [] and list(seasons) == [2026] and seasons[2026]["notes"] == []
+    assert (seasons[2026]["record"], seasons[2026]["conference_record"]) == ((2, 1, 0), (1, 1, 0))
+    georgia, texas, lsu = seasons[2026]["games"]
+    assert (georgia["opponent"], georgia["neutral"], georgia["conference_game"]) == ("Georgia St.", True, False)
+    assert (texas["side"], texas["points_for"], texas["points_against"]) == ("away", 0, 3)
+    assert (lsu["side"], lsu["conference_game"], lsu["points_against"], lsu["innings"]) == ("home", True, 2, None)
+    assert (lsu["heading"], lsu["postseason"]) == (None, False)
+
+
+def test_parse_volleyball_lists_what_does_not_add_up():
+    """Sets that don't give the score, a result that doesn't, and matches that don't give the record are problems."""
+    for old, new in (("W 3-2", "W 3-1"), ("L 0-3", "W 0-3")):
+        problems = media_guide.parse_volleyball(VOLLEYBALL.replace(old, new))[1]
+        assert len(problems) == 1 and "but its sets are" in problems[0]
+    [problem] = media_guide.parse_volleyball(VOLLEYBALL.replace("vs Georgia", "Georgia"))[1]
+    assert problem.startswith("Statistics 2026: its matches give [2, 1, 1, 1, 2, 0, 0, 1, 0, 0]")
+    assert media_guide.parse_volleyball("nothing here") == ({}, [])
+
+
 def test_parse_soccer_schedule_reads_a_column_beside_other_text():
     """Each match is read from the end of its line, and its number explained by the line under that number."""
     text = """\
