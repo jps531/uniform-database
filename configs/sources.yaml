@@ -182,6 +182,15 @@ sources:
       coaches; each season's record; and every team's region finish.
     retrieved: 2026-12-22
     games: true
+  taylorsville-softball-records:
+    name: The site owner's Taylorsville softball records
+    publisher: HailStateUnis
+    used_for: >-
+      Taylorsville softball's state championship series of 2014, 2016, 2017
+      and 2022: dates, scores, sites and coaches; each season's record; and
+      both teams' region finishes.
+    retrieved: 2026-12-24
+    games: true
   southern-miss-uniforms:
     name: Southern Miss Uniforms' baseball records
     publisher: Southern Miss Uniforms
@@ -196,8 +205,10 @@ sources:
     publisher: HailStateUnis
     used_for: >-
       What Taylorsville baseball wore in every playoff game from 2011
-      through 2026 and in the 2006 state championship series.
-    retrieved: 2026-12-22
+      through 2026 and in the 2006 state championship series, and what
+      Taylorsville softball wore in its state championship series of 2014,
+      2016, 2017 and 2022.
+    retrieved: 2026-12-24
   msu-baseball-season-stats:
     name: Mississippi State baseball season statistics, 2011-2019
     publisher: Mississippi State Athletics

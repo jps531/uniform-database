@@ -410,7 +410,8 @@ uv run scripts/database/opponent_helmets.py load --dump DIR --apply    # write
 
 `listed_games.py` imports a program whose games the owner lists in full, with
 no other source to match: Taylorsville baseball's playoff games, in
-`configs/imports/hs_baseball.yaml`.
+`configs/imports/hs_baseball.yaml`, and its softball's state championship
+series, with `--config configs/imports/hs_softball.yaml`.
 
 ```
 uv run scripts/database/listed_games.py check                   # writes nothing
@@ -420,7 +421,7 @@ uv run scripts/database/listed_games.py load --apply            # write (without
 `seeds.py` records each team's seeds in its tournament games, from a
 reviewed list for the sport (`configs/imports/baseball_seeds.yaml`,
 `mens_basketball_seeds.yaml`, `womens_basketball_seeds.yaml`,
-`hs_football_seeds.yaml`). Run it after that sport's games; it needs no dump.
+`hs_football_seeds.yaml` and the rest named `…_seeds.yaml`). Run it after that sport's games; it needs no dump.
 
 ```
 uv run scripts/database/seeds.py check --config configs/imports/baseball_seeds.yaml           # writes nothing

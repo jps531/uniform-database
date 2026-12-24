@@ -374,6 +374,11 @@ series are at a named neutral stadium, the home side being the designated
 home team; other games name no stadium. Region finishes are in
 `hs_baseball_seeds.yaml`.
 
+**Taylorsville softball** (`listed_games.py --config
+configs/imports/hs_softball.yaml`), the same way: the state championship
+series of 2014, 2016, 2017 and 2022, 9 games, each season storing its whole
+record. Region finishes are in `hs_softball_seeds.yaml`.
+
 **Raleigh and Taylorsville football** (`scripts/database/hs_games.py`,
 configured by `configs/imports/hs_football.yaml`). Every season the old
 database has, through 2024, is imported with its full schedule from
@@ -973,6 +978,11 @@ configs/imports/hs_baseball_uniforms.yaml`), the same way from the site
 owner's records: hat, jersey and pants in all 144 entries of its playoff
 games, 29 combinations. Every jersey is number 12, the owner's own from 2013
 to 2016.
+
+**What Taylorsville softball wore** (`hs_uniforms.py --config
+configs/imports/hs_softball_uniforms.yaml`), the same way: jersey and pants
+in all 9 of its state championship games, 6 combinations. Every jersey is
+number 26, Lauren Stringer's from 2014 to 2018, by the owner's choice.
 
 **What Mississippi State softball wore** (`hs_uniforms.py --config
 configs/imports/softball_uniforms.yaml`), the same way: jersey and pants in
