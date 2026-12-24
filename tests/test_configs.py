@@ -360,3 +360,18 @@ def test_conferences_are_well_formed():
     assert cfg["programs"]
     reasons = common.load_yaml(REPO / conferences.CONFIG)["unconfirmed"]["reasons"]
     assert {why for rows in cfg["programs"].values() for *_, why in rows} == {None, *reasons.values()}
+
+
+@pytest.mark.parametrize("path", sorted((REPO / "configs").rglob("*.yaml")), ids=lambda p: p.stem)
+def test_no_key_is_given_twice(path):
+    """No mapping in a config repeats a key: YAML keeps only the last one and drops the first without a word."""
+    twice, nodes = [], [yaml.compose(path.read_text(), Loader=yaml.CSafeLoader)]
+    while nodes:
+        node = nodes.pop()
+        if isinstance(node, yaml.MappingNode):
+            keys = Counter(k.value for k, _ in node.value if k.tag != "tag:yaml.org,2002:merge")
+            twice += [f"{k} (from line {node.start_mark.line + 1})" for k, n in keys.items() if n > 1]
+            nodes += [v for _, v in node.value]
+        elif isinstance(node, yaml.SequenceNode):
+            nodes += node.value
+    assert not twice

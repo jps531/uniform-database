@@ -81,12 +81,15 @@ sports without structural change.
    finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
    `hs_baseball_seeds.yaml`).
    Conference history (`scripts/database/conferences.py`,
-   `configs/conferences.yaml`, by school year) covers Division I in all
+   `configs/conferences.yaml`, by school year, with each conference's level:
+   FBS, Division II, NAIA) covers Division I in all
    seven sports: football and men's basketball from 1936, women's
    basketball from 1992-93, baseball from the 1980 season, the others from
    2002 or 2008; older years are to come. Never enter a season as fact
    without a source: it is `Unknown`, or `unconfirmed` with a reason, and
-   both reach the database (`known`, `unconfirmed_reason`).
+   both reach the database (`known`, `unconfirmed_reason`). Every July 1 it
+   needs checking for the new school year's conference and level changes:
+   CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (games, postseason uniforms and 2022 to 2026 done), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for

@@ -141,6 +141,13 @@
       "when": 1798010861576,
       "tag": "0019_conference_certainty",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798073461858,
+      "tag": "0020_competition_levels",
+      "breakpoints": true
     }
   ]
 }

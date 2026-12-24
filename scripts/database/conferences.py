@@ -13,12 +13,20 @@ the year it began (2022 for 2022-23); a program's memberships are written in
 the sport's own seasons (`seasons.year_start`), so a SPRING sport's are a
 year later: baseball's 2023 season is in the school year 2022-23.
 
+LEVELS. The config also gives each conference's level in each sport, by
+school year: the NCAA's University and College Divisions from 1956-57, its
+numbered divisions from 1973-74, football's two subdivisions from 1978, NAIA
+or junior college. `level_names` has what each is called and was. A team's is its conference's, or the `independents` one,
+unless the school's own entry says otherwise. A year before 1956-57 with
+none given is before there were levels.
+
 CHECKS. Every school must be a college in configs/teams.yaml, every
 conference listed, and every span in order and clear of the others, so a
 team has one conference a season. A year a sport is recorded must have a
 conference, `Independent` or `Unknown`; one with none stops the import. A
 season no source gives, worked out from others, is `unconfirmed` with its
-reason, and both are stored with the row. After the rows are written, every game the database counts as
+reason, and both are stored with the row. A level must have existed that year
+in that sport, and a season with none, not even `Unknown`, stops the import. After the rows are written, every game the database counts as
 a conference game must be between two teams in one conference that season;
 one with a team whose conference isn't recorded, or is unknown, is counted
 as not checked.
@@ -51,8 +59,21 @@ SPORTS = {  # slug: artwork directory
 }
 INDEPENDENT = "Independent"
 UNKNOWN = "Unknown"  # a season known to be missing: its conference, or whether it had a team, hasn't been found
-CONFERENCE_KEYS = {"short", "display", "former_names"}
+CONFERENCE_KEYS = {"short", "display", "former_names", "levels"}
 NAME_KEYS = {"name", "short", "last"}
+FIRST_LEVELS = 1956  # the first school year the NCAA had divisions
+BEFORE_LEVELS = "none"
+LEVELS = {  # a level as the config names it: (the database's name, its first and last school years, the same in football)
+    "University Division": ("university_division", (1956, 1972), (1956, 1972)),
+    "College Division": ("college_division", (1956, 1972), (1956, 1972)),
+    "Division I": ("division_1", (1973, None), (1973, 1977)),
+    "FBS": ("fbs", None, (1978, None)),
+    "FCS": ("fcs", None, (1978, None)),
+    "Division II": ("division_2", (1973, None), (1973, None)),
+    "Division III": ("division_3", (1973, None), (1973, None)),
+    "NAIA": ("naia", (1937, None), (1956, None)),
+    "Junior College": ("juco", (1937, None), (1937, None)),
+}
 
 
 # ------------------------------------------------------------------ config
@@ -63,8 +84,8 @@ def is_year(value) -> bool:
     return type(value) is int and 1800 <= value <= 2999
 
 
-def read_conferences(listed: dict, problems: list) -> dict:
-    """The conferences as {name: {"display", "short", "former_names": [{"name", "short", "first", "last"}, …]}}."""
+def read_conferences(listed: dict, histories: dict, problems: list) -> dict:
+    """The conferences as {name: {"display", "short", "former_names": [{"name", "short", "first", "last"}, …], "levels"}}."""
     out = {}
     for name, entry in listed.items():
         entry = entry or {}
@@ -81,7 +102,38 @@ def read_conferences(listed: dict, problems: list) -> dict:
                 break
             former.append({"name": f["name"], "short": f.get("short"), "first": first, "last": last})
             first = last + 1
-        out[name] = {"display": entry.get("display"), "short": entry.get("short"), "former_names": former}
+        out[name] = {
+            "display": entry.get("display"),
+            "short": entry.get("short"),
+            "former_names": former,
+            "levels": levels_by_sport(name, entry.get("levels"), histories, problems),
+        }
+    return out
+
+
+def read_level_names(listed: dict, problems: list) -> list:
+    """`level_names` as [(level, name, short, first or None, last or None), …], each level's oldest first.
+
+    The years are a sport's own seasons. Every level needs a name, and a
+    former name the last season it had it.
+    """
+    out = []
+    if set(listed) != set(LEVELS):
+        problems.append(f"level_names: names each of {', '.join(LEVELS)}, and nothing else.")
+    for level, entry in listed.items():
+        entry = entry or {}
+        former, first = entry.get("former_names") or [], None
+        if not entry.get("name") or not set(entry) <= {"name", "short", "former_names"}:
+            problems.append(f"level_names, {level}: has a name, and any `short` and `former_names`.")
+            continue
+        for f in former:
+            last = f.get("last")
+            if not f.get("name") or not is_year(last) or not set(f) <= NAME_KEYS or (first and last < first):
+                problems.append(f"level_names, {level}: a former name has a name and its last season, oldest first.")
+                break
+            out.append((level, f["name"], f.get("short"), first, last))
+            first = last + 1
+        out.append((level, entry["name"], entry.get("short"), first, None))
     return out
 
 
@@ -131,6 +183,127 @@ def covering(spans: list, year: int):
     return next((given for first, last, given in spans if first <= year and (last is None or year <= last)), None)
 
 
+def within(year: int, span: tuple) -> bool:
+    """Whether `year` is in `span`, (first, last or None)."""
+    return span[0] <= year and (span[1] is None or year <= span[1])
+
+
+def read_levels(where: str, sport: str, given, histories: dict, problems: list) -> list:
+    """One sport's levels as [(first, last or None, level), …], the level as the database names it, or None if unknown.
+
+    `given` is a level, for every year it existed; the name of one of the
+    `histories`; or spans, each with its `level`.
+    """
+    known = f"{', '.join(LEVELS)} or {UNKNOWN}"
+    if isinstance(given, str) and given in LEVELS:
+        era = LEVELS[given][2 if sport == "football" else 1]
+        if era is None:
+            problems.append(f"{where}: {given} is football's alone.")
+            return []
+        given = [{"level": given, "first": era[0], **({"last": era[1]} if era[1] else {})}]
+    elif isinstance(given, str):
+        given = histories.get(given, given)
+    if not isinstance(given, list) or not all(isinstance(s, dict) for s in given):
+        problems.append(f"{where}: {given!r} is not a level, one of `levels`, or a list of spans.")
+        return []
+    out = []
+    for s in given:
+        level = s.get("level")
+        if level != UNKNOWN and level not in LEVELS:
+            problems.append(f"{where}: {level!r} is not {known}.")
+            continue
+        spans = read_spans(where, [{k: v for k, v in s.items() if k != "level"}], problems)
+        for first, last, _ in spans:
+            if out and (out[-1][1] is None or first <= out[-1][1]):
+                problems.append(f"{where}: the level from {first} overlaps the one before it, or is out of order.")
+            if level != UNKNOWN:
+                era = LEVELS[level][2 if sport == "football" else 1]
+                if era is None or not within(first, era) or (era[1] and (last is None or last > era[1])):
+                    problems.append(f"{where}: there was no {level} in all of {first} to {last or 'now'}.")
+            out.append((first, last, (None if level == UNKNOWN else LEVELS[level][0],)))
+    return out
+
+
+def levels_by_sport(where: str, given, histories: dict, problems: list) -> dict:
+    """A conference's `levels`, or the independents', as {sport: [(first, last or None, (level,)), …]}.
+
+    A sport's own win over `all`'s, which are every sport's but football's.
+    """
+    given = given or {}
+    if not isinstance(given, dict) or not set(given) <= {"all", *SPORTS}:
+        problems.append(f"{where}: `levels` are by sport, or for `all` but football.")
+        return {}
+    said = {sport: given.get(sport, None if sport == "football" else given.get("all")) for sport in SPORTS}
+    return {
+        sport: read_levels(f"{where}, levels, {sport}", sport, value, histories, problems)
+        for sport, value in said.items()
+        if value is not None
+    }
+
+
+def runs(years: dict) -> list:
+    """{year: value} as [(first, last, value), …], a run ending where the value changes or a year is missing."""
+    out = []
+    for year, value in sorted(years.items()):
+        if out and out[-1][1] == year - 1 and out[-1][2] == value:
+            out[-1][1] = year
+        else:
+            out.append([year, year, value])
+    return [tuple(run) for run in out]
+
+
+def resolve_levels(programs: dict, conferences: dict, independents: dict, own: dict, problems: list) -> tuple:
+    """Every program's level, and every conference's, over the seasons `programs` records.
+
+    Returns ({(team, sport): [(first, last or None, level), …]}, {(conference,
+    sport): the same}). A program's is its `own` for the years that gives,
+    else its conference's or the independents'; one whose conference is
+    unknown has none but its own. A season with no level is a problem, listed
+    once for each conference.
+    """
+    ahead = 1 + max(
+        (
+            year
+            for spans in (
+                *programs.values(),
+                *own.values(),
+                *independents.values(),
+                *(spans for c in conferences.values() for spans in c["levels"].values()),
+            )
+            for first, last, *_ in spans
+            for year in (first, last or first)
+        ),
+        default=0,
+    )
+    teams, leagues, missing = {}, {}, {}
+    for (team, sport), rows in programs.items():
+        years = {}
+        for first, last, conference, *_ in rows:
+            table = independents if conference == INDEPENDENT else conferences.get(conference, {}).get("levels", {})
+            for year in range(first, (ahead if last is None else last) + 1):
+                before = (BEFORE_LEVELS,) if year < FIRST_LEVELS else None
+                given = covering(table.get(sport, []), year) or before
+                if conference not in (INDEPENDENT, UNKNOWN):
+                    leagues.setdefault((conference, sport), {})[year] = given and given[0]
+                mine = covering(own.get((team, sport), []), year) or given
+                if mine is None and conference != UNKNOWN:
+                    missing.setdefault((conference, sport), {})[year] = True
+                years[year] = mine and mine[0]
+        teams[(team, sport)] = years
+    for (conference, sport), years in sorted(missing.items()):
+        gaps = ", ".join(str(a) if a == b else f"{a} to {b}" for a, b, _ in runs(years))
+        problems.append(f"{conference}, {sport}: no level in {gaps}; give one, or {UNKNOWN}.")
+    for (team, sport), spans in own.items():
+        idle = [y for a, b, _ in spans for y in range(a, (b or ahead) + 1) if y not in teams[(team, sport)]]
+        if idle:
+            problems.append(f"{team}, {sport}: has a level in {idle[0]}, a season it isn't recorded.")
+    shown = [
+        {key: [(a, None if b == ahead else b, level) for a, b, level in runs(years)] for key, years in table.items()}
+        for table in (teams, leagues)
+    ]
+    return shown[0], shown[1]
+
+
 def memberships(recorded: list, everyone: list, own: list, unconfirmed: list) -> tuple:
     """One sport's ([(first, last or None, conference, division, why unconfirmed), …], [gap, …]) over its `recorded` spans.
 
@@ -158,7 +331,9 @@ def memberships(recorded: list, everyone: list, own: list, unconfirmed: list) ->
 
 
 def load_config(root: Path) -> dict:
-    """The config as {"conferences": {…}, "programs": {(team, sport): [(first, last, conference, division, why), …]}}.
+    """The config: its "conferences", "programs", "program_levels", "conference_levels" and "level_names".
+
+    "programs" is {(team, sport): [(first, last, conference, division, why), …]}, and the levels are resolve_levels's.
 
     Years are school years, `why` is why the conference is unconfirmed, or
     None, and an independent's conference is INDEPENDENT, a missing one's
@@ -168,8 +343,11 @@ def load_config(root: Path) -> dict:
     cfg = common.load_yaml(root / CONFIG)
     teams = common.load_teams(root)
     index = name_index(teams, college=True)
-    problems, programs = [], {}
-    conferences = read_conferences(cfg.get("conferences") or {}, problems)
+    problems, programs, own_levels = [], {}, {}
+    histories = cfg.get("levels") or {}
+    conferences = read_conferences(cfg.get("conferences") or {}, histories, problems)
+    level_names = read_level_names(cfg.get("level_names") or {}, problems)
+    independents = levels_by_sport("independents", cfg.get("independents"), histories, problems)
     unconfirmed = cfg.get("unconfirmed") or {}
     reasons = unconfirmed.get("reasons") or {}
     if not set(unconfirmed) <= {"reasons", "seasons"} or not all(isinstance(r, str) and r for r in reasons.values()):
@@ -190,7 +368,9 @@ def load_config(root: Path) -> dict:
         seen.add(team)
         recorded = entry.get("sports") or {}
         doubted, sure = entry.get("unconfirmed") or {}, entry.get("confirmed") or {}
-        named = (set(entry) - {"all", "sports", "unconfirmed", "confirmed"}) | set(doubted) | set(sure)
+        levels = entry.get("levels") or {}
+        named = set(entry) - {"all", "sports", "unconfirmed", "confirmed", "levels"}
+        named |= set(doubted) | set(sure) | set(levels)
         if not recorded or not set(recorded) <= set(SPORTS) or not named <= set(recorded):
             problems.append(
                 f"{said}: `sports` lists each sport recorded, of {', '.join(SPORTS)}, and any with its own spans."
@@ -209,6 +389,10 @@ def load_config(root: Path) -> dict:
                 years, everyone, own, why + [(a, b, "") for a, b, _ in sourced] + everywhere.get(sport, [])
             )
             programs[(team, sport)] = rows
+            if sport in levels:
+                own_levels[(team, sport)] = read_levels(
+                    f"{said}, levels, {sport}", sport, levels[sport], histories, problems
+                )
             problems += [f"{team}, {sport}: no conference {gap}; give one, {INDEPENDENT} or {UNKNOWN}." for gap in gaps]
             given = [(first, last, conference) for first, last, conference, *_ in rows]
             problems += [
@@ -223,9 +407,17 @@ def load_config(root: Path) -> dict:
                 for year in range(first, (last or first) + 1)
                 if covering(everywhere.get(sport, []), year) is None
             ]
+    if not problems:  # a wrong span elsewhere would only repeat itself as a season with no level
+        by_team, by_conference = resolve_levels(programs, conferences, independents, own_levels, problems)
     if problems:
         raise Problems(problems)
-    return {"conferences": conferences, "programs": programs}
+    return {
+        "conferences": conferences,
+        "programs": programs,
+        "program_levels": by_team,
+        "conference_levels": by_conference,
+        "level_names": level_names,
+    }
 
 
 def report(cfg: dict, log=print) -> None:
@@ -235,7 +427,13 @@ def report(cfg: dict, log=print) -> None:
         if programs := [rows for (_, s), rows in cfg["programs"].items() if s == sport]:
             unknown = sum(any(r[2] == UNKNOWN for r in rows) for rows in programs)
             unconfirmed = sum(any(r[4] for r in rows) for rows in programs)
-            log(f"  {sport}: {len(programs)}, {unknown} with a season unknown and {unconfirmed} with one unconfirmed")
+            no_level = sum(
+                any(r[2] is None for r in rows) for (_, s), rows in cfg["program_levels"].items() if s == sport
+            )
+            log(
+                f"  {sport}: {len(programs)}, {unknown} with a season unknown and {unconfirmed} with one unconfirmed; "
+                f"{no_level} with a level unknown"
+            )
 
 
 # ------------------------------------------------------------------ load
@@ -278,6 +476,31 @@ def write_conferences(cur, conferences: dict) -> dict:
     return ids
 
 
+def write_levels(cur, cfg: dict, programs: Programs, ids: dict) -> int:
+    """The colleges' levels and the conferences', by each sport's own seasons; returns how many rows were written."""
+    cur.execute(f"DELETE FROM program_levels WHERE program_id IN ({COLLEGE})")
+    cur.execute("DELETE FROM conference_levels")
+    written = 0
+    for (conference, sport), rows in cfg["conference_levels"].items():
+        later = int(sport in SPRING)
+        for first, last, level in rows:
+            cur.execute(
+                "INSERT INTO conference_levels (conference_id, sport, year_start, year_end, level) "
+                "VALUES (%s, %s, %s, %s, %s)",
+                (ids[conference], sport, first + later, last and last + later, level),
+            )
+            written += 1
+    for (team, sport), rows in cfg["program_levels"].items():
+        later = int(sport in SPRING)
+        for first, last, level in rows:
+            cur.execute(
+                "INSERT INTO program_levels (program_id, year_start, year_end, level) VALUES (%s, %s, %s, %s)",
+                (programs.id(team, sport), first + later, last and last + later, level),
+            )
+            written += 1
+    return written
+
+
 def load(conn, root: Path, cfg: dict) -> dict:
     """Write the config in the caller's transaction and check the database's conference games against it; returns counts.
 
@@ -313,6 +536,12 @@ def load(conn, root: Path, cfg: dict) -> dict:
                 written += 1
                 unknown += conference == UNKNOWN
                 unconfirmed += why is not None
+        levels = write_levels(cur, cfg, programs, ids)
+        cur.execute("DELETE FROM level_names")
+        cur.executemany(
+            "INSERT INTO level_names (level, name, short_name, first_year, last_year) VALUES (%s, %s, %s, %s, %s)",
+            [(LEVELS[level][0], *rest) for level, *rest in cfg["level_names"]],
+        )
         cur.execute(CONFERENCE_GAMES)
         games = cur.fetchall()
     problems = [
@@ -329,6 +558,7 @@ def load(conn, root: Path, cfg: dict) -> dict:
         "memberships": written,
         "of them unknown": unknown,
         "of them unconfirmed": unconfirmed,
+        "levels": levels,
         "conference games checked": checked,
         "conference games not checked": len(games) - checked,
     }

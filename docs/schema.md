@@ -26,7 +26,7 @@ say something:
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
-| `conferences`, `conference_names`, `conference_memberships` | `configs/conferences.yaml`, by `conferences.py` |
+| `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels`, `level_names` | `configs/conferences.yaml`, by `conferences.py` |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
 | `tags`, `game_tags` | by hand, and by rules in the loader |
 | `legacy_rows` | the legacy MySQL database |
@@ -79,7 +79,9 @@ sources write to them:
   unless `known` is false, and no membership means it isn't recorded. One no
   source gives says what it was worked out from (`unconfirmed_reason`). The
   view `program_conferences` gives each with the conference's name at the
-  time, `Independent` or `Unknown`. "Conferences", below, has how it is
+  time, `Independent` or `Unknown`. `conference_levels` and `program_levels`
+  give the level each played at (FBS, Division II, NAIA), and
+  `level_names` what it was called at the time. "Conferences", below, has how it is
   loaded.
 - `coaches`: a coach as a person, once, so one coach's seasons at every
   school they led can be listed together.
@@ -1049,6 +1051,8 @@ sport's own seasons, so Southern Miss's move to the Sun Belt in 2022 is
 football's 2022 season and baseball's 2023. `sports.spring` marks the sports
 whose season's year is the one the school year ends in; `conference_names`
 keeps school years, and `program_conferences` turns them into seasons too.
+A span with no end runs on until someone ends it, so the list is checked for the
+new year's moves every July 1 (CONTRIBUTING.md, "Every July 1").
 
 A load checks the list against the games: a game counted as a conference game
 must be between two teams of one conference that season. One with a team whose
@@ -1065,8 +1069,8 @@ one, and the database keeps the difference:
 | Not covered: no team, a lower division, or before the list starts | outside the sport's years | no membership | never `Independent`; if the team has a game that season, `Unknown` |
 
 `Unknown` means that its conference, or whether it had a team, hasn't been
-found. A season no list covers for any school (soccer in 2007, 2009, 2022, 2023
-and 2025, volleyball in 2010 and 2013) is unconfirmed for all of them at once,
+found. A season no list covers for any school (soccer in 2007 and volleyball in
+2010) is unconfirmed for all of them at once,
 except one whose entry has it as `confirmed`: Mississippi State's volleyball is
 from Wikipedia's page on the team, and its soccer and Southern Miss's are
 confirmed by the owner. A year the list says a sport is recorded, with none of
@@ -1074,13 +1078,71 @@ these, stops the import. A season is only worth more research when a team is
 needed: replace its `Unknown`, or remove its `unconfirmed` span or add a
 `confirmed` one, once a source gives it.
 
+**Levels.** Each conference has a level in each sport by school year, and each
+team has its conference's unless its own entry gives another. `conference_levels`
+and `program_levels` hold them by the sport's own seasons; read
+`program_levels` for the level a team played at, since it already has the
+exceptions worked in. A null `level` is one not found yet.
+
+| Level | In the database | Years |
+| --- | --- | --- |
+| University Division, College Division | `university_division`, `college_division` | 1956-57 to 1972-73 |
+| Division I | `division_1` | from 1973-74; in football to 1977 |
+| FBS, FCS | `fbs`, `fcs` | football, from 1978 |
+| Division II, Division III | `division_2`, `division_3` | from 1973-74 |
+| NAIA, Junior College | `naia`, `juco` | |
+| No levels yet | `none` | before 1956-57 |
+
+`level_names` has what each level is called and was, so a page can show the
+name of the time: the FBS is Division I-A through 2005, and the FCS Division
+I-AA. The view `program_level_names` gives each program's level with its name
+by season; read it, rather than naming a level in the site's code.
+
+A few conferences had teams at two levels at once. The conference has the
+higher, and the others have their own: the Missouri Valley's football from 1982
+to 1985, the Mid-American's in 1982 (only Central Michigan and Toledo stayed
+FBS), and the Southern's from 1978 to 1981, with Davidson in the FCS. An
+independent is at the top level unless its school's entry says otherwise, so a
+new one below it must be given its own.
+
+Football's levels are Wikipedia's to 1985: the division whose season page or
+standings has the conference, the team or its independents table, down to which
+teams of a mixed conference were which. From 1978 an independent in the FCS is
+CollegeFootballData's; its labels before then don't follow the divisions of the
+time (Arkansas State, a College Division team, is at the top), so they were
+only a check. Cincinnati is FCS in 1983 alone: it was moved down with most of the
+Mid-American in 1982, but a court order kept it up that season. Wikipedia tells major
+independents from the rest from 1956, but gives small football conferences the
+College Division only from 1962; before that the Ohio Valley, Yankee,
+Southwestern and Middle Atlantic are worked out from CollegeFootballData's
+labels or from what they were in 1962, and the owner agreed. Basketball's are
+from the notes and standings on Wikipedia's season pages: the Southland moved
+up in 1968-69, the Southwestern in 1977-78 and the Mid-Eastern in 1979-80.
+Every other sport's list is of Division I teams, so its conferences are
+Division I except where an opponent below it was looked up; the owner agreed
+to that too.
+
+A level isn't known where the conference isn't, and in a few other seasons, none of an opponent in a game
+imported so far. The owner gave the last six of those: Trinity football in 1956
+and Southern Miss men's basketball in 1962-63 are College Division, Christian
+Brothers, Delta State and Louisiana College that season NAIA, and Alabama A&M
+women's basketball in 1998-99 Division I.
+
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its
 conferences; and every Division I school's women's basketball from 1992-93,
 baseball from the 1980 season, soccer and softball from 2002 and volleyball
 from 2008. Mississippi State and Southern Miss go further back in some
-of them. Wartime service teams are left out, and so are a few colleges
-whose only record is as an independent long ago.
+of them. Other wartime service teams than Jackson Field and Maxwell Field are left
+out, and so are a few colleges whose only record is as an independent long ago.
+
+A season outside those years is recorded where Mississippi State played the
+team and Wikipedia gives its conference: BYU and Tulsa baseball in 1971,
+Cal State Fullerton, Pepperdine and Texas in 1979, and South Carolina in 1981.
+So is the football of six Dixie Conference schools, from its standings for
+1936 to 1941: Loyola New Orleans and Birmingham Southern to 1939, and Mercer,
+Millsaps, Rhodes (then Southwestern) and Samford (then Howard) to 1941.
+CollegeFootballData calls Loyola and Rhodes independent.
 
 Football is CollegeFootballData's, every season and division. Before 1978 a
 school is included in its conference's lower-division years too; after that,
@@ -1096,6 +1158,8 @@ American South and Gulf Star. It is wrong about Nebraska (Big Eight, not
 Missouri Valley) and Old Dominion (Sun Belt from 1982 to 1990). Three things
 are `Unknown` rather than guessed: independents before 1976, a year the two
 sources disagree on, and a year neither gives.
+Houston, Loyola Chicago, Memphis and Xavier are independent in 1962-63, from
+Wikipedia's list of that season's independents.
 
 Mississippi State's baseball and volleyball are from Wikipedia's pages on the
 teams, and its softball from there and softballR-data, which republishes the
@@ -1125,8 +1189,11 @@ school's basketball is in the file as that sport's own span.
   other years the NCAA lists none, so a school in no league's list is recorded
   as independent where its men's team was: an inference, so those seasons are
   unconfirmed.
-- Soccer is the standings in the NCAA's record books: every season from 2002
-  to 2024 except 2007, 2009, 2022 and 2023.
+- Soccer is the standings in the NCAA's record books, every season from 2002 to
+  2024 except 2007, 2022 and 2023, and the standings on Wikipedia's season
+  pages for 2022, 2023, 2025 and 2026 and for a few schools the books drop in
+  2014 to 2018. For 2024, which both give, all 347
+  schools on Wikipedia's page match.
 - Baseball is baseballr's list of NCAA teams, from the 2010 season, the
   standings on Wikipedia's season pages for 2004 to 2009, and Boyd's World's
   standings for 1980 to 2003, which Wikipedia's pages for those seasons cite.
@@ -1137,19 +1204,22 @@ school's basketball is in the file as that sport's own span.
   and upstate New York divisions of 1989 are listed without its name.
 - Softball is softballR-data to the 2025 season, and Wikipedia's page on the
   2026 season. Volleyball is ncaavolleyballr from 2020 to 2025, and before
-  that the NCAA's record books: 2008 to 2019 except 2010 and 2013.
+  that the NCAA's record books: 2008 to 2019 except 2010.
 - The school year 2026-27 in baseball, softball, volleyball and soccer is
   Wikipedia's lists of Division I programs. Its soccer list shows six moves a
   year early (Fairfield, James Madison, Le Moyne, Stonehill, UC San Diego and
-  UC Santa Barbara all move in 2027 or later), so those have their present
-  conference.
+  UC Santa Barbara all move in 2027 or later); its 2026 season page has each in
+  its present conference, which is what is recorded.
 
-**Seasons filled in.** No book was found for soccer in 2007, 2009, 2022, 2023
-and 2025 or volleyball in 2010 and 2013, and a book sometimes drops a school.
+**Seasons filled in.** No list was found for soccer in 2007 or volleyball in
+2010, and a list sometimes drops a school.
 Such a season is worked out, not read, and unconfirmed: a school in one league
 both before and after is recorded there between; one that moved is dated by its
 basketball team's move between the same two leagues, or by an announcement.
-Wikipedia lists the moves of 2022 to 2025 in soccer, and all of them match.
+That worked where it could be tested: soccer in 2009, 2022, 2023 and 2025 and
+volleyball in 2013 were filled in this way before their lists were found, and
+not one conference was wrong, though 19 team seasons were missing. The 64 teams
+of the 2007 NCAA tournament, whose conferences Wikipedia gives, match too.
 
 The books have misprints: volleyball's 2015 Big Ten table is the Big South's
 and its 2017 Conference USA table the Horizon League's, and soccer's 2002
@@ -1163,6 +1233,15 @@ books put it in the Ohio Valley) and volleyball (2010), Dallas Baptist
 (independent to 2012), Miami (independent to 2004) and Delaware State's
 soccer (independent from 2019 to 2022). South Carolina State's soccer is
 recorded as independent from 2019 to 2025 because it was either side.
+
+The years the lists don't reach, for schools a game was played against, were
+looked up one at a time by the site's owner: the small-college leagues, the
+early independents, and two wartime service teams, Jackson Field and Maxwell
+Field, as independents. Each says in the config where it came from. Only the
+years asked about, or that the page cited covers, are recorded, so a school's
+years either side are still to come. Sources disagree on two, which the owner settled: Arkansas State football in
+1950 is in the Arkansas Intercollegiate Conference, and Delta State football in
+1937 is independent.
 
 A year is `Unknown` where the sources disagree, or give a school in a league
 it had not joined yet.

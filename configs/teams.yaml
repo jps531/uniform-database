@@ -138,6 +138,7 @@ teams:
   Colorado State: { aliases: [Colorado St.] }
   Columbia: { mshs: true, aliases: [Colubmia] }
   Columbia Lions: { aliases: [Columbia] }
+  Columbus State:
   Coppin State:
   Cornell:
   Corpus Christi: { aliases: ["Texas A&M • Corpus Christi", "Texas A&M-Corpus Christi", TAMU CC], display: "Texas A&M - CC" }
