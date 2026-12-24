@@ -6,7 +6,7 @@
 # hailstateunis.com. The legacy database has no soccer.
 #
 # GAMES. Each match's jersey and shorts, by date, the team's and, under
-# `keeper`, the goalkeeper's: every match of 2025 to 2026. The seasons of 2018 to 2024 are still to come.
+# `keeper`, the goalkeeper's: every match of 2024 to 2026. The seasons of 2018 to 2023 are still to come.
 #
 # NUMBERS. The one the season's uniform graphic shows in that combination,
 # which can depend on the keeper's kit worn beside it; and in the
@@ -51,11 +51,52 @@ programs:
       - { game: 2025-09-26, number: "3", player: Kyra Taylor }
       - { game: 2025-10-02, number: "34", player: Naila Schoefberger }
       - { combination: [2025 Maroon, 2025 Maroon], seasons: 2025, number: "5", player: Ally Perry }
+      - { combination: [2021 Black, 2021 Black], seasons: 2024, number: "23", player: Ilana Izquierdo }
+      - { game: 2024-09-19, number: "27", player: Zoe Main }
+      - { game: 2024-10-10, number: "27", player: Zoe Main }
+      - { game: 2024-10-18, number: "27", player: Zoe Main }
+      - { game: 2024-10-27, number: "7", player: Alexis Gutierrez }
+      - { combination: [2023 White, 2023 White], seasons: 2024, number: "16", player: Rylie Combs }
+      - { game: 2024-08-18, number: "5", player: Ally Perry }
+      - { game: 2024-08-29, number: "5", player: Ally Perry }
+      - { game: 2024-09-01, number: "4", player: Macey Hodge }
+      - { game: 2024-09-12, number: "4", player: Macey Hodge }
+      - { game: 2024-10-04, number: "4", player: Macey Hodge }
+      - { game: 2024-10-24, number: "4", player: Macey Hodge }
+      - { game: 2024-10-30, number: "4", player: Macey Hodge }
+      - { game: 2024-11-07, number: "5", player: Ally Perry }
+      - { combination: [2022 Maroon, 2022 Maroon], seasons: 2024, number: "29", player: Aitana Martinez-Montoya }
     patches:
       - { token: NCAA, games: [2025-11-15] }
+      - { token: NCAA, games: [2024-11-16, 2024-11-22, 2024-11-24] }
     files:
       - { element: 2025 Black, games: [2025-11-15], file: 2025 Black 7 NCAA }
+      - { element: 2021 Black, games: [2024-11-16], file: 2021 Black 23 NCAA }
+      - { element: 2023 White, games: [2024-11-22, 2024-11-24], file: 2023 White 16 NCAA }
     games:
+      # 2024
+      2024-08-15: [2021 Black, 2021 Black]  # Baylor
+      2024-08-18: [2023 White, 2023 White]  # Northwestern State
+      2024-08-22: [2021 Black, 2021 Black]  # Charlotte
+      2024-08-25: [2022 Maroon, 2022 Maroon]  # Wake Forest
+      2024-08-29: [2023 White, 2023 White]  # Tennessee Tech
+      2024-09-01: [2023 White, 2023 White]  # South Alabama
+      2024-09-12: [2023 White, 2023 White]  # Abilene Christian
+      2024-09-19: [2021 Black, 2021 Black]  # Oklahoma
+      2024-09-22: [2023 White, 2023 White]  # Texas
+      2024-09-29: [2023 White, 2023 White]  # LSU
+      2024-10-04: [2023 White, 2023 White]  # Arkansas
+      2024-10-10: [2021 Black, 2021 Black]  # Georgia
+      2024-10-13: [2023 White, 2023 White]  # Missouri
+      2024-10-18: [2021 Black, 2021 Black]  # Ole Miss
+      2024-10-24: [2023 White, 2023 White]  # Kentucky
+      2024-10-27: [2021 Black, 2021 Black]  # Texas A&M
+      2024-10-30: [2023 White, 2023 White]  # South Carolina
+      2024-11-05: [2023 White, 2023 White]  # Tennessee
+      2024-11-07: [2023 White, 2023 White]  # South Carolina
+      2024-11-16: [2021 Black, 2021 Black]  # Southern
+      2024-11-22: [2023 White, 2023 White]  # Washington
+      2024-11-24: [2023 White, 2023 White]  # Notre Dame
       # 2025
       2025-08-21: [2023 White, 2023 White]  # Jacksonville State
       2025-08-24: [2025 Black, 2025 Black]  # Wake Forest
@@ -112,11 +153,40 @@ programs:
         - { game: 2025-11-04, number: "0", player: Jenny Harrison }
         - { game: 2025-11-06, number: "0", player: Jenny Harrison }
         - { game: 2025-11-15, number: "0", player: Jenny Harrison }
+        - { jersey: 2023 Green Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
+        - { jersey: 2021 Pink Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
+        - { jersey: 2024 Blue Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
       patches:
         - { token: NCAA, games: [2025-11-15] }
+        - { token: NCAA, games: [2024-11-16, 2024-11-22, 2024-11-24] }
       files:
         - { element: 2025 Pink Keeper, games: [2025-11-15], file: 2025 Pink Keeper 0 NCAA }
+        - { element: 2021 Pink Keeper, games: [2024-11-16], file: 2021 Pink Keeper 1 NCAA }
+        - { element: 2024 Blue Keeper, games: [2024-11-22, 2024-11-24], file: 2024 Blue Keeper 1 NCAA }
       games:
+        # 2024
+        2024-08-15: [2021 Pink Keeper, 2021 Pink]  # Baylor
+        2024-08-18: [2023 Green Keeper, 2023 Green]  # Northwestern State
+        2024-08-22: [2021 Pink Keeper, 2021 Pink]  # Charlotte
+        2024-08-25: [2023 Green Keeper, 2023 Green]  # Wake Forest
+        2024-08-29: [2023 Green Keeper, 2023 Green]  # Tennessee Tech
+        2024-09-01: [2021 Pink Keeper, 2021 Pink]  # South Alabama
+        2024-09-12: [2021 Pink Keeper, 2021 Pink]  # Abilene Christian
+        2024-09-19: [2023 Green Keeper, 2023 Green]  # Oklahoma
+        2024-09-22: [2024 Blue Keeper, 2024 Blue]  # Texas
+        2024-09-29: [2024 Blue Keeper, 2024 Blue]  # LSU
+        2024-10-04: [2021 Pink Keeper, 2021 Pink]  # Arkansas
+        2024-10-10: [2023 Green Keeper, 2023 Green]  # Georgia
+        2024-10-13: [2024 Blue Keeper, 2024 Blue]  # Missouri
+        2024-10-18: [2023 Green Keeper, 2023 Green]  # Ole Miss
+        2024-10-24: [2021 Pink Keeper, 2021 Pink]  # Kentucky
+        2024-10-27: [2024 Blue Keeper, 2024 Blue]  # Texas A&M
+        2024-10-30: [2021 Pink Keeper, 2021 Pink]  # South Carolina
+        2024-11-05: [2024 Blue Keeper, 2024 Blue]  # Tennessee
+        2024-11-07: [2023 Green Keeper, 2023 Green]  # South Carolina
+        2024-11-16: [2021 Pink Keeper, 2021 Pink]  # Southern
+        2024-11-22: [2024 Blue Keeper, 2024 Blue]  # Washington
+        2024-11-24: [2024 Blue Keeper, 2024 Blue]  # Notre Dame
         # 2025
         2025-08-21: [2024 Blue Keeper, 2024 Blue]  # Jacksonville State
         2025-08-24: [2025 Pink Keeper, 2025 Pink]  # Wake Forest
