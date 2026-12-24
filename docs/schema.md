@@ -1086,6 +1086,12 @@ output. Run it after the games; a rerun replaces the seeds.
   SEC Tournament, State's bracket. The NCAA's are its bracket's (`regional`).
   Loaded into a scratch database: 39 seeds (15 regional, 24 SEC
   Tournament), a second run changing nothing.
+- **Volleyball** (`configs/imports/volleyball_seeds.yaml`): Mississippi
+  State's three NCAA and SEC Tournament matches since 2021, from the owner's
+  graphics, each checked against Wikipedia's page for the tournament or, for
+  2025's SEC Tournament, Vanderbilt's preview. Loaded into a scratch
+  database: 4 seeds, a second run changing nothing; neither team was seeded
+  in 2021's NCAA Tournament.
 - **Men's basketball** (`configs/imports/mens_basketball_seeds.yaml`):
   Mississippi State's 113 NCAA, NIT and SEC Tournament games, read from
   Wikipedia's page for each tournament. Loaded into a scratch database: 207

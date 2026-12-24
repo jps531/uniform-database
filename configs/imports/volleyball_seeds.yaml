@@ -1,0 +1,22 @@
+# Tournament seeds in volleyball, for scripts/database/seeds.py: each team's
+# seed in the tournaments the database has games of, for both sides of a
+# game. docs/schema.md, "Tournament seeds", has what each kind means.
+#
+# Every seed is from the owner's graphics of Mississippi State's postseason
+# (hailstateunis.com). 2021's and 2026's agree with Wikipedia's page for the
+# tournament (`2021 NCAA Division I women's volleyball tournament`, `2026 SEC
+# volleyball tournament`), and 2025's, which has none, with Vanderbilt's
+# preview of the match.
+
+sport: volleyball
+
+tournaments:
+  - event: NCAA Tournament
+    season: 2021
+    unseeded: true  # neither Mississippi State nor Hawaii was one of the 16 seeds
+  - event: SEC Tournament
+    season: 2025
+    tournament: { Mississippi State: 10, Vanderbilt: 15 }
+  - event: SEC Tournament
+    season: 2026
+    tournament: { Mississippi State: 8, Georgia: 9 }
