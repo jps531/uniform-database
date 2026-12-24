@@ -1079,6 +1079,14 @@ from 2008. Mississippi State and Southern Miss go further back in some
 of them. Wartime service teams are left out, and so are a few colleges
 whose only record is as an independent long ago.
 
+A season outside those years is recorded where Mississippi State played the
+team and Wikipedia gives its conference: BYU and Tulsa baseball in 1971,
+Cal State Fullerton, Pepperdine and Texas in 1979, and South Carolina in 1981.
+So is the football of six Dixie Conference schools, from its standings for
+1936 to 1941: Loyola New Orleans and Birmingham Southern to 1939, and Mercer,
+Millsaps, Rhodes (then Southwestern) and Samford (then Howard) to 1941.
+CollegeFootballData calls Loyola and Rhodes independent.
+
 Football is CollegeFootballData's, every season and division. Before 1978 a
 school is included in its conference's lower-division years too; after that,
 only its seasons in the FBS or FCS. Southern Miss's football from 1912 to
@@ -1093,6 +1101,8 @@ American South and Gulf Star. It is wrong about Nebraska (Big Eight, not
 Missouri Valley) and Old Dominion (Sun Belt from 1982 to 1990). Three things
 are `Unknown` rather than guessed: independents before 1976, a year the two
 sources disagree on, and a year neither gives.
+Houston, Loyola Chicago, Memphis and Xavier are independent in 1962-63, from
+Wikipedia's list of that season's independents.
 
 Mississippi State's baseball and volleyball are from Wikipedia's pages on the
 teams, and its softball from there and softballR-data, which republishes the

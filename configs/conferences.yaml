@@ -114,6 +114,7 @@ conferences:
       - { name: Colonial Athletic Association, short: CAA, last: 2022 }
   Conference USA: { short: CUSA, former_names: [{ name: Conference USA, short: C-USA, last: 2022 }] }
   Diamond Conference: {}
+  Dixie Conference: {}
   East Coast Conference: {}
   Eastern College Athletic Conference: { short: ECAC }
   Eastern Intercollegiate Baseball League: { short: EIBL }
@@ -647,8 +648,10 @@ schools:
 
   Birmingham Southern:
     all:
+      - { conference: Dixie Conference, first: 1936, last: 1939 }
       - { conference: Big South Conference, first: 2001, last: 2005 }
     sports:
+      football: [{ first: 1936, last: 1939 }]
       mens_basketball: [{ first: 2001, last: 2005 }]
       womens_basketball: [{ first: 2001, last: 2006 }]
       baseball: [{ first: 2003, last: 2005 }]
@@ -910,7 +913,7 @@ schools:
       football: [{ first: 1936, last: 1942 }, { first: 1946 }]
       mens_basketball: 1936
       womens_basketball: 1992
-      baseball: 1979
+      baseball: [{ first: 1970, last: 1970 }, { first: 1979 }]
       softball: 2001
       volleyball: 2008
       soccer: 2002
@@ -982,12 +985,12 @@ schools:
       football: [{ first: 1975, last: 1992 }]
       mens_basketball: 1974
       womens_basketball: 1992
-      baseball: 1979
+      baseball: 1978
       softball: 2001
       volleyball: 2008
       soccer: 2002
     baseball:
-      - { conference: Southern California Baseball Association, first: 1979, last: 1983 }
+      - { conference: Southern California Baseball Association, first: 1978, last: 1983 }
 
   Cal State Los Angeles:
     all:
@@ -2647,7 +2650,9 @@ schools:
       - { conference: Conference USA, division: West, first: 2005, last: 2012 }
       - { conference: American Conference, division: West, first: 2015, last: 2019 }
     mens_basketball:
-      - { conference: Unknown, first: 1960, last: 1974 }
+      - { conference: Unknown, first: 1960, last: 1961 }
+      - { conference: Independent, first: 1962, last: 1962 }
+      - { conference: Unknown, first: 1963, last: 1974 }
 
   Howard Bison:
     all:
@@ -3355,7 +3360,9 @@ schools:
       volleyball: 2008
       soccer: 2002
     mens_basketball:
-      - { conference: Unknown, first: 1936, last: 1975 }
+      - { conference: Unknown, first: 1936, last: 1961 }
+      - { conference: Independent, first: 1962, last: 1962 }
+      - { conference: Unknown, first: 1963, last: 1975 }
 
   Loyola Maryland:
     all:
@@ -3391,6 +3398,12 @@ schools:
     softball:
       - { conference: United Athletic Conference, first: 2001, last: 2002 }
       - { conference: Pacific Coast Softball Conference, first: 2003, last: 2012 }
+
+  Loyola New Orleans:
+    all:
+      - { conference: Dixie Conference, first: 1936, last: 1939 }
+    sports:
+      football: [{ first: 1936, last: 1939 }]
 
   LSU:
     all:
@@ -3597,7 +3610,9 @@ schools:
       - { conference: Conference USA, division: East, first: 2005, last: 2012 }
       - { conference: American Conference, division: West, first: 2015, last: 2019 }
     mens_basketball:
-      - { conference: Unknown, first: 1942, last: 1967 }
+      - { conference: Unknown, first: 1942, last: 1961 }
+      - { conference: Independent, first: 1962, last: 1962 }
+      - { conference: Unknown, first: 1963, last: 1967 }
       - { conference: Unknown, first: 1973, last: 1974 }
 
   Mercer:
@@ -3606,7 +3621,7 @@ schools:
       - { conference: Atlantic Sun Conference, first: 1978, last: 2013 }
       - { conference: Southern Conference, first: 2014 }
     sports:
-      football: 2013
+      football: [{ first: 1936, last: 1941 }, { first: 2013 }]
       mens_basketball: 1973
       womens_basketball: 1992
       baseball: 1979
@@ -3614,6 +3629,7 @@ schools:
       volleyball: 2008
       soccer: 2005
     football:
+      - { conference: Dixie Conference, first: 1936, last: 1941 }
       - { conference: Pioneer Football League, first: 2013, last: 2013 }
     mens_basketball:
       - { conference: Unknown, first: 1973, last: 1975 }
@@ -3743,6 +3759,12 @@ schools:
       - { conference: Conference USA, division: East, first: 2013, last: 2021 }
     unconfirmed:
       volleyball: [{ first: 2017, last: 2017, reason: between }]
+
+  Millsaps:
+    all:
+      - { conference: Dixie Conference, first: 1936, last: 1941 }
+    sports:
+      football: [{ first: 1936, last: 1941 }]
 
   Milwaukee:
     all:
@@ -3918,6 +3940,9 @@ schools:
       - { conference: Independent, first: 2001, last: 2002 }
     sports:
       mens_basketball: [{ first: 2001, last: 2002 }]
+      womens_basketball: [{ first: 2001, last: 2001 }]
+    unconfirmed:
+      womens_basketball: [{ first: 2001, last: 2001, reason: basketball }]
 
   "Mount St. Mary's":
     all:
@@ -4899,13 +4924,13 @@ schools:
     sports:
       mens_basketball: [{ first: 1943, last: 1943 }, { first: 1955 }]
       womens_basketball: 1992
-      baseball: 1979
+      baseball: 1978
       volleyball: 2008
       soccer: 2002
     mens_basketball:
       - { conference: Unknown, first: 1943, last: 1943 }
     baseball:
-      - { conference: Southern California Baseball Association, first: 1979, last: 1983 }
+      - { conference: Southern California Baseball Association, first: 1978, last: 1983 }
     unconfirmed:
       soccer: [{ first: 2011, last: 2011, reason: between }]
 
@@ -5165,6 +5190,12 @@ schools:
     unconfirmed:
       soccer: [{ first: 2003, last: 2003, reason: between }]
 
+  Rhodes:
+    all:
+      - { conference: Dixie Conference, first: 1936, last: 1941 }
+    sports:
+      football: [{ first: 1936, last: 1941 }]
+
   Rice:
     all:
       - { conference: Southwest Conference, first: 1936, last: 1995 }
@@ -5372,7 +5403,7 @@ schools:
       - { conference: Ohio Valley Conference, first: 2003, last: 2007 }
       - { conference: Southern Conference, first: 2008 }
     sports:
-      football: 1989
+      football: [{ first: 1936, last: 1941 }, { first: 1989 }]
       mens_basketball: 1972
       womens_basketball: 1992
       baseball: 1982
@@ -5380,6 +5411,7 @@ schools:
       volleyball: 2008
       soccer: 2003
     football:
+      - { conference: Dixie Conference, first: 1936, last: 1941 }
       - { conference: Independent, first: 1989, last: 2002 }
     mens_basketball:
       - { conference: Unknown, first: 1972, last: 1975 }
@@ -5702,7 +5734,7 @@ schools:
       football: 1936
       mens_basketball: 1936
       womens_basketball: 1992
-      baseball: 1981
+      baseball: 1980
       softball: 2001
       volleyball: 2008
       soccer: 2002
@@ -6223,7 +6255,7 @@ schools:
       football: 1936
       mens_basketball: 1936
       womens_basketball: 1992
-      baseball: 1979
+      baseball: 1978
       softball: 2001
       volleyball: 2008
       soccer: 2002
@@ -6429,7 +6461,7 @@ schools:
       football: 1936
       mens_basketball: 1936
       womens_basketball: 1992
-      baseball: [{ first: 1979, last: 1979 }]
+      baseball: [{ first: 1970, last: 1970 }, { first: 1979, last: 1979 }]
       softball: 2001
       volleyball: 2008
       soccer: 2002
@@ -7651,7 +7683,9 @@ schools:
     football:
       - { conference: Independent, first: 1959, last: 1973 }
     mens_basketball:
-      - { conference: Unknown, first: 1936, last: 1975 }
+      - { conference: Unknown, first: 1936, last: 1961 }
+      - { conference: Independent, first: 1962, last: 1962 }
+      - { conference: Unknown, first: 1963, last: 1975 }
     unconfirmed:
       soccer: [{ first: 2008, last: 2008, reason: between }]
 
