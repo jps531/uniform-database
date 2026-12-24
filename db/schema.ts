@@ -843,7 +843,7 @@ export const appearances = pgTable(
 /**
  * Soccer: the goalkeeper's kit in a game, worn beside the team's (`appearances.combination_id`): a combination of the
  * same program, and the number and player to show on it. No row means it isn't known. A shootout or a change of
- * keeper doesn't add a second.
+ * keeper doesn't add a second. Volleyball: the libero's jersey, the same way.
  */
 export const appearanceKeepers = pgTable(
   "appearance_keepers",

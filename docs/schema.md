@@ -151,7 +151,8 @@ sources write to them:
   team's: a combination of the same program, with the number and player to
   show on it, and why it isn't certain, if it isn't. No row means it isn't
   known. A row of `appearance_files` or `appearance_tokens` marked `keeper`
-  is about this kit.
+  is about this kit. In volleyball it is the libero's jersey, one of the
+  team's own in another color.
 - `appearance_files`: which file to show for one game in place of the
   combination's, one per slot and view: a player's number and name on the
   day he had a memorable game, or one bowl's drawing where an element has

@@ -1104,10 +1104,21 @@ def test_keepers_kits_are_checked_as_the_teams_are(mbk, capsys):
     assert "Keeper: Mississippi State 2020-02-02: the team has no uniform listed that day." in text
 
 
+def test_a_libero_is_given_as_a_keeper_is(mbk, capsys):
+    """Volleyball's `libero` section is read as a `keeper` one, and named for what it is."""
+    result = own(mbk, libero=KEEPER)
+    (p,) = result["programs"]
+    assert (p["beside"], p["keeper"]["games"][0]["number"]) == ("libero", "00")
+    hs_uniforms.report(result)
+    assert "Mississippi State liberos: 1 games, 1 combinations" in capsys.readouterr().out
+    text = own_problems(mbk, libero={**KEEPER, "games": {"2020-02-02": ["No Such", "2020 White"]}})
+    assert "Libero: Mississippi State 2020-02-02: 'No Such' is not a" in text
+
+
 def test_a_fall_sports_spring_game_is_in_its_season():
     """Soccer's match of February 2021 takes 2020's number rules, where softball's game takes 2021's."""
     rule = hs_uniforms.number_rule({"number": "7", "seasons": 2020}, 1)
-    program = {"team": "X", "numbers": [rule], "files": [], "patches": [], "unconfirmed": [], "keeper": None,
+    program = {"team": "X", "numbers": [rule], "files": [], "patches": [], "unconfirmed": [], "keeper": None, "beside": None,
                "games": {"2020-09-18": ["2020 Maroon"], "2021-02-28": ["2020 Maroon"]}}  # fmt: skip
     for sport, numbers in (("soccer", ["7", "7"]), ("softball", ["7", None])):
         worn, _ = hs_uniforms.build_worn(program, ["jersey"], sport, {"jersey": {"2020 Maroon": {}}}, {}, set())
