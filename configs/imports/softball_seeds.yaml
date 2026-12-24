@@ -58,7 +58,7 @@ tournaments:
   - event: NCAA Tournament
     season: 2022
     regional:
-      Tallahassee Regional: { Florida State: 1, Mississippi State: 2, South Florida: 3, Howard: 4 }
+      Tallahassee Regional: { Florida State: 1, Mississippi State: 2, South Florida: 3, Howard Bison: 4 }
       Columbia Regional: { Arizona: 3 }
     national: { Florida State: 2 }
   - event: NCAA Tournament

@@ -50,10 +50,11 @@ coaches:
     2025: Samantha Ricketts
     2026: Samantha Ricketts
 
-# The record book's misspellings.
+# The record book's misspellings, and names that need saying which school.
 names:
   Tennesee: Tennessee
   St. Francis: St. Francis PA  # its series history says which
+  Howard: Howard Bison  # Howard University; Howard alone is Samford's former name
   MISSISSIPPI VALLEY ST.: Mississippi Valley State
 
 # Games the record book has on the wrong day, by the official box scores and
@@ -66,6 +67,8 @@ redated:
   # Suspended and finished the next day, in another uniform: the day it began
   # is under `added`.
   - { team: Mississippi State, date: 2015-05-16, opponent: Weber State, to: 2015-05-17 }
+  - { team: Mississippi State, date: 2017-03-11, opponent: Texas A&M, to: 2017-03-12 }
+  - { team: Mississippi State, date: 2018-03-10, opponent: UMass Lowell, to: 2018-03-11 }
 
 games:
   # -------------------------------------------- the record book, corrected
@@ -137,7 +140,7 @@ games:
   - { team: Mississippi State, date: 2022-05-11, opponent: LSU, event: SEC Tournament, round: Second Round Game }
   - { team: Mississippi State, date: 2022-05-12, opponent: Tennessee, event: SEC Tournament, round: Quarterfinal Game }
   - { team: Mississippi State, date: 2022-05-20, opponent: South Florida, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Opening Game }
-  - { team: Mississippi State, date: 2022-05-21, opponent: Howard, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
+  - { team: Mississippi State, date: 2022-05-21, opponent: Howard Bison, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
   - { team: Mississippi State, date: 2022-05-21, opponent: South Florida, game: 2, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Elimination Game }
   - { team: Mississippi State, date: 2022-05-22, opponent: Florida State, game: 1, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game }
   - { team: Mississippi State, date: 2022-05-22, opponent: Florida State, game: 2, event: NCAA Tournament, sub_event: Tallahassee Regional, round: Championship Game 7 }
@@ -167,8 +170,12 @@ games:
 added:
   # Suspended games, on the day each began, with the score when it stopped
   # (from the box scores' innings). Weber State's stopped after four
-  # innings, by the owner's records; Ohio's in the middle of the fifth.
+  # innings, by the owner's records; Ohio's in the middle of the fifth;
+  # Texas A&M's after five (its reliever pitched the last two on Sunday, by
+  # A&M's recap); UMass Lowell's in the top of the third, by State's.
   - { team: Mississippi State, date: 2015-05-16, opponent: Weber State, side: neutral, score: [1, 0], status: suspended, source: msu-softball-record-book }
+  - { team: Mississippi State, date: 2017-03-11, opponent: Texas A&M, side: away, score: [1, 5], status: suspended, source: msu-softball-record-book }
+  - { team: Mississippi State, date: 2018-03-10, opponent: UMass Lowell, side: home, score: [5, 0], status: suspended, source: msu-softball-record-book }
   - { team: Mississippi State, date: 2019-03-01, opponent: Ohio, side: neutral, score: [3, 2], status: suspended, source: msu-softball-record-book }
   # The 2026 World Series, after the notes' results: State's postgame notes.
   - { team: Mississippi State, date: 2026-05-28, opponent: Texas Tech, side: neutral, score: [0, 8], status: final, source: msu-softball-notes-2026 }

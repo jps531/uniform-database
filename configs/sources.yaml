@@ -136,13 +136,22 @@ sources:
       game imported from 2012 to the 2026 super regional, checked against
       the record book.
     retrieved: 2026-12-23
+  msu-softball-media-guide-2018:
+    name: Mississippi State Softball 2018 Media Guide
+    publisher: Mississippi State Athletics
+    url: https://static.hailstate.com/custompages/pdf/sb/sb_18mg.pdf
+    used_for: >-
+      Who wore 00 in 2017 and 18 in 2016 (its all-time jersey numbers), for
+      Mississippi State softball's uniforms.
+    retrieved: 2026-12-24
   hailstateunis-softball:
     name: Hail State Unis softball history
     publisher: Hail State Unis
     url: https://www.hailstateunis.com/postseason-softball-uni-history.html
     used_for: >-
       What Mississippi State softball wore in each of its SEC and NCAA
-      tournament games since 2012, and the round of each.
+      tournament games since 2012, and the round of each; and each season
+      since 2015's combinations, with their records and the numbers shown.
     retrieved: 2026-12-23
   usm-baseball-record-book:
     name: Southern Miss Baseball 2026 Record Book
