@@ -206,9 +206,7 @@ conferences:
     short: GCAC
     levels: { all: NAIA }
   Gulf Coast Conference:
-    # In 1956, its last recorded season, no source here gives its division.
-    levels:
-      football: [{ level: Unknown, first: 1956, last: 1956 }]
+    levels: { football: College Division } # the site owner
   Gulf South Conference:
     short: GSC
     levels: { all: Division II, football: Division II }
@@ -485,10 +483,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
-    levels:
-      womens_basketball: [{ level: Unknown, first: 1998, last: 1998 }]
     womens_basketball:
-      - { conference: Independent, first: 1998, last: 1998 } # the site owner; moving up from Division II
+      - { conference: Independent, first: 1998, last: 1998 } # the site owner; its first season up from Division II
     football:
       - { conference: Southwestern Athletic Conference, first: 1998, last: 1998 }
       - { conference: Southwestern Athletic Conference, division: East, first: 1999 }
@@ -1560,7 +1556,7 @@ schools:
     sports:
       mens_basketball: [{ first: 1962, last: 1962 }, { first: 1989, last: 1989 }]
     levels:
-      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
+      mens_basketball: [{ level: NAIA, first: 1962, last: 1962 }] # the site owner
 
   Cincinnati:
     all:
@@ -1579,6 +1575,9 @@ schools:
       baseball: 1982
       volleyball: 2008
       soccer: 2002
+    levels:
+      # A court order kept it in Division I-A in 1982; it was in I-AA for 1983 alone.
+      football: [{ level: FCS, first: 1983, last: 1983 }] # https://en.wikipedia.org/wiki/1982_NCAA_Division_I-A_football_season
     football:
       - { conference: Independent, first: 1941, last: 1942 }
       - { conference: Independent, first: 1945, last: 1946 }
@@ -1984,7 +1983,7 @@ schools:
       football: [{ first: 1937, last: 1937 }, { first: 1990, last: 1991 }]
       mens_basketball: [{ first: 1962, last: 1962 }]
     levels:
-      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
+      mens_basketball: [{ level: NAIA, first: 1962, last: 1962 }] # the site owner
 
   Denver:
     all:
@@ -2409,8 +2408,8 @@ schools:
       softball: 2001
       volleyball: 2008
     levels:
-      football: [{ level: FCS, first: 1978, last: 1978 }, { level: FCS, first: 1984, last: 1985 }]
-      mens_basketball: [{ level: Unknown, first: 1979, last: 1979 }]
+      # Division I (I-AA in football) from September 1978.
+      football: [{ level: FCS, first: 1978, last: 1978 }, { level: FCS, first: 1984, last: 1985 }] # https://en.wikipedia.org/wiki/1978_Florida_A%26M_Rattlers_football_team
     football:
       - { conference: Southern Intercollegiate Athletic Conference, first: 1978, last: 1978 }
       - { conference: Independent, first: 2004, last: 2004 }
@@ -3672,7 +3671,7 @@ schools:
     sports:
       mens_basketball: [{ first: 1962, last: 1962 }]
     levels:
-      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
+      mens_basketball: [{ level: NAIA, first: 1962, last: 1962 }] # the site owner
 
   Louisiana Tech:
     all:
@@ -6335,7 +6334,7 @@ schools:
       soccer: 2002
     levels:
       football: [{ level: College Division, first: 1956, last: 1962 }]
-      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
+      mens_basketball: [{ level: College Division, first: 1962, last: 1962 }] # the site owner
     football:
       - { conference: Independent, first: 1912, last: 1930 }
       - { conference: Southern Intercollegiate Athletic Association, first: 1931, last: 1941 }

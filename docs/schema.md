@@ -1105,19 +1105,23 @@ standings has the conference, the team or its independents table, down to which
 teams of a mixed conference were which. From 1978 an independent in the FCS is
 CollegeFootballData's; its labels before then don't follow the divisions of the
 time (Arkansas State, a College Division team, is at the top), so they were
-only a check. Cincinnati is FBS in 1982 and 1983: it was moved down with most
-of the Mid-American and stayed up after going to court. Wikipedia tells major
+only a check. Cincinnati is FCS in 1983 alone: it was moved down with most of the
+Mid-American in 1982, but a court order kept it up that season. Wikipedia tells major
 independents from the rest from 1956, but gives small football conferences the
-College Division only from 1962; before that it is an inference for the Ohio
-Valley, Yankee, Southwestern and Middle Atlantic, from
-CollegeFootballData's labels or from what they were in 1962. Basketball's are
+College Division only from 1962; before that the Ohio Valley, Yankee,
+Southwestern and Middle Atlantic are worked out from CollegeFootballData's
+labels or from what they were in 1962, and the owner agreed. Basketball's are
 from the notes and standings on Wikipedia's season pages: the Southland moved
 up in 1968-69, the Southwestern in 1977-78 and the Mid-Eastern in 1979-80.
 Every other sport's list is of Division I teams, so its conferences are
-Division I except where an opponent below it was looked up.
+Division I except where an opponent below it was looked up; the owner agreed
+to that too.
 
-A level isn't known where the conference isn't, and in a few other seasons, among
-them Trinity football in 1956 and four men's basketball teams in 1962-63.
+A level isn't known where the conference isn't, and in a few other seasons, none of an opponent in a game
+imported so far. The owner gave the last six of those: Trinity football in 1956
+and Southern Miss men's basketball in 1962-63 are College Division, Christian
+Brothers, Delta State and Louisiana College that season NAIA, and Alabama A&M
+women's basketball in 1998-99 Division I.
 
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its
