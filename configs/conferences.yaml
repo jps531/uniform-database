@@ -465,13 +465,16 @@ schools:
       - { conference: American South Conference, first: 1987, last: 1990 }
       - { conference: Sun Belt Conference, first: 1991 }
     sports:
-      football: [{ first: 1951, last: 1961 }, { first: 1964 }]
+      football: [{ first: 1950, last: 1961 }, { first: 1964 }]
       mens_basketball: 1963
       womens_basketball: 1992
       baseball: 1979
       volleyball: 2008
       soccer: 2002
     football:
+      # 1950 is the owner's decision: Wikipedia's page on the conference has
+      # them leaving a year earlier.
+      - { conference: Arkansas Intercollegiate Conference, first: 1950, last: 1950 } # https://en.wikipedia.org/wiki/1950_Arkansas_State_Indians_football_team
       - { conference: Independent, first: 1951, last: 1961 } # https://en.wikipedia.org/wiki/Arkansas_State_Red_Wolves_football
       - { conference: Independent, first: 1987, last: 1992 }
       - { conference: Big West Conference, first: 1993, last: 1995 }
@@ -1755,10 +1758,13 @@ schools:
 
   Delta State:
     all:
+      # 1937 is the owner's decision: Wikipedia's page on the Southern
+      # Intercollegiate Athletic Association lists them, its standings don't.
+      - { conference: Independent, first: 1937, last: 1937 } # the site owner
       - { conference: Independent, first: 1962, last: 1962 } # the school's 2019-20 men's basketball guide
       - { conference: Gulf South Conference, first: 1990, last: 1991 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
     sports:
-      football: [{ first: 1990, last: 1991 }]
+      football: [{ first: 1937, last: 1937 }, { first: 1990, last: 1991 }]
       mens_basketball: [{ first: 1962, last: 1962 }]
 
   Denver:

@@ -1184,8 +1184,9 @@ Field, as independents. Each says in the config where it came from. Only the
 years asked about, or that the page cited covers, are recorded, so a school's
 years either side are still to come. A league is named without its level
 (NCAA Division II or NAIA), which the file has no place for.
-Two are left out because sources disagree: Arkansas State football in 1950 and
-Delta State football in 1937.
+Sources disagree on two, which the owner settled: Arkansas State football in
+1950 is in the Arkansas Intercollegiate Conference, and Delta State football in
+1937 is independent.
 
 A year is `Unknown` where the sources disagree, or give a school in a league
 it had not joined yet.
