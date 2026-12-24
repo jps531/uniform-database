@@ -1029,10 +1029,9 @@ there.
 
 **What Mississippi State soccer wore** (`hs_uniforms.py --config
 configs/imports/soccer_uniforms.yaml`), the same way, with the goalkeeper's
-kit beside the team's: jersey and shorts of both in every match of 2023 to 2026,
-from the owner's season graphics, whose wins, losses and ties in each
-combination agree with the season's records graphic. The seasons of 2018 to
-2022 are still to come. The number can depend on the keeper's kit worn with
+kit beside the team's: jersey and shorts of both in every match of 2018 to
+2026, from the owner's season graphics and notes, whose wins, losses and ties
+in each combination agree with the season's records graphic. The number can depend on the keeper's kit worn with
 a combination, so some matches have a rule of their own.
 
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
