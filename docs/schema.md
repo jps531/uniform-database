@@ -305,8 +305,8 @@ are each importer's.
 | Teams | A name must be in `configs/teams.yaml`, by name or alias; one that isn't stops the import and is listed. | `hs_games.name_index`, `resolve` |
 | Stadiums | A venue must be in `configs/venues.yaml` by one of its names; the source's city and state must be the registry's; the game can't be from before it opened or after it closed. A name two places have had (Cardinal Stadium) is refused. | `game_checks.venue_problems` |
 | Home and away | A home game must be at one of the home team's stadiums (`home` in `configs/venues.yaml`), and a visitor can't be at its own, but for a postseason host. | `game_checks`, `home` |
-| Games in a day | One a day for a team, two in baseball and softball; a forfeit never played doesn't count. | `game_checks`, `day` |
-| Scores | A final game has a score, in the sport's range; no tie where the sport had none (basketball, baseball, college football since the 1995 season's bowls); a line score must be whole and add up. | `game_checks`, `score` |
+| Games in a day | One a day for a team, two in baseball, softball and volleyball; a forfeit never played doesn't count. | `game_checks`, `day` |
+| Scores | A final game has a score, in the sport's range; no tie where the sport had none (basketball, baseball, college football since the 1995 season's bowls); a volleyball match, scored in sets, has a winner with three; a line score must be whole and add up. | `game_checks`, `score` |
 | Overtime | None before the sport had it; a margin the overtimes allow (football 8, and exactly 2 once only two-point tries are played; basketball 15 before it is looked at); a period past regulation counts only if the score was tied going into it; CFBD and Wikipedia must agree. In college soccer a tie has two overtimes and a golden goal wins by one, until 2022; from then only a tournament match has any, always two. A tournament tie, and nothing else, has a shootout. | `game_checks`, `overtimes`; `cfb_games.wikipedia_details` |
 | Innings | A game shorter than scheduled must fit its level's run rule (college baseball: 10 runs after seven; high school, whose games are seven innings: 10 after five or 15 after three); a home team can't win by more than four in extra innings; seven scheduled innings only in a doubleheader. | `game_checks`, `innings` |
 | Two sources | A difference in date, score, side or event is listed until a config `decisions` entry settles it, and a decision that settles nothing is refused, so a source that changes later shows up. | each importer's `Decisions` |
@@ -333,8 +333,7 @@ Southern Miss's 2024 football game at Kentucky, ended in the third quarter.
 What they can't see: a wrong number that is still possible (10 innings for
 11), where no second source has it; a high school football tie, which is let
 through; and a baseball line score, which no source read here has. A sport
-not yet loaded (soccer, volleyball) is refused until its limits are added to
-`game_checks.SCORES`.
+not yet loaded is refused until its limits are added to `game_checks.SCORES`.
 
 ## Where it runs
 
@@ -898,6 +897,25 @@ when a shootout decides who goes on; each side's `shootout_score` has the
 penalty kicks it made. State has had two: 2023's SEC quarterfinal (2-0 over
 Alabama) and 2026's first round (5-4 to Texas). Loaded into the scratch
 database: 173 matches, a second run inserting nothing.
+
+**Mississippi State volleyball** (`baseball_games.py --config
+configs/imports/volleyball.yaml`, no `--dump`: the old database has none of
+it). Six full seasons, 2021 to 2026, the ones hailstateunis.com has uniforms
+for: 165 matches. They come from State's own statistics for each season
+(`layout: volleyball`; 2025's are in its last match notes), whose matches
+must give the season's record overall, in the SEC, and at home, away and at
+neutral sites. A match's score is the sets each team won, and the reader
+stops on one whose sets don't add up to it; the sets' own points aren't kept.
+
+Every match through 2025 was checked against the 2026 record book, whose
+sets and results all agree. The book lists two exhibitions (Southern Miss in
+2021, Louisiana in 2022) its records leave out, leaves out one match its
+record counts (Auburn, 2024-10-13), and marks the site of three wrongly; the
+config's head has them. Every match has its arena, from State's box scores
+and, for 2025, its match notes. One is inferred: Indiana on 2021-09-09, whose
+box score names no site, is at the arena of the host's match that night.
+Rounds are the owner's, from hailstateunis.com. Loaded into the scratch
+database: 165 matches, a second run inserting nothing.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one

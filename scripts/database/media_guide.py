@@ -141,6 +141,19 @@ game, so the last one is the season's so far. The score is Mississippi
 State's first. A season's year is its first game's: the 2026 notes date one
 game 2025. `parse_results` returns that one season.
 
+VOLLEYBALL. Mississippi State's volleyball statistics, one PDF a season (or
+a section of its match notes), list every match with its sets:
+
+    *   09/23/2021       at Florida      L     2-3    17-25,11-25,25-16,25-18,13-15    1945
+        09/03/2021       vs McNeese      W     3-0                25-12,25-22,25-18     311
+
+`at` is a road match, `vs` a neutral site and neither a home one; `*` is a
+conference match. The score is Mississippi State's sets first, and each
+set's points add up to it. A page is of all matches, or of conference
+ones and then the others, each under its record: `Overall`, conference,
+home, away and neutral. `parse_volleyball` returns the season as
+`parse_record_book` does, keyed by the fall's year.
+
 CACHE. The PDF goes in the cache folder the caller names (cbb_games.py:
 cache/guides/), gitignored, under its own file name, and is fetched once.
 """
@@ -198,6 +211,11 @@ SOCCER_GAME = re.compile(
 )
 SOCCER_KEY = re.compile(r"^([^\w\s]+) - (.+)$")
 SOCCER_RESULT = re.compile(r"^(?:(\*) )?(\d\d)/(\d\d)/(\d{4}) (.+?) ([WLT]) (\d+)-(\d+) (\d+-\d+-\d+) (\d+-\d+-\d+) ")
+# A volleyball season's statistics: the record under `Overall Conference Home Away Neutral`, and a match.
+VOLLEYBALL_RECORD = re.compile(r"^" + r" ".join([r"(\d+) ?- ?(\d+)"] * 5) + "$")
+VOLLEYBALL_GAME = re.compile(
+    r"(?:^| )(?:(\*) )?(\d\d)/(\d\d)/(\d{4}) (.+?) ([WL]) (\d)-(\d) (\d+-\d+(?:,\d+-\d+)*)(?: |$)"
+)
 SHOOTOUT = re.compile(r"(Adv\.|Elim\.) ?(?:on PKs)?, (\d+)-(\d+)")
 NOTES_RECORD = re.compile(r"MISSISSIPPI STATE \((\d+)-(\d+)-(\d+), (\d+)-(\d+)-(\d+) SEC\)")
 NOTES_YEAR = re.compile(r"(\d{4}) SCHEDULE & RECORD")
@@ -915,6 +933,48 @@ def soccer_checked(seasons: dict, problems: list) -> tuple:
                 f"{year}: its matches marked as SEC ones are {found}, its record {s['conference_record']}."
             )
     return seasons, problems + record_problems(seasons)
+
+
+def parse_volleyball(pages: str) -> tuple:
+    """({year: season}, [problems]) from a volleyball season's statistics, as `parse_record_book` returns them.
+
+    A match whose sets don't add up to its score, or its result, is a
+    problem, and so is a season whose matches don't give its record,
+    overall, in conference, and at home, away and at neutral sites.
+    """
+    seasons, problems, records = {}, [], []
+    for raw in pages.split("\n"):
+        line = clean(raw)
+        if record := VOLLEYBALL_RECORD.match(line):
+            records.append([int(n) for n in record.groups()])
+        m = VOLLEYBALL_GAME.search(line)
+        if not m:
+            continue
+        year = int(m[4])
+        season = seasons.setdefault(
+            year,
+            {"label": str(year), "record": None, "conference_record": None, "coach": None, "games": [], "notes": []},
+        )
+        score = (int(m[7]), int(m[8]))
+        sets = [tuple(int(n) for n in s.split("-")) for s in m[9].split(",")]
+        won = sum(ours > theirs for ours, theirs in sets)
+        if (won, len(sets) - won) != score or (m[6] == "W") != (score[0] > score[1]):
+            problems.append(f"Statistics {year}: {m[2]}/{m[3]} is {m[6]} {m[7]}-{m[8]}, but its sets are {m[9]}.")
+        g = softball_game(day(year, m[2], m[3]), m[1] or "", m[5], score, None)
+        season["games"].append({**g, "mark": ""})
+    for year, season in seasons.items():
+        explain(season, {}, problems)
+        season["games"].sort(key=lambda g: g["date"])
+        groups = [season["games"], [g for g in season["games"] if g["conference_game"]]]
+        groups += [[g for g in season["games"] if at(g) == place] for place in ("home", "away", "neutral")]
+        found = [n for games in groups for n in (len([g for g in games if outcome(g) == w]) for w in "WL")]
+        stated = [sum(column) for column in zip(*records)]
+        if found != stated:
+            problems.append(
+                f"Statistics {year}: its matches give {found} (won, lost: all, conference, home, away, neutral), its records {stated}."
+            )
+        season["record"], season["conference_record"] = (*found[:2], 0), (*found[2:4], 0)
+    return seasons, problems
 
 
 def outcome(g: dict) -> str:
