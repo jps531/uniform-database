@@ -1,0 +1,550 @@
+# What Mississippi State soccer wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/soccer_uniforms.yaml.
+#
+# SOURCE. The owner's own records: a graphic or a list of each season's
+# matches, whose totals agree with the season's uniform records graphic on
+# hailstateunis.com. The legacy database has no soccer.
+#
+# GAMES. Each match's jersey and shorts, by date, the team's and, under
+# `keeper`, the goalkeeper's: every match of 2018 to 2026.
+#
+# NUMBERS. The one the season's uniform graphic shows in that combination,
+# which can depend on the keeper's kit worn beside it; and in the
+# postseason, the one the match's own graphic shows. The players are from
+# State's box scores, record books and match notes.
+# The goalkeeper's is the one the graphics show for the season, with two
+# exceptions the owner decided: a postseason match always shows the keeper
+# who started it, and a regular-season match only where the new keeper kept
+# the job for the rest of the season (2025, from Alabama on 2025-10-19). So
+# 1 stays on seven matches another keeper started: Katie Moore's (18) on
+# 2019-09-15, Hannah Pimentel's (0) on 2021-03-20, and Mac Titus's (00) from
+# 2022-10-09 to 2022-10-27. Titus also started 2022's two SEC Tournament
+# matches, which show 00.
+#
+# 2022's maroon with the blue keeper's kit is 6, as in the
+# owner's notes, where the season's graphic shows 18.
+#
+# SHORTS. A pair kept from an earlier year keeps that year's name: 2026's
+# maroon and black shorts are 2025's, carried over, as the owner confirms.
+# The dark green long sleeves of 2022 were worn with 2020's black shorts.
+#
+# FILES. The drawings with the NCAA patch, named for the match that wore them.
+#
+# PATCHES. The NCAA Tournament's, worn from 2022 to 2025. 2026's tournament
+# had none, as the owner confirms.
+
+sport: soccer
+reviewed_by: jps531
+slots: [jersey, shorts]
+
+programs:
+  - team: Mississippi State
+    numbers:
+      - { combination: [2026 White, 2026 White], seasons: 2026, number: "19", player: Hailey Johnson }
+      - { game: 2026-09-06, number: "4", player: Kara Harris }
+      - { game: 2026-09-24, number: "4", player: Kara Harris }
+      - { game: 2026-10-02, number: "4", player: Kara Harris }
+      - { game: 2026-10-09, number: "4", player: Kara Harris }
+      - { combination: [2026 Maroon, 2025 Maroon], seasons: 2026, number: "18", player: Kati Anne Shepherd }
+      - { game: 2026-09-11, number: "27", player: Elsa Johnson }
+      - { game: 2026-09-27, number: "17", player: Reganne Morris }
+      - { game: 2026-10-18, number: "27", player: Elsa Johnson }
+      - { combination: [2026 White, 2025 Maroon], seasons: 2026, number: "21", player: Kyli Switalski }
+      - { combination: [2025 Black, 2025 Black], seasons: 2026, number: "25", player: Laila Murillo }
+      - { game: 2026-11-20, number: "24", player: Chiara Tappe }
+      - { combination: [2023 White, 2023 White], seasons: 2025, number: "9", player: Adia Symmonds }
+      - { game: 2025-08-28, number: "19", player: Kennedy Husbands }
+      - { game: 2025-09-21, number: "19", player: Kennedy Husbands }
+      - { game: 2025-10-05, number: "14", player: Tatum Borman }
+      - { game: 2025-11-02, number: "14", player: Tatum Borman }
+      - { combination: [2025 Black, 2025 Black], seasons: 2025, number: "7", player: Zoe Main }
+      - { game: 2025-09-26, number: "3", player: Kyra Taylor }
+      - { game: 2025-10-02, number: "34", player: Naila Schoefberger }
+      - { combination: [2025 Maroon, 2025 Maroon], seasons: 2025, number: "5", player: Ally Perry }
+      - { combination: [2021 Black, 2021 Black], seasons: 2024, number: "23", player: Ilana Izquierdo }
+      - { game: 2024-09-19, number: "27", player: Zoe Main }
+      - { game: 2024-10-10, number: "27", player: Zoe Main }
+      - { game: 2024-10-18, number: "27", player: Zoe Main }
+      - { game: 2024-10-27, number: "7", player: Alexis Gutierrez }
+      - { combination: [2023 White, 2023 White], seasons: 2024, number: "16", player: Rylie Combs }
+      - { game: 2024-08-18, number: "5", player: Ally Perry }
+      - { game: 2024-08-29, number: "5", player: Ally Perry }
+      - { game: 2024-09-01, number: "4", player: Macey Hodge }
+      - { game: 2024-09-12, number: "4", player: Macey Hodge }
+      - { game: 2024-10-04, number: "4", player: Macey Hodge }
+      - { game: 2024-10-24, number: "4", player: Macey Hodge }
+      - { game: 2024-10-30, number: "4", player: Macey Hodge }
+      - { game: 2024-11-07, number: "5", player: Ally Perry }
+      - { combination: [2022 Maroon, 2022 Maroon], seasons: 2024, number: "29", player: Aitana Martinez-Montoya }
+      - { combination: [2023 White, 2023 White], seasons: 2023, number: "4", player: Macey Hodge }
+      - { game: 2023-08-24, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-08-27, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-09-03, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-09-10, number: "29", player: Aitana Martinez-Montoya }
+      - { game: 2023-10-19, number: "29", player: Aitana Martinez-Montoya }
+      - { combination: [2021 Black, 2021 Black], seasons: 2023, number: "23", player: Ilana Izquierdo }
+      - { game: 2023-10-08, number: "21", player: Maggie Wadsworth }
+      - { game: 2023-10-22, number: "21", player: Maggie Wadsworth }
+      - { game: 2023-10-26, number: "21", player: Maggie Wadsworth }
+      - { game: 2023-11-19, number: "21", player: Maggie Wadsworth }
+      - { combination: [2022 Maroon, 2022 Maroon], seasons: 2023, number: "11", player: Hannah Johnson }
+      - { combination: [2022 Maroon, 2022 Maroon], seasons: 2022, number: "6", player: Haley McWhirter }
+      - { game: 2022-09-08, number: "18", player: Gwen Mummert }
+      - { game: 2022-11-01, number: "18", player: Gwen Mummert }
+      - { combination: [2021 Black, 2021 Black], seasons: 2022, number: "4", player: Macey Hodge }
+      - { combination: [2020 White, 2020 White], seasons: 2022, number: "21", player: Maggie Wadsworth }
+      - { game: 2022-09-01, number: "12", player: Alivia Buxton }
+      - { game: 2022-09-11, number: "12", player: Alivia Buxton }
+      - { game: 2022-10-20, number: "12", player: Alivia Buxton }
+      - { game: 2022-10-27, number: "10", player: "Alyssa D'Aloise" }
+      - { game: 2022-11-18, number: "16", player: Rylie Combs }
+      - { combination: [2021 Black, 2021 Black], seasons: 2021, number: "7", player: Onyi Echegini }
+      - { game: 2021-10-24, number: "10", player: "Alyssa D'Aloise" }
+      - { combination: [2020 White, 2020 White], seasons: 2021, number: "14", player: Niah Johnson }
+      - { game: 2021-08-22, number: "27", player: Hailey Farrington-Bentil }
+      - { game: 2021-09-02, number: "27", player: Hailey Farrington-Bentil }
+      - { game: 2021-09-30, number: "20", player: Monigo Karnley }
+      - { combination: [2020 Maroon, 2020 Maroon], seasons: 2021, number: "4", player: Macey Hodge }
+      - { combination: [2020 Maroon, 2020 Maroon], seasons: 2020, number: "7", player: Onyi Echegini }
+      - { combination: [2020 White, 2020 White], seasons: 2020, number: "20", player: Monigo Karnley }
+      - { game: 2021-03-13, number: "27", player: Hailey Farrington-Bentil }
+      - { game: 2021-04-01, number: "27", player: Hailey Farrington-Bentil }
+      - { combination: [2018 Pink, 2020 White], seasons: 2020, number: "14", player: Niah Johnson }
+      - { combination: [2018 White, 2018 White], seasons: 2019, number: "10", player: MaKayla Waldner }
+      - { combination: [2019 Black, 2019 Black], seasons: 2019, number: "7", player: Onyi Echegini }
+      - { combination: [2018 Maroon, 2018 Maroon], seasons: 2019, number: "20", player: Monigo Karnley }
+      - { combination: [2018 Pink, 2019 White], seasons: 2019, number: "27", player: Hailey Farrington-Bentil }
+      - { combination: [2016 Black, 2016 Black], seasons: 2018, number: "8", player: Gabriella Coleman }
+      - { combination: [2016 Maroon, 2016 Maroon], seasons: 2018, number: "10", player: MaKayla Waldner }
+      - { combination: [2017 White, 2017 White], seasons: 2018, number: "14", player: Niah Johnson }
+      - { combination: [2018 Maroon, 2018 Maroon], seasons: 2018, number: "99", player: Zakirah McGillivary }
+      - { combination: [2018 White, 2018 White], seasons: 2018, number: "25", player: Carly Mauldin }
+      - { combination: [2018 Pink, 2015 Pink], seasons: 2018, number: "9", player: Brooke McKee }
+    patches:
+      - { token: NCAA, games: [2025-11-15] }
+      - { token: NCAA, games: [2024-11-16, 2024-11-22, 2024-11-24] }
+      - { token: NCAA, games: [2023-11-11, 2023-11-17, 2023-11-19] }
+      - { token: NCAA, games: [2022-11-11, 2022-11-18] }
+    files:
+      - { element: 2025 Black, games: [2025-11-15], file: 2025 Black 7 NCAA }
+      - { element: 2021 Black, games: [2024-11-16], file: 2021 Black 23 NCAA }
+      - { element: 2023 White, games: [2024-11-22, 2024-11-24], file: 2023 White 16 NCAA }
+      - { element: 2023 White, games: [2023-11-11], file: 2023 White 4 NCAA }
+      - { element: 2021 Black, games: [2023-11-17], file: 2021 Black 23 NCAA }
+      - { element: 2021 Black, games: [2023-11-19], file: 2021 Black 21 NCAA }
+      - { element: 2020 White, slot: jersey, games: [2022-11-11], file: [2020 White 21 NCAA, 2020 White 21] }
+      - { element: 2020 White, slot: jersey, games: [2022-11-18], file: [2020 White 16 NCAA, 2020 White 16] }
+    games:
+      # 2018
+      2018-08-16: [2016 Black, 2016 Black]  # Southern Miss
+      2018-08-19: [2016 Maroon, 2016 Maroon]  # SFA
+      2018-08-23: [2017 White, 2017 White]  # Memphis
+      2018-08-26: [2016 Maroon, 2016 Maroon]  # South Alabama
+      2018-08-30: [2016 Maroon, 2016 Maroon]  # Central Arkansas
+      2018-09-02: [2017 White, 2017 White]  # Austin Peay
+      2018-09-09: [2017 White, 2017 White]  # Louisiana Tech
+      2018-09-14: [2018 Maroon, 2018 Maroon]  # Auburn
+      2018-09-20: [2018 White, 2018 White]  # South Carolina
+      2018-09-23: [2018 Maroon, 2018 Maroon]  # Tennessee
+      2018-09-28: [2018 White, 2018 White]  # Florida
+      2018-10-04: [2018 Maroon, 2018 Maroon]  # Vanderbilt
+      2018-10-07: [2018 Pink, 2015 Pink]  # Alabama
+      2018-10-12: [2018 Maroon, 2018 Maroon]  # Texas A&M
+      2018-10-18: [2018 White, 2018 White]  # Arkansas
+      2018-10-21: [2018 Maroon, 2018 Maroon]  # Ole Miss
+      2018-10-25: [2018 Pink, 2015 Pink]  # LSU
+      2018-11-09: [2018 Maroon, 2018 Maroon]  # Lipscomb
+      # 2019
+      2019-08-22: [2018 White, 2018 White]  # Alabama A&M
+      2019-08-24: [2019 Black, 2019 Black]  # BYU
+      2019-08-30: [2018 Maroon, 2018 Maroon]  # Eastern Washington
+      2019-09-01: [2018 White, 2018 White]  # Idaho
+      2019-09-05: [2018 White, 2018 White]  # UT Martin
+      2019-09-08: [2019 Black, 2019 Black]  # Memphis
+      2019-09-12: [2018 White, 2018 White]  # South Alabama
+      2019-09-15: [2018 White, 2018 White]  # Boston College
+      2019-09-19: [2018 White, 2018 White]  # Texas A&M
+      2019-09-26: [2018 White, 2018 White]  # Ole Miss
+      2019-09-29: [2018 Maroon, 2018 Maroon]  # Kentucky
+      2019-10-04: [2019 Black, 2019 Black]  # Alabama
+      2019-10-10: [2018 Pink, 2019 White]  # Auburn
+      2019-10-13: [2019 Black, 2019 Black]  # Arkansas
+      2019-10-20: [2018 White, 2018 White]  # Georgia
+      2019-10-24: [2019 Black, 2019 Black]  # LSU
+      2019-10-27: [2019 Black, 2019 Black]  # Tennessee
+      2019-10-31: [2018 White, 2018 White]  # Missouri
+      2019-11-03: [2018 Maroon, 2018 Maroon]  # Ole Miss
+      # 2020
+      2020-09-18: [2020 Maroon, 2020 Maroon]  # Auburn
+      2020-09-25: [2020 White, 2020 White]  # Alabama
+      2020-10-02: [2020 Maroon, 2020 Maroon]  # Ole Miss
+      2020-10-11: [2020 White, 2020 White]  # LSU
+      2020-10-16: [2020 Maroon, 2020 Maroon]  # Texas A&M
+      2020-10-24: [2018 Pink, 2020 White]  # Missouri
+      2020-10-30: [2020 Maroon, 2020 Maroon]  # South Carolina
+      2020-11-06: [2020 White, 2020 White]  # Arkansas
+      2020-11-15: [2020 Maroon, 2020 Maroon]  # Vanderbilt
+      2021-02-28: [2020 Maroon, 2020 Maroon]  # Louisiana
+      2021-03-13: [2020 White, 2020 White]  # Arkansas State
+      2021-03-20: [2020 White, 2020 White]  # Troy
+      2021-04-01: [2020 White, 2020 White]  # Columbus State
+      # 2021
+      2021-08-19: [2021 Black, 2021 Black]  # Lipscomb
+      2021-08-22: [2020 White, 2020 White]  # Louisiana
+      2021-08-26: [2020 White, 2020 White]  # Arizona State
+      2021-08-29: [2020 Maroon, 2020 Maroon]  # SEMO
+      2021-09-02: [2020 White, 2020 White]  # Minnesota
+      2021-09-05: [2021 Black, 2021 Black]  # Iowa
+      2021-09-17: [2020 Maroon, 2020 Maroon]  # LSU
+      2021-09-23: [2020 Maroon, 2020 Maroon]  # Georgia
+      2021-09-26: [2021 Black, 2021 Black]  # Florida
+      2021-09-30: [2020 White, 2020 White]  # Kentucky
+      2021-10-07: [2020 White, 2020 White]  # Auburn
+      2021-10-10: [2020 Maroon, 2020 Maroon]  # Alabama
+      2021-10-15: [2020 Maroon, 2020 Maroon]  # Tennessee
+      2021-10-21: [2020 White, 2020 White]  # Texas A&M
+      2021-10-24: [2021 Black, 2021 Black]  # Arkansas
+      2021-10-28: [2020 White, 2020 White]  # Ole Miss
+      # 2022
+      2022-08-18: [2022 Maroon, 2022 Maroon]  # Miami
+      2022-08-21: [2021 Black, 2021 Black]  # FIU
+      2022-08-25: [2022 Maroon, 2022 Maroon]  # Lipscomb
+      2022-08-28: [2020 White, 2020 White]  # Minnesota
+      2022-09-01: [2020 White, 2020 White]  # South Alabama
+      2022-09-04: [2020 White, 2020 White]  # Louisiana Tech
+      2022-09-08: [2022 Maroon, 2022 Maroon]  # Southern Miss
+      2022-09-11: [2020 White, 2020 White]  # Presbyterian
+      2022-09-16: [2022 Maroon, 2022 Maroon]  # Arkansas
+      2022-09-22: [2022 Maroon, 2022 Maroon]  # Texas A&M
+      2022-09-25: [2021 Black, 2021 Black]  # LSU
+      2022-09-30: [2022 Maroon, 2022 Maroon]  # Missouri
+      2022-10-06: [2020 White, 2020 White]  # South Carolina
+      2022-10-09: [2022 Maroon, 2022 Maroon]  # Auburn
+      2022-10-13: [2021 Black, 2021 Black]  # Ole Miss
+      2022-10-20: [2020 White, 2020 White]  # Alabama
+      2022-10-23: [2022 Maroon, 2022 Maroon]  # Vanderbilt
+      2022-10-27: [2020 White, 2020 White]  # Georgia
+      2022-10-30: [2020 White, 2020 White]  # Texas A&M
+      2022-11-01: [2022 Maroon, 2022 Maroon]  # Alabama
+      2022-11-11: [2020 White, 2020 White]  # New Mexico State
+      2022-11-18: [2020 White, 2020 White]  # Memphis
+      # 2023
+      2023-08-17: [2023 White, 2023 White]  # Grand Canyon
+      2023-08-20: [2021 Black, 2021 Black]  # Arizona State
+      2023-08-24: [2023 White, 2023 White]  # Northwestern State
+      2023-08-27: [2023 White, 2023 White]  # FIU
+      2023-08-31: [2022 Maroon, 2022 Maroon]  # Iowa
+      2023-09-03: [2023 White, 2023 White]  # Miami
+      2023-09-07: [2023 White, 2023 White]  # South Alabama
+      2023-09-10: [2023 White, 2023 White]  # ULM
+      2023-09-15: [2023 White, 2023 White]  # Auburn
+      2023-09-21: [2023 White, 2023 White]  # Texas A&M
+      2023-09-24: [2022 Maroon, 2022 Maroon]  # LSU
+      2023-09-29: [2021 Black, 2021 Black]  # Tennessee
+      2023-10-05: [2022 Maroon, 2022 Maroon]  # Florida
+      2023-10-08: [2021 Black, 2021 Black]  # Ole Miss
+      2023-10-15: [2022 Maroon, 2022 Maroon]  # Kentucky
+      2023-10-19: [2023 White, 2023 White]  # Vanderbilt
+      2023-10-22: [2021 Black, 2021 Black]  # Alabama
+      2023-10-26: [2021 Black, 2021 Black]  # Arkansas
+      2023-10-31: [2023 White, 2023 White]  # Alabama
+      2023-11-02: [2021 Black, 2021 Black]  # Arkansas
+      2023-11-11: [2023 White, 2023 White]  # Providence
+      2023-11-17: [2021 Black, 2021 Black]  # Brown
+      2023-11-19: [2021 Black, 2021 Black]  # Stanford
+      # 2024
+      2024-08-15: [2021 Black, 2021 Black]  # Baylor
+      2024-08-18: [2023 White, 2023 White]  # Northwestern State
+      2024-08-22: [2021 Black, 2021 Black]  # Charlotte
+      2024-08-25: [2022 Maroon, 2022 Maroon]  # Wake Forest
+      2024-08-29: [2023 White, 2023 White]  # Tennessee Tech
+      2024-09-01: [2023 White, 2023 White]  # South Alabama
+      2024-09-12: [2023 White, 2023 White]  # Abilene Christian
+      2024-09-19: [2021 Black, 2021 Black]  # Oklahoma
+      2024-09-22: [2023 White, 2023 White]  # Texas
+      2024-09-29: [2023 White, 2023 White]  # LSU
+      2024-10-04: [2023 White, 2023 White]  # Arkansas
+      2024-10-10: [2021 Black, 2021 Black]  # Georgia
+      2024-10-13: [2023 White, 2023 White]  # Missouri
+      2024-10-18: [2021 Black, 2021 Black]  # Ole Miss
+      2024-10-24: [2023 White, 2023 White]  # Kentucky
+      2024-10-27: [2021 Black, 2021 Black]  # Texas A&M
+      2024-10-30: [2023 White, 2023 White]  # South Carolina
+      2024-11-05: [2023 White, 2023 White]  # Tennessee
+      2024-11-07: [2023 White, 2023 White]  # South Carolina
+      2024-11-16: [2021 Black, 2021 Black]  # Southern
+      2024-11-22: [2023 White, 2023 White]  # Washington
+      2024-11-24: [2023 White, 2023 White]  # Notre Dame
+      # 2025
+      2025-08-21: [2023 White, 2023 White]  # Jacksonville State
+      2025-08-24: [2025 Black, 2025 Black]  # Wake Forest
+      2025-08-28: [2023 White, 2023 White]  # Baylor
+      2025-08-31: [2025 Maroon, 2025 Maroon]  # Oklahoma State
+      2025-09-04: [2025 Black, 2025 Black]  # Louisiana Tech
+      2025-09-07: [2025 Maroon, 2025 Maroon]  # South Alabama
+      2025-09-12: [2025 Black, 2025 Black]  # Tennessee
+      2025-09-18: [2025 Maroon, 2025 Maroon]  # Texas
+      2025-09-21: [2023 White, 2023 White]  # Auburn
+      2025-09-26: [2025 Black, 2025 Black]  # Missouri
+      2025-10-02: [2025 Black, 2025 Black]  # Ole Miss
+      2025-10-05: [2023 White, 2023 White]  # Arkansas
+      2025-10-10: [2025 Maroon, 2025 Maroon]  # Florida
+      2025-10-16: [2025 Black, 2025 Black]  # Vanderbilt
+      2025-10-19: [2025 Maroon, 2025 Maroon]  # Alabama
+      2025-10-26: [2023 White, 2023 White]  # Georgia
+      2025-11-02: [2023 White, 2023 White]  # Oklahoma
+      2025-11-04: [2025 Black, 2025 Black]  # Arkansas
+      2025-11-06: [2025 Black, 2025 Black]  # LSU
+      2025-11-15: [2025 Black, 2025 Black]  # Lipscomb
+      # 2026
+      2026-08-12: [2026 White, 2026 White]  # South Alabama
+      2026-08-16: [2026 Maroon, 2025 Maroon]  # UAB
+      2026-08-23: [2026 Maroon, 2025 Maroon]  # Southern Miss
+      2026-08-27: [2026 White, 2025 Maroon]  # Oklahoma State
+      2026-08-30: [2026 Maroon, 2025 Maroon]  # Alcorn State
+      2026-09-03: [2026 White, 2026 White]  # Louisiana
+      2026-09-06: [2026 White, 2026 White]  # Charlotte
+      2026-09-11: [2026 Maroon, 2025 Maroon]  # Ole Miss
+      2026-09-18: [2025 Black, 2025 Black]  # Florida
+      2026-09-24: [2026 White, 2026 White]  # Tennessee
+      2026-09-27: [2026 Maroon, 2025 Maroon]  # Kentucky
+      2026-10-02: [2026 White, 2026 White]  # South Carolina
+      2026-10-09: [2026 White, 2026 White]  # Texas A&M
+      2026-10-15: [2026 White, 2026 White]  # Oklahoma
+      2026-10-18: [2026 Maroon, 2025 Maroon]  # Auburn
+      2026-10-25: [2026 Maroon, 2025 Maroon]  # LSU
+      2026-11-01: [2026 White, 2025 Maroon]  # Alabama
+      2026-11-08: [2026 White, 2026 White]  # Texas
+      2026-11-20: [2025 Black, 2025 Black]  # Samford
+      2026-11-27: [2025 Black, 2025 Black]  # Notre Dame
+    keeper:
+      numbers:
+        - { jersey: 2026 Blue Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
+        - { jersey: 2026 Pink Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
+        - { jersey: 2026 Green Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
+        - { jersey: 2023 Green Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
+        - { jersey: 2025 Pink Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
+        - { jersey: 2024 Blue Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
+        - { game: 2025-10-19, number: "0", player: Jenny Harrison }
+        - { game: 2025-10-26, number: "0", player: Jenny Harrison }
+        - { game: 2025-11-02, number: "0", player: Jenny Harrison }
+        - { game: 2025-11-04, number: "0", player: Jenny Harrison }
+        - { game: 2025-11-06, number: "0", player: Jenny Harrison }
+        - { game: 2025-11-15, number: "0", player: Jenny Harrison }
+        - { jersey: 2023 Green Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
+        - { jersey: 2021 Pink Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
+        - { jersey: 2024 Blue Keeper, seasons: 2024, number: "1", player: Maddy Anderson }
+        - { jersey: 2023 Green Keeper, seasons: 2023, number: "1", player: Maddy Anderson }
+        - { jersey: 2021 Pink Keeper, seasons: 2023, number: "1", player: Maddy Anderson }
+        - { jersey: 2022 Purple Keeper, seasons: 2023, number: "1", player: Maddy Anderson }
+        - { jersey: 2021 Pink Keeper, seasons: 2022, number: "1", player: Maddy Anderson }
+        - { jersey: 2022 Purple Keeper, seasons: 2022, number: "1", player: Maddy Anderson }
+        - { jersey: 2020 Blue Keeper, seasons: 2022, number: "1", player: Maddy Anderson }
+        - { jersey: 2022 Green Long Sleeve Keeper, seasons: 2022, number: "1", player: Maddy Anderson }
+        - { game: 2022-10-30, number: "00", player: Mac Titus }
+        - { game: 2022-11-01, number: "00", player: Mac Titus }
+        - { jersey: 2021 Pink Keeper, seasons: 2021, number: "1", player: Maddy Anderson }
+        - { jersey: 2020 Blue Keeper, seasons: 2021, number: "1", player: Maddy Anderson }
+        - { jersey: 2020 Black Keeper, seasons: 2021, number: "1", player: Maddy Anderson }
+        - { jersey: 2020 Blue Keeper, seasons: 2020, number: "1", player: Maddy Anderson }
+        - { jersey: 2020 Black Keeper, seasons: 2020, number: "1", player: Maddy Anderson }
+        - { jersey: 2019 Blue Long Sleeve Keeper, seasons: 2019, number: "1", player: Gabby English }
+        - { jersey: 2019 Gray Keeper, seasons: 2019, number: "1", player: Gabby English }
+        - { jersey: 2017 Green Keeper, seasons: 2018, number: "0", player: Rhylee DeCrane }
+        - { jersey: 2018 Green Long Sleeve Keeper, seasons: 2018, number: "0", player: Rhylee DeCrane }
+      patches:
+        - { token: NCAA, games: [2025-11-15] }
+        - { token: NCAA, games: [2024-11-16, 2024-11-22, 2024-11-24] }
+        - { token: NCAA, games: [2023-11-11, 2023-11-17, 2023-11-19] }
+        - { token: NCAA, games: [2022-11-11, 2022-11-18] }
+      files:
+        - { element: 2025 Pink Keeper, games: [2025-11-15], file: 2025 Pink Keeper 0 NCAA }
+        - { element: 2021 Pink Keeper, games: [2024-11-16], file: 2021 Pink Keeper 1 NCAA }
+        - { element: 2024 Blue Keeper, games: [2024-11-22, 2024-11-24], file: 2024 Blue Keeper 1 NCAA }
+        - { element: 2023 Green Keeper, games: [2023-11-11, 2023-11-19], file: 2023 Green Keeper 1 NCAA }
+        - { element: 2021 Pink Keeper, games: [2023-11-17], file: 2021 Pink Keeper 1 NCAA }
+        - { element: 2021 Pink Keeper, games: [2022-11-11], file: 2021 Pink Keeper 1 NCAA }
+        - { element: 2022 Green Long Sleeve Keeper, games: [2022-11-18], file: 2022 Green Long Sleeve Keeper 1 NCAA }
+      games:
+        # 2018
+        2018-08-16: [2017 Green Keeper, 2018 Green]  # Southern Miss
+        2018-08-19: [2017 Green Keeper, 2018 Green]  # SFA
+        2018-08-23: [2017 Green Keeper, 2018 Green]  # Memphis
+        2018-08-26: [2017 Green Keeper, 2018 Green]  # South Alabama
+        2018-08-30: [2017 Green Keeper, 2018 Green]  # Central Arkansas
+        2018-09-02: [2017 Green Keeper, 2018 Green]  # Austin Peay
+        2018-09-09: [2017 Green Keeper, 2018 Green]  # Louisiana Tech
+        2018-09-14: [2017 Green Keeper, 2018 Green]  # Auburn
+        2018-09-20: [2017 Green Keeper, 2018 Green]  # South Carolina
+        2018-09-23: [2017 Green Keeper, 2018 Green]  # Tennessee
+        2018-09-28: [2017 Green Keeper, 2018 Green]  # Florida
+        2018-10-04: [2017 Green Keeper, 2018 Green]  # Vanderbilt
+        2018-10-07: [2017 Green Keeper, 2018 Green]  # Alabama
+        2018-10-12: [2017 Green Keeper, 2018 Green]  # Texas A&M
+        2018-10-18: [2018 Green Long Sleeve Keeper, 2018 Green]  # Arkansas
+        2018-10-21: [2018 Green Long Sleeve Keeper, 2018 Green]  # Ole Miss
+        2018-10-25: [2018 Green Long Sleeve Keeper, 2018 Green]  # LSU
+        2018-11-09: [2018 Green Long Sleeve Keeper, 2018 Green]  # Lipscomb
+        # 2019
+        2019-08-22: [2019 Blue Long Sleeve Keeper, 2019 Black]  # Alabama A&M
+        2019-08-24: [2019 Gray Keeper, 2019 Gray]  # BYU
+        2019-08-30: [2019 Blue Long Sleeve Keeper, 2019 Black]  # Eastern Washington
+        2019-09-01: [2019 Blue Long Sleeve Keeper, 2019 Black]  # Idaho
+        2019-09-05: [2019 Blue Long Sleeve Keeper, 2019 Black]  # UT Martin
+        2019-09-08: [2019 Blue Long Sleeve Keeper, 2019 Black]  # Memphis
+        2019-09-12: [2019 Blue Long Sleeve Keeper, 2019 Black]  # South Alabama
+        2019-09-15: [2019 Gray Keeper, 2019 Gray]  # Boston College
+        2019-09-19: [2019 Blue Long Sleeve Keeper, 2018 Maroon]  # Texas A&M
+        2019-09-26: [2019 Blue Long Sleeve Keeper, 2018 Maroon]  # Ole Miss
+        2019-09-29: [2019 Gray Keeper, 2019 Gray]  # Kentucky
+        2019-10-04: [2019 Blue Long Sleeve Keeper, 2019 Black]  # Alabama
+        2019-10-10: [2019 Gray Keeper, 2019 Gray]  # Auburn
+        2019-10-13: [2019 Blue Long Sleeve Keeper, 2018 Maroon]  # Arkansas
+        2019-10-20: [2019 Gray Keeper, 2019 Gray]  # Georgia
+        2019-10-24: [2019 Blue Long Sleeve Keeper, 2018 Maroon]  # LSU
+        2019-10-27: [2019 Blue Long Sleeve Keeper, 2018 Maroon]  # Tennessee
+        2019-10-31: [2019 Blue Long Sleeve Keeper, 2018 Maroon]  # Missouri
+        2019-11-03: [2019 Gray Keeper, 2019 Gray]  # Ole Miss
+        # 2020
+        2020-09-18: [2020 Blue Keeper, 2020 Blue]  # Auburn
+        2020-09-25: [2020 Black Keeper, 2020 Black]  # Alabama
+        2020-10-02: [2020 Blue Keeper, 2020 Blue]  # Ole Miss
+        2020-10-11: [2020 Black Keeper, 2020 Black]  # LSU
+        2020-10-16: [2020 Blue Keeper, 2020 Blue]  # Texas A&M
+        2020-10-24: [2020 Blue Keeper, 2020 Blue]  # Missouri
+        2020-10-30: [2020 Blue Keeper, 2020 Blue]  # South Carolina
+        2020-11-06: [2020 Black Keeper, 2020 Black]  # Arkansas
+        2020-11-15: [2020 Blue Keeper, 2020 Blue]  # Vanderbilt
+        2021-02-28: [2020 Blue Keeper, 2020 Blue]  # Louisiana
+        2021-03-13: [2020 Blue Keeper, 2020 Blue]  # Arkansas State
+        2021-03-20: [2020 Black Keeper, 2020 Black]  # Troy
+        2021-04-01: [2020 Blue Keeper, 2020 Blue]  # Columbus State
+        # 2021
+        2021-08-19: [2021 Pink Keeper, 2021 Pink]  # Lipscomb
+        2021-08-22: [2020 Blue Keeper, 2020 Blue]  # Louisiana
+        2021-08-26: [2021 Pink Keeper, 2021 Pink]  # Arizona State
+        2021-08-29: [2020 Blue Keeper, 2020 Blue]  # SEMO
+        2021-09-02: [2020 Blue Keeper, 2020 Blue]  # Minnesota
+        2021-09-05: [2021 Pink Keeper, 2021 Pink]  # Iowa
+        2021-09-17: [2020 Blue Keeper, 2020 Blue]  # LSU
+        2021-09-23: [2020 Blue Keeper, 2020 Blue]  # Georgia
+        2021-09-26: [2021 Pink Keeper, 2021 Pink]  # Florida
+        2021-09-30: [2020 Black Keeper, 2020 Black]  # Kentucky
+        2021-10-07: [2021 Pink Keeper, 2021 Pink]  # Auburn
+        2021-10-10: [2020 Blue Keeper, 2020 Blue]  # Alabama
+        2021-10-15: [2020 Blue Keeper, 2020 Blue]  # Tennessee
+        2021-10-21: [2021 Pink Keeper, 2021 Pink]  # Texas A&M
+        2021-10-24: [2020 Blue Keeper, 2020 Blue]  # Arkansas
+        2021-10-28: [2021 Pink Keeper, 2021 Pink]  # Ole Miss
+        # 2022
+        2022-08-18: [2020 Blue Keeper, 2020 Blue]  # Miami
+        2022-08-21: [2021 Pink Keeper, 2021 Pink]  # FIU
+        2022-08-25: [2020 Blue Keeper, 2020 Blue]  # Lipscomb
+        2022-08-28: [2021 Pink Keeper, 2021 Pink]  # Minnesota
+        2022-09-01: [2022 Purple Keeper, 2022 Purple]  # South Alabama
+        2022-09-04: [2021 Pink Keeper, 2021 Pink]  # Louisiana Tech
+        2022-09-08: [2021 Pink Keeper, 2021 Pink]  # Southern Miss
+        2022-09-11: [2022 Purple Keeper, 2022 Purple]  # Presbyterian
+        2022-09-16: [2020 Blue Keeper, 2020 Blue]  # Arkansas
+        2022-09-22: [2020 Blue Keeper, 2020 Blue]  # Texas A&M
+        2022-09-25: [2021 Pink Keeper, 2021 Pink]  # LSU
+        2022-09-30: [2020 Blue Keeper, 2020 Blue]  # Missouri
+        2022-10-06: [2021 Pink Keeper, 2021 Pink]  # South Carolina
+        2022-10-09: [2020 Blue Keeper, 2020 Blue]  # Auburn
+        2022-10-13: [2021 Pink Keeper, 2021 Pink]  # Ole Miss
+        2022-10-20: [2022 Purple Keeper, 2022 Purple]  # Alabama
+        2022-10-23: [2020 Blue Keeper, 2020 Blue]  # Vanderbilt
+        2022-10-27: [2020 Blue Keeper, 2020 Blue]  # Georgia
+        2022-10-30: [2021 Pink Keeper, 2021 Pink]  # Texas A&M
+        2022-11-01: [2021 Pink Keeper, 2021 Pink]  # Alabama
+        2022-11-11: [2021 Pink Keeper, 2021 Pink]  # New Mexico State
+        2022-11-18: [2022 Green Long Sleeve Keeper, 2020 Black]  # Memphis
+        # 2023
+        2023-08-17: [2023 Green Keeper, 2023 Green]  # Grand Canyon
+        2023-08-20: [2021 Pink Keeper, 2021 Pink]  # Arizona State
+        2023-08-24: [2021 Pink Keeper, 2021 Pink]  # Northwestern State
+        2023-08-27: [2021 Pink Keeper, 2021 Pink]  # FIU
+        2023-08-31: [2023 Green Keeper, 2023 Green]  # Iowa
+        2023-09-03: [2021 Pink Keeper, 2021 Pink]  # Miami
+        2023-09-07: [2023 Green Keeper, 2023 Green]  # South Alabama
+        2023-09-10: [2021 Pink Keeper, 2021 Pink]  # ULM
+        2023-09-15: [2023 Green Keeper, 2023 Green]  # Auburn
+        2023-09-21: [2023 Green Keeper, 2023 Green]  # Texas A&M
+        2023-09-24: [2023 Green Keeper, 2023 Green]  # LSU
+        2023-09-29: [2021 Pink Keeper, 2021 Pink]  # Tennessee
+        2023-10-05: [2022 Purple Keeper, 2022 Purple]  # Florida
+        2023-10-08: [2023 Green Keeper, 2023 Green]  # Ole Miss
+        2023-10-15: [2023 Green Keeper, 2023 Green]  # Kentucky
+        2023-10-19: [2021 Pink Keeper, 2021 Pink]  # Vanderbilt
+        2023-10-22: [2023 Green Keeper, 2023 Green]  # Alabama
+        2023-10-26: [2023 Green Keeper, 2023 Green]  # Arkansas
+        2023-10-31: [2023 Green Keeper, 2023 Green]  # Alabama
+        2023-11-02: [2021 Pink Keeper, 2021 Pink]  # Arkansas
+        2023-11-11: [2023 Green Keeper, 2023 Green]  # Providence
+        2023-11-17: [2021 Pink Keeper, 2021 Pink]  # Brown
+        2023-11-19: [2023 Green Keeper, 2023 Green]  # Stanford
+        # 2024
+        2024-08-15: [2021 Pink Keeper, 2021 Pink]  # Baylor
+        2024-08-18: [2023 Green Keeper, 2023 Green]  # Northwestern State
+        2024-08-22: [2021 Pink Keeper, 2021 Pink]  # Charlotte
+        2024-08-25: [2023 Green Keeper, 2023 Green]  # Wake Forest
+        2024-08-29: [2023 Green Keeper, 2023 Green]  # Tennessee Tech
+        2024-09-01: [2021 Pink Keeper, 2021 Pink]  # South Alabama
+        2024-09-12: [2021 Pink Keeper, 2021 Pink]  # Abilene Christian
+        2024-09-19: [2023 Green Keeper, 2023 Green]  # Oklahoma
+        2024-09-22: [2024 Blue Keeper, 2024 Blue]  # Texas
+        2024-09-29: [2024 Blue Keeper, 2024 Blue]  # LSU
+        2024-10-04: [2021 Pink Keeper, 2021 Pink]  # Arkansas
+        2024-10-10: [2023 Green Keeper, 2023 Green]  # Georgia
+        2024-10-13: [2024 Blue Keeper, 2024 Blue]  # Missouri
+        2024-10-18: [2023 Green Keeper, 2023 Green]  # Ole Miss
+        2024-10-24: [2021 Pink Keeper, 2021 Pink]  # Kentucky
+        2024-10-27: [2024 Blue Keeper, 2024 Blue]  # Texas A&M
+        2024-10-30: [2021 Pink Keeper, 2021 Pink]  # South Carolina
+        2024-11-05: [2024 Blue Keeper, 2024 Blue]  # Tennessee
+        2024-11-07: [2023 Green Keeper, 2023 Green]  # South Carolina
+        2024-11-16: [2021 Pink Keeper, 2021 Pink]  # Southern
+        2024-11-22: [2024 Blue Keeper, 2024 Blue]  # Washington
+        2024-11-24: [2024 Blue Keeper, 2024 Blue]  # Notre Dame
+        # 2025
+        2025-08-21: [2024 Blue Keeper, 2024 Blue]  # Jacksonville State
+        2025-08-24: [2025 Pink Keeper, 2025 Pink]  # Wake Forest
+        2025-08-28: [2025 Pink Keeper, 2025 Pink]  # Baylor
+        2025-08-31: [2023 Green Keeper, 2023 Green]  # Oklahoma State
+        2025-09-04: [2025 Pink Keeper, 2025 Pink]  # Louisiana Tech
+        2025-09-07: [2023 Green Keeper, 2023 Green]  # South Alabama
+        2025-09-12: [2025 Pink Keeper, 2025 Pink]  # Tennessee
+        2025-09-18: [2023 Green Keeper, 2023 Green]  # Texas
+        2025-09-21: [2025 Pink Keeper, 2025 Pink]  # Auburn
+        2025-09-26: [2024 Blue Keeper, 2024 Blue]  # Missouri
+        2025-10-02: [2023 Green Keeper, 2023 Green]  # Ole Miss
+        2025-10-05: [2023 Green Keeper, 2023 Green]  # Arkansas
+        2025-10-10: [2023 Green Keeper, 2023 Green]  # Florida
+        2025-10-16: [2025 Pink Keeper, 2025 Pink]  # Vanderbilt
+        2025-10-19: [2023 Green Keeper, 2023 Green]  # Alabama
+        2025-10-26: [2024 Blue Keeper, 2024 Blue]  # Georgia
+        2025-11-02: [2023 Green Keeper, 2023 Green]  # Oklahoma
+        2025-11-04: [2025 Pink Keeper, 2025 Pink]  # Arkansas
+        2025-11-06: [2025 Pink Keeper, 2025 Pink]  # LSU
+        2025-11-15: [2025 Pink Keeper, 2025 Pink]  # Lipscomb
+        # 2026
+        2026-08-12: [2026 Blue Keeper, 2026 Blue]  # South Alabama
+        2026-08-16: [2026 Blue Keeper, 2026 Blue]  # UAB
+        2026-08-23: [2026 Blue Keeper, 2026 Blue]  # Southern Miss
+        2026-08-27: [2026 Blue Keeper, 2026 Blue]  # Oklahoma State
+        2026-08-30: [2026 Blue Keeper, 2026 Blue]  # Alcorn State
+        2026-09-03: [2026 Blue Keeper, 2026 Blue]  # Louisiana
+        2026-09-06: [2026 Pink Keeper, 2026 Pink]  # Charlotte
+        2026-09-11: [2026 Pink Keeper, 2026 Pink]  # Ole Miss
+        2026-09-18: [2026 Pink Keeper, 2026 Pink]  # Florida
+        2026-09-24: [2026 Pink Keeper, 2026 Pink]  # Tennessee
+        2026-09-27: [2026 Green Keeper, 2026 Green]  # Kentucky
+        2026-10-02: [2026 Pink Keeper, 2026 Pink]  # South Carolina
+        2026-10-09: [2026 Pink Keeper, 2026 Pink]  # Texas A&M
+        2026-10-15: [2026 Blue Keeper, 2026 Blue]  # Oklahoma
+        2026-10-18: [2026 Pink Keeper, 2026 Pink]  # Auburn
+        2026-10-25: [2026 Blue Keeper, 2026 Blue]  # LSU
+        2026-11-01: [2026 Blue Keeper, 2026 Blue]  # Alabama
+        2026-11-08: [2026 Blue Keeper, 2026 Blue]  # Texas
+        2026-11-20: [2026 Blue Keeper, 2026 Blue]  # Samford
+        2026-11-27: [2026 Pink Keeper, 2026 Pink]  # Notre Dame
