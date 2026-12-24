@@ -522,7 +522,18 @@ def test_soccer_keeps_a_shootout_with_each_side(site, monkeypatch, database):
     config(site, **soccer, games=[{**cup, "side": "home"}, star])  # the sides swap, and the kicks with them
     game = build(site)["games"][1]
     assert (game["home"], game["home_shootout"], game["away_shootout"]) == (MS, 2, 0)
-    config(site, **soccer, games=[cup, star])
+    registry = "venues:\n  Nusz Park: { city: Starkville, state: MS, home: [Mississippi State] }\n"
+    (site["root"] / "configs" / "venues.yaml").write_text(registry)
+    ground = {"home_venues": {"Mississippi State": "Nusz Park"}}
+    config(site, **soccer, games=[cup, star], **ground)
+    lsu, auburn = build(site)["games"]
+    assert (lsu["venue"], auburn["venue"]) == ("Nusz Park", None)  # not at a neutral site
+    config(site, **soccer, games=[cup, star], home_venues={"UCLA": "Nusz Park", "Nobody": "Nowhere"})
+    assert problems(site) == [
+        "Home venue Nowhere: 'Nobody' is not in configs/teams.yaml.",
+        "Home venue Nusz Park: UCLA has no home game imported.",
+    ]
+    config(site, **soccer, games=[cup, star], **ground)
     for _ in range(2):
         assert run(site, "load", "--apply") == 0
     query = (

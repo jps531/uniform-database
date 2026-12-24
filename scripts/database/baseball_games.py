@@ -87,7 +87,8 @@ source does, else in the source's order.
 
 VENUES. Besides a source's own and a `games` entry's, `event_venues` gives
 the one site of an event's part over its `seasons`: the College World
-Series.
+Series. `home_venues` gives the stadium of each host's home games, where it
+had one in every season imported.
 
 COACHES. A season's head coach is the legacy database's, or the record
 book's for a program without one, or the config's
@@ -148,7 +149,7 @@ def load_config(root: Path, config: Path = CONFIG) -> dict:
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or source."])
     for key in ("decisions", "games", "added", "redated", "event_venues"):
         cfg[key] = cfg.get(key) or []
-    for key in ("types", "venues", "coaches", "names"):
+    for key in ("types", "venues", "coaches", "names", "home_venues"):
         cfg[key] = cfg.get(key) or {}
     for kind, entry in cfg["types"].items():
         if entry is not None and set(entry) - {"event", "sub_event", "round", "conference_game"}:
@@ -674,6 +675,16 @@ def build(root: Path, dump: Path | None, config: Path = CONFIG) -> dict:
         for g in games.values():
             if g["sub_event"] == rule["sub_event"] and first <= g["date"].year <= (last or g["date"].year):
                 g["venue"] = g["venue"] or rule["venue"]
+    hosts = {}
+    for name, venue in cfg["home_venues"].items():
+        if (host := names(name)) is None:
+            problems.append(f"Home venue {venue}: {name!r} is not in configs/teams.yaml.")
+        hosts[host] = venue
+    for g in games.values():
+        if not g["neutral"]:
+            g["venue"] = g["venue"] or hosts.get(g["home"])
+    used = {g["home"] for g in games.values() if not g["neutral"]}
+    problems += [f"Home venue {v}: {h} has no home game imported." for h, v in hosts.items() if h and h not in used]
     for s in seasons:
         legacy_season = s.pop("legacy")
         if "record" not in s and legacy_season is not None:

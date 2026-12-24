@@ -46,10 +46,51 @@ names:
   Jacksonville St.: Jacksonville State
   Oklahoma St.: Oklahoma State
 
-# Neutral sites of the SEC Tournament.
+# Where each host played, by the box scores: one stadium each in these seasons.
+home_venues:
+  Alabama: Alabama Soccer Complex
+  Arizona State: Sun Devil Soccer Stadium
+  Arkansas: Razorback Field
+  Auburn: Auburn Soccer Complex
+  Baylor: Betty Lou Mays Field
+  Charlotte: Transamerica Field
+  Eastern Washington: EWU Soccer Field
+  FIU: FIU Soccer Stadium
+  Florida: Donald R. Dizney Stadium
+  Georgia: Turner Soccer Complex
+  Grand Canyon: GCU Stadium
+  Idaho: Kibbie Dome
+  Iowa: Iowa Soccer Complex
+  Kentucky: Bell Soccer Complex
+  LSU: LSU Soccer Stadium
+  Lipscomb: Lipscomb Soccer Complex
+  Memphis: Mike Rose Soccer Complex
+  Miami: Cobb Stadium
+  Minnesota: Elizabeth Lyle Robbie Stadium
+  Mississippi State: MSU Soccer Field
+  Missouri: Walton Stadium
+  Notre Dame: Alumni Stadium (IN)
+  Oklahoma: John Crain Field
+  Oklahoma State: Neal Patterson Stadium
+  Ole Miss: Ole Miss Soccer Stadium
+  SFA: SFA Soccer Field
+  South Alabama: The Cage
+  South Carolina: Stone Stadium
+  Southern Miss: Southern Miss Soccer Complex
+  Stanford: Laird Q. Cagan Stadium
+  Tennessee: Regal Soccer Stadium
+  Texas: Mike A. Myers Stadium
+  Texas A&M: Ellis Field
+  UAB: PNC Field
+  Vanderbilt: Vanderbilt Soccer Complex
+  Wake Forest: Spry Stadium
+
+# Neutral sites.
 venues:
   Ashton Brosnaham Soccer Complex: { city: Pensacola, state: FL }
+  Laird Q. Cagan Stadium: { city: Stanford, state: CA }
   Orange Beach Sportsplex: { city: Orange Beach, state: AL }
+  Razorback Field: { city: Fayetteville, state: AR }
 
 # A match the record book, like its box score, has a day late: it was played on
 # Saturday evening, by State's preview and report.
@@ -70,11 +111,11 @@ games:
   - { team: Mississippi State, date: 2022-10-30, opponent: Texas A&M, overtimes: 2, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: First Round Game }
   - { team: Mississippi State, date: 2022-11-01, opponent: Alabama, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Quarterfinal Game }
   - { team: Mississippi State, date: 2022-11-11, opponent: New Mexico State, event: NCAA Tournament, round: First Round Game }
-  - { team: Mississippi State, date: 2022-11-18, opponent: Memphis, event: NCAA Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2022-11-18, opponent: Memphis, venue: Razorback Field, event: NCAA Tournament, round: Second Round Game }
   - { team: Mississippi State, date: 2023-10-31, opponent: Alabama, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Quarterfinal Game }
   - { team: Mississippi State, date: 2023-11-02, opponent: Arkansas, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Semifinal Game }
   - { team: Mississippi State, date: 2023-11-11, opponent: Providence, event: NCAA Tournament, round: First Round Game }
-  - { team: Mississippi State, date: 2023-11-17, opponent: Brown, event: NCAA Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2023-11-17, opponent: Brown, venue: Laird Q. Cagan Stadium, event: NCAA Tournament, round: Second Round Game }
   - { team: Mississippi State, date: 2023-11-19, opponent: Stanford, event: NCAA Tournament, round: Sweet Sixteen }
   - { team: Mississippi State, date: 2024-11-05, opponent: Tennessee, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Quarterfinal Game }
   - { team: Mississippi State, date: 2024-11-07, opponent: South Carolina, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Semifinal Game }
