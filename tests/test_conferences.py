@@ -10,13 +10,23 @@ import helpers
 import pytest
 import yaml
 
+TOP = [
+    {"level": "University Division", "first": 1956, "last": 1972},
+    {"level": "Division I", "first": 1973},
+]
+HISTORIES = {
+    "top": TOP,
+    "top_football": [TOP[0], {**TOP[1], "last": 1977}, {"level": "FBS", "first": 1978}],
+}
+LEVELS = {"all": "top", "football": "top_football"}
 LISTED = {
     "Metro Conference": {
         "short": "Metro",
         "former_names": [{"name": "Metro Atlantic Athletic Conference", "short": "MAAC", "last": 2025}],
+        "levels": LEVELS,
     },
-    "Metro Conference (1975-1995)": {"display": "Metro Conference"},
-    "Southeastern Conference": {"short": "SEC"},
+    "Metro Conference (1975-1995)": {"display": "Metro Conference", "levels": LEVELS},
+    "Southeastern Conference": {"short": "SEC", "levels": LEVELS},
 }
 STATE = {
     "all": [{"conference": "Southeastern Conference", "first": 1932}],
@@ -29,9 +39,10 @@ STATE = {
 def site(project):
     """A function that writes a conferences config of the schools given, and returns the project."""
 
-    def write(schools, listed=LISTED, unconfirmed=None):
+    def write(schools, listed=LISTED, unconfirmed=None, independents=LEVELS):
         """Write the config."""
         cfg = {"unconfirmed": unconfirmed, "conferences": listed, "schools": schools}
+        cfg |= {"levels": HISTORIES, "independents": independents}
         (project / conferences.CONFIG).write_text(yaml.safe_dump(cfg))
         return project
 
@@ -112,8 +123,8 @@ def test_unknown_and_unconfirmed_are_said(site, capsys):
     assert conferences.main(["check", "--root", str(root)]) == 0
     assert capsys.readouterr().out.splitlines() == [
         "3 conferences; 2 schools.",
-        "  baseball: 2, 1 with a season unknown and 2 with one unconfirmed",
-        "  softball: 1, 0 with a season unknown and 0 with one unconfirmed",
+        "  baseball: 2, 1 with a season unknown and 2 with one unconfirmed; 1 with a level unknown",
+        "  softball: 1, 0 with a season unknown and 0 with one unconfirmed; 0 with a level unknown",
     ]
 
 
@@ -194,7 +205,105 @@ def test_config_problems_are_listed_together(site, capsys):
     assert "13 problem(s) to settle in configs/conferences.yaml:" in capsys.readouterr().out
 
 
+def test_a_team_has_its_conferences_level_or_its_own(site):
+    """Before 1956-57 there were none; a school's own wins for its years; an unknown conference has no level, bar its own."""
+    school = {
+        "all": [
+            {"conference": "Southeastern Conference", "first": 1950, "last": 1980},
+            {"conference": "Independent", "first": 1981, "last": 1984},
+            {"conference": "Unknown", "first": 1985},
+        ],
+        "sports": {"football": 1950, "baseball": [{"first": 1970, "last": 1986}]},
+        "levels": {
+            "football": [
+                {"level": "College Division", "first": 1960, "last": 1961},
+                {"level": "Unknown", "first": 1962, "last": 1962},
+                {"level": "FCS", "first": 1982, "last": 1986},
+            ]
+        },
+    }
+    cfg = conferences.load_config(site({"Southern Miss": school}))
+    assert cfg["program_levels"] == {
+        ("Southern Miss", "football"): [
+            (1950, 1955, "none"),
+            (1956, 1959, "university_division"),
+            (1960, 1961, "college_division"),
+            (1962, 1962, None),
+            (1963, 1972, "university_division"),
+            (1973, 1977, "division_1"),
+            (1978, 1981, "fbs"),
+            (1982, 1986, "fcs"),
+            (1987, None, None),
+        ],
+        ("Southern Miss", "baseball"): [
+            (1970, 1972, "university_division"),
+            (1973, 1984, "division_1"),
+            (1985, 1986, None),
+        ],
+    }
+    assert cfg["conference_levels"] == {
+        ("Southeastern Conference", "football"): [
+            (1950, 1955, "none"),
+            (1956, 1972, "university_division"),
+            (1973, 1977, "division_1"),
+            (1978, 1980, "fbs"),
+        ],
+        ("Southeastern Conference", "baseball"): [(1970, 1972, "university_division"), (1973, 1980, "division_1")],
+    }
+
+
+def test_a_level_alone_is_every_year_it_existed(site):
+    """`FCS` starts in 1978 and is still open; `College Division` ends in 1972, so a later season has no level."""
+    listed = {
+        "A": {"levels": {"football": "FCS", "all": "College Division"}},
+        "B": {"levels": {"all": "Division II"}},
+    }
+    school = {
+        "all": [{"conference": "A", "first": 1970, "last": 1990}, {"conference": "B", "first": 1991}],
+        "sports": {"football": 1990, "baseball": [{"first": 1970, "last": 1975}]},
+    }
+    assert problems(site({"LSU": school}, listed)) == [
+        "A, baseball: no level in 1973 to 1975; give one, or Unknown.",
+        "B, football: no level in 1991 to 1992; give one, or Unknown.",
+    ]
+
+
+def test_a_wrong_level_is_a_problem(site):
+    """A level nobody has heard of, one outside its years or its sport, spans that overlap, and an unrecorded season."""
+    sec = "Southeastern Conference"
+    listed = {
+        "A": {"levels": {"all": "Division 1"}},
+        "B": {"levels": {"cricket": "Division I"}},
+        "C": {"levels": {"baseball": "FBS", "football": [{"level": "Division I", "first": 1973}]}},
+        "D": {"levels": {"football": [{"level": "FCS", "first": 1980}, {"level": "FBS", "first": 1990}]}},
+        "E": {"levels": {"baseball": [{"level": "I-A", "first": 1980}, {"level": "FBS", "first": 1980}]}},
+        sec: LISTED[sec],
+    }
+    school = {"all": [{"conference": sec, "first": 1990}], "sports": {"football": 1990}}
+    found = problems(site({"LSU": school}, listed))
+    known = ", ".join(conferences.LEVELS)
+    for line in (
+        "A, levels, baseball: 'Division 1' is not a level, one of `levels`, or a list of spans.",
+        "B: `levels` are by sport, or for `all` but football.",
+        "C, levels, baseball: FBS is football's alone.",
+        "C, levels, football: there was no Division I in all of 1973 to now.",
+        "D, levels, football: the level from 1990 overlaps the one before it, or is out of order.",
+        f"E, levels, baseball: 'I-A' is not {known} or Unknown.",
+        "E, levels, baseball: there was no FBS in all of 1980 to now.",
+    ):
+        assert found.count(line) == 1, (line, found)
+    assert len(found) == 12  # A's is read once for each of six sports
+    early = {**school, "levels": {"football": [{"level": "FCS", "first": 1989, "last": 1991}]}}
+    assert problems(site({"LSU": early})) == ["LSU, football: has a level in 1989, a season it isn't recorded."]
+    assert "`sports` lists each sport recorded" in problems(site({"LSU": {**school, "levels": {"soccer": TOP}}}))[0]
+
+
 # ------------------------------------------------------------------ Postgres
+
+LEVEL_ROWS = """
+SELECT t.name, p.sport, l.year_start, l.year_end, l.level::text FROM program_levels l
+JOIN programs p ON p.id = l.program_id JOIN teams t ON t.id = p.team_id ORDER BY 1, 2, 3
+"""
 
 SHOWN = """
 SELECT t.name, c.sport, c.name, c.short_name, c.division, c.year_start, c.year_end FROM program_conferences c
@@ -250,7 +359,21 @@ def test_load_writes_each_sports_seasons_and_the_names_of_the_time(site, databas
         ("Southern Miss", "football", "Metro Conference", None, None, 1982, 1994),
         ("Southern Miss", "football", "Independent", None, None, 1995, None),
     ]
-    site({"Mississippi State": STATE}, {"Southeastern Conference": {"short": "SEC"}})
+    assert helpers.rows(database, LEVEL_ROWS) == [
+        ("Mississippi State", "baseball", 2021, None, "division_1"),
+        ("Mississippi State", "football", 2020, None, "fbs"),
+        ("Southern Miss", "football", 1982, None, "fbs"),
+    ]
+    league = (
+        "SELECT c.name, l.sport, l.year_start, l.year_end, l.level::text FROM conference_levels l "
+        "JOIN conferences c ON c.id = l.conference_id ORDER BY 1, 2"
+    )
+    assert helpers.rows(database, league) == [
+        ("Metro Conference", "baseball", 2021, None, "division_1"),
+        ("Metro Conference", "football", 2020, None, "fbs"),
+        ("Metro Conference (1975-1995)", "football", 1982, 1994, "fbs"),
+    ]
+    site({"Mississippi State": STATE}, {"Southeastern Conference": LISTED["Southeastern Conference"]})
     assert conferences.main([*argv, "--apply"]) == 0
     assert helpers.rows(database, "SELECT name FROM conferences") == [("Southeastern Conference",)]
     assert {r[0] for r in helpers.rows(database, SHOWN)} == {"Mississippi State"}
@@ -282,6 +405,8 @@ def test_the_database_says_unknown_and_why_unconfirmed(site, database, capsys):
         ("Southeastern Conference", 1987, 1988, True, "No list."),
         ("Southeastern Conference", 1989, None, True, None),
     ]
+    ours = [row[2:] for row in helpers.rows(database, LEVEL_ROWS) if row[0] == "Southern Miss"]
+    assert ours == [(1981, 1985, None), (1986, None, "division_1")]
     game(database, "baseball", 1983, "LSU", "Southern Miss")
     game(database, "baseball", 1987, "LSU", "Southern Miss")
     capsys.readouterr()

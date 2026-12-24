@@ -42,6 +42,24 @@ import {
 /** A team's level of play. */
 export const level = pgEnum("level", ["college", "juco", "high_school"]);
 
+/**
+ * The level a conference or a program competed at in a season, highest first in each era: the NCAA's University and
+ * College Divisions (1956-57 to 1972-73), its numbered divisions since, and football's two subdivisions from 1978, which
+ * were called Division I-A and I-AA until 2006. `none`: before there were levels.
+ */
+export const competitionLevel = pgEnum("competition_level", [
+  "university_division",
+  "college_division",
+  "division_1",
+  "fbs",
+  "fcs",
+  "division_2",
+  "division_3",
+  "naia",
+  "juco",
+  "none",
+]);
+
 /** The slots of configs/slots_global.yaml: what a combination picks from. */
 export const slot = pgEnum("slot", ["helmet", "hat", "jersey", "pants", "shorts", "socks"]);
 
@@ -235,6 +253,53 @@ export const conferenceNames = pgTable(
     unique().on(t.conferenceId, t.name, t.shortName, t.firstYear).nullsNotDistinct(),
     check("conference_name_span", sql`num_nonnulls(${t.firstYear}, ${t.lastYear}) > 0`),
     check("conference_name_order", sql`${t.lastYear} IS NULL OR ${t.firstYear} IS NULL OR ${t.firstYear} <= ${t.lastYear}`),
+  ],
+);
+
+/**
+ * The level a conference played a sport at over a span of that sport's seasons (`seasons.year_start`): the Southland's
+ * football was FBS to 1981 and FCS since, and its basketball Division I throughout. A null `level` is one known to be
+ * missing; no row means nothing is recorded. A team can differ from its conference: read `program_levels` for a team's.
+ */
+export const conferenceLevels = pgTable(
+  "conference_levels",
+  {
+    conferenceId: integer()
+      .notNull()
+      .references(() => conferences.id, { onDelete: "cascade" }),
+    sport: text()
+      .notNull()
+      .references(() => sports.slug),
+    yearStart: smallint().notNull(),
+    /** The last season in it; null while it still is. */
+    yearEnd: smallint(),
+    level: competitionLevel(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.conferenceId, t.sport, t.yearStart] }),
+    check("conference_level_span", sql`${t.yearEnd} IS NULL OR ${t.yearEnd} >= ${t.yearStart}`),
+  ],
+);
+
+/**
+ * The level a program competed at over a span of seasons: its conference's, or its own where it was independent or
+ * played at another. There is a row for every season in `conference_memberships`; a null `level` hasn't been found, and
+ * may not be shown as anything else.
+ */
+export const programLevels = pgTable(
+  "program_levels",
+  {
+    programId: integer()
+      .notNull()
+      .references(() => programs.id, { onDelete: "cascade" }),
+    yearStart: smallint().notNull(),
+    /** The last season in it; null while it still is. */
+    yearEnd: smallint(),
+    level: competitionLevel(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.programId, t.yearStart] }),
+    check("program_level_span", sql`${t.yearEnd} IS NULL OR ${t.yearEnd} >= ${t.yearStart}`),
   ],
 );
 

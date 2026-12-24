@@ -14,6 +14,14 @@
 #               two conferences have had one name, the earlier one's key adds
 #               its years, and `display` is the name shown.
 #   short         as shown where space is short.
+#   levels        its level in each sport, `all` for every sport but football:
+#                 a level, for all the years there was one; the name of a run
+#                 under `levels`; or spans, each a `level`, `first`, `last`.
+#                 The levels: University Division and College Division
+#                 (1956-57 to 1972-73), Division I, II and III since,
+#                 FBS and FCS in football from 1978 (called I-A and I-AA until
+#                 2006), NAIA, Junior College, and Unknown. A season before
+#                 1956-57 needs none: there were no levels.
 #   former_names  names it had before, oldest first, each with the `last`
 #                 school year it had it, and its own `short`. The next name
 #                 starts the year after.
@@ -27,6 +35,8 @@
 #   {sport}       spans that replace `all` in that sport for the years they
 #                 cover, and only those. They can give a `division`.
 #
+#   levels        {sport: the same as a conference's}, for the years its level
+#                 wasn't its conference's, or the `independents` one.
 #   unconfirmed   {sport: spans}, each with a `reason`, for seasons no source
 #                 gives that are worked out from others.
 #   confirmed     {sport: spans}, for a season unconfirmed for every school
@@ -67,109 +77,212 @@ unconfirmed:
     volleyball: [{ first: 2010, last: 2010, reason: no_list }]
     soccer: [{ first: 2007, last: 2007, reason: no_list }]
 
+# What the levels are, and the runs of them many conferences share. A
+# conference with teams at two levels has the higher; a team that differed
+# has its own in `schools`. An independent has these unless its school says
+# otherwise, so give one below the top a level of its own.
+levels:
+  top: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973 }]
+  top_football: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973, last: 1977 }, { level: FBS, first: 1978 }]
+  small_football: [{ level: College Division, first: 1956, last: 1972 }, { level: Division II, first: 1973, last: 1977 }, { level: FCS, first: 1978 }]
+
+independents: { all: top, football: top_football }
+
 conferences:
   America East Conference:
     short: America East
     former_names:
       - { name: ECAC North, last: 1987 }
       - { name: North Atlantic Conference, last: 1995 }
+    levels: { all: Division I }
   American Conference:
     short: American
     former_names:
       - { name: American Athletic Conference, short: American, last: 2024 }
-  American South Conference: {}
-  American West Conference: {}
-  Arkansas Intercollegiate Conference: { short: AIC }
-  ASUN-WAC Challenge: {}
+    levels: { all: top, football: top_football }
+  American South Conference:
+    levels: { all: Division I }
+  American West Conference:
+    levels: { all: Division I, football: FCS }
+  Arkansas Intercollegiate Conference:
+    short: AIC
+    levels: { mens_basketball: NAIA }
+  ASUN-WAC Challenge:
+    levels: { football: FCS }
   Atlantic 10 Conference:
     short: A-10
     former_names:
       - { name: Eastern Collegiate Basketball League, last: 1976 }
       - { name: Eastern Athletic Association, last: 1981 }
-  Atlantic Coast Conference: { short: ACC }
+    levels: { all: Division I, football: FCS }
+  Atlantic Coast Conference:
+    short: ACC
+    levels: { all: top, football: top_football }
   Atlantic Sun Conference:
     short: ASUN
     former_names:
       - { name: Trans America Athletic Conference, short: TAAC, last: 2000 }
       - { name: Atlantic Sun Conference, last: 2015 }
       - { name: ASUN Conference, short: ASUN, last: 2022 }
-  Big 12 Conference: { short: Big 12 }
-  Big East Conference: { short: Big East }
+    levels: { all: Division I, football: FCS }
+  Big 12 Conference:
+    short: Big 12
+    levels: { all: top, football: top_football }
+  Big East Conference:
+    short: Big East
+    levels: { all: top, football: top_football }
   Big Eight Conference:
     short: Big Eight
     former_names:
       - { name: Big Six Conference, short: Big Six, last: 1947 }
       - { name: Big Seven Conference, short: Big Seven, last: 1956 }
-  Big Sky Conference: { short: Big Sky }
-  Big South Conference: { short: Big South }
-  Big Ten Conference: { short: Big Ten }
+    levels: { all: top, football: top_football }
+  Big Sky Conference:
+    short: Big Sky
+    levels: { all: top, football: small_football }
+  Big South Conference:
+    short: Big South
+    levels: { all: Division I, football: FCS }
+  Big Ten Conference:
+    short: Big Ten
+    levels: { all: top, football: top_football }
   Big West Conference:
     short: Big West
     former_names:
       - { name: Pacific Coast Athletic Association, short: PCAA, last: 1987 }
-  Border Conference: {}
-  California Collegiate Athletic Association: { short: CCAA }
+    levels: { all: top, football: top_football }
+  Border Conference:
+    levels: { all: top, football: top_football }
+  California Collegiate Athletic Association:
+    short: CCAA
+    levels: { football: Division II }
   Coastal Athletic Association:
     short: CAA
     former_names:
       - { name: ECAC South, last: 1984 }
       - { name: Colonial Athletic Association, short: CAA, last: 2022 }
-  Conference USA: { short: CUSA, former_names: [{ name: Conference USA, short: C-USA, last: 2022 }] }
-  Diamond Conference: {}
+    levels: { all: Division I, football: FCS }
+  Conference USA:
+    short: CUSA
+    former_names: [{ name: Conference USA, short: C-USA, last: 2022 }]
+    levels: { all: top, football: top_football }
+  Diamond Conference:
+    levels: { all: Division I }
   Dixie Conference: {}
-  East Coast Conference: {}
-  Eastern College Athletic Conference: { short: ECAC }
-  Eastern Intercollegiate Baseball League: { short: EIBL }
+  East Coast Conference:
+    levels: { all: Division I }
+  Eastern College Athletic Conference:
+    short: ECAC
+    levels: { all: Division I }
+  Eastern Intercollegiate Baseball League:
+    short: EIBL
+    levels: { all: Division I }
   Eastern Intercollegiate Basketball League: { short: EIBL }
-  Great Midwest Conference: {}
-  Great West Conference: { former_names: [{ name: Great West Football Conference, last: 2007 }] }
-  Gulf Coast Athletic Conference: { short: GCAC }
-  Gulf Coast Conference: {}
-  Gulf South Conference: { short: GSC }
-  Gulf Star Conference: {}
-  Gulf States Conference: {}
+  Great Midwest Conference:
+    levels: { all: Division I }
+  Great West Conference:
+    former_names: [{ name: Great West Football Conference, last: 2007 }]
+    levels: { all: Division I, football: FCS }
+  Gulf Coast Athletic Conference:
+    short: GCAC
+    levels: { all: NAIA }
+  Gulf Coast Conference:
+    # In 1956, its last recorded season, no source here gives its division.
+    levels:
+      football: [{ level: Unknown, first: 1956, last: 1956 }]
+  Gulf South Conference:
+    short: GSC
+    levels: { all: Division II, football: Division II }
+  Gulf Star Conference:
+    levels: { all: Division I, football: FCS }
+  Gulf States Conference:
+    levels: { all: College Division, football: College Division }
   Horizon League:
     short: Horizon
     former_names:
       - { name: Midwestern City Conference, last: 1984 }
       - { name: Midwestern Collegiate Conference, last: 2000 }
-  Ivy League: { short: Ivy }
+    levels: { all: Division I }
+  Ivy League:
+    short: Ivy
+    levels:
+      all: top
+      football: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973, last: 1977 }, { level: FBS, first: 1978, last: 1981 }, { level: FCS, first: 1982 }]
   Kentucky Intercollegiate Athletic Conference: { short: KIAC }
   Louisiana Intercollegiate Conference: { short: LIC }
-  Metro Conference (1975-1995): { display: Metro Conference, short: Metro }
+  Metro Conference (1975-1995):
+    display: Metro Conference
+    short: Metro
+    levels: { all: Division I }
   Metro Conference:
     short: Metro
     former_names:
       - { name: Metro Atlantic Athletic Conference, short: MAAC, last: 2025 }
-  Mid-American Conference: { short: MAC }
-  Mid-Eastern Athletic Conference: { short: MEAC }
-  Middle Atlantic Conferences: {}
+    levels: { all: Division I, football: FCS }
+  Mid-American Conference:
+    short: MAC
+    levels: { all: top, football: top_football }
+  Mid-Eastern Athletic Conference:
+    short: MEAC
+    levels:
+      all: top
+      football: small_football
+      mens_basketball: [{ level: College Division, first: 1956, last: 1972 }, { level: Division II, first: 1973, last: 1978 }, { level: Division I, first: 1979 }]
+  Middle Atlantic Conferences:
+    levels: { all: top, football: College Division }
   Middle Three Conference: {}
-  Missouri Valley Conference: { short: MVC }
+  Missouri Valley Conference:
+    short: MVC
+    levels: { all: top, football: top_football }
   Missouri Valley Football Conference:
     short: MVFC
     former_names:
       - { name: Gateway Collegiate Athletic Conference, last: 1991 }
       - { name: Gateway Football Conference, last: 2007 }
-  Mountain West Conference: { short: Mountain West }
-  NEC: { former_names: [{ name: ECAC Metro, last: 1987 }, { name: Northeast Conference, short: NEC, last: 2024 }] }
+    levels: { football: FCS }
+  Mountain West Conference:
+    short: Mountain West
+    levels: { all: top, football: top_football }
+  NEC:
+    former_names: [{ name: ECAC Metro, last: 1987 }, { name: Northeast Conference, short: NEC, last: 2024 }]
+    levels: { all: Division I, football: FCS }
   New England Conference: {}
-  New York State Baseball Conference: {}
-  Northern California Baseball Association: { short: NCBA }
-  Ohio Valley Conference: { short: OVC }
-  OVC-Big South Football Association: {}
+  New York State Baseball Conference:
+    levels: { all: Division I }
+  Northern California Baseball Association:
+    short: NCBA
+    levels: { all: Division I }
+  Ohio Valley Conference:
+    short: OVC
+    levels: { all: top, football: small_football }
+  OVC-Big South Football Association:
+    levels: { football: FCS }
   Pac-12 Conference:
     short: Pac-12
     former_names:
       - { name: Athletic Association of Western Universities, short: AAWU, last: 1967 }
       - { name: Pacific-8 Conference, short: Pac-8, last: 1977 }
       - { name: Pacific-10 Conference, short: Pac-10, last: 2010 }
-  Pacific Coast Conference: { short: PCC }
-  Pacific Coast Softball Conference: { short: PCSC }
-  Pacific West Conference: { short: PacWest }
-  Patriot League: { short: Patriot, former_names: [{ name: Colonial League, last: 1989 }] }
-  Peach Belt Conference: { short: PBC }
-  Pioneer Football League: { short: PFL }
+    levels: { all: top, football: top_football }
+  Pacific Coast Conference:
+    short: PCC
+    levels: { all: top, football: top_football }
+  Pacific Coast Softball Conference:
+    short: PCSC
+    levels: { all: Division I }
+  Pacific West Conference:
+    short: PacWest
+    levels: { all: Division II }
+  Patriot League:
+    short: Patriot
+    former_names: [{ name: Colonial League, last: 1989 }]
+    levels: { all: Division I, football: FCS }
+  Peach Belt Conference:
+    short: PBC
+    levels: { all: Division II }
+  Pioneer Football League:
+    short: PFL
+    levels: { football: FCS }
   Rocky Mountain Athletic Conference:
     short: RMAC
     former_names:
@@ -178,36 +291,79 @@ conferences:
     display: Skyline Conference
     former_names:
       - { name: Mountain States Conference, last: 1947 }
-  Southeastern Conference: { short: SEC }
-  Southern California Baseball Association: { short: SCBA }
-  Southern Conference: { short: SoCon }
+    levels: { all: top, football: top_football }
+  Southeastern Conference:
+    short: SEC
+    levels: { all: top, football: top_football }
+  Southern California Baseball Association:
+    short: SCBA
+    levels: { all: Division I }
+  Southern Conference:
+    short: SoCon
+    levels:
+      all: top
+      football: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973, last: 1977 }, { level: FBS, first: 1978, last: 1981 }, { level: FCS, first: 1982 }]
   Southern Intercollegiate Athletic Association: { short: SIAA }
-  Southern Intercollegiate Athletic Conference: { short: SIAC }
-  Southern States Conference: {}
-  Southland Conference: { short: Southland }
-  Southwest Conference: { short: SWC }
-  Southwestern Athletic Conference: { short: SWAC }
+  Southern Intercollegiate Athletic Conference:
+    short: SIAC
+    levels: { football: Division II }
+  Southern States Conference:
+    levels: { all: NAIA }
+  Southland Conference:
+    short: Southland
+    levels:
+      all: top
+      football: [{ level: College Division, first: 1956, last: 1972 }, { level: Division II, first: 1973, last: 1974 }, { level: Division I, first: 1975, last: 1977 }, { level: FBS, first: 1978, last: 1981 }, { level: FCS, first: 1982 }]
+      mens_basketball: [{ level: College Division, first: 1956, last: 1967 }, { level: University Division, first: 1968, last: 1972 }, { level: Division I, first: 1973 }]
+  Southwest Conference:
+    short: SWC
+    levels: { all: top, football: top_football }
+  Southwestern Athletic Conference:
+    short: SWAC
+    levels:
+      all: top
+      football: [{ level: College Division, first: 1956, last: 1972 }, { level: Division II, first: 1973, last: 1976 }, { level: Division I, first: 1977, last: 1977 }, { level: FCS, first: 1978 }]
+      mens_basketball: [{ level: College Division, first: 1956, last: 1972 }, { level: Division II, first: 1973, last: 1976 }, { level: Division I, first: 1977 }]
   Summit League:
     short: Summit
     former_names:
       - { name: Mid-Continent Athletic Association, last: 1981 }
       - { name: Association of Mid-Continent Universities, last: 1988 }
       - { name: Mid-Continent Conference, last: 2006 }
-  Sun Belt Conference: { short: Sun Belt }
-  Sunshine State Conference: { short: SSC }
-  Tennessee Collegiate Athletic Conference: { short: TCAC }
-  United Athletic Conference (2023-2025): { display: United Athletic Conference, short: UAC }
+    levels:
+      all: top
+      football: [{ level: Division II, first: 1978, last: 1980 }, { level: FCS, first: 1981 }]
+  Sun Belt Conference:
+    short: Sun Belt
+    levels: { all: top, football: top_football }
+  Sunshine State Conference:
+    short: SSC
+    levels: { all: Division II }
+  Tennessee Collegiate Athletic Conference:
+    short: TCAC
+    levels: { all: NAIA }
+  United Athletic Conference (2023-2025):
+    display: United Athletic Conference
+    short: UAC
+    levels: { football: FCS }
   United Athletic Conference:
     short: UAC
     former_names:
       - { name: Western Athletic Conference, short: WAC, last: 2025 }
-  United Soccer Conference: {}
+    levels:
+      all: top
+      football: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973, last: 1977 }, { level: FBS, first: 1978, last: 2012 }, { level: FCS, first: 2021 }]
+  United Soccer Conference:
+    levels: { all: Division I }
   West Coast Conference:
     short: WCC
     former_names:
       - { name: California Basketball Association, last: 1955 }
       - { name: West Coast Athletic Conference, last: 1988 }
-  Yankee Conference: { short: Yankee }
+    levels: { all: top }
+  Yankee Conference:
+    short: Yankee
+    levels: { all: top, football: small_football }
 
 schools:
   Abilene Christian:
@@ -223,6 +379,8 @@ schools:
       softball: 2013
       volleyball: 2013
       soccer: 2013
+    levels:
+      football: [{ level: FCS, first: 2013, last: 2013 }]
     football:
       - { conference: Independent, first: 2013, last: 2013 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
@@ -308,6 +466,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      womens_basketball: [{ level: Unknown, first: 1998, last: 1998 }]
     womens_basketball:
       - { conference: Independent, first: 1998, last: 1998 } # the site owner; moving up from Division II
     football:
@@ -471,6 +631,8 @@ schools:
       baseball: 1979
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1956, last: 1961 }, { level: FCS, first: 1987, last: 1989 }]
     football:
       # 1950 is the owner's decision: Wikipedia's page on the conference has
       # them leaving a year earlier.
@@ -567,6 +729,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1997, last: 2000 }, { level: FCS, first: 2006, last: 2006 }]
     football:
       - { conference: Independent, first: 1997, last: 2000 }
       - { conference: Pioneer Football League, first: 2001, last: 2005 }
@@ -584,6 +748,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Mid-American Conference, first: 1973, last: 1974 }
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
@@ -660,6 +826,8 @@ schools:
       baseball: 1985
       softball: 2001
       volleyball: 2008
+    levels:
+      mens_basketball: [{ level: Unknown, first: 1979, last: 1979 }]
     football:
       - { conference: Southwestern Athletic Conference, division: East, first: 2021 }
     womens_basketball:
@@ -785,6 +953,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Mid-American Conference, first: 1952, last: 1952 }
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2001 }
@@ -880,6 +1050,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1978, last: 1985 }]
     football:
       - { conference: Independent, first: 1936, last: 1936 }
       - { conference: Independent, first: 1938, last: 1947 }
@@ -907,6 +1079,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1957, last: 1961 }, { level: FCS, first: 1991, last: 1998 }]
     football:
       - { conference: Independent, first: 1957, last: 1970 }
       - { conference: Independent, first: 1991, last: 1991 }
@@ -981,6 +1155,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1996, last: 2003 }]
     football:
       - { conference: American West Conference, first: 1994, last: 1995 }
       - { conference: Independent, first: 1996, last: 2003 }
@@ -1048,6 +1224,8 @@ schools:
       football: [{ first: 1969, last: 1971 }]
       mens_basketball: [{ first: 1969, last: 1974 }]
       baseball: [{ first: 1979, last: 1982 }]
+    levels:
+      football: [{ level: College Division, first: 1969, last: 1969 }]
     mens_basketball:
       - { conference: Unknown, first: 1974, last: 1974 }
     baseball:
@@ -1197,6 +1375,8 @@ schools:
       softball: 2009
       volleyball: 2008
       soccer: 2006
+    levels:
+      football: [{ level: FCS, first: 2006, last: 2006 }]
     football:
       - { conference: Independent, first: 2006, last: 2006 }
       - { conference: ASUN-WAC Challenge, first: 2021, last: 2021 }
@@ -1220,6 +1400,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1993, last: 1995 }]
     football:
       - { conference: Independent, first: 1993, last: 1995 }
       - { conference: NEC, first: 1996, last: 1996 }
@@ -1280,6 +1462,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1993, last: 2001 }]
     football:
       - { conference: Independent, first: 1993, last: 2001 }
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
@@ -1303,6 +1487,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2013, last: 2014 }]
     football:
       - { conference: Independent, first: 2013, last: 2014 }
       - { conference: Conference USA, division: East, first: 2015, last: 2021 }
@@ -1335,6 +1521,8 @@ schools:
       baseball: [{ first: 1986, last: 2019 }]
       volleyball: 2008
       soccer: 2014
+    levels:
+      football: [{ level: FCS, first: 2026 }]
     football:
       - { conference: Independent, first: 2026 }
     womens_basketball:
@@ -1352,6 +1540,8 @@ schools:
       - { conference: Tennessee Collegiate Athletic Conference, first: 1989, last: 1989 } # https://en.wikipedia.org/wiki/Christian_Brothers_Buccaneers_and_Lady_Buccaneers
     sports:
       mens_basketball: [{ first: 1962, last: 1962 }, { first: 1989, last: 1989 }]
+    levels:
+      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
 
   Cincinnati:
     all:
@@ -1433,6 +1623,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2016, last: 2016 }]
     football:
       - { conference: Independent, first: 2016, last: 2016 }
       - { conference: Sun Belt Conference, division: East, first: 2018 }
@@ -1450,6 +1642,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1985 }]
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1979, last: 1985 }
@@ -1668,6 +1862,8 @@ schools:
       baseball: 1979
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1956, last: 1966 }, { level: Division II, first: 1977, last: 1977 }, { level: FCS, first: 1978, last: 1981 }, { level: FCS, first: 1989, last: 1989 }, { level: FCS, first: 1993, last: 2000 }]
     football:
       - { conference: Patriot League, first: 1987, last: 1988 }
       - { conference: Independent, first: 1993, last: 2000 }
@@ -1717,6 +1913,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1980, last: 1985 }]
     football:
       - { conference: Independent, first: 1980, last: 1985 }
       - { conference: Yankee Conference, first: 1986, last: 1996 }
@@ -1766,6 +1964,8 @@ schools:
     sports:
       football: [{ first: 1937, last: 1937 }, { first: 1990, last: 1991 }]
       mens_basketball: [{ first: 1962, last: 1962 }]
+    levels:
+      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
 
   Denver:
     all:
@@ -1837,6 +2037,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1959, last: 1970 }, { level: FCS, first: 1982, last: 1985 }]
     football:
       - { conference: Missouri Valley Conference, first: 1951, last: 1951 }
       - { conference: Independent, first: 1952, last: 1970 }
@@ -1856,6 +2058,8 @@ schools:
       baseball: [{ first: 1979, last: 2002 }]
       softball: 2001
       soccer: 2002
+    levels:
+      mens_basketball: [{ level: College Division, first: 1958, last: 1972 }]
     unconfirmed:
       baseball: [{ first: 1982, last: 1984, reason: between }]
 
@@ -1887,6 +2091,8 @@ schools:
       baseball: [{ first: 1980, last: 2009 }]
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1993, last: 1993 }]
     football:
       - { conference: Independent, first: 1936, last: 1942 }
       - { conference: Independent, first: 1947, last: 1950 }
@@ -1913,6 +2119,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1962, last: 1964 }]
     football:
       - { conference: Independent, first: 1962, last: 1964 }
       - { conference: Independent, first: 1981, last: 1996 }
@@ -1984,6 +2192,8 @@ schools:
       softball: [{ first: 2001, last: 2018 }]
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
     mens_basketball:
@@ -2002,6 +2212,8 @@ schools:
       baseball: [{ first: 1981, last: 1989 }]
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1984, last: 1986 }]
     baseball:
       - { conference: Pac-12 Conference, first: 1981, last: 1989 }
 
@@ -2018,6 +2230,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1999, last: 2001 }]
     football:
       - { conference: Independent, first: 1999, last: 2001 }
       - { conference: Coastal Athletic Association, division: South, first: 2020, last: 2020 }
@@ -2039,6 +2253,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2015, last: 2015 }]
     football:
       - { conference: Ohio Valley Conference, first: 1978, last: 1978 }
       - { conference: Independent, first: 2015, last: 2015 }
@@ -2109,6 +2325,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2005
+    levels:
+      football: [{ level: FCS, first: 2001, last: 2003 }]
     football:
       - { conference: Independent, first: 2001, last: 2004 }
       - { conference: Sun Belt Conference, first: 2005, last: 2005 }
@@ -2132,6 +2350,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2002, last: 2004 }]
     football:
       - { conference: Independent, first: 2002, last: 2004 }
       - { conference: Conference USA, division: East, first: 2013, last: 2021 }
@@ -2169,6 +2389,9 @@ schools:
       baseball: 1985
       softball: 2001
       volleyball: 2008
+    levels:
+      football: [{ level: FCS, first: 1978, last: 1978 }, { level: FCS, first: 1984, last: 1985 }]
+      mens_basketball: [{ level: Unknown, first: 1979, last: 1979 }]
     football:
       - { conference: Southern Intercollegiate Athletic Conference, first: 1978, last: 1978 }
       - { conference: Independent, first: 2004, last: 2004 }
@@ -2229,6 +2452,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1989, last: 1989 }]
     football:
       - { conference: Independent, first: 1936, last: 1940 }
       - { conference: Independent, first: 1946, last: 1954 }
@@ -2279,6 +2504,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1958, last: 1972 }]
 
   Gardner Webb:
     all:
@@ -2292,6 +2519,8 @@ schools:
       softball: 2002
       volleyball: 2008
       soccer: 2005
+    levels:
+      football: [{ level: FCS, first: 2000, last: 2001 }]
     football:
       - { conference: Independent, first: 2000, last: 2001 }
       - { conference: Big South Conference, first: 2002, last: 2007 }
@@ -2385,6 +2614,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1991 }]
     football:
       - { conference: Independent, first: 1982, last: 1991 }
       - { conference: Sun Belt Conference, division: East, first: 2018 }
@@ -2410,6 +2641,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2005
+    levels:
+      football: [{ level: FCS, first: 2010, last: 2011 }]
     football:
       - { conference: Independent, first: 2010, last: 2011 }
       - { conference: Sun Belt Conference, division: East, first: 2018 }
@@ -2531,6 +2764,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2017
+    levels:
+      football: [{ level: FCS, first: 2018, last: 2018 }]
     football:
       - { conference: Independent, first: 2018, last: 2018 }
     soccer:
@@ -2605,6 +2840,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1971, last: 1971 }]
     football:
       - { conference: Independent, first: 1971, last: 1971 }
       - { conference: Independent, first: 1974, last: 1975 }
@@ -2674,6 +2911,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1985 }]
     football:
       - { conference: Independent, first: 1936, last: 1975 }
       - { conference: Independent, first: 1979, last: 1985 }
@@ -2700,6 +2939,8 @@ schools:
       softball: 2009
       volleyball: 2009
       soccer: 2009
+    levels:
+      football: [{ level: FCS, first: 2013, last: 2013 }]
     football:
       - { conference: Independent, first: 2013, last: 2013 }
     mens_basketball:
@@ -2776,6 +3017,8 @@ schools:
       womens_basketball: 1992
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: University Division, first: 1965, last: 1966 }, { level: College Division, first: 1967, last: 1968 }, { level: University Division, first: 1969, last: 1972 }, { level: Division I, first: 1973, last: 1977 }]
     football:
       - { conference: Independent, first: 1959, last: 1964 }
       - { conference: Sun Belt Conference, first: 2001, last: 2004 }
@@ -2828,6 +3071,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1985 }]
     football:
       - { conference: Missouri Valley Football Conference, first: 1986 }
     mens_basketball:
@@ -2846,6 +3091,8 @@ schools:
       softball: 2013
       volleyball: 2013
       soccer: 2013
+    levels:
+      football: [{ level: FCS, first: 2013, last: 2013 }]
     football:
       - { conference: Independent, first: 2013, last: 2013 }
 
@@ -2875,6 +3122,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1985 }]
     football:
       - { conference: Missouri Valley Conference, first: 1976, last: 1976 }
       - { conference: Missouri Valley Football Conference, first: 1986, last: 2019 }
@@ -2894,6 +3143,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2008, last: 2008 }]
     football:
       - { conference: Independent, first: 2008, last: 2008 }
     mens_basketball:
@@ -3022,6 +3273,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1980, last: 1992 }]
     football:
       - { conference: Independent, first: 1980, last: 1992 }
       - { conference: Yankee Conference, first: 1993, last: 1996 }
@@ -3092,6 +3345,8 @@ schools:
       softball: 2009
       volleyball: 2008
       soccer: 2005
+    levels:
+      football: [{ level: FCS, first: 2023, last: 2023 }]
     football:
       - { conference: Big South Conference, first: 2015, last: 2021 }
       - { conference: Independent, first: 2023, last: 2023 }
@@ -3107,6 +3362,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
     mens_basketball:
@@ -3163,6 +3420,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1978, last: 1985 }]
     football:
       - { conference: Independent, first: 1936, last: 1936 }
       - { conference: Independent, first: 1938, last: 1940 }
@@ -3191,6 +3450,8 @@ schools:
       softball: 2012
       volleyball: 2008
       soccer: 2008
+    levels:
+      football: [{ level: FCS, first: 1987, last: 1989 }, { level: FCS, first: 2010, last: 2010 }]
     football:
       - { conference: Independent, first: 1987, last: 1989 }
       - { conference: Independent, first: 2010, last: 2010 }
@@ -3227,6 +3488,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1978, last: 1985 }]
     football:
       - { conference: Independent, first: 1978, last: 1985 }
       - { conference: Patriot League, first: 1986, last: 1989 }
@@ -3250,6 +3513,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1988, last: 2001 }]
     football:
       - { conference: Independent, first: 1991, last: 2001 }
       - { conference: Independent, first: 2018, last: 2022 }
@@ -3316,6 +3581,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1969, last: 1969 }]
     baseball:
       - { conference: Southern California Baseball Association, first: 1979, last: 1983 }
 
@@ -3385,6 +3652,8 @@ schools:
       - { conference: Independent, first: 1962, last: 1962 } # https://www.lcwildcats.net/sports/mens-basketball/schedule/1962-63
     sports:
       mens_basketball: [{ first: 1962, last: 1962 }]
+    levels:
+      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
 
   Louisiana Tech:
     all:
@@ -3402,6 +3671,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2004
+    levels:
+      football: [{ level: FCS, first: 1987, last: 1988 }]
     football:
       - { conference: Southern Intercollegiate Athletic Association, first: 1938, last: 1938 } # https://en.wikipedia.org/wiki/Louisiana_Tech_Bulldogs_football
       - { conference: Gulf States Conference, first: 1968, last: 1968 } # https://en.wikipedia.org/wiki/Louisiana_Tech_Bulldogs_football
@@ -3434,6 +3705,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1956, last: 1960 }, { level: Unknown, first: 1961, last: 1961 }]
     football:
       - { conference: Independent, first: 1946, last: 1947 }
       - { conference: Independent, first: 1949, last: 1962 }
@@ -3583,6 +3856,8 @@ schools:
       softball: 2001
       volleyball: 2011
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1993, last: 1993 }, { level: FCS, first: 2008, last: 2008 }]
     football:
       - { conference: Independent, first: 1993, last: 1993 }
       - { conference: Metro Conference, first: 1994, last: 1996 }
@@ -3669,6 +3944,8 @@ schools:
       baseball: 1985
       softball: 2001
       volleyball: 2008
+    levels:
+      mens_basketball: [{ level: Unknown, first: 1973, last: 1978 }, { level: Division II, first: 1979, last: 1979 }, { level: Unknown, first: 1980, last: 1981 }]
     mens_basketball:
       - { conference: Unknown, first: 1979, last: 1980 }
     baseball:
@@ -3712,6 +3989,8 @@ schools:
       softball: 2005
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1956, last: 1959 }]
     football:
       - { conference: Independent, first: 1951, last: 1951 } # https://en.wikipedia.org/wiki/Memphis_Tigers_football
       - { conference: Independent, first: 1953, last: 1954 } # https://en.wikipedia.org/wiki/Memphis_Tigers_football
@@ -3768,6 +4047,8 @@ schools:
       softball: 2019
       volleyball: 2019
       soccer: 2019
+    levels:
+      football: [{ level: Unknown, first: 1985, last: 1995 }, { level: FCS, first: 2024 }]
     football:
       - { conference: Independent, first: 1985, last: 1995 }
       - { conference: Independent, first: 2024 }
@@ -3807,6 +4088,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Independent, first: 1943, last: 1946 }
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
@@ -3983,6 +4266,8 @@ schools:
       baseball: 1985
       softball: 2001
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1993, last: 1995 }, { level: FCS, first: 2013, last: 2013 }]
     football:
       - { conference: Independent, first: 1993, last: 1995 }
       - { conference: Independent, first: 2013, last: 2013 }
@@ -4031,6 +4316,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1996, last: 2000 }]
     football:
       - { conference: Independent, first: 1996, last: 2000 }
       - { conference: Pioneer Football League, first: 2001 }
@@ -4180,6 +4467,8 @@ schools:
       softball: 2003
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1978, last: 1978 }]
     football:
       - { conference: Independent, first: 1941, last: 1953 }
       - { conference: Independent, first: 1978, last: 1978 }
@@ -4339,6 +4628,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1980, last: 1983 }, { level: FCS, first: 1987, last: 1990 }]
     baseball:
       - { conference: Atlantic Sun Conference, first: 1982, last: 1983 }
 
@@ -4376,6 +4667,8 @@ schools:
       baseball: 1997
       softball: 2001
       volleyball: 2008
+    levels:
+      football: [{ level: FCS, first: 1997, last: 1998 }]
     football:
       - { conference: Independent, first: 1997, last: 1998 }
     baseball:
@@ -4396,6 +4689,8 @@ schools:
       softball: 2018
       volleyball: 2018
       soccer: 2018
+    levels:
+      football: [{ level: FCS, first: 2018, last: 2018 }]
     football:
       - { conference: Independent, first: 2018, last: 2018 }
       - { conference: Big South Conference, first: 2019, last: 2021 }
@@ -4432,6 +4727,8 @@ schools:
       baseball: [{ first: 2008, last: 2020 }]
       softball: 2013
       volleyball: 2008
+    levels:
+      football: [{ level: FCS, first: 2007, last: 2009 }]
     football:
       - { conference: Independent, first: 2007, last: 2009 }
       - { conference: Mid-Eastern Athletic Conference, first: 2010, last: 2010 }
@@ -4457,6 +4754,8 @@ schools:
       softball: 2009
       volleyball: 2009
       soccer: 2009
+    levels:
+      football: [{ level: FCS, first: 2018, last: 2019 }]
     football:
       - { conference: Great West Conference, first: 2008, last: 2008 }
       - { conference: Independent, first: 2018, last: 2019 }
@@ -4523,6 +4822,8 @@ schools:
       softball: 2003
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Gulf Coast Conference, first: 1952, last: 1955 } # https://en.wikipedia.org/wiki/North_Texas_Mean_Green_football
       - { conference: Independent, first: 1975, last: 1975 }
@@ -4598,6 +4899,8 @@ schools:
       softball: 2009
       volleyball: 2008
       soccer: 2004
+    levels:
+      football: [{ level: FCS, first: 2003, last: 2003 }]
     football:
       - { conference: Rocky Mountain Athletic Conference, first: 1946, last: 1947 }
       - { conference: Independent, first: 2003, last: 2003 }
@@ -4631,6 +4934,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Independent, first: 1969, last: 1974 }
       - { conference: Independent, first: 1990, last: 1992 }
@@ -4711,6 +5016,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1978, last: 1983 }]
     football:
       - { conference: Louisiana Intercollegiate Conference, first: 1945, last: 1946 } # https://en.wikipedia.org/wiki/Louisiana_Intercollegiate_Conference
       - { conference: Independent, first: 1979, last: 1983 }
@@ -4769,6 +5076,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Independent, first: 1945, last: 1946 }
       - { conference: Mid-American Conference, division: East, first: 1997, last: 2023 }
@@ -4852,6 +5161,8 @@ schools:
       baseball: 1979
       volleyball: 2020
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2009, last: 2010 }, { level: FCS, first: 2013, last: 2013 }]
     football:
       - { conference: Independent, first: 2009, last: 2010 }
       - { conference: Independent, first: 2013, last: 2013 }
@@ -4976,6 +5287,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1967, last: 1968 }]
     football:
       - { conference: Independent, first: 1943, last: 1943 }
       - { conference: Independent, first: 1950, last: 1968 }
@@ -5121,6 +5434,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1978, last: 1980 }]
     mens_basketball:
       - { conference: Unknown, first: 1972, last: 1975 }
     baseball:
@@ -5156,6 +5471,8 @@ schools:
       softball: 2009
       volleyball: 2008
       soccer: 2008
+    levels:
+      football: [{ level: FCS, first: 2007, last: 2007 }, { level: FCS, first: 2020, last: 2020 }]
     football:
       - { conference: Independent, first: 2007, last: 2007 }
       - { conference: Independent, first: 2020, last: 2020 }
@@ -5341,6 +5658,8 @@ schools:
       womens_basketball: 1992
       baseball: 1979
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1985 }]
     football:
       - { conference: Independent, first: 1979, last: 1985 }
       - { conference: Yankee Conference, first: 1986, last: 1992 }
@@ -5391,6 +5710,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1994, last: 1995 }]
     football:
       - { conference: Independent, first: 1994, last: 1995 }
       - { conference: Big South Conference, first: 2020, last: 2023 }
@@ -5413,6 +5734,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: University Division, first: 1958, last: 1961 }]
     football:
       - { conference: Independent, first: 1936, last: 1936 }
       - { conference: Middle Three Conference, first: 1946, last: 1951 }
@@ -5466,6 +5789,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2024, last: 2025 }]
     football:
       - { conference: NEC, first: 1998, last: 1998 }
       - { conference: Independent, first: 2024, last: 2025 }
@@ -5524,6 +5849,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2003
+    levels:
+      football: [{ level: College Division, first: 1963, last: 1963 }, { level: FCS, first: 1989, last: 2002 }]
     football:
       - { conference: Dixie Conference, first: 1936, last: 1941 }
       - { conference: Independent, first: 1963, last: 1963 } # https://en.wikipedia.org/wiki/1963_NCAA_College_Division_football_season
@@ -5647,6 +5974,8 @@ schools:
       baseball: [{ first: 2008, last: 2018 }]
       softball: [{ first: 2011, last: 2018 }]
       volleyball: [{ first: 2008, last: 2018 }]
+    levels:
+      football: [{ level: FCS, first: 2003, last: 2009 }]
     football:
       - { conference: Mid-Eastern Athletic Conference, first: 2010, last: 2010 }
     unconfirmed:
@@ -5667,6 +5996,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1980, last: 1983 }, { level: FCS, first: 2003, last: 2004 }]
     football:
       - { conference: Independent, first: 2003, last: 2004 }
     unconfirmed:
@@ -5832,6 +6163,8 @@ schools:
       softball: 2006
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2011, last: 2011 }]
     football:
       - { conference: Independent, first: 2011, last: 2011 }
       - { conference: Sun Belt Conference, division: West, first: 2018 }
@@ -5947,6 +6280,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2020
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1984 }]
     football:
       - { conference: Independent, first: 1973, last: 1976 }
       - { conference: Missouri Valley Football Conference, first: 1985 }
@@ -5979,6 +6314,9 @@ schools:
       womens_basketball: 1992
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1956, last: 1962 }]
+      mens_basketball: [{ level: Unknown, first: 1962, last: 1962 }]
     football:
       - { conference: Independent, first: 1912, last: 1930 }
       - { conference: Southern Intercollegiate Athletic Association, first: 1931, last: 1941 }
@@ -6014,6 +6352,8 @@ schools:
       softball: 2001
       volleyball: 2009
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1996, last: 2003 }]
     football:
       - { conference: American West Conference, first: 1993, last: 1995 }
       - { conference: Independent, first: 1997, last: 2003 }
@@ -6115,6 +6455,8 @@ schools:
       softball: 2003
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2003, last: 2003 }]
     football:
       - { conference: Independent, first: 1936, last: 1943 }
       - { conference: Independent, first: 1945, last: 1950 }
@@ -6216,6 +6558,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2007, last: 2007 }]
     football:
       - { conference: NEC, first: 1999, last: 2006 }
       - { conference: Independent, first: 2007, last: 2007 }
@@ -6252,6 +6596,8 @@ schools:
       - { conference: Independent, first: 1966, last: 1974 }
     sports:
       football: [{ first: 1965, last: 1968 }, { first: 1971, last: 1974 }]
+    levels:
+      football: [{ level: College Division, first: 1965, last: 1968 }, { level: College Division, first: 1971, last: 1972 }]
     football:
       - { conference: Independent, first: 1965, last: 1965 } # https://en.wikipedia.org/wiki/1965_NCAA_College_Division_football_season
 
@@ -6266,6 +6612,8 @@ schools:
       softball: 2020
       volleyball: 2020
       soccer: 2022
+    levels:
+      football: [{ level: FCS, first: 2020, last: 2020 }]
     football:
       - { conference: Independent, first: 2020, last: 2020 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
@@ -6337,6 +6685,8 @@ schools:
       baseball: [{ first: 1985, last: 1992 }]
       softball: 2001
       volleyball: 2008
+    levels:
+      football: [{ level: FCS, first: 1981, last: 1987 }]
     football:
       - { conference: Independent, first: 1986, last: 1987 }
       - { conference: OVC-Big South Football Association, first: 2023, last: 2025 }
@@ -6422,6 +6772,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 2011, last: 2011 }]
     football:
       - { conference: Independent, first: 2011, last: 2011 }
       - { conference: Sun Belt Conference, division: West, first: 2018, last: 2025 }
@@ -6491,6 +6843,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1987, last: 1996 }]
     football:
       - { conference: Independent, first: 1987, last: 1996 }
       - { conference: Patriot League, first: 1997, last: 2003 }
@@ -6527,6 +6881,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2005
+    levels:
+      football: [{ level: FCS, first: 1993, last: 1995 }]
     football:
       - { conference: Independent, first: 1993, last: 1995 }
       - { conference: Southland Conference, first: 1996, last: 2000 }
@@ -6608,6 +6964,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1993, last: 1995 }]
     football:
       - { conference: Independent, first: 1993, last: 1998 }
       - { conference: Conference USA, division: East, first: 2005, last: 2014 }
@@ -6627,6 +6985,8 @@ schools:
       softball: 2007
       volleyball: 2008
       soccer: 2004
+    levels:
+      football: [{ level: FCS, first: 2003, last: 2003 }]
     football:
       - { conference: Independent, first: 2003, last: 2003 }
       - { conference: Great West Conference, first: 2004, last: 2011 }
@@ -6687,6 +7047,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2005
+    levels:
+      football: [{ level: FCS, first: 1990, last: 1995 }]
     football:
       - { conference: Independent, first: 1990, last: 2001 }
       - { conference: Mid-American Conference, division: East, first: 2002, last: 2004 }
@@ -6754,6 +7116,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1969, last: 1969 }]
     mens_basketball:
       - { conference: Unknown, first: 1963, last: 1963 }
       - { conference: Unknown, first: 1974, last: 1975 }
@@ -6791,6 +7155,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1972, last: 1972 }, { level: Division II, first: 1973, last: 1974 }]
     football:
       - { conference: Independent, first: 1972, last: 1975 }
       - { conference: Independent, first: 1978, last: 1981 }
@@ -6983,6 +7349,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1997, last: 1999 }]
     football:
       - { conference: Independent, first: 1997, last: 2002 }
       - { conference: American Conference, division: East, first: 2015, last: 2019 }
@@ -7002,6 +7370,8 @@ schools:
       baseball: 1979
       softball: 2001
       volleyball: 2008
+    levels:
+      football: [{ level: Division I, first: 1973, last: 1974 }]
     football:
       - { conference: Independent, first: 1971, last: 1972 }
     baseball:
@@ -7101,6 +7471,8 @@ schools:
       softball: 2020
       volleyball: 2020
       soccer: 2020
+    levels:
+      football: [{ level: FCS, first: 2020, last: 2020 }]
     football:
       - { conference: Independent, first: 2020, last: 2020 }
       - { conference: United Athletic Conference (2023-2025), first: 2023, last: 2025 }
@@ -7210,6 +7582,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2006
+    levels:
+      football: [{ level: FCS, first: 2011, last: 2011 }]
     football:
       - { conference: Independent, first: 2011, last: 2011 }
       - { conference: Conference USA, division: West, first: 2013, last: 2021 }
@@ -7296,6 +7670,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1985, last: 1987 }]
     football:
       - { conference: Independent, first: 1936, last: 1980 }
       - { conference: Independent, first: 1985, last: 1987 }
@@ -7387,6 +7763,8 @@ schools:
       softball: 2001
       volleyball: [{ first: 2008, last: 2008 }]
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1993, last: 1995 }]
     football:
       - { conference: Independent, first: 1993, last: 1995 }
     mens_basketball:
@@ -7546,6 +7924,8 @@ schools:
     sports:
       football: [{ first: 1941, last: 1942 }, { first: 1944, last: 1985 }]
       mens_basketball: [{ first: 1936, last: 1985 }]
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1985 }]
     football:
       - { conference: Independent, first: 1962, last: 1970 }
       - { conference: Missouri Valley Conference, first: 1971, last: 1971 }
@@ -7625,6 +8005,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1998 }, { level: FCS, first: 2007, last: 2007 }]
     football:
       - { conference: Independent, first: 1982, last: 1998 }
       - { conference: Ohio Valley Conference, first: 1999, last: 2000 }
@@ -7647,6 +8029,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1982 }]
     football:
       - { conference: Mid-American Conference, division: West, first: 1997, last: 2023 }
     mens_basketball:
@@ -7681,6 +8065,8 @@ schools:
       baseball: 1982
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1982, last: 1992 }]
     football:
       - { conference: Independent, first: 1977, last: 1992 }
       - { conference: Yankee Conference, division: Mid-Atlantic, first: 1993, last: 1996 }
@@ -7705,6 +8091,8 @@ schools:
       football: [{ first: 2003, last: 2009 }]
       womens_basketball: [{ first: 2008, last: 2009 }]
       volleyball: [{ first: 2008, last: 2009 }]
+    levels:
+      football: [{ level: FCS, first: 2003, last: 2006 }, { level: FCS, first: 2008, last: 2009 }]
     womens_basketball:
       - { conference: Mid-Eastern Athletic Conference, first: 2008, last: 2009 }
 
@@ -7748,6 +8136,8 @@ schools:
       softball: 2023
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1995, last: 1996 }]
     unconfirmed:
       womens_basketball: [{ first: 1995, last: 1997, reason: basketball }]
 
@@ -7799,6 +8189,8 @@ schools:
       baseball: 1980
       volleyball: 2009
       soccer: 2002
+    levels:
+      football: [{ level: College Division, first: 1959, last: 1959 }]
     football:
       - { conference: Independent, first: 1959, last: 1973 }
     mens_basketball:
@@ -7842,6 +8234,8 @@ schools:
       softball: 2001
       volleyball: 2008
       soccer: 2002
+    levels:
+      football: [{ level: FCS, first: 1988, last: 1996 }]
     football:
       - { conference: Summit League, first: 1978, last: 1980 }
       - { conference: Independent, first: 1992, last: 1996 }

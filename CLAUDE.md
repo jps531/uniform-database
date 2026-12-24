@@ -81,7 +81,8 @@ sports without structural change.
    finishes in the MHSAA playoffs (`hs_football_seeds.yaml`,
    `hs_baseball_seeds.yaml`).
    Conference history (`scripts/database/conferences.py`,
-   `configs/conferences.yaml`, by school year) covers Division I in all
+   `configs/conferences.yaml`, by school year, with each conference's level:
+   FBS, Division II, NAIA) covers Division I in all
    seven sports: football and men's basketball from 1936, women's
    basketball from 1992-93, baseball from the 1980 season, the others from
    2002 or 2008; older years are to come. Never enter a season as fact
