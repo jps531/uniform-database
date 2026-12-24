@@ -6,7 +6,7 @@
 # hailstateunis.com. The legacy database has no soccer.
 #
 # GAMES. Each match's jersey and shorts, by date, the team's and, under
-# `keeper`, the goalkeeper's: every match of 2026. The seasons of 2018 to 2025 are still to come.
+# `keeper`, the goalkeeper's: every match of 2025 to 2026. The seasons of 2018 to 2024 are still to come.
 #
 # NUMBERS. The one the season's uniform graphic shows in that combination,
 # which can depend on the keeper's kit worn beside it; and in the
@@ -15,6 +15,8 @@
 #
 # SHORTS. A pair kept from an earlier year keeps that year's name: 2026's
 # maroon and black shorts are 2025's, carried over, as the owner confirms.
+#
+# FILES. The drawings with the NCAA patch, named for the match that wore them.
 #
 # PATCHES. The NCAA Tournament's, worn from 2022 to 2025. 2026's tournament
 # had none, as the owner confirms.
@@ -38,7 +40,41 @@ programs:
       - { combination: [2026 White, 2025 Maroon], seasons: 2026, number: "21", player: Kyli Switalski }
       - { combination: [2025 Black, 2025 Black], seasons: 2026, number: "25", player: Laila Murillo }
       - { game: 2026-11-20, number: "24", player: Chiara Tappe }
+      - { combination: [2023 White, 2023 White], seasons: 2025, number: "9", player: Adia Symmonds }
+      - { game: 2025-08-28, number: "19", player: Kennedy Husbands }
+      - { game: 2025-09-21, number: "19", player: Kennedy Husbands }
+      - { game: 2025-10-05, number: "14", player: Tatum Borman }
+      - { game: 2025-11-02, number: "14", player: Tatum Borman }
+      - { combination: [2025 Black, 2025 Black], seasons: 2025, number: "7", player: Zoe Main }
+      - { game: 2025-09-26, number: "3", player: Kyra Taylor }
+      - { game: 2025-10-02, number: "34", player: Naila Schoefberger }
+      - { combination: [2025 Maroon, 2025 Maroon], seasons: 2025, number: "5", player: Ally Perry }
+    patches:
+      - { token: NCAA, games: [2025-11-15] }
+    files:
+      - { element: 2025 Black, games: [2025-11-15], file: 2025 Black 7 NCAA }
     games:
+      # 2025
+      2025-08-21: [2023 White, 2023 White]  # Jacksonville State
+      2025-08-24: [2025 Black, 2025 Black]  # Wake Forest
+      2025-08-28: [2023 White, 2023 White]  # Baylor
+      2025-08-31: [2025 Maroon, 2025 Maroon]  # Oklahoma State
+      2025-09-04: [2025 Black, 2025 Black]  # Louisiana Tech
+      2025-09-07: [2025 Maroon, 2025 Maroon]  # South Alabama
+      2025-09-12: [2025 Black, 2025 Black]  # Tennessee
+      2025-09-18: [2025 Maroon, 2025 Maroon]  # Texas
+      2025-09-21: [2023 White, 2023 White]  # Auburn
+      2025-09-26: [2025 Black, 2025 Black]  # Missouri
+      2025-10-02: [2025 Black, 2025 Black]  # Ole Miss
+      2025-10-05: [2023 White, 2023 White]  # Arkansas
+      2025-10-10: [2025 Maroon, 2025 Maroon]  # Florida
+      2025-10-16: [2025 Black, 2025 Black]  # Vanderbilt
+      2025-10-19: [2025 Maroon, 2025 Maroon]  # Alabama
+      2025-10-26: [2023 White, 2023 White]  # Georgia
+      2025-11-02: [2023 White, 2023 White]  # Oklahoma
+      2025-11-04: [2025 Black, 2025 Black]  # Arkansas
+      2025-11-06: [2025 Black, 2025 Black]  # LSU
+      2025-11-15: [2025 Black, 2025 Black]  # Lipscomb
       # 2026
       2026-08-12: [2026 White, 2026 White]  # South Alabama
       2026-08-16: [2026 Maroon, 2025 Maroon]  # UAB
@@ -65,7 +101,39 @@ programs:
         - { jersey: 2026 Blue Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
         - { jersey: 2026 Pink Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
         - { jersey: 2026 Green Keeper, seasons: 2026, number: "0", player: Jenny Harrison }
+        - { jersey: 2023 Green Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
+        - { jersey: 2025 Pink Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
+        - { jersey: 2024 Blue Keeper, seasons: 2025, number: "1", player: Sarah Wommack }
+        - { game: 2025-11-02, number: "0", player: Jenny Harrison }
+        - { game: 2025-11-04, number: "0", player: Jenny Harrison }
+        - { game: 2025-11-06, number: "0", player: Jenny Harrison }
+        - { game: 2025-11-15, number: "0", player: Jenny Harrison }
+      patches:
+        - { token: NCAA, games: [2025-11-15] }
+      files:
+        - { element: 2025 Pink Keeper, games: [2025-11-15], file: 2025 Pink Keeper 0 NCAA }
       games:
+        # 2025
+        2025-08-21: [2024 Blue Keeper, 2024 Blue]  # Jacksonville State
+        2025-08-24: [2025 Pink Keeper, 2025 Pink]  # Wake Forest
+        2025-08-28: [2025 Pink Keeper, 2025 Pink]  # Baylor
+        2025-08-31: [2023 Green Keeper, 2023 Green]  # Oklahoma State
+        2025-09-04: [2025 Pink Keeper, 2025 Pink]  # Louisiana Tech
+        2025-09-07: [2023 Green Keeper, 2023 Green]  # South Alabama
+        2025-09-12: [2025 Pink Keeper, 2025 Pink]  # Tennessee
+        2025-09-18: [2023 Green Keeper, 2023 Green]  # Texas
+        2025-09-21: [2025 Pink Keeper, 2025 Pink]  # Auburn
+        2025-09-26: [2024 Blue Keeper, 2024 Blue]  # Missouri
+        2025-10-02: [2023 Green Keeper, 2023 Green]  # Ole Miss
+        2025-10-05: [2023 Green Keeper, 2023 Green]  # Arkansas
+        2025-10-10: [2023 Green Keeper, 2023 Green]  # Florida
+        2025-10-16: [2025 Pink Keeper, 2025 Pink]  # Vanderbilt
+        2025-10-19: [2023 Green Keeper, 2023 Green]  # Alabama
+        2025-10-26: [2024 Blue Keeper, 2024 Blue]  # Georgia
+        2025-11-02: [2023 Green Keeper, 2023 Green]  # Oklahoma
+        2025-11-04: [2025 Pink Keeper, 2025 Pink]  # Arkansas
+        2025-11-06: [2025 Pink Keeper, 2025 Pink]  # LSU
+        2025-11-15: [2025 Pink Keeper, 2025 Pink]  # Lipscomb
         # 2026
         2026-08-12: [2026 Blue Keeper, 2026 Blue]  # South Alabama
         2026-08-16: [2026 Blue Keeper, 2026 Blue]  # UAB
