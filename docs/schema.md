@@ -1056,8 +1056,9 @@ a combination, so some matches have a rule of their own.
 **What Mississippi State volleyball wore** (`hs_uniforms.py --config
 configs/imports/volleyball_uniforms.yaml`), the same way, with the libero's
 jersey beside the team's (`libero`, loaded into `appearance_keepers`): both
-jerseys in every match of 2024 to 2026, from the owner's season graphics, whose
-records agree with the matches'. The seasons of 2021 to 2023 are still to come.
+jerseys in every match of 2021 to 2026, from the owner's season graphics and
+notes, whose wins and losses in each combination agree with the season's
+records graphic.
 
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
 sport). The old database has no seeds, so a config lists them by

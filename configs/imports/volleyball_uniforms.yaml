@@ -6,16 +6,20 @@
 # hailstateunis.com. The legacy database has no volleyball.
 #
 # GAMES. Each match's jersey, by date, the team's and, under `libero`, the
-# libero's, one of the team's own in another color: every match of 2024 to 2026. The seasons of
-# 2021 to 2023 are still to come.
+# libero's, one of the team's own in another color: every match of 2021 to 2026.
 #
 # NUMBERS. The team's is the one the season's uniform graphic shows in that
 # combination, which can depend on the jersey the libero wore beside it, and in
 # the postseason the one the match's own graphic shows. The libero's is the one
 # the season's graphic shows; as the owner decided for soccer's keepers, a
 # postseason match shows whoever started, and a regular-season match changes
-# only where the new player kept the place for the rest of the season. The
-# players are from State's rosters and box scores.
+# only where the new player kept the place for the rest of the season; and 2024
+# shows McKenna Yates throughout, by the owner's word. The players are from
+# State's rosters and box scores. 2021's maroon with the gray libero is 11, from
+# the owner's notes, where the season's graphic shows 13 with either libero.
+#
+# FILES. A graduate wears the SEC's Graduate patch; where a number is drawn both
+# with it and without, the drawing the player wore is named.
 
 sport: volleyball
 reviewed_by: jps531
@@ -43,7 +47,135 @@ programs:
       - { jersey: 2023 Maroon, seasons: 2024, number: "6", player: Kailin Newsome }
       - { jersey: 2024 Pink, seasons: 2024, number: "3", player: Arissa Smith }
       - { jersey: 2022 White Throwback, seasons: 2024, number: "7", player: Rebecca Walk }
+      - { jersey: 2023 Maroon, seasons: 2023, number: "17", player: Amina Shackelford }
+      - { game: 2023-09-08, number: "9", player: Caylee Sharkey }
+      - { game: 2023-10-29, number: "9", player: Caylee Sharkey }
+      - { jersey: 2023 Gray, seasons: 2023, number: "7", player: Rebecca Walk }
+      - { game: 2023-11-08, number: "4", player: Zoe Gonzales }
+      - { jersey: 2023 Black, seasons: 2023, number: "16", player: Sophie Agee }
+      - { game: 2023-08-27, number: "19", player: Emily Oerther }
+      - { game: 2023-09-20, number: "19", player: Emily Oerther }
+      - { game: 2023-09-29, number: "19", player: Emily Oerther }
+      - { jersey: 2022 White, seasons: 2023, number: "2", player: Karli Schmidt }
+      - { game: 2023-09-09, number: "8", player: Mary Neal }
+      - { game: 2023-10-22, number: "8", player: Mary Neal }
+      - { game: 2023-11-15, number: "8", player: Mary Neal }
+      - { jersey: 2022 White, seasons: 2022, number: "8", player: Gabby Waden }
+      - { jersey: 2022 Maroon, seasons: 2022, number: "18", player: Lauren Myrick }
+      - { jersey: 2019 Black, seasons: 2022, number: "4", player: Shania Cromartie }
+      - { jersey: 2022 White Throwback, seasons: 2022, number: "6", player: Sania Petties }
+      - { jersey: 2020 Gray, seasons: 2021, number: "4", player: Shania Cromartie }
+      - { game: 2021-09-10, number: "5", player: Jessica Kemp }
+      - { game: 2021-09-19, number: "5", player: Jessica Kemp }
+      - { game: 2021-10-02, number: "5", player: Jessica Kemp }
+      - { jersey: 2019 Black, seasons: 2021, number: "7", player: Rebecca Walk }
+      - { game: "2021-09-03 game 1", number: "6", player: Sania Petties }
+      - { game: 2021-10-06, number: "6", player: Sania Petties }
+      - { game: 2021-11-07, number: "6", player: Sania Petties }
+      - { jersey: 2020 White, seasons: 2021, number: "18", player: Lauren Myrick }
+      - { game: "2021-09-09 game 1", number: "8", player: Gabby Waden }
+      - { game: 2021-09-17, number: "8", player: Gabby Waden }
+      - { game: 2021-10-01, number: "8", player: Gabby Waden }
+      - { game: 2021-10-13, number: "8", player: Gabby Waden }
+      - { game: 2021-11-26, number: "8", player: Gabby Waden }
+      - { jersey: 2019 Maroon, seasons: 2021, number: "13", player: Deja Robinson }
+      - { game: "2021-09-09 game 2", number: "11", player: Margaret Dean }
+      - { game: 2021-09-24, number: "11", player: Margaret Dean }
+      - { game: 2021-11-06, number: "11", player: Margaret Dean }
+    files:
+      - { element: 2023 Gray, games: [2023-11-08], file: 2023 Gray 4 Grad }
+      - { element: 2022 White, seasons: [2022, 2022], file: [2022 White 8 Grad, 2022 White 8] }
     games:
+      # 2021
+      2021-08-27: [2020 Gray]  # Gonzaga
+      "2021-08-28 game 1": [2019 Black]  # Gonzaga
+      "2021-08-28 game 2": [2020 White]  # SE Louisiana
+      "2021-09-03 game 1": [2019 Black]  # McNeese State
+      "2021-09-03 game 2": [2020 Gray]  # Houston Cougars
+      2021-09-04: [2019 Maroon]  # ULM
+      "2021-09-09 game 1": [2020 White]  # Indiana
+      "2021-09-09 game 2": [2019 Maroon]  # Georgia Tech
+      2021-09-10: [2020 Gray]  # Oklahoma
+      2021-09-17: [2020 White]  # Syracuse
+      2021-09-18: [2019 Black]  # South Alabama
+      2021-09-19: [2020 Gray]  # Jackson State
+      2021-09-23: [2019 Maroon]  # Florida
+      2021-09-24: [2019 Maroon]  # Florida
+      2021-10-01: [2020 White]  # LSU
+      2021-10-02: [2020 Gray]  # LSU
+      2021-10-06: [2019 Black]  # Kentucky
+      2021-10-13: [2020 White]  # South Carolina
+      2021-10-17: [2019 Maroon]  # Ole Miss
+      2021-10-23: [2020 Gray]  # Texas A&M
+      2021-10-24: [2020 White]  # Texas A&M
+      2021-10-27: [2020 Gray]  # Georgia
+      2021-11-03: [2020 White]  # Alabama
+      2021-11-06: [2019 Maroon]  # Missouri
+      2021-11-07: [2019 Black]  # Missouri
+      2021-11-13: [2020 Gray]  # Tennessee
+      2021-11-14: [2020 White]  # Tennessee
+      2021-11-20: [2019 Maroon]  # Arkansas
+      2021-11-21: [2019 Black]  # Arkansas
+      2021-11-26: [2020 White]  # Auburn
+      2021-12-03: [2020 White]  # Hawaii
+      # 2022
+      2022-08-26: [2022 White]  # Milwaukee
+      2022-08-27: [2022 Maroon]  # Notre Dame
+      2022-09-02: [2019 Black]  # Lipscomb
+      "2022-09-03 game 1": [2022 Maroon]  # Oklahoma
+      "2022-09-03 game 2": [2022 White]  # Ball State
+      2022-09-08: [2019 Black]  # Kennesaw State
+      2022-09-09: [2022 Maroon]  # Houston Cougars
+      2022-09-10: [2022 White]  # South Alabama
+      2022-09-15: [2022 Maroon]  # Bowling Green
+      2022-09-16: [2019 Black]  # Michigan
+      2022-09-21: [2022 White]  # Georgia
+      2022-09-28: [2019 Black]  # Auburn
+      2022-10-01: [2022 White]  # Arkansas
+      2022-10-02: [2022 White]  # Arkansas
+      2022-10-07: [2022 Maroon]  # Texas A&M
+      2022-10-08: [2019 Black]  # Texas A&M
+      2022-10-14: [2022 White]  # Florida
+      2022-10-15: [2022 White]  # Florida
+      2022-10-19: [2022 Maroon]  # South Carolina
+      2022-10-26: [2022 White Throwback]  # Ole Miss
+      2022-10-29: [2022 Maroon]  # LSU
+      2022-10-30: [2019 Black]  # LSU
+      2022-11-05: [2022 Maroon]  # Alabama
+      2022-11-11: [2022 White]  # Kentucky
+      2022-11-19: [2019 Black]  # Tennessee
+      2022-11-20: [2022 Maroon]  # Tennessee
+      2022-11-25: [2022 White]  # Missouri
+      2022-11-26: [2022 White]  # Missouri
+      # 2023
+      2023-08-25: [2023 Maroon]  # Eastern Kentucky
+      2023-08-26: [2023 Gray]  # Northwestern State
+      2023-08-27: [2023 Black]  # Louisiana
+      2023-09-01: [2022 White]  # UCF
+      2023-09-02: [2023 Gray]  # FIU
+      2023-09-08: [2023 Maroon]  # Western Michigan
+      2023-09-09: [2022 White]  # Kennesaw State
+      2023-09-10: [2023 Black]  # Wake Forest
+      2023-09-14: [2023 Gray]  # Lipscomb
+      2023-09-16: [2023 Maroon]  # Abilene Christian
+      2023-09-20: [2023 Black]  # Texas A&M
+      2023-09-24: [2022 White]  # Alabama
+      2023-09-29: [2023 Black]  # Tennessee
+      2023-10-01: [2023 Maroon]  # LSU
+      2023-10-06: [2023 Gray]  # Georgia
+      2023-10-08: [2022 White]  # Texas A&M
+      2023-10-13: [2023 Black]  # Florida
+      2023-10-20: [2023 Maroon]  # Kentucky
+      2023-10-22: [2022 White]  # Ole Miss
+      2023-10-27: [2023 Black]  # Alabama
+      2023-10-29: [2023 Maroon]  # Georgia
+      2023-11-03: [2022 White]  # Missouri
+      2023-11-05: [2023 Black]  # Arkansas
+      2023-11-08: [2023 Gray]  # South Carolina
+      2023-11-15: [2022 White]  # Auburn
+      2023-11-19: [2023 Maroon]  # Ole Miss
+      2023-11-22: [2023 Black]  # Tennessee
+      2023-11-25: [2022 White]  # LSU
       # 2024
       2024-08-30: [2023 Black]  # Samford
       2024-08-31: [2022 White]  # UAB
@@ -143,7 +275,111 @@ programs:
         - { jersey: 2023 Gray, seasons: 2024, number: "4", player: McKenna Yates }
         - { jersey: 2022 Maroon Throwback, seasons: 2024, number: "4", player: McKenna Yates }
         - { jersey: 2024 Pink, seasons: 2024, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Maroon, seasons: 2023, number: "18", player: Lauren Myrick }
+        - { jersey: 2023 Black, seasons: 2023, number: "18", player: Lauren Myrick }
+        - { jersey: 2022 White, seasons: 2023, number: "18", player: Lauren Myrick }
+        - { jersey: 2023 Gray, seasons: 2023, number: "18", player: Lauren Myrick }
+        - { jersey: 2022 Maroon, seasons: 2022, number: "2", player: Lilly Gunter }
+        - { jersey: 2019 Black, seasons: 2022, number: "2", player: Lilly Gunter }
+        - { jersey: 2022 Maroon Throwback, seasons: 2022, number: "2", player: Lilly Gunter }
+        - { jersey: 2022 White, seasons: 2022, number: "2", player: Lilly Gunter }
+        - { jersey: 2020 White, seasons: 2022, number: "2", player: Lilly Gunter }
+        - { jersey: 2020 Gray, seasons: 2022, number: "2", player: Lilly Gunter }
+        - { jersey: 2019 Maroon, seasons: 2021, number: "2", player: Lilly Gunter }
+        - { jersey: 2019 Black, seasons: 2021, number: "2", player: Lilly Gunter }
+        - { jersey: 2020 White, seasons: 2021, number: "2", player: Lilly Gunter }
+        - { jersey: 2020 Gray, seasons: 2021, number: "2", player: Lilly Gunter }
       games:
+        # 2021
+        2021-08-27: [2019 Maroon]  # Gonzaga
+        "2021-08-28 game 1": [2020 Gray]  # Gonzaga
+        "2021-08-28 game 2": [2019 Black]  # SE Louisiana
+        "2021-09-03 game 1": [2020 White]  # McNeese State
+        "2021-09-03 game 2": [2019 Maroon]  # Houston Cougars
+        2021-09-04: [2020 White]  # ULM
+        "2021-09-09 game 1": [2019 Maroon]  # Indiana
+        "2021-09-09 game 2": [2020 Gray]  # Georgia Tech
+        2021-09-10: [2019 Black]  # Oklahoma
+        2021-09-17: [2019 Maroon]  # Syracuse
+        2021-09-18: [2020 Gray]  # South Alabama
+        2021-09-19: [2019 Black]  # Jackson State
+        2021-09-23: [2020 White]  # Florida
+        2021-09-24: [2020 Gray]  # Florida
+        2021-10-01: [2019 Maroon]  # LSU
+        2021-10-02: [2019 Black]  # LSU
+        2021-10-06: [2020 White]  # Kentucky
+        2021-10-13: [2019 Maroon]  # South Carolina
+        2021-10-17: [2020 White]  # Ole Miss
+        2021-10-23: [2019 Maroon]  # Texas A&M
+        2021-10-24: [2019 Black]  # Texas A&M
+        2021-10-27: [2019 Maroon]  # Georgia
+        2021-11-03: [2019 Black]  # Alabama
+        2021-11-06: [2020 Gray]  # Missouri
+        2021-11-07: [2020 White]  # Missouri
+        2021-11-13: [2019 Maroon]  # Tennessee
+        2021-11-14: [2019 Black]  # Tennessee
+        2021-11-20: [2020 White]  # Arkansas
+        2021-11-21: [2020 Gray]  # Arkansas
+        2021-11-26: [2019 Maroon]  # Auburn
+        2021-12-03: [2019 Black]  # Hawaii
+        # 2022
+        2022-08-26: [2019 Black]  # Milwaukee
+        2022-08-27: [2022 White]  # Notre Dame
+        2022-09-02: [2022 White]  # Lipscomb
+        "2022-09-03 game 1": [2020 Gray]  # Oklahoma
+        "2022-09-03 game 2": [2019 Black]  # Ball State
+        2022-09-08: [2022 White]  # Kennesaw State
+        2022-09-09: [2022 White]  # Houston Cougars
+        2022-09-10: [2022 Maroon]  # South Alabama
+        2022-09-15: [2020 White]  # Bowling Green
+        2022-09-16: [2020 Gray]  # Michigan
+        2022-09-21: [2022 Maroon]  # Georgia
+        2022-09-28: [2020 Gray]  # Auburn
+        2022-10-01: [2022 Maroon]  # Arkansas
+        2022-10-02: [2019 Black]  # Arkansas
+        2022-10-07: [2022 White]  # Texas A&M
+        2022-10-08: [2020 White]  # Texas A&M
+        2022-10-14: [2019 Black]  # Florida
+        2022-10-15: [2022 Maroon]  # Florida
+        2022-10-19: [2022 White]  # South Carolina
+        2022-10-26: [2022 Maroon Throwback]  # Ole Miss
+        2022-10-29: [2022 White]  # LSU
+        2022-10-30: [2020 White]  # LSU
+        2022-11-05: [2022 White]  # Alabama
+        2022-11-11: [2019 Black]  # Kentucky
+        2022-11-19: [2022 White]  # Tennessee
+        2022-11-20: [2022 White]  # Tennessee
+        2022-11-25: [2022 Maroon]  # Missouri
+        2022-11-26: [2019 Black]  # Missouri
+        # 2023
+        2023-08-25: [2023 Gray]  # Eastern Kentucky
+        2023-08-26: [2023 Maroon]  # Northwestern State
+        2023-08-27: [2022 White]  # Louisiana
+        2023-09-01: [2023 Black]  # UCF
+        2023-09-02: [2023 Maroon]  # FIU
+        2023-09-08: [2022 White]  # Western Michigan
+        2023-09-09: [2023 Maroon]  # Kennesaw State
+        2023-09-10: [2023 Gray]  # Wake Forest
+        2023-09-14: [2023 Maroon]  # Lipscomb
+        2023-09-16: [2023 Gray]  # Abilene Christian
+        2023-09-20: [2022 White]  # Texas A&M
+        2023-09-24: [2023 Black]  # Alabama
+        2023-09-29: [2022 White]  # Tennessee
+        2023-10-01: [2023 Gray]  # LSU
+        2023-10-06: [2023 Maroon]  # Georgia
+        2023-10-08: [2023 Black]  # Texas A&M
+        2023-10-13: [2023 Gray]  # Florida
+        2023-10-20: [2023 Gray]  # Kentucky
+        2023-10-22: [2023 Maroon]  # Ole Miss
+        2023-10-27: [2023 Gray]  # Alabama
+        2023-10-29: [2022 White]  # Georgia
+        2023-11-03: [2023 Black]  # Missouri
+        2023-11-05: [2023 Gray]  # Arkansas
+        2023-11-08: [2023 Black]  # South Carolina
+        2023-11-15: [2023 Maroon]  # Auburn
+        2023-11-19: [2023 Gray]  # Ole Miss
+        2023-11-22: [2023 Gray]  # Tennessee
+        2023-11-25: [2023 Black]  # LSU
         # 2024
         2024-08-30: [2023 Gray]  # Samford
         2024-08-31: [2023 Maroon]  # UAB
