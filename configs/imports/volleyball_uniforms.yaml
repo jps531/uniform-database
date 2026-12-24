@@ -6,8 +6,8 @@
 # hailstateunis.com. The legacy database has no volleyball.
 #
 # GAMES. Each match's jersey, by date, the team's and, under `libero`, the
-# libero's, one of the team's own in another color: every match of 2025 to 2026. The seasons of
-# 2021 to 2024 are still to come.
+# libero's, one of the team's own in another color: every match of 2024 to 2026. The seasons of
+# 2021 to 2023 are still to come.
 #
 # NUMBERS. The team's is the one the season's uniform graphic shows in that
 # combination, which can depend on the jersey the libero wore beside it, and in
@@ -37,7 +37,39 @@ programs:
       - { jersey: 2025 White, seasons: 2025, number: "24", player: Cayley Hanson }
       - { jersey: 2023 Black, seasons: 2025, number: "3", player: Lindsey Mangelson }
       - { jersey: 2024 Pink, seasons: 2025, number: "10", player: Mele Corral-Blagojevich }
+      - { jersey: 2023 Black, seasons: 2024, number: "17", player: Amina Shackelford }
+      - { jersey: 2022 White, seasons: 2024, number: "7", player: Rebecca Walk }
+      - { jersey: 2023 Gray, seasons: 2024, number: "2", player: Karli Schmidt }
+      - { jersey: 2023 Maroon, seasons: 2024, number: "6", player: Kailin Newsome }
+      - { jersey: 2024 Pink, seasons: 2024, number: "3", player: Arissa Smith }
+      - { jersey: 2022 White Throwback, seasons: 2024, number: "7", player: Rebecca Walk }
     games:
+      # 2024
+      2024-08-30: [2023 Black]  # Samford
+      2024-08-31: [2022 White]  # UAB
+      2024-09-06: [2023 Gray]  # Michigan
+      2024-09-08: [2023 Black]  # Notre Dame
+      2024-09-13: [2022 White]  # Tulane
+      2024-09-14: [2023 Maroon]  # ULM
+      2024-09-15: [2023 Gray]  # Grambling
+      2024-09-19: [2022 White]  # Southern Miss
+      2024-09-20: [2023 Maroon]  # Southern Miss
+      2024-09-27: [2023 Maroon]  # South Carolina
+      2024-10-04: [2022 White]  # LSU
+      2024-10-06: [2023 Gray]  # Tennessee
+      2024-10-11: [2023 Black]  # Florida
+      2024-10-13: [2024 Pink]  # Auburn
+      2024-10-20: [2023 Maroon]  # Missouri
+      2024-10-23: [2023 Gray]  # Ole Miss
+      2024-10-27: [2022 White Throwback]  # Arkansas
+      2024-11-03: [2023 Black]  # Texas A&M
+      2024-11-06: [2022 White Throwback]  # Texas
+      2024-11-10: [2023 Black]  # Oklahoma
+      2024-11-15: [2023 Maroon]  # Alabama
+      2024-11-17: [2023 Black]  # Ole Miss
+      2024-11-20: [2023 Black]  # Kentucky
+      2024-11-24: [2022 White Throwback]  # Missouri
+      2024-11-27: [2023 Maroon]  # Georgia
       # 2025
       2025-08-29: [2023 Maroon]  # SEMO
       2025-08-30: [2025 White]  # Grambling
@@ -105,7 +137,39 @@ programs:
         - { jersey: 2024 Pink, seasons: 2025, number: "4", player: McKenna Yates }
         - { jersey: 2025 White, seasons: 2025, number: "4", player: McKenna Yates }
         - { jersey: 2023 Gray, seasons: 2025, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Maroon, seasons: 2024, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Black, seasons: 2024, number: "4", player: McKenna Yates }
+        - { jersey: 2022 White, seasons: 2024, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Gray, seasons: 2024, number: "4", player: McKenna Yates }
+        - { jersey: 2022 Maroon Throwback, seasons: 2024, number: "4", player: McKenna Yates }
+        - { jersey: 2024 Pink, seasons: 2024, number: "4", player: McKenna Yates }
       games:
+        # 2024
+        2024-08-30: [2023 Gray]  # Samford
+        2024-08-31: [2023 Maroon]  # UAB
+        2024-09-06: [2023 Black]  # Michigan
+        2024-09-08: [2022 White]  # Notre Dame
+        2024-09-13: [2023 Black]  # Tulane
+        2024-09-14: [2022 White]  # ULM
+        2024-09-15: [2023 Maroon]  # Grambling
+        2024-09-19: [2023 Black]  # Southern Miss
+        2024-09-20: [2023 Gray]  # Southern Miss
+        2024-09-27: [2023 Gray]  # South Carolina
+        2024-10-04: [2023 Black]  # LSU
+        2024-10-06: [2023 Maroon]  # Tennessee
+        2024-10-11: [2022 White]  # Florida
+        2024-10-13: [2023 Black]  # Auburn
+        2024-10-20: [2023 Gray]  # Missouri
+        2024-10-23: [2023 Maroon]  # Ole Miss
+        2024-10-27: [2022 Maroon Throwback]  # Arkansas
+        2024-11-03: [2022 White]  # Texas A&M
+        2024-11-06: [2024 Pink]  # Texas
+        2024-11-10: [2022 White]  # Oklahoma
+        2024-11-15: [2023 Gray]  # Alabama
+        2024-11-17: [2022 White]  # Ole Miss
+        2024-11-20: [2022 White]  # Kentucky
+        2024-11-24: [2022 Maroon Throwback]  # Missouri
+        2024-11-27: [2023 Gray]  # Georgia
         # 2025
         2025-08-29: [2025 White]  # SEMO
         2025-08-30: [2023 Maroon]  # Grambling
