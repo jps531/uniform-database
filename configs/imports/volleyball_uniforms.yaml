@@ -6,8 +6,8 @@
 # hailstateunis.com. The legacy database has no volleyball.
 #
 # GAMES. Each match's jersey, by date, the team's and, under `libero`, the
-# libero's, one of the team's own in another color: every match of 2026. The seasons of
-# 2021 to 2025 are still to come.
+# libero's, one of the team's own in another color: every match of 2025 to 2026. The seasons of
+# 2021 to 2024 are still to come.
 #
 # NUMBERS. The team's is the one the season's uniform graphic shows in that
 # combination, which can depend on the jersey the libero wore beside it, and in
@@ -33,7 +33,38 @@ programs:
       - { game: 2026-10-23, number: "10", player: Paloma Routaboul }
       - { game: 2026-10-25, number: "10", player: Paloma Routaboul }
       - { jersey: 2024 Pink, seasons: 2026, number: "8", player: Mary Neal }
+      - { jersey: 2023 Maroon, seasons: 2025, number: "1", player: Bernardita Aguilar }
+      - { jersey: 2025 White, seasons: 2025, number: "24", player: Cayley Hanson }
+      - { jersey: 2023 Black, seasons: 2025, number: "3", player: Lindsey Mangelson }
+      - { jersey: 2024 Pink, seasons: 2025, number: "10", player: Mele Corral-Blagojevich }
     games:
+      # 2025
+      2025-08-29: [2023 Maroon]  # SEMO
+      2025-08-30: [2025 White]  # Grambling
+      2025-08-31: [2023 Black]  # North Alabama
+      2025-09-05: [2025 White]  # UT Martin
+      2025-09-06: [2023 Black]  # Middle Tennessee
+      2025-09-07: [2023 Maroon]  # Marist
+      2025-09-10: [2025 White]  # Duke
+      2025-09-13: [2023 Black]  # Mercer
+      2025-09-14: [2025 White]  # Southern Miss
+      2025-09-16: [2025 White]  # South Alabama
+      2025-09-26: [2023 Maroon]  # Florida
+      2025-09-28: [2023 Black]  # Auburn
+      2025-10-03: [2025 White]  # Alabama
+      2025-10-05: [2023 Black]  # Texas
+      2025-10-10: [2024 Pink]  # Ole Miss
+      2025-10-12: [2025 White]  # Texas A&M
+      2025-10-17: [2023 Maroon]  # South Carolina
+      2025-10-19: [2024 Pink]  # Georgia
+      2025-10-24: [2024 Pink]  # Kentucky
+      2025-10-26: [2025 White]  # Tennessee
+      2025-10-31: [2023 Maroon]  # LSU
+      2025-11-05: [2023 Black]  # Oklahoma
+      2025-11-07: [2023 Maroon]  # Arkansas
+      2025-11-14: [2023 Black]  # Missouri
+      2025-11-16: [2025 White]  # Vanderbilt
+      2025-11-21: [2025 White]  # Vanderbilt
       # 2026
       2026-08-28: [2026 Maroon]  # Georgia State
       2026-08-29: [2025 White]  # South Alabama
@@ -69,7 +100,39 @@ programs:
         - { jersey: 2025 White, seasons: 2026, number: "4", player: McKenna Yates }
         - { jersey: 2023 Gray, seasons: 2026, number: "4", player: McKenna Yates }
         - { jersey: 2024 Pink, seasons: 2026, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Maroon, seasons: 2025, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Black, seasons: 2025, number: "4", player: McKenna Yates }
+        - { jersey: 2024 Pink, seasons: 2025, number: "4", player: McKenna Yates }
+        - { jersey: 2025 White, seasons: 2025, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Gray, seasons: 2025, number: "4", player: McKenna Yates }
       games:
+        # 2025
+        2025-08-29: [2025 White]  # SEMO
+        2025-08-30: [2023 Maroon]  # Grambling
+        2025-08-31: [2025 White]  # North Alabama
+        2025-09-05: [2023 Maroon]  # UT Martin
+        2025-09-06: [2023 Gray]  # Middle Tennessee
+        2025-09-07: [2025 White]  # Marist
+        2025-09-10: [2023 Maroon]  # Duke
+        2025-09-13: [2023 Gray]  # Mercer
+        2025-09-14: [2023 Black]  # Southern Miss
+        2025-09-16: [2023 Maroon]  # South Alabama
+        2025-09-26: [2025 White]  # Florida
+        2025-09-28: [2023 Gray]  # Auburn
+        2025-10-03: [2023 Maroon]  # Alabama
+        2025-10-05: [2023 Gray]  # Texas
+        2025-10-10: [2025 White]  # Ole Miss
+        2025-10-12: [2023 Black]  # Texas A&M
+        2025-10-17: [2025 White]  # South Carolina
+        2025-10-19: [2023 Black]  # Georgia
+        2025-10-24: [2023 Black]  # Kentucky
+        2025-10-26: [2024 Pink]  # Tennessee
+        2025-10-31: [2025 White]  # LSU
+        2025-11-05: [2025 White]  # Oklahoma
+        2025-11-07: [2025 White]  # Arkansas
+        2025-11-14: [2023 Gray]  # Missouri
+        2025-11-16: [2023 Maroon]  # Vanderbilt
+        2025-11-21: [2023 Maroon]  # Vanderbilt
         # 2026
         2026-08-28: [2025 White]  # Georgia State
         2026-08-29: [2026 Maroon]  # South Alabama

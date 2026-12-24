@@ -98,7 +98,7 @@ sports without structural change.
    CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
-   softball (done), Mississippi State soccer (done) and volleyball (games, seeds and 2026's uniforms done), then football for
+   softball (done), Mississippi State soccer (done) and volleyball (games, seeds and the uniforms of 2025 and 2026 done), then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
