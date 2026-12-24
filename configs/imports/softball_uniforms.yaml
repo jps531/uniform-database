@@ -8,7 +8,7 @@
 # has no softball.
 #
 # GAMES. Each game's jersey and pants, by date: every postseason game, and
-# all of 2023 to 2026. The regular seasons of 2015 to 2022 are still to come. A game
+# all of 2022 to 2026. The regular seasons of 2015 to 2021 are still to come. A game
 # suspended and finished another day is listed for both.
 #
 # NUMBERS. In the regular season, the one the season's uniform graphic shows
@@ -63,6 +63,13 @@ programs:
       - { jersey: 2019 Teal, seasons: 2023, number: "28", player: Aspen Wesley }
       - { jersey: 2023 White Teal Trim, seasons: 2023, number: "44", player: Jackie McKenna }
       - { jersey: 2021 Maroon, seasons: 2023, number: "12", player: Brylie St. Clair }
+      - { jersey: 2021 Maroon, seasons: 2022, number: "29", player: Annie Willis }
+      - { jersey: 2022 White, seasons: 2022, number: "33", player: Mia Davidson }
+      - { jersey: 2016 White M-State, seasons: 2022, number: "53", player: Kenley Hawk }
+      - { jersey: 2018 White STATE, seasons: 2022, number: "12", player: Brylie St. Clair }
+      - { jersey: 2021 Black, seasons: 2022, number: "28", player: Aspen Wesley }
+      - { jersey: 2019 Teal, seasons: 2022, number: "14", player: "Chloe Malau'ulu" }
+      - { jersey: 2022 Gray Teal Trim, seasons: 2022, number: "6", player: Paige Cook }
       # The postseason: the player each game's own graphic shows.
       - { game: 2012-05-10, number: "2", player: Jessica Cooley }
       - { game: 2012-05-17, number: "7", player: "Ka'ili Smith" }
@@ -162,6 +169,8 @@ programs:
       - { element: 2024 White, slot: pants, games: [2025-02-15, 2025-03-30], file: 2024 White Teal Belt }
       - { element: 2024 White, slot: pants, games: ["2024-02-09 game 1", "2024-02-09 game 2", 2024-04-13], file: 2024 White Teal Belt }
       - { element: 2018 White STATE, games: [2023-02-18, 2023-02-26, 2023-03-19], file: 2018 White STATE 14 Captain }
+      - { element: 2021 Maroon, games: ["2022-02-11 game 1", "2022-02-11 game 2", "2022-02-18 game 1", "2022-02-18 game 2", "2022-02-25 game 1", "2022-02-25 game 2", "2022-03-04 game 1", "2022-03-04 game 2", 2022-03-14, 2022-03-19, 2022-04-01, 2022-04-06, 2022-04-09, 2022-04-14, 2022-04-23, 2022-04-29], file: 2021 Maroon 29 Grad }
+      - { element: 2022 White, games: ["2022-02-19 game 1", "2022-02-19 game 2", 2022-02-27, "2022-03-05 game 1", "2022-03-05 game 2", 2022-03-13, 2022-03-18, "2022-03-26 game 1", "2022-03-26 game 2", 2022-03-30, 2022-04-08, 2022-04-15, 2022-04-22, 2022-04-30, 2022-05-08], file: [2022 White 33 Grad, 2022 White Grad] }
     games:
       # 2012
       2012-05-10: [2011 Black, 2011 Black]  # Alabama
@@ -210,6 +219,61 @@ programs:
       "2021-05-22 game 2": [2021 Maroon, 2016 Maroon]  # Campbell
       2021-05-23: [2018 White STATE, 2011 White]  # Oklahoma State
       # 2022
+      "2022-02-11 game 1": [2021 Maroon, 2022 Maroon]  # Loyola Marymount
+      "2022-02-11 game 2": [2021 Maroon, 2022 Maroon]  # Oklahoma
+      2022-02-12: [2018 White STATE, 2011 White]  # UCLA
+      2022-02-13: [2021 Black, 2021 Black]  # Loyola Marymount
+      "2022-02-16 game 1": [2019 Teal, 2019 White Teal Trim]  # Alabama State
+      "2022-02-16 game 2": [2019 Teal, 2019 White Teal Trim]  # Alabama State
+      "2022-02-18 game 1": [2021 Maroon, 2022 Maroon]  # Southern Illinois
+      "2022-02-18 game 2": [2021 Maroon, 2022 Maroon]  # Central Arkansas
+      "2022-02-19 game 1": [2022 White, 2022 Maroon]  # Georgia Tech
+      "2022-02-19 game 2": [2022 White, 2022 Maroon]  # Central Arkansas
+      2022-02-20: [2021 Black, 2021 Black]  # Georgia Tech
+      "2022-02-25 game 1": [2021 Maroon, 2022 Maroon]  # Longwood
+      "2022-02-25 game 2": [2021 Maroon, 2022 Maroon]  # Belmont
+      "2022-02-26 game 1": [2019 Teal, 2019 White Teal Trim]  # Belmont
+      "2022-02-26 game 2": [2019 Teal, 2019 White Teal Trim]  # South Alabama
+      2022-02-27: [2022 White, 2022 Maroon]  # South Alabama
+      2022-03-02: [2018 White STATE, 2011 White]  # MS Valley State
+      "2022-03-04 game 1": [2021 Maroon, 2022 Maroon]  # Furman
+      "2022-03-04 game 2": [2021 Maroon, 2022 Maroon]  # Alcorn State
+      "2022-03-05 game 1": [2022 White, 2022 Maroon]  # Jacksonville State
+      "2022-03-05 game 2": [2022 White, 2022 Maroon]  # Furman
+      2022-03-06: [2021 Black, 2021 Black]  # Alcorn State
+      2022-03-09: [2019 Teal, 2019 White Teal Trim]  # North Alabama
+      2022-03-12: [2021 Black, 2021 Black]  # Florida
+      2022-03-13: [2022 White, 2022 Maroon]  # Florida
+      2022-03-14: [2021 Maroon, 2022 Maroon]  # Florida
+      2022-03-18: [2022 White, 2022 Maroon]  # Ole Miss
+      2022-03-19: [2021 Maroon, 2022 Maroon]  # Ole Miss
+      2022-03-20: [2016 White M-State, 2022 Maroon]  # Ole Miss
+      2022-03-23: [2021 Black, 2021 Black]  # Memphis
+      "2022-03-26 game 1": [2022 White, 2022 Maroon]  # Samford
+      "2022-03-26 game 2": [2022 White, 2022 Maroon]  # Samford
+      2022-03-30: [2022 White, 2022 Maroon]  # Middle Tennessee
+      2022-04-01: [2021 Maroon, 2022 Maroon]  # Tennessee
+      2022-04-02: [2022 Gray Teal Trim, 2019 White Teal Trim]  # Tennessee
+      2022-04-03: [2021 Black, 2021 Black]  # Tennessee
+      2022-04-06: [2021 Maroon, 2022 Maroon]  # Southern Miss
+      2022-04-08: [2022 White, 2022 Maroon]  # Missouri
+      2022-04-09: [2021 Maroon, 2022 Maroon]  # Missouri
+      2022-04-10: [2016 White M-State, 2022 Maroon]  # Missouri
+      2022-04-14: [2021 Maroon, 2022 Maroon]  # Alabama
+      2022-04-15: [2022 White, 2022 Maroon]  # Alabama
+      2022-04-16: [2021 Black, 2021 Black]  # Alabama
+      2022-04-19: [2019 Teal, 2019 White Teal Trim]  # ULM
+      2022-04-20: [2021 Black, 2021 Black]  # UT Martin
+      2022-04-22: [2022 White, 2022 Maroon]  # Auburn
+      2022-04-23: [2021 Maroon, 2022 Maroon]  # Auburn
+      2022-04-24: [2016 White M-State, 2022 Maroon]  # Auburn
+      2022-04-27: [2019 Teal, 2019 White Teal Trim]  # Southern Miss
+      2022-04-29: [2021 Maroon, 2022 Maroon]  # Kentucky
+      2022-04-30: [2022 White, 2022 Maroon]  # Kentucky
+      2022-05-01: [2021 Black, 2021 Black]  # Kentucky
+      2022-05-06: [2016 White M-State, 2022 Maroon]  # LSU
+      2022-05-07: [2019 Teal, 2019 White Teal Trim]  # LSU
+      2022-05-08: [2022 White, 2022 Maroon]  # LSU
       2022-05-11: [2021 Maroon, 2022 Maroon]  # LSU
       2022-05-12: [2021 Maroon, 2022 Maroon]  # Tennessee
       2022-05-20: [2022 White, 2022 Maroon]  # South Florida
