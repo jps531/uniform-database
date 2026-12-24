@@ -91,7 +91,7 @@ sports without structural change.
    needs checking for the new school year's conference and level changes:
    CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
-   records): Taylorsville baseball, Mississippi State softball (games, postseason uniforms and 2022 to 2026 done), Taylorsville
+   records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
    softball, Mississippi State soccer and volleyball, then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
@@ -99,7 +99,7 @@ sports without structural change.
    come from the owner's own records, listed game by game in
    `configs/imports/usm_baseball_uniforms.yaml` (no --dump needed), and
    Taylorsville baseball's in `hs_baseball_uniforms.yaml`, and Mississippi
-   State softball's (the postseason and 2022 to 2026 so far) in `softball_uniforms.yaml`. Their
+   State softball's in `softball_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.

@@ -834,7 +834,8 @@ games, a second run inserting nothing.
 
 **Mississippi State softball** (`baseball_games.py --config
 configs/imports/softball.yaml`, no `--dump`: the old database has none of
-it). Fifteen seasons, 2012 to 2026: 684 games. From 2015 on a season has its
+it). Fifteen seasons, 2012 to 2026: 686 games, counting the first day of
+four suspended ones. From 2015 on a season has its
 full schedule; 2012 to 2014 keep their SEC and NCAA tournament games and
 store the record book's record. Seasons through 2025 come from the 2026
 record book's annual results (pages 93-97, `layout: annual`), three seasons
@@ -860,7 +861,7 @@ the final a `redated` one. Ohio's, suspended by rain on March 1, 2019, was
 finished between two others, so State finished three games on March 2:
 `game_of_day` may be 3, and `checked: [day]` confirms the day. Tournament
 rounds are the owner's, from hailstateunis.com, with baseball's names.
-Loaded into the scratch database: 684 games, a second run inserting nothing.
+Loaded into the scratch database: 686 games, a second run inserting nothing.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one
@@ -977,13 +978,13 @@ to 2016.
 configs/imports/softball_uniforms.yaml`), the same way: jersey and pants in
 all 66 of its SEC and NCAA tournament entries since 2012, from the owner's
 graphics on hailstateunis.com, reviewed game by game on a form, and in every
-game of 2022 to 2026, whose wins and losses in each combination agree with
-the season's records graphic: 330 entries, 36 combinations. A postseason game has
+game of 2015 to 2026, whose wins and losses in each combination agree with
+the season's records graphic: 686 entries, 45 combinations. A postseason game has
 the number its own graphic shows, a regular-season one the number the
 season's uniform graphic shows in that combination, with the player from
-State's official box scores and record book. The NCAA patch was first worn
+State's official box scores, record book and 2018 media guide. The NCAA patch was first worn
 in 2024, and the Women's College World Series' at both of 2026's games
-there. The regular seasons of 2015 to 2021 are still to come.
+there.
 
 **Tournament seeds** (`scripts/database/seeds.py`, one reviewed config a
 sport). The old database has no seeds, so a config lists them by

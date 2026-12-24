@@ -3,25 +3,25 @@
 #
 # SOURCE. The owner's own records: the graphic of each SEC and NCAA
 # Tournament since 2012 on hailstateunis.com, reviewed game by game on a form
-# (December 2026); and for a regular season, the graphic of its games, whose
-# totals agree with the season's uniform graphic there. The legacy database
-# has no softball.
+# (December 2026); and for a regular season, the graphic of its games (2023
+# to 2026) or a list of them (2015 to 2022), whose totals agree with the
+# season's uniform graphic there. The legacy database has no softball.
 #
-# GAMES. Each game's jersey and pants, by date: every postseason game, and
-# all of 2022 to 2026. The regular seasons of 2015 to 2021 are still to come. A game
-# suspended and finished another day is listed for both.
+# GAMES. Each game's jersey and pants, by date: every postseason game since
+# 2012, and every other since 2015. A game suspended and finished another day
+# is listed for both.
 #
 # NUMBERS. In the regular season, the one the season's uniform graphic shows
 # in that combination; in the postseason, the one each game's own graphic
-# shows. The players are from State's official box scores and its record
-# book's letterwinners.
+# shows. The players are from State's official box scores, its record
+# book's letterwinners and its 2018 media guide's all-time jersey numbers.
 #
 # PATCHES. The NCAA Tournament's, worn from 2024; the Women's College World
 # Series', on both of 2026's games there in place of it.
 #
 # FILES. The patched drawings, with the plain back where there is no patched
 # one; the Grad drawings, for a player drawn with a graduate's patch; and the
-# teal-belted pants of 2018's regional opener.
+# teal-belted pants worn with the White Teal Trim jersey.
 
 sport: softball
 reviewed_by: jps531
@@ -70,6 +70,60 @@ programs:
       - { jersey: 2021 Black, seasons: 2022, number: "28", player: Aspen Wesley }
       - { jersey: 2019 Teal, seasons: 2022, number: "14", player: "Chloe Malau'ulu" }
       - { jersey: 2022 Gray Teal Trim, seasons: 2022, number: "6", player: Paige Cook }
+      - { jersey: 2018 White STATE, seasons: 2021, number: "24", player: Fa Leilua }
+      - { jersey: 2016 White M-State, seasons: 2021, number: "17", player: Carter Spexarth }
+      - { combination: [2016 White M-State, 2011 White], seasons: 2021, number: "14", player: "Chloe Malau'ulu" }
+      - { jersey: 2021 Maroon, seasons: 2021, number: "33", player: Mia Davidson }
+      - { jersey: 2021 Black, seasons: 2021, number: "58", player: Emily Williams }
+      - { jersey: 2019 Teal, seasons: 2021, number: "29", player: Annie Willis }
+      - { jersey: 2016 Maroon Banner, seasons: 2020, number: "29", player: Annie Willis }
+      - { jersey: 2018 White STATE, seasons: 2020, number: "17", player: Carter Spexarth }
+      - { jersey: 2016 White M-State, seasons: 2020, number: "31", player: Grace Fagan }
+      - { jersey: 2017 Black, seasons: 2020, number: "58", player: Emily Williams }
+      - { jersey: 2019 Teal, seasons: 2020, number: "24", player: Fa Leilua }
+      - { jersey: 2018 White STATE, seasons: 2019, number: "58", player: Emily Williams }
+      - { jersey: 2016 White M-State, seasons: 2019, number: "98", player: Alyssa Loza }
+      - { combination: [2016 White M-State, 2011 White], seasons: 2019, number: "31", player: Grace Fagan }
+      - { jersey: 2018 White Pinstripes, seasons: 2019, number: "11", player: Emily Heimberger }
+      - { jersey: 2016 Maroon Banner, seasons: 2019, number: "3", player: Candace Denis }
+      - { jersey: 2016 Maroon STATE, seasons: 2019, number: "24", player: Fa Leilua }
+      - { jersey: 2017 Black, seasons: 2019, number: "2", player: Kat Moore }
+      - { jersey: 2019 Teal, seasons: 2019, number: "33", player: Mia Davidson }
+      - { jersey: 2016 White Teal Trim, seasons: 2019, number: "32", player: Montana Davidson }
+      - { combination: [2016 White Teal Trim, 2013 Gray], seasons: 2019, number: "21", player: Sarai Niu }
+      - { jersey: 2019 Green St Pats, seasons: 2019, number: "99", player: Kayla Boseman }
+      - { jersey: 2018 White STATE, seasons: 2018, number: "2", player: Kat Moore }
+      - { jersey: 2016 White M-State, seasons: 2018, number: "58", player: Emily Williams }
+      - { combination: [2016 White M-State, 2011 White], seasons: 2018, number: "11", player: Emily Heimberger }
+      - { jersey: 2018 White Pinstripes, seasons: 2018, number: "7", player: Reggie Harrison }
+      - { jersey: 2016 Maroon Banner, seasons: 2018, number: "4", player: Cassady Knudsen }
+      - { jersey: 2016 Maroon STATE, seasons: 2018, number: "33", player: Mia Davidson }
+      - { jersey: 2017 Black, seasons: 2018, number: "14", player: Holly Ward }
+      - { jersey: 2016 White Teal Trim, seasons: 2018, number: "8", player: Alex Wilcox }
+      - { jersey: 2017 White St Pats, seasons: 2018, number: "3", player: Candace Denis }
+      - { jersey: 2016 White M-State, seasons: 2017, number: "00", player: Bevia Robinson }
+      - { combination: [2016 White M-State, 2011 White], seasons: 2017, number: "15", player: Caroline Seitz }
+      - { jersey: 2012 White, seasons: 2017, number: "24", player: Calyn Adams }
+      - { jersey: 2016 Maroon Banner, seasons: 2017, number: "7", player: Reggie Harrison }
+      - { jersey: 2016 Maroon STATE, seasons: 2017, number: "8", player: Alexis Silkwood }
+      - { jersey: 2017 Black, seasons: 2017, number: "4", player: Cassady Knudsen }
+      - { jersey: 2013 Gray, seasons: 2017, number: "2", player: Kat Moore }
+      - { jersey: 2016 White Teal Trim, seasons: 2017, number: "14", player: Holly Ward }
+      - { jersey: 2017 White St Pats, seasons: 2017, number: "33", player: Regan Green }
+      - { jersey: 2016 White M-State, seasons: 2016, number: "8", player: Alexis Silkwood }
+      - { combination: [2016 White M-State, 2011 White], seasons: 2016, number: "3", player: Katie Anne Bailey }
+      - { jersey: 2012 White, seasons: 2016, number: "15", player: Caroline Seitz }
+      - { jersey: 2016 White Teal Trim, seasons: 2016, number: "18", player: Cori Cooper }
+      - { jersey: 2016 Maroon Banner, seasons: 2016, number: "33", player: Regan Green }
+      - { jersey: 2016 Maroon STATE, seasons: 2016, number: "10", player: Loryn Nichols }
+      - { jersey: 2011 Black, seasons: 2016, number: "13", player: Mackenzie Toler }
+      - { jersey: 2013 Gray, seasons: 2016, number: "9", player: Kayla Winkfield }
+      - { jersey: 2012 White, seasons: 2015, number: "8", player: Alexis Silkwood }
+      - { jersey: 2015 White, seasons: 2015, number: "6", player: Julia Echols }
+      - { jersey: 2015 White BCA, seasons: 2015, number: "25", player: Amanda Ivy }
+      - { jersey: 2014 Maroon, seasons: 2015, number: "3", player: Katie Anne Bailey }
+      - { jersey: 2011 Black, seasons: 2015, number: "9", player: Kayla Winkfield }
+      - { jersey: 2013 Gray, seasons: 2015, number: "13", player: Mackenzie Toler }
       # The postseason: the player each game's own graphic shows.
       - { game: 2012-05-10, number: "2", player: Jessica Cooley }
       - { game: 2012-05-17, number: "7", player: "Ka'ili Smith" }
@@ -171,6 +225,14 @@ programs:
       - { element: 2018 White STATE, games: [2023-02-18, 2023-02-26, 2023-03-19], file: 2018 White STATE 14 Captain }
       - { element: 2021 Maroon, games: ["2022-02-11 game 1", "2022-02-11 game 2", "2022-02-18 game 1", "2022-02-18 game 2", "2022-02-25 game 1", "2022-02-25 game 2", "2022-03-04 game 1", "2022-03-04 game 2", 2022-03-14, 2022-03-19, 2022-04-01, 2022-04-06, 2022-04-09, 2022-04-14, 2022-04-23, 2022-04-29], file: 2021 Maroon 29 Grad }
       - { element: 2022 White, games: ["2022-02-19 game 1", "2022-02-19 game 2", 2022-02-27, "2022-03-05 game 1", "2022-03-05 game 2", 2022-03-13, 2022-03-18, "2022-03-26 game 1", "2022-03-26 game 2", 2022-03-30, 2022-04-08, 2022-04-15, 2022-04-22, 2022-04-30, 2022-05-08], file: [2022 White 33 Grad, 2022 White Grad] }
+      - { element: 2018 White STATE, games: ["2021-02-13 game 1", "2021-02-13 game 2", 2021-02-28, "2021-03-06 game 1", "2021-03-06 game 2", 2021-03-14, 2021-03-19, 2021-03-27, "2021-04-03 game 1", "2021-04-03 game 2", "2021-04-17 game 1", "2021-04-17 game 2", 2021-04-23, 2021-05-01, 2021-05-07], file: 2018 White STATE 24 Grad }
+      - { element: 2021 Maroon, games: ["2021-03-05 game 1", "2021-03-05 game 2", 2021-03-26, 2021-04-24, 2021-04-30], file: 2021 Maroon 33 Grad }
+      - { element: 2013 Gray, slot: pants, games: [2019-02-20], file: 2013 Gray Teal Belt }
+      - { element: 2018 White Pinstripes, games: [2018-03-23, "2018-04-15 game 2", 2018-05-04], file: 2018 White Pinstripes 7 Grad }
+      - { element: 2016 Maroon Banner, games: ["2018-02-22 game 2", "2018-03-11 game 1", "2018-03-11 game 2", 2018-03-16, 2018-03-30, 2018-04-27], file: 2016 Maroon Banner 4 Grad }
+      - { element: 2013 Gray, slot: pants, games: [2018-02-15, 2018-02-20, 2018-03-07, 2018-03-13, 2018-03-21, 2018-03-27, 2018-04-10, 2018-04-17, 2018-04-25], file: 2013 Gray Teal Belt }
+      - { element: 2013 Gray, slot: pants, games: [2017-03-22, 2017-04-01, 2017-04-09], file: 2013 Gray Teal Belt }
+      - { element: 2013 Gray, slot: pants, games: [2016-04-17], file: 2013 Gray Teal Belt }
     games:
       # 2012
       2012-05-10: [2011 Black, 2011 Black]  # Alabama
@@ -186,18 +248,239 @@ programs:
       "2014-05-17 game 1": [2011 White, 2011 Maroon]  # Texas Southern
       "2014-05-17 game 2": [2011 White, 2011 Maroon]  # Texas
       # 2015
+      2015-02-05: [2012 White, 2011 White]  # MS Valley State
+      2015-02-06: [2014 Maroon, 2014 White]  # Middle Tennessee
+      "2015-02-07 game 1": [2013 Gray, 2013 Gray]  # Saint Louis
+      "2015-02-07 game 2": [2013 Gray, 2013 Gray]  # Austin Peay
+      2015-02-08: [2011 Black, 2011 Black]  # Saint Louis
+      2015-02-12: [2013 Gray, 2013 Gray]  # Louisiana Tech
+      2015-02-13: [2014 Maroon, 2014 White]  # Illinois
+      "2015-02-14 game 1": [2012 White, 2011 White]  # UT Martin
+      "2015-02-14 game 2": [2012 White, 2011 White]  # Lamar
+      2015-02-15: [2011 Black, 2011 Black]  # Illinois
+      2015-02-19: [2013 Gray, 2013 Gray]  # SE Louisiana
+      "2015-02-21 game 1": [2012 White, 2011 White]  # Penn State
+      "2015-02-21 game 2": [2012 White, 2011 White]  # Penn State
+      2015-02-22: [2011 Black, 2011 Black]  # Penn State
+      2015-02-24: [2014 Maroon, 2014 White]  # UAB
+      "2015-02-27 game 1": [2011 Black, 2011 Black]  # Minnesota
+      "2015-02-27 game 2": [2011 Black, 2011 Black]  # Maryland
+      "2015-03-01 game 1": [2013 Gray, 2013 Gray]  # Miami OH
+      "2015-03-01 game 2": [2013 Gray, 2013 Gray]  # Notre Dame
+      2015-03-04: [2013 Gray, 2013 Gray]  # Kennesaw State
+      2015-03-06: [2012 White, 2011 White]  # Georgia
+      2015-03-07: [2011 Black, 2011 Black]  # Georgia
+      2015-03-08: [2015 White, 2011 White]  # Georgia
+      2015-03-13: [2012 White, 2011 White]  # Texas A&M
+      2015-03-14: [2011 Black, 2011 Black]  # Texas A&M
+      2015-03-15: [2015 White, 2011 White]  # Texas A&M
+      2015-03-17: [2013 Gray, 2013 Gray]  # SE Louisiana
+      2015-03-20: [2013 Gray, 2013 Gray]  # Ole Miss
+      "2015-03-21 game 1": [2012 White, 2011 White]  # Ole Miss
+      "2015-03-21 game 2": [2011 Black, 2011 Black]  # Ole Miss
+      "2015-03-25 game 1": [2014 Maroon, 2014 White]  # Southern Miss
+      "2015-03-25 game 2": [2014 Maroon, 2014 White]  # Southern Miss
+      2015-03-27: [2012 White, 2011 White]  # Florida
+      2015-03-28: [2011 Black, 2011 Black]  # Florida
+      2015-03-29: [2015 White, 2011 White]  # Florida
+      2015-03-31: [2014 Maroon, 2014 White]  # Lipscomb
+      2015-04-04: [2014 Maroon, 2014 White]  # Arkansas
+      2015-04-05: [2012 White, 2011 White]  # Arkansas
+      2015-04-06: [2011 Black, 2011 Black]  # Arkansas
+      2015-04-08: [2011 Black, 2011 Black]  # LSU
+      2015-04-10: [2014 Maroon, 2014 White]  # Missouri
+      2015-04-11: [2012 White, 2011 White]  # Missouri
+      2015-04-12: [2011 Black, 2011 Black]  # Missouri
+      2015-04-15: [2015 White, 2011 White]  # South Alabama
+      2015-04-17: [2015 White BCA, 2013 Gray]  # Tennessee
+      2015-04-18: [2011 Black, 2011 Black]  # Tennessee
+      2015-04-19: [2012 White, 2011 White]  # Tennessee
+      2015-04-22: [2013 Gray, 2013 Gray]  # Memphis
+      2015-04-25: [2014 Maroon, 2014 White]  # Georgia Southern
+      2015-04-26: [2011 Black, 2011 Black]  # Georgia Southern
+      2015-05-01: [2014 Maroon, 2014 White]  # South Carolina
+      2015-05-02: [2012 White, 2011 White]  # South Carolina
+      2015-05-03: [2011 Black, 2011 Black]  # South Carolina
       2015-05-06: [2013 Gray, 2013 Gray]  # Missouri
-      2015-05-15: [2014 Maroon, 2015 White]  # Baylor
+      2015-05-15: [2014 Maroon, 2014 White]  # Baylor
       2015-05-16: [2012 White, 2011 White]  # Weber State, suspended
       "2015-05-17 game 1": [2013 Gray, 2013 Gray]  # Weber State
       "2015-05-17 game 2": [2013 Gray, 2013 Gray]  # Baylor
       # 2016
+      2016-02-11: [2016 Maroon STATE, 2016 Maroon]  # Georgia Southern
+      2016-02-12: [2016 Maroon Banner, 2016 White]  # Houston Cougars
+      "2016-02-13 game 1": [2013 Gray, 2013 Gray]  # Tennessee Tech
+      "2016-02-13 game 2": [2013 Gray, 2013 Gray]  # Alabama A&M
+      2016-02-14: [2011 Black, 2011 Black]  # Houston Cougars
+      2016-02-19: [2016 Maroon Banner, 2016 White]  # South Alabama
+      "2016-02-20 game 1": [2016 Maroon STATE, 2016 Maroon]  # Southern Miss
+      "2016-02-20 game 2": [2016 Maroon STATE, 2016 Maroon]  # SIU Edwardsville
+      2016-02-21: [2016 White M-State, 2011 White]  # Samford
+      2016-02-22: [2013 Gray, 2013 Gray]  # SE Louisiana
+      2016-02-26: [2016 White M-State, 2016 Maroon]  # McNeese State
+      "2016-02-27 game 1": [2016 Maroon Banner, 2016 White]  # Incarnate Word
+      "2016-02-27 game 2": [2016 Maroon Banner, 2016 White]  # Baylor
+      2016-02-28: [2011 Black, 2011 Black]  # McNeese State
+      "2016-03-04 game 1": [2016 Maroon Banner, 2016 White]  # UT Chattanooga
+      "2016-03-04 game 2": [2016 Maroon Banner, 2016 White]  # Northwestern State
+      "2016-03-05 game 1": [2011 Black, 2011 Black]  # Longwood
+      "2016-03-05 game 2": [2011 Black, 2011 Black]  # Central Arkansas
+      2016-03-06: [2016 White M-State, 2016 Maroon]  # Western Kentucky
+      2016-03-08: [2013 Gray, 2013 Gray]  # Penn State
+      2016-03-11: [2016 Maroon Banner, 2016 White]  # UCSB
+      "2016-03-12 game 1": [2016 White M-State, 2016 Maroon]  # Cal State Fullerton
+      "2016-03-12 game 2": [2016 White M-State, 2016 Maroon]  # Long Beach State
+      2016-03-13: [2011 Black, 2011 Black]  # Cal State Fullerton
+      2016-03-18: [2016 White M-State, 2011 White]  # Auburn
+      2016-03-19: [2016 Maroon Banner, 2016 White]  # Auburn
+      2016-03-20: [2016 White M-State, 2016 Maroon]  # Auburn
+      2016-03-22: [2013 Gray, 2013 Gray]  # SE Louisiana
+      2016-03-23: [2016 Maroon STATE, 2016 Maroon]  # Central Arkansas
+      2016-03-25: [2016 Maroon Banner, 2016 White]  # Tennessee
+      2016-03-26: [2012 White, 2011 White]  # Tennessee
+      2016-03-27: [2011 Black, 2011 Black]  # Tennessee
+      2016-03-29: [2016 Maroon STATE, 2016 Maroon]  # UAB
+      2016-04-02: [2013 Gray, 2013 Gray]  # Ole Miss
+      2016-04-03: [2016 Maroon Banner, 2016 White]  # Ole Miss
+      2016-04-04: [2016 White M-State, 2016 Maroon]  # Ole Miss
+      2016-04-08: [2016 Maroon STATE, 2016 Maroon]  # Alabama
+      2016-04-09: [2012 White, 2011 White]  # Alabama
+      2016-04-10: [2016 Maroon Banner, 2016 White]  # Alabama
+      2016-04-13: [2011 Black, 2011 Black]  # Louisiana Tech
+      2016-04-15: [2012 White, 2011 White]  # LSU
+      2016-04-16: [2016 Maroon STATE, 2016 Maroon]  # LSU
+      2016-04-17: [2016 White Teal Trim, 2013 Gray]  # LSU
+      2016-04-19: [2016 White M-State, 2016 Maroon]  # Southern Miss
+      2016-04-22: [2016 Maroon Banner, 2016 White]  # Florida
+      2016-04-23: [2016 White M-State, 2016 Maroon]  # Florida
+      2016-04-24: [2011 Black, 2011 Black]  # Florida
+      2016-04-26: [2013 Gray, 2013 Gray]  # South Alabama
+      2016-04-28: [2016 Maroon STATE, 2016 Maroon]  # MS Valley State
+      2016-04-29: [2016 White M-State, 2016 Maroon]  # Missouri
+      2016-04-30: [2011 Black, 2011 Black]  # Missouri
+      2016-05-01: [2013 Gray, 2013 Gray]  # Missouri
+      2016-05-06: [2016 Maroon Banner, 2016 White]  # Kentucky
+      2016-05-07: [2016 White M-State, 2016 Maroon]  # Kentucky
+      2016-05-08: [2011 Black, 2011 Black]  # Kentucky
+      2016-05-09: [2013 Gray, 2013 Gray]  # Alcorn State
       2016-05-11: [2016 Maroon Banner, 2016 White]  # Alabama
       # 2017
+      "2017-02-10 game 1": [2016 Maroon Banner, 2016 White]  # Georgia State
+      "2017-02-10 game 2": [2016 Maroon Banner, 2016 White]  # SFA
+      "2017-02-11 game 1": [2016 White M-State, 2016 Maroon]  # Western Kentucky
+      "2017-02-11 game 2": [2016 White M-State, 2016 Maroon]  # SFA
+      2017-02-12: [2013 Gray, 2013 Gray]  # Georgia State
+      2017-02-16: [2016 White M-State, 2016 Maroon]  # Fresno State
+      "2017-02-17 game 1": [2016 Maroon Banner, 2016 White]  # Cal State Fullerton
+      "2017-02-17 game 2": [2016 Maroon Banner, 2016 White]  # Texas Tech
+      2017-02-18: [2013 Gray, 2013 Gray]  # Florida Gulf Coast
+      "2017-02-24 game 1": [2016 Maroon STATE, 2016 Maroon]  # North Florida
+      "2017-02-24 game 2": [2016 Maroon STATE, 2016 Maroon]  # Eastern Illinois
+      "2017-02-25 game 1": [2012 White, 2011 White]  # Southern Illinois
+      "2017-02-25 game 2": [2012 White, 2011 White]  # North Florida
+      2017-02-26: [2016 Maroon Banner, 2016 White]  # Southern Illinois
+      2017-02-28: [2016 Maroon STATE, 2016 Maroon]  # SE Louisiana
+      2017-03-02: [2013 Gray, 2013 Gray]  # Alabama State
+      "2017-03-03 game 1": [2016 Maroon STATE, 2016 Maroon]  # Samford
+      "2017-03-03 game 2": [2016 Maroon STATE, 2016 Maroon]  # UMass
+      "2017-03-04 game 1": [2016 White M-State, 2016 Maroon]  # Central Arkansas
+      "2017-03-04 game 2": [2016 White M-State, 2016 Maroon]  # Samford
+      2017-03-05: [2016 Maroon Banner, 2016 White]  # Central Arkansas
+      2017-03-07: [2016 Maroon STATE, 2016 Maroon]  # Troy
+      2017-03-10: [2016 Maroon STATE, 2016 Maroon]  # Texas A&M
+      2017-03-11: [2012 White, 2011 White]  # Texas A&M, suspended
+      "2017-03-12 game 1": [2016 Maroon Banner, 2016 White]  # Texas A&M
+      "2017-03-12 game 2": [2016 Maroon Banner, 2016 White]  # Texas A&M
+      2017-03-15: [2013 Gray, 2013 Gray]  # Central Arkansas
+      2017-03-17: [2017 White St Pats, 2017 White Green Trim]  # Alabama
+      2017-03-18: [2016 Maroon Banner, 2016 White]  # Alabama
+      2017-03-19: [2016 White M-State, 2016 Maroon]  # Alabama
+      2017-03-22: [2016 White Teal Trim, 2013 Gray]  # Ole Miss
+      "2017-03-24 game 1": [2016 Maroon Banner, 2016 White]  # Louisiana Tech
+      "2017-03-24 game 2": [2016 Maroon Banner, 2016 White]  # Oklahoma
+      2017-03-25: [2016 White M-State, 2011 White]  # UAB
+      2017-03-28: [2016 Maroon STATE, 2016 Maroon]  # Southern Miss
+      2017-03-29: [2013 Gray, 2013 Gray]  # MS Valley State
+      2017-03-31: [2016 Maroon STATE, 2016 Maroon]  # LSU
+      2017-04-01: [2016 White Teal Trim, 2013 Gray]  # LSU
+      2017-04-02: [2016 Maroon Banner, 2016 White]  # LSU
+      2017-04-05: [2016 White M-State, 2011 White]  # Jackson State
+      2017-04-07: [2012 White, 2011 White]  # South Carolina
+      2017-04-08: [2017 Black, 2017 White Pinstripes]  # South Carolina
+      2017-04-09: [2016 White Teal Trim, 2013 Gray]  # South Carolina
+      2017-04-14: [2016 Maroon STATE, 2016 Maroon]  # Georgia
+      2017-04-15: [2016 White M-State, 2011 White]  # Georgia
+      2017-04-16: [2017 Black, 2017 White Pinstripes]  # Georgia
+      2017-04-18: [2017 Black, 2017 White Pinstripes]  # Alcorn State
+      2017-04-22: [2016 White M-State, 2016 Maroon]  # Arkansas
+      2017-04-23: [2017 Black, 2017 White Pinstripes]  # Arkansas
+      2017-04-24: [2016 White M-State, 2011 White]  # Arkansas
+      2017-04-28: [2016 Maroon Banner, 2016 White]  # Auburn
+      2017-04-29: [2016 White M-State, 2011 White]  # Auburn
+      2017-04-30: [2017 Black, 2017 White Pinstripes]  # Auburn
+      2017-05-05: [2016 White M-State, 2011 White]  # Kentucky
+      2017-05-06: [2017 Black, 2017 White Pinstripes]  # Kentucky
+      2017-05-07: [2016 White M-State, 2016 Maroon]  # Kentucky
       2017-05-10: [2016 Maroon STATE, 2016 Maroon]  # Ole Miss
       2017-05-18: [2016 Maroon Banner, 2016 White]  # BYU
       2017-05-19: [2016 Maroon STATE, 2016 Maroon]  # Fordham
       # 2018
+      "2018-02-09 game 1": [2016 Maroon STATE, 2016 Maroon]  # MS Valley State
+      "2018-02-09 game 2": [2016 Maroon STATE, 2016 Maroon]  # Omaha
+      "2018-02-11 game 1": [2017 Black, 2017 White Pinstripes]  # Missouri State
+      "2018-02-11 game 2": [2017 Black, 2017 White Pinstripes]  # MS Valley State
+      2018-02-15: [2016 White Teal Trim, 2013 Gray]  # UT Martin
+      "2018-02-16 game 1": [2016 Maroon STATE, 2016 Maroon]  # Murray State
+      "2018-02-16 game 2": [2016 Maroon STATE, 2016 Maroon]  # Drake
+      2018-02-17: [2016 White M-State, 2016 Maroon]  # South Alabama
+      2018-02-18: [2017 Black, 2017 White Pinstripes]  # Drake
+      2018-02-20: [2016 White Teal Trim, 2013 Gray]  # SE Louisiana
+      "2018-02-22 game 1": [2016 Maroon STATE, 2016 Maroon]  # Arizona State
+      "2018-02-22 game 2": [2016 Maroon Banner, 2016 White]  # Nebraska
+      2018-02-23: [2016 White M-State, 2011 White]  # Oklahoma State
+      "2018-02-24 game 1": [2017 Black, 2017 White Pinstripes]  # San Jose State
+      "2018-02-24 game 2": [2017 Black, 2017 White Pinstripes]  # Cal State Fullerton
+      2018-03-02: [2018 White STATE, 2011 White]  # Lamar
+      "2018-03-03 game 1": [2016 White M-State, 2016 Maroon]  # Mercer
+      "2018-03-03 game 2": [2016 White M-State, 2016 Maroon]  # Sam Houston
+      2018-03-04: [2017 Black, 2017 White Pinstripes]  # Sam Houston
+      2018-03-07: [2016 White Teal Trim, 2013 Gray]  # Boston College
+      "2018-03-09 game 1": [2016 Maroon STATE, 2016 Maroon]  # Illinois
+      "2018-03-09 game 2": [2016 Maroon STATE, 2016 Maroon]  # Illinois
+      2018-03-10: [2016 White M-State, 2016 Maroon]  # UMass Lowell, suspended
+      "2018-03-11 game 1": [2016 Maroon Banner, 2016 White]  # UMass Lowell
+      "2018-03-11 game 2": [2016 Maroon Banner, 2016 White]  # UMass Lowell
+      2018-03-13: [2016 White Teal Trim, 2013 Gray]  # Samford
+      2018-03-14: [2018 White STATE, 2011 White]  # Memphis
+      2018-03-16: [2016 Maroon Banner, 2016 White]  # Missouri
+      2018-03-17: [2017 White St Pats, 2017 White Green Trim]  # Missouri
+      2018-03-18: [2017 Black, 2017 White Pinstripes]  # Missouri
+      2018-03-21: [2016 White Teal Trim, 2013 Gray]  # Central Arkansas
+      2018-03-23: [2018 White Pinstripes, 2018 White Pinstripes]  # Georgia
+      2018-03-24: [2017 Black, 2017 White Pinstripes]  # Georgia
+      2018-03-25: [2018 White STATE, 2011 White]  # Georgia
+      2018-03-27: [2016 White Teal Trim, 2013 Gray]  # Alabama State
+      2018-03-30: [2016 Maroon Banner, 2016 White]  # Arkansas
+      2018-03-31: [2016 White M-State, 2016 Maroon]  # Arkansas
+      2018-04-01: [2017 Black, 2017 White Pinstripes]  # Arkansas
+      "2018-04-07 game 1": [2017 Black, 2017 White Pinstripes]  # Texas A&M
+      "2018-04-07 game 2": [2017 Black, 2017 White Pinstripes]  # Texas A&M
+      2018-04-08: [2018 White STATE, 2011 White]  # Texas A&M
+      2018-04-10: [2016 White Teal Trim, 2013 Gray]  # Alcorn State
+      "2018-04-15 game 1": [2016 Maroon STATE, 2016 Maroon]  # Ole Miss
+      "2018-04-15 game 2": [2018 White Pinstripes, 2018 White Pinstripes]  # Ole Miss
+      2018-04-16: [2017 Black, 2017 White Pinstripes]  # Ole Miss
+      2018-04-17: [2016 White Teal Trim, 2013 Gray]  # Memphis
+      2018-04-20: [2016 White M-State, 2016 Maroon]  # Florida
+      "2018-04-21 game 1": [2017 Black, 2017 White Pinstripes]  # Florida
+      "2018-04-21 game 2": [2017 Black, 2017 White Pinstripes]  # Florida
+      2018-04-25: [2016 White Teal Trim, 2013 Gray]  # Troy
+      2018-04-27: [2016 Maroon Banner, 2016 White]  # South Carolina
+      2018-04-28: [2016 White M-State, 2016 Maroon]  # South Carolina
+      2018-04-29: [2017 Black, 2017 White Pinstripes]  # South Carolina
+      2018-05-04: [2018 White Pinstripes, 2018 White Pinstripes]  # Tennessee
+      2018-05-05: [2016 Maroon STATE, 2016 Maroon]  # Tennessee
+      2018-05-06: [2018 White STATE, 2011 White]  # Tennessee
       2018-05-09: [2016 Maroon STATE, 2016 Maroon]  # Texas A&M
       2018-05-10: [2016 Maroon STATE, 2016 Maroon]  # South Carolina
       2018-05-18: [2016 White Teal Trim, 2011 White]  # North Dakota State
@@ -205,13 +488,149 @@ programs:
       "2018-05-19 game 2": [2016 White M-State, 2016 Maroon]  # North Dakota State
       2018-05-20: [2018 White STATE, 2011 White]  # Arizona
       # 2019
+      "2019-02-08 game 1": [2016 Maroon Banner, 2016 White]  # Middle Tennessee
+      "2019-02-08 game 2": [2016 Maroon Banner, 2016 White]  # SFA
+      "2019-02-09 game 1": [2016 White M-State, 2016 Maroon]  # Valparaiso
+      "2019-02-09 game 2": [2016 White M-State, 2016 Maroon]  # Valparaiso
+      2019-02-10: [2017 Black, 2017 White Pinstripes]  # SFA
+      "2019-02-14 game 1": [2018 White Pinstripes, 2018 White Pinstripes]  # Southern Illinois
+      "2019-02-14 game 2": [2017 Black, 2017 White Pinstripes]  # Washington
+      2019-02-15: [2018 White STATE, 2011 White]  # Sacramento State
+      2019-02-16: [2016 Maroon STATE, 2016 Maroon]  # UCF
+      2019-02-20: [2016 White Teal Trim, 2013 Gray]  # Alabama State
+      2019-02-23: [2017 Black, 2017 White Pinstripes]  # Georgia Tech
+      "2019-02-24 game 1": [2019 Teal, 2019 White Teal Trim]  # Georgia Tech
+      "2019-02-24 game 2": [2019 Teal, 2019 White Teal Trim]  # SE Louisiana
+      "2019-02-25 game 1": [2018 White STATE, 2011 White]  # Georgia Tech
+      "2019-02-25 game 2": [2018 White STATE, 2011 White]  # Alcorn State
+      2019-02-27: [2019 Teal, 2019 White Teal Trim]  # Memphis
+      2019-03-01: [2017 Black, 2017 White Pinstripes]  # Ohio, suspended
+      "2019-03-02 game 1": [2016 Maroon STATE, 2016 Maroon]  # Kansas
+      "2019-03-02 game 2": [2016 Maroon STATE, 2016 Maroon]  # Duke
+      "2019-03-02 game 3": [2016 Maroon STATE, 2016 Maroon]  # Ohio
+      2019-03-05: [2019 Teal, 2019 White Teal Trim]  # UT Martin
+      "2019-03-08 game 1": [2016 Maroon Banner, 2016 White]  # MS Valley State
+      "2019-03-08 game 2": [2016 Maroon Banner, 2016 White]  # Louisiana Tech
+      "2019-03-10 game 1": [2017 Black, 2017 White Pinstripes]  # Louisiana Tech
+      "2019-03-10 game 2": [2017 Black, 2017 White Pinstripes]  # MS Valley State
+      2019-03-15: [2016 Maroon STATE, 2016 Maroon]  # Kentucky
+      2019-03-16: [2018 White STATE, 2011 White]  # Kentucky
+      2019-03-17: [2019 Green St Pats, 2019 White Green Trim]  # Kentucky
+      2019-03-22: [2016 White M-State, 2016 Maroon]  # Auburn
+      2019-03-23: [2017 Black, 2017 White Pinstripes]  # Auburn
+      2019-03-24: [2018 White Pinstripes, 2018 White Pinstripes]  # Auburn
+      2019-03-26: [2019 Teal, 2019 White Teal Trim]  # Central Arkansas
+      2019-03-29: [2019 Teal, 2019 White Teal Trim]  # Alabama
+      2019-03-30: [2016 White M-State, 2011 White]  # Alabama
+      2019-03-31: [2017 Black, 2017 White Pinstripes]  # Alabama
+      2019-04-03: [2019 Teal, 2019 White Teal Trim]  # Jacksonville State
+      2019-04-05: [2016 White M-State, 2016 Maroon]  # LSU
+      2019-04-06: [2019 Teal, 2019 White Teal Trim]  # LSU
+      2019-04-07: [2016 White Teal Trim, 2019 White Teal Trim]  # LSU
+      2019-04-10: [2019 Teal, 2019 White Teal Trim]  # Memphis
+      2019-04-12: [2016 Maroon STATE, 2016 Maroon]  # Tennessee
+      2019-04-13: [2018 White STATE, 2011 White]  # Tennessee
+      2019-04-14: [2017 Black, 2017 White Pinstripes]  # Tennessee
+      2019-04-16: [2016 White Teal Trim, 2019 White Teal Trim]  # UAB
+      "2019-04-19 game 1": [2018 White Pinstripes, 2018 White Pinstripes]  # Ole Miss
+      "2019-04-19 game 2": [2016 Maroon Banner, 2016 White]  # Ole Miss
+      2019-04-20: [2016 White M-State, 2016 Maroon]  # Ole Miss
+      2019-04-26: [2018 White STATE, 2011 White]  # Missouri
+      2019-04-27: [2016 Maroon STATE, 2016 Maroon]  # Missouri
+      2019-04-28: [2019 Teal, 2019 White Teal Trim]  # Missouri
+      2019-05-03: [2018 White STATE, 2011 White]  # Florida
+      "2019-05-04 game 1": [2016 Maroon STATE, 2016 Maroon]  # Florida
+      "2019-05-04 game 2": [2016 Maroon STATE, 2016 Maroon]  # Florida
       2019-05-08: [2018 White STATE, 2011 White]  # Texas A&M
       2019-05-09: [2016 Maroon STATE, 2016 Maroon]  # Ole Miss
       2019-05-17: [2018 White STATE, 2011 White]  # Seattle
       "2019-05-18 game 1": [2019 Teal, 2019 White Teal Trim]  # Washington
       "2019-05-18 game 2": [2019 Teal, 2019 White Teal Trim]  # Seattle
       2019-05-19: [2016 Maroon Banner, 2016 White]  # Washington
+      # 2020
+      2020-02-07: [2016 Maroon Banner, 2016 White]  # Missouri State
+      "2020-02-08 game 1": [2017 Black, 2017 White Pinstripes]  # Liberty
+      "2020-02-08 game 2": [2017 Black, 2017 White Pinstripes]  # Louisville
+      2020-02-09: [2016 White M-State, 2016 Maroon]  # NC State
+      2020-02-12: [2019 Teal, 2019 White Teal Trim]  # Alabama State
+      "2020-02-14 game 1": [2016 Maroon Banner, 2016 White]  # Tulsa
+      "2020-02-14 game 2": [2016 Maroon Banner, 2016 White]  # North Alabama
+      "2020-02-15 game 1": [2018 White STATE, 2011 White]  # Tennessee State
+      "2020-02-15 game 2": [2018 White STATE, 2011 White]  # North Alabama
+      2020-02-16: [2017 Black, 2017 White Pinstripes]  # Tennessee State
+      "2020-02-20 game 1": [2018 White STATE, 2011 White]  # Oregon State
+      "2020-02-20 game 2": [2018 White STATE, 2011 White]  # Oregon
+      2020-02-21: [2016 Maroon Banner, 2016 White]  # UC Riverside
+      "2020-02-22 game 1": [2016 White M-State, 2016 Maroon]  # BYU
+      "2020-02-22 game 2": [2016 White M-State, 2016 Maroon]  # San Diego State
+      2020-02-26: [2019 Teal, 2019 White Teal Trim]  # Central Arkansas
+      2020-02-28: [2019 Teal, 2019 White Teal Trim]  # UAB
+      "2020-02-29 game 1": [2018 White STATE, 2011 White]  # UAB
+      "2020-02-29 game 2": [2018 White STATE, 2011 White]  # Alcorn State
+      "2020-03-01 game 1": [2017 Black, 2017 White Pinstripes]  # Alcorn State
+      "2020-03-01 game 2": [2017 Black, 2017 White Pinstripes]  # UT Martin
+      2020-03-02: [2019 Teal, 2019 White Teal Trim]  # UT Martin
+      "2020-03-06 game 1": [2016 Maroon Banner, 2016 White]  # Bryant
+      "2020-03-06 game 2": [2016 Maroon Banner, 2016 White]  # MS Valley State
+      "2020-03-07 game 1": [2016 White M-State, 2016 Maroon]  # SEMO
+      "2020-03-07 game 2": [2016 White M-State, 2016 Maroon]  # MS Valley State
+      2020-03-08: [2017 Black, 2017 White Pinstripes]  # SEMO
+      2020-03-11: [2019 Teal, 2019 White Teal Trim]  # Southern Miss
       # 2021
+      "2021-02-13 game 1": [2018 White STATE, 2011 White]  # Miami OH
+      "2021-02-13 game 2": [2018 White STATE, 2011 White]  # Miami OH
+      "2021-02-21 game 1": [2019 Teal, 2019 White Teal Trim]  # SFA
+      "2021-02-21 game 2": [2019 Teal, 2019 White Teal Trim]  # Southern Illinois
+      "2021-02-22 game 1": [2016 White M-State, 2016 Maroon]  # Missouri State
+      "2021-02-22 game 2": [2016 White M-State, 2016 Maroon]  # MS Valley State
+      2021-02-24: [2019 Teal, 2019 White Teal Trim]  # MS Valley State
+      "2021-02-26 game 1": [2016 White M-State, 2016 Maroon]  # Texas State
+      "2021-02-26 game 2": [2016 White M-State, 2016 Maroon]  # Texas State
+      "2021-02-27 game 1": [2021 Black, 2021 Black]  # Texas
+      "2021-02-27 game 2": [2021 Black, 2021 Black]  # Houston Cougars
+      2021-02-28: [2018 White STATE, 2011 White]  # Baylor
+      2021-03-03: [2016 White M-State, 2011 White]  # Alabama
+      "2021-03-05 game 1": [2021 Maroon, 2016 Maroon]  # Ball State
+      "2021-03-05 game 2": [2021 Maroon, 2016 Maroon]  # Alcorn State
+      "2021-03-06 game 1": [2018 White STATE, 2011 White]  # Western Kentucky
+      "2021-03-06 game 2": [2018 White STATE, 2011 White]  # Alcorn State
+      2021-03-07: [2021 Black, 2021 Black]  # Western Kentucky
+      2021-03-09: [2016 White M-State, 2011 White]  # Alabama State
+      2021-03-10: [2019 Teal, 2019 White Teal Trim]  # Memphis
+      2021-03-13: [2019 Teal, 2019 White Teal Trim]  # Ole Miss
+      2021-03-14: [2018 White STATE, 2011 White]  # Ole Miss
+      2021-03-15: [2021 Black, 2021 Black]  # Ole Miss
+      2021-03-19: [2018 White STATE, 2011 White]  # Florida
+      2021-03-20: [2019 Teal, 2019 White Teal Trim]  # Florida
+      2021-03-21: [2016 White M-State, 2016 Maroon]  # Florida
+      2021-03-26: [2021 Maroon, 2016 Maroon]  # Arkansas
+      2021-03-27: [2018 White STATE, 2011 White]  # Arkansas
+      2021-03-28: [2021 Black, 2021 Black]  # Arkansas
+      2021-03-31: [2019 Teal, 2019 White Teal Trim]  # Southern Miss
+      "2021-04-03 game 1": [2018 White STATE, 2011 White]  # North Alabama
+      "2021-04-03 game 2": [2018 White STATE, 2011 White]  # North Alabama
+      2021-04-05: [2016 White M-State, 2016 Maroon]  # SE Louisiana
+      2021-04-07: [2019 Teal, 2019 White Teal Trim]  # Central Arkansas
+      "2021-04-10 game 1": [2021 Black, 2021 Black]  # Louisiana Tech
+      "2021-04-10 game 2": [2021 Black, 2021 Black]  # Oklahoma
+      2021-04-13: [2021 Black, 2021 Black]  # Samford
+      2021-04-14: [2019 Teal, 2019 White Teal Trim]  # Southern Miss
+      "2021-04-17 game 1": [2018 White STATE, 2011 White]  # Missouri
+      "2021-04-17 game 2": [2018 White STATE, 2011 White]  # Missouri
+      2021-04-18: [2021 Black, 2021 Black]  # Missouri
+      "2021-04-20 game 1": [2019 Teal, 2019 White Teal Trim]  # Jackson State
+      "2021-04-20 game 2": [2019 Teal, 2019 White Teal Trim]  # Jackson State
+      2021-04-23: [2018 White STATE, 2011 White]  # Texas A&M
+      2021-04-24: [2021 Maroon, 2016 Maroon]  # Texas A&M
+      2021-04-25: [2016 White M-State, 2016 Maroon]  # Texas A&M
+      2021-04-30: [2021 Maroon, 2016 Maroon]  # South Carolina
+      2021-05-01: [2018 White STATE, 2011 White]  # South Carolina
+      2021-05-02: [2021 Black, 2021 Black]  # South Carolina
+      "2021-05-05 game 1": [2016 White M-State, 2016 Maroon]  # Tennessee
+      "2021-05-05 game 2": [2016 White M-State, 2016 Maroon]  # Tennessee
+      2021-05-07: [2018 White STATE, 2011 White]  # Georgia
+      2021-05-08: [2019 Teal, 2019 White Teal Trim]  # Georgia
+      2021-05-09: [2016 White M-State, 2016 Maroon]  # Georgia
       2021-05-12: [2021 Black, 2021 Black]  # Ole Miss
       2021-05-13: [2021 Black, 2021 Black]  # Florida
       2021-05-21: [2021 Black, 2021 Black]  # Boston University
