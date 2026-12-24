@@ -1,0 +1,92 @@
+# The junior college football import: what scripts/database/baseball_games.py
+# loads with --config configs/imports/juco_football.yaml, and how each
+# difference between the sources was settled. configs/imports/baseball.yaml
+# explains the keys.
+#
+# SOURCES. Each college's own schedule pages, a season to a page. Jones's
+# were checked against its 2026 media guide, which gives every result since
+# 1929 but no dates. All stay in cache/, out of git.
+#
+# A cancelled game is left out: Jones's with Co-Lin on 2020-11-12.
+#
+# PLAYOFFS. The league was the MACJC until August 2020 and the MACCC since, so
+# its playoffs are named for what it was then.
+#
+# The legacy database has no junior college football, so no --dump is needed.
+
+sport: football
+
+programs:
+  - team: Jones
+    seasons: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    full_from: 2010
+    through: 2026
+    schedule: { url: "https://jcbobcats.com/sports/football/schedule/{year}", source: jones-athletics-schedules }
+
+# From the media guide's list of head coaches.
+coaches:
+  Jones:
+    2010: Eddie Pierce
+    2011: Eddie Pierce
+    2012: Ray Perkins
+    2013: Ray Perkins
+    2014: David Thornton
+    2015: David Thornton
+    2016: Steve Buckley
+    2017: Steve Buckley
+    2018: Steve Buckley
+    2019: Steve Buckley
+    2020: Steve Buckley
+    2021: Steve Buckley
+    2022: Steve Buckley
+    2023: Steve Buckley
+    2024: [Steve Buckley, { name: Lytrel Pollard, note: interim, from: 2024-10-24 }]  # the season's last two games
+    2025: Lytrel Pollard
+    2026: Lytrel Pollard
+
+names:
+  Copiah-Lincoln: Co-Lin
+  East Mississippi: EMCC
+  Gulf Coast: MGCCC
+  Mississippi Delta: MS Delta
+  Mississippi Gulf Coast: MGCCC
+  Northeast Mississippi: Northeast
+  Northwest Mississippi: Northwest
+  Southwest Mississippi: Southwest
+
+# Where each host played, by Jones's recaps and box scores: one stadium each.
+home_venues:
+  Co-Lin: H.L. Stone Stadium
+  Coahoma: James E. Miller Stadium
+  EMCC: Sullivan-Windham Field
+  East Central: Bailey Stadium
+  Hinds: Joe Renfroe Stadium
+  Holmes: Ras Branch Stadium
+  Itawamba: Eaton Field
+  Jones: Bobcat Stadium/Sim Cooley Field
+  MGCCC: A.L. May Stadium
+  MS Delta: Jim Randall Stadium
+  Northeast: Tiger Stadium (MS)
+  Northwest: Bobby Franklin Field
+  Pearl River: Dobie Holden Stadium
+  Southwest: John I. Hurst Stadium
+
+venues:
+  A.L. May Stadium: { city: Perkinston, state: MS }
+  Robinson-Hale Stadium: { city: Clinton, state: MS }
+
+games:
+  # The page says only that it went to overtime; the media guide, to two.
+  - { team: Jones, date: 2010-10-30, opponent: Pearl River, overtimes: 2 }
+  # Hinds's home game, played at Mississippi College.
+  - { team: Jones, date: 2018-09-13, opponent: Hinds, venue: Robinson-Hale Stadium }
+  # -------------------------------------------- the playoffs
+  - { team: Jones, date: 2013-11-02, opponent: Itawamba, event: MACJC Playoffs, round: Semifinals }
+  - { team: Jones, date: 2013-11-09, opponent: EMCC, event: MACJC Playoffs, round: Championship }
+  - { team: Jones, date: 2017-11-04, opponent: EMCC, event: MACJC Playoffs, round: Semifinals }
+  - { team: Jones, date: 2018-11-03, opponent: Northwest, event: MACJC Playoffs, round: Semifinals }
+  - { team: Jones, date: 2018-11-10, opponent: EMCC, event: MACJC Playoffs, round: Championship }
+  - { team: Jones, date: 2018-12-02, opponent: Eastern Arizona, venue: A.L. May Stadium, event: Mississippi Bowl }
+  - { team: Jones, date: 2019-11-02, opponent: Northwest, event: MACJC Playoffs, round: Semifinals }
+  - { team: Jones, date: 2021-11-06, opponent: Northwest, event: MACCC Playoffs, round: Semifinals }
+  - { team: Jones, date: 2022-11-05, opponent: Northwest, event: MACCC Playoffs, round: Semifinals }

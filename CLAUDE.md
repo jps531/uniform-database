@@ -72,7 +72,10 @@ sports without structural change.
    record book and 2026 match notes, in `configs/imports/soccer.yaml` (2018 on
    in full; no --dump needed), and its volleyball's, from its season
    statistics, in `configs/imports/volleyball.yaml` (2021 on in full; no
-   --dump needed); Taylorsville
+   --dump needed); Jones football's (2010 on in full; no --dump needed) are
+   from its site's schedule pages (`sidearm.py`), in
+   `configs/imports/juco_football.yaml`, which the other junior colleges will
+   join; Taylorsville
    baseball's playoff games (2006's final, and 2011 on) are the owner's own
    list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`),
    and so are Taylorsville softball's state championship series
@@ -99,7 +102,7 @@ sports without structural change.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
    softball (done), Mississippi State soccer (done) and volleyball (done), then football for
-   Jones, MGCCC, EMCC, Northwest and Mississippi College.
+   Jones (games done), MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
@@ -192,7 +195,7 @@ Uniform Database/
 │                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
 │                             conferences, with
 │                             game_checks (every game passes it), pg (shared), legacy_dump (the MySQL dump),
-│                             ahsfhs, cfbd, cbbd, media_guide and wikipedia
+│                             ahsfhs, cfbd, cbbd, media_guide, sidearm and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
@@ -371,7 +374,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   the legacy dump, into Postgres; --config
                                                   softball.yaml, soccer.yaml or volleyball.yaml (no
                                                   --dump) for Mississippi State's softball, soccer
-                                                  or volleyball
+                                                  or volleyball, or juco_football.yaml (no --dump)
+                                                  for junior college football
             listed_games.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   games the owner lists in full in a config
                                                   (Taylorsville baseball's playoffs; --config
