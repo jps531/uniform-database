@@ -10,6 +10,7 @@ from datetime import date
 
 import baseball_games
 import common
+import conferences
 import helpers
 import hs_games
 import media_guide
@@ -400,6 +401,39 @@ def test_a_program_before_its_full_schedules(site, monkeypatch):
     assert season["record"]["wins"] == 3
     games = [str(g["date"]) for g in result["games"] if (USM, 2013) in g["seasons"]]
     assert games == ["2013-03-28", "2013-06-01", "2013-06-02"]
+
+
+def test_conference_games_from_the_members(tmp_path, monkeypatch):
+    """A game no source marks is a conference game between two of one conference that season, a spring one's school year the year before."""
+    members = {
+        ("Troy", "baseball"): [(2012, 2012, "SBC", None, None), (2013, None, "Independent", None, None)],
+        ("LSU", "baseball"): [(2012, 2012, "SBC", "West", None), (2013, None, "Independent", None, None)],
+        ("UCLA", "baseball"): [(2012, None, "Pac-12", None, None)],
+    }
+    monkeypatch.setattr(conferences, "load_config", lambda root: {"programs": members})
+
+    def said(away, year=2013, **extra):
+        """The `conference_game` a Troy home game against `away` is given."""
+        g = {"home": "Troy", "away": away, "date": date(year, 4, 1), "event": None, "conference_game": None, **extra}
+        baseball_games.conference_games(tmp_path, "baseball", [g])
+        return g["conference_game"]
+
+    assert said("LSU") is True
+    assert said("LSU", event="SEC Tournament") is False
+    assert said("LSU", conference_game=False) is False
+    assert said("UCLA") is False
+    assert said("Memphis") is False
+    assert said("LSU", year=2014) is False  # both independent
+
+
+def test_conference_games_setting(site, monkeypatch):
+    """`conference_games: members` is applied by the build, leaving the games a source marks; anything else is refused."""
+    seen = []
+    monkeypatch.setattr(baseball_games, "conference_games", lambda root, sport, games: seen.append((sport, len(games))))
+    config(site, conference_games="members")
+    assert seen == [("baseball", len(build(site)["games"]))]
+    config(site, conference_games="all")
+    assert problems(site) == ["`conference_games` is `members`, or left out."]
 
 
 def test_a_program_without_legacy_problems(site, monkeypatch):

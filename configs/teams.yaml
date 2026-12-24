@@ -254,7 +254,7 @@ teams:
   James Madison:
   Jefferson County: { mshs: true }
   Jefferson Davis County: { mshs: true, aliases: [JDC, Jeff Davis Co.] }
-  Jones:
+  Jones: { former_names: [{ name: Jones County Junior College, last: 2017 }, { name: Jones College, first: 2018 }] } # Jones in every season, for short
   Kansas:
   Kansas City: { aliases: ["UMKC • Kansas City", UMKC] }
   Kansas State:

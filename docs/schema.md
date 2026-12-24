@@ -929,12 +929,16 @@ misprint (the 2025 finale was October 30, not 31). The guide also has the
 2010 Pearl River game's second overtime.
 
 Every game has its stadium, from Jones's recaps and box scores. Hinds hosted
-2018's at Mississippi College. Playoff rounds are from the recaps, except the
-semifinals of 2013, 2019 and 2022, which are inferred from the date and what
-followed; the league's playoffs are the MACJC's until its new name in August
-2020, then the MACCC's. The pages don't say which games were conference
-games, so `conference_game` is null. A cancelled game (Co-Lin in 2020) is
-left out. Loaded into the scratch database: 159 games, a second run inserting
+2018's at Mississippi College. Playoff rounds are from the recaps, and the
+site owner for the semifinals of 2013, 2019 and 2022; the league's playoffs
+are the MACJC's until its new name in August 2020, then the MACCC's. The pages
+don't say which games were conference games. By the site owner's rule, a
+regular-season game between two Mississippi colleges is one, so the config
+has `conference_games: members`: both teams in one conference that season, by
+`configs/conferences.yaml`. Division games are the ones between two teams of
+one division there, and aren't stored. Jones played all six other South
+Division colleges in every season but 2020, when Co-Lin was cancelled and left
+out, so its division hasn't changed since 2010. Loaded into the scratch database: 159 games, a second run inserting
 nothing.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config

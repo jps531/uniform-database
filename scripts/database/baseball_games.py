@@ -30,7 +30,9 @@ conference. Each season gets its head coach.
 SCHEDULE PAGES. A program's `schedule` is its athletics site's page for a
 season (`url`, with `{year}`, and its sources.yaml `source`), read by
 sidearm.py for every season its `guides` don't give. Such a page doesn't say
-which games were conference games, so `conference_game` is null.
+which games were conference games, so `conference_game` is null, unless the
+config has `conference_games: members`: then each game outside an event is one
+if both teams were in one conference that season, by configs/conferences.yaml.
 
 A program the legacy database doesn't have (Southern Miss) has no
 `schema` and lists its `seasons`; before its `full_from` a season keeps
@@ -123,6 +125,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 import cbb_games  # noqa: E402
 import cfb_games  # noqa: E402
 import common  # noqa: E402
+import conferences  # noqa: E402
 import game_checks  # noqa: E402
 import hs_games  # noqa: E402
 import legacy_dump  # noqa: E402
@@ -130,7 +133,7 @@ import media_guide  # noqa: E402
 import sidearm  # noqa: E402
 import wikipedia  # noqa: E402
 from hs_games import apply_extras, name_index, resolve  # noqa: E402
-from pg import Problems, connect, database_url  # noqa: E402
+from pg import SPRING, Problems, connect, database_url  # noqa: E402
 
 CONFIG = Path("configs/imports/baseball.yaml")
 GUIDE_CACHE = cbb_games.GUIDE_CACHE
@@ -166,6 +169,8 @@ def load_config(root: Path, config: Path = CONFIG) -> dict:
     for kind, entry in cfg["types"].items():
         if entry is not None and set(entry) - {"event", "sub_event", "round", "conference_game"}:
             raise Problems([f"Type {kind!r}: keys must be among conference_game, event, sub_event and round."])
+    if cfg.setdefault("conference_games", None) not in (None, "members"):
+        raise Problems(["`conference_games` is `members`, or left out."])
     for program in cfg["programs"]:
         needs_page = "schema" in program or any(y > program["through"] for y in program.get("seasons", []))
         if "{year}" not in program.get("wikipedia", "") and (needs_page or "wikipedia" in program):
@@ -654,6 +659,21 @@ def season_views(root, cfg, program, year, legacy, book, names, decisions, out) 
     return views
 
 
+def conference_games(root: Path, sport: str, games) -> None:
+    """Mark each game that has no `conference_game`: whether it was outside any event, between two members of one conference."""
+    programs = conferences.load_config(root)["programs"]
+    for g in games:
+        if g["conference_game"] is not None:
+            continue
+        school_year = g["date"].year - (sport in SPRING)
+        given = [
+            conferences.covering([(a, b, c) for a, b, c, *_ in programs.get((t, sport), [])], school_year)
+            for t in (g["home"], g["away"])
+        ]
+        shared = given[0] == given[1] and given[0] not in (None, conferences.INDEPENDENT, conferences.UNKNOWN)
+        g["conference_game"] = g["event"] is None and shared
+
+
 def build(root: Path, dump: Path | None, config: Path = CONFIG) -> dict:
     """Everything the load writes, as hs_games.build returns it; raises Problems if anything is unsettled."""
     cfg = load_config(root, config)
@@ -714,6 +734,8 @@ def build(root: Path, dump: Path | None, config: Path = CONFIG) -> dict:
     for g in games.values():
         if not g["neutral"]:
             g["venue"] = g["venue"] or hosts.get(g["home"])
+    if cfg["conference_games"]:
+        conference_games(root, cfg["sport"], games.values())
     used = {g["home"] for g in games.values() if not g["neutral"]}
     problems += [f"Home venue {v}: {h} has no home game imported." for h, v in hosts.items() if h and h not in used]
     for s in seasons:
