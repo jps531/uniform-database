@@ -1,0 +1,100 @@
+# What Mississippi State volleyball wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/volleyball_uniforms.yaml.
+#
+# SOURCE. The owner's own records: a graphic or a list of each season's
+# matches, whose totals agree with the season's uniform records graphic on
+# hailstateunis.com. The legacy database has no volleyball.
+#
+# GAMES. Each match's jersey, by date, the team's and, under `libero`, the
+# libero's, one of the team's own in another color: every match of 2026. The seasons of
+# 2021 to 2025 are still to come.
+#
+# NUMBERS. The team's is the one the season's uniform graphic shows in that
+# combination, which can depend on the jersey the libero wore beside it, and in
+# the postseason the one the match's own graphic shows. The libero's is the one
+# the season's graphic shows; as the owner decided for soccer's keepers, a
+# postseason match shows whoever started, and a regular-season match changes
+# only where the new player kept the place for the rest of the season. The
+# players are from State's rosters and box scores.
+
+sport: volleyball
+reviewed_by: jps531
+slots: [jersey]
+
+programs:
+  - team: Mississippi State
+    numbers:
+      - { jersey: 2026 Maroon, seasons: 2026, number: "1", player: Bernardita Aguilar }
+      - { jersey: 2025 White, seasons: 2026, number: "3", player: Lindsey Mangelson }
+      - { game: 2026-09-12, number: "21", player: Ava Anderson }
+      - { jersey: 2023 Black, seasons: 2026, number: "20", player: Noella Obi }
+      - { game: 2026-09-18, number: "22", player: "Gha'Naye Whitfield-Moss" }
+      - { game: 2026-10-04, number: "22", player: "Gha'Naye Whitfield-Moss" }
+      - { game: 2026-10-23, number: "10", player: Paloma Routaboul }
+      - { game: 2026-10-25, number: "10", player: Paloma Routaboul }
+      - { jersey: 2024 Pink, seasons: 2026, number: "8", player: Mary Neal }
+    games:
+      # 2026
+      2026-08-28: [2026 Maroon]  # Georgia State
+      2026-08-29: [2025 White]  # South Alabama
+      2026-08-30: [2023 Black]  # Rice
+      2026-09-03: [2025 White]  # Iowa
+      2026-09-04: [2026 Maroon]  # Northwestern
+      2026-09-08: [2025 White]  # Wake Forest
+      2026-09-11: [2025 White]  # Alcorn State
+      2026-09-12: [2025 White]  # Memphis
+      2026-09-17: [2025 White]  # Louisiana
+      2026-09-18: [2023 Black]  # Jackson State
+      2026-09-19: [2026 Maroon]  # UT Arlington
+      2026-09-27: [2025 White]  # LSU
+      2026-10-02: [2026 Maroon]  # Texas
+      2026-10-04: [2023 Black]  # Texas A&M
+      2026-10-09: [2025 White]  # Georgia
+      2026-10-11: [2025 White]  # South Carolina
+      2026-10-14: [2024 Pink]  # Missouri
+      2026-10-18: [2023 Black]  # Vanderbilt
+      2026-10-23: [2023 Black]  # Oklahoma
+      2026-10-25: [2023 Black]  # Arkansas
+      2026-10-30: [2026 Maroon]  # Ole Miss
+      2026-11-01: [2023 Black]  # Alabama
+      2026-11-06: [2026 Maroon]  # Tennessee
+      2026-11-08: [2023 Black]  # Kentucky
+      2026-11-13: [2025 White]  # Florida
+      2026-11-15: [2025 White]  # Auburn
+      2026-11-21: [2025 White]  # Georgia
+    libero:
+      numbers:
+        - { jersey: 2026 Maroon, seasons: 2026, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Black, seasons: 2026, number: "4", player: McKenna Yates }
+        - { jersey: 2025 White, seasons: 2026, number: "4", player: McKenna Yates }
+        - { jersey: 2023 Gray, seasons: 2026, number: "4", player: McKenna Yates }
+        - { jersey: 2024 Pink, seasons: 2026, number: "4", player: McKenna Yates }
+      games:
+        # 2026
+        2026-08-28: [2025 White]  # Georgia State
+        2026-08-29: [2026 Maroon]  # South Alabama
+        2026-08-30: [2025 White]  # Rice
+        2026-09-03: [2026 Maroon]  # Iowa
+        2026-09-04: [2025 White]  # Northwestern
+        2026-09-08: [2026 Maroon]  # Wake Forest
+        2026-09-11: [2026 Maroon]  # Alcorn State
+        2026-09-12: [2023 Black]  # Memphis
+        2026-09-17: [2026 Maroon]  # Louisiana
+        2026-09-18: [2023 Gray]  # Jackson State
+        2026-09-19: [2025 White]  # UT Arlington
+        2026-09-27: [2026 Maroon]  # LSU
+        2026-10-02: [2025 White]  # Texas
+        2026-10-04: [2023 Gray]  # Texas A&M
+        2026-10-09: [2026 Maroon]  # Georgia
+        2026-10-11: [2026 Maroon]  # South Carolina
+        2026-10-14: [2023 Black]  # Missouri
+        2026-10-18: [2025 White]  # Vanderbilt
+        2026-10-23: [2024 Pink]  # Oklahoma
+        2026-10-25: [2024 Pink]  # Arkansas
+        2026-10-30: [2025 White]  # Ole Miss
+        2026-11-01: [2025 White]  # Alabama
+        2026-11-06: [2025 White]  # Tennessee
+        2026-11-08: [2025 White]  # Kentucky
+        2026-11-13: [2026 Maroon]  # Florida
+        2026-11-15: [2026 Maroon]  # Auburn
+        2026-11-21: [2026 Maroon]  # Georgia

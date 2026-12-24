@@ -226,6 +226,15 @@ sources:
       tournament matches since 2018, and both teams' seeds; and what the
       team and its keepers wore, with the numbers shown.
     retrieved: 2026-12-24
+  hailstateunis-volleyball:
+    name: Hail State Unis volleyball history
+    publisher: Hail State Unis
+    url: https://www.hailstateunis.com/yearly-volleyball-uniform-records.html
+    used_for: >-
+      What Mississippi State volleyball's team and liberos wore since 2021,
+      with the numbers shown; and, from its postseason page, the round and
+      both teams' seeds of each of its SEC and NCAA tournament matches.
+    retrieved: 2026-12-24
   usm-baseball-record-book:
     name: Southern Miss Baseball 2026 Record Book
     publisher: Southern Miss Athletics

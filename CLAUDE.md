@@ -98,7 +98,7 @@ sports without structural change.
    CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
-   softball (done), Mississippi State soccer (done) and volleyball (games and seeds done), then football for
+   softball (done), Mississippi State soccer (done) and volleyball (games, seeds and 2026's uniforms done), then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
@@ -107,7 +107,8 @@ sports without structural change.
    Taylorsville baseball's in `hs_baseball_uniforms.yaml`, its softball's in
    `hs_softball_uniforms.yaml`, Mississippi State softball's in
    `softball_uniforms.yaml`, and its soccer's, keepers' kits included, in
-   `soccer_uniforms.yaml`. Their
+   `soccer_uniforms.yaml`, and its volleyball's, liberos' jerseys included,
+   in `volleyball_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -393,8 +394,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   Mississippi State softball, and
                                                   hs_softball_uniforms.yaml (no --dump) for
                                                   Taylorsville softball, and
-                                                  soccer_uniforms.yaml (no --dump) for
-                                                  Mississippi State soccer
+                                                  soccer_uniforms.yaml and volleyball_uniforms.yaml
+                                                  (no --dump) for Mississippi State soccer and
+                                                  volleyball
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
