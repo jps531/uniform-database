@@ -173,7 +173,7 @@ sources write to them:
   |---|---|---|---|
   | `tournament` | the whole field, the event's one kind of seed | none | conference tournaments, the College Football Playoff |
   | `national` | the whole field, beside or instead of a regional seed | none | NCAA baseball, softball and soccer; NCAA basketball's four 1 seeds, ranked since 2004 |
-  | `regional` | one regional or region of an NCAA tournament or the NIT | its name, where known: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball and basketball, and the NIT |
+  | `regional` | one regional or region of an NCAA tournament or the NIT | its name, where known: `Baton Rouge Regional`, `East Region` | NCAA baseball, softball, soccer and basketball, and the NIT |
   | `region` | its Mississippi high school region, by finish | the region, always: `Region 5-2A` | MHSAA playoffs |
   | `world_series` | the teams at the College World Series, seeded there | none | the College World Series of 1990, 1997 and 1998, in its games alone |
   | `division` | its division of a conference, each seeded apart | the division, always: `West Division` | the SEC Tournament in men's basketball, 1994 to 2011 |
@@ -1055,6 +1055,12 @@ output. Run it after the games; a rerun replaces the seeds.
   graphics' alone. Loaded into a
   scratch database: 149 seeds (96 regional, 17 national, 36 SEC Tournament),
   a second run changing nothing.
+- **Soccer** (`configs/imports/soccer_seeds.yaml`): Mississippi State's 24
+  NCAA and SEC Tournament matches since 2018, from the owner's graphics,
+  each checked against Wikipedia's page for the tournament or, for 2026's
+  SEC Tournament, State's bracket. The NCAA's are its bracket's (`regional`).
+  Loaded into a scratch database: 39 seeds (15 regional, 24 SEC
+  Tournament), a second run changing nothing.
 - **Men's basketball** (`configs/imports/mens_basketball_seeds.yaml`):
   Mississippi State's 113 NCAA, NIT and SEC Tournament games, read from
   Wikipedia's page for each tournament. Loaded into a scratch database: 207

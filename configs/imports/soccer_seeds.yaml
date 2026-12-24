@@ -1,0 +1,67 @@
+# Tournament seeds in soccer, for scripts/database/seeds.py: each team's
+# seed in the tournaments the database has games of, for both sides of a
+# game. docs/schema.md, "Tournament seeds", has what each kind means.
+#
+# Every seed is from the owner's graphics of Mississippi State's postseason
+# (hailstateunis.com), and each agrees with Wikipedia's page for that year's
+# tournament (`{year} NCAA Division I women's soccer tournament`, `{year} SEC
+# women's soccer tournament`), or, for the 2026 SEC Tournament, which has none,
+# with State's bracket.
+#
+# The NCAA Tournament is four brackets, each seeded apart (`regional`): 1 to
+# 4 in 2018, and 1 to 8 since. A bracket is named for its 1 seed.
+
+sport: soccer
+
+tournaments:
+  # ---------------------------------------------------------- NCAA Tournament
+  - event: NCAA Tournament
+    season: 2018
+    unseeded: true  # neither Mississippi State nor Lipscomb was one of the 16 seeds
+  - event: NCAA Tournament
+    season: 2022
+    regional:
+      Florida State Bracket: { Mississippi State: 7 }
+    unseeded: [New Mexico State, Memphis]
+  - event: NCAA Tournament
+    season: 2023
+    regional:
+      UCLA Bracket: { Stanford: 2, Brown: 3, Mississippi State: 6 }
+    unseeded: [Providence]
+  - event: NCAA Tournament
+    season: 2024
+    regional:
+      Mississippi State Bracket: { Mississippi State: 1, Notre Dame: 4 }
+    unseeded: [Southern, Washington]
+  - event: NCAA Tournament
+    season: 2025
+    regional:
+      Notre Dame Bracket: { Mississippi State: 6 }
+    unseeded: [Lipscomb]
+  - event: NCAA Tournament
+    season: 2026
+    regional:
+      Michigan State Bracket: { Notre Dame: 2, Mississippi State: 7 }
+    unseeded: [Samford]
+  # ----------------------------------------------------------- SEC Tournament
+  - event: SEC Tournament
+    season: 2019
+    tournament: { Ole Miss: 8, Mississippi State: 9 }
+  - event: SEC Tournament
+    season: 2020
+    tournament: { Vanderbilt: 7, Mississippi State: 10 }
+  - event: SEC Tournament
+    season: 2022
+    tournament: { Alabama: 1, Mississippi State: 8, Texas A&M: 9 }
+  - event: SEC Tournament
+    season: 2023
+    tournament: { Arkansas: 1, Mississippi State: 4, Alabama: 5 }
+  - event: SEC Tournament
+    season: 2024
+    tournament: { Mississippi State: 1, South Carolina: 4, Tennessee: 9 }
+  - event: SEC Tournament
+    season: 2025
+    tournament: { Arkansas: 1, LSU: 5, Mississippi State: 8, Oklahoma: 9 }
+  - event: SEC Tournament
+    season: 2026
+    tournament: { Mississippi State: 8, Texas: 9 }
