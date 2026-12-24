@@ -26,7 +26,7 @@ say something:
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
-| `conferences`, `conference_names`, `conference_memberships` | `configs/conferences.yaml`, by `conferences.py` |
+| `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels`, `level_names` | `configs/conferences.yaml`, by `conferences.py` |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
 | `tags`, `game_tags` | by hand, and by rules in the loader |
 | `legacy_rows` | the legacy MySQL database |
@@ -79,7 +79,9 @@ sources write to them:
   unless `known` is false, and no membership means it isn't recorded. One no
   source gives says what it was worked out from (`unconfirmed_reason`). The
   view `program_conferences` gives each with the conference's name at the
-  time, `Independent` or `Unknown`. "Conferences", below, has how it is
+  time, `Independent` or `Unknown`. `conference_levels` and `program_levels`
+  give the level each played at (FBS, Division II, NAIA), and
+  `level_names` what it was called at the time. "Conferences", below, has how it is
   loaded.
 - `coaches`: a coach as a person, once, so one coach's seasons at every
   school they led can be listed together.
@@ -1071,6 +1073,52 @@ these, stops the import. A season is only worth more research when a team is
 needed: replace its `Unknown`, or remove its `unconfirmed` span or add a
 `confirmed` one, once a source gives it.
 
+**Levels.** Each conference has a level in each sport by school year, and each
+team has its conference's unless its own entry gives another. `conference_levels`
+and `program_levels` hold them by the sport's own seasons; read
+`program_levels` for the level a team played at, since it already has the
+exceptions worked in. A null `level` is one not found yet.
+
+| Level | In the database | Years |
+| --- | --- | --- |
+| University Division, College Division | `university_division`, `college_division` | 1956-57 to 1972-73 |
+| Division I | `division_1` | from 1973-74; in football to 1977 |
+| FBS, FCS | `fbs`, `fcs` | football, from 1978 |
+| Division II, Division III | `division_2`, `division_3` | from 1973-74 |
+| NAIA, Junior College | `naia`, `juco` | |
+| No levels yet | `none` | before 1956-57 |
+
+`level_names` has what each level is called and was, so a page can show the
+name of the time: the FBS is Division I-A through 2005, and the FCS Division
+I-AA. The view `program_level_names` gives each program's level with its name
+by season; read it, rather than naming a level in the site's code.
+
+A few conferences had teams at two levels at once. The conference has the
+higher, and the others have their own: the Missouri Valley's football from 1982
+to 1985, the Mid-American's in 1982 (only Central Michigan and Toledo stayed
+FBS), and the Southern's from 1978 to 1981, with Davidson in the FCS. An
+independent is at the top level unless its school's entry says otherwise, so a
+new one below it must be given its own.
+
+Football's levels are Wikipedia's to 1985: the division whose season page or
+standings has the conference, the team or its independents table, down to which
+teams of a mixed conference were which. From 1978 an independent in the FCS is
+CollegeFootballData's; its labels before then don't follow the divisions of the
+time (Arkansas State, a College Division team, is at the top), so they were
+only a check. Cincinnati is FBS in 1982 and 1983: it was moved down with most
+of the Mid-American and stayed up after going to court. Wikipedia tells major
+independents from the rest from 1956, but gives small football conferences the
+College Division only from 1962; before that it is an inference for the Ohio
+Valley, Yankee, Southwestern and Middle Atlantic, from
+CollegeFootballData's labels or from what they were in 1962. Basketball's are
+from the notes and standings on Wikipedia's season pages: the Southland moved
+up in 1968-69, the Southwestern in 1977-78 and the Mid-Eastern in 1979-80.
+Every other sport's list is of Division I teams, so its conferences are
+Division I except where an opponent below it was looked up.
+
+A level isn't known where the conference isn't, and in a few other seasons, among
+them Trinity football in 1956 and four men's basketball teams in 1962-63.
+
 Recorded so far are football and men's basketball, from 1936, for every
 school that has played either in Division I and the earlier schools of its
 conferences; and every Division I school's women's basketball from 1992-93,
@@ -1182,9 +1230,7 @@ looked up one at a time by the site's owner: the small-college leagues, the
 early independents, and two wartime service teams, Jackson Field and Maxwell
 Field, as independents. Each says in the config where it came from. Only the
 years asked about, or that the page cited covers, are recorded, so a school's
-years either side are still to come. A league is named without its level
-(NCAA Division II or NAIA), which the file has no place for.
-Sources disagree on two, which the owner settled: Arkansas State football in
+years either side are still to come. Sources disagree on two, which the owner settled: Arkansas State football in
 1950 is in the Arkansas Intercollegiate Conference, and Delta State football in
 1937 is independent.
 
