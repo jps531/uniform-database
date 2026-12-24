@@ -139,7 +139,8 @@ sources write to them:
   the same place. A college stadium the engine also uses goes the other
   way: its names and coordinates are `configs/venues.yaml`'s, published for
   the engine by `publish.py`.
-- `appearances`: a team in a game, with its side, score and combination,
+- `appearances`: a team in a game, with its side, score (and, in soccer, its
+  shootout's) and combination,
   and its official result where a ruling changed it. Every game has
   exactly two, one per side. A tracked team's appearance
   also names its season and, when the season had more than one coach, which
@@ -301,7 +302,7 @@ are each importer's.
 | Home and away | A home game must be at one of the home team's stadiums (`home` in `configs/venues.yaml`), and a visitor can't be at its own, but for a postseason host. | `game_checks`, `home` |
 | Games in a day | One a day for a team, two in baseball and softball; a forfeit never played doesn't count. | `game_checks`, `day` |
 | Scores | A final game has a score, in the sport's range; no tie where the sport had none (basketball, baseball, college football since the 1995 season's bowls); a line score must be whole and add up. | `game_checks`, `score` |
-| Overtime | None before the sport had it; a margin the overtimes allow (football 8, and exactly 2 once only two-point tries are played; basketball 15 before it is looked at); a period past regulation counts only if the score was tied going into it; CFBD and Wikipedia must agree. | `game_checks`, `overtimes`; `cfb_games.wikipedia_details` |
+| Overtime | None before the sport had it; a margin the overtimes allow (football 8, and exactly 2 once only two-point tries are played; basketball 15 before it is looked at); a period past regulation counts only if the score was tied going into it; CFBD and Wikipedia must agree. In college soccer a tie has two overtimes and a golden goal wins by one, until 2022; from then only a tournament match has any, always two. A tournament tie, and nothing else, has a shootout. | `game_checks`, `overtimes`; `cfb_games.wikipedia_details` |
 | Innings | A game shorter than scheduled must fit its level's run rule (college baseball: 10 runs after seven; high school, whose games are seven innings: 10 after five or 15 after three); a home team can't win by more than four in extra innings; seven scheduled innings only in a doubleheader. | `game_checks`, `innings` |
 | Two sources | A difference in date, score, side or event is listed until a config `decisions` entry settles it, and a decision that settles nothing is refused, so a source that changes later shows up. | each importer's `Decisions` |
 | Two tracked teams | Both teams' accounts of one game must agree. | `hs_games.merge` |
@@ -867,6 +868,27 @@ finished between two others, so State finished three games on March 2:
 `game_of_day` may be 3, and `checked: [day]` confirms the day. Tournament
 rounds are the owner's, from hailstateunis.com, with baseball's names.
 Loaded into the scratch database: 686 games, a second run inserting nothing.
+
+**Mississippi State soccer** (`baseball_games.py --config
+configs/imports/soccer.yaml`, no `--dump`: the old database has none of
+it). Nine full seasons, 2018 to 2026: 173 matches. Seasons through 2024 come
+from the 2026 record book's annual results (`layout: soccer`), 2025 from its
+results table (`soccer_results`) and 2026 from the schedule in State's match
+notes before its last match (`soccer_schedule`), that match being `added`. A
+season is its fall's, so 2020 has the four matches of spring 2021. Every
+season's matches add up to its record, overall and in the SEC.
+
+Every match was checked against State's official box score for its opponent,
+score and overtimes. The record book has one date wrong (BYU in 2019), one
+score (LSU in 2024) and one match's overtimes (Texas A&M in 2022), and the
+notes leave the conference star off 2026's win over Alabama, all corrected in
+the config.
+
+A match tied after two overtimes stays a tie, in the scores and the record,
+when a shootout decides who goes on; each side's `shootout_score` has the
+penalty kicks it made. State has had two: 2023's SEC quarterfinal (2-0 over
+Alabama) and 2026's first round (5-4 to Texas). Loaded into the scratch
+database: 173 matches, a second run inserting nothing.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one

@@ -495,6 +495,43 @@ def test_softball_dates_innings_and_three_games_in_a_day(site, monkeypatch):
     assert any(p.startswith("Redated game Mississippi State 2013-03-02 vs. UCLA") for p in problems(site))
 
 
+SOCCER = """\
+2023 1-0-1 (0-0-0 SEC)
+Home: 1-0-0 | Away: 0-0-0 | Neutral: 0-0-1
+Head Coach: James Armstrong
+Sept. 3 LSU -- W, 2-1
+Oct. 31 @ vs. Auburn 18 T, 1-1 (2OT
+MSU Adv., 2-0 PKs)
+@ - SEC Tournament (Pensacola, Fla.)
+"""
+
+
+def test_soccer_keeps_a_shootout_with_each_side(site, monkeypatch, database):
+    """A tied match keeps its shootout by team, whichever is home, and `conference_game` corrects a missing mark."""
+    monkeypatch.setattr(media_guide, "annual_text", lambda pdf, first, last: SOCCER)
+    guide = {**CONFIG["programs"][0]["guides"][0], "layout": "soccer"}
+    program = {"team": MS, "seasons": [2023], "full_from": 2023, "through": 2023, "guides": [guide]}
+    cup = {"team": MS, "date": date(2023, 10, 31), "opponent": "Auburn", "event": "SEC Tournament", "round": "Final"}
+    star = {"team": MS, "date": date(2023, 9, 3), "opponent": "LSU", "conference_game": True}
+    keys = {k: None for k in ("types", "coaches", "names", "decisions", "venues")}
+    soccer = {**keys, "sport": "soccer", "programs": [program]}
+    config(site, **soccer, games=[cup, star])
+    lsu, auburn = build(site)["games"]
+    assert (lsu["conference_game"], lsu["home_shootout"], auburn["conference_game"]) == (True, None, False)
+    assert (auburn["home"], auburn["home_shootout"], auburn["away_shootout"]) == ("Auburn", 0, 2)
+    config(site, **soccer, games=[{**cup, "side": "home"}, star])  # the sides swap, and the kicks with them
+    game = build(site)["games"][1]
+    assert (game["home"], game["home_shootout"], game["away_shootout"]) == (MS, 2, 0)
+    config(site, **soccer, games=[cup, star])
+    for _ in range(2):
+        assert run(site, "load", "--apply") == 0
+    query = (
+        "SELECT t.name, a.score, a.shootout_score, g.overtimes FROM appearances a JOIN teams t ON t.id = a.team_id "
+        "JOIN games g ON g.id = a.game_id WHERE g.event IS NOT NULL ORDER BY 1"
+    )
+    assert helpers.rows(database, query) == [("Auburn", 1, 0, 2), (MS, 1, 2, 2)]
+
+
 def test_an_unknown_postseason_opponent_is_a_problem_before_full_from(site, monkeypatch):
     """A program with no legacy games keeps every postseason game, so one it can't place stops the import."""
     softball(site, monkeypatch)

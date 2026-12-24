@@ -190,6 +190,24 @@ RESULTS_GAME = re.compile(
 )
 RESULTS_KEY = re.compile(r"^(\d) = (.+)$")
 RANKED = re.compile(r"^(?:No\. ?|#)\S+ ")
+# The soccer record book's annual results, its table of the season before it, and the schedule in a season's notes.
+SOCCER_HEADER = re.compile(r"^(\d{4}) (?:\(\S+\)\^? )?(\d+)-(\d+)-(\d+)(?: \((\d+)-(\d+)-(\d+) SEC\))?$")
+SOCCER_SITES = re.compile(r"^Home: (\d+)-(\d+)-(\d+) \| Away: (\d+)-(\d+)-(\d+) \| Neutral: (\d+)-(\d+)-(\d+)$")
+SOCCER_GAME = re.compile(
+    r"^([A-Z][a-z]+)\.? (\d{1,2}) ([^\w\s]*) ?(\S.*?) (?:--|\d+) ([WLT]), (\d+)-(\d+)(?: \((2?0?O?T)\)?)?$"
+)
+SOCCER_KEY = re.compile(r"^([^\w\s]+) - (.+)$")
+SOCCER_RESULT = re.compile(r"^(?:(\*) )?(\d\d)/(\d\d)/(\d{4}) (.+?) ([WLT]) (\d+)-(\d+) (\d+-\d+-\d+) (\d+-\d+-\d+) ")
+SHOOTOUT = re.compile(r"(Adv\.|Elim\.) ?(?:on PKs)?, (\d+)-(\d+)")
+NOTES_RECORD = re.compile(r"MISSISSIPPI STATE \((\d+)-(\d+)-(\d+), (\d+)-(\d+)-(\d+) SEC\)")
+NOTES_YEAR = re.compile(r"(\d{4}) SCHEDULE & RECORD")
+NOTES_MONTH = re.compile(r"\b(AUGUST|SEPTEMBER|OCTOBER|NOVEMBER) \(\d")
+NOTES_GAME = re.compile(
+    r"(?:^| )(\d{1,2}) ((?:at |vs\. )?(?:#\S+ )?[A-Z][^\d,*]*?) ?(\*)? ?(\d)? (?:SEC Network\+?|ESPN\S*) "
+    r"([WLT]), (\d+)-(\d+)(?: \((2?OT)\))?$"
+)
+NOTES_KEY = re.compile(r"((?:SEC|NCAA) Tournament \([^)]*\))")
+SOCCER_MONTHS = {m: n for n, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 MONTHS = ("jan", "feb", "mar", "apr", "may", "jun")
 GAP = 60  # points within which one column's dates line up
 SLACK = 12  # points a column's words may sit left of its DATE line
@@ -771,6 +789,138 @@ def parse_annual(pages: str) -> tuple:
                 f"Record book {year}: its games are {by_site(found)} at home, away and neutral, its header {by_site(sites[year])}."
             )
     return seasons, problems + record_problems(seasons)
+
+
+def soccer_day(year: int, month: str, dom: str) -> date | None:
+    """The date of a month's name and a day in the soccer season that began in `year`; a spring one is the next year's."""
+    number = SOCCER_MONTHS.get(month[:3].lower())
+    return day(year + (number is not None and number < 7), number, dom)
+
+
+def soccer_game(when: date | None, mark: str, opponent: str, score: tuple, overtime: str | None) -> dict:
+    """One soccer match line, read as `softball_game` does, with its overtimes (`OT`, or `2OT`, once misprinted `20T`)."""
+    periods = None if not overtime else 2 if overtime.startswith("2") else 1
+    return {**softball_game(when, mark, opponent, score, None), "overtimes": periods, "shootout": None}
+
+
+def shootout(m: re.Match) -> tuple:
+    """(ours, theirs), the penalty kicks of a SHOOTOUT line: the team that advanced made more."""
+    kicks = sorted((int(m[2]), int(m[3])))
+    return tuple(kicks if m[1].startswith("Elim") else kicks[::-1])
+
+
+def soccer_season(year: int, record: tuple, conference: tuple | None) -> dict:
+    """A soccer season with no matches yet, as the parsers fill it."""
+    record, conference = (tuple(int(n) for n in r) if r else None for r in (record, conference))
+    return {
+        "label": str(year), "record": record, "conference_record": conference, "coach": None, "games": [], "notes": [],
+    }  # fmt: skip
+
+
+def parse_soccer(pages: str) -> tuple:
+    """({year: season}, [problems]) from the soccer record book's annual results, as `parse_record_book` returns them."""
+    seasons, keys, sites, current = {}, {}, {}, None
+    for raw in pages.split("\n"):
+        line = clean(raw).replace("\u2019", "'")
+        if header := SOCCER_HEADER.match(line):
+            year = int(header[1])
+            current = seasons[year] = soccer_season(year, header.group(2, 3, 4), header.group(5, 6, 7))
+            keys[year] = {}
+        elif current is None:
+            continue
+        elif site := SOCCER_SITES.match(line):
+            sites[year] = tuple(int(n) for n in site.groups())
+        elif line.startswith("Head Coach:"):
+            current["coach"] = line.split(":", 1)[1].strip()
+        elif m := SOCCER_GAME.match(line):
+            when = soccer_day(year, m[1], m[2])
+            current["games"].append(soccer_game(when, m[3], m[4], (int(m[6]), int(m[7])), m[8]))
+        elif (kicks := SHOOTOUT.search(line)) and current["games"]:
+            current["games"][-1]["shootout"] = shootout(kicks)
+        elif key := SOCCER_KEY.match(line):
+            keys[year][key[1]] = key[2]
+    problems = []
+    for year, season in seasons.items():
+        explain(season, keys[year], problems)
+        found = tuple(
+            sum(1 for g in season["games"] if at(g) == place and outcome(g) == letter)
+            for place in ("home", "away", "neutral")
+            for letter in "WLT"
+        )
+        if year in sites and found != sites[year]:
+            season["notes"].append(
+                f"Record book {year}: its games are {found} at home, away and neutral, its header {sites[year]}."
+            )
+    return soccer_checked(seasons, problems)
+
+
+def parse_soccer_results(pages: str) -> tuple:
+    """({year: season}, [problems]) from the record book's results of the season before it, as `parse_record_book` returns them."""
+    seasons, season = {}, None
+    for raw in pages.split("\n"):
+        m = SOCCER_RESULT.match(clean(raw))
+        if not m:
+            continue
+        year = int(m[4]) - (int(m[2]) < 7)
+        if season is None:
+            season = seasons[year] = soccer_season(year, None, None)
+        season["record"], season["conference_record"] = (tuple(int(n) for n in m[k].split("-")) for k in (9, 10))
+        when = day(int(m[4]), m[2], m[3])
+        g = soccer_game(when, m[1] or "", m[5], (int(m[7]), int(m[8])), None)
+        # Only its SEC Tournament matches are at a neutral site.
+        season["games"].append({**g, "mark": "neutral" if g["neutral"] else ""})
+    for season in seasons.values():
+        explain(season, {"neutral": "SEC Tournament"}, [])
+    return soccer_checked(seasons, [])
+
+
+def parse_soccer_schedule(pages: str) -> tuple:
+    """({year: season}, [problems]) from the schedule and record on the first page of a season's match notes.
+
+    It is a column beside other text, so a match is read from the end of its
+    line; a home opponent has no `vs.`, and a tournament match a number that
+    a line below explains.
+    """
+    lines = [clean(raw).replace("\u2019", "'") for raw in pages.split("\n")]
+    title = next((m for line in lines if (m := NOTES_RECORD.search(line))), None)
+    label = next((m for line in lines if (m := NOTES_YEAR.search(line))), None)
+    if title is None or label is None:
+        return {}, []
+    year, month = int(label[1]), ""
+    season, keys, number, problems = soccer_season(year, title.group(1, 2, 3), title.group(4, 5, 6)), {}, None, []
+    for line in lines:
+        if m := NOTES_MONTH.search(line):
+            month = m[1]
+        if m := NOTES_GAME.search(line):
+            when = soccer_day(year, month, m[1])
+            mark = "*" if m[3] else m[4] or ""
+            season["games"].append(soccer_game(when, mark, m[2], (int(m[6]), int(m[7])), m[8]))
+        elif (kicks := SHOOTOUT.search(line)) and season["games"]:
+            season["games"][-1]["shootout"] = shootout(kicks)
+        elif key := NOTES_KEY.search(line):
+            keys[number] = key[1]
+        if m := re.search(r"(?:^| )(\d)$", line):
+            number = m[1]
+    explain(season, keys, problems)
+    return soccer_checked({year: season}, problems)
+
+
+def soccer_checked(seasons: dict, problems: list) -> tuple:
+    """The soccer parsers' result: `seasons`, and `problems` with any season that doesn't add up; a note on its SEC matches."""
+    for year, s in seasons.items():
+        league = [outcome(g) for g in s["games"] if g["conference_game"]]
+        found = tuple(league.count(letter) for letter in "WLT")
+        if found != s["conference_record"]:
+            s["notes"].append(
+                f"{year}: its matches marked as SEC ones are {found}, its record {s['conference_record']}."
+            )
+    return seasons, problems + record_problems(seasons)
+
+
+def outcome(g: dict) -> str:
+    """W, L or T, by the score."""
+    us, them = g["points_for"], g["points_against"]
+    return "W" if us > them else "L" if us < them else "T"
 
 
 def at(g: dict) -> str:

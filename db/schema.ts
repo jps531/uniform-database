@@ -801,6 +801,11 @@ export const appearances = pgTable(
       .references(() => teams.id),
     side: side().notNull(),
     score: smallint(),
+    /**
+     * Soccer: the penalty kicks made in the shootout that decided who went on from a tied tournament match, 2 and 0.
+     * The match itself stays a tie, in the scores and the record. Null when there was no shootout.
+     */
+    shootoutScore: smallint(),
     combinationId: integer().references(() => combinations.id),
     /**
      * Why the combination isn't certain, for a game no photo or video shows: `No photo or video found. White was
@@ -828,6 +833,7 @@ export const appearances = pgTable(
       foreignColumns: [seasonCoaches.seasonId, seasonCoaches.ordinal],
       name: "appearances_coach_fk",
     }),
+    check("shootout_needs_score", sql`${t.shootoutScore} IS NULL OR (${t.score} IS NOT NULL AND ${t.shootoutScore} >= 0)`),
     check("unconfirmed_needs_combination", sql`${t.unconfirmedReason} IS NULL OR ${t.combinationId} IS NOT NULL`),
     check("unconfirmed_reason_not_empty", sql`${t.unconfirmedReason} <> ''`),
     check("coach_needs_season", sql`${t.coachOrdinal} IS NULL OR ${t.seasonId} IS NOT NULL`),

@@ -1,0 +1,94 @@
+# The soccer import: what scripts/database/baseball_games.py loads with
+# --config configs/imports/soccer.yaml, and how each difference between the
+# sources was settled. configs/imports/baseball.yaml explains the keys.
+#
+# SOURCES. Mississippi State's 2026 record book: its annual results (2018 to
+# 2024) and its results table for 2025; and its match notes before its last
+# match of 2026, for that season. State's official box scores, one a match,
+# settled every difference. All stay in cache/, out of git.
+#
+# A season is its fall's: 2020 has the four matches played in the spring of
+# 2021, as the record book counts them. A cancelled match is left out, as the
+# record leaves it out.
+#
+# The legacy database has no soccer, so no --dump is needed.
+
+sport: soccer
+
+programs:
+  - team: Mississippi State
+    seasons: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    full_from: 2018
+    through: 2026
+    guides:
+      - url: https://static.hailstate.com/custompages/pdf/soc/soc_26mg.pdf
+        pages: [47, 48]
+        layout: soccer
+        source: msu-soccer-record-book
+      - url: https://static.hailstate.com/custompages/pdf/soc/soc_26mg.pdf
+        pages: [21, 21]
+        layout: soccer_results
+        source: msu-soccer-record-book
+      # Through the first round of the NCAA Tournament; the second is under `added`.
+      - url: https://static.hailstate.com/custompages/pdf/soc/2026/26SOC_NOTES_GM21_ND_NCAAT.pdf
+        pages: [1, 1]
+        layout: soccer_schedule
+        source: msu-soccer-notes-2026
+
+coaches:
+  Mississippi State:
+    # The results of these two seasons name no coach; the record book's history and the notes do.
+    2025: Nick Zimmerman
+    2026: Kevin O'Brien
+
+# The 2025 table's abbreviations.
+names:
+  Jacksonville St.: Jacksonville State
+  Oklahoma St.: Oklahoma State
+
+# Neutral sites of the SEC Tournament.
+venues:
+  Ashton Brosnaham Soccer Complex: { city: Pensacola, state: FL }
+  Orange Beach Sportsplex: { city: Orange Beach, state: AL }
+
+# A match the record book, like its box score, has a day late: it was played on
+# Saturday evening, by State's preview and report.
+redated:
+  - { team: Mississippi State, date: 2019-08-25, opponent: BYU, to: 2019-08-24 }
+
+games:
+  # -------------------------------------------- the record book, corrected
+  # Each is as the official box score has it.
+  - { team: Mississippi State, date: 2024-09-29, opponent: LSU, score: [2, 0] }
+  # The notes leave off its conference star, but count it in their SEC record.
+  - { team: Mississippi State, date: 2026-11-01, opponent: Alabama, conference_game: true }
+  # -------------------------------------------- the SEC and NCAA tournaments
+  - { team: Mississippi State, date: 2018-11-09, opponent: Lipscomb, event: NCAA Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2019-11-03, opponent: Ole Miss, venue: Orange Beach Sportsplex, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2020-11-15, opponent: Vanderbilt, venue: Orange Beach Sportsplex, event: SEC Tournament, round: Second Round Game }
+  # Both overtimes were played, though the book has one: golden goals ended with 2021.
+  - { team: Mississippi State, date: 2022-10-30, opponent: Texas A&M, overtimes: 2, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2022-11-01, opponent: Alabama, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2022-11-11, opponent: New Mexico State, event: NCAA Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2022-11-18, opponent: Memphis, event: NCAA Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2023-10-31, opponent: Alabama, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2023-11-02, opponent: Arkansas, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Semifinal Game }
+  - { team: Mississippi State, date: 2023-11-11, opponent: Providence, event: NCAA Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2023-11-17, opponent: Brown, event: NCAA Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2023-11-19, opponent: Stanford, event: NCAA Tournament, round: Sweet Sixteen }
+  - { team: Mississippi State, date: 2024-11-05, opponent: Tennessee, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2024-11-07, opponent: South Carolina, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Semifinal Game }
+  - { team: Mississippi State, date: 2024-11-16, opponent: Southern, event: NCAA Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2024-11-22, opponent: Washington, event: NCAA Tournament, round: Second Round Game }
+  - { team: Mississippi State, date: 2024-11-24, opponent: Notre Dame, event: NCAA Tournament, round: Sweet Sixteen }
+  - { team: Mississippi State, date: 2025-11-02, opponent: Oklahoma, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2025-11-04, opponent: Arkansas, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Quarterfinal Game }
+  - { team: Mississippi State, date: 2025-11-06, opponent: LSU, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: Semifinal Game }
+  - { team: Mississippi State, date: 2025-11-15, opponent: Lipscomb, event: NCAA Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2026-11-08, opponent: Texas, venue: Ashton Brosnaham Soccer Complex, event: SEC Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2026-11-20, opponent: Samford, event: NCAA Tournament, round: First Round Game }
+  - { team: Mississippi State, date: 2026-11-27, opponent: Notre Dame, event: NCAA Tournament, round: Second Round Game }
+
+added:
+  # After the notes: State's box score.
+  - { team: Mississippi State, date: 2026-11-27, opponent: Notre Dame, side: away, score: [0, 4], status: final, source: msu-soccer-box-scores }

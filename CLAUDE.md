@@ -68,7 +68,9 @@ sports without structural change.
    (2023 on in full, the postseason of 2019, 2021 and 2022); Mississippi
    State softball's, from its record book and 2026 game notes, in
    `configs/imports/softball.yaml` (2015 on in full, the SEC and NCAA
-   tournaments from 2012; no --dump needed); Taylorsville
+   tournaments from 2012; no --dump needed), and its soccer's, from its
+   record book and 2026 match notes, in `configs/imports/soccer.yaml` (2018 on
+   in full; no --dump needed); Taylorsville
    baseball's playoff games (2006's final, and 2011 on) are the owner's own
    list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`),
    and so are Taylorsville softball's state championship series
@@ -94,7 +96,7 @@ sports without structural change.
    CONTRIBUTING.md, "Every July 1", has the steps.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
-   softball (done), Mississippi State soccer and volleyball, then football for
+   softball (done), Mississippi State soccer (games done) and volleyball, then football for
    Jones, MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
@@ -363,8 +365,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   Mississippi State and Southern Miss baseball: their
                                                   record books (read with pdftotext) and Wikipedia against
                                                   the legacy dump, into Postgres; --config
-                                                  softball.yaml (no --dump) for Mississippi
-                                                  State softball
+                                                  softball.yaml or soccer.yaml (no --dump)
+                                                  for Mississippi State softball or soccer
             listed_games.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   games the owner lists in full in a config
                                                   (Taylorsville baseball's playoffs; --config

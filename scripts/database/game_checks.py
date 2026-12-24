@@ -25,7 +25,10 @@ WHAT IS CHECKED.
              is one the sport can give; no tie where the sport had none; and
              a line score, where the source has one, is whole and adds up.
   overtimes  Only in a sport with overtime, once it had it, and with a
-             margin the overtimes allow.
+             margin the overtimes allow. In college soccer, a tie went two
+             and a golden goal won by one, until 2022; since then only a
+             tournament match has any, always two. A tournament tie, and
+             nothing else, has a shootout, which someone won.
   innings    A shortened game ended by its level's run rule; a home team can win an
              extra-inning game by four at most; seven scheduled innings are
              a doubleheader's.
@@ -49,6 +52,7 @@ SCORES = {
     "womens_basketball": (15, 150),
     "baseball": (0, 35),
     "softball": (0, 35),
+    "soccer": (0, 12),
 }
 # Regulation innings, and the run rules: {margin: how many innings before the last scheduled it can end a game}.
 INNINGS = {"baseball": (9, {10: 2}), "softball": (7, {8: 2})}
@@ -60,6 +64,8 @@ COLLEGE_OVERTIME = date(1995, 12, 1)
 TWO_POINT_OVERTIMES = ((2021, 3), (2019, 5))
 FOOTBALL_MARGIN = 8  # the most one overtime possession can win by: a touchdown and two points
 BASKETBALL_MARGIN = 15
+SOCCER_OVERTIMES = 2
+SOCCER_RULES = 2022  # from this season, no overtime but in a tournament, and none ended by a golden goal
 WALK_OFF = 4  # the most a home team can win by in extra innings: a grand slam from a tie
 
 
@@ -105,7 +111,11 @@ def score_faults(sport: str, g: dict, college: bool) -> list:
     out += [f"a score of {s} is out of range ({low} to {high})" for s in scores if not low <= s <= high]
     if sport == "football" and 1 in scores:
         out.append("a team can't score 1")
-    if scores[0] == scores[1] and not (sport == "football" and (not college or g["date"] < COLLEGE_OVERTIME)):
+    if (
+        scores[0] == scores[1]
+        and sport != "soccer"
+        and not (sport == "football" and (not college or g["date"] < COLLEGE_OVERTIME))
+    ):
         out.append("a tie, and the sport had none then")
     return out
 
@@ -113,6 +123,10 @@ def score_faults(sport: str, g: dict, college: bool) -> list:
 def overtime_faults(sport: str, g: dict, college: bool) -> list:
     """What is wrong with a game's overtimes: none in that sport, or that year, or a margin they don't allow."""
     n, margin = g.get("overtimes"), abs(g["home_score"] - g["away_score"])
+    if sport == "soccer":
+        return soccer_faults(g, n or 0, margin)
+    if g.get("home_shootout") is not None:
+        return [f"it has a shootout, which {sport} doesn't"]
     if not n:
         return []
     if sport in INNINGS:
@@ -128,6 +142,29 @@ def overtime_faults(sport: str, g: dict, college: bool) -> list:
     if margin > FOOTBALL_MARGIN:
         return [f"won by {margin} in overtime, more than one possession can give"]
     return []
+
+
+def soccer_faults(g: dict, n: int, margin: int) -> list:
+    """What is wrong with a college soccer match's `n` overtimes and shootout, won by `margin`."""
+    kicks, out = (g.get("home_shootout"), g.get("away_shootout")), []
+    golden = g["date"].year - (g["date"].month < 7) < SOCCER_RULES
+    if n > SOCCER_OVERTIMES:
+        out.append(f"{n} overtimes, more than the two there are")
+    if golden and n and margin > 1:
+        out.append(f"won by {margin} in overtime, which one goal ended")
+    if not margin and n < SOCCER_OVERTIMES and (golden or g["event"]):
+        out.append(f"a tie after {n} overtime(s), where two are played")
+    if not golden and n and not g["event"]:
+        out.append(f"overtime in a regular season match, which had none from {SOCCER_RULES}")
+    if not golden and n == 1:
+        out.append(f"one overtime, but both are played out from {SOCCER_RULES}")
+    if kicks == (None, None):
+        return out + (["a tournament tie, with no shootout"] if not margin and g["event"] else [])
+    if margin or not g["event"]:
+        out.append("a shootout, but it isn't a tournament match that was tied")
+    if None in kicks or kicks[0] == kicks[1]:
+        out.append(f"a shootout of {kicks[0]}-{kicks[1]}, which no one won")
+    return out
 
 
 def innings_faults(sport: str, g: dict, college: bool = True) -> list:

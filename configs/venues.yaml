@@ -71,6 +71,7 @@ venues:
       - { name: "Dunkin' Donuts Center", first: 2001-01-01, last: 2022-09-05 }
   Amon G. Carter Stadium: { city: Fort Worth, state: TX, opened: 1930, home: [TCU] }
   Arizona Stadium: { city: Tucson, state: AZ, opened: 1929, home: [Arizona] }
+  Ashton Brosnaham Soccer Complex: { city: Pensacola, state: FL, aliases: [Ashton Brosnaham Park] }
   Astrodome: { city: Houston, state: TX, opened: 1965, closed: 2008, home: [Houston Cougars] }
   AutoZone Park: { city: Memphis, state: TN, opened: 2000, home: [Memphis] }
   Autzen Stadium: { city: Eugene, state: OR, opened: 1967, home: [Oregon] }
@@ -499,6 +500,7 @@ venues:
     opened: 2002
     former_names:
       - { name: Reliant Stadium, last: 2014-02-28 }
+  Orange Beach Sportsplex: { city: Orange Beach, state: AL }
   Orleans Arena: { city: Las Vegas, state: NV, opened: 2003 }
   Pat Kenelly Diamond: { city: Hammond, state: LA, home: [SE Louisiana] }
   Pete Maravich Assembly Center: { city: Baton Rouge, state: LA, opened: 1972, home: [LSU] }
