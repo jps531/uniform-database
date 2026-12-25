@@ -299,6 +299,16 @@ def test_uniforms_listed_by_game_build(config):
         assert kit["games"] and kit["unshown"] == [] and all(g["number"] for g in kit["games"])
 
 
+def test_opponent_helmets_listed_by_game_build():
+    """The junior colleges' opponents need no dump either, so every helmet listed is checked against the inventory."""
+    import elements
+    import opponent_helmets
+
+    path = Path("configs/imports/juco_opponent_helmets.yaml")
+    for p in opponent_helmets.build(REPO, None, REPO / elements.INVENTORY, path)["programs"]:
+        assert p["games"]
+
+
 # --- logos and graphics ------------------------------------------------------
 
 

@@ -719,6 +719,15 @@ database (the college games; the high school games aren't in it): 846
 opponents given a helmet, 52 with a number, and 21 left to their own
 import; a second run changed nothing.
 
+The junior colleges aren't in the old database, so their opponents' helmets
+are listed game by game in `configs/imports/juco_opponent_helmets.yaml`
+(`--config`, no `--dump`), each game found in the database by its date and
+teams. Jones's 124 games are the site owner's picks (December 2026): where an
+opponent had several colors drawn by then, a new one may be an alternate, not
+a replacement, so each was chosen. Its games with EMCC, MGCCC and Northwest
+from 2011 are `left_out`, for those programs' own uniform imports; any other
+game not listed stops the load.
+
 **Mississippi State men's basketball** (`scripts/database/cbb_games.py`,
 configured by `configs/imports/cbb_basketball.yaml`). Every season the old
 database has, 38 of them from 1962-63 to 2026-27, is imported with its

@@ -20,6 +20,14 @@ other column. A game anywhere else (neutral, a bowl, a playoff) takes the
 column whose image is not one of the program's own. A game where that
 leaves no single answer must be settled in `games`.
 
+NO DUMP. A program the legacy database doesn't have (the junior colleges:
+`--config configs/imports/juco_opponent_helmets.yaml`) gives no `schema`,
+and its `games` list every game by date, with the `opponent` and its
+`helmet`, so no `--dump` is needed. `left_out` names the opponents left to
+their own import, each with the first season it covers. The load stops if
+the database has any other game of the program's that isn't listed, or a
+listed one isn't there.
+
 CHECKS. Every opponent image of every game must be matched (to a helmet or
 to `~`) under the team the game's opponent resolves to, and every matched
 image must be used; a helmet must be that team's drawn helmet in Marks; its
@@ -29,7 +37,8 @@ drawn only with numbers must be given one; and every `games` entry must
 be a game of its program. Anything off stops the import and is listed.
 
 LOAD. One transaction, after hs_games.py or cfb_games.py and elements.py.
-Each legacy game is found through its `legacy_rows` row, and its opponent's
+Each legacy game is found through its `legacy_rows` row (a listed one
+through its date and the two teams), and its opponent's
 appearance gets a combination of the opponent's program holding only the
 helmet, and a game number rule for the number shown; an opponent with no
 helmet gets none. An opponent that is itself a tracked program (Southern
@@ -79,15 +88,20 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
     """The config, with helmets parsed; exits on a malformed one."""
     cfg = common.load_yaml(root / path)
     programs = cfg.get("programs") or []
-    if not programs or any(set(p) != {"team", "schema"} for p in programs):
-        raise SystemExit(f"{path}: `programs` must list each program's `team` and `schema`.")
+    if not programs or any("team" not in p or not set(p) <= {"team", "schema", "left_out"} for p in programs):
+        raise SystemExit(f"{path}: `programs` must list each program's `team` and `schema`, or any `left_out`.")
+    listed = {p["team"] for p in programs if "schema" not in p}
     images = {
         team: {str(i): helmet(v) for i, v in (found or {}).items()} for team, found in (cfg.get("images") or {}).items()
     }
-    games = {
-        team: {str(day): helmet(v) for day, v in (found or {}).items()}
-        for team, found in (cfg.get("games") or {}).items()
-    }
+    games = {}
+    for team, found in (cfg.get("games") or {}).items():
+        if team in listed and any(not isinstance(v, dict) or set(v) != {"opponent", "helmet"} for v in found.values()):
+            raise SystemExit(f"{path}: each of {team}'s `games` has an `opponent` and a `helmet`.")
+        games[team] = {
+            str(day): {**v, "helmet": helmet(v["helmet"])} if team in listed else helmet(v)
+            for day, v in (found or {}).items()
+        }
     return {"programs": programs, "images": images, "games": games}
 
 
@@ -144,16 +158,60 @@ def number_problem(files: list, shell, order: list, number) -> str | None:
     return None
 
 
-def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dict:
+def helmet_problem(root: Path, drawn: dict, order: list, tracked: str, day: str, team: str, chosen) -> str | None:
+    """Why `team` can't show the helmet `chosen` in `tracked`'s game on `day`; None if it can, or has none."""
+    if chosen is None:
+        return None
+    files = drawn.get((team, chosen[0]))
+    if not files:
+        return f"{tracked} {day}: {team} has no helmet {chosen[0]!r} in Marks."
+    why = number_problem(files, compose.rule_shell(root, SPORT, tracked, season(day)), order, chosen[1])
+    return why and f"{tracked} {day}: {team} {chosen[0]} {why}."
+
+
+def listed_games(program: dict, listed: dict, index: dict, check, problems: list) -> dict:
+    """A program with no legacy schema: its games as the config lists them, and the opponents left to their own import."""
+    tracked, games = program["team"], []
+    for day, g in sorted(listed.items()):
+        team = resolve(index, g["opponent"])
+        why = (
+            check(tracked, day, team, g["helmet"])
+            if team
+            else (f"{tracked} {day}: opponent {g['opponent']!r} is not in configs/teams.yaml.")
+        )
+        if why:
+            problems.append(why)
+        else:
+            games.append({"id": None, "date": day, "team": team, "image": None, "helmet": g["helmet"], "how": "game"})
+    left_out = {}
+    for name, first in (program.get("left_out") or {}).items():
+        if (team := resolve(index, name)) is None:
+            problems.append(f"{tracked}: `left_out` {name!r} is not in configs/teams.yaml.")
+        left_out[team] = first
+    return {"team": tracked, "schema": None, "games": games, "left_out": left_out}
+
+
+def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG) -> dict:
     """Match every legacy game's opponent helmet; raises Problems listing everything to settle."""
     cfg = load_config(root, config)
     teams = common.load_teams(root)
     drawn = marks_helmets(root, inventory)
     order = compose.shell_order(root, SPORT)
     problems, used, programs = [], set(), []
+
+    def check(*game) -> str | None:
+        """helmet_problem for one game, against what is drawn."""
+        return helmet_problem(root, drawn, order, *game)
+
     for p in cfg["programs"]:
         tracked = p["team"]
         index = name_index(teams, college=not teams.get(tracked, {}).get("mshs"))
+        if "schema" not in p:
+            programs.append(listed_games(p, cfg["games"].get(tracked, {}), index, check, problems))
+            continue
+        if dump is None:
+            problems.append(f"{tracked}: its games are in the legacy database: give --dump.")
+            continue
         rows = legacy_dump.read_schema(dump, p["schema"])["game"]
         own = {image_id(g["home_helmet"]) for g in rows if g["location"] == "home"}
         own |= {image_id(g["away_helmet"]) for g in rows if g["location"] == "road"}
@@ -186,16 +244,9 @@ def build(root: Path, dump: Path, inventory: Path, config: Path = CONFIG) -> dic
             else:
                 chosen, how = cfg["images"][team][image], "image"
                 used.add((team, image))
-            if chosen is not None:
-                files = drawn.get((team, chosen[0]))
-                if not files:
-                    problems.append(f"{tracked} {day}: {team} has no helmet {chosen[0]!r} in Marks.")
-                    continue
-                shell = compose.rule_shell(root, SPORT, tracked, season(day))
-                why = number_problem(files, shell, order, chosen[1])
-                if why:
-                    problems.append(f"{tracked} {day}: {team} {chosen[0]} {why}.")
-                    continue
+            if why := check(tracked, day, team, chosen):
+                problems.append(why)
+                continue
             games.append({"id": g["gameID"], "date": day, "team": team, "image": image, "helmet": chosen, "how": how})
         problems += [f"games: {tracked} {day} is no game of the program." for day in sorted(set(settled) - days)]
         programs.append({"team": tracked, "schema": p["schema"], "games": games})
@@ -221,6 +272,33 @@ def report(result: dict, log=print) -> None:
 # ------------------------------------------------------------------ load
 
 
+def listed_game(cur, tracked: str, game: dict) -> int | None:
+    """The database's game of `tracked` against the listed game's opponent on its day, or None."""
+    return one(
+        cur,
+        "SELECT g.id FROM games g JOIN appearances a ON a.game_id = g.id JOIN teams t ON t.id = a.team_id "
+        "JOIN appearances b ON b.game_id = g.id JOIN teams o ON o.id = b.team_id "
+        "WHERE g.sport = %s AND g.played_on = %s AND t.name = %s AND o.name = %s",
+        (SPORT, game["date"], tracked, game["team"]),
+    )
+
+
+def unlisted(cur, program: dict) -> list:
+    """A problem for each game of a listed program in the database that is neither listed nor left out."""
+    cur.execute(
+        "SELECT g.played_on::text, o.name FROM games g JOIN appearances a ON a.game_id = g.id "
+        "JOIN teams t ON t.id = a.team_id JOIN appearances b ON b.game_id = g.id AND b.id <> a.id "
+        "JOIN teams o ON o.id = b.team_id WHERE g.sport = %s AND t.name = %s ORDER BY 1",
+        (SPORT, program["team"]),
+    )
+    days, left_out = {g["date"] for g in program["games"]}, program["left_out"]
+    return [
+        f"{program['team']} {day} {team}: is in the database, but not listed in `games`."
+        for day, team in cur.fetchall()
+        if day not in days and not (team in left_out and season(day) >= left_out[team])
+    ]
+
+
 def load(conn, result: dict) -> dict:
     """Write `result` in the caller's transaction; returns counts. Raises Problems if a game's opponent or a helmet is missing."""
     counts = Counter(dict.fromkeys([
@@ -233,12 +311,20 @@ def load(conn, result: dict) -> dict:
     problems = []
     with conn.cursor() as cur:
         for p in result["programs"]:
+            if p["schema"] is None:
+                problems += unlisted(cur, p)
             for g in p["games"]:
-                game = one(
-                    cur,
-                    "SELECT game_id FROM legacy_rows WHERE schema = %s AND \"table\" = 'game' AND legacy_id = %s",
-                    (p["schema"], str(g["id"])),
-                )
+                if p["schema"] is None:
+                    game = listed_game(cur, p["team"], g)
+                else:
+                    game = one(
+                        cur,
+                        "SELECT game_id FROM legacy_rows WHERE schema = %s AND \"table\" = 'game' AND legacy_id = %s",
+                        (p["schema"], str(g["id"])),
+                    )
+                if game is None and p["schema"] is None:
+                    problems.append(f"{p['team']} {g['date']}: no game against {g['team']} in the database.")
+                    continue
                 if game is None:
                     counts["legacy games not in the database"] += 1
                     continue
@@ -308,7 +394,7 @@ def main(argv=None, connector=connect) -> int:
         description=__doc__.split("\n\n")[1], formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("command", choices=("check", "load"))
-    parser.add_argument("--dump", required=True, help="the folder of legacy mysqldump files")
+    parser.add_argument("--dump", help="the folder of legacy mysqldump files; not needed if no program has a `schema`")
     parser.add_argument("--config", help=f"the matching config, from the project root (default: {CONFIG})")
     parser.add_argument("--inventory", help=f"the inventory to read helmets from (default: {elements.INVENTORY})")
     parser.add_argument("--database-url", help="for load: the database (default: DATABASE_URL)")
@@ -319,7 +405,7 @@ def main(argv=None, connector=connect) -> int:
     inventory = Path(args.inventory) if args.inventory else root / elements.INVENTORY
     config = Path(args.config) if args.config else CONFIG
     try:
-        result = build(root, Path(args.dump).expanduser(), inventory, config)
+        result = build(root, Path(args.dump).expanduser() if args.dump else None, inventory, config)
     except Problems as e:
         print(f"{len(e.lines)} problem(s) to settle in {config.as_posix()}:")
         for line in e.lines:

@@ -51,7 +51,9 @@ sports without structural change.
    (game, combination, jersey, seasons, program; each may name a player) and
    bowl and season patches. Their opponents' helmets come from the dump's
    opponent images, matched to Marks in `configs/imports/opponent_helmets.yaml`
-   (`scripts/database/opponent_helmets.py`). Mississippi State men's
+   (`scripts/database/opponent_helmets.py`); the junior colleges' opponents are
+   listed game by game in `juco_opponent_helmets.yaml` (`--config`, no --dump;
+   Jones done). Mississippi State men's
    basketball's games are done from its media guide (through 2009-10) and
    CollegeBasketballData (`scripts/database/cbb_games.py`,
    `configs/imports/cbb_basketball.yaml`), and its uniforms through
@@ -404,7 +406,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
-                                                  game, from the dump's opponent images
+                                                  game, from the dump's opponent images; --config
+                                                  juco_opponent_helmets.yaml (no --dump) for the
+                                                  junior colleges'
             seeds.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   both teams' tournament seeds, from a
                                                   sport's reviewed config, onto its games
