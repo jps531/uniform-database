@@ -410,6 +410,7 @@ dump in the `--dump` folder.
 ```
 uv run scripts/database/opponent_helmets.py check --dump DIR           # match every game; writes nothing
 uv run scripts/database/opponent_helmets.py load --dump DIR --apply    # write
+uv run scripts/database/opponent_helmets.py load --config configs/imports/juco_opponent_helmets.yaml --apply    # the junior colleges', listed game by game
 ```
 
 `listed_games.py` imports a program whose games the owner lists in full, with
