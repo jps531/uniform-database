@@ -1,0 +1,59 @@
+# What the junior college football programs wore, for
+# scripts/database/hs_uniforms.py --config configs/imports/juco_uniforms.yaml.
+#
+# SOURCE. The owner's own records: a graphic of each season's games, whose
+# totals agree with the season's uniform records graphic, and a list for 2026.
+# The legacy database has no junior college football.
+#
+# GAMES. Each game's helmet, jersey and pants, by date.
+
+sport: football
+reviewed_by: jps531
+slots: [helmet, jersey, pants]
+
+programs:
+  - team: Jones
+    numbers:
+      - { number: "1" }
+    games:
+      # 2023
+      2023-09-07: [2021 Gold, 2020 White, 2020 Gold]
+      2023-09-14: [2021 Gold, 2020 White, 2020 Gold]
+      2023-09-21: [2022 Cardinal, 2020 Cardinal, 2020 Gold]
+      2023-09-28: [2022 Cardinal, 2020 Cardinal, 2020 Gold]
+      2023-10-05: [2022 Cardinal, 2020 Cardinal, 2020 Gold]
+      2023-10-12: [2022 Cardinal, 2020 Cardinal, 2020 Gold]
+      2023-10-21: [2021 Gold, 2020 White, 2020 Gold]
+      2023-10-28: [2022 Cardinal, 2020 Cardinal, 2020 Gold]
+      2023-11-02: [2022 Cardinal, 2020 Cardinal, 2020 Gold]
+      # 2024
+      2024-08-29: [2024 Gold, 2024 Cardinal, 2024 Gold]
+      2024-09-05: [2024 Gold, 2024 Cardinal, 2024 Gold]
+      2024-09-12: [2024 Gold, 2024 White, 2024 Gold]
+      2024-09-19: [2024 Gold, 2024 Cardinal, 2024 Gold]
+      2024-09-26: [2024 Gold, 2024 White, 2024 Gold]
+      2024-10-10: [2024 Gold, 2024 White, 2024 Gold]
+      2024-10-19: [2024 Gold, 2024 Cardinal, 2024 Gold]
+      2024-10-24: [2024 Cardinal, 2024 Cardinal, 2024 Gold]
+      2024-10-31: [2024 Gold, 2024 White, 2024 Gold]
+      # 2025
+      2025-08-28: [2024 Cardinal, 2024 White, 2025 Cardinal]
+      2025-09-04: [2024 Cardinal, 2024 White, 2025 Cardinal]
+      2025-09-11: [2024 Cardinal, 2024 Cardinal, 2025 Cardinal]
+      2025-09-18: [2024 Cardinal, 2024 White, 2025 Cardinal]
+      2025-09-27: [2024 Gold, 2024 Cardinal, 2024 Gold]
+      2025-10-09: [2024 Gold, 2024 Cardinal, 2024 Gold]
+      2025-10-16: [2024 Cardinal, 2024 Cardinal, 2025 Cardinal]
+      2025-10-25: [2024 Gold, 2024 White, 2024 Gold]
+      2025-10-30: [2024 Gold, 2024 Cardinal, 2025 Cardinal]
+      # 2026
+      2026-08-27: [2024 Cardinal, 2024 Cardinal, 2025 Cardinal]
+      2026-09-03: [2024 Cardinal, 2024 White, 2025 Cardinal]
+      2026-09-10: [2024 Cardinal, 2024 Cardinal, 2025 Cardinal]
+      2026-09-17: [2024 Cardinal, 2024 Cardinal, 2024 Gold]
+      2026-09-24: [2024 Cardinal, 2024 White, 2025 Cardinal]
+      2026-10-03: [2024 Gold, 2024 Cardinal, 2025 Cardinal]
+      2026-10-08: [2024 Gold, 2024 White, 2025 Cardinal]
+      2026-10-15: [2024 Gold, 2024 White, 2024 Gold]
+      2026-10-22: [2024 Gold, 2024 Cardinal, 2024 Gold]
+      2026-10-29: [2024 Cardinal, 2024 White, 2025 Cardinal]
