@@ -6,6 +6,9 @@
 # The legacy database has no junior college football.
 #
 # GAMES. Each game's helmet, jersey and pants, by date.
+#
+# FILES. Jones's 2024 Gold helmet had a Cats front bumper in 2024 and a JC one
+# from 2025.
 
 sport: football
 reviewed_by: jps531
@@ -15,6 +18,9 @@ programs:
   - team: Jones
     numbers:
       - { number: "1" }
+    files:
+      - { element: 2024 Gold, slot: helmet, seasons: [2024, 2024], file: 2024 Gold Speedflex Cats }
+      - { element: 2024 Gold, slot: helmet, seasons: [2025, 2026], file: 2024 Gold Speedflex JC }
     games:
       # 2023
       2023-09-07: [2021 Gold, 2020 White, 2020 Gold]
