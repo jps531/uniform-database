@@ -3,8 +3,8 @@
 #
 # SOURCE. The owner's own records: a graphic of each season's games, whose
 # totals agree with the season's uniform records graphic from 2023 to 2025,
-# and a list for 2026.
-# The legacy database has no junior college football.
+# and lists for 2010 and 2026. The legacy database has no junior college
+# football.
 #
 # GAMES. Each game's helmet, jersey and pants, by date.
 #
@@ -23,6 +23,16 @@ programs:
       - { element: 2024 Gold, slot: helmet, seasons: [2024, 2024], file: 2024 Gold Speedflex Cats }
       - { element: 2024 Gold, slot: helmet, seasons: [2025, 2026], file: 2024 Gold Speedflex JC }
     games:
+      # 2010
+      2010-09-02: [2010 Cardinal, 2010 White, 2010 Gold]
+      2010-09-09: [2010 Cardinal, 2010 White, 2010 Gold]
+      2010-09-18: [2010 Cardinal, 2010 Cardinal, 2010 Gold]
+      2010-09-23: [2010 Cardinal, 2010 Cardinal, 2010 Gold]
+      2010-09-30: [2010 Cardinal, 2010 Cardinal, 2010 Gold]
+      2010-10-09: [2010 Cardinal, 2010 Cardinal, 2010 Gold]
+      2010-10-14: [2010 Cardinal, 2010 White, 2010 Gold]
+      2010-10-23: [2010 Cardinal, 2010 White, 2010 Gold]
+      2010-10-30: [2010 Cardinal, 2010 Cardinal, 2010 Gold]
       # 2011
       2011-09-01: [2011 White, 2011 Cardinal, 2011 Gray]
       2011-09-08: [2011 White, 2011 Cardinal, 2011 Gray]

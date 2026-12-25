@@ -728,6 +728,17 @@ a replacement, so each was chosen. Its games with EMCC, MGCCC and Northwest
 from 2011 are `left_out`, for those programs' own uniform imports; any other
 game not listed stops the load.
 
+**What the junior colleges wore** is listed game by game in
+`configs/imports/juco_uniforms.yaml` (`hs_uniforms.py --config`, no
+`--dump`), from the site owner's season graphics, with lists for 2010 and
+2026: Jones's 159 games. Its jerseys are drawn only as #1. Its 2024 Gold
+helmet shows a Cats front bumper in 2024 and a JC one since (`files`). Where a
+graphic and Jones's own pages differ, the pages are kept: 37-13, not 37-17,
+over Pearl River in 2020; 27-21, not 27-17, over Southwest in 2023; and
+October 23, not 24, for Co-Lin in 2014. The graphic showed that 2012's game
+with Hinds was in Raymond, as its box score says; the schedule page has it at
+home.
+
 **Mississippi State men's basketball** (`scripts/database/cbb_games.py`,
 configured by `configs/imports/cbb_basketball.yaml`). Every season the old
 database has, 38 of them from 1962-63 to 2026-27, is imported with its
