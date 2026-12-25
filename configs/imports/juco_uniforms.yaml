@@ -199,3 +199,452 @@ programs:
       2026-10-15: [2024 Gold, 2024 White, 2024 Gold]
       2026-10-22: [2024 Gold, 2024 Cardinal, 2024 Gold]
       2026-10-29: [2024 Cardinal, 2024 White, 2025 Cardinal]
+  - team: MGCCC
+    numbers:
+      - { number: "1" }
+    games:
+      # 2011
+      2011-09-01: [2011 Navy, 2011 Navy, 2011 Navy]  # EMCC
+      2011-09-08: [2011 Navy, 2011 White, 2011 Navy]  # MS Delta
+      2011-09-15: [2011 Navy, 2011 Navy, 2011 Navy]  # Jones
+      2011-09-22: [2011 Navy, 2011 White, 2011 Navy]  # Southwest
+      2011-09-29: [2011 Navy, 2011 White, 2011 White]  # Pearl River
+      2011-10-08: [2011 Navy, 2011 White, 2011 Navy]  # East Central
+      2011-10-15: [2011 Navy, 2011 White, 2011 Navy]  # Co-Lin
+      2011-10-22: [2011 Navy, 2011 Navy, 2011 Navy]  # Coahoma
+      2011-10-29: [2011 Navy, 2011 Navy, 2011 Navy]  # Hinds
+      2011-11-05: [2011 Navy, 2011 Navy, 2011 Navy]  # Northeast
+      2011-11-12: [2011 Navy, 2011 White, 2011 Navy]  # EMCC
+      2011-12-04: [2011 Navy, 2011 Navy, 2011 Navy]  # Blinn
+      # 2012
+      2012-09-01: [2011 Navy, 2011 Navy, 2011 Navy]  # Coahoma
+      2012-09-06: [2011 Navy, 2011 White, 2011 Navy]  # Holmes
+      2012-09-13: [2011 Navy, 2012 Gold, 2012 Gold]  # Hinds
+      2012-09-22: [2011 Navy, 2011 White, 2011 Navy]  # Jones
+      2012-09-27: [2011 Navy, 2011 Navy, 2011 Navy]  # Northeast
+      2012-10-04: [2012 White, 2011 White, 2011 White]  # Pearl River
+      2012-10-13: [2012 White, 2011 White, 2012 Gold]  # Southwest
+      2012-10-20: [2011 Navy, 2012 Gold, 2011 Navy]  # Co-Lin
+      2012-10-27: [2011 Navy, 2011 Navy, 2011 Navy]  # East Central
+      2012-11-03: [2011 Navy, 2012 Gold, 2012 Gold]  # Northwest
+      2012-11-10: [2012 White, 2012 Gold, 2011 White]  # Co-Lin
+      # 2013
+      2013-08-29: [2011 Navy, 2011 Navy, 2011 Navy]  # Coahoma
+      2013-09-05: [2011 Navy, 2012 Gold, 2011 Navy]  # Holmes
+      2013-09-12: [2011 Navy, 2012 Gold, 2012 Gold]  # Hinds
+      2013-09-19: [2011 Navy, 2011 White, 2011 White]  # Jones
+      2013-09-26: [2011 Navy, 2011 White, 2011 Navy]  # Northeast
+      2013-10-03: [2011 Navy, 2011 White, 2011 Navy]  # Pearl River
+      2013-10-10: [2012 White, 2011 Navy, 2011 White]  # Southwest
+      2013-10-19: [2011 Navy, 2012 Gold, 2011 Navy]  # Co-Lin
+      2013-10-24: [2012 White, 2011 White, 2011 Navy]  # East Central
+      2013-11-02: [2011 Navy, 2012 Gold, 2011 Navy]  # EMCC
+      # 2014
+      2014-08-28: [2014 Navy, 2011 Navy, 2011 White]  # Northeast
+      2014-09-04: [2014 Navy, 2012 Gold, 2011 Navy]  # Northwest
+      2014-09-11: [2012 White, 2011 White, 2012 Gold]  # East Central
+      2014-09-18: [2012 White, 2011 White, 2011 White]  # Hinds
+      2014-09-25: [2014 Navy, 2012 Gold, 2012 Gold]  # Jones
+      2014-10-02: [2012 White, 2011 Navy, 2012 Gold]  # Southwest
+      2014-10-11: [2012 White, 2011 Navy, 2011 Navy]  # Pearl River
+      2014-10-18: [2012 White, 2012 Gold, 2011 White]  # Co-Lin
+      2014-10-25: [2014 Navy, 2011 White, 2011 Navy]  # Itawamba
+      2014-11-01: [2014 Navy, 2011 White, 2011 White]  # EMCC
+      # 2015
+      2015-08-27: [2015 White, 2015 White, 2015 White]  # Northeast
+      2015-09-03: [2014 Navy, 2012 Gold, 2012 Gold]  # Northwest
+      2015-09-10: [2015 Silver, 2015 Gray, 2015 Gray]  # East Central
+      2015-09-17: [2015 Silver, 2015 White, 2011 Navy]  # Hinds
+      2015-09-24: [2015 White, 2015 White, 2015 White]  # Jones
+      2015-10-01: [2014 Navy, 2015 White, 2015 Gray]  # Southwest
+      2015-10-08: [2015 Silver, 2011 Navy, 2011 Navy]  # Pearl River
+      2015-10-15: [2015 White, 2015 White, 2012 Gold]  # Co-Lin
+      2015-10-24: [2014 Navy, 2015 Gray, 2011 Navy]  # Itawamba
+      2015-10-31: [2015 White, 2011 Navy, 2015 White]  # Itawamba
+      2015-11-07: [2015 Silver, 2015 Gray, 2015 Gray]  # Northwest
+      # 2016
+      2016-09-01: [2014 Navy, 2015 White, 2012 Gold]  # Itawamba
+      2016-09-08: [2015 Silver, 2015 Gray, 2015 Gray]  # EMCC
+      2016-09-15: [2015 White, 2011 Navy, 2015 White]  # Co-Lin
+      2016-09-22: [2014 Navy, 2015 White, 2015 Gray]  # East Central
+      2016-09-29: [2015 Silver, 2011 Navy, 2015 Gray]  # Hinds
+      2016-10-06: [2015 White, 2015 White, 2011 Navy]  # MS Delta
+      2016-10-13: [2015 White, 2015 White, 2015 White]  # Southwest
+      2016-10-22: [2015 Silver, 2011 Navy, 2011 Navy]  # Pearl River
+      2016-10-27: [2015 White, 2015 White, 2015 White]  # Jones
+      2016-11-05: [2015 Silver, 2015 White, 2015 White]  # EMCC
+      # 2017
+      2017-08-31: [2015 White, 2015 White, 2015 White]  # Itawamba
+      2017-09-07: [2015 Silver, 2015 White, 2015 Gray]  # EMCC
+      2017-09-14: [2014 Navy, 2015 White, 2011 Navy]  # Co-Lin
+      2017-09-21: [2017 Gold A, 2011 Navy, 2012 Gold]  # East Central
+      2017-09-28: [2014 Navy, 2015 White, 2011 Navy]  # Hinds
+      2017-10-05: [2015 White, 2012 Gold, 2015 White]  # MS Delta
+      2017-10-12: [2015 Silver, 2015 Gray, 2015 Gray]  # Southwest
+      2017-10-21: [2015 White, 2015 White, 2015 White]  # Pearl River
+      2017-10-28: [2017 Gold B, 2015 White, 2012 Gold]  # Jones
+      # 2018
+      2018-08-30: [2018 White, 2018 Navy, 2015 White]  # MS Delta
+      2018-09-06: [2018 White, 2015 White, 2015 White]  # Coahoma
+      2018-09-13: [2015 Silver, 2018 Navy, 2015 Gray]  # Holmes
+      2018-09-20: [2015 Silver, 2015 Gray, 2011 Navy]  # Jones
+      2018-09-27: [2018 White, 2018 Navy, 2011 Navy]  # Co-Lin
+      2018-10-04: [2018 White, 2015 White, 2012 Gold]  # Southwest
+      2018-10-11: [2018 White, 2015 White, 2015 White]  # East Central
+      2018-10-20: [2018 Gold, 2015 White, 2012 Gold]  # Pearl River
+      2018-10-27: [2015 Silver, 2018 Navy, 2011 Navy]  # Hinds
+      # 2019
+      2019-08-29: [2019 Navy, 2015 Gray, 2011 Navy]  # MS Delta
+      2019-09-05: [2018 White, 2019 White, 2015 White]  # Coahoma
+      2019-09-12: [2015 Silver, 2019 White, 2011 Navy]  # Holmes
+      2019-09-19: [2015 Silver, 2018 Navy, 2011 Navy]  # Jones
+      2019-09-26: [2015 Silver, 2019 White, 2015 Gray]  # Co-Lin
+      2019-10-05: [2015 Silver, 2018 Navy, 2015 Gray]  # Southwest
+      2019-10-10: [2015 Silver, 2019 White, 2015 White]  # East Central
+      2019-10-17: [2018 Gold, 2018 Navy, 2012 Gold]  # Pearl River
+      2019-10-24: [2015 Silver, 2015 Gray, 2011 Navy]  # Hinds
+      2019-11-02: [2015 Silver, 2018 Navy, 2011 Navy]  # EMCC
+      2019-11-09: [2015 Silver, 2019 White, 2015 Gray]  # Northwest
+      2019-12-05: [2015 Silver, 2018 Navy, 2015 Gray]  # Lackawanna
+      # 2020
+      2020-10-01: [2019 Navy, 2019 White, 2011 Navy]  # Pearl River
+      2020-10-08: [2019 Navy, 2015 Gray, 2011 Navy]  # Hinds
+      2020-10-22: [2015 Silver, 2019 White, 2015 Gray]  # East Central
+      2020-11-13: [2015 Silver, 2019 White, 2011 Navy]  # Southwest
+      2020-11-19: [2015 Silver, 2019 White, 2015 Gray]  # Jones
+      2020-12-05: [2015 Silver, 2019 White, 2011 Navy]  # Northwest
+      # 2021
+      2021-09-02: [2015 Silver, 2019 White, 2011 Navy]  # Holmes
+      2021-09-09: [2015 Silver, 2019 White, 2015 Gray]  # Northeast
+      2021-09-16: [2021 White, 2019 White, 2021 White]  # Pearl River
+      2021-09-23: [2021 White, 2019 White, 2011 Navy]  # Hinds
+      2021-09-30: [2021 White, 2019 White, 2015 Gray]  # Co-Lin
+      2021-10-07: [2021 White, 2018 Navy, 2021 White]  # East Central
+      2021-10-14: [2021 White, 2018 Navy, 2011 Navy]  # Northwest
+      2021-10-21: [2021 White, 2019 White, 2012 Gold]  # Jones
+      2021-10-30: [2015 Silver, 2018 Navy, 2015 Gray]  # Southwest
+      # 2022
+      2022-09-01: [2022 Navy, 2022 Gold, 2011 Navy]  # Northwest
+      2022-09-08: [2022 Navy, 2022 Gray, 2011 Navy]  # Itawamba
+      2022-09-15: [2021 White, 2022 Gray, 2022 White]  # Southwest
+      2022-09-22: [2021 White, 2022 White, 2022 Gray]  # EMCC
+      2022-09-29: [2021 White, 2022 White, 2022 Gold]  # Pearl River
+      2022-10-06: [2022 Navy, 2022 Gold, 2022 Gold]  # Co-Lin
+      2022-10-15: [2015 Silver, 2018 Navy, 2022 Gray]  # East Central
+      2022-10-20: [2021 White, 2018 Navy, 2011 Navy]  # Hinds
+      2022-10-27: [2021 White, 2022 White, 2022 White]  # Jones
+      2022-11-05: [2021 White, 2022 Gold, 2022 White]  # EMCC
+      # 2023
+      2023-09-09: [2022 Navy, 2018 Navy, 2011 Navy]  # Northwest
+      2023-09-14: [2022 Navy, 2022 Gray, 2022 Gray]  # Itawamba
+      2023-09-21: [2022 Navy, 2022 White, 2022 Gray]  # Southwest
+      2023-09-28: [2022 Navy, 2022 Gold, 2022 Gold]  # EMCC
+      2023-10-05: [2021 White, 2022 White, 2022 White]  # Pearl River
+      2023-10-12: [2021 White, 2022 White, 2022 White]  # Co-Lin
+      2023-10-19: [2021 White, 2022 White, 2022 Gold]  # East Central
+      2023-10-28: [2021 White, 2018 Navy, 2022 White]  # Hinds
+      2023-11-02: [2022 Navy, 2022 Gray, 2022 Gray]  # Jones
+      2023-11-11: [2022 Navy, 2022 Gold, 2022 Gold]  # EMCC
+  - team: EMCC
+    numbers:
+      - { number: "1" }
+    games:
+      # 2011
+      2011-09-01: [2011 Black, 2011 White, 2011 White]  # MGCCC
+      2011-09-08: [2011 Black, 2011 White, 2011 White]  # Hinds
+      2011-09-15: [2011 White, 2011 White, 2011 White]  # Northwest
+      2011-09-22: [2011 Black, 2011 Red, 2011 Red]  # Itawamba
+      2011-09-29: [2011 White, 2011 Black, 2011 Black]  # Coahoma
+      2011-10-08: [2011 White, 2011 White, 2011 White]  # Northeast
+      2011-10-15: [2011 White, 2011 Red, 2011 Red]  # Pearl River
+      2011-10-22: [2011 White, 2011 White, 2011 White]  # MS Delta
+      2011-10-27: [2011 Black, 2011 White, 2011 Black]  # Holmes
+      2011-11-05: [2011 White, 2011 White, 2011 White]  # Hinds
+      2011-11-12: [2011 White, 2011 Red, 2011 Red]  # MGCCC
+      2011-12-03: [2011 White, 2011 White, 2011 White]  # Arizona Western
+      # 2012
+      2012-09-01: [2011 White, 2012 White, 2012 White]  # Pearl River
+      2012-09-06: [2011 White, 2012 White, 2011 Red]  # East Central
+      2012-09-13: [2011 White, 2012 White, 2011 Red]  # Southwest
+      2012-09-20: [2011 Black, 2012 Black, 2012 Black]  # MS Delta
+      2012-09-27: [2011 White, 2012 White, 2012 White]  # Coahoma
+      2012-10-06: [2011 Black, 2011 Red, 2011 Red]  # Holmes
+      2012-10-11: [2011 White, 2012 White, 2012 White]  # Northeast
+      2012-10-18: [2011 Black, 2012 Black, 2012 Black]  # Northwest
+      2012-10-27: [2011 Black, 2012 White, 2012 Black]  # Itawamba
+      2012-11-03: [2011 White, 2011 Red, 2012 White]  # Co-Lin
+      # 2013
+      2013-08-29: [2011 Black, 2012 Black, 2012 Black]  # Pearl River
+      2013-09-05: [2013 Red, 2013 Gray, 2013 Gray]  # East Central
+      2013-09-12: [2013 White, 2011 Red, 2012 White]  # Southwest
+      2013-09-19: [2013 White, 2012 White, 2011 Red]  # MS Delta
+      2013-09-28: [2013 Red, 2011 Red, 2011 Red]  # Coahoma
+      2013-10-03: [2011 Black, 2012 White, 2012 Black]  # Holmes
+      2013-10-10: [2013 White, 2012 Black, 2012 White]  # Northeast
+      2013-10-17: [2013 Red, 2013 Gray, 2011 Red]  # Northwest
+      2013-10-24: [2011 Black, 2012 Black, 2012 Black]  # Itawamba
+      2013-11-02: [2013 White, 2012 White, 2012 White]  # MGCCC
+      2013-11-09: [2011 Black, 2011 Red, 2011 Red]  # Jones
+      2013-12-08: [2013 White, 2011 Red, 2011 Red]  # Georgia Military
+      # 2014
+      2014-08-28: [2014 White A, 2013 Gray, 2012 White]  # Southwest
+      2014-09-04: [2011 Black, 2012 Black, 2012 Black]  # Co-Lin
+      2014-09-11: [2014 White A, 2014 White A, 2012 White]  # Coahoma
+      2014-09-18: [2014 White A, 2014 Red, 2014 Red]  # Northeast
+      2014-09-25: [2014 White A, 2013 Gray, 2013 Gray]  # Itawamba
+      2014-10-04: [2014 Red, 2014 White A, 2012 White]  # Jones
+      2014-10-09: [2014 Silver, 2014 Red, 2013 Gray]  # Holmes
+      2014-10-16: [2011 Black, 2012 White, 2012 Black]  # Northwest
+      2014-10-23: [2014 Silver, 2012 Black, 2013 Gray]  # MS Delta
+      2014-11-01: [2011 Black, 2014 Red, 2012 Black]  # MGCCC
+      2014-11-08: [2014 Red, 2014 White A, 2011 Red]  # Co-Lin
+      2014-12-07: [2014 White B, 2014 White B, 2015 White A]  # Iowa Western
+      # 2015
+      2015-08-27: [2015 Gray A, 2015 Gray, 2015 Gray]  # Southwest
+      2015-09-03: [2015 Black B, 2015 White B, 2015 White A]  # Co-Lin
+      2015-09-10: [2014 White A, 2015 White A, 2015 White B]  # Coahoma
+      2015-09-17: [2014 White A, 2015 White A, 2015 Red A]  # Northeast
+      2015-09-26: [2014 Red, 2015 Red, 2015 Red B]  # Itawamba
+      2015-10-01: [2014 Silver, 2015 Red, 2015 Black]  # Jones
+      2015-10-08: [2015 Gray B, 2015 White B, 2015 Gray]  # Holmes
+      2015-10-15: [2015 Black A, 2015 Black, 2015 Black]  # Northwest
+      2015-10-22: [2015 Black A, 2015 White A, 2015 Black]  # MS Delta
+      # 2016
+      2016-09-01: [2014 Silver, 2015 Red, 2015 Black]  # Jones
+      2016-09-08: [2014 White A, 2016 Red, 2015 White B]  # MGCCC
+      2016-09-15: [2014 White A, 2016 Gray, 2016 Gray]  # Northeast
+      2016-09-22: [2014 Red, 2015 White A, 2015 Red A]  # Itawamba
+      2016-09-29: [2015 Black A, 2016 Black, 2016 Black]  # MS Delta
+      2016-10-06: [2014 White A, 2015 White A, 2016 Gray]  # Holmes
+      2016-10-15: [2016 Red, 2016 Red, 2015 Red A]  # Northwest
+      2016-10-20: [2014 Silver, 2015 White B, 2016 Black]  # Coahoma
+      2016-10-27: [2015 Black A, 2015 Black, 2015 Black]  # Hinds
+      2016-11-05: [2015 Black A, 2015 Red, 2015 Black]  # MGCCC
+      2016-11-12: [2016 White A, 2015 Black, 2015 White B]  # Northwest
+      2016-12-04: [2016 White B, 2015 White B, 2015 White A]  # Kilgore
+      # 2017
+      2017-08-31: [2014 White A, 2015 White A, 2015 White B]  # Jones
+      2017-09-07: [2015 Black A, 2017 Black, 2017 Black]  # MGCCC
+      2017-09-14: [2011 Black, 2015 Gray, 2016 Black]  # Northeast
+      2017-09-21: [2014 Red, 2016 Red, 2015 Red A]  # Itawamba
+      2017-09-28: [2014 White A, 2016 Gray, 2016 Gray]  # MS Delta
+      2017-10-05: [2017 Chrome A, 2016 Black, 2016 Black]  # Holmes
+      2017-10-12: [2015 Black A, 2017 Black, 2015 Black]  # Northwest
+      2017-10-21: [2017 Chrome A, 2015 White B, 2015 White A]  # Coahoma
+      2017-10-28: [2014 Red, 2015 White A, 2015 Red A]  # Hinds
+      2017-11-04: [2014 White A, 2015 White A, 2015 White B]  # Jones
+      2017-11-11: [2017 Chrome C, 2015 Red, 2015 Red B]  # Northwest
+      2017-12-03: [2014 White A, 2016 Red, 2015 Red A]  # Arizona Western
+      # 2018
+      2018-08-30: [2015 Black A, 2015 Black, 2016 Black]  # Hinds
+      2018-09-06: [2018 Red, 2016 Gray, 2015 Red A]  # Pearl River
+      2018-09-13: [2018 Red, 2015 White A, 2015 Red B]  # Itawamba
+      2018-09-20: [2014 White A, 2015 White A, 2015 White B]  # MS Delta
+      2018-09-27: [2014 White A, 2015 White A, 2015 White B]  # East Central
+      2018-10-04: [2014 Red, 2015 White A, 2015 Red A]  # Northwest
+      2018-10-13: [2018 Chrome, 2015 White B, 2015 White A]  # Holmes
+      2018-10-18: [2014 White A, 2016 Red, 2015 White B]  # Coahoma
+      2018-10-25: [2014 Red, 2015 White B, 2015 Red B]  # Northeast
+      2018-11-03: [2015 Black A, 2015 Red, 2015 Black]  # Co-Lin
+      2018-11-10: [2014 White A, 2016 Gray, 2016 Gray]  # Jones
+      2018-11-29: [2014 White A, 2016 Red, 2015 White B]  # Garden City
+      # 2019
+      2019-08-29: [2019 Red, 2016 Gray, 2016 Gray]  # Hinds
+      2019-09-05: [2014 White A, 2015 White A, 2015 White B]  # Pearl River
+      2019-09-12: [2019 Black, 2016 Black, 2017 Black]  # Itawamba
+      2019-09-19: [2014 White A, 2015 White A, 2015 Red A]  # MS Delta
+      2019-09-26: [2014 White A, 2016 Red, 2015 White B]  # East Central
+      2019-10-03: [2011 Black, 2015 Red, 2015 Black]  # Northwest
+      2019-10-10: [2019 Red, 2015 White A, 2015 Red A]  # Holmes
+      2019-10-17: [2014 White A, 2015 White A, 2015 White A]  # Coahoma
+      2019-10-26: [2014 White A, 2015 Black, 2015 White A]  # Northeast
+      2019-11-02: [2011 Black, 2019 White, 2016 Black]  # MGCCC
+      # 2021
+      2021-09-02: [2014 White A, 2021 Red, 2015 White B]  # East Central
+      2021-09-09: [2021 Red, 2015 White A, 2015 White B]  # Southwest
+      2021-09-16: [2014 White A, 2016 Gray, 2016 Gray]  # MS Delta
+      2021-09-23: [2021 Red, 2021 Red, 2015 Red A]  # Holmes
+      2021-09-30: [2021 Black Scooba Tech, 2016 Black, 2016 Black]  # Northwest
+      2021-10-09: [2014 White A, 2015 Black, 2021 White]  # Northeast
+      2021-10-14: [2014 White A, 2015 White A, 2015 White B]  # Coahoma
+      2021-10-21: [2021 Black Scooba Tech, 2019 White, 2017 Black]  # Co-Lin
+      2021-10-28: [2021 Red, 2015 White A, 2015 Red A]  # Itawamba
+      2021-11-06: [2014 White A, 2021 Red, 2015 White A]  # Hinds
+      # 2022
+      2022-09-01: [2021 Red, 2021 Red, 2015 White B]  # Co-Lin
+      2022-09-08: [2022 White, 2016 Gray, 2016 Gray]  # Jones
+      2022-09-15: [2022 White, 2015 White A, 2015 White B]  # Holmes
+      2022-09-22: [2021 Red, 2021 Red, 2015 Red A]  # MGCCC
+      2022-09-29: [2011 Black, 2015 Red, 2015 Black]  # Northwest
+      2022-10-06: [2011 Black, 2017 Black, 2017 Black]  # Coahoma
+      2022-10-13: [2021 Red, 2015 White A, 2015 Red A]  # Northeast
+      2022-10-22: [2014 White A, 2015 Black, 2015 White B]  # Itawamba
+      2022-10-27: [2014 White A, 2015 White A, 2016 Gray]  # MS Delta
+      2022-11-05: [2022 Black, 2019 White, 2021 White]  # MGCCC
+      2022-11-12: [2021 Red, 2015 White A, 2015 White B]  # Northwest
+      # 2023
+      2023-09-07: [2021 Red, 2023 White, 2023 Red]  # Co-Lin
+      2023-09-14: [2014 White A, 2021 Red, 2015 White B]  # Jones
+      2023-09-21: [2021 Red, 2021 Red, 2023 Red]  # Holmes
+      2023-09-28: [2021 Red, 2021 Red, 2015 White B]  # MGCCC
+      2023-10-05: [2014 White A, 2023 White, 2015 White B]  # Northwest
+      2023-10-12: [2011 Black, 2019 White, 2017 Black]  # Coahoma
+      2023-10-21: [2011 Black, 2023 Black, 2016 Black]  # Northeast
+      2023-10-26: [2011 Black, 2023 White, 2015 Black]  # Itawamba
+      2023-11-02: [2022 White, 2023 White, 2015 White A]  # MS Delta
+      2023-11-11: [2011 Black, 2015 Red, 2015 Black]  # MGCCC
+      2023-11-18: [2011 Black, 2023 Black, 2015 White A]  # Co-Lin
+      2023-12-02: [2021 Red, 2023 White, 2015 White B]  # Hutchinson
+      2023-12-13: [2014 White B, 2019 White, 2015 White A]  # Iowa Western
+  - team: Northwest
+    numbers:
+      - { number: "1" }
+    games:
+      # 2011
+      2011-09-01: [2011 Navy, 2011 White, 2011 White]  # Pearl River
+      2011-09-08: [2011 Navy, 2011 White, 2011 Navy]  # East Central Warriors
+      2011-09-15: [2011 Navy, 2011 Navy, 2011 Navy]  # EMCC
+      2011-09-22: [2011 Navy, 2011 White, 2011 Navy]  # Coahoma
+      2011-09-29: [2011 Navy, 2011 Navy, 2011 White]  # Northeast
+      2011-10-06: [2011 Navy, 2011 White, 2011 White]  # Southwest
+      2011-10-13: [2011 Navy, 2011 White, 2011 Navy]  # MS Delta
+      2011-10-22: [2011 Navy, 2011 Navy, 2011 White]  # Holmes
+      2011-10-27: [2011 Navy, 2011 White, 2011 Navy]  # Itawamba
+      # 2012
+      2012-09-06: [2012 Navy, 2011 White, 2011 White]  # Co-Lin
+      2012-09-13: [2012 Navy, 2012 Red, 2011 White]  # Coahoma
+      2012-09-20: [2012 Navy, 2011 White, 2011 Navy]  # Northeast
+      2012-09-27: [2012 Navy, 2012 Red, 2011 Navy]  # Itawamba
+      2012-10-04: [2012 Navy, 2011 White, 2011 White]  # MS Delta
+      2012-10-11: [2012 Navy, 2011 Navy, 2011 Navy]  # Holmes
+      2012-10-18: [2012 Navy, 2011 White, 2011 White]  # EMCC
+      2012-10-27: [2012 Navy, 2012 Red, 2011 White]  # Jones
+      2012-11-03: [2012 Navy, 2011 White, 2011 White]  # MGCCC
+      2012-12-01: [2012 Navy, 2012 Red, 2011 White]  # Kilgore
+      # 2013
+      2013-08-29: [2012 Navy, 2011 White, 2011 White]  # Southwest
+      2013-09-05: [2012 Navy, 2012 Red, 2011 Navy]  # Co-Lin
+      2013-09-12: [2012 Navy, 2011 White, 2011 White]  # Coahoma
+      2013-09-19: [2012 Navy, 2011 White, 2011 Navy]  # Northeast
+      2013-09-28: [2012 Navy, 2011 White, 2011 Navy]  # Itawamba
+      2013-10-05: [2012 Navy, 2012 Red, 2011 White]  # MS Delta
+      2013-10-12: [2012 Navy, 2011 White, 2011 Navy]  # Holmes
+      2013-10-17: [2012 Navy, 2011 Navy, 2011 Navy]  # EMCC
+      2013-10-26: [2012 Navy, 2011 White, 2011 Navy]  # Jones
+      # 2014
+      2014-08-28: [2014 White, 2014 White, 2014 White]  # Jones
+      2014-09-04: [2014 Navy, 2014 White, 2014 Navy]  # MGCCC
+      2014-09-11: [2014 White, 2014 White, 2014 Navy]  # Northeast
+      2014-09-20: [2014 Navy, 2014 Navy, 2014 Navy]  # Itawamba
+      2014-09-25: [2014 Navy, 2014 White, 2014 White]  # Hinds
+      2014-10-02: [2014 White, 2014 White, 2014 Navy]  # Holmes
+      2014-10-09: [2014 White, 2014 Navy, 2014 White]  # MS Delta
+      2014-10-16: [2014 White, 2014 Navy, 2014 Navy]  # EMCC
+      2014-10-23: [2014 White, 2014 White, 2014 White]  # Coahoma
+      2014-11-01: [2014 White, 2014 White, 2014 Navy]  # Co-Lin
+      # 2015
+      2015-08-29: [2014 White, 2014 White, 2014 Navy]  # Jones
+      2015-09-03: [2014 White, 2014 White, 2014 White]  # MGCCC
+      2015-09-10: [2015 Navy, 2015 Gray, 2014 Navy]  # Northeast
+      2015-09-17: [2015 Navy, 2014 White, 2014 Navy]  # Itawamba
+      2015-09-24: [2014 White, 2014 Navy, 2014 White]  # Hinds
+      2015-10-03: [2015 Navy, 2014 Navy, 2014 Navy]  # Holmes
+      2015-10-10: [2015 Navy, 2015 Gray, 2014 Navy]  # MS Delta
+      2015-10-15: [2014 White, 2014 White, 2014 White]  # EMCC
+      2015-10-22: [2014 White, 2014 Navy, 2014 Navy]  # Coahoma
+      2015-10-31: [2015 Navy, 2014 Navy, 2014 Navy]  # East Central Warriors
+      2015-11-07: [2014 White, 2014 Navy, 2014 Navy]  # MGCCC
+      2015-12-06: [2014 White, 2014 White, 2014 White]  # Rochester
+      # 2016
+      2016-09-01: [2016 Navy A, 2014 White, 2016 Gray]  # Hinds
+      2016-09-08: [2016 Navy A, 2014 Navy, 2014 White]  # Pearl River
+      2016-09-15: [2016 Navy B, 2014 Navy, 2016 Gray]  # Itawamba
+      2016-09-22: [2016 Navy B, 2014 White, 2014 Navy]  # MS Delta
+      2016-09-29: [2016 Navy B, 2014 Navy, 2016 Gray]  # Holmes
+      2016-10-08: [2016 White, 2014 White, 2016 Gray]  # Coahoma
+      2016-10-15: [2016 Navy B, 2014 White, 2016 Gray]  # EMCC
+      2016-10-20: [2016 Navy B, 2014 Navy, 2014 Navy]  # East Central Warriors
+      2016-10-27: [2016 Navy B, 2014 Navy, 2016 Gray]  # Northeast
+      2016-11-05: [2016 Navy B, 2014 White, 2016 Gray]  # East Central Warriors
+      2016-11-12: [2016 Navy B, 2014 White, 2014 Navy]  # EMCC
+      2016-12-03: [2016 Navy B, 2014 White, 2014 White]  # Trinity Valley
+      # 2017
+      2017-08-31: [2016 Navy B, 2014 Navy, 2014 Navy]  # Hinds
+      2017-09-07: [2016 Navy B, 2015 Gray, 2016 Gray]  # Pearl River
+      2017-09-14: [2016 Navy B, 2015 Gray, 2014 Navy]  # Itawamba
+      2017-09-21: [2016 Navy B, 2014 Navy, 2016 Gray]  # MS Delta
+      2017-09-28: [2016 Navy B, 2017 White, 2016 Gray]  # Holmes
+      2017-10-05: [2016 White, 2014 Navy, 2017 White]  # Coahoma
+      2017-10-12: [2016 White, 2017 White, 2017 White]  # EMCC
+      2017-10-19: [2016 White, 2017 White, 2017 White]  # East Central Warriors
+      2017-10-26: [2016 White, 2017 White, 2017 White]  # Northeast
+      2017-11-04: [2016 Navy B, 2014 Navy, 2016 Gray]  # Hinds
+      2017-11-11: [2016 White, 2017 White, 2017 White]  # EMCC
+      2017-12-03: [2016 White, 2017 White, 2017 White]  # Iowa Western
+      # 2018
+      2018-08-30: [2016 Navy B, 2018 Navy, 2016 Gray]  # East Central Warriors
+      2018-09-06: [2016 Navy B, 2015 Gray, 2016 Gray]  # Southwest
+      2018-09-13: [2016 Navy B, 2017 White, 2016 Gray]  # MS Delta
+      2018-09-20: [2016 Navy B, 2017 White, 2016 Gray]  # Co-Lin
+      2018-09-27: [2016 White, 2018 Red, 2017 White]  # Holmes
+      2018-10-04: [2016 White, 2018 Navy, 2017 White]  # EMCC
+      2018-10-11: [2016 White, 2017 White, 2017 White]  # Coahoma
+      2018-10-18: [2016 Navy B, 2018 Navy, 2016 Gray]  # Northeast
+      2018-10-25: [2016 Navy B, 2017 White, 2017 White]  # Itawamba
+      2018-11-03: [2016 Navy B, 2017 White, 2016 Gray]  # Jones
+      # 2019
+      2019-08-29: [2016 White, 2017 White, 2017 White]  # East Central Warriors
+      2019-09-05: [2016 Navy B, 2018 Red, 2016 Gray]  # Southwest
+      2019-09-12: [2016 White, 2018 Navy, 2017 White]  # MS Delta
+      2019-09-19: [2016 White, 2018 Red, 2017 White]  # Co-Lin
+      2019-09-26: [2016 Navy B, 2019 Gray, 2019 Navy]  # Holmes
+      2019-10-03: [2019 Chrome, 2017 White, 2017 White]  # EMCC
+      2019-10-10: [2019 Chrome, 2018 Navy, 2016 Gray]  # Coahoma
+      2019-10-17: [2019 Chrome, 2017 White, 2017 White]  # Northeast
+      2019-10-24: [2019 Chrome, 2018 Red, 2016 Gray]  # Itawamba
+      2019-11-02: [2019 Chrome, 2018 Navy, 2019 Navy]  # Jones
+      2019-11-09: [2019 Chrome, 2018 Navy, 2017 White]  # MGCCC
+      # 2020
+      2020-10-15: [2016 Navy B, 2018 Navy, 2016 Gray]  # Itawamba
+      2020-10-22: [2020 Silver, 2019 Gray, 2016 Gray]  # Northeast
+      2020-11-07: [2020 Silver, 2019 Gray, 2019 Navy]  # MS Delta
+      2020-11-12: [2020 Silver, 2019 Gray, 2020 Red]  # Holmes
+      2020-11-19: [2020 Silver, 2018 Red, 2016 Gray]  # MS Delta
+      2020-12-05: [2020 Silver, 2018 Red, 2020 Red]  # MGCCC
+      # 2021
+      2021-09-02: [2016 Navy B, 2018 Navy, 2019 Navy]  # Co-Lin
+      2021-09-09: [2020 Silver, 2019 Gray, 2020 Red]  # Jones
+      2021-09-16: [2020 Silver, 2019 Gray, 2016 Gray]  # Holmes
+      2021-09-23: [2021 Powder, 2018 Red, 2017 White]  # Northeast
+      2021-09-30: [2021 Powder, 2021 Powder, 2017 White]  # EMCC
+      2021-10-07: [2021 Powder, 2017 White, 2017 White]  # Coahoma
+      2021-10-14: [2021 Powder, 2017 White, 2021 Powder]  # MGCCC
+      2021-10-21: [2020 Silver, 2018 Red, 2016 Gray]  # Itawamba
+      2021-10-28: [2020 Silver, 2019 Gray, 2019 Navy]  # MS Delta
+      2021-11-06: [2021 Powder, 2017 White, 2016 Gray]  # Jones
+      2021-11-13: [2021 Powder, 2018 Navy, 2021 Powder]  # Hinds
+      2021-12-05: [2021 Powder, 2017 White, 2017 White]  # New Mexico Military
+      # 2022
+      2022-09-01: [2016 White, 2018 Red, 2017 White]  # MGCCC
+      2022-09-08: [2016 White, 2019 Gray, 2016 Gray]  # Hinds
+      2022-09-15: [2016 White, 2017 White, 2017 White]  # Pearl River
+      2022-09-22: [2021 Powder, 2018 Red, 2017 White]  # Itawamba
+      2022-09-29: [2021 Powder, 2017 White, 2021 Powder]  # EMCC
+      2022-10-06: [2020 Silver, 2018 Navy, 2016 Gray]  # MS Delta
+      2022-10-13: [2020 Silver, 2017 White, 2017 White]  # Coahoma
+      2022-10-20: [2021 Powder, 2021 Powder, 2021 Powder]  # Holmes
+      2022-10-27: [2020 Silver, 2019 Gray, 2016 Gray]  # Northeast
+      2022-11-05: [2020 Silver, 2018 Navy, 2019 Navy]  # Jones
+      2022-11-12: [2021 Powder, 2021 Powder, 2019 Navy]  # EMCC
+      2022-12-04: [2016 White, 2018 Red, 2020 Red]  # Iowa Western
+      # 2023
+      2023-09-09: [2016 White, 2017 White, 2017 White]  # MGCCC
+      2023-09-14: [2021 Powder, 2018 Red, 2017 White]  # Hinds
+      2023-09-21: [2016 White, 2021 Powder, 2017 White]  # Pearl River
+      2023-09-28: [2020 Silver, 2019 Gray, 2016 Gray]  # Itawamba
+      2023-10-05: [2016 Navy B, 2018 Navy, 2016 Gray]  # EMCC
+      2023-10-12: [2016 Navy B, 2019 Gray, 2019 Navy]  # MS Delta
+      2023-10-19: [2021 Powder, 2021 Powder, 2021 Powder]  # Coahoma
+      2023-10-26: [2020 Silver, 2017 White, 2016 Gray]  # Holmes
+      2023-11-02: [2016 White, 2018 Red, 2020 Red]  # Northeast
+      2023-11-11: [2021 Powder, 2017 White, 2021 Powder]  # Co-Lin

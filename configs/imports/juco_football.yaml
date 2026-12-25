@@ -112,7 +112,7 @@ coaches:
 names:
   Copiah-Lincoln: Co-Lin
   Delta: MS Delta
-  East: East Central Warriors
+  East: EMCC
   Jones College: Jones
   Jones County: Jones
   Kilgore College: Kilgore
@@ -175,7 +175,7 @@ games:
   - { team: Jones, date: 2021-11-06, opponent: Northwest, event: MACCC Playoffs, round: Semifinals }
   - { team: Jones, date: 2022-11-05, opponent: Northwest, event: MACCC Playoffs, round: Semifinals }
   - { team: EMCC, date: 2011-11-05, opponent: Hinds, event: MACJC Playoffs, round: Semifinals }
-  - { team: MGCCC, date: 2011-11-05, opponent: Northeast, event: MACJC Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2011-11-05, opponent: Northeast, event: MACJC Playoffs, round: Semifinals, overtimes: 1 }
   - { team: MGCCC, date: 2011-11-12, opponent: EMCC, event: MACJC Playoffs, round: Championship }
   - { team: EMCC, date: 2011-12-03, opponent: Arizona Western, event: El Toro Bowl, round: Championship, venue: "Veterans Memorial Stadium (AZ)" }
   - { team: MGCCC, date: 2011-12-04, opponent: Blinn, event: Mississippi Bowl, venue: Biloxi Indian Stadium }
@@ -189,6 +189,8 @@ games:
   - { team: Northwest, date: 2014-11-01, opponent: Co-Lin, event: MACJC Playoffs, round: Semifinals }
   - { team: EMCC, date: 2014-11-08, opponent: Co-Lin, event: MACJC Playoffs, round: Championship }
   - { team: EMCC, date: 2014-12-07, opponent: Iowa Western, event: Mississippi Bowl, round: Championship, venue: Biloxi Indian Stadium }
+  - { team: EMCC, date: 2015-09-03, opponent: Co-Lin, overtimes: 1 }
+  - { team: MGCCC, date: 2015-10-15, opponent: Co-Lin, overtimes: 1 }
   - { team: MGCCC, date: 2015-10-31, opponent: Itawamba, event: MACJC Playoffs, round: Semifinals }
   - { team: Northwest, date: 2015-10-31, opponent: East Central, event: MACJC Playoffs, round: Semifinals }
   - { team: MGCCC, date: 2015-11-07, opponent: Northwest, event: MACJC Playoffs, round: Championship }
@@ -356,7 +358,7 @@ added:
   - { team: MGCCC, date: 2023-10-05, opponent: Pearl River, side: home, score: [52, 21], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2023-10-12, opponent: Co-Lin, side: home, score: [23, 28], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2023-10-19, opponent: East Central, side: away, score: [28, 24], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2023-10-28, opponent: Hinds, side: home, score: [40, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-10-28, opponent: Hinds, side: home, score: [41, 0], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2023-11-02, opponent: Jones, side: away, score: [23, 0], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2023-11-11, opponent: EMCC, side: away, score: [21, 33], status: final, source: juco-football-records }
   - { team: EMCC, date: 2011-09-01, opponent: MGCCC, side: home, score: [34, 30], status: final, source: juco-football-records }
@@ -431,7 +433,7 @@ added:
   - { team: EMCC, date: 2017-09-14, opponent: Northeast, side: away, score: [59, 0], status: final, source: juco-football-records }
   - { team: EMCC, date: 2017-09-21, opponent: Itawamba, side: home, score: [48, 24], status: final, source: juco-football-records }
   - { team: EMCC, date: 2017-09-28, opponent: MS Delta, side: away, score: [45, 7], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2017-10-05, opponent: Holmes, side: home, score: [49, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-10-05, opponent: Holmes, side: home, score: [49, 3], status: final, source: juco-football-records }
   - { team: EMCC, date: 2017-10-12, opponent: Northwest, side: away, score: [38, 61], status: final, source: juco-football-records }
   - { team: EMCC, date: 2017-10-21, opponent: Coahoma, side: home, score: [72, 7], status: final, source: juco-football-records }
   - { team: EMCC, date: 2017-10-28, opponent: Hinds, side: away, score: [51, 41], status: final, source: juco-football-records }
