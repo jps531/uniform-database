@@ -10,7 +10,8 @@
 #
 # FILES. Jones's 2024 Gold helmet had a Cats front bumper in 2024 and a JC one
 # from 2025. EMCC's 2011 Black and 2024 Black helmets have more than one back,
-# each worn in the seasons given.
+# each worn in the seasons given, and its 2012 White jersey had names on the
+# back in 2012 and 2013 but not in 2014.
 
 sport: football
 reviewed_by: jps531
@@ -369,6 +370,17 @@ programs:
       2025-10-30: [2024 Silver, 2025 Powder, 2022 Gray]  # Hinds
       2025-11-08: [2022 Navy, 2025 Powder, 2024 Navy]  # EMCC
       2025-11-15: [2022 Navy, 2025 Powder, 2022 White]  # Northwest
+      # 2026
+      2026-08-27: [2022 Navy, 2025 Navy, 2024 Navy]  # Coahoma
+      2026-09-03: [2022 Navy, 2025 White, 2024 Navy]  # Northwest
+      2026-09-10: [2022 Navy, 2025 Powder, 2025 Powder]  # Itawamba
+      2026-09-19: [2024 Silver, 2024 Navy, 2022 Gray]  # Co-Lin
+      2026-09-24: [2024 Silver, 2025 White, 2022 Gray]  # Holmes
+      2026-10-03: [2024 Silver, 2025 Powder, 2022 Gray]  # Jones
+      2026-10-08: [2026 White, 2025 White, 2025 White]  # Southwest
+      2026-10-15: [2026 White, 2025 White, 2025 Powder]  # East Central
+      2026-10-22: [2026 White, 2025 Navy, 2022 White]  # Hinds
+      2026-10-29: [2026 White, 2025 Powder, 2022 White]  # Pearl River
   - team: EMCC
     numbers:
       - { number: "1" }
@@ -380,6 +392,8 @@ programs:
       - { element: 2024 Black, slot: helmet, seasons: [2024, 2024], file: 2024 Black Speedflex A 1 }
       - { element: 2024 Black, slot: helmet, seasons: [2025, 2025], file: 2024 Black Speedflex B 1 }
       - { element: 2024 Black, slot: helmet, seasons: [2026, 2026], file: 2024 Black Speedflex C 1 }
+      - { element: 2012 White, seasons: [2012, 2013], file: 2012 White 1 }
+      - { element: 2012 White, seasons: [2014, 2014], file: 2012 White 1 NoName }
     games:
       # 2011
       2011-09-01: [2011 Black, 2011 White, 2011 White]  # MGCCC

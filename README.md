@@ -370,7 +370,8 @@ no softball, so it needs no `--dump`. `--config configs/imports/soccer.yaml`
 imports its soccer the same way, every match from 2018 on, and `--config
 configs/imports/volleyball.yaml` its volleyball, every match from 2021 on.
 `--config configs/imports/juco_football.yaml` imports junior college
-football from each college's own schedule pages: Jones, from 2010 on.
+football: Jones from 2010 on and Northwest from 2011, from their own schedule
+pages, and MGCCC and EMCC from 2011, listed game by game in the config.
 
 `cfb_wikipedia.py` checks the import against Wikipedia's season pages
 (Mississippi State, 1936 to 2026): results and rulings, dates, sides,

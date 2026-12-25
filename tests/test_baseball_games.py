@@ -403,6 +403,20 @@ def test_a_program_before_its_full_schedules(site, monkeypatch):
     assert games == ["2013-03-28", "2013-06-01", "2013-06-02"]
 
 
+def test_a_program_listed_game_by_game(site):
+    """A `listed` program has no page or book: its games are its `added` ones, conference games left to the memberships."""
+    program = {"team": USM, "seasons": [2013], "full_from": 2013, "through": 2013, "guides": [],
+               "listed": True}  # fmt: skip
+    config(site, programs=[*CONFIG["programs"], program], added=[ADDED])
+    problems = []
+    book = baseball_games.record_book(site["root"], program, problems, [])
+    assert problems == [] and book[2013]["games"] == [] and book[2013]["record"] is None
+    names = baseball_games.Names({USM: USM, "UCLA": "UCLA"}, {})
+    for conference in (None, False):
+        (view,) = baseball_games.added_views([ADDED], USM, 2013, names, problems, conference)
+        assert view["conference_game"] is conference and view["source"] == ADDED["source"]
+
+
 def test_conference_games_from_the_members(tmp_path, monkeypatch):
     """A game no source marks is a conference game between two of one conference that season, a spring one's school year the year before."""
     members = {

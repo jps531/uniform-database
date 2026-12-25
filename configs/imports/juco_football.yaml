@@ -5,7 +5,12 @@
 #
 # SOURCES. Each college's own schedule pages, a season to a page. Jones's
 # were checked against its 2026 media guide, which gives every result since
-# 1929 but no dates. All stay in cache/, out of git.
+# 1929 but no dates. All stay in cache/, out of git. MGCCC's and EMCC's sites
+# refuse automated visits, so their games are `listed` (every one is under
+# `added`): from the site owner's graphic of each season through 2025, and
+# for 2026 from the Higginbotham Report (MGCCC) and the NJCAA's site (EMCC).
+# The report leaves out MGCCC's 2026 win at Holmes, though its 8-2 record
+# counts it: that one is the Gazebo Gazette's.
 #
 # A cancelled game is left out: Jones's with Co-Lin on 2020-11-12.
 #
@@ -389,16 +394,16 @@ added:
   - { team: MGCCC, date: 2025-10-30, opponent: Hinds, side: away, score: [31, 10], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2025-11-08, opponent: EMCC, side: away, score: [45, 24], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2025-11-15, opponent: Northwest, side: away, score: [13, 16], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-08-27, opponent: Coahoma, side: home, score: [27, 21], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-09-03, opponent: Northwest, side: away, score: [36, 34], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-09-10, opponent: Itawamba, side: home, score: [50, 24], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-09-19, opponent: Co-Lin, side: home, score: [28, 24], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-09-24, opponent: Holmes, side: away, score: [28, 24], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-10-03, opponent: Jones, side: away, score: [41, 34], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-10-08, opponent: Southwest, side: home, score: [28, 16], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-10-15, opponent: East Central, side: away, score: [20, 31], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-10-22, opponent: Hinds, side: home, score: [42, 49], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2026-10-29, opponent: Pearl River, side: away, score: [30, 10], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2026-08-27, opponent: Coahoma, side: home, score: [27, 21], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-09-03, opponent: Northwest, side: away, score: [36, 34], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-09-10, opponent: Itawamba, side: home, score: [50, 24], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-09-19, opponent: Co-Lin, side: home, score: [28, 24], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-09-24, opponent: Holmes, side: away, score: [28, 24], status: final, source: gazebo-gazette }
+  - { team: MGCCC, date: 2026-10-03, opponent: Jones, side: away, score: [41, 34], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-10-08, opponent: Southwest, side: home, score: [28, 16], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-10-15, opponent: East Central, side: away, score: [20, 31], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-10-22, opponent: Hinds, side: home, score: [42, 49], status: final, source: higginbotham-report }
+  - { team: MGCCC, date: 2026-10-29, opponent: Pearl River, side: away, score: [30, 10], status: final, source: higginbotham-report }
   - { team: EMCC, date: 2011-09-01, opponent: MGCCC, side: home, score: [34, 30], status: final, source: juco-football-records }
   - { team: EMCC, date: 2011-09-08, opponent: Hinds, side: away, score: [20, 17], status: final, source: juco-football-records }
   - { team: EMCC, date: 2011-09-15, opponent: Northwest, side: away, score: [45, 42], status: final, source: juco-football-records }
@@ -553,14 +558,14 @@ added:
   - { team: EMCC, date: 2025-10-23, opponent: MS Delta, side: away, score: [28, 13], status: final, source: juco-football-records }
   - { team: EMCC, date: 2025-10-30, opponent: Holmes, side: home, score: [50, 39], status: final, source: juco-football-records }
   - { team: EMCC, date: 2025-11-08, opponent: MGCCC, side: home, score: [24, 45], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-08-27, opponent: Southwest, side: away, score: [14, 6], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-09-03, opponent: Hinds, side: home, score: [28, 20], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-09-10, opponent: Pearl River, side: home, score: [44, 3], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-09-17, opponent: East Central, side: away, score: [25, 20], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-09-24, opponent: MS Delta, side: away, score: [15, 24], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-10-03, opponent: Northeast, side: home, score: [28, 27], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-10-08, opponent: Coahoma, side: away, score: [48, 21], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-10-15, opponent: Holmes, side: home, score: [42, 14], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-10-22, opponent: Itawamba, side: away, score: [37, 31], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2026-10-29, opponent: Northwest, side: home, score: [28, 38], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2026-08-27, opponent: Southwest, side: away, score: [14, 6], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-09-03, opponent: Hinds, side: home, score: [28, 20], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-09-10, opponent: Pearl River, side: home, score: [44, 3], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-09-17, opponent: East Central, side: away, score: [25, 20], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-09-24, opponent: MS Delta, side: away, score: [15, 24], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-10-03, opponent: Northeast, side: home, score: [28, 27], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-10-08, opponent: Coahoma, side: away, score: [48, 21], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-10-15, opponent: Holmes, side: home, score: [42, 14], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-10-22, opponent: Itawamba, side: away, score: [37, 31], status: final, source: njcaa-schedules }
+  - { team: EMCC, date: 2026-10-29, opponent: Northwest, side: home, score: [28, 38], status: final, source: njcaa-schedules }
   - { team: Northwest, date: 2017-08-31, opponent: Hinds, side: home, score: [0, 0], status: suspended, source: northwest-athletics-schedules }
