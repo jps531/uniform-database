@@ -648,3 +648,42 @@ programs:
       2023-10-26: [2020 Silver, 2017 White, 2016 Gray]  # Holmes
       2023-11-02: [2016 White, 2018 Red, 2020 Red]  # Northeast
       2023-11-11: [2021 Powder, 2017 White, 2021 Powder]  # Co-Lin
+      # 2024
+      2024-08-29: [2024 Navy, 2018 Navy, 2017 White]  # Pearl River
+      2024-09-05: [2024 White, 2017 White, 2017 White]  # East Central Warriors
+      2024-09-14: [2024 Powder, 2018 Red, 2016 Gray]  # EMCC
+      2024-09-19: [2024 Silver, 2017 White, 2019 Navy]  # Coahoma
+      2024-09-26: [2024 White, 2018 Red, 2017 White]  # Northeast
+      2024-10-10: [2024 Silver, 2017 White, 2017 White]  # Southwest
+      2024-10-17: [2024 Navy, 2019 Gray, 2016 Gray]  # MS Delta
+      2024-10-24: [2024 Powder, 2018 Navy, 2021 Powder]  # Holmes
+      2024-11-01: [2024 Silver, 2019 Gray, 2016 Gray]  # Itawamba
+      2024-11-09: [2024 Powder, 2018 Red, 2020 Red]  # MGCCC
+      2024-11-16: [2024 Powder, 2017 White, 2021 Powder]  # East Central Warriors
+      2024-12-06: [2024 White, 2017 White, 2020 Red]  # Iowa Western
+      # 2025
+      2025-08-28: [2024 Silver, 2025 White, 2016 Gray]  # Pearl River
+      2025-09-04: [2024 Silver, 2018 Red, 2020 Red]  # East Central Warriors
+      2025-09-11: [2024 White, 2025 White, 2017 White]  # EMCC
+      2025-09-18: [2024 Navy, 2018 Navy, 2019 Navy]  # Coahoma
+      2025-09-25: [2024 Navy, 2018 Red, 2016 Gray]  # Northeast
+      2025-10-09: [2024 White, 2021 Powder, 2017 White]  # Southwest
+      2025-10-16: [2024 Powder, 2018 Navy, 2021 Powder]  # MS Delta
+      2025-10-23: [2024 Powder, 2021 Powder, 2021 Powder]  # Holmes
+      2025-10-30: [2024 Powder, 2018 Red, 2017 White]  # Itawamba
+      2025-11-08: [2024 White, 2025 White, 2020 Red]  # Co-Lin
+      2025-11-15: [2024 Powder, 2018 Red, 2016 Gray]  # MGCCC
+      2025-12-06: [2024 Navy, 2025 White, 2017 White]  # Hutchinson
+      # 2026
+      2026-08-27: [2024 Navy, 2025 White, 2016 Gray]  # Jones
+      2026-09-03: [2024 White, 2018 Red, 2017 White]  # MGCCC
+      2026-09-10: [2024 White, 2025 White, 2017 White]  # Co-Lin
+      2026-09-17: [2024 Navy, 2018 Navy, 2019 Navy]  # MS Delta
+      2026-09-24: [2024 Silver, 2018 Red, 2020 Red]  # Northeast
+      2026-10-01: [2024 Navy, 2018 Navy, 2016 Gray]  # Coahoma
+      2026-10-08: [2024 Powder, 2025 White, 2021 Powder]  # Holmes
+      2026-10-15: [2024 Powder, 2018 Red, 2016 Gray]  # Itawamba
+      2026-10-22: [2024 Powder, 2018 Navy, 2021 Powder]  # Southwest
+      2026-10-29: [2024 Powder, 2025 White, 2021 Powder]  # EMCC
+      2026-11-07: [2024 Powder, 2021 Powder, 2021 Powder]  # Hinds
+      2026-11-20: [2024 White, 2025 White, 2017 White]  # Hutchinson
