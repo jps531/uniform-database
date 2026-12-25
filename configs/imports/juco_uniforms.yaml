@@ -345,6 +345,29 @@ programs:
       2023-10-28: [2021 White, 2018 Navy, 2022 White]  # Hinds
       2023-11-02: [2022 Navy, 2022 Gray, 2022 Gray]  # Jones
       2023-11-11: [2022 Navy, 2022 Gold, 2022 Gold]  # EMCC
+      # 2024
+      2024-08-29: [2022 Navy, 2022 White, 2022 Gray]  # EMCC
+      2024-09-05: [2022 Navy, 2022 Gray, 2022 Gray]  # MS Delta
+      2024-09-12: [2022 Navy, 2024 Navy, 2024 Navy]  # Jones
+      2024-09-19: [2022 Navy, 2022 Gold, 2024 Navy]  # Southwest
+      2024-09-26: [2024 White, 2022 White, 2022 White]  # Pearl River
+      2024-10-10: [2024 White, 2022 White, 2024 Navy]  # East Central
+      2024-10-17: [2024 White, 2022 White, 2022 Gray]  # Co-Lin
+      2024-10-26: [2024 White, 2024 Navy, 2024 Navy]  # Coahoma
+      2024-10-31: [2024 Silver, 2024 Navy, 2022 Gray]  # Hinds
+      2024-11-09: [2024 Silver, 2022 Gray, 2022 Gray]  # Northwest
+      # 2025
+      2025-08-28: [2022 Navy, 2025 Powder, 2025 Powder]  # EMCC
+      2025-09-04: [2022 Navy, 2025 Navy, 2024 Navy]  # MS Delta
+      2025-09-11: [2022 Navy, 2022 White, 2024 Navy]  # Jones
+      2025-09-20: [2025 White, 2025 Powder, 2022 White]  # Southwest
+      2025-09-25: [2025 White, 2025 White, 2025 White]  # Pearl River
+      2025-10-09: [2025 White, 2022 White, 2022 White]  # East Central
+      2025-10-16: [2024 Silver, 2024 Navy, 2022 Gray]  # Co-Lin
+      2025-10-23: [2024 Silver, 2025 White, 2025 White]  # Coahoma
+      2025-10-30: [2024 Silver, 2025 Powder, 2022 Gray]  # Hinds
+      2025-11-08: [2022 Navy, 2025 Powder, 2024 Navy]  # EMCC
+      2025-11-15: [2022 Navy, 2025 Powder, 2022 White]  # Northwest
   - team: EMCC
     numbers:
       - { number: "1" }
