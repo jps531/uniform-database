@@ -731,7 +731,11 @@ game not listed stops the load.
 **What the junior colleges wore** is listed game by game in
 `configs/imports/juco_uniforms.yaml` (`hs_uniforms.py --config`, no
 `--dump`), from the site owner's season graphics, with lists for 2010 and
-2026: Jones's 159 games. Its jerseys are drawn only as #1. Its 2024 Gold
+2026: Jones's 159 games, MGCCC's 160, EMCC's 164 and
+Northwest's 171. Every college's jerseys are drawn as #1, and its helmets are
+the Speed through 2018 and the Speedflex since. EMCC's 2011 Black and 2024
+Black helmets had a new back every season or two, and its 2012 White jersey
+lost its names in 2014 (`files`). Jones's 2024 Gold
 helmet shows a Cats front bumper in 2024 and a JC one since (`files`). Where a
 graphic and Jones's own pages differ, the pages are kept: 37-13, not 37-17,
 over Pearl River in 2020; 27-21, not 27-17, over Southwest in 2023; and
@@ -960,6 +964,16 @@ one division there, and aren't stored. Jones played all six other South
 Division colleges in every season but 2020, when Co-Lin was cancelled and left
 out, so its division hasn't changed since 2010. Loaded into the scratch database: 159 games, a second run inserting
 nothing.
+
+**MGCCC, EMCC and Northwest football** are in the same config, 2011 to 2026
+(EMCC didn't play in 2020). Northwest's games come from its schedule pages,
+as Jones's do. MGCCC's and EMCC's sites refuse automated visits, so those two
+are `listed: true` and every game is an `added` entry: through 2025 from the
+site owner's graphic of each season, checked against the Higginbotham Report
+(MGCCC) and the NJCAA's site (EMCC), which give 2026. Two of these colleges'
+accounts of one game must agree, or the check stops. With Jones, that is 64
+seasons and 574 games. Northwest's 2017 opener with Hinds, suspended in the
+fourth quarter and never finished, is kept as suspended, 0-0.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one

@@ -45,6 +45,24 @@ def test_parse_reads_a_season():
     assert (bowl["date"], bowl["postseason"], bowl["conference_game"]) == (date(2019, 1, 2), True, None)
 
 
+def test_parse_reads_the_other_layout():
+    """Names in a div, the record all in spans, a wider rank and an overtime with no parentheses, as Northwest's pages have."""
+    games = [
+        g.replace('<span class="sidearm-schedule-game-opponent-name">', '<div class="sidearm-schedule-game-opponent-name">')
+        .replace("</a></span>", "</a></div>")
+        .replace('game-result "', 'game-result text-right"')
+        for g in (
+            listed("Aug 30 (Thu)", "RV Holmes* (Homecoming)", "W, 16-13"),
+            listed("Sept 6 (Thu)", "(RV) Co-Lin *", "L, 21-24 2OT", "away"),
+        )
+    ]  # fmt: skip
+    record = {"Overall": "1-1", "Home": "1-0", "Away": "0-1", "Neutral": "0-0"}
+    head = "".join(f'<span class="k">{k}</span> <span class="v">{v}</span>' for k, v in record.items())
+    season, problems = sidearm.parse(head + "".join(games), 2018)
+    assert problems == [] and season["record"] == (1, 1, 0)
+    assert [(g["opponent"], g["overtimes"]) for g in season["games"]] == [("Holmes", None), ("Co-Lin", 2)]
+
+
 def test_parse_lists_what_is_off():
     """A cancelled game is noted, and a score its result isn't, or a record the games don't give, is a problem."""
     called_off = listed("Nov 12 (Thu)", "Co-Lin", "Canceled")

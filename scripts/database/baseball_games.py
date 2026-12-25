@@ -88,7 +88,9 @@ with `game: 1` or `2` for one game of a doubleheader. A game no source
 schedules but one team's records have is an `added` entry: its `side`,
 `score`, `status` and `source`. A game the record book misdates, or dates by
 the day it began when it was suspended and finished on another, is a
-`redated` entry: its `date` there and the date it is `to` have. Two tracked teams' own accounts of a game
+`redated` entry: its `date` there and the date it is `to` have. A program
+no page or book here gives says `listed: true`, and every game of its is an
+`added` entry. Two tracked teams' own accounts of a game
 must agree, and a neutral site one source doesn't mark is given by its
 `side`. A game at an event never counts in the
 conference record.
@@ -273,6 +275,9 @@ def record_book(root: Path, program: dict, problems: list, notes: list) -> dict:
             continue
         season, bad = sidearm.parse(page.read_text(encoding="utf-8"), year)
         seasons[year] = {**season, "source": program["schedule"]["source"], "problems": bad}
+    if program.get("listed"):
+        nothing = {"record": None, "conference_record": None, "coach": None, "games": [], "notes": [], "problems": []}
+        seasons |= {year: {"label": str(year), "source": None, **nothing} for year in program["seasons"]}
     return seasons
 
 
@@ -564,8 +569,11 @@ def legacy_view(team: str, g: dict) -> dict:
     }
 
 
-def added_views(entries: list, team: str, year: int, names: Names, problems: list) -> list:
-    """The config's `added` games of `team` in `year`: played or begun, but in none of its schedules."""
+def added_views(entries: list, team: str, year: int, names: Names, problems: list, conference=False) -> list:
+    """The config's `added` games of `team` in `year`: played or begun, but in none of its schedules.
+
+    `conference` is each one's `conference_game`: None where the memberships are to say.
+    """
     out = []
     for e in entries:
         if names(e["team"]) != team or e["date"].year != year:
@@ -576,7 +584,7 @@ def added_views(entries: list, team: str, year: int, names: Names, problems: lis
             continue
         g = {
             "opponent": opponent, "date": e["date"], "game_of_day": e.get("game"), "side": e["side"],
-            "score": tuple(e["score"]), "status": e["status"], "conference_game": False,
+            "score": tuple(e["score"]), "status": e["status"], "conference_game": conference,
             "event": None, "sub_event": None, "round": None, "schema": None, "id": None, "name": None,
         }  # fmt: skip
         out.append({**legacy_view(team, g), "legacy": [], "source": e["source"]})
@@ -645,7 +653,7 @@ def season_views(root, cfg, program, year, legacy, book, names, decisions, out) 
     matched = {id(w): g for g, w in pairs}
     kept = [w for w in web if full or id(w) in matched or (schema is None and w["postseason"])]
     views = [team_view(team, w, matched.get(id(w)), decisions, problems) for w in kept]
-    views += added_views(cfg["added"], team, year, names, problems)
+    views += added_views(cfg["added"], team, year, names, problems, None if cfg["conference_games"] else False)
     for g in unmatched:
         keep = decisions.keep(team, g["date"], g["opponent"], "missing", g["game_of_day"])
         if keep == "legacy":

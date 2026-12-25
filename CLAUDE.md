@@ -76,8 +76,8 @@ sports without structural change.
    statistics, in `configs/imports/volleyball.yaml` (2021 on in full; no
    --dump needed); Jones football's (2010 on in full; no --dump needed) are
    from its site's schedule pages (`sidearm.py`), in
-   `configs/imports/juco_football.yaml`, which the other junior colleges will
-   join; Taylorsville
+   `configs/imports/juco_football.yaml`, with Northwest's (from its own pages), MGCCC's
+   and EMCC's (listed game by game), all 2011 on; Taylorsville
    baseball's playoff games (2006's final, and 2011 on) are the owner's own
    list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`),
    and so are Taylorsville softball's state championship series
@@ -113,8 +113,8 @@ sports without structural change.
    `hs_softball_uniforms.yaml`, Mississippi State softball's in
    `softball_uniforms.yaml`, and its soccer's, keepers' kits included, in
    `soccer_uniforms.yaml`, and its volleyball's, liberos' jerseys included,
-   in `volleyball_uniforms.yaml`, and Jones football's in `juco_uniforms.yaml`,
-   which the other junior colleges will join. Their
+   in `volleyball_uniforms.yaml`, and Jones, MGCCC, EMCC and Northwest football's in
+   `juco_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.

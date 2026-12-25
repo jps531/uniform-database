@@ -155,6 +155,52 @@ sources:
       (its year-by-year results, page 106, and series records, pages 16-19);
       and its head coaches.
     retrieved: 2026-12-24
+  northwest-athletics-schedules:
+    name: Northwest Mississippi football schedules
+    publisher: Northwest Mississippi Athletics
+    url: https://nwccrangers.com/sports/football/schedule/2024
+    used_for: >-
+      Northwest football's schedule, date, site and result of every game
+      since 2011, a page to a season; and, from its recaps, bowl sites and
+      playoff rounds.
+    retrieved: 2026-12-24
+    games: true
+  juco-football-records:
+    name: The site owner's junior college football records
+    # No url: the owner's own graphics of each season's games.
+    publisher: Uniform Database
+    used_for: >-
+      MGCCC and EMCC football's games since 2011: each one's date, site and
+      result, from a graphic of each season through 2025, and what every
+      junior college wore in each game.
+    games: true
+  higginbotham-report:
+    name: The Higginbotham Report
+    publisher: Mississippi Gulf Coast Community College
+    url: https://d2o2figo6ddd0g.cloudfront.net/y/8/bc3iou6ak1e941/Higginbotham_Report_2026.pdf
+    used_for: >-
+      MGCCC football's 2026 games and results, a check on every season since
+      2011, and its head coaches.
+    retrieved: 2026-12-24
+    games: true
+  gazebo-gazette:
+    name: The Gazebo Gazette
+    publisher: The Gazebo Gazette
+    url: https://thegazebogazette.com/2026/09/mgccc-beats-holmes-28-24/
+    used_for: >-
+      MGCCC football's 2026 win at Holmes, which the Higginbotham Report
+      leaves out of its games but counts in its record.
+    retrieved: 2026-12-24
+    games: true
+  njcaa-schedules:
+    name: NJCAA football schedules
+    publisher: National Junior College Athletic Association
+    url: https://www.njcaa.org/sports/fball
+    used_for: >-
+      EMCC football's 2026 games and results, and a check on 2012 through
+      2018 and 2025.
+    retrieved: 2026-12-24
+    games: true
   msu-volleyball-statistics:
     name: Mississippi State volleyball season statistics
     publisher: Mississippi State Athletics
