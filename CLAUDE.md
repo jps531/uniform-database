@@ -104,7 +104,7 @@ sports without structural change.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
    softball (done), Mississippi State soccer (done) and volleyball (done), then football for
-   Jones (games done), MGCCC, EMCC, Northwest and Mississippi College.
+   Jones (done), MGCCC, EMCC, Northwest and Mississippi College.
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
@@ -113,7 +113,8 @@ sports without structural change.
    `hs_softball_uniforms.yaml`, Mississippi State softball's in
    `softball_uniforms.yaml`, and its soccer's, keepers' kits included, in
    `soccer_uniforms.yaml`, and its volleyball's, liberos' jerseys included,
-   in `volleyball_uniforms.yaml`. Their
+   in `volleyball_uniforms.yaml`, and Jones football's in `juco_uniforms.yaml`,
+   which the other junior colleges will join. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -402,7 +403,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   Taylorsville softball, and
                                                   soccer_uniforms.yaml and volleyball_uniforms.yaml
                                                   (no --dump) for Mississippi State soccer and
-                                                  volleyball
+                                                  volleyball, and juco_uniforms.yaml (no --dump)
+                                                  for the junior colleges' football
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked
