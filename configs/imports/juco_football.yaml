@@ -385,7 +385,7 @@ added:
   - { team: MGCCC, date: 2025-10-16, opponent: Co-Lin, side: home, score: [26, 27], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2025-10-23, opponent: Coahoma, side: away, score: [56, 3], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2025-10-30, opponent: Hinds, side: away, score: [31, 10], status: final, source: juco-football-records }
-  - { team: MGCCC, date: 2025-11-08, opponent: EMCC, side: home, score: [45, 24], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2025-11-08, opponent: EMCC, side: away, score: [45, 24], status: final, source: juco-football-records }
   - { team: MGCCC, date: 2025-11-15, opponent: Northwest, side: away, score: [13, 16], status: final, source: juco-football-records }
   - { team: EMCC, date: 2011-09-01, opponent: MGCCC, side: home, score: [34, 30], status: final, source: juco-football-records }
   - { team: EMCC, date: 2011-09-08, opponent: Hinds, side: away, score: [20, 17], status: final, source: juco-football-records }
@@ -540,5 +540,5 @@ added:
   - { team: EMCC, date: 2025-10-16, opponent: Pearl River, side: home, score: [49, 27], status: final, source: juco-football-records }
   - { team: EMCC, date: 2025-10-23, opponent: MS Delta, side: away, score: [28, 13], status: final, source: juco-football-records }
   - { team: EMCC, date: 2025-10-30, opponent: Holmes, side: home, score: [50, 39], status: final, source: juco-football-records }
-  - { team: EMCC, date: 2025-11-08, opponent: MGCCC, side: away, score: [24, 45], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-11-08, opponent: MGCCC, side: home, score: [24, 45], status: final, source: juco-football-records }
   - { team: Northwest, date: 2017-08-31, opponent: Hinds, side: home, score: [0, 0], status: suspended, source: northwest-athletics-schedules }
