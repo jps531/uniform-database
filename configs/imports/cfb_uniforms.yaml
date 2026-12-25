@@ -26,8 +26,7 @@
 # gives an element's `file` in some `seasons` ([first, last]; a January bowl
 # is in the season before) or `games`; the last that fits a game wins, for
 # its view alone. From the owner's helmet backs and fronts form, December
-# 2026. Not settled: Southern Miss's 2026 games in 2022 Black, 2022 White and
-# 2024 Black Camo, whose #14 backs are still to be drawn.
+# 2026.
 #
 # Reviewed row by row in December 2026 (the Southern Miss uniform review
 # form); the comment on each line is the legacy row's own name. Jersey row 0
@@ -321,8 +320,7 @@ programs:
       - { element: 2018 Maroon, slot: helmet, games: [2022-10-01], file: 2018 Maroon Speedflex K 2 }  # Texas A&M
       - { element: 2018 Maroon, slot: helmet, games: [2022-10-08], file: 2018 Maroon Speedflex L 2 }  # Arkansas
       - { element: 2018 Maroon, slot: helmet, games: [2022-10-22, 2022-11-12], file: 2018 Maroon Speedflex M 2 }  # Alabama, Georgia
-      - { element: 2018 Maroon Matte, slot: helmet, seasons: [2018, 2018], file: 2018 Maroon Matte Speedflex A }
-      - { element: 2018 Maroon Matte, slot: helmet, games: [2019-01-01], file: 2018 Maroon Matte Speedflex B }  # Outback Bowl
+      - { element: 2018 Maroon Matte, slot: helmet, seasons: [2018, 2018], file: 2018 Maroon Matte Speedflex A }  # and the January 2019 bowl
       - { element: 2022 Maroon Script, slot: helmet, seasons: [2022, 2022], file: 2022 Maroon Script Speedflex A 2 }
       - { element: 2022 Maroon Script, slot: helmet, seasons: [2023, 2023], file: 2022 Maroon Script Speedflex B 14 }
       - { element: 2022 Maroon Script, slot: helmet, games: [2023-10-07], file: 2022 Maroon Script Speedflex C 14 }  # Western Michigan
