@@ -379,6 +379,7 @@ programs:
       - { element: 2011 Black, slot: helmet, seasons: [2022, 2023], file: 2011 Black Speedflex D 1 }
       - { element: 2024 Black, slot: helmet, seasons: [2024, 2024], file: 2024 Black Speedflex A 1 }
       - { element: 2024 Black, slot: helmet, seasons: [2025, 2025], file: 2024 Black Speedflex B 1 }
+      - { element: 2024 Black, slot: helmet, seasons: [2026, 2026], file: 2024 Black Speedflex C 1 }
     games:
       # 2011
       2011-09-01: [2011 Black, 2011 White, 2011 White]  # MGCCC
@@ -548,6 +549,17 @@ programs:
       2025-10-23: [2014 White A, 2023 White, 2015 White A]  # MS Delta
       2025-10-30: [2021 Red, 2025 Red, 2023 Red]  # Holmes
       2025-11-08: [2024 Black, 2024 Red, 2015 Black]  # MGCCC
+      # 2026
+      2026-08-27: [2014 White A, 2023 White, 2025 White]  # Southwest
+      2026-09-03: [2024 Black, 2024 Red, 2015 Black]  # Hinds
+      2026-09-10: [2026 White, 2023 Black, 2015 White A]  # Pearl River
+      2026-09-17: [2024 Black, 2016 Black, 2016 Black]  # East Central
+      2026-09-24: [2026 White, 2024 White, 2016 Black]  # MS Delta
+      2026-10-03: [2021 Red, 2025 Red, 2023 Red]  # Northeast
+      2026-10-08: [2024 Black, 2024 White, 2024 White B]  # Coahoma
+      2026-10-15: [2026 Red Scooba, 2025 Red, 2025 White]  # Holmes
+      2026-10-22: [2026 Red Scooba, 2023 White, 2023 Red]  # Itawamba
+      2026-10-29: [2026 Black, 2023 Black, 2015 Black]  # Northwest
   - team: Northwest
     numbers:
       - { number: "1" }
