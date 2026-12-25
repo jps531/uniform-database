@@ -1,0 +1,161 @@
+# What the opponents of the junior college football programs wore on their
+# heads, for scripts/database/opponent_helmets.py --config
+# configs/imports/juco_opponent_helmets.yaml. The legacy database has none of
+# these programs, so every game is listed here and no --dump is needed.
+#
+# A helmet is an element folder in Marks/Football/{team}/Helmets Left|Right;
+# opponent_helmets.yaml explains the numbers. `~` is no helmet. `left_out`
+# names the opponents whose own uniform import gives their helmet, with the
+# first season it covers; every other game in the database must be here.
+#
+# Chosen by the site owner in December 2026 (the Jones opponent helmets form).
+# Where an opponent had one color drawn by a game's season, it is the latest
+# drawing of it; the site owner picked the rest, since a new color may be an
+# alternate rather than a replacement.
+
+programs:
+  - { team: Jones, left_out: { EMCC: 2011, MGCCC: 2011, Northwest: 2011 } }
+
+games:
+  Jones:
+    # 2010
+    2010-09-02: { opponent: MS Delta, helmet: 2010 Red }
+    2010-09-09: { opponent: Coahoma, helmet: 2010 Silver }
+    2010-09-18: { opponent: MGCCC, helmet: 2011 Navy }
+    2010-09-23: { opponent: Co-Lin, helmet: 2010 Silver }
+    2010-09-30: { opponent: Holmes, helmet: 2010 Black }
+    2010-10-09: { opponent: Hinds, helmet: 2010 Maroon }
+    2010-10-14: { opponent: East Central Warriors, helmet: 2010 Black }
+    2010-10-23: { opponent: Southwest, helmet: 2010 Red }
+    2010-10-30: { opponent: Pearl River, helmet: 2010 Gold }
+    # 2011
+    2011-09-01: { opponent: MS Delta, helmet: 2010 Red }
+    2011-09-08: { opponent: Coahoma, helmet: 2011 Silver }
+    2011-09-24: { opponent: Co-Lin, helmet: 2010 Silver }
+    2011-09-29: { opponent: Holmes, helmet: 2011 Red }
+    2011-10-06: { opponent: Hinds, helmet: 2010 Maroon }
+    2011-10-15: { opponent: East Central Warriors, helmet: 2011 Black }
+    2011-10-20: { opponent: Southwest, helmet: 2010 Red }
+    2011-10-27: { opponent: Pearl River, helmet: 2010 Gold }
+    # 2012
+    2012-09-01: { opponent: Holmes, helmet: 2011 Red }
+    2012-09-08: { opponent: Northeast, helmet: 2010 Black }
+    2012-09-13: { opponent: Pearl River, helmet: 2010 Gold }
+    2012-09-27: { opponent: Co-Lin, helmet: 2010 Silver }
+    2012-10-06: { opponent: East Central Warriors, helmet: 2012 Black }
+    2012-10-11: { opponent: Hinds, helmet: 2010 Maroon }
+    2012-10-20: { opponent: Southwest, helmet: 2012 Red }
+    # 2013
+    2013-08-29: { opponent: Holmes, helmet: 2013 Red }
+    2013-09-05: { opponent: Northeast, helmet: 2013 Black }
+    2013-09-14: { opponent: Pearl River, helmet: 2013 White }
+    2013-09-28: { opponent: Co-Lin, helmet: 2010 Silver }
+    2013-10-03: { opponent: East Central Warriors, helmet: 2013 Black }
+    2013-10-10: { opponent: Hinds, helmet: 2010 Maroon }
+    2013-10-17: { opponent: Southwest, helmet: 2013 Navy }
+    2013-11-02: { opponent: Itawamba, helmet: 2010 Navy }
+    # 2014
+    2014-09-06: { opponent: Itawamba, helmet: 2014 Navy }
+    2014-09-11: { opponent: Southwest, helmet: 2014 Navy }
+    2014-09-18: { opponent: Pearl River, helmet: 2013 White }
+    2014-10-11: { opponent: East Central Warriors, helmet: 2013 Black }
+    2014-10-18: { opponent: Hinds, helmet: 2012 White }
+    2014-10-23: { opponent: Co-Lin, helmet: 2014 Silver }
+    # 2015
+    2015-09-03: { opponent: Itawamba, helmet: 2015 White }
+    2015-09-10: { opponent: Southwest, helmet: 2014 Navy }
+    2015-09-17: { opponent: Pearl River, helmet: 2013 Maroon }
+    2015-10-10: { opponent: East Central Warriors, helmet: 2015 White }
+    2015-10-15: { opponent: Hinds, helmet: 2012 White }
+    2015-10-22: { opponent: Co-Lin, helmet: 2014 Silver }
+    # 2016
+    2016-09-08: { opponent: MS Delta, helmet: 2016 Red }
+    2016-09-15: { opponent: Coahoma, helmet: 2016 Maroon }
+    2016-09-22: { opponent: Co-Lin, helmet: 2014 Silver }
+    2016-09-29: { opponent: Southwest, helmet: 2014 Navy }
+    2016-10-06: { opponent: East Central Warriors, helmet: 2013 Black }
+    2016-10-15: { opponent: Pearl River, helmet: 2016 White }
+    2016-10-20: { opponent: Hinds, helmet: 2015 Maroon }
+    # 2017
+    2017-09-07: { opponent: MS Delta, helmet: 2016 Red }
+    2017-09-14: { opponent: Coahoma, helmet: 2017 Maroon }
+    2017-09-21: { opponent: Co-Lin, helmet: 2014 Silver }
+    2017-09-28: { opponent: Southwest, helmet: 2016 White }
+    2017-10-05: { opponent: East Central Warriors, helmet: 2015 White }
+    2017-10-14: { opponent: Pearl River, helmet: 2017 Maroon }
+    2017-10-21: { opponent: Hinds, helmet: 2012 White }
+    # 2018
+    2018-08-30: { opponent: Coahoma, helmet: 2018 Maroon }
+    2018-09-06: { opponent: Holmes, helmet: 2013 Red }
+    2018-09-13: { opponent: Hinds, helmet: 2012 White }
+    2018-09-27: { opponent: Southwest, helmet: 2018 White }
+    2018-10-04: { opponent: Pearl River, helmet: 2018 Black B }
+    2018-10-11: { opponent: Northeast, helmet: 2018 Black B }
+    2018-10-20: { opponent: Co-Lin, helmet: 2014 Silver }
+    2018-10-25: { opponent: East Central Warriors, helmet: 2013 Black }
+    2018-12-02: { opponent: Eastern Arizona, helmet: 2018 Purple }
+    # 2019
+    2019-08-29: { opponent: Coahoma, helmet: 2019 Maroon }
+    2019-09-05: { opponent: Holmes, helmet: 2013 Red }
+    2019-09-12: { opponent: Hinds, helmet: 2012 White }
+    2019-09-26: { opponent: Southwest, helmet: 2018 White }
+    2019-10-05: { opponent: Pearl River, helmet: 2018 White }
+    2019-10-10: { opponent: Northeast, helmet: 2019 White B }
+    2019-10-19: { opponent: Co-Lin, helmet: 2014 Silver }
+    2019-10-24: { opponent: East Central Warriors, helmet: 2013 Black }
+    # 2020
+    2020-10-01: { opponent: East Central Warriors, helmet: 2015 White }
+    2020-10-15: { opponent: Hinds, helmet: 2015 Maroon }
+    2020-10-22: { opponent: Southwest, helmet: 2018 White }
+    2020-10-29: { opponent: Pearl River, helmet: 2019 Maroon }
+    # 2021
+    2021-09-02: { opponent: Northeast, helmet: 2021 Black B }
+    2021-09-16: { opponent: East Central Warriors, helmet: 2013 Black }
+    2021-09-23: { opponent: Itawamba, helmet: 2019 Navy }
+    2021-09-30: { opponent: Hinds, helmet: 2015 Maroon }
+    2021-10-09: { opponent: Southwest, helmet: 2021 White }
+    2021-10-14: { opponent: Pearl River, helmet: 2021 Maroon }
+    2021-10-28: { opponent: Co-Lin, helmet: 2014 Silver }
+    # 2022
+    2022-09-01: { opponent: Itawamba, helmet: 2019 Navy }
+    2022-09-15: { opponent: Co-Lin, helmet: 2014 Silver }
+    2022-09-22: { opponent: East Central Warriors, helmet: 2013 Black }
+    2022-09-29: { opponent: Hinds, helmet: 2022 Gray }
+    2022-10-08: { opponent: Pearl River, helmet: 2022 Maroon }
+    2022-10-13: { opponent: Southwest, helmet: 2021 White }
+    2022-10-20: { opponent: MS Delta, helmet: 2022 Red D }
+    # 2023
+    2023-09-07: { opponent: Itawamba, helmet: 2023 White }
+    2023-09-21: { opponent: Co-Lin, helmet: 2014 Silver }
+    2023-09-28: { opponent: East Central Warriors, helmet: 2023 Black }
+    2023-10-05: { opponent: Hinds, helmet: 2023 Maroon A }
+    2023-10-12: { opponent: Pearl River, helmet: 2023 Maroon }
+    2023-10-21: { opponent: Southwest, helmet: 2023 White A }
+    2023-10-28: { opponent: MS Delta, helmet: 2023 Red B }
+    # 2024
+    2024-08-29: { opponent: MS Delta, helmet: 2023 Red B }
+    2024-09-05: { opponent: Coahoma, helmet: 2024 Maroon A }
+    2024-09-19: { opponent: Co-Lin, helmet: 2014 Silver }
+    2024-09-26: { opponent: Holmes, helmet: 2024 Black }
+    2024-10-10: { opponent: Hinds, helmet: 2024 Gray }
+    2024-10-19: { opponent: East Central Warriors, helmet: 2024 Gold }
+    2024-10-24: { opponent: Southwest, helmet: 2023 White A }
+    2024-10-31: { opponent: Pearl River, helmet: 2023 Maroon }
+    # 2025
+    2025-08-28: { opponent: MS Delta, helmet: 2019 Red A }
+    2025-09-04: { opponent: Coahoma, helmet: 2025 Maroon }
+    2025-09-18: { opponent: Co-Lin, helmet: 2014 Silver }
+    2025-09-27: { opponent: Holmes, helmet: 2023 Silver }
+    2025-10-09: { opponent: Hinds, helmet: 2025 Gray }
+    2025-10-16: { opponent: East Central Warriors, helmet: 2024 Gold }
+    2025-10-25: { opponent: Southwest, helmet: 2025 Navy }
+    2025-10-30: { opponent: Pearl River, helmet: 2025 Maroon }
+    # 2026
+    2026-09-03: { opponent: Coahoma, helmet: 2026 White B }
+    2026-09-10: { opponent: Northeast, helmet: 2026 White }
+    2026-09-17: { opponent: Pearl River, helmet: 2026 Gold }
+    2026-09-24: { opponent: Co-Lin, helmet: 2014 Silver }
+    2026-10-08: { opponent: Itawamba, helmet: 2023 White }
+    2026-10-15: { opponent: Southwest, helmet: 2025 Black }
+    2026-10-22: { opponent: East Central Warriors, helmet: 2026 Black }
+    2026-10-29: { opponent: Hinds, helmet: 2025 Maroon }

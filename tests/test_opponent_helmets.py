@@ -175,12 +175,62 @@ def test_a_program_with_no_shell_rule_takes_any_drawing(site):
     assert opponent_helmets.number_problem([("left", "Speed", "7"), ("right", "Speed", "7")], None, [], "7") is None
 
 
-@pytest.mark.parametrize("programs", [[], [{"team": "Raleigh"}], [{"team": "Raleigh", "schema": "x", "other": 1}]])
+@pytest.mark.parametrize("programs", [[], [{"schema": "x"}], [{"team": "Raleigh", "schema": "x", "other": 1}]])
 def test_malformed_programs_are_refused(site, programs):
-    """Programs must each name exactly a team and a schema."""
+    """Programs must each name a team, and nothing but a schema and those left out besides."""
     configure(site, programs=programs)
     with pytest.raises(SystemExit, match="`programs`"):
         build(site)
+
+
+LISTED = {
+    "programs": [{"team": "Raleigh", "left_out": {"Taylorsville": 2020}}],
+    "images": {},
+    "games": {
+        "Raleigh": {
+            "2015-09-04": {"opponent": "Mize", "helmet": "2014 Blue"},
+            "2016-09-02": {"opponent": "Mize", "helmet": None},
+            "2019-09-06": {"opponent": "Mize", "helmet": "2014 Blue #7"},
+            "2019-11-15": {"opponent": "Mize", "helmet": "2010 White"},
+            "2020-12-04": {"opponent": "Mize", "helmet": "2010 White"},
+        }
+    },
+}
+
+
+def run_listed(site, *args) -> int:
+    """opponent_helmets.main with --root and no --dump."""
+    return opponent_helmets.main([*args, "--root", str(site["root"])])
+
+
+def test_a_program_listed_by_game_needs_no_dump(site, capsys):
+    """Its games come from the config; a wrong opponent, helmet or `left_out` is a problem, and a bare helmet is refused."""
+    configure(site, **LISTED)
+    assert run_listed(site, "check") == 0
+    assert "Raleigh: 5 games; 0 helmets from their image, 4 set by game, 1 with a number; 1 with none" in (
+        capsys.readouterr().out
+    )
+    configure(
+        site,
+        images={},
+        programs=[{"team": "Raleigh", "left_out": {"Nobody": 2011}}, CONFIG["programs"][1]],
+        games={
+            "Raleigh": {
+                "2015-09-04": {"opponent": "Nowhere", "helmet": None},
+                "2016-09-02": {"opponent": "Mize", "helmet": "1999 Red"},
+            }
+        },
+    )
+    assert run_listed(site, "check") == 1
+    assert capsys.readouterr().out.splitlines()[1:] == [
+        "  Raleigh 2015-09-04: opponent 'Nowhere' is not in configs/teams.yaml.",
+        "  Raleigh 2016-09-02: Mize has no helmet '1999 Red' in Marks.",
+        "  Raleigh: `left_out` 'Nobody' is not in configs/teams.yaml.",
+        "  Taylorsville: its games are in the legacy database: give --dump.",
+    ]
+    configure(site, **{**LISTED, "games": {"Raleigh": {"2015-09-04": "2014 Blue"}}})
+    with pytest.raises(SystemExit, match="has an `opponent` and a `helmet`"):
+        run_listed(site, "check")
 
 
 def test_main_check_and_problems(site, capsys):
@@ -297,3 +347,34 @@ def test_load_stops_on_a_missing_opponent_or_helmet(site, database, capsys, tmp_
     assert "Raleigh 2015-09-04: Mize is not in the game in the database." in out
     assert "Mize helmet '2016 Gold' is not in the database: run elements.py load." in out
     assert helpers.rows(database, "SELECT count(*) FROM combinations") == [(0,)]
+
+
+def test_load_a_program_listed_by_game(site, database, capsys):
+    """Its games are found by date and teams; one not listed stops the load unless its opponent is left out by then."""
+    assert elements.main(["load", "--apply", "--root", str(site["root"])]) == 0
+    games(database)
+    configure(site, **LISTED)
+    capsys.readouterr()
+    assert run_listed(site, "load", "--apply") == 0
+    assert "opponents given a helmet: 4" in capsys.readouterr().out
+    assert [(e, n) for _, e, n in helpers.rows(database, HELMETS)] == [
+        ("2014 Blue", None), (None, None), ("2014 Blue", "7"), ("2010 White", None), ("2010 White", None),
+    ]  # fmt: skip
+    assert run_listed(site, "load", "--apply") == 0
+    assert "combinations inserted: 0" in capsys.readouterr().out
+    moved = {k: v for k, v in LISTED["games"]["Raleigh"].items() if k != "2016-09-02"}
+    moved["2016-09-03"] = {"opponent": "Mize", "helmet": None}
+    configure(
+        site,
+        **{
+            **LISTED,
+            "programs": [{"team": "Raleigh", "left_out": {"Taylorsville": 2022}}],
+            "games": {"Raleigh": moved},
+        },
+    )
+    assert run_listed(site, "load", "--apply") == 1
+    assert capsys.readouterr().out.splitlines()[-3:] == [
+        "  Raleigh 2016-09-02 Mize: is in the database, but not listed in `games`.",
+        "  Raleigh 2016-09-03: no game against Mize in the database.",
+        "  Raleigh 2021-09-03 Taylorsville: is in the database, but not listed in `games`.",
+    ]
