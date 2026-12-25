@@ -398,7 +398,7 @@ programs:
       2014-10-23: [2014 Silver, 2012 Black, 2013 Gray]  # MS Delta
       2014-11-01: [2011 Black, 2014 Red, 2012 Black]  # MGCCC
       2014-11-08: [2014 Red, 2014 White A, 2011 Red]  # Co-Lin
-      2014-12-07: [2014 White B, 2014 White B, 2015 White A]  # Iowa Western
+      2014-12-07: [2014 White B, 2014 White B, 2014 White]  # Iowa Western
       # 2015
       2015-08-27: [2015 Gray A, 2015 Gray, 2015 Gray]  # Southwest
       2015-09-03: [2015 Black B, 2015 White B, 2015 White A]  # Co-Lin
@@ -425,12 +425,12 @@ programs:
       # 2017
       2017-08-31: [2014 White A, 2015 White A, 2015 White B]  # Jones
       2017-09-07: [2015 Black A, 2017 Black, 2017 Black]  # MGCCC
-      2017-09-14: [2011 Black, 2015 Gray, 2016 Black]  # Northeast
+      2017-09-14: [2015 Black A, 2015 Gray, 2016 Black]  # Northeast
       2017-09-21: [2014 Red, 2016 Red, 2015 Red A]  # Itawamba
       2017-09-28: [2014 White A, 2016 Gray, 2016 Gray]  # MS Delta
       2017-10-05: [2017 Chrome A, 2016 Black, 2016 Black]  # Holmes
       2017-10-12: [2015 Black A, 2017 Black, 2015 Black]  # Northwest
-      2017-10-21: [2017 Chrome A, 2015 White B, 2015 White A]  # Coahoma
+      2017-10-21: [2017 Chrome B, 2015 White B, 2015 White A]  # Coahoma
       2017-10-28: [2014 Red, 2015 White A, 2015 Red A]  # Hinds
       2017-11-04: [2014 White A, 2015 White A, 2015 White B]  # Jones
       2017-11-11: [2017 Chrome C, 2015 Red, 2015 Red B]  # Northwest
