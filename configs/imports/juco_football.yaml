@@ -28,6 +28,21 @@ programs:
     full_from: 2010
     through: 2026
     schedule: { url: "https://jcbobcats.com/sports/football/schedule/{year}", source: jones-athletics-schedules }
+  - team: MGCCC
+    seasons: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+    full_from: 2011
+    through: 2023
+    listed: true
+  - team: EMCC
+    seasons: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]
+    full_from: 2011
+    through: 2023
+    listed: true
+  - team: Northwest
+    seasons: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    full_from: 2011
+    through: 2026
+    schedule: { url: "https://nwccrangers.com/sports/football/schedule/{year}", source: northwest-athletics-schedules }
 
 # From the media guide's list of head coaches.
 coaches:
@@ -49,9 +64,59 @@ coaches:
     2024: [Steve Buckley, { name: Lytrel Pollard, note: interim, from: 2024-10-24 }]  # the season's last two games
     2025: Lytrel Pollard
     2026: Lytrel Pollard
+  MGCCC:
+    2011: Steve Campbell
+    2012: Steve Campbell
+    2013: Steve Campbell
+    2014: Chad Huff
+    2015: Chad Huff
+    2016: Chad Huff
+    2017: Chad Huff
+    2018: Jack Wright
+    2019: Jack Wright
+    2020: Jack Wright
+    2021: Jack Wright
+    2022: Jack Wright
+    2023: Jack Wright
+  EMCC:
+    2011: Buddy Stephens
+    2012: Buddy Stephens
+    2013: Buddy Stephens
+    2014: Buddy Stephens
+    2015: Buddy Stephens
+    2016: Buddy Stephens
+    2017: Buddy Stephens
+    2018: Buddy Stephens
+    2019: Buddy Stephens
+    2021: Buddy Stephens
+    2022: Buddy Stephens
+    2023: Buddy Stephens
+  Northwest:
+    2011: Ricky Woods
+    2012: Ricky Woods
+    2013: Ricky Woods
+    2014: Jack Wright
+    2015: Jack Wright
+    2016: Benjy Parker
+    2017: Benjy Parker
+    2018: Benjy Parker
+    2019: Benjy Parker
+    2020: Benjy Parker
+    2021: Benjy Parker
+    2022: Benjy Parker
+    2023: Benjy Parker
+    2024: Benjy Parker
+    2025: Benjy Parker
+    2026: Benjy Parker
 
 names:
   Copiah-Lincoln: Co-Lin
+  Delta: MS Delta
+  East: East Central Warriors
+  Jones College: Jones
+  Jones County: Jones
+  Kilgore College: Kilgore
+  New Mexico Military Institute: New Mexico Military
   East Mississippi: EMCC
   Gulf Coast: MGCCC
   Mississippi Delta: MS Delta
@@ -79,7 +144,17 @@ home_venues:
 
 venues:
   A.L. May Stadium: { city: Perkinston, state: MS }
+  Biloxi Indian Stadium: { city: Biloxi, state: MS }
+  Bulldawg Stadium: { city: Copperas Cove, state: TX }
+  Carnie Smith Stadium: { city: Pittsburg, state: KS }
+  Gowans Stadium: { city: Hutchinson, state: KS }
+  Kyle Field: { city: College Station, state: TX }
   Robinson-Hale Stadium: { city: Clinton, state: MS }
+  Titan Stadium: { city: Council Bluffs, state: IA }
+  UNI-Dome: { city: Cedar Falls, state: IA }
+  "Veterans Memorial Stadium (AZ)": { city: Yuma, state: AZ }
+  "War Memorial Stadium (AR)": { city: Little Rock, state: AR }
+  Wool Bowl: { city: Roswell, state: NM }
 
 games:
   # The page says only that it went to overtime; the media guide, to two.
@@ -99,3 +174,324 @@ games:
   - { team: Jones, date: 2019-11-02, opponent: Northwest, event: MACJC Playoffs, round: Semifinals }
   - { team: Jones, date: 2021-11-06, opponent: Northwest, event: MACCC Playoffs, round: Semifinals }
   - { team: Jones, date: 2022-11-05, opponent: Northwest, event: MACCC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2011-11-05, opponent: Hinds, event: MACJC Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2011-11-05, opponent: Northeast, event: MACJC Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2011-11-12, opponent: EMCC, event: MACJC Playoffs, round: Championship }
+  - { team: EMCC, date: 2011-12-03, opponent: Arizona Western, event: El Toro Bowl, round: Championship, venue: "Veterans Memorial Stadium (AZ)" }
+  - { team: MGCCC, date: 2011-12-04, opponent: Blinn, event: Mississippi Bowl, venue: Biloxi Indian Stadium }
+  - { team: EMCC, date: 2012-11-03, opponent: Co-Lin, event: MACJC Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2012-11-03, opponent: Northwest, event: MACJC Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2012-11-10, opponent: Co-Lin, event: MACJC Playoffs, round: Championship }
+  - { team: Northwest, date: 2012-12-01, opponent: Kilgore, event: Brazos Valley Bowl, venue: Kyle Field }
+  - { team: MGCCC, date: 2013-11-02, opponent: EMCC, event: MACJC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2013-12-08, opponent: Georgia Military, event: Mississippi Bowl, round: Championship, venue: Biloxi Indian Stadium }
+  - { team: MGCCC, date: 2014-11-01, opponent: EMCC, event: MACJC Playoffs, round: Semifinals }
+  - { team: Northwest, date: 2014-11-01, opponent: Co-Lin, event: MACJC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2014-11-08, opponent: Co-Lin, event: MACJC Playoffs, round: Championship }
+  - { team: EMCC, date: 2014-12-07, opponent: Iowa Western, event: Mississippi Bowl, round: Championship, venue: Biloxi Indian Stadium }
+  - { team: MGCCC, date: 2015-10-31, opponent: Itawamba, event: MACJC Playoffs, round: Semifinals }
+  - { team: Northwest, date: 2015-10-31, opponent: East Central, event: MACJC Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2015-11-07, opponent: Northwest, event: MACJC Playoffs, round: Championship }
+  - { team: Northwest, date: 2015-12-06, opponent: Rochester, event: Mississippi Bowl, round: Championship, venue: Biloxi Indian Stadium }
+  - { team: MGCCC, date: 2016-11-05, opponent: EMCC, event: MACJC Playoffs, round: Semifinals }
+  - { team: Northwest, date: 2016-11-05, opponent: East Central, event: MACJC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2016-11-12, opponent: Northwest, event: MACJC Playoffs, round: Championship }
+  - { team: Northwest, date: 2016-12-03, opponent: Trinity Valley, event: Heart of Texas Bowl, venue: Bulldawg Stadium }
+  - { team: EMCC, date: 2016-12-04, opponent: Kilgore, event: Mississippi Bowl, venue: A.L. May Stadium }
+  - { team: Northwest, date: 2017-11-04, opponent: Hinds, event: MACJC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2017-11-11, opponent: Northwest, event: MACJC Playoffs, round: Championship }
+  - { team: EMCC, date: 2017-12-03, opponent: Arizona Western, event: Mississippi Bowl, round: Championship, venue: A.L. May Stadium }
+  - { team: Northwest, date: 2017-12-03, opponent: Iowa Western, event: Graphic Edge Bowl, venue: UNI-Dome }
+  - { team: EMCC, date: 2018-11-03, opponent: Co-Lin, event: MACJC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2018-11-29, opponent: Garden City, event: NJCAA Championship, venue: Carnie Smith Stadium }
+  - { team: MGCCC, date: 2019-11-02, opponent: EMCC, event: MACJC Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2019-11-09, opponent: Northwest, event: MACJC Playoffs, round: Championship }
+  - { team: MGCCC, date: 2019-12-05, opponent: Lackawanna, event: NJCAA Championship, venue: Carnie Smith Stadium }
+  - { team: MGCCC, date: 2020-12-05, opponent: Northwest, event: MACCC Playoffs, round: Championship }
+  - { team: EMCC, date: 2021-11-06, opponent: Hinds, event: MACCC Playoffs, round: Semifinals }
+  - { team: Northwest, date: 2021-11-13, opponent: Hinds, event: MACCC Playoffs, round: Championship }
+  - { team: Northwest, date: 2021-12-05, opponent: New Mexico Military, event: NJCAA Playoffs, round: Semifinals, venue: Wool Bowl }
+  - { team: MGCCC, date: 2022-11-05, opponent: EMCC, event: MACCC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2022-11-12, opponent: Northwest, event: MACCC Playoffs, round: Championship }
+  - { team: Northwest, date: 2022-12-04, opponent: Iowa Western, event: NJCAA Playoffs, round: Semifinals }
+  - { team: MGCCC, date: 2023-11-11, opponent: EMCC, event: MACCC Playoffs, round: Semifinals }
+  - { team: Northwest, date: 2023-11-11, opponent: Co-Lin, event: MACCC Playoffs, round: Semifinals }
+  - { team: EMCC, date: 2023-11-18, opponent: Co-Lin, event: MACCC Playoffs, round: Championship }
+  - { team: EMCC, date: 2023-12-02, opponent: Hutchinson, event: NJCAA Playoffs, round: Semifinals, venue: Gowans Stadium }
+  - { team: EMCC, date: 2023-12-13, opponent: Iowa Western, event: NJCAA Playoffs, round: Championship, venue: "War Memorial Stadium (AR)" }
+  - { team: Northwest, date: 2024-11-09, opponent: MGCCC, event: MACCC Playoffs, round: Semifinals }
+  - { team: Northwest, date: 2024-11-16, opponent: East Central, event: MACCC Playoffs, round: Championship }
+  - { team: Northwest, date: 2024-12-06, opponent: Iowa Western, event: NJCAA Playoffs, round: Semifinals, venue: Titan Stadium }
+  - { team: Northwest, date: 2025-11-08, opponent: Co-Lin, event: MACCC Playoffs, round: Semifinals }
+  - { team: Northwest, date: 2025-11-15, opponent: MGCCC, event: MACCC Playoffs, round: Championship }
+  - { team: Northwest, date: 2025-12-06, opponent: Hutchinson, event: NJCAA Playoffs, round: Semifinals, venue: Gowans Stadium }
+  - { team: Northwest, date: 2026-11-07, opponent: Hinds, event: MACCC Playoffs, round: Championship }
+  - { team: Northwest, date: 2026-11-20, opponent: Hutchinson, event: NJCAA Playoffs, round: Semifinals, venue: Gowans Stadium }
+
+# Games the owner's records have and no page here does: each season's graphic.
+added:
+  - { team: MGCCC, date: 2011-09-01, opponent: EMCC, side: away, score: [30, 34], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-09-08, opponent: MS Delta, side: away, score: [31, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-09-15, opponent: Jones, side: home, score: [17, 10], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-09-22, opponent: Southwest, side: away, score: [34, 23], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-09-29, opponent: Pearl River, side: home, score: [17, 10], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-10-08, opponent: East Central, side: away, score: [37, 21], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-10-15, opponent: Co-Lin, side: away, score: [34, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-10-22, opponent: Coahoma, side: home, score: [34, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-10-29, opponent: Hinds, side: home, score: [35, 26], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-11-05, opponent: Northeast, side: home, score: [20, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-11-12, opponent: EMCC, side: away, score: [17, 42], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2011-12-04, opponent: Blinn, side: neutral, score: [46, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-09-01, opponent: Coahoma, side: away, score: [64, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-09-06, opponent: Holmes, side: away, score: [46, 12], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-09-13, opponent: Hinds, side: home, score: [41, 28], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-09-22, opponent: Jones, side: away, score: [28, 35], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-09-27, opponent: Northeast, side: home, score: [61, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-10-04, opponent: Pearl River, side: home, score: [34, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-10-13, opponent: Southwest, side: away, score: [69, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-10-20, opponent: Co-Lin, side: away, score: [54, 21], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-10-27, opponent: East Central, side: home, score: [41, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-11-03, opponent: Northwest, side: home, score: [43, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2012-11-10, opponent: Co-Lin, side: home, score: [37, 41], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-08-29, opponent: Coahoma, side: away, score: [63, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-09-05, opponent: Holmes, side: home, score: [36, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-09-12, opponent: Hinds, side: away, score: [41, 34], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-09-19, opponent: Jones, side: home, score: [42, 52], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-09-26, opponent: Northeast, side: away, score: [28, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-10-03, opponent: Pearl River, side: away, score: [19, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-10-10, opponent: Southwest, side: home, score: [48, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-10-19, opponent: Co-Lin, side: home, score: [21, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-10-24, opponent: East Central, side: away, score: [49, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2013-11-02, opponent: EMCC, side: away, score: [28, 45], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-08-28, opponent: Northeast, side: home, score: [41, 8], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-09-04, opponent: Northwest, side: home, score: [63, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-09-11, opponent: East Central, side: away, score: [35, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-09-18, opponent: Hinds, side: home, score: [40, 23], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-09-25, opponent: Jones, side: away, score: [42, 3], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-10-02, opponent: Southwest, side: home, score: [28, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-10-11, opponent: Pearl River, side: away, score: [7, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-10-18, opponent: Co-Lin, side: home, score: [26, 29], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-10-25, opponent: Itawamba, side: away, score: [49, 3], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2014-11-01, opponent: EMCC, side: away, score: [21, 42], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-08-27, opponent: Northeast, side: away, score: [40, 23], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-09-03, opponent: Northwest, side: away, score: [10, 26], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-09-10, opponent: East Central, side: home, score: [30, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-09-17, opponent: Hinds, side: away, score: [38, 27], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-09-24, opponent: Jones, side: home, score: [37, 27], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-10-01, opponent: Southwest, side: away, score: [37, 10], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-10-08, opponent: Pearl River, side: home, score: [41, 10], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-10-15, opponent: Co-Lin, side: away, score: [30, 31], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-10-24, opponent: Itawamba, side: home, score: [38, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-10-31, opponent: Itawamba, side: home, score: [49, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2015-11-07, opponent: Northwest, side: away, score: [24, 34], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-09-01, opponent: Itawamba, side: away, score: [12, 23], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-09-08, opponent: EMCC, side: home, score: [7, 45], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-09-15, opponent: Co-Lin, side: home, score: [21, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-09-22, opponent: East Central, side: away, score: [28, 42], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-09-29, opponent: Hinds, side: home, score: [34, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-10-06, opponent: MS Delta, side: away, score: [42, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-10-13, opponent: Southwest, side: away, score: [47, 35], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-10-22, opponent: Pearl River, side: home, score: [30, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-10-27, opponent: Jones, side: away, score: [14, 28], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2016-11-05, opponent: EMCC, side: away, score: [24, 27], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-08-31, opponent: Itawamba, side: home, score: [42, 41], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-09-07, opponent: EMCC, side: away, score: [10, 49], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-09-14, opponent: Co-Lin, side: away, score: [21, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-09-21, opponent: East Central, side: home, score: [48, 25], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-09-28, opponent: Hinds, side: away, score: [21, 28], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-10-05, opponent: MS Delta, side: home, score: [52, 20], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-10-12, opponent: Southwest, side: home, score: [52, 13], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-10-21, opponent: Pearl River, side: away, score: [27, 31], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2017-10-28, opponent: Jones, side: home, score: [24, 38], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-08-30, opponent: MS Delta, side: home, score: [52, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-09-06, opponent: Coahoma, side: away, score: [46, 21], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-09-13, opponent: Holmes, side: home, score: [48, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-09-20, opponent: Jones, side: away, score: [13, 16], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-09-27, opponent: Co-Lin, side: home, score: [13, 38], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-10-04, opponent: Southwest, side: away, score: [56, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-10-11, opponent: East Central, side: home, score: [27, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-10-20, opponent: Pearl River, side: away, score: [30, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2018-10-27, opponent: Hinds, side: home, score: [45, 24], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-08-29, opponent: MS Delta, side: away, score: [49, 9], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-09-05, opponent: Coahoma, side: home, score: [36, 6], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-09-12, opponent: Holmes, side: away, score: [41, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-09-19, opponent: Jones, side: home, score: [20, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-09-26, opponent: Co-Lin, side: away, score: [38, 20], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-10-05, opponent: Southwest, side: home, score: [55, 24], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-10-10, opponent: East Central, side: away, score: [25, 5], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-10-17, opponent: Pearl River, side: home, score: [25, 3], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-10-24, opponent: Hinds, side: away, score: [31, 21], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-11-02, opponent: EMCC, side: home, score: [31, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-11-09, opponent: Northwest, side: away, score: [22, 19], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2019-12-05, opponent: Lackawanna, side: neutral, score: [24, 13], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2020-10-01, opponent: Pearl River, side: away, score: [42, 25], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2020-10-08, opponent: Hinds, side: home, score: [31, 24], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2020-10-22, opponent: East Central, side: away, score: [31, 3], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2020-11-13, opponent: Southwest, side: away, score: [40, 3], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2020-11-19, opponent: Jones, side: home, score: [35, 8], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2020-12-05, opponent: Northwest, side: home, score: [13, 40], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-09-02, opponent: Holmes, side: away, score: [56, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-09-09, opponent: Northeast, side: away, score: [18, 16], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-09-16, opponent: Pearl River, side: home, score: [33, 10], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-09-23, opponent: Hinds, side: away, score: [37, 42], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-09-30, opponent: Co-Lin, side: away, score: [14, 13], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-10-07, opponent: East Central, side: home, score: [31, 13], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-10-14, opponent: Northwest, side: home, score: [14, 38], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-10-21, opponent: Jones, side: away, score: [27, 23], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2021-10-30, opponent: Southwest, side: home, score: [52, 6], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-09-01, opponent: Northwest, side: away, score: [24, 28], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-09-08, opponent: Itawamba, side: away, score: [37, 13], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-09-15, opponent: Southwest, side: home, score: [45, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-09-22, opponent: EMCC, side: home, score: [45, 48], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-09-29, opponent: Pearl River, side: away, score: [14, 24], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-10-06, opponent: Co-Lin, side: away, score: [31, 28], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-10-15, opponent: East Central, side: home, score: [35, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-10-20, opponent: Hinds, side: away, score: [34, 7], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-10-27, opponent: Jones, side: home, score: [38, 24], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2022-11-05, opponent: EMCC, side: home, score: [27, 38], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-09-09, opponent: Northwest, side: home, score: [49, 14], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-09-14, opponent: Itawamba, side: home, score: [50, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-09-21, opponent: Southwest, side: away, score: [55, 33], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-09-28, opponent: EMCC, side: away, score: [42, 17], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-10-05, opponent: Pearl River, side: home, score: [52, 21], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-10-12, opponent: Co-Lin, side: home, score: [23, 28], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-10-19, opponent: East Central, side: away, score: [28, 24], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-10-28, opponent: Hinds, side: home, score: [40, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-11-02, opponent: Jones, side: away, score: [23, 0], status: final, source: juco-football-records }
+  - { team: MGCCC, date: 2023-11-11, opponent: EMCC, side: away, score: [21, 33], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-09-01, opponent: MGCCC, side: home, score: [34, 30], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-09-08, opponent: Hinds, side: away, score: [20, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-09-15, opponent: Northwest, side: away, score: [45, 42], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-09-22, opponent: Itawamba, side: home, score: [48, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-09-29, opponent: Coahoma, side: home, score: [56, 6], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-10-08, opponent: Northeast, side: away, score: [63, 35], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-10-15, opponent: Pearl River, side: away, score: [41, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-10-22, opponent: MS Delta, side: home, score: [54, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-10-27, opponent: Holmes, side: away, score: [56, 35], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-11-05, opponent: Hinds, side: home, score: [55, 24], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-11-12, opponent: MGCCC, side: home, score: [42, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2011-12-03, opponent: Arizona Western, side: neutral, score: [55, 47], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-09-01, opponent: Pearl River, side: home, score: [35, 15], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-09-06, opponent: East Central, side: away, score: [51, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-09-13, opponent: Southwest, side: away, score: [59, 6], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-09-20, opponent: MS Delta, side: home, score: [56, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-09-27, opponent: Coahoma, side: away, score: [48, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-10-06, opponent: Holmes, side: home, score: [35, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-10-11, opponent: Northeast, side: away, score: [49, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-10-18, opponent: Northwest, side: home, score: [56, 49], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-10-27, opponent: Itawamba, side: away, score: [23, 24], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2012-11-03, opponent: Co-Lin, side: home, score: [46, 47], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-08-29, opponent: Pearl River, side: away, score: [49, 6], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-09-05, opponent: East Central, side: home, score: [59, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-09-12, opponent: Southwest, side: home, score: [69, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-09-19, opponent: MS Delta, side: away, score: [70, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-09-28, opponent: Coahoma, side: home, score: [90, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-10-03, opponent: Holmes, side: away, score: [55, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-10-10, opponent: Northeast, side: home, score: [59, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-10-17, opponent: Northwest, side: away, score: [79, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-10-24, opponent: Itawamba, side: home, score: [59, 13], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-11-02, opponent: MGCCC, side: home, score: [45, 28], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-11-09, opponent: Jones, side: home, score: [61, 24], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2013-12-08, opponent: Georgia Military, side: neutral, score: [52, 32], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-08-28, opponent: Southwest, side: away, score: [52, 14], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-09-04, opponent: Co-Lin, side: home, score: [46, 10], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-09-11, opponent: Coahoma, side: away, score: [83, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-09-18, opponent: Northeast, side: home, score: [65, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-09-25, opponent: Itawamba, side: away, score: [51, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-10-04, opponent: Jones, side: home, score: [55, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-10-09, opponent: Holmes, side: home, score: [49, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-10-16, opponent: Northwest, side: away, score: [49, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-10-23, opponent: MS Delta, side: home, score: [65, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-11-01, opponent: MGCCC, side: home, score: [42, 21], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-11-08, opponent: Co-Lin, side: away, score: [54, 15], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2014-12-07, opponent: Iowa Western, side: neutral, score: [34, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-08-27, opponent: Southwest, side: home, score: [69, 20], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-09-03, opponent: Co-Lin, side: away, score: [24, 31], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-09-10, opponent: Coahoma, side: home, score: [69, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-09-17, opponent: Northeast, side: away, score: [56, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-09-26, opponent: Itawamba, side: home, score: [48, 24], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-10-01, opponent: Jones, side: away, score: [49, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-10-08, opponent: Holmes, side: away, score: [44, 28], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-10-15, opponent: Northwest, side: home, score: [49, 16], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2015-10-22, opponent: MS Delta, side: away, score: [48, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-09-01, opponent: Jones, side: away, score: [25, 27], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-09-08, opponent: MGCCC, side: away, score: [45, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-09-15, opponent: Northeast, side: home, score: [54, 10], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-09-22, opponent: Itawamba, side: away, score: [44, 42], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-09-29, opponent: MS Delta, side: home, score: [73, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-10-06, opponent: Holmes, side: away, score: [63, 49], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-10-15, opponent: Northwest, side: home, score: [51, 32], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-10-20, opponent: Coahoma, side: away, score: [42, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-10-27, opponent: Hinds, side: home, score: [42, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-11-05, opponent: MGCCC, side: home, score: [27, 24], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-11-12, opponent: Northwest, side: home, score: [38, 30], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2016-12-04, opponent: Kilgore, side: neutral, score: [27, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-08-31, opponent: Jones, side: home, score: [47, 34], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-09-07, opponent: MGCCC, side: home, score: [49, 10], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-09-14, opponent: Northeast, side: away, score: [59, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-09-21, opponent: Itawamba, side: home, score: [48, 24], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-09-28, opponent: MS Delta, side: away, score: [45, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-10-05, opponent: Holmes, side: home, score: [49, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-10-12, opponent: Northwest, side: away, score: [38, 61], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-10-21, opponent: Coahoma, side: home, score: [72, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-10-28, opponent: Hinds, side: away, score: [51, 41], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-11-04, opponent: Jones, side: away, score: [24, 20], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-11-11, opponent: Northwest, side: away, score: [67, 66], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2017-12-03, opponent: Arizona Western, side: neutral, score: [31, 28], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-08-30, opponent: Hinds, side: home, score: [50, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-09-06, opponent: Pearl River, side: away, score: [59, 10], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-09-13, opponent: Itawamba, side: away, score: [56, 26], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-09-20, opponent: MS Delta, side: home, score: [54, 13], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-09-27, opponent: East Central, side: away, score: [24, 21], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-10-04, opponent: Northwest, side: away, score: [34, 6], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-10-13, opponent: Holmes, side: home, score: [56, 21], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-10-18, opponent: Coahoma, side: home, score: [47, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-10-25, opponent: Northeast, side: away, score: [26, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-11-03, opponent: Co-Lin, side: home, score: [31, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-11-10, opponent: Jones, side: away, score: [19, 14], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2018-11-29, opponent: Garden City, side: neutral, score: [10, 9], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-08-29, opponent: Hinds, side: away, score: [16, 24], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-09-05, opponent: Pearl River, side: home, score: [49, 15], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-09-12, opponent: Itawamba, side: home, score: [48, 3], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-09-19, opponent: MS Delta, side: away, score: [41, 23], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-09-26, opponent: East Central, side: home, score: [24, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-10-03, opponent: Northwest, side: home, score: [36, 56], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-10-10, opponent: Holmes, side: away, score: [42, 49], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-10-17, opponent: Coahoma, side: away, score: [55, 20], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-10-26, opponent: Northeast, side: home, score: [30, 22], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2019-11-02, opponent: MGCCC, side: away, score: [7, 31], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-09-02, opponent: East Central, side: home, score: [32, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-09-09, opponent: Southwest, side: away, score: [49, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-09-16, opponent: MS Delta, side: away, score: [56, 3], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-09-23, opponent: Holmes, side: home, score: [19, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-09-30, opponent: Northwest, side: away, score: [30, 21], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-10-09, opponent: Northeast, side: home, score: [34, 19], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-10-14, opponent: Coahoma, side: home, score: [52, 6], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-10-21, opponent: Co-Lin, side: away, score: [31, 7], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-10-28, opponent: Itawamba, side: away, score: [34, 9], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2021-11-06, opponent: Hinds, side: home, score: [41, 42], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-09-01, opponent: Co-Lin, side: home, score: [38, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-09-08, opponent: Jones, side: away, score: [28, 42], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-09-15, opponent: Holmes, side: away, score: [45, 9], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-09-22, opponent: MGCCC, side: away, score: [48, 45], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-09-29, opponent: Northwest, side: home, score: [21, 38], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-10-06, opponent: Coahoma, side: home, score: [24, 16], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-10-13, opponent: Northeast, side: away, score: [21, 31], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-10-22, opponent: Itawamba, side: home, score: [38, 10], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-10-27, opponent: MS Delta, side: away, score: [63, 14], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-11-05, opponent: MGCCC, side: away, score: [38, 27], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2022-11-12, opponent: Northwest, side: away, score: [36, 28], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-09-07, opponent: Co-Lin, side: away, score: [20, 23], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-09-14, opponent: Jones, side: home, score: [47, 23], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-09-21, opponent: Holmes, side: home, score: [65, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-09-28, opponent: MGCCC, side: home, score: [17, 42], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-10-05, opponent: Northwest, side: away, score: [35, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-10-12, opponent: Coahoma, side: away, score: [56, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-10-21, opponent: Northeast, side: home, score: [38, 31], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-10-26, opponent: Itawamba, side: away, score: [31, 17], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-11-02, opponent: MS Delta, side: home, score: [52, 6], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-11-11, opponent: MGCCC, side: home, score: [33, 21], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-11-18, opponent: Co-Lin, side: home, score: [27, 20], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-12-02, opponent: Hutchinson, side: away, score: [27, 23], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2023-12-13, opponent: Iowa Western, side: neutral, score: [14, 61], status: final, source: juco-football-records }
+  - { team: Northwest, date: 2017-08-31, opponent: Hinds, side: home, score: [0, 0], status: suspended, source: northwest-athletics-schedules }

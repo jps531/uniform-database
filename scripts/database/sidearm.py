@@ -31,10 +31,14 @@ MONTHS = {m: n for n, m in enumerate("jan feb mar apr may jun jul aug sep oct no
 GAME = re.compile(r'<li class="(sidearm-schedule-game [^"]*)"')
 SIDE = re.compile(r"sidearm-schedule-(home|away|neutral)-game")
 DAY = re.compile(r"sidearm-schedule-game-opponent-date[^>]*>\s*<span>([A-Z][a-z]{2})[a-z.]* (\d{1,2})")
-OPPONENT = re.compile(r'<span class="sidearm-schedule-game-opponent-name">(.*?)</span>', re.S)
-RESULT = re.compile(r'<div class="sidearm-schedule-game-result ?">(.*?)</div>', re.S)
-SCORE = re.compile(r"^([WLT]), ?(\d+)-(\d+)(?: \((\d*)OT\))?$")
-RECORD = re.compile(r"<div>(Overall|Home|Away|Neutral)</div>\s*<span>(\d+)-(\d+)(?:-(\d+))?</span>")
+OPPONENT = re.compile(r'<(span|div) class="sidearm-schedule-game-opponent-name">(.*?)</\1>', re.S)
+RESULT = re.compile(r'<div class="sidearm-schedule-game-result(?: [^"]*)?">(.*?)</div>', re.S)
+SCORE = re.compile(r"^([WLT]), ?(\d+)-(\d+)(?: \(?(\d*)OT\)?)?$")
+RECORD = re.compile(
+    r"<(?:div|span[^>]*)>(Overall|Home|Away|Neutral)</(?:div|span)>\s*<span[^>]*>(\d+)-(\d+)(?:-(\d+))?</span>"
+)
+RANK = re.compile(r"^(?:#?\d+|\(?RV\)?) ")  # `#13 Hinds`, `(RV) Co-Lin`: receiving votes
+MARKS = re.compile(r"(?: ?\*| \([^)]*\))+$")  # `Holmes* (Homecoming)`: a conference game, an occasion
 SITES = ("Overall", "Home", "Away", "Neutral")
 
 
@@ -77,7 +81,7 @@ def game(classes: str, block: str, year: int) -> tuple:
     side = SIDE.search(classes)[1]
     month = MONTHS[day[1].lower()]
     when = date(year + (month < 7), month, int(day[2]))
-    opponent = re.sub(r"^#?\d+ | \([A-Z]+\)$", "", plain(name[1]))
+    opponent = RANK.sub("", MARKS.sub("", plain(name[2])))
     said = plain(result[1]) if result else ""
     m = SCORE.match(said)
     if m is None:
