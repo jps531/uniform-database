@@ -21,6 +21,13 @@
 # event is a patch's label in modifiers_football.yaml (a bowl) that patch on
 # its jersey; with `event_patches_from`, only from that season on.
 #
+# Files. The season picks a helmet's shell and the game's number its back;
+# `files` says which drawing was worn where two or more still fit. Each rule
+# gives an element's `file` in some `seasons` ([first, last]; a January bowl
+# is in the season before) or `games`; the last that fits a game wins, for
+# its view alone. From the owner's helmet backs and fronts form, December
+# 2026.
+#
 # Reviewed row by row in December 2026 (the Southern Miss uniform review
 # form); the comment on each line is the legacy row's own name. Jersey row 0
 # is empty in the dump, with no name, image or game, and needs no mapping.
@@ -54,6 +61,46 @@ programs:
       - { token: CFB150, seasons: [2019, 2019] }
       - { token: SBC, seasons: [2022, 2025], drawn: true }         # on the 2021 jerseys only
       - { token: For Life, seasons: [2026, 2026] }                 # drawn into every 2026 jersey
+    files:
+      # Backs
+      - { element: 2003 Black, slot: helmet, seasons: [2006, 2007], file: 2003 Black Classic A 25 }
+      - { element: 2003 Black, slot: helmet, seasons: [2008, 2008], file: 2003 Black Classic B 25 }
+      - { element: 2003 Black, slot: helmet, seasons: [2009, 2009], file: 2003 Black Speed C 25 }
+      - { element: 2003 Black, slot: helmet, seasons: [2017, 2017], file: 2003 Black Speed H 25 }
+      - { element: 2003 Black, slot: helmet, seasons: [2018, 2018], file: 2003 Black Speedflex I 15 }
+      - { element: 2003 Black, slot: helmet, seasons: [2019, 2019], file: 2003 Black Speedflex J 15 }
+      - { element: 2015 Black, slot: helmet, seasons: [2015, 2015], file: 2015 Black Speed A 9 }
+      - { element: 2015 Black, slot: helmet, seasons: [2016, 2016], file: 2015 Black Speed B 9 }
+      - { element: 2015 Black, slot: helmet, seasons: [2018, 2018], file: 2015 Black Speedflex C 15 }
+      - { element: 2015 Black, slot: helmet, seasons: [2019, 2019], file: 2015 Black Speedflex D 15 }
+      - { element: 2018 Black America, slot: helmet, seasons: [2018, 2018], file: 2018 Black America Speedflex A 15 }
+      - { element: 2018 Black America, slot: helmet, seasons: [2019, 2019], file: 2018 Black America Speedflex B 15 }  # and the January 2020 bowl
+      - { element: 2021 Gold, slot: jersey, seasons: [2021, 2022], file: 2021 Gold 3 A }
+      - { element: 2021 Gold, slot: jersey, seasons: [2023, 2023], file: 2021 Gold 3 B }
+      - { element: 2021 White, slot: jersey, seasons: [2021, 2022], file: 2021 White 3 A }
+      - { element: 2021 White, slot: jersey, seasons: [2023, 2023], file: 2021 White 3 B }
+      # Front bumpers
+      - { element: 2003 Black, slot: helmet, seasons: [2003, 2007], file: 2003 Black Classic Eagles }
+      - { element: 2003 Black, slot: helmet, seasons: [2008, 2008], file: 2003 Black Classic Attack }
+      - { element: 2003 Black, slot: helmet, seasons: [2009, 2010], file: 2003 Black Speed Attack }
+      - { element: 2003 Black, slot: helmet, seasons: [2012, 2013], file: 2003 Black Speed Eagles }
+      - { element: 2003 Black, slot: helmet, seasons: [2014, 2014], file: 2003 Black Speed Finish }
+      - { element: 2003 Black, slot: helmet, seasons: [2017, 2017], file: 2003 Black Speed Brothers }
+      - { element: 2003 Black, slot: helmet, seasons: [2018, 2018], file: 2003 Black Speedflex Area Code }
+      - { element: 2003 Black, slot: helmet, seasons: [2019, 2020], file: 2003 Black Speedflex Brothers }
+      - { element: 2003 Black, slot: helmet, seasons: [2021, 2021], file: 2003 Black Speedflex AIE }
+      - { element: 2015 Black, slot: helmet, seasons: [2015, 2015], file: 2015 Black Speed Finish }
+      - { element: 2015 Black, slot: helmet, seasons: [2016, 2017], file: 2015 Black Speed Brothers }
+      - { element: 2015 Black, slot: helmet, seasons: [2018, 2018], file: 2015 Black Speedflex Area Code }
+      - { element: 2015 Black, slot: helmet, seasons: [2019, 2020], file: 2015 Black Speedflex Brothers }
+      - { element: 2018 Black America, slot: helmet, seasons: [2018, 2018], file: 2018 Black America Speedflex Area Code }
+      - { element: 2018 Black America, slot: helmet, seasons: [2019, 2020], file: 2018 Black America Speedflex Brothers }
+      - { element: 2022 Black, slot: helmet, seasons: [2022, 2024], file: 2022 Black Speedflex AIE }
+      - { element: 2022 Black, slot: helmet, seasons: [2025, 2026], file: 2022 Black Speedflex EagleHead }
+      - { element: 2022 White, slot: helmet, seasons: [2022, 2024], file: 2022 White Speedflex AIE }
+      - { element: 2022 White, slot: helmet, seasons: [2025, 2026], file: 2022 White Speedflex EagleHead }
+      - { element: 2024 Black Camo, slot: helmet, seasons: [2024, 2024], file: 2024 Black Camo Speedflex AIE }
+      - { element: 2024 Black Camo, slot: helmet, seasons: [2026, 2026], file: 2024 Black Camo Speedflex EagleHead }
     helmet:
       1: [2015 Black]                            # 2015 gloss black helmets
       2: [2019 Black Monotone]                   # 2019 gloss black WS helmets
@@ -241,6 +288,65 @@ programs:
       - { number: "1", player: Kelley Jones, game: 2026-11-14 }  # Auburn
       - { number: "1", player: Kelley Jones, game: 2026-11-21 }  # Tennessee Tech
       - { number: "1", player: Kelley Jones, game: 2026-11-27 }  # Ole Miss
+    files:
+      # Backs
+      - { element: 1996 Maroon, slot: helmet, seasons: [1996, 1996], file: 1996 Maroon Classic A 7 }
+      - { element: 1996 Maroon, slot: helmet, seasons: [1997, 1997], file: 1996 Maroon Classic B 7 }
+      - { element: 1998 Maroon, slot: helmet, seasons: [1998, 2000], file: 1998 Maroon Classic A 9 }
+      - { element: 1998 Maroon, slot: helmet, seasons: [2001, 2001], file: 1998 Maroon Classic B 9 }
+      - { element: 2000 White, slot: helmet, seasons: [2000, 2000], file: 2000 White Classic A 9 }
+      - { element: 2000 White, slot: helmet, seasons: [2001, 2001], file: 2000 White Classic B 9 }
+      - { element: 2009 Maroon, slot: helmet, games: [2011-01-01], file: 2009 Maroon Speed B 14 }  # Gator Bowl: #36, whose back isn't drawn
+      - { element: 2012 Maroon, slot: helmet, seasons: [2012, 2012], file: 2012 Maroon Speed A 17 }
+      - { element: 2012 Maroon Matte A, slot: helmet, seasons: [2012, 2012], file: 2012 Maroon Matte A Speed A 17 }
+      - { element: 2012 Maroon Matte A, slot: helmet, seasons: [2013, 2013], file: 2012 Maroon Matte A Speed B 15 }
+      - { element: 2012 Maroon Matte A, slot: helmet, seasons: [2014, 2014], file: 2012 Maroon Matte A Speed C 15 }
+      - { element: 2014 Maroon DWS100, slot: helmet, seasons: [2014, 2014], file: 2014 Maroon DWS100 Speed B 15 }
+      - { element: 2014 Maroon DWS100, slot: helmet, games: [2014-08-30], file: 2014 Maroon DWS100 Speed A 15 }  # Southern Miss
+      - { element: 2015 Maroon B, slot: helmet, seasons: [2015, 2015], file: 2015 Maroon B Speedflex A 15 }
+      - { element: 2015 Maroon B, slot: helmet, games: [2015-12-30], file: 2015 Maroon B Speedflex B 15 }  # Belk Bowl
+      - { element: 2015 Maroon Matte, slot: helmet, seasons: [2015, 2015], file: 2015 Maroon Matte Speedflex A 15 }
+      - { element: 2015 Maroon Matte, slot: helmet, games: [2015-11-21], file: 2015 Maroon Matte Speedflex B 15 }  # Arkansas
+      - { element: 2018 Maroon, slot: helmet, games: [2018-09-01], file: 2018 Maroon Speedflex A }  # Stephen F. Austin
+      - { element: 2018 Maroon, slot: helmet, games: [2020-09-26], file: 2018 Maroon Speedflex B }  # LSU
+      - { element: 2018 Maroon, slot: helmet, games: [2020-10-03], file: 2018 Maroon Speedflex C }  # Arkansas
+      - { element: 2018 Maroon, slot: helmet, games: [2020-10-17, 2020-10-31], file: 2018 Maroon Speedflex D }  # Texas A&M, Alabama
+      - { element: 2018 Maroon, slot: helmet, games: [2020-10-10], file: 2018 Maroon Speedflex E }  # Kentucky
+      - { element: 2018 Maroon, slot: helmet, games: [2020-11-21], file: 2018 Maroon Speedflex F }  # Georgia
+      - { element: 2018 Maroon, slot: helmet, games: [2020-12-12, 2020-12-31], file: 2018 Maroon Speedflex G }  # Auburn, Armed Forces Bowl
+      - { element: 2018 Maroon, slot: helmet, seasons: [2021, 2021], file: 2018 Maroon Speedflex H 2 }
+      - { element: 2018 Maroon, slot: helmet, games: [2021-10-16], file: 2018 Maroon Speedflex I 2 }  # Alabama
+      - { element: 2018 Maroon, slot: helmet, games: [2022-09-03, 2022-09-10, 2022-09-17], file: 2018 Maroon Speedflex J 2 }  # Memphis, Arizona, LSU
+      - { element: 2018 Maroon, slot: helmet, games: [2022-10-01], file: 2018 Maroon Speedflex K 2 }  # Texas A&M
+      - { element: 2018 Maroon, slot: helmet, games: [2022-10-08], file: 2018 Maroon Speedflex L 2 }  # Arkansas
+      - { element: 2018 Maroon, slot: helmet, games: [2022-10-22, 2022-11-12], file: 2018 Maroon Speedflex M 2 }  # Alabama, Georgia
+      - { element: 2018 Maroon Matte, slot: helmet, seasons: [2018, 2018], file: 2018 Maroon Matte Speedflex A }  # and the January 2019 bowl
+      - { element: 2022 Maroon Script, slot: helmet, seasons: [2022, 2022], file: 2022 Maroon Script Speedflex A 2 }
+      - { element: 2022 Maroon Script, slot: helmet, seasons: [2023, 2023], file: 2022 Maroon Script Speedflex B 14 }
+      - { element: 2022 Maroon Script, slot: helmet, games: [2023-10-07], file: 2022 Maroon Script Speedflex C 14 }  # Western Michigan
+      - { element: 2022 White Script, slot: helmet, games: [2022-10-15], file: 2022 White Script Speedflex A 2 }  # Kentucky
+      - { element: 2022 White Script, slot: helmet, games: [2022-11-05], file: 2022 White Script Speedflex B 2 }  # Auburn
+      - { element: 2022 White Script, slot: helmet, seasons: [2024, 2024], file: 2022 White Script Speedflex C 3 }
+      - { element: 2022 White Script, slot: helmet, games: [2024-10-12], file: 2022 White Script Speedflex D 3 }  # Georgia
+      # Front bumpers
+      - { element: 1996 Maroon, slot: helmet, seasons: [2023, 2025], file: 1996 Maroon Speedflex State }
+      - { element: 1996 Maroon, slot: helmet, seasons: [2026, 2026], file: 1996 Maroon Speedflex Stacked }
+      - { element: 2000 White, slot: helmet, seasons: [2025, 2025], file: 2000 White Speedflex State }
+      - { element: 2000 White, slot: helmet, seasons: [2026, 2026], file: 2000 White Speedflex Stacked }
+      - { element: 2004 White, slot: helmet, seasons: [2004, 2005], file: 2004 White Classic Dawgs }
+      - { element: 2004 White, slot: helmet, seasons: [2006, 2008], file: 2004 White Classic State }
+      - { element: 2009 Maroon, slot: helmet, seasons: [2009, 2009], file: 2009 Maroon Speed Dawgs }
+      - { element: 2009 Maroon, slot: helmet, seasons: [2010, 2010], file: 2009 Maroon Speed Banner }  # and the January 2011 bowl
+      - { element: 2015 White, slot: helmet, seasons: [2015, 2018], file: 2015 White Speedflex Banner }
+      - { element: 2015 White, slot: helmet, seasons: [2019, 2019], file: 2015 White Speedflex State }
+      - { element: 2018 Maroon, slot: helmet, seasons: [2018, 2018], file: 2018 Maroon Speedflex Banner }
+      - { element: 2018 Maroon, slot: helmet, seasons: [2020, 2022], file: 2018 Maroon Speedflex State }
+      - { element: 2022 Maroon Script, slot: helmet, seasons: [2022, 2022], file: 2022 Maroon Script Speedflex MState }
+      - { element: 2022 Maroon Script, slot: helmet, seasons: [2023, 2024], file: 2022 Maroon Script Speedflex Stacked }
+      - { element: 2022 Maroon Script, slot: helmet, seasons: [2025, 2025], file: 2022 Maroon Script Speedflex MState }
+      - { element: 2022 White Script, slot: helmet, seasons: [2022, 2022], file: 2022 White Script Speedflex MState }
+      - { element: 2022 White Script, slot: helmet, seasons: [2023, 2024], file: 2022 White Script Speedflex Stacked }
+      - { element: 2022 White Script, slot: helmet, seasons: [2025, 2025], file: 2022 White Script Speedflex MState }
     helmet:
       1: [2019 Maroon Egg Bowl]                             # 2019 m-state egg bowl gloss maroon helmets
       2: [2019 Maroon Matte]                                # 2019 m-state matte maroon helmets

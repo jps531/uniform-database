@@ -99,6 +99,55 @@ def with_mapping(site, **slots) -> None:
     (site["root"] / hs_uniforms.CONFIG).write_text(yaml.safe_dump({**MAPPING, "programs": [program]}))
 
 
+BACKS = [f"Football/Raleigh/Helmets Back/2014 White/2014 White {x}.png" for x in "AB"]
+FRONTS = [f"Football/Raleigh/Helmets Front/2014 White/2014 White {x}.png" for x in ("Cats", "JC")]
+
+
+def test_file_rules_choose_a_back_and_a_front(site):
+    """A program the dump gives has `files` rules: the last that fits wins in its own view, by season (open-ended or not) or game."""
+    write(site["root"], [*(p for p in INVENTORY if "2014 White" not in p), *BACKS, *FRONTS])
+    rule = {"element": "2014 White", "slot": "helmet"}
+    files = [
+        {**rule, "seasons": [None, 2018], "file": "2014 White A"},
+        {**rule, "seasons": [2019, None], "file": "2014 White B"},
+        {**rule, "games": ["2018-09-07"], "file": "2014 White B"},
+        {**rule, "seasons": [2018, 2019], "file": "2014 White JC"},
+        {**rule, "patch": "SBC", "file": "2014 White Cats"},
+    ]
+    with_mapping(site, files=files[:4])
+    (p,) = build(site)["programs"]
+    assert [[Path(path).stem.removeprefix("2014 White ") for _, _, path in g["files"]] for g in p["games"]] == [
+        [], ["A"], ["B", "JC"], ["B", "JC"], ["B"],
+    ]  # fmt: skip
+    with_mapping(site, files=files)
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build(site)
+    assert e.value.lines == ["raleightabledata files 2014 White '2014 White Cats': no game shows it."]
+
+
+def test_file_rules_that_are_off(site):
+    """A malformed rule, a file not drawn, a day with no game and a rule no game shows each stop the import."""
+    good = {"element": "2014 White", "slot": "helmet", "file": "2014 White"}
+    for bad in (
+        {"file": "x"},
+        {**good, "seasons": [2018]},
+        {**good, "seasons": ["2018", None]},
+        {**good, "slot": "hat"},
+    ):
+        with_mapping(site, files=[bad])
+        with pytest.raises(hs_uniforms.Problems) as e:
+            build(site)
+        assert "give an element and file" in e.value.lines[0]
+    with_mapping(site, files=[{**good, "file": "Nope"}, {**good, "games": ["2016-01-01"]}])
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build(site)
+    assert e.value.lines == [
+        "raleightabledata helmet '2014 White' has no file 'Nope'.",
+        "raleightabledata files 2014 White '2014 White': no game on 2016-01-01.",
+        "raleightabledata files 2014 White '2014 White': no game shows it.",
+    ]
+
+
 def test_build_maps_every_game(site, capsys):
     """Each game takes the latest listed element out by its season; combinations are its elements, once each."""
     result = build(site)

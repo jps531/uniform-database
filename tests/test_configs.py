@@ -300,6 +300,23 @@ def test_uniforms_listed_by_game_build(config):
             assert kit["games"] and kit["unshown"] == [] and all(g["number"] for g in kit["games"]), p["team"]
 
 
+@pytest.mark.parametrize("config", ["cfb_uniforms.yaml", "hs_uniforms.yaml"])
+def test_chosen_files_are_drawn(config):
+    """A config that needs the dump can't be built in CI, but each drawing its `files` rules choose must be in the inventory."""
+    import elements
+    import hs_uniforms
+
+    paths = {line.split("\t")[0] for line in (REPO / elements.INVENTORY).read_text().splitlines()}
+    drawn = {(p.split("/")[1], p.split("/")[3], Path(p).stem) for p in paths if p.startswith("Football/")}
+    chosen = [
+        (program["team"], rule["element"], stem)
+        for program in hs_uniforms.load_config(REPO, Path("configs/imports") / config)["programs"]
+        for rule in program["files"]
+        for stem in rule["file"]
+    ]
+    assert chosen and [c for c in chosen if c not in drawn] == []
+
+
 def test_opponent_helmets_listed_by_game_build():
     """The junior colleges' opponents need no dump either, so every helmet listed is checked against the inventory."""
     import elements
