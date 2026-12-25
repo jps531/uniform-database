@@ -26,7 +26,8 @@ A program the legacy database lacks (Southern Miss baseball,
 usm_baseball_uniforms.yaml) has no `schema`: its config names its `slots`
 and lists what it wore in each of its `games`, from its owner's own
 records, one element per slot. `files` says which drawing an element's
-games show, by season, game or the patch worn. Such a config needs no
+games show, by season, game or the patch worn; the last rule that fits wins,
+view by view, so a helmet's back and front can each have their own. Such a config needs no
 --dump.
 
 A soccer program that lists its games also gives its goalkeepers' kits in a
@@ -50,7 +51,8 @@ gives `2017-06-05 game 2`.
 
 A row may also be `held` (a throwback, or a piece kept on after a newer one
 was drawn), name a `file` its games show (`appearance_files`), and a
-program may list season `patches` and set `event_patches` (from the
+program may give `files` rules, as one listing its games does (a row's own
+`file` wins), list season `patches` and set `event_patches` (from the
 season `event_patches_from`, if given), which put patches on games (`appearance_tokens`): see cfb_uniforms.yaml.
 
 A program's `unconfirmed` lists the games whose uniform isn't certain, each
@@ -273,15 +275,44 @@ def unconfirmed_games(value) -> list | None:
     return out
 
 
+def file_rules(who: str, rules: list, slots: list) -> tuple:
+    """(A program's `files` rules, normalized; [what is wrong with them]).
+
+    A rule is {element, file, slot?, seasons?, games?, patch?}: the file, or
+    the files in order as a row's `file` gives them, that the element's games
+    show in those seasons ([first, last], either end null for open), on those
+    days, or wearing that patch. `fitting_files` applies them.
+    """
+    out, wrong = [], []
+    for rule in rules:
+        stems = rule.get("file")
+        stems = [stems] if isinstance(stems, str) else stems
+        seasons = rule.get("seasons")
+        if (
+            not set(rule) <= {"element", "file", "slot", "seasons", "games", "patch"}
+            or not isinstance(rule.get("element"), str)
+            or not (isinstance(stems, list) and stems)
+            or rule.get("slot", "jersey") not in slots
+            or not (
+                seasons is None
+                or isinstance(seasons, list)
+                and len(seasons) == 2
+                and all(y is None or isinstance(y, int) for y in seasons)
+            )
+        ):
+            wrong.append(f"{who} files {rule}: give an element and file, and optionally slot, seasons, games, patch.")
+            continue
+        days = {str(d) for d in rule["games"]} if "games" in rule else None
+        out.append({"slot": "jersey", "seasons": None, "patch": None, **rule, "file": stems, "games": days})
+    return out, wrong
+
+
 def worn_program(program: dict, slots: list) -> dict:
     """A program listing its own `games`, checked: its number rules, games, `files` and `patches`.
 
     `games` maps a game's day (`2021-05-27 game 1` in a doubleheader) to
-    its element names, one per slot in the config's order. A `files` rule is
-    {element, file, slot?, seasons?, games?, patch?}: the file, or the files
-    in order as a row's `file` gives them, that the element's games show in
-    those seasons, on those days, or wearing that patch; the last rule that
-    fits a game wins. A `patches` rule is {token, games, slot?}.
+    its element names, one per slot in the config's order. `files` are
+    `file_rules`. A `patches` rule is {token, games, slot?}.
     """
     team, wrong = program["team"], []
     rules = [number_rule(r, len(slots)) for r in program.get("numbers") or []]
@@ -293,22 +324,8 @@ def worn_program(program: dict, slots: list) -> dict:
         for day, names in games.items()
         if not (isinstance(names, list) and len(names) == len(slots) and all(isinstance(n, str) for n in names))
     ]
-    files = []
-    for rule in program.get("files") or []:
-        stems = rule.get("file")
-        stems = [stems] if isinstance(stems, str) else stems
-        seasons = rule.get("seasons")
-        if (
-            not set(rule) <= {"element", "file", "slot", "seasons", "games", "patch"}
-            or not isinstance(rule.get("element"), str)
-            or not (isinstance(stems, list) and stems)
-            or rule.get("slot", "jersey") not in slots
-            or not (seasons is None or isinstance(seasons, list) and len(seasons) == 2)
-        ):
-            wrong.append(f"{team} files {rule}: give an element and file, and optionally slot, seasons, games, patch.")
-            continue
-        days = {str(d) for d in rule["games"]} if "games" in rule else None
-        files.append({"slot": "jersey", "seasons": None, "patch": None, **rule, "file": stems, "games": days})
+    files, bad = file_rules(team, program.get("files") or [], slots)
+    wrong += bad
     patches = []
     for rule in program.get("patches") or []:
         if not {"token", "games"} <= set(rule) <= {"token", "games", "slot"} or rule.get("slot", "jersey") not in slots:
@@ -366,6 +383,9 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
         program["unconfirmed"] = unconfirmed_games(program.get("unconfirmed") or [])
         if program["unconfirmed"] is None:
             raise Problems([f"{program['schema']} unconfirmed: list groups of games (their dates) and a reason."])
+        program["files"], wrong = file_rules(program["schema"], program.get("files") or [], slots)
+        if wrong:
+            raise Problems(wrong)
         program["patches"] = program.get("patches") or []
         for rule in program["patches"]:
             seasons = rule.get("seasons")
@@ -434,6 +454,55 @@ def shown_files(matches: list) -> list:
     return files
 
 
+def fitting_files(rules: list, by_element: dict, element: tuple, year: int, day: str, worn: set) -> tuple:
+    """(The files `rules` choose for an element in one game, {the rules that chose one}).
+
+    `element` is its (team, sport, slot, name), `worn` the game's (slot,
+    patch) pairs. The last rule that fits wins, view by view: a helmet's back
+    and its front can each have their own.
+    """
+    _, _, slot, name = element
+    files, used = [], set()
+    for n, r in reversed(list(enumerate(rules))):
+        first, last = r["seasons"] or (None, None)
+        if (
+            (r["slot"], r["element"]) != (slot, name)
+            or (first is not None and year < first)
+            or (last is not None and year > last)
+            or (r["games"] is not None and day not in r["games"])
+            or (r["patch"] is not None and (slot, r["patch"]) not in worn)
+        ):
+            continue
+        more = shown_files([files, *(named(by_element, element, stem) for stem in r["file"])])
+        if len(more) > len(files):
+            used.add(n)
+        files = more
+    return files, used
+
+
+def file_problems(who: str, rules: list, by_element: dict, team: str, sport: str, used: set, days: set) -> list:
+    """What is wrong with `files` rules once their games are built: a file not drawn, a day with no game, a rule no game shows."""
+    undrawn = {
+        (n, stem)
+        for n, r in enumerate(rules)
+        for stem in r["file"]
+        if not named(by_element, (team, sport, r["slot"], r["element"]), stem)
+    }
+    problems = [
+        f"{who} {rules[n]['slot']} {rules[n]['element']!r} has no file {stem!r}." for n, stem in sorted(undrawn)
+    ]
+    problems += [
+        f"{who} files {r['element']} {r['file'][0]!r}: no game on {day}."
+        for r in rules
+        for day in sorted((r["games"] or set()) - days)
+    ]
+    return problems + [
+        f"{who} files {r['element']} {r['file'][0]!r}: no game shows it."
+        for n, r in enumerate(rules)
+        if n not in used and not any((n, stem) in undrawn for stem in r["file"])
+    ]
+
+
 def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: dict, patches: set) -> tuple:
     """(What the load writes for a program that lists its own games, [problems])."""
     team, problems, games = program["team"], [], []
@@ -446,10 +515,6 @@ def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: 
         ]
         for day in rule["games"]:
             dated.setdefault(day, set()).add((rule["slot"], rule["token"]))
-    for n, rule in enumerate(program["files"]):
-        for stem in rule["file"]:
-            if not named(by_element, (team, sport, rule["slot"], rule["element"]), stem):
-                problems.append(f"{team} {rule['slot']} {rule['element']!r} has no file {stem!r}.")
     for day, names in sorted(program["games"].items()):
         year = int(day[:4]) - (sport in FALL and int(day[5:7]) < 7)
         if bad := [(s, e) for s, e in zip(slots, names, strict=True) if e not in known[s]]:
@@ -457,19 +522,9 @@ def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: 
             continue
         worn, shown = dated.get(day, set()), []
         for slot, name in zip(slots, names, strict=True):
-            fits = [
-                (n, r)
-                for n, r in enumerate(program["files"])
-                if (r["slot"], r["element"]) == (slot, name)
-                and (r["seasons"] is None or r["seasons"][0] <= year <= r["seasons"][1])
-                and (r["games"] is None or day in r["games"])
-                and (r["patch"] is None or (slot, r["patch"]) in worn)
-            ]
-            if fits:
-                n, rule = fits[-1]
-                used_files.add(n)
-                found = shown_files([named(by_element, (team, sport, slot, name), stem) for stem in rule["file"]])
-                shown += [(slot, f["viewpoint"], f["path"]) for f in found]
+            found, chose = fitting_files(program["files"], by_element, (team, sport, slot, name), year, day, worn)
+            used_files |= chose
+            shown += [(slot, f["viewpoint"], f["path"]) for f in found]
         rule = number_for(program["numbers"], tuple(names), year, day, slots.index("jersey"))
         said = program["numbers"][rule] if rule is not None else {}
         games.append(
@@ -477,11 +532,7 @@ def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: 
              "files": sorted(shown), "rule": rule, "number": said.get("number"), "player": said.get("player"),
              "unconfirmed": dict(program["unconfirmed"]).get(day)}
         )  # fmt: skip
-    problems += [
-        f"{team} files {r['element']} {r['file'][0]!r}: no game shows it."
-        for n, r in enumerate(program["files"])
-        if n not in used_files
-    ]
+    problems += file_problems(team, program["files"], by_element, team, sport, used_files, set(program["games"]))
     problems += [f"{team} unconfirmed {d}: no game was played then." for d, _ in program["unconfirmed"] if d not in program["games"]]  # fmt: skip
     problems += rule_problems(team, program["numbers"], games)
     keeper = None
@@ -576,7 +627,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
         if len(problems) > before:
             continue
         combos = {c[COMBINATION[1]]: c for c in legacy[COMBINATION[0]]} if lay["combination"] else {}
-        games, worn, used, applied = [], {}, set(), set()
+        games, worn, used, applied, used_files = [], {}, set(), set(), set()
         for g in sorted(legacy["game"], key=lambda g: (g["gameday"], g["gameID"])):
             year = season(g["yr"], academic)
             pieces = year + 1 if academic else year  # an element's first year is the year a season ends
@@ -594,7 +645,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
                     )
                     continue
                 ids = dict.fromkeys(slots, row)
-            chosen, shown = {}, []
+            chosen, shown, by_row = {}, [], {}
             for slot, legacy_id in ids.items():
                 name_column = lay["slots"][slot][2]
                 if legacy_id not in program[slot]:
@@ -623,7 +674,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
                         problems.append(f"{schema} game {g['gameID']} ({g['yr']}): {name!r} has no file {stem!r}.")
                     taken = {f["viewpoint"] for f in files}
                     files += [f for f in matches if f["viewpoint"] not in taken]
-                shown += [(slot, f["viewpoint"], f["path"]) for f in files]
+                by_row[slot] = files
                 used.add((slot, legacy_id, name))
                 worn.setdefault((slot, legacy_id), []).append((year, name))
             if len(chosen) == len(slots):
@@ -638,6 +689,12 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
                         worn_patches.append((slot, rule["token"]))
                         applied.add(n)
                 worn_patches += [("jersey", token) for token in program["jersey"][ids["jersey"]]["patches"]]
+                for slot, name in chosen.items():
+                    ruled, chose = fitting_files(
+                        program["files"], by_element, (team, sport, slot, name), year, game_day(g), set(worn_patches)
+                    )
+                    used_files |= chose
+                    shown += [(slot, f["viewpoint"], f["path"]) for f in shown_files([by_row[slot], ruled])]
                 games.append(
                     {"id": g["gameID"], "year": year, "date": game_day(g), "elements": key,
                      "postseason": postseason(g),
@@ -674,6 +731,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
             for n, rule in enumerate(program["patches"])
             if n not in applied
         ]
+        problems += file_problems(schema, program["files"], by_element, team, sport, used_files, days)
         problems += rule_problems(schema, program["numbers"], games)
         programs.append(
             {

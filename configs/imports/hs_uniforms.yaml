@@ -26,6 +26,10 @@
 # is named only for the seasons of the rule that names them. A game,
 # combination or jersey rule must give some game its number; a seasons rule
 # may cover seasons with no game imported yet.
+#
+# Files. `files` says which drawing an element's games show where two fit
+# (see cfb_uniforms.yaml); Raleigh's helmet backs are from the owner's form,
+# December 2026.
 
 sport: football
 reviewed_by: jps531
@@ -36,6 +40,11 @@ programs:
     numbers:
       - { number: "4" }
       - { number: "4", player: Suntarine Perkins, seasons: [2019, 2022] }
+    files:
+      - { element: 2020 Maroon, slot: helmet, seasons: [2020, 2020], file: 2020 Maroon Speedflex A }
+      - { element: 2020 Maroon, slot: helmet, seasons: [2021, 2021], file: 2020 Maroon Speedflex B }
+      - { element: 2025 Maroon, slot: helmet, seasons: [2025, 2025], file: 2025 Maroon Speedflex A 4 }
+      - { element: 2025 Maroon, slot: helmet, seasons: [2026, null], file: 2025 Maroon Speedflex B 4 }
     helmet:
       1: [1995 Maroon]               # 1995 maroon rhs helmet
       2: [2004 Maroon]               # 2011 maroon rhs helmet

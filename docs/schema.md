@@ -637,6 +637,14 @@ the same way, with four things Raleigh and Taylorsville didn't need:
   (`appearance_files`), in every view drawn with it: the 2004 and 2005 New
   Orleans Bowls each show their own of `2003 White`'s two New Orleans Bowl
   drawings, front and icon.
+- **Backs and front bumpers.** Where two or more of a helmet's drawings fit
+  a game after the season picks the shell and the number the back, `files`
+  rules say which was worn, by season or game: Southern Miss's and
+  Mississippi State's in `cfb_uniforms.yaml` and Raleigh's in
+  `hs_uniforms.yaml`, from the owner's form (December 2026). The last rule
+  that fits wins, view by view, so a back and a front each have their own.
+  Southern Miss's #14 backs for 2026 (2022 Black, 2022 White, 2024 Black
+  Camo) are still to be drawn.
 - **Patches** (`appearance_tokens`, on the jersey). Season patches, each
   over its seasons, and with `drawn` only where the game's jersey has a
   file drawn with it: USM100 (2010), USMFB100 (2012), CFB150 (2019), SBC
