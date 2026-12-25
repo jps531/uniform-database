@@ -262,6 +262,12 @@ shell_rules:
     - { through: 2008, shell: Classic }
     - { through: 2017, shell: Speed }
     - { shell: Speedflex }
+  EMCC: &juco_shells
+    - { through: 2018, shell: Speed }
+    - { shell: Speedflex }
+  Jones: *juco_shells
+  MGCCC: *juco_shells
+  Northwest: *juco_shells
 
 
 colorways: [maroon, white, black, gray, dark gray, light gray, red, crimson,

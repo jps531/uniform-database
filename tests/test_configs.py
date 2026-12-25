@@ -295,9 +295,9 @@ def test_uniforms_listed_by_game_build(config):
     import hs_uniforms
 
     path = Path("configs/imports") / config
-    (p,) = hs_uniforms.build(REPO, None, REPO / elements.INVENTORY, path)["programs"]
-    for kit in filter(None, (p, p["keeper"])):
-        assert kit["games"] and kit["unshown"] == [] and all(g["number"] for g in kit["games"])
+    for p in hs_uniforms.build(REPO, None, REPO / elements.INVENTORY, path)["programs"]:
+        for kit in filter(None, (p, p["keeper"])):
+            assert kit["games"] and kit["unshown"] == [] and all(g["number"] for g in kit["games"]), p["team"]
 
 
 def test_opponent_helmets_listed_by_game_build():

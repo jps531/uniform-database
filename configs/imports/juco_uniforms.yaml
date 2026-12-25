@@ -9,7 +9,8 @@
 # GAMES. Each game's helmet, jersey and pants, by date.
 #
 # FILES. Jones's 2024 Gold helmet had a Cats front bumper in 2024 and a JC one
-# from 2025.
+# from 2025. EMCC's 2011 Black and 2024 Black helmets have more than one back,
+# each worn in the seasons given.
 
 sport: football
 reviewed_by: jps531
@@ -371,6 +372,13 @@ programs:
   - team: EMCC
     numbers:
       - { number: "1" }
+    files:
+      - { element: 2011 Black, slot: helmet, seasons: [2011, 2012], file: 2011 Black Speed A 1 }
+      - { element: 2011 Black, slot: helmet, seasons: [2013, 2014], file: 2011 Black Speed B 1 }
+      - { element: 2011 Black, slot: helmet, seasons: [2019, 2019], file: 2011 Black Speedflex C 1 }
+      - { element: 2011 Black, slot: helmet, seasons: [2022, 2023], file: 2011 Black Speedflex D 1 }
+      - { element: 2024 Black, slot: helmet, seasons: [2024, 2024], file: 2024 Black Speedflex A 1 }
+      - { element: 2024 Black, slot: helmet, seasons: [2025, 2025], file: 2024 Black Speedflex B 1 }
     games:
       # 2011
       2011-09-01: [2011 Black, 2011 White, 2011 White]  # MGCCC
