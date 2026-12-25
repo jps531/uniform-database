@@ -84,6 +84,9 @@ venues:
 games:
   # The page says only that it went to overtime; the media guide, to two.
   - { team: Jones, date: 2010-10-30, opponent: Pearl River, overtimes: 2 }
+  # The schedule page has this at home; its box score's site is Raymond, and the
+  # owner's records have it away.
+  - { team: Jones, date: 2012-10-11, opponent: Hinds, side: away }
   # Hinds's home game, played at Mississippi College.
   - { team: Jones, date: 2018-09-13, opponent: Hinds, venue: Robinson-Hale Stadium }
   # -------------------------------------------- the playoffs
