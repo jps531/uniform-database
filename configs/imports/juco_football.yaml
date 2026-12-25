@@ -34,9 +34,9 @@ programs:
     through: 2023
     listed: true
   - team: EMCC
-    seasons: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]
+    seasons: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]
     full_from: 2011
-    through: 2023
+    through: 2025
     listed: true
   - team: Northwest
     seasons: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
@@ -91,6 +91,8 @@ coaches:
     2021: Buddy Stephens
     2022: Buddy Stephens
     2023: Buddy Stephens
+    2024: Buddy Stephens
+    2025: Buddy Stephens
   Northwest:
     2011: Ricky Woods
     2012: Ricky Woods
@@ -224,6 +226,7 @@ games:
   - { team: Northwest, date: 2024-11-09, opponent: MGCCC, event: MACCC Playoffs, round: Semifinals }
   - { team: Northwest, date: 2024-11-16, opponent: East Central, event: MACCC Playoffs, round: Championship }
   - { team: Northwest, date: 2024-12-06, opponent: Iowa Western, event: NJCAA Playoffs, round: Semifinals, venue: Titan Stadium }
+  - { team: EMCC, date: 2025-11-08, opponent: MGCCC, event: MACCC Playoffs, round: Semifinals }
   - { team: Northwest, date: 2025-11-08, opponent: Co-Lin, event: MACCC Playoffs, round: Semifinals }
   - { team: Northwest, date: 2025-11-15, opponent: MGCCC, event: MACCC Playoffs, round: Championship }
   - { team: Northwest, date: 2025-12-06, opponent: Hutchinson, event: NJCAA Playoffs, round: Semifinals, venue: Gowans Stadium }
@@ -496,4 +499,23 @@ added:
   - { team: EMCC, date: 2023-11-18, opponent: Co-Lin, side: home, score: [27, 20], status: final, source: juco-football-records }
   - { team: EMCC, date: 2023-12-02, opponent: Hutchinson, side: away, score: [27, 23], status: final, source: juco-football-records }
   - { team: EMCC, date: 2023-12-13, opponent: Iowa Western, side: neutral, score: [14, 61], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-08-29, opponent: MGCCC, side: home, score: [28, 34], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-09-05, opponent: Hinds, side: away, score: [43, 3], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-09-14, opponent: Northwest, side: away, score: [14, 33], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-09-19, opponent: Itawamba, side: home, score: [34, 36], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-09-28, opponent: Coahoma, side: home, score: [62, 14], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-10-10, opponent: Northeast, side: away, score: [49, 21], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-10-17, opponent: Pearl River, side: away, score: [28, 32], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-10-26, opponent: MS Delta, side: home, score: [49, 0], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2024-10-31, opponent: Holmes, side: away, score: [51, 15], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-08-28, opponent: MGCCC, side: away, score: [21, 41], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-09-04, opponent: Hinds, side: home, score: [7, 6], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-09-11, opponent: Northwest, side: home, score: [34, 28], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-09-18, opponent: Itawamba, side: away, score: [24, 34], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-09-27, opponent: Coahoma, side: away, score: [52, 10], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-10-11, opponent: Northeast, side: home, score: [31, 28], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-10-16, opponent: Pearl River, side: home, score: [49, 27], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-10-23, opponent: MS Delta, side: away, score: [28, 13], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-10-30, opponent: Holmes, side: home, score: [50, 39], status: final, source: juco-football-records }
+  - { team: EMCC, date: 2025-11-08, opponent: MGCCC, side: home, score: [24, 45], status: final, source: juco-football-records }
   - { team: Northwest, date: 2017-08-31, opponent: Hinds, side: home, score: [0, 0], status: suspended, source: northwest-athletics-schedules }

@@ -496,6 +496,27 @@ programs:
       2023-11-18: [2011 Black, 2023 Black, 2015 White A]  # Co-Lin
       2023-12-02: [2021 Red, 2023 White, 2015 White B]  # Hutchinson
       2023-12-13: [2014 White B, 2019 White, 2015 White A]  # Iowa Western
+      # 2024
+      2024-08-29: [2021 Red, 2021 Red, 2024 White A]  # MGCCC
+      2024-09-05: [2014 White A, 2023 White, 2023 Red]  # Hinds
+      2024-09-14: [2024 Black, 2024 White, 2024 White B]  # Northwest
+      2024-09-19: [2024 Black, 2024 Red, 2024 White A]  # Itawamba
+      2024-09-28: [2014 White A, 2023 Black, 2015 White A]  # Coahoma
+      2024-10-10: [2014 White A, 2023 White, 2024 White A]  # Northeast
+      2024-10-17: [2022 White, 2023 White, 2015 White A]  # Pearl River
+      2024-10-26: [2024 Black, 2023 Black, 2015 Black]  # MS Delta
+      2024-10-31: [2024 White, 2024 White, 2015 White A]  # Holmes
+      # 2025
+      2025-08-28: [2014 White A, 2023 White, 2025 White]  # MGCCC
+      2025-09-04: [2014 White A, 2025 Red, 2025 White]  # Hinds
+      2025-09-11: [2021 Red, 2023 Black, 2023 Red]  # Northwest
+      2025-09-18: [2021 Red, 2023 White, 2023 Red]  # Itawamba
+      2025-09-27: [2024 Black, 2024 White, 2016 Black]  # Coahoma
+      2025-10-11: [2024 Black, 2024 Red, 2015 Black]  # Northeast
+      2025-10-16: [2014 White A, 2023 Black, 2015 White A]  # Pearl River
+      2025-10-23: [2014 White A, 2023 White, 2015 White A]  # MS Delta
+      2025-10-30: [2021 Red, 2025 Red, 2023 Red]  # Holmes
+      2025-11-08: [2024 Black, 2024 Red, 2015 Black]  # MGCCC
   - team: Northwest
     numbers:
       - { number: "1" }
