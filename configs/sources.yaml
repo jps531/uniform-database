@@ -165,6 +165,37 @@ sources:
       playoff rounds.
     retrieved: 2026-12-24
     games: true
+  mississippi-college-athletics-schedules:
+    name: Mississippi College football schedules
+    publisher: Mississippi Christian University Athletics
+    url: https://www.gochoctaws.com/sports/football/schedule/2019
+    used_for: >-
+      Mississippi College football's schedule, date, site and result of every
+      game from 2013 to 2024, and which were conference games, a page to a
+      season; and, from its box scores, recaps and staff pages, the stadiums,
+      overtimes and head coaches.
+    retrieved: 2026-12-27
+    games: true
+  mississippi-college-uniform-records:
+    name: The site owner's Mississippi College uniform records
+    # No url: the owner's own notes and graphics.
+    publisher: Uniform Database
+    used_for: >-
+      What Mississippi College football wore in each game from 2013 to 2024.
+  jackson-free-press:
+    name: Jackson Free Press
+    publisher: Jackson Free Press
+    url: https://www.jacksonfreepress.com/news/2013/dec/27/mississippi-college-hires-bland-new-coach
+    used_for: >-
+      Mississippi College football's head coach in 2013, Norman Joseph.
+    retrieved: 2026-12-27
+  uwf-athletics:
+    name: West Florida Athletics
+    publisher: University of West Florida
+    url: https://goargos.com/news/2022/2/28/uwf-football-to-host-home-games-on-uwf-pensacola-campus-announces-2022-season-schedule.aspx
+    used_for: >-
+      Where Mississippi College football played at West Florida in 2022.
+    retrieved: 2026-12-27
   juco-football-records:
     name: The site owner's junior college football records
     # No url: the owner's own graphics of each season's games.

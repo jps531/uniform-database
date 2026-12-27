@@ -1,5 +1,6 @@
 """Tests for sidearm.py: a college athletics site's schedule page, fetched once and read."""
 
+import json
 import urllib.request
 from datetime import date
 from io import BytesIO
@@ -61,6 +62,52 @@ def test_parse_reads_the_other_layout():
     season, problems = sidearm.parse(head + "".join(games), 2018)
     assert problems == [] and season["record"] == (1, 1, 0)
     assert [(g["opponent"], g["overtimes"]) for g in season["games"]] == [("Holmes", None), ("Co-Lin", 2)]
+
+
+def scheduled(day: str, title: str, side: str, result: dict | None, conference: bool = False) -> dict:
+    """One game as a page holding its schedule as JSON gives it."""
+    opponent = {"title": title, "conference": conference}
+    return {"date": f"{day}T00:00:00", "opponent": opponent, "location_indicator": side, "result": result,
+            "conference": conference}  # fmt: skip
+
+
+def scored(us: int, them: int, extra: str | None = None) -> dict:
+    """A final score, ours first."""
+    status = "W" if us > them else "L" if us < them else "T"
+    return {"status": status, "team_score": str(us), "opponent_score": str(them), "postscore_info": extra}
+
+
+def test_parse_reads_a_schedule_held_as_json():
+    """A script's JSON gives the games, which were in conference, and a conference record they must add up to."""
+    games = [
+        scheduled("2020-09-05", "Belhaven (HC)", "H", scored(31, 30, "(OT)")),
+        scheduled("2020-09-12", "Texas A&amp;M", "N", scored(7, 7)),
+        scheduled("2020-10-03", "Delta State", "A", scored(3, 41, "(2OT)"), True),
+        scheduled("2021-03-13", "Lyon (Scrimmage)", "A", {"status": "N"}),
+        scheduled("2021-03-20", "Point", "H", None),
+    ]
+    stated = {"overall": "1-1-1", "home": "1-0", "away": "0-1", "neutral": "0-0-1", "conference": "0-1"}
+
+    def page(**changes) -> str:
+        """The page, with some of its record changed."""
+        return f"<script>x = {{ schedule : {json.dumps({'games': games, 'record': stated | changes})}, y: 1 }}</script>"
+
+    season, problems = sidearm.parse(page(), 2020)
+    assert problems == [] and season["record"] == (1, 1, 1)
+    assert [
+        (g["opponent"], g["side"], g["neutral"], g["overtimes"], g["conference_game"]) for g in season["games"]
+    ] == [
+        ("Belhaven", "home", False, 1, False),
+        ("Texas A&M", "away", True, None, False),
+        ("Delta State", "away", False, 2, True),
+    ]
+    assert season["notes"] == [
+        "Schedule 2020: 2021-03-13 Lyon: it has no result; not loaded.",
+        "Schedule 2020: 2021-03-20 Point: it has no result; not loaded.",
+    ]
+    assert sidearm.parse(page(conference="1-0"), 2020)[1] == [
+        "Schedule 2020: its games give 0-1-0 (Conference), its record 1-0-0."
+    ]
 
 
 def test_parse_lists_what_is_off():

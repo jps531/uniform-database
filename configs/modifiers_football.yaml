@@ -267,6 +267,7 @@ shell_rules:
     - { shell: Speedflex }
   Jones: *juco_shells
   MGCCC: *juco_shells
+  Mississippi College: *juco_shells
   Northwest: *juco_shells
 
 

@@ -67,7 +67,9 @@
 # women's basketball from 1992-93, baseball from the 1980 season (mostly
 # complete from 1986), soccer and softball from 2002 and volleyball from 2008;
 # Mississippi State and Southern Miss further back in some. Junior colleges:
-# Mississippi's, in football from 2010, whose divisions are the site owner's. Unknown until
+# Mississippi's, in football from 2010, whose divisions are the site owner's. Below
+# Division I, Mississippi College football's conferences from 2013 to 2024, and
+# each of its opponents', in the years it played them only. Unknown until
 # they are settled: independents in men's basketball before 1976, some of
 # women's before 1999-2000, and a season the sources disagree on.
 
@@ -76,6 +78,7 @@ unconfirmed:
     no_list: No list of every team's conference was found for this season. It is worked out from the seasons before and after, and any move from the school's basketball team or an announcement.
     between: No source gives this season. The team was in the same conference both before and after it.
     basketball: No source gives this team's season. It is the conference, or the independence, of the school's men's basketball team.
+    none_named: No source names a conference for this team, so it is taken to have played as an independent.
     side: No source gives this season. It is worked out from the seasons nearest to it.
   seasons:
     volleyball: [{ first: 2010, last: 2010, reason: no_list }]
@@ -125,6 +128,9 @@ conferences:
     levels: { all: top, football: top_football }
   American South Conference:
     levels: { all: Division I }
+  American Southwest Conference:
+    short: ASC
+    levels: { football: Division III }
   American West Conference:
     levels: { all: Division I, football: FCS }
   Arkansas Intercollegiate Conference:
@@ -179,6 +185,9 @@ conferences:
   California Collegiate Athletic Association:
     short: CCAA
     levels: { football: Division II }
+  Central States Football League:
+    short: CSFL
+    levels: { football: NAIA }
   Coastal Athletic Association:
     short: CAA
     former_names:
@@ -201,6 +210,9 @@ conferences:
     short: EIBL
     levels: { all: Division I }
   Eastern Intercollegiate Basketball League: { short: EIBL }
+  Great Lakes Valley Conference:
+    short: GLVC
+    levels: { football: Division II }
   Great Midwest Conference:
     levels: { all: Division I }
   Great West Conference:
@@ -230,6 +242,9 @@ conferences:
       all: top
       football: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973, last: 1977 }, { level: FBS, first: 1978, last: 1981 }, { level: FCS, first: 1982 }]
   Kentucky Intercollegiate Athletic Conference: { short: KIAC }
+  Lone Star Conference:
+    short: LSC
+    levels: { football: Division II }
   Louisiana Intercollegiate Conference: { short: LIC }
   Metro Conference (1975-1995):
     display: Metro Conference
@@ -249,6 +264,9 @@ conferences:
       all: top
       football: small_football
       mens_basketball: [{ level: College Division, first: 1956, last: 1972 }, { level: Division II, first: 1973, last: 1978 }, { level: Division I, first: 1979 }]
+  Mid-South Conference:
+    short: MSC
+    levels: { football: NAIA }
   Middle Atlantic Conferences:
     levels: { all: top, football: College Division }
   Middle Three Conference: {}
@@ -321,9 +339,15 @@ conferences:
   Southeastern Conference:
     short: SEC
     levels: { all: top, football: top_football }
+  Southern Athletic Association:
+    short: SAA
+    levels: { football: Division III }
   Southern California Baseball Association:
     short: SCBA
     levels: { all: Division I }
+  Southern Collegiate Athletic Conference:
+    short: SCAC
+    levels: { football: Division III }
   Southern Conference:
     short: SoCon
     levels:
@@ -362,6 +386,8 @@ conferences:
   Sun Belt Conference:
     short: Sun Belt
     levels: { all: top, football: top_football }
+  Sun Conference:
+    levels: { football: NAIA }
   Sunshine State Conference:
     short: SSC
     levels: { all: Division II }
@@ -381,6 +407,9 @@ conferences:
       football: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973, last: 1977 }, { level: FBS, first: 1978, last: 2012 }, { level: FCS, first: 2021 }]
   United Soccer Conference:
     levels: { all: Division I }
+  USA South Athletic Conference:
+    short: USA South
+    levels: { football: Division III }
   West Coast Conference:
     short: WCC
     former_names:
@@ -543,6 +572,12 @@ schools:
       - { conference: Coastal Athletic Association, first: 2021 }
     baseball:
       - { conference: New York State Baseball Conference, first: 2000, last: 2000 }
+
+  Albany State:
+    all:
+      - { conference: Southern Intercollegiate Athletic Conference, first: 2019, last: 2022 } # the SIAC: https://static.thesiac.com/custompages/Football%20Stats/2019%20Football/asu.htm; CollegeFootballData from 2021
+    sports:
+      football: [{ first: 2019, last: 2019 }, { first: 2021, last: 2022 }]
 
   Alcorn State:
     all:
@@ -804,6 +839,13 @@ schools:
       soccer: 2002
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
+
+  Belhaven:
+    all:
+      - { conference: Mid-South Conference, first: 2014, last: 2014 } # https://en.wikipedia.org/wiki/2014_NAIA_football_season
+      - { conference: American Southwest Conference, first: 2015, last: 2015 } # https://en.wikipedia.org/wiki/American_Southwest_Conference; a provisional member
+    sports:
+      football: [{ first: 2014, last: 2014 }, { first: 2015, last: 2015 }]
 
   Bellarmine:
     all:
@@ -1558,6 +1600,12 @@ schools:
       womens_basketball: [{ first: 1993, last: 1994, reason: basketball }, { first: 2006, last: 2007, reason: basketball }, { first: 2009, last: 2009, reason: basketball }, { first: 2022, last: 2023, reason: basketball }]
       baseball: [{ first: 1989, last: 1989, reason: between }, { first: 2006, last: 2007, reason: basketball }]
 
+  Chowan:
+    all:
+      - { conference: Gulf South Conference, first: 2023, last: 2024 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+    sports:
+      football: [{ first: 2023, last: 2024 }]
+
   Christian Brothers:
     all:
       - { conference: Independent, first: 1962, last: 1962 } # https://static.cbubucs.com/custompages/Stats/MBB/CAREER/histresu.htm
@@ -1597,6 +1645,12 @@ schools:
       - { conference: Unknown, first: 1937, last: 1945 }
       - { conference: Unknown, first: 1953, last: 1956 }
       - { conference: Unknown, first: 1970, last: 1974 }
+
+  Clark Atlanta:
+    all:
+      - { conference: Southern Intercollegiate Athletic Conference, first: 2017, last: 2018 } # the SIAC: https://static.thesiac.com/custompages/Football%20Stats/2018%20Football/confldrs.htm
+    sports:
+      football: [{ first: 2017, last: 2018 }]
 
   Clayton State:
     all:
@@ -1858,6 +1912,12 @@ schools:
     unconfirmed:
       womens_basketball: [{ first: 1992, last: 1992, reason: basketball }]
 
+  Cumberland:
+    all:
+      - { conference: Mid-South Conference, first: 2016, last: 2016 } # the school's 2016 game notes
+    sports:
+      football: [{ first: 2016, last: 2016 }]
+
   Dallas Baptist:
     sports:
       baseball: 2003
@@ -2000,8 +2060,9 @@ schools:
       - { conference: Independent, first: 1937, last: 1937 } # the site owner
       - { conference: Independent, first: 1962, last: 1962 } # the school's 2019-20 men's basketball guide
       - { conference: Gulf South Conference, first: 1990, last: 1991 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+      - { conference: Gulf South Conference, first: 2014, last: 2024 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
     sports:
-      football: [{ first: 1937, last: 1937 }, { first: 1990, last: 1991 }]
+      football: [{ first: 1937, last: 1937 }, { first: 1990, last: 1991 }, { first: 2014, last: 2024 }]
       mens_basketball: [{ first: 1962, last: 1962 }]
     levels:
       mens_basketball: [{ level: NAIA, first: 1962, last: 1962 }] # the site owner
@@ -2187,6 +2248,12 @@ schools:
       volleyball: 2022
       soccer: 2022
 
+  East Texas Baptist:
+    all:
+      - { conference: American Southwest Conference, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/American_Southwest_Conference
+    sports:
+      football: [{ first: 2013, last: 2013 }]
+
   Eastern Illinois:
     all:
       - { conference: Independent, first: 1981, last: 1981 }
@@ -2290,6 +2357,12 @@ schools:
     sports:
       football: 2010
 
+  Erskine:
+    all:
+      - { conference: Gulf South Conference, first: 2024, last: 2024 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+    sports:
+      football: [{ first: 2024, last: 2024 }]
+
   ETSU:
     all:
       - { conference: Ohio Valley Conference, first: 1957, last: 1977 }
@@ -2361,6 +2434,16 @@ schools:
       - { conference: Unknown, first: 1979, last: 1980 }
     baseball:
       - { conference: Eastern College Athletic Conference, first: 1985, last: 1985 }
+
+  Faith:
+    all:
+      - { conference: Independent, first: 2014, last: 2014 } # in no conference or association found
+    sports:
+      football: [{ first: 2014, last: 2014 }]
+    levels:
+      football: [{ level: Unknown, first: 2014, last: 2014 }]
+    unconfirmed:
+      football: [{ first: 2014, last: 2014, reason: none_named }]
 
   FAU:
     all:
@@ -2487,7 +2570,9 @@ schools:
   Florida Tech:
     all:
       - { conference: Sunshine State Conference, first: 1993, last: 1993 } # https://en.wikipedia.org/wiki/Sunshine_State_Conference
+      - { conference: Gulf South Conference, first: 2014, last: 2019 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
     sports:
+      football: [{ first: 2014, last: 2019 }]
       mens_basketball: [{ first: 1993, last: 1993 }]
 
   Fordham:
@@ -2519,6 +2604,16 @@ schools:
       - { conference: Eastern College Athletic Conference, first: 1979, last: 1980 }
     unconfirmed:
       baseball: [{ first: 1983, last: 1984, reason: between }]
+
+  Fort Lauderdale:
+    all:
+      - { conference: Independent, first: 2021, last: 2021 } # https://www.si.com/college/2021/07/29/fort-lauderdale-football-chris-chambers: a member of the NCCAA, in no conference found
+    sports:
+      football: [{ first: 2021, last: 2021 }]
+    levels:
+      football: [{ level: Unknown, first: 2021, last: 2021 }]
+    unconfirmed:
+      football: [{ first: 2021, last: 2021, reason: none_named }]
 
   Fresno State:
     all:
@@ -2830,8 +2925,9 @@ schools:
       - { conference: Border Conference, first: 1941, last: 1961 }
       - { conference: Independent, first: 1976, last: 1977 }
       - { conference: Atlantic Sun Conference, first: 1978, last: 1989 }
+      - { conference: American Southwest Conference, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/American_Southwest_Conference
     sports:
-      football: [{ first: 1939, last: 1942 }, { first: 1946, last: 1962 }]
+      football: [{ first: 1939, last: 1942 }, { first: 1946, last: 1962 }, { first: 2013, last: 2013 }]
       mens_basketball: [{ first: 1936, last: 1989 }]
       baseball: [{ first: 1979, last: 1989 }]
     football:
@@ -3066,6 +3162,18 @@ schools:
       - { conference: NEC, first: 2021 }
     unconfirmed:
       soccer: [{ first: 2020, last: 2020, reason: side }]
+
+  Howard Payne:
+    all:
+      - { conference: American Southwest Conference, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/American_Southwest_Conference
+    sports:
+      football: [{ first: 2013, last: 2013 }]
+
+  Huntingdon:
+    all:
+      - { conference: USA South Athletic Conference, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/Huntingdon_Hawks_football
+    sports:
+      football: [{ first: 2013, last: 2013 }]
 
   Idaho:
     all:
@@ -3408,6 +3516,12 @@ schools:
     soccer:
       - { conference: Independent, first: 2016, last: 2016 }
 
+  Keiser:
+    all:
+      - { conference: Sun Conference, first: 2022, last: 2023 } # https://kuseahawks.com/news/2021/12/22/no-11-football-football-moves-to-sun-conference.aspx
+    sports:
+      football: [{ first: 2022, last: 2023 }]
+
   Kennesaw State:
     all:
       - { conference: Atlantic Sun Conference, first: 2005, last: 2023 }
@@ -3725,7 +3839,9 @@ schools:
   Louisiana College:
     all:
       - { conference: Independent, first: 1962, last: 1962 } # https://www.lcwildcats.net/sports/mens-basketball/schedule/1962-63
+      - { conference: American Southwest Conference, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/American_Southwest_Conference
     sports:
+      football: [{ first: 2013, last: 2013 }]
       mens_basketball: [{ first: 1962, last: 1962 }]
     levels:
       mens_basketball: [{ level: NAIA, first: 1962, last: 1962 }] # the site owner
@@ -3992,6 +4108,12 @@ schools:
       womens_basketball: [{ first: 1997, last: 1997, reason: basketball }]
       volleyball: [{ first: 2017, last: 2017, reason: between }]
 
+  Mary Hardin-Baylor:
+    all:
+      - { conference: American Southwest Conference, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/American_Southwest_Conference
+    sports:
+      football: [{ first: 2013, last: 2013 }]
+
   Maryland:
     all:
       - { conference: Southern Conference, first: 1936, last: 1952 }
@@ -4234,11 +4356,18 @@ schools:
     unconfirmed:
       volleyball: [{ first: 2017, last: 2017, reason: between }]
 
+  Midwestern State:
+    all:
+      - { conference: Lone Star Conference, first: 2023, last: 2023 } # CollegeFootballData
+    sports:
+      football: [{ first: 2023, last: 2023 }]
+
   Millsaps:
     all:
       - { conference: Dixie Conference, first: 1936, last: 1941 }
+      - { conference: Southern Athletic Association, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/Template:2013_Southern_Athletic_Association_football_standings
     sports:
-      football: [{ first: 1936, last: 1941 }, { first: 1944, last: 1944 }]
+      football: [{ first: 1936, last: 1941 }, { first: 1944, last: 1944 }, { first: 2013, last: 2013 }]
     football:
       - { conference: Independent, first: 1944, last: 1944 } # https://en.wikipedia.org/wiki/1944_Millsaps_Majors_football_team
 
@@ -4277,6 +4406,13 @@ schools:
       - { conference: Big Ten Conference, division: West, first: 2014, last: 2023 }
     unconfirmed:
       volleyball: [{ first: 2015, last: 2015, reason: between }]
+
+  Mississippi College:
+    all:
+      - { conference: American Southwest Conference, first: 2013, last: 2013 }
+      - { conference: Gulf South Conference, first: 2014, last: 2024 }
+    sports:
+      football: [{ first: 2013, last: 2024 }]
 
   Mississippi State:
     all:
@@ -4766,10 +4902,11 @@ schools:
 
   North Alabama:
     all:
+      - { conference: Gulf South Conference, first: 2014, last: 2017 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
       - { conference: Atlantic Sun Conference, first: 2018, last: 2025 }
       - { conference: United Athletic Conference, first: 2026 }
     sports:
-      football: 2018
+      football: 2014
       mens_basketball: [{ first: 2008, last: 2008 }, { first: 2018 }]
       womens_basketball: 2018
       baseball: 2018
@@ -4892,6 +5029,12 @@ schools:
     sports:
       mens_basketball: [{ first: 2017, last: 2017 }]
 
+  North Greenville:
+    all:
+      - { conference: Gulf South Conference, first: 2018, last: 2024 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+    sports:
+      football: [{ first: 2018, last: 2024 }]
+
   North Texas:
     all:
       - { conference: Missouri Valley Conference, first: 1957, last: 1974 }
@@ -4969,6 +5112,14 @@ schools:
       - { conference: Independent, first: 1993, last: 1993 }
     unconfirmed:
       womens_basketball: [{ first: 1993, last: 1994, reason: basketball }]
+
+  Northeastern State:
+    all:
+      - { conference: Independent, first: 2024, last: 2024 } # CollegeFootballData
+    sports:
+      football: [{ first: 2024, last: 2024 }]
+    levels:
+      football: [{ level: Division II, first: 2024, last: 2024 }]
 
   Northern Arizona:
     all:
@@ -5507,6 +5658,12 @@ schools:
       - { conference: Unknown, first: 1982, last: 1983 }
     unconfirmed:
       volleyball: [{ first: 2019, last: 2019, reason: between }]
+
+  Point:
+    all:
+      - { conference: Sun Conference, first: 2016, last: 2016 } # the 2016 Mississippi College schedule and https://americanfootball.fandom.com/wiki/Point_(GA)_Skyhawks
+    sports:
+      football: [{ first: 2016, last: 2016 }]
 
   Portland:
     all:
@@ -6193,6 +6350,15 @@ schools:
     unconfirmed:
       softball: [{ first: 2024, last: 2024, reason: basketball }]
 
+  Shorter:
+    all:
+      - { conference: Gulf South Conference, first: 2014, last: 2023 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+      - { conference: Independent, first: 2024, last: 2024 } # https://www.flofc.com/articles/11303119-shorter-university-football-in-2023-what-to-know-about-the-hawks
+    sports:
+      football: [{ first: 2014, last: 2024 }]
+    levels:
+      football: [{ level: Division II, first: 2024, last: 2024 }]
+
   Siena:
     all:
       - { conference: Independent, first: 1976, last: 1978 }
@@ -6478,6 +6644,12 @@ schools:
     sports:
       football: 2010
 
+  Southwest Baptist:
+    all:
+      - { conference: Great Lakes Valley Conference, first: 2017, last: 2018 } # the GLVC: https://static.glvcsports.com/custompages/football/2018/sbu.htm
+    sports:
+      football: [{ first: 2017, last: 2018 }]
+
   St. Bonaventure:
     all:
       - { conference: Independent, first: 1976, last: 1978 }
@@ -6681,6 +6853,12 @@ schools:
     baseball:
       - { conference: New York State Baseball Conference, first: 2000, last: 2000 }
 
+  Sul Ross State:
+    all:
+      - { conference: American Southwest Conference, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/American_Southwest_Conference
+    sports:
+      football: [{ first: 2013, last: 2013 }]
+
   Syracuse:
     all:
       - { conference: Independent, first: 1976, last: 1978 }
@@ -6853,6 +7031,24 @@ schools:
     football:
       - { conference: Big 12 Conference, division: South, first: 1996, last: 2010 }
       - { conference: Southeastern Conference, division: West, first: 2012, last: 2023 }
+
+  "Texas A&M Kingsville":
+    all:
+      - { conference: Lone Star Conference, first: 2024, last: 2024 } # CollegeFootballData
+    sports:
+      football: [{ first: 2024, last: 2024 }]
+
+  Texas College:
+    all:
+      - { conference: Central States Football League, first: 2015, last: 2015 } # https://realfootballcentral.blogspot.com/2015/08/rfc-small-college-preview-central.html
+    sports:
+      football: [{ first: 2015, last: 2015 }]
+
+  Texas Lutheran:
+    all:
+      - { conference: Southern Collegiate Athletic Conference, first: 2013, last: 2013 } # https://scacsports.com/sports/fball/2013-14/releases/all_scac
+    sports:
+      football: [{ first: 2013, last: 2013 }]
 
   Texas Southern:
     all:
@@ -7701,6 +7897,12 @@ schools:
     unconfirmed:
       volleyball: [{ first: 2017, last: 2017, reason: between }]
 
+  Valdosta State:
+    all:
+      - { conference: Gulf South Conference, first: 2014, last: 2024 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+    sports:
+      football: [{ first: 2014, last: 2024 }]
+
   Valparaiso:
     all:
       - { conference: Independent, first: 1976, last: 1981 }
@@ -7971,6 +8173,14 @@ schools:
     mens_basketball:
       - { conference: Unknown, first: 1936, last: 1945 }
 
+  Webber International:
+    all:
+      - { conference: Independent, first: 2013, last: 2013 } # https://en.wikipedia.org/wiki/Kelly_Scott_(American_football)
+    sports:
+      football: [{ first: 2013, last: 2013 }]
+    levels:
+      football: [{ level: NAIA, first: 2013, last: 2013 }]
+
   Weber State:
     all:
       - { conference: Big Sky Conference, first: 1963 }
@@ -7983,6 +8193,12 @@ schools:
       soccer: 2002
     softball:
       - { conference: Pacific Coast Softball Conference, first: 2010, last: 2011 }
+
+  West Alabama:
+    all:
+      - { conference: Gulf South Conference, first: 2014, last: 2024 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
+    sports:
+      football: [{ first: 2014, last: 2024 }]
 
   West Chester:
     all:
@@ -8002,9 +8218,10 @@ schools:
 
   West Florida:
     all:
+      - { conference: Gulf South Conference, first: 2016, last: 2024 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
       - { conference: Atlantic Sun Conference, first: 2026 }
     sports:
-      football: 2026
+      football: [{ first: 2016, last: 2024 }, { first: 2026 }]
       mens_basketball: 2026
       womens_basketball: 2026
       softball: 2026
@@ -8015,10 +8232,11 @@ schools:
 
   West Georgia:
     all:
+      - { conference: Gulf South Conference, first: 2014, last: 2023 } # https://en.wikipedia.org/wiki/Gulf_South_Conference
       - { conference: Atlantic Sun Conference, first: 2024, last: 2025 }
       - { conference: United Athletic Conference, first: 2026 }
     sports:
-      football: 2024
+      football: 2014
       mens_basketball: 2024
       womens_basketball: 2024
       baseball: [{ first: 2024, last: 2025 }]

@@ -287,6 +287,7 @@ def test_uniform_mapping_names_real_elements(config):
         "soccer_uniforms.yaml",
         "volleyball_uniforms.yaml",
         "juco_uniforms.yaml",
+        "mississippi_college_uniforms.yaml",
     ],
 )
 def test_uniforms_listed_by_game_build(config):

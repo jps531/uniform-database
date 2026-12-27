@@ -9,15 +9,21 @@ score first (`L, 21-24 (OT)`). The page also gives the season's record,
 overall and at home, away and at neutral sites, which its games must add up
 to.
 
-`parse` returns the season as media_guide.py's readers do. The page doesn't
-say which games were conference games, so each one's `conference_game` is
-None; a cancelled game is left out, with a note.
+Some sites (Mississippi College's gochoctaws.com) list no games in the page's
+HTML, but hold the whole schedule as JSON in a script (`schedule : {…}`),
+which also says which were conference games, and the conference record they
+must add up to.
+
+`parse` returns the season as media_guide.py's readers do. A page of the first
+kind doesn't say which games were conference games, so each one's
+`conference_game` is None; a cancelled game is left out, with a note.
 
 Pages are fetched INTERVAL seconds apart and never twice. The cache is
 gitignored; nothing fetched is committed.
 """
 
 import html
+import json
 import re
 import time
 import urllib.request
@@ -40,6 +46,9 @@ RECORD = re.compile(
 RANK = re.compile(r"^(?:#?\d+|\(?RV\)?) ")  # `#13 Hinds`, `(RV) Co-Lin`: receiving votes
 MARKS = re.compile(r"(?: ?\*| \([^)]*\))+$")  # `Holmes* (Homecoming)`: a conference game, an occasion
 SITES = ("Overall", "Home", "Away", "Neutral")
+DATA = re.compile(r"\bschedule : (?=\{)")  # the schedule as JSON, in a script
+OVERTIME = re.compile(r"(\d*)OT")
+SIDES = {"H": "home", "A": "away", "N": "neutral"}
 
 
 def page_path(cache: Path, url: str) -> Path:
@@ -61,7 +70,7 @@ def fetch(cache: Path, urls: list, get=download, sleep=time.sleep, log=print) ->
         if n:
             sleep(INTERVAL)
         page = get(url)
-        if not GAME.search(page):
+        if not (GAME.search(page) or DATA.search(page)):
             raise SystemExit(f"{url} lists no games: it isn't a Sidearm schedule page.")
         path = page_path(cache, url)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -103,15 +112,61 @@ def game(classes: str, block: str, year: int) -> tuple:
     }, None
 
 
+def listed(schedule: dict) -> list:
+    """What `game` returns, for each game of a schedule given as JSON."""
+    out = []
+    for g in schedule["games"]:
+        when = date.fromisoformat(g["date"][:10])
+        opponent = RANK.sub("", MARKS.sub("", plain(g["opponent"]["title"])))
+        side, r = SIDES[g["location_indicator"]], g["result"] or {}
+        if r.get("status") not in ("W", "L", "T"):
+            out.append((None, f"{when} {opponent}: it has no result; not loaded."))
+            continue
+        extra = OVERTIME.search(r.get("postscore_info") or "")
+        out.append(({
+            "date": when,
+            "side": "away" if side == "neutral" else side,
+            "neutral": side == "neutral",
+            "opponent": opponent,
+            "points_for": int(r["team_score"]),
+            "points_against": int(r["opponent_score"]),
+            "result": r["status"],
+            "overtimes": int(extra[1] or 1) if extra else None,
+            "innings": None,
+            "game_of_day": None,
+            "conference_game": bool(g["conference"]),
+            "heading": None,
+            "postseason": False,
+        }, None))  # fmt: skip
+    return out
+
+
+def record(said: str) -> tuple:
+    """(won, lost, tied) of a record written `4-6` or `4-6-1`."""
+    won, lost, *tied = map(int, said.split("-"))
+    return won, lost, tied[0] if tied else 0
+
+
+def read(page: str, year: int) -> tuple:
+    """(what `game` returns for each game, {site: the record stated}), whichever way the page gives them."""
+    data = DATA.search(page)
+    if data:
+        schedule, _ = json.JSONDecoder().raw_decode(page[data.end() :])
+        stated = {s: record(schedule["record"][s.lower()]) for s in (*SITES, "Conference")}
+        return listed(schedule), stated
+    parts = GAME.split(page)
+    games = [game(classes, block, year) for classes, block in zip(parts[1::2], parts[2::2], strict=True)]
+    return games, {m[0]: tuple(int(n or 0) for n in m[1:]) for m in RECORD.findall(page)}
+
+
 def parse(page: str, year: int) -> tuple:
     """(the season that began in `year`, [problems]): its games, and its record, which they must add up to."""
-    parts = GAME.split(page)
+    read_games, stated = read(page, year)
     season = {
         "label": str(year), "record": None, "conference_record": None, "coach": None, "games": [], "notes": [],
     }  # fmt: skip
     problems = []
-    for classes, block in zip(parts[1::2], parts[2::2], strict=True):
-        g, left_out = game(classes, block, year)
+    for g, left_out in read_games:
         if left_out:
             season["notes"].append(f"Schedule {year}: {left_out}")
             continue
@@ -120,9 +175,10 @@ def parse(page: str, year: int) -> tuple:
             problems.append(f"Schedule {year}: {g['date']} {g['opponent']} is {us}-{them}, which its result isn't.")
         season["games"].append(g)
     season["games"].sort(key=lambda g: g["date"])
-    stated = {m[0]: tuple(int(n or 0) for n in m[1:]) for m in RECORD.findall(page)}
-    for site in SITES:
-        games = [g for g in season["games"] if site in ("Overall", place(g))]
+    for site in (*SITES, *(("Conference",) if "Conference" in stated else ())):
+        games = [
+            g for g in season["games"] if site in ("Overall", place(g)) or site == "Conference" and g["conference_game"]
+        ]
         won = sum(g["points_for"] > g["points_against"] for g in games)
         lost = sum(g["points_for"] < g["points_against"] for g in games)
         found = (won, lost, len(games) - won - lost)

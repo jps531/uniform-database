@@ -1,0 +1,109 @@
+# Mississippi College football: what scripts/database/baseball_games.py loads
+# with --config configs/imports/mississippi_college_football.yaml.
+# configs/imports/baseball.yaml explains the keys.
+#
+# SOURCES. The college's own schedule pages, a season to a page, which hold the
+# schedule as JSON and say which games were conference games; each season's
+# games add up to its record overall, at home, away and in its conference. All
+# stay in cache/, out of git. The pages mark only one of the three overtime
+# games; the others are from the box scores.
+#
+# 2020. One game, in March 2021. The two scrimmages after it have no result
+# and are left out, as is 2018's cancelled game at North Greenville.
+#
+# The legacy database has no Mississippi College, so no --dump is needed.
+
+sport: football
+
+programs:
+  - team: Mississippi College
+    seasons: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    full_from: 2013
+    through: 2024
+    schedule: { url: "https://www.gochoctaws.com/sports/football/schedule/{year}", source: mississippi-college-athletics-schedules }
+
+# From the site's coaching staff pages; Norman Joseph's from the Jackson Free
+# Press, which reported his successor's hiring.
+coaches:
+  Mississippi College:
+    2013: Norman Joseph
+    2014: John Bland
+    2015: John Bland
+    2016: John Bland
+    2017: John Bland
+    2018: John Bland
+    2019: John Bland
+    2020: John Bland
+    2021: John Bland
+    2022: John Bland
+    2023: John Bland
+    2024: Mike Kershaw
+
+names:
+  Cumberland (TN): Cumberland
+  Erskine College: Erskine
+  Texas A&M - Kingsville: Texas A&M Kingsville
+  Univ. of Faith: Faith
+
+# Where each host played, by the box scores.
+home_venues:
+  Albany State: Albany State University Coliseum
+  Alcorn State: Spinks-Casem Stadium
+  Belhaven: H.T. Newell Field
+  Chowan: James G. Garrison Stadium
+  Clark Atlanta: "Panther Stadium (Atlanta, GA)"
+  Delta State: Parker Field at Horace McCool Stadium
+  East Texas Baptist: Ornelas Stadium
+  Florida Tech: "Panther Stadium (Melbourne, FL)"
+  Keiser: Keiser University Multi-Purpose Field
+  Lamar: Provost Umphrey Stadium
+  Louisiana College: Wildcat Field
+  McNeese State: Cowboy Stadium
+  Midwestern State: "Memorial Stadium (Wichita Falls, TX)"
+  Mississippi College: Robinson-Hale Stadium
+  North Alabama: Braly Municipal Stadium
+  North Greenville: Younts Stadium
+  Shorter: Barron Stadium
+  Southwest Baptist: Plaster Stadium
+  Sul Ross State: Jackson Field
+  Tarleton State: "Memorial Stadium (Stephenville, TX)"
+  Valdosta State: Bazemore-Hyder Stadium
+  Webber International: "Legion Field (FL)"
+  West Alabama: "Tiger Stadium (AL)"
+  West Florida: Pen Air Field
+  West Georgia: "University Stadium (GA)"
+
+venues:
+  Albany State University Coliseum: { city: Albany, state: GA }
+  Barron Stadium: { city: Rome, state: GA }
+  Bazemore-Hyder Stadium: { city: Valdosta, state: GA }
+  Blue Wahoos Stadium: { city: Pensacola, state: FL }
+  Braly Municipal Stadium: { city: Florence, state: AL }
+  Cowboy Stadium: { city: Lake Charles, state: LA }
+  H.T. Newell Field: { city: Jackson, state: MS }
+  Jackson Field: { city: Alpine, state: TX }
+  James G. Garrison Stadium: { city: Murfreesboro, state: NC }
+  Keiser University Multi-Purpose Field: { city: West Palm Beach, state: FL }
+  "Legion Field (FL)": { city: Lake Wales, state: FL }
+  "Memorial Stadium (Stephenville, TX)": { city: Stephenville, state: TX }
+  "Memorial Stadium (Wichita Falls, TX)": { city: Wichita Falls, state: TX }
+  Ornelas Stadium: { city: Marshall, state: TX }
+  "Panther Stadium (Atlanta, GA)": { city: Atlanta, state: GA }
+  "Panther Stadium (Melbourne, FL)": { city: Melbourne, state: FL }
+  Parker Field at Horace McCool Stadium: { city: Cleveland, state: MS }
+  Pen Air Field: { city: Pensacola, state: FL }
+  Pirate Stadium: { city: Melbourne, state: FL }
+  Plaster Stadium: { city: Bolivar, state: MO }
+  Spinks-Casem Stadium: { city: Lorman, state: MS }
+  "Tiger Stadium (AL)": { city: Livingston, state: AL }
+  "University Stadium (GA)": { city: Carrollton, state: GA }
+  Wildcat Field: { city: Pineville, state: LA }
+  Younts Stadium: { city: Tigerville, state: SC }
+  Provost Umphrey Stadium: { city: Beaumont, state: TX }
+  Robinson-Hale Stadium: { city: Clinton, state: MS }
+
+games:
+  - { team: Mississippi College, date: 2014-10-25, opponent: Florida Tech, venue: Pirate Stadium }
+  - { team: Mississippi College, date: 2017-10-06, opponent: West Florida, venue: Blue Wahoos Stadium }
+  - { team: Mississippi College, date: 2019-09-28, opponent: West Florida, venue: Blue Wahoos Stadium, overtimes: 1 }
+  - { team: Mississippi College, date: 2021-11-06, opponent: Delta State, overtimes: 1 }
