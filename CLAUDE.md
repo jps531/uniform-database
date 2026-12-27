@@ -53,7 +53,7 @@ sports without structural change.
    opponent images, matched to Marks in `configs/imports/opponent_helmets.yaml`
    (`scripts/database/opponent_helmets.py`); the junior colleges' opponents are
    listed game by game in `juco_opponent_helmets.yaml` (`--config`, no --dump;
-   Jones done). Mississippi State men's
+   Jones, MGCCC, EMCC and Northwest done). Mississippi State men's
    basketball's games are done from its media guide (through 2009-10) and
    CollegeBasketballData (`scripts/database/cbb_games.py`,
    `configs/imports/cbb_basketball.yaml`), and its uniforms through
