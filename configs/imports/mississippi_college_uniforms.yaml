@@ -1,0 +1,143 @@
+# What Mississippi College football wore, for scripts/database/hs_uniforms.py
+# --config configs/imports/mississippi_college_uniforms.yaml.
+#
+# SOURCE. The site owner's own records: notes on every game from 2013 to 2023,
+# and for 2024 a graphic of each game, whose totals agree with the season's
+# uniform records graphic. The legacy database has no Mississippi College.
+#
+# GAMES. Each game's helmet, jersey and pants, by date. The notes give colors;
+# a color is the drawing of its era.
+
+sport: football
+reviewed_by: jps531
+slots: [helmet, jersey, pants]
+
+programs:
+  - team: Mississippi College
+    numbers:
+      - { number: "1" }
+    games:
+      # 2013
+      2013-09-07: [2006 Navy, 2013 Navy, 2013 White]  # Millsaps
+      2013-09-14: [2006 Navy, 2013 Navy, 2013 White]  # Huntingdon
+      2013-09-28: [2006 Navy, 2013 White, 2013 White]  # Webber International
+      2013-10-05: [2006 Navy, 2013 Navy, 2013 White]  # Hardin-Simmons
+      2013-10-12: [2006 Navy, 2013 White, 2013 White]  # Sul Ross State
+      2013-10-19: [2006 Navy, 2013 Navy, 2013 White]  # Howard Payne
+      2013-10-26: [2006 Navy, 2013 Navy, 2013 White]  # Texas Lutheran
+      2013-11-02: [2006 Navy, 2013 White, 2013 White]  # East Texas Baptist
+      2013-11-09: [2006 Navy, 2013 White, 2013 White]  # Louisiana College
+      2013-11-16: [2006 Navy, 2013 Navy, 2013 White]  # Mary Hardin-Baylor
+      # 2014
+      2014-09-06: [2014 Navy, 2014 White, 2014 White]  # Belhaven
+      2014-09-13: [2014 Navy, 2014 Navy, 2014 White]  # North Alabama
+      2014-09-20: [2014 Navy, 2014 White, 2014 White]  # Lamar
+      2014-10-02: [2014 Navy, 2014 White, 2014 White]  # Shorter
+      2014-10-11: [2014 Navy, 2014 Navy, 2014 White]  # Faith
+      2014-10-18: [2014 Navy, 2014 Navy, 2014 White]  # Valdosta State
+      2014-10-25: [2014 Navy, 2014 White, 2014 White]  # Florida Tech
+      2014-11-01: [2014 Navy, 2014 White, 2014 White]  # West Georgia
+      2014-11-08: [2014 Navy, 2014 Navy, 2014 White]  # West Alabama
+      2014-11-15: [2014 Navy, 2014 White, 2014 White]  # Delta State
+      # 2015
+      2015-09-05: [2014 Navy, 2014 Navy, 2014 White]  # Texas College
+      2015-09-12: [2014 Navy, 2014 White, 2014 White]  # North Alabama
+      2015-09-19: [2014 Navy, 2014 Navy, 2015 Navy]  # Belhaven
+      2015-09-26: [2014 Navy, 2014 White, 2015 Navy]  # McNeese State
+      2015-10-03: [2014 Navy, 2014 Navy, 2014 White]  # Shorter
+      2015-10-17: [2014 Navy, 2014 White, 2014 White]  # Valdosta State
+      2015-10-24: [2014 Navy, 2014 Navy, 2015 Navy]  # Florida Tech
+      2015-10-31: [2014 Navy, 2014 Navy, 2014 White]  # West Georgia
+      2015-11-07: [2014 Navy, 2014 White, 2014 White]  # West Alabama
+      2015-11-14: [2014 Navy, 2014 Navy, 2015 Navy]  # Delta State
+      # 2016
+      2016-09-03: [2014 Navy, 2014 Navy, 2014 White]  # Point
+      2016-09-10: [2014 Navy, 2014 White, 2014 White]  # Florida Tech
+      2016-09-17: [2014 Navy, 2014 White, 2014 White]  # West Alabama
+      2016-09-24: [2014 Navy, 2014 Navy, 2015 Navy]  # Cumberland
+      2016-09-29: [2014 Navy, 2014 White, 2015 Navy]  # Delta State
+      2016-10-08: [2014 Navy, 2014 Navy, 2015 Navy]  # West Florida
+      2016-10-15: [2014 Navy, 2014 Navy, 2014 White]  # Valdosta State
+      2016-10-22: [2014 Navy, 2014 White, 2015 Navy]  # West Georgia
+      2016-11-05: [2014 Navy, 2014 White, 2014 White]  # Shorter
+      2016-11-12: [2014 Navy, 2014 Navy, 2015 Navy]  # North Alabama
+      # 2017
+      2017-08-31: [2014 Navy, 2014 White, 2014 White]  # Clark Atlanta
+      2017-09-09: [2014 Navy, 2014 White, 2014 White]  # Southwest Baptist
+      2017-09-16: [2014 Navy, 2014 White, 2015 Navy]  # West Alabama
+      2017-09-23: [2014 Navy, 2014 Navy, 2015 Navy]  # Florida Tech
+      2017-09-30: [2014 Navy, 2014 Navy, 2014 White]  # Delta State
+      2017-10-06: [2014 Navy, 2014 White, 2015 Navy]  # West Florida
+      2017-10-14: [2014 Navy, 2014 White, 2014 White]  # Valdosta State
+      2017-10-21: [2014 Navy, 2014 Navy, 2014 White]  # West Georgia
+      2017-11-04: [2014 Navy, 2014 Navy, 2015 Navy]  # Shorter
+      2017-11-11: [2014 Navy, 2014 White, 2014 White]  # North Alabama
+      # 2018
+      2018-08-30: [2014 Navy, 2014 Navy, 2014 White]  # Clark Atlanta
+      2018-09-08: [2014 Navy, 2014 Navy, 2014 White]  # Southwest Baptist
+      2018-09-22: [2014 Navy, 2014 Navy, 2014 White]  # West Florida
+      2018-09-29: [2014 Navy, 2014 Navy, 2015 Navy]  # Valdosta State
+      2018-10-06: [2014 Navy, 2014 White, 2014 White]  # Florida Tech
+      2018-10-13: [2014 Navy, 2014 White, 2014 White]  # North Alabama
+      2018-10-20: [2014 Navy, 2014 White, 2015 Navy]  # Shorter
+      2018-10-27: [2014 Navy, 2014 Navy, 2015 Navy]  # West Georgia
+      2018-11-03: [2014 Navy, 2014 Navy, 2014 White]  # West Alabama
+      2018-11-10: [2014 Navy, 2014 White, 2014 White]  # Delta State
+      # 2019
+      2019-09-07: [2019 Navy, 2019 White, 2015 Navy]  # Alcorn State
+      2019-09-14: [2019 Navy, 2019 Gold, 2019 White]  # Albany State
+      2019-09-21: [2019 Navy, 2019 Gold, 2015 Navy]  # North Greenville
+      2019-09-28: [2019 Navy, 2019 White, 2019 White]  # West Florida
+      2019-10-05: [2019 Navy, 2019 White, 2015 Navy]  # Valdosta State
+      2019-10-12: [2019 Navy, 2019 Gold, 2015 Navy]  # Florida Tech
+      2019-10-26: [2019 Navy, 2019 White, 2015 Navy]  # Shorter
+      2019-11-02: [2019 Navy, 2019 White, 2015 Navy]  # West Georgia
+      2019-11-09: [2019 Navy, 2019 White, 2015 Navy]  # West Alabama
+      2019-11-16: [2019 Navy, 2019 Gold, 2015 Navy]  # Delta State
+      # 2020
+      2021-03-06: [2020 Navy, 2019 White, 2019 White]  # Tarleton State
+      # 2021
+      2021-09-02: [2021 Navy, 2019 Gold, 2015 Navy]  # Albany State
+      2021-09-18: [2021 Navy, 2019 White, 2019 White]  # Fort Lauderdale
+      2021-09-25: [2021 Navy, 2019 Gold, 2015 Navy]  # West Alabama
+      2021-10-02: [2021 Navy, 2019 White, 2019 White]  # North Greenville
+      2021-10-09: [2021 Navy, 2019 Gold, 2019 White]  # West Georgia
+      2021-10-16: [2021 Navy, 2019 White, 2019 White]  # Shorter
+      2021-10-23: [2021 Navy, 2019 White, 2019 White]  # Valdosta State
+      2021-10-30: [2021 Navy, 2019 Gold, 2015 Navy]  # West Florida
+      2021-11-06: [2021 Navy, 2019 White, 2015 Navy]  # Delta State
+      2021-11-13: [2021 Navy, 2019 White, 2015 Navy]  # West Alabama
+      # 2022
+      2022-09-03: [2022 Navy, 2019 White, 2015 Navy]  # Albany State
+      2022-09-10: [2022 Navy, 2019 Gold, 2015 Navy]  # Keiser
+      2022-09-17: [2022 Navy, 2019 Gold, 2015 Navy]  # North Greenville
+      2022-09-24: [2022 Navy, 2019 White, 2015 Navy]  # McNeese State
+      2022-10-01: [2022 Navy, 2019 Gold, 2015 Navy]  # West Georgia
+      2022-10-08: [2022 Navy, 2019 Gold, 2015 Navy]  # Shorter
+      2022-10-15: [2022 Navy, 2019 White, 2015 Navy]  # Valdosta State
+      2022-10-22: [2022 Navy, 2019 White, 2015 Navy]  # West Florida
+      2022-10-29: [2022 Navy, 2019 Gold, 2015 Navy]  # Delta State
+      2022-11-05: [2022 Navy, 2019 White, 2015 Navy]  # West Alabama
+      2022-11-12: [2022 Navy, 2019 Gold, 2015 Navy]  # West Florida
+      # 2023
+      2023-08-31: [2023 Navy, 2019 White, 2019 White]  # Keiser
+      2023-09-09: [2023 Navy, 2019 White, 2019 White]  # Midwestern State
+      2023-09-16: [2023 Navy, 2019 Gold, 2015 Navy]  # West Georgia
+      2023-09-23: [2023 Navy, 2019 White, 2015 Navy]  # West Alabama
+      2023-09-30: [2023 Navy, 2019 White, 2015 Navy]  # Shorter
+      2023-10-14: [2023 Navy, 2019 Gold, 2015 Navy]  # Valdosta State
+      2023-10-21: [2023 Navy, 2019 Gold, 2015 Navy]  # Chowan
+      2023-10-28: [2023 Navy, 2019 White, 2015 Navy]  # North Greenville
+      2023-11-04: [2023 Navy, 2019 Gold, 2019 White]  # West Florida
+      2023-11-11: [2023 Navy, 2019 White, 2019 White]  # Delta State
+      # 2024
+      2024-09-04: [2024 Navy, 2024 White, 2024 White]  # Shorter
+      2024-09-14: [2024 Navy, 2024 Navy, 2024 Navy]  # Texas A&M - Kingsville
+      2024-09-21: [2024 Navy, 2024 Navy, 2024 White]  # North Greenville
+      2024-09-28: [2024 Navy, 2024 White, 2024 Navy]  # Chowan
+      2024-10-05: [2024 Navy, 2024 White, 2024 White]  # West Florida
+      2024-10-12: [2024 Navy, 2024 Navy, 2024 Navy]  # West Alabama
+      2024-10-19: [2024 Navy, 2024 White, 2024 White]  # Valdosta State
+      2024-10-26: [2024 Navy, 2024 Navy, 2024 White]  # Erskine
+      2024-11-09: [2024 Navy, 2024 Navy, 2024 Navy]  # Northeastern State
+      2024-11-16: [2024 Navy, 2024 Navy, 2024 White]  # Delta State
