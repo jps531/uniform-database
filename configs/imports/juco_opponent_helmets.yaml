@@ -173,7 +173,7 @@ games:
     2011-10-22: { opponent: Coahoma, helmet: 2011 Silver }
     2011-10-29: { opponent: Hinds, helmet: 2010 Maroon }
     2011-11-05: { opponent: Northeast, helmet: 2010 Black }
-    2011-12-04: { opponent: Blinn, helmet: ~ }  # to be drawn
+    2011-12-04: { opponent: Blinn, helmet: 2011 White }
     # 2012
     2012-09-01: { opponent: Coahoma, helmet: 2011 Silver }
     2012-09-06: { opponent: Holmes, helmet: 2011 Red }
@@ -244,7 +244,7 @@ games:
     2019-10-10: { opponent: East Central Warriors, helmet: 2013 Black }
     2019-10-17: { opponent: Pearl River, helmet: 2019 Maroon }
     2019-10-24: { opponent: Hinds, helmet: 2015 Maroon }
-    2019-12-05: { opponent: Lackawanna, helmet: ~ }  # to be drawn
+    2019-12-05: { opponent: Lackawanna, helmet: 2019 White }
     # 2020
     2020-10-01: { opponent: Pearl River, helmet: 2018 Black A }
     2020-10-08: { opponent: Hinds, helmet: 2015 Maroon }
@@ -353,7 +353,7 @@ games:
     2016-10-06: { opponent: Holmes, helmet: 2013 Red }
     2016-10-20: { opponent: Coahoma, helmet: 2016 Maroon }
     2016-10-27: { opponent: Hinds, helmet: 2015 Maroon }
-    2016-12-04: { opponent: Kilgore, helmet: ~ }  # to be drawn
+    2016-12-04: { opponent: Kilgore, helmet: 2013 Silver }
     # 2017
     2017-09-14: { opponent: Northeast, helmet: 2017 Black }
     2017-09-21: { opponent: Itawamba, helmet: 2015 Navy }
@@ -452,7 +452,7 @@ games:
     2012-09-27: { opponent: Itawamba, helmet: 2012 White }
     2012-10-04: { opponent: MS Delta, helmet: 2010 Red }
     2012-10-11: { opponent: Holmes, helmet: 2011 Red }
-    2012-12-01: { opponent: Kilgore, helmet: ~ }  # to be drawn
+    2012-12-01: { opponent: Kilgore, helmet: 2013 Silver }  # the same helmet as in 2016, the site owner says
     # 2013
     2013-08-29: { opponent: Southwest, helmet: 2013 Navy }
     2013-09-05: { opponent: Co-Lin, helmet: 2010 Silver }
@@ -477,7 +477,7 @@ games:
     2015-10-10: { opponent: MS Delta, helmet: 2014 Red }
     2015-10-22: { opponent: Coahoma, helmet: 2015 Maroon }
     2015-10-31: { opponent: East Central Warriors, helmet: 2015 White }
-    2015-12-06: { opponent: Rochester, helmet: ~ }  # to be drawn
+    2015-12-06: { opponent: Rochester, helmet: 2015 Navy }
     # 2016
     2016-09-01: { opponent: Hinds, helmet: 2012 White }
     2016-09-08: { opponent: Pearl River, helmet: 2016 White }
@@ -488,7 +488,7 @@ games:
     2016-10-20: { opponent: East Central Warriors, helmet: 2013 Black }
     2016-10-27: { opponent: Northeast, helmet: 2016 White B }
     2016-11-05: { opponent: East Central Warriors, helmet: 2015 White }
-    2016-12-03: { opponent: Trinity Valley, helmet: ~ }  # to be drawn
+    2016-12-03: { opponent: Trinity Valley, helmet: 2016 White }
     # 2017
     2017-08-31: { opponent: Hinds, helmet: 2012 White }
     2017-09-07: { opponent: Pearl River, helmet: 2017 White }
@@ -532,7 +532,7 @@ games:
     2021-10-21: { opponent: Itawamba, helmet: 2019 Navy }
     2021-10-28: { opponent: MS Delta, helmet: 2021 Red }
     2021-11-13: { opponent: Hinds, helmet: 2015 Maroon }
-    2021-12-05: { opponent: New Mexico Military, helmet: ~ }  # to be drawn
+    2021-12-05: { opponent: New Mexico Military, helmet: 2021 Black }
     # 2022
     2022-09-08: { opponent: Hinds, helmet: 2015 Maroon }
     2022-09-15: { opponent: Pearl River, helmet: 2022 Maroon }
