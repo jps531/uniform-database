@@ -997,7 +997,10 @@ conference games, and each season must give its overall, home, away and
 conference records. 2020 is one game, in March 2021. Stadiums are from the box
 scores, as are two overtimes the schedule doesn't mark. The memberships are
 the American Southwest Conference in 2013 (Division III) and the Gulf South
-since (Division II), recorded for the members it played and those years only.
+since (Division II). Every opponent has its conference, or its independence,
+for the seasons it was played, and the two no source names one for (Faith in
+2014, Fort Lauderdale in 2021) are unconfirmed. CollegeFootballData has 45 of
+the games and agrees on every score; the box scores add up to the rest.
 Its opponents have no helmets recorded.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
