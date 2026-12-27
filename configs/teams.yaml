@@ -48,6 +48,7 @@ teams:
   Alabama State: { aliases: [Alabama St.] }
   Alaska Fairbanks:
   Albany: { aliases: [UAlbany] }
+  Albany State:
   Alcorn State: { aliases: [Alcorn] }
   American University:
   Amory: { mshs: true }
@@ -71,6 +72,7 @@ teams:
   Bay: { mshs: true, aliases: [Bay Saint Louis, Bay St. Louis] }
   Bay Springs: { mshs: true }
   Baylor:
+  Belhaven:
   Bellarmine:
   Belmont Bruins: { aliases: [Belmont] }
   Bethune Cookman: { aliases: [Beth-Cookman, Bethune-Cookman] }
@@ -123,6 +125,7 @@ teams:
   Chowan:
   Christian Brothers:
   Cincinnati:
+  Clark Atlanta:
   Clarkdale: { mshs: true }
   Clayton State:
   Clemson:
@@ -144,6 +147,7 @@ teams:
   Corpus Christi: { aliases: ["Texas A&M • Corpus Christi", "Texas A&M-Corpus Christi", TAMU CC], display: "Texas A&M - CC" }
   Creighton:
   Crystal Springs: { mshs: true }
+  Cumberland: { aliases: [Cumberland (TN)] }
   "D'Iberville": { mshs: true, aliases: [DIberville] }
   Dallas Baptist:
   Dartmouth:
@@ -163,6 +167,7 @@ teams:
   East Central Warriors: { aliases: [East Central] }
   East Marion: { mshs: true }
   "East Texas A&M": { aliases: [TAMU Commerce], former_names: [{ name: "Texas A&M-Commerce", last: 2023 }] }
+  East Texas Baptist:
   East Union: { mshs: true }
   East Webster: { mshs: true }
   Eastern Arizona:
@@ -181,6 +186,7 @@ teams:
   Evansville:
   Fairfield:
   Fairleigh Dickinson:
+  Faith: { aliases: [University of Faith, Univ. of Faith] }
   FAU: { aliases: [Florida Atlantic] }
   FIU: { aliases: [Florida International] }
   Florida:
@@ -191,6 +197,7 @@ teams:
   Fordham:
   Forest: { mshs: true }
   Forest Hill: { mshs: true }
+  Fort Lauderdale:
   Franklin County: { mshs: true }
   French Camp: { mshs: true, aliases: [French Camp Academy] }
   Fresno State:
@@ -232,6 +239,8 @@ teams:
   Houston Christian: { former_names: [{ name: Houston Baptist, last: 2021 }] }
   Houston Cougars: { aliases: [Houston] }
   Howard Bison:
+  Howard Payne:
+  Huntingdon:
   Hutchinson:
   Idaho:
   Idaho State:
@@ -258,6 +267,7 @@ teams:
   Kansas:
   Kansas City: { aliases: ["UMKC • Kansas City", UMKC] }
   Kansas State:
+  Keiser:
   Kemper County: { mshs: true }
   Kennesaw State: { aliases: [Kennesaw St.] }
   Kent State:
@@ -302,6 +312,7 @@ teams:
   Marist: { aliases: [Marist College] }
   Marquette:
   Marshall:
+  Mary Hardin-Baylor:
   Maryland:
   Maryland Eastern Shore: { aliases: [UM East. Shore, UMES] }
   Maxwell Field: { former_names: [{ name: Eastern Flying Training Command, first: 1945, last: 1945 }] }
@@ -318,6 +329,7 @@ teams:
   Michigan:
   Michigan State:
   Middle Tennessee: { aliases: [MTSU] }
+  Midwestern State:
   Millsaps:
   Milwaukee: { aliases: [UW-Milwaukee] }
   Minnesota:
@@ -414,6 +426,7 @@ teams:
   Pine Grove: { mshs: true, engine: false }
   Pisgah: { mshs: true }
   Pitt: { aliases: [Pittsburgh, "PITT • Pittsburgh"], display: Pittsburgh }
+  Point:
   Poplarville: { mshs: true }
   Portland:
   Portland State:
@@ -485,6 +498,7 @@ teams:
   Southern Miss: { former_names: [{ name: Mississippi Southern, last: 1961 }] }
   Southern Utah:
   Southwest:
+  Southwest Baptist:
   "St. Andrew's": { mshs: true, aliases: [Saint Andrews, "St Andrew's", Saint Andrews Episcopal] }
   St. Bonaventure:
   St. Francis Brooklyn: { aliases: [St. Francis (NY)] }
@@ -503,6 +517,7 @@ teams:
   Stonehill:
   Stony Brook:
   Stringer: { mshs: true }
+  Sul Ross State:
   Sumrall: { mshs: true }
   Syracuse:
   Tampa:
@@ -516,6 +531,8 @@ teams:
   Texas:
   "Texas A&M": { aliases: [Texas AM] }
   "Texas A&M Kingsville":
+  Texas College:
+  Texas Lutheran:
   Texas Southern:
   Texas State:
   Texas Tech:
@@ -587,6 +604,7 @@ teams:
   Washington University: { aliases: [Washington St. Louis, Washington University (St. Louis)] }
   Wayne County: { mshs: true }
   Wayne State (MI):
+  Webber International:
   Weber State: { aliases: [Weber St.] }
   Wesson: { mshs: true }
   West Alabama:

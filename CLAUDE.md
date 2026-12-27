@@ -77,7 +77,8 @@ sports without structural change.
    --dump needed); Jones football's (2010 on in full; no --dump needed) are
    from its site's schedule pages (`sidearm.py`), in
    `configs/imports/juco_football.yaml`, with Northwest's (from its own pages), MGCCC's
-   and EMCC's (listed game by game), all 2011 on; Taylorsville
+   and EMCC's (listed game by game), all 2011 on; Mississippi College's, 2013 to 2024, from its
+   schedule pages, in `configs/imports/mississippi_college_football.yaml` (no --dump needed); Taylorsville
    baseball's playoff games (2006's final, and 2011 on) are the owner's own
    list (`scripts/database/listed_games.py`, `configs/imports/hs_baseball.yaml`),
    and so are Taylorsville softball's state championship series
@@ -104,7 +105,7 @@ sports without structural change.
    **Programs for the first launch, in order** (each from the owner's
    records): Taylorsville baseball, Mississippi State softball (done), Taylorsville
    softball (done), Mississippi State soccer (done) and volleyball (done), then football for
-   Jones (done), MGCCC, EMCC, Northwest and Mississippi College.
+   Jones, MGCCC, EMCC, Northwest and Mississippi College (all done).
    The dump has nothing for the other programs (softball, soccer,
    volleyball, the rest of football); Southern Miss baseball's uniforms
    come from the owner's own records, listed game by game in
@@ -114,7 +115,8 @@ sports without structural change.
    `softball_uniforms.yaml`, and its soccer's, keepers' kits included, in
    `soccer_uniforms.yaml`, and its volleyball's, liberos' jerseys included,
    in `volleyball_uniforms.yaml`, and Jones, MGCCC, EMCC and Northwest football's in
-   `juco_uniforms.yaml`. Their
+   `juco_uniforms.yaml`, and Mississippi College football's in
+   `mississippi_college_uniforms.yaml`. Their
    game-by-game appearances are the "worn together" data the golden
    planner currently guesses at from filenames. Once imported, `golden/pairings.yaml` should go away and the
    suite should draw its examples from real games.
@@ -378,7 +380,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   softball.yaml, soccer.yaml or volleyball.yaml (no
                                                   --dump) for Mississippi State's softball, soccer
                                                   or volleyball, or juco_football.yaml (no --dump)
-                                                  for junior college football
+                                                  for junior college football, or
+                                                  mississippi_college_football.yaml (no --dump)
             listed_games.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   games the owner lists in full in a config
                                                   (Taylorsville baseball's playoffs; --config
@@ -404,7 +407,8 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   soccer_uniforms.yaml and volleyball_uniforms.yaml
                                                   (no --dump) for Mississippi State soccer and
                                                   volleyball, and juco_uniforms.yaml (no --dump)
-                                                  for the junior colleges' football
+                                                  for the junior colleges' football, and
+                                                  mississippi_college_uniforms.yaml (no --dump)
             opponent_helmets.py check|load --dump DIR [--config FILE] [--inventory FILE]
                                      [--database-url URL] [--apply]
                                                   each opponent's helmet in every tracked

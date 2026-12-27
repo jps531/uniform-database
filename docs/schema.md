@@ -750,6 +750,13 @@ October 23, not 24, for Co-Lin in 2014. The graphic showed that 2012's game
 with Hinds was in Raymond, as its box score says; the schedule page has it at
 home.
 
+**What Mississippi College wore** is listed game by game in
+`configs/imports/mississippi_college_uniforms.yaml` (no `--dump`): the site
+owner's notes for 2013 to 2023 and a graphic for 2024, 112 games. The notes
+give colors, and the site owner confirmed which drawing each season's are.
+Its jerseys are drawn as #1, and its helmets are the Speed through 2018 and
+the Speedflex since.
+
 **Mississippi State men's basketball** (`scripts/database/cbb_games.py`,
 configured by `configs/imports/cbb_basketball.yaml`). Every season the old
 database has, 38 of them from 1962-63 to 2026-27, is imported with its
@@ -981,6 +988,17 @@ site owner's graphic of each season, checked against the Higginbotham Report
 accounts of one game must agree, or the check stops. With Jones, that is 64
 seasons and 574 games. Northwest's 2017 opener with Hinds, suspended in the
 fourth quarter and never finished, is kept as suspended, 0-0.
+
+**Mississippi College football** (`baseball_games.py --config
+configs/imports/mississippi_college_football.yaml`, no `--dump`). Every game
+from 2013 to 2024, its last season: 112, from its schedule pages, which hold
+the schedule as JSON (`sidearm.py` reads both kinds). They say which were
+conference games, and each season must give its overall, home, away and
+conference records. 2020 is one game, in March 2021. Stadiums are from the box
+scores, as are two overtimes the schedule doesn't mark. The memberships are
+the American Southwest Conference in 2013 (Division III) and the Gulf South
+since (Division II), recorded for the members it played and those years only.
+Its opponents have no helmets recorded.
 
 **What Mississippi State men's basketball wore** (`hs_uniforms.py --config
 configs/imports/cbb_uniforms.yaml`). Basketball's old database has one

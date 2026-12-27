@@ -372,6 +372,8 @@ configs/imports/volleyball.yaml` its volleyball, every match from 2021 on.
 `--config configs/imports/juco_football.yaml` imports junior college
 football: Jones from 2010 on and Northwest from 2011, from their own schedule
 pages, and MGCCC and EMCC from 2011, listed game by game in the config.
+`--config configs/imports/mississippi_college_football.yaml` imports
+Mississippi College football, 2013 to 2024, from its schedule pages.
 
 `cfb_wikipedia.py` checks the import against Wikipedia's season pages
 (Mississippi State, 1936 to 2026): results and rulings, dates, sides,
