@@ -728,10 +728,11 @@ import; a second run changed nothing.
 The junior colleges aren't in the old database, so their opponents' helmets
 are listed game by game in `configs/imports/juco_opponent_helmets.yaml`
 (`--config`, no `--dump`), each game found in the database by its date and
-teams. Jones's 124 games are the site owner's picks (December 2026): where an
+teams. Jones's 124 games, MGCCC's 117, EMCC's 122 and Northwest's 131 are the
+site owner's picks (December 2026): where an
 opponent had several colors drawn by then, a new one may be an alternate, not
-a replacement, so each was chosen. Its games with EMCC, MGCCC and Northwest
-from 2011 are `left_out`, for those programs' own uniform imports; any other
+a replacement, so each was chosen. The four's games with each other are
+`left_out`, for their own uniform imports; any other
 game not listed stops the load.
 
 **What the junior colleges wore** is listed game by game in
