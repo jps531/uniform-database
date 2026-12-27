@@ -353,7 +353,7 @@ games:
     2016-10-06: { opponent: Holmes, helmet: 2013 Red }
     2016-10-20: { opponent: Coahoma, helmet: 2016 Maroon }
     2016-10-27: { opponent: Hinds, helmet: 2015 Maroon }
-    2016-12-04: { opponent: Kilgore, helmet: 2013 Silver }
+    2016-12-04: { opponent: Kilgore, helmet: 2012 Silver }
     # 2017
     2017-09-14: { opponent: Northeast, helmet: 2017 Black }
     2017-09-21: { opponent: Itawamba, helmet: 2015 Navy }
@@ -452,7 +452,7 @@ games:
     2012-09-27: { opponent: Itawamba, helmet: 2012 White }
     2012-10-04: { opponent: MS Delta, helmet: 2010 Red }
     2012-10-11: { opponent: Holmes, helmet: 2011 Red }
-    2012-12-01: { opponent: Kilgore, helmet: 2013 Silver }  # the same helmet as in 2016, the site owner says
+    2012-12-01: { opponent: Kilgore, helmet: 2012 Silver }  # the same helmet as in 2016, the site owner says
     # 2013
     2013-08-29: { opponent: Southwest, helmet: 2013 Navy }
     2013-09-05: { opponent: Co-Lin, helmet: 2010 Silver }
