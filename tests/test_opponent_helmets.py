@@ -378,3 +378,22 @@ def test_load_a_program_listed_by_game(site, database, capsys):
         "  Raleigh 2016-09-03: no game against Mize in the database.",
         "  Raleigh 2021-09-03 Taylorsville: is in the database, but not listed in `games`.",
     ]
+
+
+def test_load_an_opponent_tracked_from_a_later_season(site, database, capsys):
+    """An opponent listed beside the program is given its helmet before the season `left_out` names, and left alone from it."""
+    assert elements.main(["load", "--apply", "--root", str(site["root"])]) == 0
+    games(database)
+    for first, given, left in ((2019, 1, 3), (2021, 4, 0)):
+        configure(
+            site,
+            **{**LISTED, "programs": [
+                {"team": "Raleigh", "left_out": {"Taylorsville": 2020, "Mize": first}},
+                {"team": "Mize", "left_out": {"Raleigh": 2000}},
+            ]},
+        )  # fmt: skip
+        capsys.readouterr()
+        assert run_listed(site, "load", "--apply") == 0
+        out = capsys.readouterr().out
+        assert f"opponents given a helmet: {given}" in out
+        assert f"opponents left to their own import: {left}" in out

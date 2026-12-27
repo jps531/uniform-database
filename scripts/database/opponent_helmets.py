@@ -42,7 +42,8 @@ through its date and the two teams), and its opponent's
 appearance gets a combination of the opponent's program holding only the
 helmet, and a game number rule for the number shown; an opponent with no
 helmet gets none. An opponent that is itself a tracked program (Southern
-Miss against Mississippi State) is left to its own uniform import, as is
+Miss against Mississippi State) is left to its own uniform import (in a
+program listed by game, only one in its `left_out`, from that season), as is
 any appearance already holding a combination of more than a helmet. A
 helmet-only combination of these opponents that nothing points at any
 more is deleted. Without --apply the transaction is rolled back after the
@@ -283,6 +284,14 @@ def listed_game(cur, tracked: str, game: dict) -> int | None:
     )
 
 
+def own_import(program: dict, game: dict, tracked: list) -> bool:
+    """Whether the opponent's helmet is left to its own uniform import: a tracked program, or one `left_out` by that season."""
+    if program["schema"] is not None:
+        return game["team"] in tracked
+    first = program["left_out"].get(game["team"])
+    return first is not None and season(game["date"]) >= first
+
+
 def unlisted(cur, program: dict) -> list:
     """A problem for each game of a listed program in the database that is neither listed nor left out."""
     cur.execute(
@@ -328,7 +337,7 @@ def load(conn, result: dict) -> dict:
                 if game is None:
                     counts["legacy games not in the database"] += 1
                     continue
-                if g["team"] in tracked:
+                if own_import(p, g, tracked):
                     counts["opponents left to their own import"] += 1
                     continue
                 cur.execute(
