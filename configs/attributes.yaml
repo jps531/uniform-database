@@ -30,6 +30,9 @@ slots:
       label: Pattern
       values: { pinstripes: Pinstripes, camo: Camo, tonal: Tone-on-tone }
     event: { label: Event, values: {} }
+    manufacturer:
+      label: Manufacturer
+      values: { adidas: adidas, nike: Nike, russell: Russell, under_armour: Under Armour }
 
   helmet:
     logo: &logo
