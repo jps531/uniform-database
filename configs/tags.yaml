@@ -1,0 +1,253 @@
+# Every tag a game can have, and the games tagged by hand, for
+# scripts/database/tags.py. docs/schema.md, "Tags", has what each rule means.
+#
+# A tag is on a TEAM'S game: a road opener for Jones can be MGCCC's
+# homecoming. A tag with a `rule` is worked out from the games each time
+# tags.py runs; one without is put on by hand, under `games`.
+#
+# TO TAG A GAME BY HAND, add a line under `games`:
+#
+#   - { tag: homecoming, team: Mississippi State, sport: football, dates: [2019-11-23] }
+#
+# Both games of a doubleheader are tagged; `game_of_day: 1` picks one. An
+# automatic tag can be added by hand the same way. To take one off a game it
+# shouldn't be on, list it under `remove`, with a `reason`.
+#
+# TO ADD A TAG, give it a key (kept for good: the site's links use it), and:
+#   label              what the site shows; `high_school`: what it shows for a high school
+#   group              one of `groups`, in the order the site lists them
+#   description        what it means
+#   rule               for an automatic one: `{ pick: … }`, `{ holiday: … }`, `{ matchup: … }`,
+#                      `{ coach: first }` or `{ same_day: … }`
+#   sports, teams      the only ones it can be on (default: all)
+#   once_a_season      true if a team has only one game a season with it
+
+groups: [Season, Conference, Holidays, Rivalries, Milestones, Same Day, Annual Events, In-Season Tournaments, Special Events]
+
+# The day after which a season's regular games are over, so its last ones can
+# be told: month and day, in the calendar year the regular season ends in.
+regular_season_ends:
+  football: 12-15
+  soccer: 11-15
+  volleyball: 12-01
+  mens_basketball: 03-20
+  womens_basketball: 03-20
+  baseball: 06-01
+  softball: 05-20
+
+tags:
+  # ------------------------------------------------------------------ Season
+  season_opener:
+    label: Season Opener
+    group: Season
+    description: A team's first game of the season, wherever it was played.
+    rule: { pick: first }
+  home_opener:
+    label: Home Opener
+    group: Season
+    description: The first home game of the season. A neutral-site game isn't one.
+    rule: { pick: first, site: home }
+  road_opener:
+    label: Road Opener
+    group: Season
+    description: The first game of the season at an opponent's home. A neutral-site game isn't one.
+    rule: { pick: first, site: away }
+  opening_weekend:
+    label: Opening Weekend
+    group: Season
+    description: The season's first weekend, from its first game through Sunday, or Monday if that finishes the same series or tournament.
+    sports: [baseball, softball]
+    rule: { pick: weekend }
+  regular_season_finale:
+    label: Regular Season Finale
+    group: Season
+    description: The last game before the postseason.
+    rule: { pick: last }
+  home_finale:
+    label: Home Finale
+    group: Season
+    description: The last home game of the regular season.
+    rule: { pick: last, site: home }
+
+  # -------------------------------------------------------------- Conference
+  conference_opener:
+    label: Conference Opener
+    high_school: Region Opener
+    group: Conference
+    description: The first conference (or region) game of the season.
+    rule: { pick: first, conference: true }
+  conference_home_opener:
+    label: Conference Home Opener
+    high_school: Region Home Opener
+    group: Conference
+    description: The first conference (or region) game at home.
+    rule: { pick: first, conference: true, site: home }
+  conference_road_opener:
+    label: Conference Road Opener
+    high_school: Region Road Opener
+    group: Conference
+    description: The first conference (or region) game on the road.
+    rule: { pick: first, conference: true, site: away }
+  conference_opening_weekend:
+    label: Conference Opening Weekend
+    group: Conference
+    description: The conference games of its first weekend, through Sunday, or Monday if that finishes the series.
+    sports: [baseball, softball]
+    rule: { pick: weekend, conference: true }
+  conference_finale:
+    label: Conference Finale
+    high_school: Region Finale
+    group: Conference
+    description: The last conference (or region) game of the regular season.
+    rule: { pick: last, conference: true }
+
+  # ---------------------------------------------------------------- Holidays
+  # `from` is the first year the day was a holiday, where a game is close to it.
+  new_years_day:
+    label: New Year's Day
+    group: Holidays
+    description: January 1.
+    rule: { holiday: { date: 01-01 } }
+  mlk_day:
+    label: Martin Luther King Jr. Day
+    group: Holidays
+    description: The third Monday in January, from 1986.
+    rule: { holiday: { month: 1, weekday: Monday, nth: 3, from: 1986 } }
+  valentines_day:
+    label: Valentine's Day
+    group: Holidays
+    description: February 14.
+    rule: { holiday: { date: 02-14 } }
+  presidents_day:
+    label: Presidents' Day
+    group: Holidays
+    description: The third Monday in February, from 1971.
+    rule: { holiday: { month: 2, weekday: Monday, nth: 3, from: 1971 } }
+  leap_day:
+    label: Leap Day
+    group: Holidays
+    description: February 29.
+    rule: { holiday: { date: 02-29 } }
+  st_patricks_day:
+    label: St. Patrick's Day
+    group: Holidays
+    description: March 17.
+    rule: { holiday: { date: 03-17 } }
+  good_friday:
+    label: Good Friday
+    group: Holidays
+    description: The Friday before Easter.
+    rule: { holiday: { easter: -2 } }
+  easter:
+    label: Easter
+    group: Holidays
+    description: Easter Sunday.
+    rule: { holiday: { easter: 0 } }
+  mothers_day:
+    label: Mother's Day
+    group: Holidays
+    description: The second Sunday in May.
+    rule: { holiday: { month: 5, weekday: Sunday, nth: 2 } }
+  memorial_day:
+    label: Memorial Day
+    group: Holidays
+    description: The last Monday in May, from 1971.
+    rule: { holiday: { month: 5, weekday: Monday, nth: -1, from: 1971 } }
+  juneteenth:
+    label: Juneteenth
+    group: Holidays
+    description: June 19, from 2021, when it became a federal holiday.
+    rule: { holiday: { date: 06-19, from: 2021 } }
+  fathers_day:
+    label: Father's Day
+    group: Holidays
+    description: The third Sunday in June.
+    rule: { holiday: { month: 6, weekday: Sunday, nth: 3 } }
+  labor_day:
+    label: Labor Day
+    group: Holidays
+    description: The first Monday in September.
+    rule: { holiday: { month: 9, weekday: Monday, nth: 1 } }
+  halloween:
+    label: Halloween
+    group: Holidays
+    description: October 31.
+    rule: { holiday: { date: 10-31 } }
+  veterans_day:
+    label: Veterans Day
+    group: Holidays
+    description: November 11, from 1954, when it took the name (Armistice Day before).
+    rule: { holiday: { date: 11-11, from: 1954 } }
+  thanksgiving:
+    label: Thanksgiving Day
+    group: Holidays
+    description: The fourth Thursday in November.
+    rule: { holiday: { month: 11, weekday: Thursday, nth: 4 } }
+  black_friday:
+    label: Black Friday
+    group: Holidays
+    description: The day after Thanksgiving.
+    rule: { holiday: { month: 11, weekday: Thursday, nth: 4, plus: 1 } }
+  christmas_eve:
+    label: Christmas Eve
+    group: Holidays
+    description: December 24.
+    rule: { holiday: { date: 12-24 } }
+  christmas_day:
+    label: Christmas Day
+    group: Holidays
+    description: December 25.
+    rule: { holiday: { date: 12-25 } }
+  new_years_eve:
+    label: New Year's Eve
+    group: Holidays
+    description: December 31.
+    rule: { holiday: { date: 12-31 } }
+
+  # --------------------------------------------------------------- Rivalries
+  egg_bowl:
+    label: Egg Bowl
+    group: Rivalries
+    description: Mississippi State and Ole Miss in football.
+    sports: [football]
+    rule: { matchup: [Mississippi State, Ole Miss] }
+
+  # -------------------------------------------------------------- Milestones
+  coachs_first_game:
+    label: Coach's First Game
+    group: Milestones
+    description: A head coach's first game with the team, interim coaches included.
+    rule: { coach: first }
+
+  # ---------------------------------------------------------------- Same day
+  # Which games shared the day is the view `same_day_appearances`.
+  multi_sport_day:
+    label: Multi-Sport Day
+    group: Same Day
+    description: The school played in more than one sport that day.
+    rule: { same_day: any }
+  multi_sport_home_day:
+    label: Multi-Sport Home Day
+    group: Same Day
+    description: The school was at home in more than one sport that day. On the home games alone.
+    rule: { same_day: home }
+
+  # ----------------------------------------------------------- Annual events
+  homecoming:
+    label: Homecoming
+    group: Annual Events
+    description: The home team's homecoming game.
+    sports: [football]
+    once_a_season: true
+  super_bulldog_weekend:
+    label: Super Bulldog Weekend
+    group: Annual Events
+    description: The weekend series of Mississippi State's spring celebration.
+    sports: [baseball]
+    teams: [Mississippi State]
+
+# Tags put on by hand: one line for a team's games with one tag.
+games: []
+
+# Automatic tags taken off by hand, each with a `reason`.
+remove: []

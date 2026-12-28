@@ -32,7 +32,7 @@ say something:
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_keepers`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
 | `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels`, `level_names` | `configs/conferences.yaml`, by `conferences.py` |
 | `venues` | the playoff engine's locations, for Mississippi high schools; by hand elsewhere |
-| `tags`, `game_tags` | by hand, and by rules in the loader |
+| `tags`, `appearance_tags` | `configs/tags.yaml`, by `tags.py`: by rule, and from its list |
 | `legacy_rows` | the legacy MySQL database |
 
 Games don't stay frozen at the import. Once the site is live, two more
@@ -188,10 +188,15 @@ sources write to them:
   LSU in the 2019 Baton Rouge Regional has two rows: `regional` 1 and
   `national` 13. `group_name` is the team's own, so in a super regional it
   can differ from the game's `sub_event` and from the opponent's.
-- `tags` and `game_tags`: labels for games. Some are added by hand
-  (`Homecoming`, `Super Bulldog Weekend`); others by rules in the loader
+- `tags` and `appearance_tags`: labels for games. Some are added by hand
+  (`Homecoming`, `Super Bulldog Weekend`); others by rule
   (`Opening Weekend`, `Thanksgiving Day`). Each tag on a game records
-  which.
+  which. A tag is on a team's side of a game, as one game can be Jones's
+  road opener and MGCCC's homecoming. "Tags", below, has the rules.
+- `same_day_appearances` (a view): a school's games on one day in different
+  sports, each paired with each other one, and whether both were at home.
+  With `combinations` it answers what baseball and men's basketball wore
+  the same day, and whether those two were ever worn together again.
 - `combinations` and `combination_elements`: what a team wore, one element
   per slot, shared by every game it was worn in. A combination can hold a
   single slot: an opponent seen only by its helmet.
@@ -1307,6 +1312,55 @@ output. Run it after the games; a rerun replaces the seeds.
   standings, with ties settled by its champion marks and the playoff
   pairings; the config says how. Loaded into a scratch database: 232 seeds,
   both teams seeded in every game; a second run changed nothing.
+
+### Tags
+
+`tags.py` puts the tags of `configs/tags.yaml` on the games. Run it last,
+after every program's games are loaded, and again after any change to them:
+the automatic tags are worked out anew each time, and the tags in the
+database are then exactly the config's. It needs no dump.
+
+```
+uv run scripts/database/tags.py check           # the config alone; writes nothing
+uv run scripts/database/tags.py load --apply    # write (without --apply: dry run)
+```
+
+**To tag a game by hand**, add a line under `games` in the config, with the
+tag, team, sport and dates. `remove` takes an automatic tag off a game, with
+a reason. The load stops on a date with no game, and on a second homecoming
+in a season.
+
+**The rules**, on games that were played or begun, for the teams whose games
+we track:
+
+- **Openers, finales and opening weekends** need the season's full schedule
+  (`schedule_complete`), as the first game we have of any other may not be
+  its first. A neutral-site game can be the Season Opener, but is neither a
+  home nor a road opener. In a doubleheader the first game is the opener and
+  the second the finale. Finales leave out the postseason, and wait for the
+  day in `regular_season_ends` to pass. 2020's seasons cut short have one
+  too: the last game they played.
+- **Opening weekends** (baseball and softball) run from the first game
+  through Sunday, and Monday if that finishes the same series or tournament:
+  Mississippi State's 2021 opener in Arlington does, Southern Miss's Monday
+  game against Air Force in 2024 doesn't.
+- **Holidays** are by date. Several have a first year: a June 19 game before
+  2021 isn't tagged Juneteenth.
+- **Coach's First Game** needs the season before to be in the database, or
+  the coach to have taken over mid-season. The first coach we have of each
+  team gets none.
+- **Multi-Sport Day** is on every game of a school that played more than one
+  sport that day; **Multi-Sport Home Day** on its home games when more than
+  one sport was at home. They know only the seasons we have: a day missing a
+  sport may be one we haven't loaded.
+
+A high school's conference tags read `Region Opener` and so on
+(`tags.high_school_label`).
+
+Loaded into a scratch database with every program but Raleigh and
+Taylorsville football: 321 season openers, 307 conference openers, 60 first
+games of a coach, 17 Easter games, and 747 days Mississippi State played more
+than one sport, 213 of them with more than one at home.
 
 ### Conferences
 

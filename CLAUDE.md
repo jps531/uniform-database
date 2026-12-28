@@ -193,6 +193,8 @@ Uniform Database/
 │                             for the site's citations
 │   attributes.yaml           what pieces can be filtered by, and the approved
 │                             values; labels/ has each piece's reviewed labels
+│   tags.yaml                 every tag a game can have, its rule if automatic,
+│                             and the games tagged by hand
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
 ├── scripts/                  see "Commands" below
 │   pipeline/                 standardize, compose, graphics, derive_crops;
@@ -209,7 +211,7 @@ Uniform Database/
 │                             previews, to label them from), hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
 │                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
-│                             conferences, worn, with
+│                             conferences, tags, worn, with
 │                             game_checks (every game passes it), pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide, sidearm and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
@@ -448,6 +450,10 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             seeds.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   both teams' tournament seeds, from a
                                                   sport's reviewed config, onto its games
+            tags.py check|load [--database-url URL] [--apply]
+                                                  the games' tags, by rule and by hand, from
+                                                  configs/tags.yaml; run it last, after any
+                                                  change to games
             worn.py [--database-url URL] [--apply]
                                                   data/worn.yaml, every look worn, for graphics.py;
                                                   load every program first, and commit it

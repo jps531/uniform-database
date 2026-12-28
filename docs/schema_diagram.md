@@ -2,7 +2,7 @@
 
 <!-- Written by db/diagram.mjs. Don't edit it by hand: run `npm run diagram` in db/. -->
 
-Every table in the database, as of migration `0000_init`. [schema.md](schema.md) says what each is for.
+Every table in the database, as of migration `0001_game_tags`. [schema.md](schema.md) says what each is for.
 
 **Keeping it current:** this page is written from the schema, never by hand. `npm run generate` (in `db/`), which every schema change needs, rewrites it; commit it with the migration. CI fails if it's out of date. A new table also needs a group in `db/diagram.mjs`, which stops until it has one.
 
@@ -18,6 +18,7 @@ erDiagram
     appearance_keepers
     appearance_pictures
     appearance_seeds
+    appearance_tags
     appearance_tokens
     appearances
     articles
@@ -36,7 +37,6 @@ erDiagram
     element_pictures
     elements
     game_articles
-    game_tags
     games
     legacy_rows
     level_names
@@ -59,6 +59,7 @@ erDiagram
     appearances ||--o{ appearance_files : "appearance_id"
     appearances ||--o{ appearance_pictures : "appearance_id"
     appearances ||--o{ appearance_seeds : "appearance_id"
+    appearances ||--o{ appearance_tags : "appearance_id"
     appearances ||--o{ appearance_tokens : "appearance_id"
     appearances ||--o| appearance_keepers : "appearance_id"
     articles ||--o{ game_articles : "article_id"
@@ -87,7 +88,6 @@ erDiagram
     games |o--o{ legacy_rows : "game_id"
     games ||--o{ appearances : "game_id"
     games ||--o{ game_articles : "game_id"
-    games ||--o{ game_tags : "game_id"
     pictures ||--o{ appearance_pictures : "picture_id, view"
     pictures ||--o{ element_pictures : "picture_id"
     programs ||--o{ combinations : "program_id"
@@ -105,7 +105,7 @@ erDiagram
     sports ||--o{ games : "sport"
     sports ||--o{ programs : "sport"
     sports ||--o{ tokens : "sport"
-    tags ||--o{ game_tags : "tag_id"
+    tags ||--o{ appearance_tags : "tag_id"
     teams |o--o{ legacy_rows : "team_id"
     teams |o--o{ venues : "home_team_id"
     teams ||--o{ appearances : "team_id"
@@ -354,7 +354,7 @@ erDiagram
 
 ## Games
 
-Games and where they were played, tags, articles, and where each imported row came from. A box without columns is a table from another section.
+Games and where they were played, articles, and where each imported row came from. A box without columns is a table from another section.
 
 ```mermaid
 erDiagram
@@ -398,17 +398,6 @@ erDiagram
         date first_date "null"
         date last_date "null"
     }
-    tags {
-        integer id PK
-        text slug UK
-        text label
-        text description "null"
-    }
-    game_tags {
-        integer game_id PK, FK
-        integer tag_id PK, FK
-        tag_source source
-    }
     articles {
         integer id PK
         text url UK
@@ -435,8 +424,6 @@ erDiagram
     venues |o--o{ games : "venue_id"
     teams |o--o{ venues : "home_team_id"
     venues ||--o{ venue_names : "venue_id"
-    games ||--o{ game_tags : "game_id"
-    tags ||--o{ game_tags : "tag_id"
     articles ||--o{ game_articles : "article_id"
     games ||--o{ game_articles : "game_id"
     combinations |o--o{ legacy_rows : "combination_id"
@@ -447,7 +434,7 @@ erDiagram
 
 ## What was worn
 
-A team in a game (an appearance), what it wore, and the number on it. A box without columns is a table from another section.
+A team in a game (an appearance), what it wore, the number on it, and the game's tags. A box without columns is a table from another section.
 
 ```mermaid
 erDiagram
@@ -500,6 +487,20 @@ erDiagram
         smallint seed
         text group_name "null"
     }
+    tags {
+        integer id PK
+        text slug UK
+        text label
+        text high_school_label "null"
+        text group_name
+        text description
+        smallint position
+    }
+    appearance_tags {
+        integer appearance_id PK, FK
+        integer tag_id PK, FK
+        tag_source source
+    }
     number_rules {
         integer id PK
         integer program_id FK
@@ -526,6 +527,8 @@ erDiagram
     appearances ||--o{ appearance_tokens : "appearance_id"
     tokens ||--o{ appearance_tokens : "token_id"
     appearances ||--o{ appearance_seeds : "appearance_id"
+    appearances ||--o{ appearance_tags : "appearance_id"
+    tags ||--o{ appearance_tags : "tag_id"
     appearances |o--o{ number_rules : "appearance_id"
     combinations |o--o{ number_rules : "combination_id"
     elements |o--o{ number_rules : "element_id"
@@ -587,6 +590,7 @@ Worked out from the tables whenever they're read; nothing is stored in them.
 | `game_venues` | `game_id`, `venue_id`, `name` |
 | `program_conferences` | `program_id`, `team_id`, `sport`, `conference_id`, `name`, `short_name`, `division`, `year_start`, `year_end`, `known`, `unconfirmed_reason` |
 | `program_level_names` | `program_id`, `team_id`, `sport`, `level`, `name`, `short_name`, `year_start`, `year_end` |
+| `same_day_appearances` | `appearance_id`, `other_appearance_id`, `team_id`, `played_on`, `both_home` |
 
 ## Lists of values
 

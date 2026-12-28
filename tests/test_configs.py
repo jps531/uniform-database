@@ -11,6 +11,7 @@ import conferences
 import nest_elements
 import pytest
 import seeds
+import tags
 import yaml
 from helpers import REPO
 
@@ -410,6 +411,13 @@ def test_seeds_are_well_formed(config):
             assert n <= allowed or (kind, group) == ("regional", None), (
                 f"{season} {event}: {n} teams with {kind} {seed}"
             )
+
+
+def test_tags_are_well_formed():
+    """The tags config loads: known groups, teams, sports and rules; and it has a day the regular season ends for every sport."""
+    assert set(tags.load_config(REPO)["regular_season_ends"]) == {
+        p.stem.removeprefix("modifiers_") for p in (REPO / "configs").glob("modifiers_*.yaml")
+    } - {"shared", "basketball", "courts"}
 
 
 def test_conferences_are_well_formed():
