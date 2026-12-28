@@ -380,6 +380,22 @@ uv run scripts/database/attributes.py load             # dry run against DATABAS
 uv run scripts/database/attributes.py load --apply     # write
 ```
 
+## Make previews to label from
+
+`previews.py` makes a small picture of every piece, from each side and with
+each variation, so its attributes can be labeled without the full artwork.
+It needs the artwork and no database, and changes neither the artwork nor
+the inventory.
+
+```
+uv run scripts/database/previews.py                      # every piece, into out/previews/
+uv run scripts/database/previews.py --sport baseball     # one sport
+```
+
+It writes zip files by sport, none over 25 MB. A drawing still in iCloud
+stops it: download it first. One changed since the inventory is left out and
+listed: regenerate the inventory and run it again.
+
 ## Import games
 
 `hs_games.py` imports Raleigh's and Taylorsville's football games: every
