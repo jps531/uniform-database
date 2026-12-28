@@ -1076,6 +1076,17 @@ def test_piece_may_show_a_graduation_patch(project):
     assert shown(c.piece(MSU, "jersey", "2026 Gray", [("9", None)]))[1] == ["2026 Gray 9"] * 2
 
 
+def test_piece_shows_one_conference(project):
+    """A back drawn only with the Sun Belt patch gets the Sun Belt front, not the Conference USA one the default takes."""
+    for n in ("2019 Gray CUSA", "2019 Gray SBC"):
+        put(project, "jersey", "front", "2019 Gray", n, sport="Baseball")
+    for n in ("2019 Gray 34 SBC", "2019 Gray 40 CUSA"):
+        put(project, "jersey", "back", "2019 Gray", n, sport="Baseball")
+    c = compose.Composer(project, "baseball")
+    assert shown(c.piece(MSU, "jersey", "2019 Gray", [("34", None)]))[1] == ["2019 Gray SBC", "2019 Gray 34 SBC"]
+    assert shown(c.piece(MSU, "jersey", "2019 Gray", [("40", None)]))[1] == ["2019 Gray CUSA", "2019 Gray 40 CUSA"]
+
+
 def test_piece_falls_back_to_the_next_view_then_to_nothing(project):
     """A helmet with only its sides drawn shows them, a jersey with only an icon shows that, one with nothing is None."""
     for vp in ("left", "right"):

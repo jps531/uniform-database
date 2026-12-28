@@ -66,7 +66,7 @@ import math
 import re
 import sys
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 try:
@@ -415,7 +415,7 @@ class Composer:
         layouts = load_yaml(root / "configs" / "view_templates.yaml")
         self.templates = {t["view_kind"]: t for t in layouts["templates"] if t["sport"] == sport}
         self.pieces = layouts.get("pieces", {}).get(sport, {})
-        self.plain = self.vocab[1] | set(layouts.get("piece_patches", ()))
+        self.patches = set(layouts.get("piece_patches", ()))
 
     def template(self, view: str) -> dict:
         """The sport's template for this view; exits if there is none."""
@@ -546,9 +546,10 @@ class Composer:
         element and has every drawing it needs. Of the numbers drawn in all
         of its views, the plainest wins: no patch where there is a drawing
         without one (the config's `piece_patches` don't count as patches),
-        then the number `worn` lists first ((number, surname)
-        pairs, most games first), then the lowest. The shell is the one its
-        first season calls for.
+        then the number `worn` lists first ((number, surname) pairs, most
+        games first), then the lowest. Its views show the same one of those
+        patches where they can. The shell is the one its first season calls
+        for.
         """
         first = int(element[:4]) if element[:4].isdigit() else None
         for view in self.pieces.get(slot, ()):
@@ -557,11 +558,26 @@ class Composer:
             viewpoints = {p["viewpoint"] for p in self.templates[view]["placements"]}
             drawn = {n for vp in viewpoints for n in self.numbers(team, slot, vp, element)}
             tries = [*worn, *((n, None) for n in sorted(drawn, key=lambda n: (len(n), n))), (None, None)]
-            plans = [self.plan(team, view, {1: Kit({slot: element}, n, who)}, first) for n, who in tries]
+            plans = [self.matched(team, view, Kit({slot: element}, n, who), first) for n, who in tries]
             whole = [p for p in plans if not p.missing]
             if whole:
                 return min(whole, key=self.extras)
         return None
+
+    def matched(self, team: str, view: str, kit: Kit, season: int | None) -> Plan:
+        """The plan of one element, asking for whichever of its `piece_patches` leaves its views showing the fewest different ones."""
+
+        def shown(plan):
+            """The `piece_patches` a plan's files show."""
+            return {t for p in plan.placements if p["status"] == "placed" for t in p["tokens_found"]} & self.patches
+
+        plan = self.plan(team, view, {1: kit}, season)
+        asked = [self.plan(team, view, {1: replace(kit, tokens=(t,))}, season) for t in sorted(shown(plan))]
+        return (
+            min([plan, *asked], key=lambda p: (bool(p.missing), self.extras(p), len(shown(p))))
+            if len(asked) > 1
+            else plan
+        )
 
     def numbers(self, team: str, slot: str, viewpoint: str, element: str) -> set:
         """The numbers an element is drawn with in one view."""
@@ -572,7 +588,7 @@ class Composer:
     def extras(self, plan: Plan) -> int:
         """How many patches and variations a plan's files show, not counting shells, styles and `piece_patches`."""
         placed = [p for p in plan.placements if p["status"] == "placed"]
-        return len({t for p in placed for t in p["tokens_found"]} - self.plain)
+        return len({t for p in placed for t in p["tokens_found"]} - self.vocab[1] - self.patches)
 
 
 def recipe(plan: Plan, shas: dict | None = None) -> dict:

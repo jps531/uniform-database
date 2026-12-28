@@ -52,8 +52,9 @@ pieces:
 
 # Patches a piece may show by itself as if it had none, so the number worn
 # most is used even where it is only drawn with one. Any other patch gives
-# way to a number drawn without.
-piece_patches: [Grad]
+# way to a number drawn without. These are graduation and every conference
+# patch (`theme: conference` in the vocabularies).
+piece_patches: [Grad, SEC, Round SEC, Mono SEC, Contrast SEC, SBC, CUSA]
 
 templates:
 

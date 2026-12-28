@@ -371,9 +371,10 @@ lists each slot's views in order, and the first that fits the sleeve cut and
 has every drawing it needs is used. `helmets-2` (both sides), `jersey-icon`
 and `pants-icon` are the stand-ins for elements with few drawings. The number
 is one drawn in every view: a drawing without a patch or variation first
-(a graduation patch is fine: `piece_patches` in the same file),
-then the number worn in the most games, then the lowest drawn. A helmet's
-shell is the one its first season calls for.
+(graduation and conference patches are fine: `piece_patches` in the same
+file), then the number worn in the most games, then the lowest drawn. Its
+views show the same conference's patch where they can. A helmet's shell is
+the one its first season calls for.
 
 **Templates** (`view_templates.yaml`, 54): football 11, baseball 10, softball 5,
 men's and women's basketball 6 each, soccer 10, volleyball 6.

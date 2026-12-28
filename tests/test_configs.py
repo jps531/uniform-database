@@ -446,3 +446,13 @@ def test_every_slot_has_a_view_of_its_own():
     for sport, pieces in layouts["pieces"].items():
         for slot, views in pieces.items():
             assert views and {frozenset(slots[(sport, v)]) for v in views} == {frozenset({slot})}
+
+
+def test_piece_patches_are_the_graduation_and_conference_patches():
+    """`piece_patches` names exactly the Grad patch and every patch the vocabularies call a conference's."""
+    allowed = {"Grad"}
+    for path in (REPO / "configs").glob("modifiers_*.yaml"):
+        for t in (common.load_yaml(path).get("tokens") or {}).values():
+            if t.get("theme") == "conference":
+                allowed.add(t.get("token") or t["label"])
+    assert set(common.load_yaml(REPO / "configs" / "view_templates.yaml")["piece_patches"]) == allowed
