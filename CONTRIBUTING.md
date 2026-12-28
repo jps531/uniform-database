@@ -201,8 +201,8 @@ around July 1 every year, for all seven sports:
 3. **Conferences.** New ones, ones that ended or stopped playing a sport, new
    names (the old one goes under `former_names`), new or dropped divisions,
    and new names for the levels themselves (`level_names`).
-4. **Schools.** Sports added or dropped (`sports`), and new names
-   (`configs/teams.yaml`).
+4. **Schools.** Sports added or dropped (`sports`, and `discontinued` with its
+   last school year), schools that closed, and new names (`configs/teams.yaml`).
 
 Where to look: CollegeFootballData's teams for the new season, which have each
 one's conference and classification; CollegeBasketballData's; and Wikipedia's

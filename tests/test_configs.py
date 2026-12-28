@@ -318,6 +318,26 @@ def test_chosen_files_are_drawn(config):
     assert chosen and [c for c in chosen if c not in drawn] == []
 
 
+def test_every_football_opponent_is_somewhere_today():
+    """Every college with a helmet in football's opponents is in a conference this school year, independent, or known not to be.
+
+    The other sports' opponents aren't listed in any config, so
+    conferences.py's load checks them.
+    """
+    listed = {
+        g["opponent"] for games in load("imports/juco_opponent_helmets.yaml")["games"].values() for g in games.values()
+    }
+    listed |= set(load("imports/opponent_helmets.yaml")["images"])
+    teams = common.load_teams(REPO)
+    index = conferences.name_index(teams, college=True)
+    colleges = {t for t in (conferences.resolve(index, name) for name in listed) if t and not teams[t]["mshs"]}
+    colleges -= {"Madison LA"}  # a Louisiana high school
+    year = conferences.school_year(date.today())
+    cfg = conferences.load_config(REPO)
+    assert len(colleges) > 100
+    assert conferences.unsettled(cfg, {(t, "football") for t in colleges}, year) == []
+
+
 def test_opponent_helmets_listed_by_game_build():
     """The junior colleges' opponents need no dump either, so every helmet listed is checked against the inventory."""
     import elements

@@ -5,6 +5,8 @@ conftest.database) and skip without one; they write their few games
 directly.
 """
 
+from datetime import date
+
 import conferences
 import helpers
 import pytest
@@ -457,7 +459,9 @@ def test_conference_games_are_checked_against_it(site, database, capsys):
         ],
         "sports": {"baseball": 1982},
     }
-    root = site({"Mississippi State": sec, "LSU": sec, "Southern Miss": other})
+    root = site(
+        {"Mississippi State": sec, "LSU": sec, "Southern Miss": other, "Georgia": {**sec, "sports": {"baseball": 2000}}}
+    )
     argv = ["load", "--root", str(root), "--apply"]
     assert conferences.main(argv) == 0
     game(database, "baseball", 1990, "Mississippi State", "LSU")
@@ -474,3 +478,70 @@ def test_conference_games_are_checked_against_it(site, database, capsys):
         "  1995-04-01 baseball: Mississippi State (Southeastern Conference) and Southern Miss (Metro Conference)"
         " is counted as a conference game.",
     ]
+
+
+def test_a_school_year_starts_on_july_1():
+    """June is still the school year before."""
+    assert [conferences.school_year(date(2027, m, d)) for m, d in ((6, 30), (7, 1), (12, 31))] == [2026, 2027, 2027]
+
+
+def test_a_discontinued_program_ends_when_it_says(site):
+    """Its last school year may be unknown, but it is one of the school's sports, a year, and none is recorded after it."""
+    old = {
+        "all": [{"conference": "Independent", "first": 1970}],
+        "sports": {"football": [{"first": 1970, "last": 1974}]},
+    }
+    root = site({"Mississippi State": STATE, "Southern Miss": {**old, "discontinued": {"football": 1974}}})
+    cfg = conferences.load_config(root)
+    assert cfg["discontinued"] == {("Southern Miss", "football"): 1974}
+    assert conferences.load_config(site({"Southern Miss": {**old, "discontinued": {"football": None}}}))[
+        "discontinued"
+    ] == {("Southern Miss", "football"): None}
+    asked = [("Southern Miss", "football"), ("Mississippi State", "football"), ("Mississippi State", "softball")]
+    assert conferences.unsettled(cfg, asked, 2026) == [("Mississippi State", "softball")]
+    assert conferences.unsettled(conferences.load_config(site({"Southern Miss": old})), asked[:1], 2026) == asked[:1]
+    where = "Southern Miss, discontinued, football"
+    for last, said in ((1973, "it is recorded after its last school year."), ("1974", "'1974' isn't its last")):
+        assert problems(site({"Southern Miss": {**old, "discontinued": {"football": last}}}))[0].startswith(
+            f"{where}: {said}"
+        )
+    going = {**old, "sports": {"football": 1970}, "discontinued": {"football": 1974}}
+    assert problems(site({"Southern Miss": going})) == [f"{where}: it is recorded after its last school year."]
+    assert problems(site({"Southern Miss": {**old, "discontinued": {"soccer": 1974}}})) == [
+        "Southern Miss, discontinued, soccer: isn't one of its `sports`."
+    ]
+
+
+TODAY = """
+SELECT t.name, c.sport, c.status, c.name, c.last_season FROM current_conferences c
+JOIN teams t ON t.id = c.team_id ORDER BY 1, 2
+"""
+
+
+def test_every_opponent_is_somewhere_today(site, database, capsys):
+    """The load stops on a team played with no conference today; discontinued, or `Unknown`, is an answer."""
+    sec = [{"conference": "Southeastern Conference", "first": 1932}]
+    state = {"all": sec, "sports": {"football": 1944, "baseball": 1990}}
+    then = {"all": [{**sec[0], "last": 1969}], "sports": {"football": [{"first": 1960, "last": 1969}]}}
+    root = site({"Mississippi State": state, "Southern Miss": then})
+    argv = ["load", "--root", str(root), "--apply"]
+    assert conferences.main(argv) == 0
+    game(database, "football", 1965, "Mississippi State", "Southern Miss")
+    capsys.readouterr()
+    assert conferences.main(argv) == 1
+    assert "Southern Miss, football: has played, but isn't in a conference this school year; give one, or" in (
+        capsys.readouterr().out
+    )
+    site({"Mississippi State": state, "Southern Miss": {**then, "discontinued": {"football": 1969}}})
+    assert conferences.main(argv) == 0
+    assert "discontinued programs: 1" in capsys.readouterr().out
+    playing = [("Mississippi State", s, "active", "Southeastern Conference", None) for s in ("baseball", "football")]
+    assert helpers.rows(database, TODAY) == [*playing, ("Southern Miss", "football", "discontinued", None, 1969)]
+    unknown = {
+        "all": [*then["all"], {"conference": "Unknown", "first": 2020}],
+        "sports": {"football": [*then["sports"]["football"], {"first": 2020}]},
+    }
+    site({"Mississippi State": state, "Southern Miss": unknown})
+    assert conferences.main(argv) == 0
+    assert "opponents whose conference today is unknown: 1" in capsys.readouterr().out
+    assert helpers.rows(database, TODAY) == [*playing, ("Southern Miss", "football", "unknown", None, None)]

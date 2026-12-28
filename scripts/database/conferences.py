@@ -31,6 +31,12 @@ a conference game must be between two teams in one conference that season;
 one with a team whose conference isn't recorded, or is unknown, is counted
 as not checked.
 
+TODAY. A program a school no longer has is `discontinued`, with its last
+school year. Every college team in a game against one of these programs must
+have a conference this school year, be independent or `Unknown`, or be
+discontinued: the load stops on one that has none of them (the view
+`current_conferences`). The school year turns over on July 1.
+
 LOAD. One transaction: the conferences and college memberships become the
 config's, so a rerun replaces them. A high school's region is left alone.
 Without --apply it is rolled back after the counts are printed. The database
@@ -39,6 +45,7 @@ is DATABASE_URL, or --database-url.
 
 import argparse
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
@@ -176,6 +183,38 @@ def read_unconfirmed(where: str, spans, problems: list, reasons: dict) -> list:
         years = read_spans(where, [{k: v for k, v in s.items() if k != "reason"}], problems)
         out += [(first, last, reasons[s["reason"]]) for first, last, _ in years]
     return out
+
+
+def school_year(day: date) -> int:
+    """The school year `day` is in, by the year it began: July 1 starts one."""
+    return day.year - (day.month < 7)
+
+
+def read_discontinued(said: str, given, programs: dict, problems: list) -> dict:
+    """`given`, {sport: the last school year it had a team, or None}, once each is right for its recorded `programs` rows."""
+    out = {}
+    for sport, last in (given or {}).items():
+        rows = programs.get(sport)
+        if not rows:
+            problems.append(f"{said}, discontinued, {sport}: isn't one of its `sports`.")
+        elif not (last is None or is_year(last)):
+            problems.append(f"{said}, discontinued, {sport}: {last!r} isn't its last school year, or ~ where unknown.")
+        elif rows[-1][1] is None or (last is not None and rows[-1][1] > last):
+            problems.append(f"{said}, discontinued, {sport}: it is recorded after its last school year.")
+        else:
+            out[sport] = last
+    return out
+
+
+def unsettled(cfg: dict, programs, year: int) -> list:
+    """Those of `programs`, (team, sport), with nothing to say where they are in school year `year`, sorted."""
+    return sorted(
+        key
+        for key in set(programs)
+        if key not in cfg["discontinued"]
+        and covering([(first, last, conference) for first, last, conference, *_ in cfg["programs"].get(key, [])], year)
+        is None
+    )
 
 
 def covering(spans: list, year: int):
@@ -331,9 +370,10 @@ def memberships(recorded: list, everyone: list, own: list, unconfirmed: list) ->
 
 
 def load_config(root: Path) -> dict:
-    """The config: its "conferences", "programs", "program_levels", "conference_levels" and "level_names".
+    """The config: its "conferences", "programs", "discontinued", "program_levels", "conference_levels" and "level_names".
 
-    "programs" is {(team, sport): [(first, last, conference, division, why), …]}, and the levels are resolve_levels's.
+    "programs" is {(team, sport): [(first, last, conference, division, why), …]}, "discontinued" {(team, sport): its
+    last school year or None}, and the levels are resolve_levels's.
 
     Years are school years, `why` is why the conference is unconfirmed, or
     None, and an independent's conference is INDEPENDENT, a missing one's
@@ -343,7 +383,7 @@ def load_config(root: Path) -> dict:
     cfg = common.load_yaml(root / CONFIG)
     teams = common.load_teams(root)
     index = name_index(teams, college=True)
-    problems, programs, own_levels = [], {}, {}
+    problems, programs, own_levels, discontinued = [], {}, {}, {}
     histories = cfg.get("levels") or {}
     conferences = read_conferences(cfg.get("conferences") or {}, histories, problems)
     level_names = read_level_names(cfg.get("level_names") or {}, problems)
@@ -369,7 +409,7 @@ def load_config(root: Path) -> dict:
         recorded = entry.get("sports") or {}
         doubted, sure = entry.get("unconfirmed") or {}, entry.get("confirmed") or {}
         levels = entry.get("levels") or {}
-        named = set(entry) - {"all", "sports", "unconfirmed", "confirmed", "levels"}
+        named = set(entry) - {"all", "sports", "unconfirmed", "confirmed", "levels", "discontinued"}
         named |= set(doubted) | set(sure) | set(levels)
         if not recorded or not set(recorded) <= set(SPORTS) or not named <= set(recorded):
             problems.append(
@@ -407,6 +447,10 @@ def load_config(root: Path) -> dict:
                 for year in range(first, (last or first) + 1)
                 if covering(everywhere.get(sport, []), year) is None
             ]
+        if len(problems) == before:
+            mine = {sport: programs.get((team, sport)) for sport in recorded}
+            ended = read_discontinued(said, entry.get("discontinued"), mine, problems)
+            discontinued |= {(team, sport): last for sport, last in ended.items()}
     if not problems:  # a wrong span elsewhere would only repeat itself as a season with no level
         by_team, by_conference = resolve_levels(programs, conferences, independents, own_levels, problems)
     if problems:
@@ -414,6 +458,7 @@ def load_config(root: Path) -> dict:
     return {
         "conferences": conferences,
         "programs": programs,
+        "discontinued": discontinued,
         "program_levels": by_team,
         "conference_levels": by_conference,
         "level_names": level_names,
@@ -453,6 +498,19 @@ LEFT JOIN program_conferences y ON y.team_id = b.id AND y.sport = g.sport
   AND s.year_start BETWEEN y.year_start AND COALESCE(y.year_end, s.year_start)
 WHERE g.conference_game AND NOT a.mshs AND NOT b.mshs
 ORDER BY 2, 1, 3
+"""
+
+
+# Each college program in a game with a recorded one, and nothing to say where it is today.
+UNSETTLED = """
+SELECT DISTINCT t.name, g.sport
+FROM games g
+JOIN appearances a ON a.game_id = g.id JOIN teams t ON t.id = a.team_id AND NOT t.mshs
+LEFT JOIN current_conferences c ON c.team_id = t.id AND c.sport = g.sport
+WHERE c.status IS DISTINCT FROM 'active' AND c.status IS DISTINCT FROM 'discontinued'
+AND EXISTS (SELECT 1 FROM appearances o JOIN programs p ON p.team_id = o.team_id AND p.sport = g.sport
+  JOIN conference_memberships m ON m.program_id = p.id WHERE o.game_id = g.id)
+ORDER BY 2, 1
 """
 
 
@@ -536,6 +594,12 @@ def load(conn, root: Path, cfg: dict) -> dict:
                 written += 1
                 unknown += conference == UNKNOWN
                 unconfirmed += why is not None
+        cur.execute(f"UPDATE programs SET discontinued = false, last_season = NULL WHERE id IN ({COLLEGE})")
+        for (team, sport), last in cfg["discontinued"].items():
+            cur.execute(
+                "UPDATE programs SET discontinued = true, last_season = %s WHERE id = %s",
+                (last and last + int(sport in SPRING), programs.id(team, sport)),
+            )
         levels = write_levels(cur, cfg, programs, ids)
         cur.execute("DELETE FROM level_names")
         cur.executemany(
@@ -544,10 +608,20 @@ def load(conn, root: Path, cfg: dict) -> dict:
         )
         cur.execute(CONFERENCE_GAMES)
         games = cur.fetchall()
+        cur.execute(UNSETTLED)
+        nowhere = [tuple(row) for row in cur.fetchall()]
+    stated = {
+        key for key, rows in cfg["programs"].items() if any(r[2] == UNKNOWN and r[1] is None for r in rows)
+    }  # `Unknown` today, and said to be
     problems = [
         f"{day} {sport}: {home} ({x}) and {away} ({y}) is counted as a conference game."
         for sport, day, home, away, known, x, y, same in games
         if known and not same
+    ]
+    problems += [
+        f"{team}, {sport}: has played, but isn't in a conference this school year; give one, or `discontinued`."
+        for team, sport in nowhere
+        if (team, sport) not in stated
     ]
     if problems:
         raise Problems(problems)
@@ -558,6 +632,8 @@ def load(conn, root: Path, cfg: dict) -> dict:
         "memberships": written,
         "of them unknown": unknown,
         "of them unconfirmed": unconfirmed,
+        "discontinued programs": len(cfg["discontinued"]),
+        "opponents whose conference today is unknown": len(nowhere),
         "levels": levels,
         "conference games checked": checked,
         "conference games not checked": len(games) - checked,

@@ -551,3 +551,15 @@ def test_load_names_each_games_coach(site, database, capsys):
     assert run(site, "load", "--apply") == 0
     assert helpers.rows(database, "SELECT count(*) FROM season_coaches") == [(1,)]
     assert helpers.rows(database, "SELECT count(*) FROM appearances WHERE coach_ordinal IS NOT NULL") == [(0,)]
+
+
+def test_independents_share_no_conference():
+    """CFBD names every independent's conference `FBS Independents`: a game between two isn't a conference game."""
+    game = {
+        "date": "1993-10-16", "away": "Louisville Cardinals", "home": "Southern Miss", "event": None, "postseason": False,
+        "conferences": ("FBS Independents", "FBS Independents"), "conference_game": True,
+    }  # fmt: skip
+    unflagged = {**game, "conference_game": False}
+    (note,) = cfb_games.conference_games([game, unflagged])
+    assert game["conference_game"] is False
+    assert note.endswith("but it is between FBS Independents and FBS Independents; not counted as one.")
