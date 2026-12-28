@@ -67,7 +67,8 @@
 # women's basketball from 1992-93, baseball from the 1980 season (mostly
 # complete from 1986), soccer and softball from 2002 and volleyball from 2008;
 # Mississippi State and Southern Miss further back in some. Junior colleges:
-# Mississippi's, in football from 2010, whose divisions are the site owner's. Below
+# Mississippi's, in football from 2010, whose divisions are the site owner's, and
+# each out-of-state opponent's in the years they played it only. Below
 # Division I, Mississippi College football's conferences from 2013 to 2024, and
 # each of its opponents', in the years it played them only. Unknown until
 # they are settled: independents in men's basketball before 1976, some of
@@ -236,11 +237,17 @@ conferences:
       - { name: Midwestern City Conference, last: 1984 }
       - { name: Midwestern Collegiate Conference, last: 2000 }
     levels: { all: Division I }
+  Iowa Community College Athletic Conference:
+    short: ICCAC
+    levels: { football: Junior College }
   Ivy League:
     short: Ivy
     levels:
       all: top
       football: [{ level: University Division, first: 1956, last: 1972 }, { level: Division I, first: 1973, last: 1977 }, { level: FBS, first: 1978, last: 1981 }, { level: FCS, first: 1982 }]
+  Kansas Jayhawk Community College Conference:
+    short: KJCCC
+    levels: { football: Junior College }
   Kentucky Intercollegiate Athletic Conference: { short: KIAC }
   Lone Star Conference:
     short: LSC
@@ -270,6 +277,9 @@ conferences:
   Middle Atlantic Conferences:
     levels: { all: top, football: College Division }
   Middle Three Conference: {}
+  Minnesota College Athletic Conference:
+    short: MCAC
+    levels: { football: Junior College }
   Mississippi Association of Community Colleges Conference:
     short: MACCC
     former_names:
@@ -293,6 +303,8 @@ conferences:
   New England Conference: {}
   New York State Baseball Conference:
     levels: { all: Division I }
+  Northeast Football Conference:
+    levels: { football: Junior College }
   Northern California Baseball Association:
     short: NCBA
     levels: { all: Division I }
@@ -368,6 +380,9 @@ conferences:
   Southwest Conference:
     short: SWC
     levels: { all: top, football: top_football }
+  Southwest Junior College Football Conference:
+    short: SWJCFC
+    levels: { football: Junior College }
   Southwestern Athletic Conference:
     short: SWAC
     levels:
@@ -416,6 +431,9 @@ conferences:
       - { name: California Basketball Association, last: 1955 }
       - { name: West Coast Athletic Conference, last: 1988 }
     levels: { all: top }
+  Western States Football League:
+    short: WSFL
+    levels: { football: Junior College }
   Yankee Conference:
     short: Yankee
     levels: { all: top, football: small_football }
@@ -661,6 +679,13 @@ schools:
       soccer: 2002
     football:
       - { conference: Pac-12 Conference, division: South, first: 2011, last: 2021 }
+
+  Arizona Western:
+    all:
+      - { conference: Western States Football League, first: 2011, last: 2011 } # https://en.wikipedia.org/wiki/Western_States_Football_League
+      - { conference: Western States Football League, first: 2017, last: 2017 }
+    sports:
+      football: [{ first: 2011, last: 2011 }, { first: 2017, last: 2017 }]
 
   Arkansas:
     all:
@@ -943,6 +968,12 @@ schools:
       - { conference: Big South Conference, first: 2006, last: 2006 }
     unconfirmed:
       softball: [{ first: 2002, last: 2002, reason: between }]
+
+  Blinn:
+    all:
+      - { conference: Southwest Junior College Football Conference, first: 2011, last: 2011 } # https://www.njcaa.org/sports/fball/2011-12/releases/2011-12-15_15945.html
+    sports:
+      football: [{ first: 2011, last: 2011 }]
 
   Boise State:
     all:
@@ -2254,6 +2285,12 @@ schools:
     sports:
       football: [{ first: 2013, last: 2013 }]
 
+  Eastern Arizona:
+    all:
+      - { conference: Western States Football League, first: 2018, last: 2018 } # https://gilavalleycentral.net/?p=33174
+    sports:
+      football: [{ first: 2018, last: 2018 }]
+
   Eastern Illinois:
     all:
       - { conference: Independent, first: 1981, last: 1981 }
@@ -2653,6 +2690,12 @@ schools:
     levels:
       football: [{ level: College Division, first: 1958, last: 1972 }]
 
+  Garden City:
+    all:
+      - { conference: Kansas Jayhawk Community College Conference, first: 2018, last: 2018 } # https://kjccc.org/sports/fball/2018-19/releases/20181203y7wb4p
+    sports:
+      football: [{ first: 2018, last: 2018 }]
+
   Gardner Webb:
     all:
       - { conference: Atlantic Sun Conference, first: 2002, last: 2007 }
@@ -2745,6 +2788,14 @@ schools:
       soccer: 2002
     football:
       - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
+
+  Georgia Military:
+    all:
+      - { conference: Independent, first: 2013, last: 2013 } # http://njcaa.org/sports/fball/2013-14/releases/2013-12-07_20540.html
+    sports:
+      football: [{ first: 2013, last: 2013 }]
+    levels:
+      football: [{ level: Junior College, first: 2013, last: 2013 }]
 
   Georgia Southern:
     all:
@@ -3175,6 +3226,13 @@ schools:
     sports:
       football: [{ first: 2013, last: 2013 }]
 
+  Hutchinson:
+    all:
+      - { conference: Kansas Jayhawk Community College Conference, first: 2023, last: 2023 } # https://bluedragonsports.com/sports/fball/2025-26/releases/20251123qe99sa; 2026, https://hutchpost.com
+      - { conference: Kansas Jayhawk Community College Conference, first: 2025, last: 2026 }
+    sports:
+      football: [{ first: 2023, last: 2023 }, { first: 2025, last: 2026 }]
+
   Idaho:
     all:
       - { conference: Pacific Coast Conference, first: 1936, last: 1958 }
@@ -3353,6 +3411,14 @@ schools:
       soccer: 2002
     football:
       - { conference: Big 12 Conference, division: North, first: 1996, last: 2010 }
+
+  Iowa Western:
+    all:
+      - { conference: Iowa Community College Athletic Conference, first: 2014, last: 2014 } # https://en.wikipedia.org/wiki/Scott_Strohmeier; 2024, https://iccac.prestosports.com, its fall preview
+      - { conference: Iowa Community College Athletic Conference, first: 2017, last: 2017 }
+      - { conference: Iowa Community College Athletic Conference, first: 2022, last: 2024 }
+    sports:
+      football: [{ first: 2014, last: 2014 }, { first: 2017, last: 2017 }, { first: 2022, last: 2024 }]
 
   Itawamba:
     all:
@@ -3572,6 +3638,13 @@ schools:
     football:
       - { conference: Southeastern Conference, division: East, first: 1992, last: 2023 }
 
+  Kilgore:
+    all:
+      - { conference: Southwest Junior College Football Conference, first: 2012, last: 2012 } # https://njcaastats.prestosports.com/sports/fball/2012-13/schedule?teamId=4eft2cutuy6amua1 and https://navarrocollege.prestosports.com/sports/fball/historical_records/SWJCFC_Championship_Games
+      - { conference: Southwest Junior College Football Conference, first: 2016, last: 2016 }
+    sports:
+      football: [{ first: 2012, last: 2012 }, { first: 2016, last: 2016 }]
+
   La Salle:
     all:
       - { conference: Middle Atlantic Conferences, first: 1958, last: 1973 }
@@ -3595,6 +3668,12 @@ schools:
       - { conference: Unknown, first: 1982, last: 1984 }
     unconfirmed:
       womens_basketball: [{ first: 1992, last: 1992, reason: basketball }]
+
+  Lackawanna:
+    all:
+      - { conference: Northeast Football Conference, first: 2019, last: 2019 } # https://en.wikipedia.org/wiki/Mark_Duda
+    sports:
+      football: [{ first: 2019, last: 2019 }]
 
   Lafayette Leopards:
     all:
@@ -4770,6 +4849,12 @@ schools:
       - { conference: United Athletic Conference, division: Pacific, first: 1998, last: 1998 }
       - { conference: Mountain West Conference, division: Mountain, first: 2013, last: 2019 }
       - { conference: Mountain West Conference, division: Mountain, first: 2021, last: 2022 }
+
+  New Mexico Military:
+    all:
+      - { conference: Southwest Junior College Football Conference, first: 2021, last: 2021 } # https://en.wikipedia.org/wiki/Southwest_Junior_College_Football_Conference; a member from 2016
+    sports:
+      football: [{ first: 2021, last: 2021 }]
 
   New Mexico State:
     all:
@@ -5981,6 +6066,12 @@ schools:
     baseball:
       - { conference: Eastern College Athletic Conference, first: 1979, last: 1979 }
 
+  Rochester:
+    all:
+      - { conference: Minnesota College Athletic Conference, first: 2015, last: 2015 } # https://fdltcc.edu/thunder-football-falls-in-playoffs/
+    sports:
+      football: [{ first: 2015, last: 2015 }]
+
   Rutgers:
     all:
       - { conference: Middle Atlantic Conferences, first: 1958, last: 1961 }
@@ -7173,6 +7264,12 @@ schools:
       - { conference: Unknown, first: 1972, last: 1972 }
     football:
       - { conference: Gulf Coast Conference, first: 1956, last: 1956 } # https://en.wikipedia.org/wiki/1956_college_football_season
+
+  Trinity Valley:
+    all:
+      - { conference: Southwest Junior College Football Conference, first: 2016, last: 2016 } # https://navarrocollege.prestosports.com/sports/fball/historical_records/SWJCFC_Championship_Games
+    sports:
+      football: [{ first: 2016, last: 2016 }]
 
   Troy:
     all:

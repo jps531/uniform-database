@@ -988,6 +988,8 @@ site owner's graphic of each season, checked against the Higginbotham Report
 accounts of one game must agree, or the check stops. With Jones, that is 64
 seasons and 574 games. Northwest's 2017 opener with Hinds, suspended in the
 fourth quarter and never finished, is kept as suspended, 0-0.
+Every out-of-state opponent of the four has its conference for the seasons it
+was played; Georgia Military was an independent in 2013.
 
 **Mississippi College football** (`baseball_games.py --config
 configs/imports/mississippi_college_football.yaml`, no `--dump`). Every game
