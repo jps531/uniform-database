@@ -44,12 +44,12 @@ const GROUPS = [
   },
   {
     title: "Games",
-    about: "Games and where they were played, tags, articles, and where each imported row came from.",
-    tables: ["games", "venues", "venue_names", "tags", "game_tags", "articles", "game_articles", "legacy_rows"],
+    about: "Games and where they were played, articles, and where each imported row came from.",
+    tables: ["games", "venues", "venue_names", "articles", "game_articles", "legacy_rows"],
   },
   {
     title: "What was worn",
-    about: "A team in a game (an appearance), what it wore, and the number on it.",
+    about: "A team in a game (an appearance), what it wore, the number on it, and the game's tags.",
     tables: [
       "appearances",
       "combinations",
@@ -58,6 +58,8 @@ const GROUPS = [
       "appearance_files",
       "appearance_tokens",
       "appearance_seeds",
+      "tags",
+      "appearance_tags",
       "number_rules",
     ],
   },

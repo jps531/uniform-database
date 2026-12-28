@@ -124,7 +124,7 @@ export const gameStatus = pgEnum("game_status", ["scheduled", "final", "suspende
  */
 export const seedKind = pgEnum("seed_kind", ["tournament", "national", "regional", "region", "world_series", "division"]);
 
-/** How a tag reaches a game: by hand (Homecoming), or by a rule in the loader (Thanksgiving Day). */
+/** How a tag reaches a game: by hand (Homecoming), or by a rule (Thanksgiving Day). */
 export const tagSource = pgEnum("tag_source", ["manual", "rule"]);
 
 // ------------------------------------------------------- who and what
@@ -1061,28 +1061,40 @@ export const appearanceSeeds = pgTable(
   ],
 );
 
-/** A label for games: `Homecoming`, `Super Bulldog Weekend`, `Thanksgiving Day`, `Opening Weekend`. */
+/**
+ * A label for games: `Homecoming`, `Season Opener`, `Easter`. Loaded from configs/tags.yaml, with the tags on each
+ * game, by tags.py.
+ */
 export const tags = pgTable("tags", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   slug: text().notNull().unique(),
   label: text().notNull(),
+  /** What a high school's game shows instead: `Region Opener` for `Conference Opener`. Null when it is the same. */
+  highSchoolLabel: text(),
+  /** What it is listed under: `Season`, `Holidays`. */
+  groupName: text().notNull(),
   /** What it means, and for a rule-applied tag, the rule. */
-  description: text(),
+  description: text().notNull(),
+  /** Its place in a list of tags. */
+  position: smallint().notNull(),
 });
 
-/** A tag on a game, and how it got there. */
-export const gameTags = pgTable(
-  "game_tags",
+/**
+ * A tag on a team's game, and how it got there. It is the team's, not the game's: one game can be Jones's road
+ * opener and MGCCC's homecoming.
+ */
+export const appearanceTags = pgTable(
+  "appearance_tags",
   {
-    gameId: integer()
+    appearanceId: integer()
       .notNull()
-      .references(() => games.id, { onDelete: "cascade" }),
+      .references(() => appearances.id, { onDelete: "cascade" }),
     tagId: integer()
       .notNull()
       .references(() => tags.id, { onDelete: "cascade" }),
     source: tagSource().notNull(),
   },
-  (t) => [primaryKey({ columns: [t.gameId, t.tagId] }), index().on(t.tagId)],
+  (t) => [primaryKey({ columns: [t.appearanceId, t.tagId] }), index().on(t.tagId)],
 );
 
 /** A write-up about uniforms, on hailstateunis.com or elsewhere. */
@@ -1248,6 +1260,28 @@ export const appearanceNumbers = pgView("appearance_numbers", {
                  num_nonnulls(r.first_season, r.last_season) > 0 DESC, r.id
         LIMIT 1
       ) r`,
+);
+
+/**
+ * A school's games on one day in different sports, each paired with each other one, both ways: what baseball and men's
+ * basketball wore the same day. `bothHome` when each was at home. Games cancelled or never played are left out, and
+ * so are two of one sport.
+ */
+export const sameDayAppearances = pgView("same_day_appearances", {
+  appearanceId: integer().notNull(),
+  otherAppearanceId: integer().notNull(),
+  teamId: integer().notNull(),
+  playedOn: date().notNull(),
+  bothHome: boolean().notNull(),
+}).as(
+  sql`SELECT a.id AS appearance_id, b.id AS other_appearance_id, a.team_id, g.played_on,
+             a.side = 'home' AND b.side = 'home' AND NOT g.neutral_site AND NOT h.neutral_site AS both_home
+      FROM appearances a
+      JOIN games g ON g.id = a.game_id
+      JOIN games h ON h.played_on = g.played_on AND h.sport <> g.sport
+      JOIN appearances b ON b.game_id = h.id AND b.team_id = a.team_id
+      WHERE a.season_id IS NOT NULL AND b.season_id IS NOT NULL
+        AND g.status <> 'cancelled' AND h.status <> 'cancelled' AND g.played AND h.played`,
 );
 
 // ---------------------------------------------------------------- pictures

@@ -527,6 +527,16 @@ uv run scripts/database/seeds.py check --config configs/imports/baseball_seeds.y
 uv run scripts/database/seeds.py load --config configs/imports/baseball_seeds.yaml --apply    # write
 ```
 
+`tags.py` tags the games: Season Opener, Easter and the like by rule, and
+Homecoming and other events from a list. Both are in `configs/tags.yaml`,
+whose top says how to tag a game or add a tag. Run it last, after every
+program's games, and again after any change to them.
+
+```
+uv run scripts/database/tags.py check           # writes nothing
+uv run scripts/database/tags.py load --apply    # write (without --apply: dry run)
+```
+
 `conferences.py` loads each college program's conference by season from
 `configs/conferences.yaml`, which gives it by school year. When a school
 moves, edit its entry there: end the old span and start the new one. A season

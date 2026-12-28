@@ -191,6 +191,7 @@ command line.
 | A school's conference, or a conference's name or level | `configs/conferences.yaml` alone, by school year: end the old span and start the new one. A team whose level isn't its conference's has its own under `levels`, and so does an independent below the top level. A year no source gives is `Unknown`, or has a span under `unconfirmed` if it is worked out from others. A renamed conference takes the new name as its key, and the old one goes under `former_names`. |
 | A stadium a game names (a new one, or one renamed) | `configs/venues.yaml`: an import stops on a stadium not listed there, or in another city, or on a home game of a team not in its `home` list. A rename adds the old name to `former_names` with its last day, under the new name. |
 | A new way to add or change games (an importer, an API pull, a moderation screen) | It runs the shared checks: docs/schema.md, "Safeguards for new games". |
+| Games, or a tag | Games: run `tags.py load` after loading them, as its automatic tags are worked out from them. A tag, or a game tagged by hand: `configs/tags.yaml` alone, then the same command. A new kind of rule goes in `tags.py`, its docstring and docs/schema.md, "Tags". |
 | A source an import draws from or is checked against (a new API, a record book, a new `games.source` value) | An entry in `configs/sources.yaml`, with what it was used for: the site cites from it, and `test_configs.py` fails a `source` with no entry. |
 
 ## Every July 1: conference and level changes
