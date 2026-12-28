@@ -49,9 +49,9 @@ date of the first game they coached (a game of the season), and a `note`
 
 CONFERENCE GAMES. A game counts in the conference record only if CFBD
 calls it a conference game, both teams were in the same conference that
-season (by CFBD's conference for each), and it is a regular-season game
-at no event: never a bowl or a conference championship. Where CFBD's flag
-fails that, the game is not a conference game, with a note; a game
+season (by CFBD's conference for each, whose "FBS Independents" is not
+one), and it is a regular-season game at no event: never a bowl or a
+conference championship. Where CFBD's flag fails that, the game is not a conference game, with a note; a game
 between conference members that CFBD doesn't flag gets a note only.
 
 LOAD. hs_games.load writes it all, in one transaction, dry-run until
@@ -397,7 +397,7 @@ def conference_games(games) -> list:
     notes = []
     for g in games:
         ours, theirs = g["conferences"]
-        same = ours is not None and ours == theirs
+        same = ours is not None and ours == theirs and not ours.endswith("Independents")
         league = g["event"] is None and not g["postseason"]
         where = f"{g['date']} {g['away']} at {g['home']}"
         if g["conference_game"] and not (same and league):
