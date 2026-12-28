@@ -189,7 +189,7 @@ Uniform Database/
 │                             for the site's citations
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
 ├── scripts/                  see "Commands" below
-│   pipeline/                 standardize, compose, derive_crops;
+│   pipeline/                 standardize, compose, graphics, derive_crops;
 │                             common.py, the helpers every script shares
 │   migration/                bringing artwork in: fix_dpi, nest_elements,
 │                             migrate_marks; recanvas, classify, offsize;
@@ -202,11 +202,12 @@ Uniform Database/
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
 │                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
-│                             conferences, with
+│                             conferences, worn, with
 │                             game_checks (every game passes it), pg (shared), legacy_dump (the MySQL dump),
 │                             ahsfhs, cfbd, cbbd, media_guide, sidearm and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
+├── data/worn.yaml            generated: every look worn, by worn.py
 ├── golden/                   golden suite: manifest, plan, pairings, run/,
 │                             fixture/ (tracked copy of the artwork it uses)
 └── assets/                   the artwork root; not in git
@@ -334,6 +335,11 @@ pipeline/   standardize.py survey PATH [--profile P] [--elements]
                        [--season YEAR] [--helmet-left] [--out out/composed.png] [--json PATH]
                        [--pictures DIR]    also {fingerprint}/{1600,800,400}.webp
                        [--diff COMPOSITE]
+            graphics.py LIST | --worn [--team T] [--sport S] [--season YEAR] [--element E]
+                       [--view V] [--out out/graphics] [--jobs N] [--overwrite] [--dry-run]
+                                                  many full-size graphics at once, no database:
+                                                  a list of your own, or every uniform worn
+                                                  (data/worn.yaml)
 migration/  fix_dpi.py check PATH                 always first; every file is 300 DPI
             fix_dpi.py set PATH DPI [--apply]     dry run until --apply
             nest_elements.py [--sport football] [--src] [--dest] [--team] [--apply]
@@ -427,6 +433,9 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
             seeds.py check|load [--config FILE] [--database-url URL] [--apply]
                                                   both teams' tournament seeds, from a
                                                   sport's reviewed config, onto its games
+            worn.py [--database-url URL] [--apply]
+                                                  data/worn.yaml, every look worn, for graphics.py;
+                                                  load every program first, and commit it
             conferences.py check|load [--database-url URL] [--apply]
                                                   each college program's conference by season,
                                                   from configs/conferences.yaml

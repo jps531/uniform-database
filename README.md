@@ -293,6 +293,46 @@ the keychain or an untracked file, never in the repository.
 [docs/reference.md, "Publishing"](docs/reference.md#publishing) has the
 key layout, sizes, the export and the 90-day sweep.
 
+## Make many graphics at once
+
+`graphics.py` makes full-size graphics, each what `compose.py` makes, with no
+database. Give it a list of your own, for uniforms worn or never worn:
+
+```yaml
+# graphics.yaml
+team: Mississippi State
+sport: football
+combinations:
+  - {helmet: 2025 Black, jersey: 2025 Black, pants: 2025 Black, number: 0}
+  - name: What if                              # the file's name
+    helmet: 2025 Black
+    jersey: 2012 Maroon
+    pants: 2025 Black
+    number: {helmet: 1, jersey: 15}            # one number, or one a piece
+    view: [full, condensed]
+```
+
+```
+uv run scripts/pipeline/graphics.py graphics.yaml
+```
+
+Or have it draw every uniform worn in our records:
+
+```
+uv run scripts/pipeline/graphics.py --worn --dry-run                      # only list them
+uv run scripts/pipeline/graphics.py --worn --team "Mississippi State" --sport football
+uv run scripts/pipeline/graphics.py --worn --season 2014 --view condensed
+uv run scripts/pipeline/graphics.py --worn --element "2012 Maroon" --view all
+```
+
+They go in `out/graphics/{Sport}/{Team}/`, named for the seasons worn and
+what is in them; `--out` names another folder. One already there is left
+alone, unless `--overwrite`. What can't be drawn is listed with why, and the
+rest is drawn. `--help` has everything an entry can say.
+
+`--worn` reads `data/worn.yaml`, which is generated: after games or uniforms
+change, load every program and run `scripts/database/worn.py --apply`.
+
 ## Draw the uniform pictures
 
 `pictures.py` draws every uniform worn in a recorded game, and every hat,

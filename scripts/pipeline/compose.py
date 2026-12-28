@@ -367,10 +367,15 @@ class Kit:
     tokens: set = field(default_factory=set)  # asked for in every slot
     slot_tokens: dict = field(default_factory=dict)  # slot -> tokens asked for in that slot alone
     files: dict = field(default_factory=dict)  # (slot, viewpoint) -> the file to show, whatever would rank first
+    slot_numbers: dict = field(default_factory=dict)  # slot -> number, where one piece shows another than `number`
 
     def want(self, slot: str) -> set:
         """The tokens asked for in a slot."""
         return set(self.tokens) | set(self.slot_tokens.get(slot, ()))
+
+    def number_of(self, slot: str) -> str | None:
+        """The number asked for in a slot."""
+        return self.slot_numbers.get(slot, self.number)
 
 
 @dataclass
@@ -437,7 +442,7 @@ class Composer:
             slot,
             viewpoint,
             kit.elements[slot],
-            kit.number,
+            kit.number_of(slot),
             kit.want(slot),
             self.vocab,
             kit.player,
@@ -485,7 +490,7 @@ class Composer:
                 "file": str(path),
                 "status": "placed",
                 "how": how,
-                "number_requested": kit.number,
+                "number_requested": kit.number_of(slot),
                 "number_found": num,
                 "player_requested": kit.player,
                 "player_found": " ".join(leftover) or None,
