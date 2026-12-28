@@ -176,6 +176,13 @@
       "when": 1798432052585,
       "tag": "0024_uniform_pictures",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798438865852,
+      "tag": "0025_piece_attributes",
+      "breakpoints": true
     }
   ]
 }

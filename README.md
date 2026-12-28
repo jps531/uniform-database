@@ -366,6 +366,20 @@ uv run scripts/database/elements.py load             # dry run against DATABASE_
 uv run scripts/database/elements.py load --apply     # write
 ```
 
+## Load attributes
+
+`attributes.py` loads what pieces can be filtered by on the site: the
+approved list in `configs/attributes.yaml` (stripe colors, number font,
+facemask color…) and the reviewed labels in `configs/labels/`. Run it after
+`elements.py`. A new attribute, or a new value of one, is a line in
+`configs/attributes.yaml`.
+
+```
+uv run scripts/database/attributes.py check            # check both, and count what is labeled
+uv run scripts/database/attributes.py load             # dry run against DATABASE_URL
+uv run scripts/database/attributes.py load --apply     # write
+```
+
 ## Import games
 
 `hs_games.py` imports Raleigh's and Taylorsville's football games: every

@@ -187,6 +187,8 @@ Uniform Database/
 │                             each school's by sport and school year
 │   sources.yaml              every source drawn from or checked against,
 │                             for the site's citations
+│   attributes.yaml           what pieces can be filtered by, and the approved
+│                             values; labels/ has each piece's reviewed labels
 │   modifiers_{name}.yaml     token vocabularies, chained by `extends`
 ├── scripts/                  see "Commands" below
 │   pipeline/                 standardize, compose, graphics, derive_crops;
@@ -199,7 +201,7 @@ Uniform Database/
 │   publish/                  publish: artwork to the R2 image bucket, and
 │                             the export the playoff engine reads;
 │                             pictures: the finished uniform pictures
-│   database/                 imports into Postgres: elements, hs_games,
+│   database/                 imports into Postgres: elements, attributes, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
 │                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
 │                             conferences, worn, with
@@ -370,6 +372,11 @@ publish/    publish.py [--store DIR] [--inventory FILE] [--apply]
 database/   elements.py check|load [--inventory FILE] [--database-url URL] [--apply]
                                                   every element and file of the inventory,
                                                   into Postgres
+            attributes.py check|load [--inventory FILE] [--database-url URL] [--apply]
+                                                  what pieces can be filtered by, and their
+                                                  reviewed labels, after elements.py. No label
+                                                  means not looked at, never `none`: don't
+                                                  add one a person hasn't approved
             hs_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
                                                   Raleigh and Taylorsville games: AHSFHS
                                                   against the legacy dump, into Postgres

@@ -90,6 +90,8 @@ jobs:
         run: uv run --frozen scripts/migration/audit.py
       - name: Every element and file name parses for the database
         run: uv run --frozen scripts/database/elements.py check
+      - name: Every attribute label is approved
+        run: uv run --frozen scripts/database/attributes.py check
       # Clones the playoff engine's region files (a public repo), so a school it
       # renames fails here until configs/teams.yaml follows.
       - name: Team names against the playoff engine
