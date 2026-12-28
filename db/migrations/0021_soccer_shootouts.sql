@@ -1,2 +1,0 @@
-ALTER TABLE "appearances" ADD COLUMN "shootout_score" smallint;--> statement-breakpoint
-ALTER TABLE "appearances" ADD CONSTRAINT "shootout_needs_score" CHECK ("appearances"."shootout_score" IS NULL OR ("appearances"."score" IS NOT NULL AND "appearances"."shootout_score" >= 0));
