@@ -46,7 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "migration"))
 import audit  # noqa: E402
 import common  # noqa: E402
 import pg  # noqa: E402
-from pg import Problems, connect, database_url, one  # noqa: E402
+from pg import PICTURES, Problems, connect, database_url, one  # noqa: E402
 
 INVENTORY = Path("assets/inventory.tsv")
 SLOTS = {"helmet", "hat", "jersey", "pants", "shorts", "socks"}
@@ -343,6 +343,7 @@ def main(argv=None, connector=connect) -> int:
             if args.apply:
                 conn.commit()
                 print("Written.")
+                print(PICTURES)
             else:
                 conn.rollback()
                 print("Dry run: nothing written. Add --apply to write.")

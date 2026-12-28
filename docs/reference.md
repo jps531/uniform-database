@@ -502,7 +502,31 @@ will route to pages of the site. The
   outlives a rename, and a published key can't be dropped.
 - **The sweep:** an image no export in `archive/export/v1/` points to is
   deleted 90 days after it was first found unreferenced;
-  `archive/state/unreferenced.json` records when.
+  `archive/state/unreferenced.json` records when. `archive/composed/` is
+  left alone: `pictures.py` clears its own.
+
+### Uniform pictures
+
+`scripts/publish/pictures.py` draws the finished pictures of uniforms with
+`compose.py`, uploads them beside the artwork, and records in Postgres what
+shows each (`docs/schema.md`, "Pictures"). It is one command, and each run
+does only what has changed since the last.
+
+- **What:** each tracked team's uniform in each game, in every layout that
+  fits it; each element by itself; and each patch or variation, as the one
+  drawing that shows it. Games that look alike share a picture.
+- **Where:**
+  `archive/composed/{sport}/{team}/{view}/{fingerprint}/{1600,800,400}.webp`.
+  One folder serves games and history pages, since the same picture can be
+  both. A drawing by itself has its viewpoint as its view (`front`).
+- **Which drawings** go in each is worked out from the committed inventory
+  and the database, which must agree, so a dry run needs no artwork. A
+  drawing about to be used must be here and match the inventory.
+- **A run stopped partway** is simply run again. The database is written
+  last, so the site never points at a picture that isn't there.
+- **What can't be drawn** (a number no file has) is listed by game count, and
+  the game shows its combination's usual picture.
+- **A picture nothing shows** is deleted 90 days after it was found.
 
 ## Gotchas
 

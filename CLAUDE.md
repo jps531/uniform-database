@@ -197,7 +197,8 @@ Uniform Database/
 │                             engine_names
 │   golden/                   golden_plan, golden_run, golden_fixture, golden_ci
 │   publish/                  publish: artwork to the R2 image bucket, and
-│                             the export the playoff engine reads
+│                             the export the playoff engine reads;
+│                             pictures: the finished uniform pictures
 │   database/                 imports into Postgres: elements, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
 │                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
@@ -356,6 +357,10 @@ golden/     golden_plan.py [--rescan] [--sport S]  overwrites golden/manifest.ya
 publish/    publish.py [--store DIR] [--inventory FILE] [--apply]
                                                   artwork to R2 (or a local stand-in), and
                                                   archive/export/v1/football.json
+            pictures.py [--store DIR] [--inventory FILE] [--database-url URL] [--jobs N] [--apply]
+                                                  draw the uniform pictures that are missing (each
+                                                  game's, each element's, each patch's), upload them,
+                                                  and record in Postgres what shows each
 database/   elements.py check|load [--inventory FILE] [--database-url URL] [--apply]
                                                   every element and file of the inventory,
                                                   into Postgres

@@ -61,6 +61,7 @@ per-element duplicates, so an unresolved placement is a real gap.
 
 import argparse
 import hashlib
+import io
 import json
 import math
 import re
@@ -564,6 +565,38 @@ class Composer:
                 return min(whole, key=self.extras)
         return None
 
+    def variations(self, team: str, slot: str, element: str, worn=()) -> list:
+        """One file for each patch or variation an element is drawn with, in each view but the icon: [(viewpoint, path)].
+
+        A set of patches drawn together (`Grad NCAA`) is one. Of its files,
+        the number `worn` lists first is taken, then the lowest, in the
+        shell the element's first season calls for.
+        """
+        first = int(element[:4]) if element[:4].isdigit() else None
+        shell = rule_shell(self.root, self.sport, team, first, self.rules, self.teams)
+        out = []
+        for vp in ("front", "back", "left", "right"):
+            drawn = defaultdict(list)
+            for f in self.files(team, slot, vp, element):
+                toks, number, _ = split_tail(f.stem, element, self.vocab[0])
+                if extra := frozenset(toks - self.vocab[1]):
+                    drawn[extra].append((f, number))
+            for extra in sorted(drawn, key=sorted):
+                files = {f for f, _ in drawn[extra]}
+                numbers = sorted({n for _, n in drawn[extra] if n}, key=lambda n: (len(n), n))
+                tries = [*worn, *((n, None) for n in numbers), (None, None)]
+                kits = (Kit({slot: element}, n, who, set(extra)) for n, who in tries)
+                found = (self.find(team, slot, vp, kit, shell)[0] for kit in kits)
+                out.append((vp, next((f for f in found if f in files), drawn[extra][0][0])))
+        return out
+
+    def drawing(self, team: str, slot: str, viewpoint: str, element: str, path: Path, size: tuple) -> Plan:
+        """The plan that shows one file by itself, at its own `size`; its view is the viewpoint."""
+        at = {"anchor": [size[0] / 2, 0], "scale": 1.0, "rotation": 0.0}
+        placed = {"label": f"{slot}/{viewpoint}", "slot": slot, "viewpoint": viewpoint, "uniform": 1}
+        placed |= {"element": element, "file": str(path), "status": "placed", "how": "by itself", **at}
+        return Plan(self.sport, viewpoint, team, None, None, tuple(size), [placed], [])
+
     def matched(self, team: str, view: str, kit: Kit, season: int | None) -> Plan:
         """The plan of one element, asking for whichever of its `piece_patches` leaves its views showing the fewest different ones."""
 
@@ -581,9 +614,13 @@ class Composer:
 
     def numbers(self, team: str, slot: str, viewpoint: str, element: str) -> set:
         """The numbers an element is drawn with in one view."""
+        found = (split_tail(f.stem, element, self.vocab[0])[1] for f in self.files(team, slot, viewpoint, element))
+        return {n for n in found if n}
+
+    def files(self, team: str, slot: str, viewpoint: str, element: str) -> list:
+        """An element's files in one view."""
         sport = sport_dir(assets_root(self.root), self.sport)
-        folder = sport / team / f"{self.slots[slot]} {viewpoint.title()}" / element
-        return {n for f in pngs(folder, recursive=False) if (n := split_tail(f.stem, element, self.vocab[0])[1])}
+        return pngs(sport / team / f"{self.slots[slot]} {viewpoint.title()}" / element, recursive=False)
 
     def extras(self, plan: Plan) -> int:
         """How many patches and variations a plan's files show, not counting shells, styles and `piece_patches`."""
@@ -670,16 +707,26 @@ def draw(plan: Plan) -> Image.Image:
     return canvas
 
 
-def save_pictures(image: Image.Image, folder: Path) -> list:
-    """Save the web pictures of a drawn view as {size}.webp in `folder`, transparent, never enlarged; return their paths."""
-    folder.mkdir(parents=True, exist_ok=True)
-    out = []
+def web_pictures(image: Image.Image) -> dict:
+    """The web pictures of a drawn view, {`{size}.webp`: bytes}: transparent, never enlarged."""
+    out = {}
     for longest in SIZES:
         s = min(1.0, longest / max(image.size))
         size = (max(1, round(image.width * s)), max(1, round(image.height * s)))
         small = image if size == image.size else image.resize(size, Image.Resampling.LANCZOS)
-        out.append(folder / f"{longest}.webp")
-        small.save(out[-1], "WEBP", quality=QUALITY)
+        buf = io.BytesIO()
+        small.save(buf, "WEBP", quality=QUALITY)
+        out[f"{longest}.webp"] = buf.getvalue()
+    return out
+
+
+def save_pictures(image: Image.Image, folder: Path) -> list:
+    """Save the web pictures of a drawn view (web_pictures()) in `folder`; return their paths."""
+    folder.mkdir(parents=True, exist_ok=True)
+    out = []
+    for name, data in web_pictures(image).items():
+        out.append(folder / name)
+        out[-1].write_bytes(data)
     return out
 
 

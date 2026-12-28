@@ -100,7 +100,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 import common  # noqa: E402
 import elements  # noqa: E402
 import legacy_dump  # noqa: E402
-from pg import Problems, connect, database_url, one  # noqa: E402
+from pg import PICTURES, Problems, connect, database_url, one  # noqa: E402
 
 CONFIG = Path("configs/imports/hs_uniforms.yaml")
 # Football's legacy layout, the default: slot: (id column, name column, image column) of the slot's own table,
@@ -1248,6 +1248,7 @@ def main(argv=None, connector=connect) -> int:
         if args.apply:
             conn.commit()
             print("Written.")
+            print(PICTURES)
         else:
             conn.rollback()
             print("Dry run: nothing written. Add --apply to write.")

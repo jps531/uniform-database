@@ -293,6 +293,26 @@ the keychain or an untracked file, never in the repository.
 [docs/reference.md, "Publishing"](docs/reference.md#publishing) has the
 key layout, sizes, the export and the 90-day sweep.
 
+## Draw the uniform pictures
+
+`pictures.py` draws every uniform worn in a recorded game, and every hat,
+helmet, jersey, pants and shorts by itself, uploads the pictures to the
+image bucket, and records in the database what shows each. Run it on the
+Mac after loading games or uniforms, or after changing artwork (inventory
+committed, `elements.py` loaded). It draws only what has changed.
+
+```
+uv run scripts/publish/pictures.py --store out/bucket            # dry run: how many are out of date
+uv run scripts/publish/pictures.py --store out/bucket --apply    # draw into a local stand-in, to look at
+uv run scripts/publish/pictures.py                               # dry run against R2
+uv run scripts/publish/pictures.py --apply                       # draw, upload and record
+```
+
+It takes the same R2 settings as `publish.py`, and the database from
+`DATABASE_URL`. Stopped partway, run it again and it carries on. A dry run
+needs no artwork. Give a stand-in bucket its own scratch database: the
+database records what is in the bucket it was run with.
+
 ## Load elements
 
 `elements.py` loads every element and artwork file in the committed

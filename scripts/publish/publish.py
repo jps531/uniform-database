@@ -41,7 +41,8 @@ published can't be dropped, so one missing stops the run.
 
 SWEEP. A published image no export points to is deleted 90 days after it
 was first found unreferenced; archive/state/unreferenced.json records the
-dates, and an image referenced again is taken off it.
+dates, and an image referenced again is taken off it. The finished
+uniform pictures (archive/composed/) are pictures.py's, and left alone.
 
 STORE. --store DIR is a local folder standing in for the bucket. Without
 it, R2 through its S3 API, from the environment: R2_ACCOUNT_ID,
@@ -83,6 +84,7 @@ from inventory import INVENTORY  # noqa: E402
 ARCHIVE = "archive/"
 EXPORT = "archive/export/v1/"
 STATE = "archive/state/unreferenced.json"
+COMPOSED = "archive/composed/"  # finished uniform pictures: pictures.py's, recorded in the database, not in an export
 SWEEP_DAYS = 90
 PROGRESS = 50  # a progress line every this many files uploaded, and after the last
 VERSION = 1
@@ -416,11 +418,12 @@ def sweep(stored: set, referenced: set, state: dict, today: dt.date) -> tuple:
 
     `state` maps a prefix to the date it was first found unreferenced. A
     prefix no export points to joins it today; one 90 or more days on it
-    is deleted, every size; one referenced again leaves it.
+    is deleted, every size; one referenced again leaves it. The pictures
+    under COMPOSED are never touched: pictures.py sweeps its own.
     """
     by_prefix = {}
     for k in stored:
-        if k.startswith((EXPORT, "archive/state/")):
+        if k.startswith((EXPORT, "archive/state/", COMPOSED)):
             continue
         by_prefix.setdefault(k.rsplit("/", 1)[0] + "/", []).append(k)
     new_state, delete = {}, []
