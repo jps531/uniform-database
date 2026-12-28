@@ -29,8 +29,8 @@ whatever its size:
 - **One topic per PR.** A fix you find along the way that's off topic gets
   its own PR.
 - **CI must be green** before merging (`.github/workflows/ci.yml`). Three
-  jobs: `schema` (the Drizzle schema typechecks and its migration is
-  current), `checks` (lint, formatting, docstrings, every config file parses,
+  jobs: `schema` (the Drizzle schema typechecks, and its migration and
+  diagram are current), `checks` (lint, formatting, docstrings, every config file parses,
   the unit tests, against a Postgres service, the inventory audit, the team names against the playoff engine, and 95% coverage of every script) and `golden` (the golden
   suite on `golden/fixture/`). Run the same locally first:
 
@@ -186,6 +186,7 @@ command line.
 | A game, or what one wore | `data/worn.yaml`: load every program, then `uv run scripts/database/worn.py --apply`, and commit it. Nothing in CI can tell it is stale. |
 | What a game wore, an element's artwork or a view template, once pictures are published | Nothing in git: run `scripts/publish/pictures.py` after loading it. It draws only what changed. |
 | The publish key layout, sizes or export fields | The playoff engine reads them: agree a change with it first, bump the export's `v1` path for anything that breaks a reader, and update docs/reference.md, "Publishing". |
+| The database schema (`db/schema.ts`) | A new migration and the diagram, `docs/schema_diagram.md`: `npm run generate -- --name …` in `db/` writes both, and CI fails if either is out of date. A new table also goes in a group in `db/diagram.mjs`, and docs/schema.md says what it is for. |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
 | A school's conference, or a conference's name or level | `configs/conferences.yaml` alone, by school year: end the old span and start the new one. A team whose level isn't its conference's has its own under `levels`, and so does an independent below the top level. A year no source gives is `Unknown`, or has a span under `unconfirmed` if it is worked out from others. A renamed conference takes the new name as its key, and the old one goes under `former_names`. |
 | A stadium a game names (a new one, or one renamed) | `configs/venues.yaml`: an import stops on a stadium not listed there, or in another city, or on a home game of a team not in its `home` list. A rename adds the old name to `former_names` with its last day, under the new name. |

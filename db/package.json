@@ -6,6 +6,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "generate": "drizzle-kit generate",
+    "postgenerate": "node diagram.mjs",
+    "diagram": "node diagram.mjs",
     "check": "drizzle-kit check"
   },
   "dependencies": {
