@@ -2565,13 +2565,13 @@ schools:
     all:
       - { conference: Independent, first: 2014, last: 2014 } # in no conference or association found
     sports:
-      football: [{ first: 2014, last: 2014 }, { first: 2026 }]
+      football: [{ first: 2014, last: 2014 }]
     levels:
       football: [{ level: Unknown, first: 2014, last: 2014 }]
     unconfirmed:
       football: [{ first: 2014, last: 2014, reason: none_named }]
-    football:
-      - { conference: Unknown, first: 2026 } # no record of a team after 2017, and nothing that says it ended
+    discontinued:
+      football: ~ # the site owner; no record of a team after 2017
 
   FAU:
     all:
@@ -4767,9 +4767,10 @@ schools:
       - { conference: Independent, first: 2001, last: 2002 }
     sports:
       mens_basketball: [{ first: 2001, last: 2002 }]
-      womens_basketball: [{ first: 2001, last: 2001 }, { first: 2026 }]
-    womens_basketball:
-      - { conference: Unknown, first: 2026 } # no source found for its conference
+      womens_basketball: [{ first: 2001, last: 2001 }]
+    discontinued: # https://en.wikipedia.org/wiki/Morris_Brown_College; all its athletics ended in 2003
+      mens_basketball: 2002
+      womens_basketball: 2002
 
   "Mount St. Mary's":
     all:
