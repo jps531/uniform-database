@@ -216,8 +216,15 @@ export const programs = pgTable(
     sport: text()
       .notNull()
       .references(() => sports.slug),
+    /** Whether the school no longer has the team, or has closed. False says only that nothing records it: read `current_conferences`. */
+    discontinued: boolean().notNull().default(false),
+    /** A discontinued team's last season (`seasons.year_start`); null where that hasn't been found. */
+    lastSeason: smallint(),
   },
-  (t) => [unique().on(t.teamId, t.sport)],
+  (t) => [
+    unique().on(t.teamId, t.sport),
+    check("program_last_season", sql`${t.lastSeason} IS NULL OR ${t.discontinued}`),
+  ],
 );
 
 /**
@@ -422,6 +429,36 @@ export const programConferences = pgView("program_conferences", {
       LEFT JOIN named n ON n.conference_id = m.conference_id
         AND n.first_year + s.spring::int <= COALESCE(m.year_end, 32767)
         AND COALESCE(n.last_year + s.spring::int, 32767) >= m.year_start`,
+);
+
+/**
+ * Where each college program is today, one row each: `active`, with its conference (`Independent` where it has none),
+ * `discontinued`, or `unknown` where that hasn't been found. Today is the school year, which turns over on July 1, so a
+ * spring sport's is the season it ends in. "Against teams now in the SEC" joins on this; "against teams in the SEC at
+ * the time" joins `program_conferences` on the game's season. A high school's region is the playoff engine's.
+ */
+export const currentConferences = pgView("current_conferences", {
+  programId: integer().notNull(),
+  teamId: integer().notNull(),
+  sport: text().notNull(),
+  status: text().notNull(),
+  conferenceId: integer(),
+  name: text(),
+  shortName: text(),
+  division: text(),
+  unconfirmedReason: text(),
+  lastSeason: smallint(),
+}).as(
+  sql`SELECT p.id AS program_id, p.team_id, p.sport,
+        CASE WHEN p.discontinued THEN 'discontinued' WHEN c.known THEN 'active' ELSE 'unknown' END AS status,
+        c.conference_id, CASE WHEN c.known THEN c.name END AS name, c.short_name, c.division, c.unconfirmed_reason,
+        p.last_season
+      FROM programs p
+      JOIN teams t ON t.id = p.team_id AND NOT t.mshs
+      JOIN sports s ON s.slug = p.sport
+      LEFT JOIN program_conferences c ON c.program_id = p.id AND NOT p.discontinued
+        AND EXTRACT(YEAR FROM now() - interval '6 months')::int + s.spring::int
+          BETWEEN c.year_start AND COALESCE(c.year_end, 32767)`,
 );
 
 /**

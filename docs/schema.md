@@ -79,7 +79,9 @@ sources write to them:
   unless `known` is false, and no membership means it isn't recorded. One no
   source gives says what it was worked out from (`unconfirmed_reason`). The
   view `program_conferences` gives each with the conference's name at the
-  time, `Independent` or `Unknown`. `conference_levels` and `program_levels`
+  time, `Independent` or `Unknown`, and `current_conferences` each program's
+  today, or that it is discontinued (`programs.discontinued`).
+  `conference_levels` and `program_levels`
   give the level each played at (FBS, Division II, NAIA), and
   `level_names` what it was called at the time. "Conferences", below, has how it is
   loaded.
@@ -1231,6 +1233,26 @@ new year's moves every July 1 (CONTRIBUTING.md, "Every July 1").
 A load checks the list against the games: a game counted as a conference game
 must be between two teams of one conference that season. One with a team whose
 conference isn't recorded, or is unknown, is only counted.
+
+**Then and now.** A page can show a team's history against the teams that were
+in a conference at the time, or against the teams in it today. The first joins
+each game to `program_conferences` on its season. The second joins it to
+`current_conferences`, which has one row for each college program:
+
+| `status` | Means | In the config |
+| --- | --- | --- |
+| `active` | it plays, in the conference named, or as an `Independent` | a span that covers this school year |
+| `discontinued` | the school dropped the team, or closed; `last_season` is its last, where known | `discontinued`, with the last school year |
+| `unknown` | nobody has found out | a span of `Unknown` that covers this school year |
+
+Today is the school year, by the date, and turns over on July 1. Every college
+played by one of the programs here must have one of the three: the load stops
+on one with none, and a test checks football's opponents in CI. A small
+college's years between the seasons it was played and now are left out unless
+they were looked up, so it can be in one conference then, another today, and
+have nothing between. Programs never played here can have no status yet. High
+schools aren't in the view: their region today is the playoff engine's
+(mshsfootball.com).
 
 **Unknown and unconfirmed.** Nothing in the list passes for a fact that isn't
 one, and the database keeps the difference:
