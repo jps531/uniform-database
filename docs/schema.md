@@ -680,7 +680,7 @@ the review settled is in the config, as `games` entries.
   Stadium and the Liberty Bowl, Egg Bowls in Jackson), `moved_to` (three
   dates) and `score` (1940 Florida, 25-7) take Wikipedia's where the review
   chose it. A corrected side can make the database's home team the away
-  team: the load swaps the two appearances in place (migration 0004 lets
+  team: the load swaps the two appearances in place (migration 0000 lets
   the one-home-one-away check wait for the end of the transaction), and a
   moved game is found at its old date.
 - **Venues.** Where a game has none (CFBD has none before 2000), the
@@ -1600,6 +1600,13 @@ npm run typecheck
 npm run generate -- --name what_changed
 ```
 
-Commit the schema and the migration together. Never edit a migration
-already merged: each change is a new one. CI regenerates and fails if the
+Commit the schema and the migration together. `0000_init.sql` is the whole
+schema as it stood before the first deployment, the 26 migrations before it
+combined. Never edit a migration already merged, or combine them again: a
+deployed database has already run them, so each change is a new one.
+
+Read what Drizzle generates before committing it. It can write a statement
+ahead of one it needs (a view before the view it reads), and can't declare
+everything (a deferrable constraint). `0000_init.sql` notes the two places
+it was changed by hand for that. CI regenerates and fails if the
 schema has a change no migration covers.

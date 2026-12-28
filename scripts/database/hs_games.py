@@ -30,7 +30,7 @@ again; its two appearances are updated in place, keeping what hs_uniforms.py
 recorded they wore. A game whose home and away teams have swapped since it
 was written (a side corrected in the config) has its two appearances' sides
 swapped in place, with the one-home-one-away check deferred to the end of
-the transaction (migration 0004). Without --apply the transaction is rolled back after the counts are
+the transaction (migration 0000). Without --apply the transaction is rolled back after the counts are
 printed. The database is DATABASE_URL, or --database-url.
 
 The dump folder (`--dump`) is the legacy database's mysqldump files, which
