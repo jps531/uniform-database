@@ -365,7 +365,18 @@ a small drawing with `tests/data/composer_v{VERSION}.webp`.
 that show every slot of each uniform, in its jersey's sleeve cut. The rules
 are `compose.constraints()`, which the golden planner uses too.
 
-**Templates** (`view_templates.yaml`, 48): football 8, baseball 8, softball 4,
+**One element by itself.** A history page shows each element once, and
+`Composer.piece()` picks that picture. `pieces` in `view_templates.yaml`
+lists each slot's views in order, and the first that fits the sleeve cut and
+has every drawing it needs is used. `helmets-2` (both sides), `jersey-icon`
+and `pants-icon` are the stand-ins for elements with few drawings. The number
+is one drawn in every view: a drawing without a patch or variation first
+(graduation and conference patches are fine: `piece_patches` in the same
+file), then the number worn in the most games, then the lowest drawn. Its
+views show the same conference's patch where they can. A helmet's shell is
+the one its first season calls for.
+
+**Templates** (`view_templates.yaml`, 54): football 11, baseball 10, softball 5,
 men's and women's basketball 6 each, soccer 10, volleyball 6.
 
 - Placements are `x` = horizontal centre, `y` = top. `uniform: 2` marks the

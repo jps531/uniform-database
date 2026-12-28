@@ -433,3 +433,26 @@ def test_no_key_is_given_twice(path):
         elif isinstance(node, yaml.SequenceNode):
             nodes += node.value
     assert not twice
+
+
+def test_every_slot_has_a_view_of_its_own():
+    """`pieces` gives every uniform slot of every sport real views, and each shows that slot and nothing else."""
+    layouts = common.load_yaml(REPO / "configs" / "view_templates.yaml")
+    slots = {(t["sport"], t["view_kind"]): {p["slot"] for p in t["placements"]} for t in layouts["templates"]}
+    worn = {}
+    for (sport, _), named in slots.items():
+        worn.setdefault(sport, set()).update(named)
+    assert {s: set(p) for s, p in layouts["pieces"].items()} == worn
+    for sport, pieces in layouts["pieces"].items():
+        for slot, views in pieces.items():
+            assert views and {frozenset(slots[(sport, v)]) for v in views} == {frozenset({slot})}
+
+
+def test_piece_patches_are_the_graduation_and_conference_patches():
+    """`piece_patches` names exactly the Grad patch and every patch the vocabularies call a conference's."""
+    allowed = {"Grad"}
+    for path in (REPO / "configs").glob("modifiers_*.yaml"):
+        for t in (common.load_yaml(path).get("tokens") or {}).values():
+            if t.get("theme") == "conference":
+                allowed.add(t.get("token") or t["label"])
+    assert set(common.load_yaml(REPO / "configs" / "view_templates.yaml")["piece_patches"]) == allowed

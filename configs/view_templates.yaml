@@ -22,6 +22,40 @@
 # `if_available` absent means "no artwork exists". Collapsing them would
 # either hide a real gap or force a flag onto every pre-1989 combination.
 
+# PIECES — the view that shows one element by itself, on the history pages.
+# The first listed that fits the jersey's sleeve cut and has every drawing it
+# needs is used (compose.Composer.piece), so a stand-in for elements with few
+# drawings goes last.
+pieces:
+  football:
+    helmet: [helmets-3, helmets-2]
+    jersey: [jersey-full, jersey-icon]
+    pants: [pants-full, pants-icon]
+  baseball:
+    hat: [diamond-hat]
+    jersey: [diamond-jersey, diamond-jersey-tq]
+    pants: [diamond-pants]
+  softball:
+    jersey: [diamond-jersey]
+    pants: [diamond-pants]
+  mens_basketball:
+    jersey: [mbk-jersey]
+    shorts: [mbk-shorts]
+  womens_basketball:
+    jersey: [wbk-jersey]
+    shorts: [wbk-shorts]
+  soccer:
+    jersey: [soccer-jersey, soccer-jersey-ls]
+    shorts: [soccer-shorts]
+  volleyball:
+    jersey: [volleyball-jersey]
+
+# Patches a piece may show by itself as if it had none, so the number worn
+# most is used even where it is only drawn with one. Any other patch gives
+# way to a number drawn without. These are graduation and every conference
+# patch (`theme: conference` in the vocabularies).
+piece_patches: [Grad, SEC, Round SEC, Mono SEC, Contrast SEC, SBC, CUSA]
+
 templates:
 
   - creator: hailstateunis
@@ -91,6 +125,18 @@ templates:
       - { slot: helmet, viewpoint: back,  x: 2183, y: 0,   scale: 1.00, z: 10, requirement: required }
       - { slot: helmet, viewpoint: left,  x: 1261, y: 857, scale: 0.36, z: 40, requirement: required }
 
+  # Both sides, for a helmet with no front or back drawn: a history page's
+  # stand-in for helmets-3. The right side goes on the left, so the two
+  # face each other. The gap is helmets-3's, about 112px.
+  - creator: hailstateunis
+    sport: football
+    view_kind: helmets-2
+    output: { width: 1992, height: 854 }
+    background: transparent
+    placements:
+      - { slot: helmet, viewpoint: right, x: 470,  y: 0, scale: 1.00, z: 10, requirement: required }
+      - { slot: helmet, viewpoint: left,  x: 1522, y: 0, scale: 1.00, z: 10, requirement: required }
+
   # Jersey row only. Crop origin (64, 936) — POSITIVE now that the jersey
   # canvas is tight. It was -40 when that canvas was 2000px wide and
   # overhung the left edge of `full` by 40px of padding.
@@ -138,6 +184,24 @@ templates:
       - { slot: jersey, viewpoint: icon, x: 375, y: 840,  scale: 1.00, z: 10, requirement: required }
       - { slot: pants,  viewpoint: icon, x: 375, y: 1680, scale: 1.00, z: 10, requirement: required }
 
+  # One icon, for a jersey or pants with nothing else drawn: a history
+  # page's stand-in for jersey-full and pants-full.
+  - creator: hailstateunis
+    sport: football
+    view_kind: jersey-icon
+    output: { width: 750, height: 750 }
+    background: transparent
+    placements:
+      - { slot: jersey, viewpoint: icon, x: 375, y: 0, scale: 1.00, z: 10, requirement: required }
+
+  - creator: hailstateunis
+    sport: football
+    view_kind: pants-icon
+    output: { width: 750, height: 750 }
+    background: transparent
+    placements:
+      - { slot: pants, viewpoint: icon, x: 375, y: 0, scale: 1.00, z: 10, requirement: required }
+
   # ======================================================================
   # BASEBALL / SOFTBALL
   # ======================================================================
@@ -176,7 +240,36 @@ templates:
       - { slot: jersey, viewpoint: front, x: 1069, y: 0, scale: 1.00, z: 20, requirement: required }
       - { slot: jersey, viewpoint: back,  x: 3210, y: 0, scale: 1.00, z: 20, requirement: required }
 
-  # --- Pants only, left and right. Softball only — baseball has no right.
+  # Softball has no three-quarter cut, so no `-tq`.
+  - creator: hailstateunis
+    sport: softball
+    view_kind: diamond-jersey
+    output: { width: 3600, height: 1960 }
+    background: transparent
+    placements:
+      - { slot: jersey, viewpoint: front, x: 900,  y: 0, scale: 1.00, z: 20, requirement: required }
+      - { slot: jersey, viewpoint: back,  x: 2700, y: 0, scale: 1.00, z: 20, requirement: required }
+
+  # --- Hat only -----------------------------------------------------------
+  # The hat is the whole picture here, so it keeps its own size: 19% is for
+  # sitting above a jersey.
+  - creator: hailstateunis
+    sport: baseball
+    view_kind: diamond-hat
+    output: { width: 2972, height: 2416 }
+    background: transparent
+    placements:
+      - { slot: hat, viewpoint: front, x: 1486, y: 0, scale: 1.00, z: 10, requirement: required }
+
+  # --- Pants only: softball left and right, baseball left (it has no right).
+  - creator: hailstateunis
+    sport: baseball
+    view_kind: diamond-pants
+    output: { width: 668, height: 1397 }
+    background: transparent
+    placements:
+      - { slot: pants, viewpoint: left, x: 334, y: 0, scale: 0.72, z: 30, requirement: required }
+
   - creator: hailstateunis
     sport: softball
     view_kind: diamond-pants

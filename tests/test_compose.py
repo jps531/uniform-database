@@ -1026,3 +1026,95 @@ def test_pictures_flag_saves_under_the_fingerprint(project, monkeypatch, capsys)
         f"{res['fingerprint']}/{n}.webp" for n in compose.SIZES
     )
     assert f"Wrote {folder / res['fingerprint'] / '1600.webp'}" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- one element by itself
+
+
+def shown(plan):
+    """The view of a piece() plan and the file names it places."""
+    return plan.view, [Path(p["file"]).stem for p in plan.placements if p["status"] == "placed"]
+
+
+def jerseys(project, element, *names, sport="Softball"):
+    """Draw these files as an element's jersey front and back."""
+    for vp in ("front", "back"):
+        for n in names:
+            put(project, "jersey", vp, element, n, sport=sport)
+
+
+def test_piece_shows_the_number_worn_most_without_a_patch(project):
+    """The most-worn number drawn in every view, but a drawing without a patch before one with; else the lowest drawn."""
+    jerseys(project, "2026 Gray", "2026 Gray 4", "2026 Gray 12", "2026 Gray 7 NCAA")
+    put(project, "jersey", "front", "2026 Gray", "2026 Gray 3", sport="Softball")
+    c = compose.Composer(project, "softball")
+
+    def piece(*worn):
+        """What stands for the gray jersey when these numbers were worn, most games first."""
+        return shown(c.piece(MSU, "jersey", "2026 Gray", [(n, None) for n in worn]))
+
+    assert piece() == ("diamond-jersey", ["2026 Gray 4"] * 2)
+    assert piece("12", "4") == ("diamond-jersey", ["2026 Gray 12"] * 2)
+    assert piece("3", "12") == ("diamond-jersey", ["2026 Gray 12"] * 2)
+    assert piece("7", "99") == ("diamond-jersey", ["2026 Gray 4"] * 2)
+
+
+def test_piece_drawn_only_with_a_patch_shows_it(project):
+    """Where every drawing has a patch the most-worn number's is shown, and a worn player picks between same-number files."""
+    jerseys(project, "2026 Gray", "2026 Gray 7 NCAA", "2026 Gray 9 NCAA Heck", "2026 Gray 9 NCAA Allen")
+    c = compose.Composer(project, "softball")
+    assert shown(c.piece(MSU, "jersey", "2026 Gray", [("9", "Heck")]))[1] == ["2026 Gray 9 NCAA Heck"] * 2
+    jerseys(project, "2025 Gray", "2025 Gray")
+    assert shown(c.piece(MSU, "jersey", "2025 Gray"))[1] == ["2025 Gray"] * 2
+
+
+def test_piece_may_show_a_graduation_patch(project):
+    """The number worn most is shown even if only drawn with a graduation patch; without it when there is a choice."""
+    jerseys(project, "2026 Gray", "2026 Gray 4", "2026 Gray 7 Grad", "2026 Gray 9", "2026 Gray 9 Grad")
+    c = compose.Composer(project, "softball")
+    assert shown(c.piece(MSU, "jersey", "2026 Gray", [("7", None)]))[1] == ["2026 Gray 7 Grad"] * 2
+    assert shown(c.piece(MSU, "jersey", "2026 Gray", [("9", None)]))[1] == ["2026 Gray 9"] * 2
+
+
+def test_piece_shows_one_conference(project):
+    """A back drawn only with the Sun Belt patch gets the Sun Belt front, not the Conference USA one the default takes."""
+    for n in ("2019 Gray CUSA", "2019 Gray SBC"):
+        put(project, "jersey", "front", "2019 Gray", n, sport="Baseball")
+    for n in ("2019 Gray 34 SBC", "2019 Gray 40 CUSA"):
+        put(project, "jersey", "back", "2019 Gray", n, sport="Baseball")
+    c = compose.Composer(project, "baseball")
+    assert shown(c.piece(MSU, "jersey", "2019 Gray", [("34", None)]))[1] == ["2019 Gray SBC", "2019 Gray 34 SBC"]
+    assert shown(c.piece(MSU, "jersey", "2019 Gray", [("40", None)]))[1] == ["2019 Gray CUSA", "2019 Gray 40 CUSA"]
+
+
+def test_piece_falls_back_to_the_next_view_then_to_nothing(project):
+    """A helmet with only its sides drawn shows them, a jersey with only an icon shows that, one with nothing is None."""
+    for vp in ("left", "right"):
+        put(project, "helmet", vp, "1986 Black", "1986 Black Classic")
+    put(project, "jersey", "icon", "1987 Black", "1987 Black")
+    c = compose.Composer(project, "football")
+    assert shown(c.piece(MSU, "helmet", "1986 Black")) == ("helmets-2", ["1986 Black Classic"] * 2)
+    assert shown(c.piece(MSU, "jersey", "1987 Black")) == ("jersey-icon", ["1987 Black"])
+    assert c.piece(MSU, "pants", "1987 Black") is None
+    assert c.piece(MSU, "hat", "1987 Black") is None
+    put(project, "pants", "icon", "Undated", "Undated")
+    assert shown(c.piece(MSU, "pants", "Undated")) == ("pants-icon", ["Undated"])
+
+
+def test_piece_takes_the_shell_of_its_first_season(project):
+    """Mississippi State's 2012 helmet is shown in the Speed of that year, not today's default Speedflex; shells aren't extras."""
+    for vp in ("front", "right", "back"):
+        for i, s in enumerate(("Speed", "Speedflex")):
+            put(project, "helmet", vp, "2012 Maroon", f"2012 Maroon {s}", seed=i)
+    c = compose.Composer(project, "football")
+    plan = c.piece(MSU, "helmet", "2012 Maroon")
+    assert shown(plan) == ("helmets-3", ["2012 Maroon Speed"] * 3)
+    assert c.extras(plan) == 0
+
+
+def test_piece_takes_the_view_of_its_cut(project):
+    """A three-quarter sleeve jersey gets the wider layout."""
+    f = [put(project, "jersey", vp, "2015 Natural", "2015 Natural", sport="Baseball") for vp in ("front", "back")]
+    eras = {p.relative_to(assets_of(project)).as_posix(): "tq" for p in f}
+    c = compose.Composer(project, "baseball", eras)
+    assert shown(c.piece(MSU, "jersey", "2015 Natural"))[0] == "diamond-jersey-tq"

@@ -14,7 +14,7 @@ history, Weebly).
 | Stage | State |
 |---|---|
 | Rescue the legacy sites (MySQL dump, Weebly prose, PNG/PSD sources) | done |
-| Asset pipeline: 7 sports standardized, 48 composition templates, golden suite clean | done |
+| Asset pipeline: 7 sports standardized, 54 composition templates, golden suite clean | done |
 | Postgres schema (Drizzle) | done: [docs/schema.md](docs/schema.md) |
 | Import the MySQL game-by-game data | under way: Raleigh and Taylorsville football first |
 | Upload assets to Cloudflare R2 | planned |
@@ -38,7 +38,7 @@ the golden suite uses, so CI can run it.
 |---|---|
 | `assets/` | The artwork, not tracked: see below |
 | `db/` | The Postgres schema (Drizzle) and its migrations: [docs/schema.md](docs/schema.md) |
-| `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 48 view templates, slots and colorways, and each sport's token vocabulary |
+| `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 54 view templates, slots and colorways, and each sport's token vocabulary |
 | `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket), `database/` (loading elements, and importing games and what was worn in them, into Postgres) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |
 | `tests/` | Unit tests for every script (pytest), on synthetic artwork |
@@ -85,14 +85,14 @@ The output goes to `--out`, or `out/composed.png` by default. `--team`
 defaults to Mississippi State, `--sport` to `football` and `--view` to
 `full`.
 
-**Views.** These are all 48 templates in `configs/view_templates.yaml`.
+**Views.** These are all 54 templates in `configs/view_templates.yaml`.
 Pass the sport as written here (`mens_basketball`, not `Men's Basketball`):
 
 | `--sport` | `--view` | slots it takes |
 |---|---|---|
-| `football` | `full`, `condensed`, `jersey-full`, `pants-full`, `helmets-3`, `helmets-4`, `icons-horizontal`, `icons-vertical` | `--helmet`, `--jersey`, `--pants` |
-| `baseball` | `baseball-full`, `baseball-condensed`, `baseball-tall`, `diamond-jersey`, each also `…-tq` | `--hat`, `--jersey`, `--pants` |
-| `softball` | `softball-full`, `softball-condensed`, `softball-tall`, `diamond-pants` | `--jersey`, `--pants` |
+| `football` | `full`, `condensed`, `jersey-full`, `pants-full`, `helmets-2`, `helmets-3`, `helmets-4`, `jersey-icon`, `pants-icon`, `icons-horizontal`, `icons-vertical` | `--helmet`, `--jersey`, `--pants` |
+| `baseball` | `baseball-full`, `baseball-condensed`, `baseball-tall`, `diamond-jersey`, each also `…-tq`; `diamond-hat`, `diamond-pants` | `--hat`, `--jersey`, `--pants` |
+| `softball` | `softball-full`, `softball-condensed`, `softball-tall`, `diamond-jersey`, `diamond-pants` | `--jersey`, `--pants` |
 | `mens_basketball` | `mbk-full`, `mbk-condensed`, `mbk-tall`, `mbk-tall-condensed`, `mbk-jersey`, `mbk-shorts` | `--jersey`, `--shorts` |
 | `womens_basketball` | the same, `wbk-…` | `--jersey`, `--shorts` |
 | `soccer` | `soccer-full`, `soccer-condensed`, `soccer-jersey`, each also `…-ls`; `soccer-shorts`; combos `soccer-combo`, `soccer-combo-ls`, `soccer-condensed-combo` | `--jersey`, `--shorts` (+ `2` forms) |
