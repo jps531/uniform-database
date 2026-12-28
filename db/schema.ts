@@ -9,7 +9,8 @@
  *   1. Who and what: sports, teams, programs, conferences, seasons and
  *      coaches (people, linked to seasons).
  *   2. Artwork: elements (the folders) and their files (the variants),
- *      loaded from assets/inventory.tsv, plus the token vocabulary and logos.
+ *      loaded from assets/inventory.tsv, plus the token vocabulary, logos,
+ *      and the attributes the site filters by.
  *      The configs and the inventory stay the source of truth; these tables
  *      are loaded from them, never edited by hand.
  *   3. Games: games, venues, tags, appearances (a team in a game),
@@ -585,7 +586,84 @@ export const elements = pgTable(
     design: text(),
     sequence: text(),
   },
-  (t) => [unique().on(t.programId, t.slot, t.name)],
+  // The second is for element_attributes, whose slot must be its element's.
+  (t) => [unique().on(t.programId, t.slot, t.name), unique().on(t.id, t.slot)],
+);
+
+/**
+ * What a piece can be filtered by, for each slot: `stripe_color` of a
+ * helmet. Loaded from configs/attributes.yaml, as its values are.
+ */
+export const attributes = pgTable(
+  "attributes",
+  {
+    slot: slot().notNull(),
+    /** `stripe_color`; or a group's own, `stripe`, which is yes or no. */
+    key: text().notNull(),
+    label: text().notNull(),
+    /** The group it belongs to (`stripe`), or its own key if none: a variation's labels replace the piece's a group at a time. */
+    groupKey: text().notNull(),
+    /** What the order of several values means: `most prominent first`. Null when a piece has only one. */
+    valueOrder: text(),
+    /** Its place in a list of filters. */
+    position: smallint().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.slot, t.key] })],
+);
+
+/**
+ * The approved values of each attribute. `none` is one of every attribute
+ * but a yes/no: looked for, and not there.
+ */
+export const attributeValues = pgTable(
+  "attribute_values",
+  {
+    slot: slot().notNull(),
+    attribute: text().notNull(),
+    /** `silver`, a colorway's key; `Egg Bowl`, a patch's token. */
+    value: text().notNull(),
+    label: text().notNull(),
+    position: smallint().notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.slot, t.attribute, t.value] }),
+    foreignKey({ columns: [t.slot, t.attribute], foreignColumns: [attributes.slot, attributes.key] }).onDelete("cascade"),
+  ],
+);
+
+/**
+ * One fact about a piece: this helmet has silver in its stripe. Loaded from
+ * the reviewed labels in configs/labels/. A piece with no row for an
+ * attribute hasn't been labeled with it, which is not `none`: a record by an
+ * attribute says how many games it leaves out for that.
+ */
+export const elementAttributes = pgTable(
+  "element_attributes",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    elementId: integer().notNull(),
+    /** The element's own slot, so the database can refuse an attribute its slot doesn't have. */
+    slot: slot().notNull(),
+    attribute: text().notNull(),
+    value: text().notNull(),
+    /** The patch or variation it is true with (`NoName`), in place of the piece's own; null for the piece itself. */
+    tokenId: integer().references(() => tokens.id),
+    /** Which of a group it is: 2 for a jersey's second stripe. 1 for everything else. */
+    item: smallint().notNull().default(1),
+    /** Its place among several, from 1, in the attribute's `value_order`. */
+    position: smallint().notNull().default(1),
+  },
+  (t) => [
+    unique("element_attributes_place").on(t.elementId, t.attribute, t.tokenId, t.item, t.position).nullsNotDistinct(),
+    index().on(t.slot, t.attribute, t.value),
+    foreignKey({ columns: [t.elementId, t.slot], foreignColumns: [elements.id, elements.slot] }).onDelete("cascade"),
+    foreignKey({
+      columns: [t.slot, t.attribute, t.value],
+      foreignColumns: [attributeValues.slot, attributeValues.attribute, attributeValues.value],
+      name: "element_attributes_value_fk",
+    }),
+    check("item_and_position_from_1", sql`${t.item} >= 1 AND ${t.position} >= 1`),
+  ],
 );
 
 /**
@@ -1320,4 +1398,49 @@ export const gamePictures = pgView("game_pictures", {
       LEFT JOIN appearance_pictures ap ON ap.appearance_id = w.appearance_id AND ap.keeper = w.keeper
         AND ap.view = c.view AND ap.combination_id = c.combination_id
         AND ap.with_combination_id IS NOT DISTINCT FROM c.with_combination_id`,
+);
+
+/**
+ * What each uniform worn can be filtered by: the attributes of its pieces,
+ * with a patch or variation worn that day (`appearance_tokens`) replacing
+ * those it changes, and each patch worn that day as a `patch` of its own.
+ * Values of one stripe or logo share `item`; a patch worn that day is 0.
+ */
+export const appearanceAttributes = pgView("appearance_attributes", {
+  appearanceId: integer().notNull(),
+  keeper: boolean().notNull(),
+  elementId: integer().notNull(),
+  slot: slot().notNull(),
+  attribute: text().notNull(),
+  value: text().notNull(),
+  item: smallint().notNull(),
+  position: smallint().notNull(),
+}).as(
+  sql`SELECT w.appearance_id, w.keeper, ea.element_id, ea.slot, ea.attribute, ea.value, ea.item, ea.position
+      FROM (
+        SELECT id AS appearance_id, false AS keeper, combination_id FROM appearances
+        UNION ALL
+        SELECT appearance_id, true, combination_id FROM appearance_keepers
+      ) w
+      JOIN combination_elements ce ON ce.combination_id = w.combination_id
+      JOIN element_attributes ea ON ea.element_id = ce.element_id
+      WHERE CASE WHEN ea.token_id IS NOT NULL THEN EXISTS (
+        SELECT 1 FROM appearance_tokens t
+        WHERE t.appearance_id = w.appearance_id AND t.keeper = w.keeper AND t.slot = ea.slot AND t.token_id = ea.token_id
+      ) ELSE NOT EXISTS (
+        SELECT 1 FROM appearance_tokens t
+        JOIN element_attributes o ON o.element_id = ea.element_id AND o.token_id = t.token_id
+        JOIN attributes ao ON ao.slot = o.slot AND ao.key = o.attribute
+        JOIN attributes a ON a.slot = ea.slot AND a.key = ea.attribute AND a.group_key = ao.group_key
+        WHERE t.appearance_id = w.appearance_id AND t.keeper = w.keeper AND t.slot = ea.slot
+      ) END
+      UNION ALL
+      SELECT t.appearance_id, t.keeper, ce.element_id, t.slot, v.attribute, v.value, 0::smallint, 1::smallint
+      FROM appearance_tokens t
+      JOIN tokens k ON k.id = t.token_id AND k.scope = 'patch'
+      JOIN attribute_values v ON v.slot = t.slot AND v.attribute = 'patch' AND v.value = k.token
+      JOIN appearances a ON a.id = t.appearance_id
+      LEFT JOIN appearance_keepers g ON g.appearance_id = t.appearance_id
+      JOIN combination_elements ce ON ce.slot = t.slot
+        AND ce.combination_id = CASE WHEN t.keeper THEN g.combination_id ELSE a.combination_id END`,
 );

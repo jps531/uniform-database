@@ -41,6 +41,7 @@ whatever its size:
   uv run pytest -n auto --cov
   uv run python tests/coverage_gate.py
   uv run scripts/migration/audit.py
+  uv run scripts/database/attributes.py check
   uv run scripts/migration/engine_names.py
   uv run scripts/golden/golden_ci.py
   (cd db && npm ci && npm run typecheck && npm run generate)  # then: no change in db/migrations
@@ -120,7 +121,7 @@ uv run pytest tests/test_compose.py    # one script's tests (no coverage)
 uv run python tests/coverage_gate.py   # 95% or more for every script
 ```
 
-The database load tests (`tests/test_elements.py`, `tests/test_hs_games.py`, `tests/test_hs_uniforms.py`, `tests/test_opponent_helmets.py`, `tests/test_seeds.py`, `tests/test_conferences.py`) need a Postgres server:
+The database load tests (`tests/test_attributes.py`, `tests/test_elements.py`, `tests/test_hs_games.py`, `tests/test_hs_uniforms.py`, `tests/test_opponent_helmets.py`, `tests/test_seeds.py`, `tests/test_conferences.py`) need a Postgres server:
 set `TEST_DATABASE_URL` to one you can create databases on (CI runs one).
 Each test makes its own database, applies `db/migrations`, and drops it.
 Without the variable they skip, and the coverage gate fails, so set it
@@ -180,6 +181,8 @@ command line.
 | A team folder (new team, or a rename) | `configs/teams.yaml`: the audit fails a team folder not listed there. Rename with `rename_team.py`, after adding the old name to the team's `aliases`. A Mississippi high school gets `mshs: true` (and `engine: false` if the playoff engine doesn't have it); `engine_names.py` checks those against the engine. docs/reference.md, "Team names", has the naming rules. |
 | Any file under `assets/` (added, removed, edited, renamed) | Run `scripts/migration/inventory.py` and commit `assets/inventory.tsv` in the same PR. |
 | A stadium the playoff engine shares (one with a `key`) | `configs/venues.yaml` alone, then publish. Never change or drop its `key`: a rename changes the name above it and adds the old one to `former_names`. |
+| An element folder's name | Its labels in `configs/labels/`, if it has any: `attributes.py check` fails a piece the inventory doesn't have. |
+| What a piece can be filtered by | `configs/attributes.yaml` and the labels in `configs/labels/`, then `scripts/database/attributes.py load --apply`. Only reviewed labels go in; leave out what hasn't been looked at. |
 | A game, or what one wore | `data/worn.yaml`: load every program, then `uv run scripts/database/worn.py --apply`, and commit it. Nothing in CI can tell it is stale. |
 | What a game wore, an element's artwork or a view template, once pictures are published | Nothing in git: run `scripts/publish/pictures.py` after loading it. It draws only what changed. |
 | The publish key layout, sizes or export fields | The playoff engine reads them: agree a change with it first, bump the export's `v1` path for anything that breaks a reader, and update docs/reference.md, "Publishing". |

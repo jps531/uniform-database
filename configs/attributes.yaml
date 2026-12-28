@@ -1,0 +1,131 @@
+# What a piece can be filtered by: the approved attributes of each slot and
+# the values each can have. scripts/database/attributes.py loads them, and
+# the labels in configs/labels/, into Postgres, which refuses anything not
+# listed here. docs/schema.md, "Attributes", explains them.
+#
+# A piece's main color and its design (`2019 Maroon Egg Bowl`) already have
+# columns of their own (`elements.colorway`, `elements.design`), read from
+# its folder's name, so they aren't repeated here.
+#
+#   label   what the site calls it
+#   values  the approved list, {value: label}; or
+#             colors   every colorway of slots_global.yaml
+#             patches  every patch in the sports' vocabularies, by its token
+#             yes_no   yes or no
+#           An empty list ({}) is names still to be gathered: add each one
+#           here the first time a label needs it.
+#   many    a piece can have several, listed in the order `order` gives
+#   parts   a GROUP: attributes that belong to one stripe or one logo, so a
+#           gold sleeve stripe is never taken for a gold side stripe. A
+#           piece can have several of the group. The group itself is a
+#           yes/no attribute, filled in from whether there are any.
+#
+# Every attribute also takes `none`: looked for, and not there. One with no
+# label at all hasn't been looked at.
+
+slots:
+  all: &all
+    trim_color: { label: Trim color, values: colors, many: true, order: most prominent first }
+    pattern:
+      label: Pattern
+      values: { pinstripes: Pinstripes, camo: Camo, tonal: Tone-on-tone }
+    event: { label: Event, values: {} }
+
+  helmet:
+    logo: &logo
+      label: Logo
+      parts:
+        name: { label: Logo name, values: {} }
+        type:
+          label: Logo type
+          values: &logo_types { script: Script, letters: Letters, mascot: Mascot, number: Number }
+        color: { label: Logo color, values: colors, many: true, order: most prominent first }
+    stripe:
+      label: Stripe
+      parts:
+        style:
+          label: Stripe style
+          values: &stripe_styles
+            single: Single            # one stripe
+            bordered: Bordered        # one stripe with another color touching each side
+            double: Double            # two stripes, the piece's own color between them
+            triple: Triple            # three
+            multiple: Four or more
+            tapered: Tapered          # comes to a point
+            piping: Piping            # a thin line along a seam or an edge
+            panel: Panel              # a wide block of color
+        color: { label: Stripe color, values: colors, many: true, order: "left to right, seen from the front" }
+    helmet_finish:
+      label: Helmet finish
+      values: &finishes { gloss: Gloss, matte: Matte, satin: Satin, metallic: Metallic, chrome: Chrome }
+    facemask_color: { label: Facemask color, values: colors }
+    facemask_finish: { label: Facemask finish, values: *finishes }
+    front_bumper_style: { label: Front bumper style, values: {} }
+    back_bumper_style: { label: Back bumper style, values: {} }
+
+  hat:
+    logo: *logo
+    stripe:
+      label: Stripe
+      parts:
+        style: { label: Stripe style, values: *stripe_styles }
+        color: { label: Stripe color, values: colors, many: true, order: top to bottom }
+    bill_color: { label: Bill color, values: colors }
+    front_panel_color: { label: Front panel color, values: colors }
+    button_color: { label: Button color, values: colors }
+
+  jersey:
+    number_color: { label: Number color, values: colors }
+    number_outline_color: { label: Number outline color, values: colors, many: true, order: from the number outward }
+    number_outline_style:
+      label: Number outline style
+      values: &outlines
+        single: Single
+        double: Double
+        gap: Gap                      # the jersey shows between the number and its outline
+        shadow: Drop shadow
+    number_font: { label: Number font, values: {} }
+    sleeve_number:                    # on the sleeve or the shoulder
+      label: Sleeve numbers
+      parts:
+        style: { label: Sleeve number outline style, values: *outlines }
+        font: { label: Sleeve number font, values: {} }
+    wording: { label: Wording on the front, values: {} }
+    name_on_back: { label: Name on back, values: yes_no }
+    collar_style: { label: Collar style, values: { v_neck: V-neck, crew: Crew neck } }
+    collar_color: { label: Collar color, values: colors }
+    collar_logo: { label: Collar logo, values: {} }
+    collar_stripe_color: { label: Collar stripe color, values: colors, many: true, order: top to bottom }
+    cuff_style: { label: Cuff style, values: {} }
+    cuff_color: { label: Cuff color, values: colors, many: true, order: top to bottom }
+    sleeve_cap_color: { label: Sleeve cap color, values: colors }
+    template: { label: Jersey template, values: {} }
+    stripe:
+      label: Stripe
+      parts:
+        location:
+          label: Stripe location
+          values: { shoulder: Shoulder, sleeve: Sleeve, chest: Chest, side: Side, hem: Hem }
+        style: { label: Stripe style, values: *stripe_styles }
+        color: { label: Stripe color, values: colors, many: true, order: top to bottom }
+    patch: { label: Patch, values: patches, many: true, order: any }
+
+  shorts: &shorts
+    stripe:
+      label: Stripe
+      parts:
+        location: { label: Stripe location, values: { side: Side, hem: Hem } }
+        style: { label: Stripe style, values: *stripe_styles }
+        color: { label: Stripe color, values: colors, many: true, order: "front to back, or top to bottom" }
+    logo:
+      label: Logo
+      parts:
+        name: { label: Logo name, values: {} }
+        type: { label: Logo type, values: *logo_types }
+    waistband_style: { label: Waistband style, values: {} }
+    waistband_color: { label: Waistband color, values: colors, many: true, order: top to bottom }
+    cut: { label: Cut, values: {} }
+
+  pants:
+    <<: *shorts
+    belt_color: { label: Belt color, values: colors }

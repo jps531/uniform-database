@@ -24,6 +24,8 @@ say something:
 | `teams`, `team_aliases`, `team_names` | `configs/teams.yaml` |
 | `tokens` | `configs/modifiers_{sport}.yaml`, with `extends` followed |
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
+| `attributes`, `attribute_values` | `configs/attributes.yaml`, by `attributes.py` |
+| `element_attributes` | the reviewed labels in `configs/labels/`, by `attributes.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_keepers`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
 | `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels`, `level_names` | `configs/conferences.yaml`, by `conferences.py` |
@@ -204,6 +206,55 @@ sources write to them:
   of its own.
 - `articles` and `game_articles`: write-ups linked to games.
 
+**Attributes.** What a piece can be filtered by beyond its color, finish and
+design, which are columns of `elements`: Mississippi State's record in
+helmets with a silver stripe.
+- `attributes`: what can be recorded for each slot (`stripe_color` of a
+  helmet), with its name on the site.
+- `attribute_values`: the approved values of each. An attribute or value not
+  here can't be recorded: the database refuses it.
+- `element_attributes`: one fact about one piece. A stripe of three colors
+  is three rows, in order (`position`; the attribute's `value_order` says
+  what the order means). A jersey's second stripe is `item` 2, so its
+  style, colors and location stay together. A row with a `token_id` is true
+  when that patch or variation is worn, in place of the piece's own.
+- The view `appearance_attributes` puts them on each uniform worn, with any
+  patch or variation of that day taken into account. A bowl or season patch
+  worn that day is a `patch` there without being labeled.
+
+A group, `stripe` or `logo`, is an attribute itself, yes or no, filled in
+from its parts. `none` means looked for and not there. **No row means not
+labeled yet**, so a filter must count those apart and say so. A record in
+helmets with a silver stripe:
+
+```sql
+SELECT count(*) FILTER (WHERE silver AND us > them) AS wins,
+       count(*) FILTER (WHERE silver AND us < them) AS losses,
+       count(*) FILTER (WHERE silver AND us = them) AS ties,
+       count(*) FILTER (WHERE NOT labeled)          AS not_labeled
+FROM (
+  SELECT a.score AS us, o.score AS them,
+         EXISTS (SELECT 1 FROM appearance_attributes x WHERE x.appearance_id = a.id AND NOT x.keeper
+                 AND x.slot = 'helmet' AND x.attribute = 'stripe_color' AND x.value = 'silver') AS silver,
+         EXISTS (SELECT 1 FROM appearance_attributes x WHERE x.appearance_id = a.id AND NOT x.keeper
+                 AND x.slot = 'helmet' AND x.attribute = 'stripe_color') AS labeled
+  FROM appearances a
+  JOIN appearances o ON o.game_id = a.game_id AND o.id <> a.id
+  JOIN games g ON g.id = a.game_id AND g.status = 'final' AND g.sport = 'football'
+  JOIN teams t ON t.id = a.team_id AND t.name = 'Mississippi State'
+) game;
+```
+
+That is the record on the field; the official one also counts
+`official_result`. A game whose uniform isn't known has no pieces, so it
+is among those not labeled.
+
+To count the games behind every choice, for a filter's menu, pick the games
+first and pass their ids in (`x.appearance_id = ANY (ARRAY(SELECT a.id …))`).
+Joining the view straight to `games` gives the same answer about 20 times
+slower. With made-up labels on every piece and all 5,744 games, the
+record above took about 35 ms and the menu about 100 ms.
+
 **Pictures.** The finished drawings `compose.py` makes, kept on the image
 bucket. Games that look alike share one.
 - `pictures`: one finished picture: its program, its view, `compose.py`'s
@@ -238,6 +289,10 @@ bucket. Games that look alike share one.
 
 ## Decisions
 
+- **Attributes are rows, not columns or a JSON column.** A new one needs no
+  change to the tables; the database refuses a misspelled one, which JSON
+  wouldn't; a piece can have several values in order; and a filter's menu,
+  with a count for each choice, is one query.
 - **Scores live on appearances, not on the game.** There is no "points for"
   or "points against": each side has its own score, so the game reads the
   same from both teams.
@@ -391,6 +446,15 @@ A file gone from the inventory is deleted, and an element left with no
 files, unless something points at it: then the load stops and says so.
 It loads 2,352 elements and 8,295 files, in one transaction, dry-run
 until `--apply`, and can run again.
+
+**Attributes** (`scripts/database/attributes.py`), after the elements: the
+approved list in `configs/attributes.yaml`, whose comments explain its
+format, and the labels in `configs/labels/`, whose format is in the
+script's docstring. Only labels a person has reviewed go there. A piece not
+in the inventory, an attribute its slot doesn't have, a value not approved,
+or a finish that disagrees with the element's name stops the load; CI runs
+`attributes.py check` on every pull request. The database's attributes and
+labels become exactly the files'.
 
 **Taylorsville baseball** (`scripts/database/listed_games.py`, configured by
 `configs/imports/hs_baseball.yaml`). Every playoff game from 2011 through
