@@ -848,3 +848,181 @@ def test_shell_order_is_the_vocabulary_order():
         "Speedflex",
     ]
     assert compose.pick_shell(Path("/nonexistent"), "x", None, None, []) is None
+
+
+# ---------------------------------------------------------------- the composer as a library
+
+PIN = tpl(
+    "pin",
+    [
+        {"slot": "helmet", "viewpoint": "right", "x": 60, "y": 5, "z": 10},
+        {"slot": "jersey", "viewpoint": "front", "x": 100, "y": 20, "z": 20, "scale": 0.61},
+        {"slot": "pants", "viewpoint": "left", "x": 120, "y": 30, "z": 30, "rotation": 20},
+    ],
+)
+FULL = {"helmet": "2025 Black", "jersey": "2025 Black", "pants": "2025 Black"}
+
+
+def smooth(path, size, phase):
+    """Draw a soft-edged, half-transparent gradient, so resampling and overlap both show in the result."""
+    y, x = np.mgrid[0 : size[1], 0 : size[0]]
+    a = np.stack([(x * 5 + phase) % 256, (y * 7 + phase) % 256, (x + y) * 2 % 256, 255 - (x * y) % 128], axis=-1)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(a.astype("uint8"), "RGBA").save(path)
+
+
+def pinned(project):
+    """A drawn plan of PIN: one piece as is, one scaled, one rotated, each over the last."""
+    mini(project, PIN)
+    for i, (folder, size) in enumerate(
+        (("Helmets Right", (60, 50)), ("Jerseys Front", (90, 80)), ("Pants Left", (40, 70)))
+    ):
+        smooth(assets_of(project) / "Football" / MSU / folder / "2025 Black" / "2025 Black.png", size, 40 * i)
+    c = compose.Composer(project, "football")
+    return c.plan(MSU, "pin", {1: compose.Kit(FULL)})
+
+
+def test_drawing_is_pinned_to_the_version(project):
+    """The same recipe draws the same picture for as long as VERSION stays the same.
+
+    If this fails, a change (or a new Pillow) altered how pictures come out.
+    Raise compose.VERSION so published pictures are redrawn, delete the old
+    tests/data/composer_v*.webp and run this again: with none for the
+    version, it saves the new drawing and fails, for you to look at and
+    commit. A difference of 2 in 255 is allowed for processors that round
+    differently.
+    """
+    drawn = compose.draw(pinned(project))
+    want = REPO / "tests" / "data" / f"composer_v{compose.VERSION}.webp"
+    if not want.is_file():
+        want.parent.mkdir(exist_ok=True)
+        drawn.save(want, lossless=True, exact=True)
+        pytest.fail(f"No drawing for this version: saved {want.name}. Look at it, then commit it.")
+    got = np.asarray(drawn).astype(int)
+    ref = pixels(want).astype(int)
+    assert got.shape == ref.shape
+    seen = (got[..., 3] > 0) | (ref[..., 3] > 0)
+    assert np.abs(got - ref)[seen].max() <= 2
+
+
+def test_fingerprint_follows_the_recipe_and_nothing_else(project, monkeypatch):
+    """A redrawn file, a moved layer or a new version changes the fingerprint; a file's name and the inventory's hash don't."""
+    plan = pinned(project)
+    fp = compose.fingerprint(plan)
+    assert len(fp) == 16 and compose.fingerprint(pinned(project)) == fp
+    compose.draw(plan)
+    assert compose.fingerprint(plan) == fp
+    shas = {p["file"]: compose.file_sha(p["file"]) for p in plan.placements}
+    monkeypatch.setattr(compose, "file_sha", lambda _: pytest.fail("the inventory's hash was not used"))
+    assert compose.fingerprint(plan, shas) == fp
+    first = plan.placements[0]["file"]
+    assert compose.fingerprint(plan, shas | {first: "0" * 16}) != fp
+    monkeypatch.setattr(compose, "VERSION", compose.VERSION + 1)
+    assert compose.fingerprint(plan, shas) != fp
+    monkeypatch.undo()
+    plan.placements[0]["anchor"][0] += 1
+    assert compose.fingerprint(plan, shas) != fp
+
+
+def test_recipe_refuses_a_plan_with_something_missing(project):
+    """A required placement with no element, or no file, leaves nothing to fingerprint."""
+    pinned(project)
+    c = compose.Composer(project, "football")
+    plan = c.plan(MSU, "pin", {1: compose.Kit({"helmet": "2025 Black", "jersey": "1999 Black"})})
+    assert plan.missing == [
+        ("jersey/front", "no file under Jerseys Front/1999 Black"),
+        ("pants/left", "no element given"),
+    ]
+    with pytest.raises(ValueError, match="nothing to draw for"):
+        compose.fingerprint(plan)
+
+
+def test_a_chosen_file_and_slot_tokens_pick_the_files(project):
+    """A chosen file is shown in its own view whatever would rank first; a slot's tokens are asked for in that slot alone."""
+    mini(
+        project,
+        tpl(
+            "two",
+            [
+                {"slot": "jersey", "viewpoint": "front", "x": 50, "y": 0},
+                {"slot": "jersey", "viewpoint": "back", "x": 150, "y": 0},
+                {"slot": "helmet", "viewpoint": "front", "x": 100, "y": 40},
+            ],
+        ),
+    )
+    for slot, vp in (("jersey", "front"), ("jersey", "back"), ("helmet", "front")):
+        for n in ("2025 Black 7", "2025 Black 7 Grad", "2025 Black 9"):
+            put(project, slot, vp, "2025 Black", n)
+    c = compose.Composer(project, "football")
+
+    def files(**kw):
+        """The file names chosen, in order, and what is missing."""
+        plan = c.plan(MSU, "two", {1: compose.Kit(FULL, "7", **kw)})
+        return [p["file"] and Path(p["file"]).stem for p in plan.placements], plan.missing
+
+    assert files() == (["2025 Black 7"] * 3, [])
+    assert files(slot_tokens={"jersey": {"Grad"}})[0] == ["2025 Black 7 Grad", "2025 Black 7 Grad", "2025 Black 7"]
+    chosen_file = f"Football/{MSU}/Jerseys Back/2025 Black/2025 Black 9.png"
+    assert files(files={("jersey", "back"): chosen_file})[0] == ["2025 Black 7", "2025 Black 9", "2025 Black 7"]
+    names, missing = files(files={("jersey", "back"): "gone.png"})
+    assert names[1] is None and missing == [("jersey/back", "the chosen file gone.png is not there")]
+
+
+def test_views_show_the_whole_combination_in_its_own_cut(project):
+    """views() leaves out one-piece views and those laid out for another sleeve; combos need a second kit."""
+    soccer = {}
+    for el, cut in (("2026 White", "ss"), ("2026 Green Keeper", "ss"), ("2022 Green Long Sleeve Keeper", "ls")):
+        f = put(project, "jersey", "front", el, el, sport="Soccer")
+        soccer[f.relative_to(assets_of(project)).as_posix()] = cut
+    c = compose.Composer(project, "soccer", soccer)
+    field = compose.Kit({"jersey": "2026 White", "shorts": "2026 White"})
+    keeper, long = (
+        compose.Kit({"jersey": f"{n} Keeper", "shorts": "2026 Green"}) for n in ("2026 Green", "2022 Green Long Sleeve")
+    )
+    alone = ["soccer-full", "soccer-condensed"]
+    assert c.views(MSU, {1: field}) == alone
+    assert c.views(MSU, {1: field, 2: keeper}) == [*alone, "soccer-combo", "soccer-condensed-combo"]
+    assert c.views(MSU, {1: field, 2: long}) == [*alone, "soccer-condensed-combo", "soccer-combo-ls"]
+    assert c.views(MSU, {1: long}) == ["soccer-full-ls", "soccer-condensed-ls"]
+    f = compose.Composer(project, "football")
+    assert f.views(MSU, {1: compose.Kit(FULL)}) == ["full", "condensed", "icons-horizontal", "icons-vertical"]
+
+
+def test_a_cut_not_in_the_inventory_is_measured(project, cfg):
+    """A jersey the era map lacks is measured; one with no file, no slot, no artwork or no known size has no cut."""
+    size = canvas_size(cfg, "diamond_jersey_tq")
+    put(project, "jersey", "front", "2015 Natural", "2015 Natural", size=size, content=(2112, 1937), sport="Baseball")
+    put(project, "jersey", "front", "2015 Odd", "2015 Odd", sport="Baseball")
+    blank(assets_of(project) / "Baseball" / MSU / "Jerseys Front" / "2015 Blank" / "2015 Blank.png", (30, 30))
+    c = compose.Composer(project, "baseball")
+    cuts = {n: c.cut(MSU, compose.Kit({"jersey": f"2015 {n}"})) for n in ("Natural", "Odd", "Blank", "Gone")}
+    assert cuts == {"Natural": "tq", "Odd": None, "Blank": None, "Gone": None}
+    assert c.cut(MSU, compose.Kit({"hat": "2015 Natural"})) is None
+    kit = compose.Kit({"hat": "2015 Natural", "jersey": "2015 Natural", "pants": "2015 Natural"})
+    assert c.views(MSU, {1: kit}) == ["baseball-full-tq", "baseball-condensed-tq", "baseball-tall-tq"]
+
+
+def test_save_pictures_never_enlarges(tmp_path):
+    """Each size is the longest side at most; a canvas smaller than a size is saved as it is."""
+    im = Image.new("RGBA", (1000, 500), (90, 0, 30, 128))
+    sizes = {}
+    for f in compose.save_pictures(im, tmp_path / "p"):
+        with Image.open(f) as got:
+            sizes[f.name] = (got.format, got.size, got.mode)
+    assert sizes == {
+        "1600.webp": ("WEBP", (1000, 500), "RGBA"),
+        "800.webp": ("WEBP", (800, 400), "RGBA"),
+        "400.webp": ("WEBP", (400, 200), "RGBA"),
+    }
+
+
+def test_pictures_flag_saves_under_the_fingerprint(project, monkeypatch, capsys):
+    """--pictures saves the three web sizes in a folder named by the fingerprint --json reports."""
+    mini(project, MINI)
+    put(project, "helmet", "front", "2025 Black", "2025 Black")
+    folder = project / "pictures"
+    res, _ = compose_json(project, monkeypatch, "--view", "mini", "--helmet", "2025 Black", "--pictures", str(folder))
+    assert sorted(f.relative_to(folder).as_posix() for f in folder.rglob("*.webp")) == sorted(
+        f"{res['fingerprint']}/{n}.webp" for n in compose.SIZES
+    )
+    assert f"Wrote {folder / res['fingerprint'] / '1600.webp'}" in capsys.readouterr().out

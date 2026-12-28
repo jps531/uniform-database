@@ -130,6 +130,7 @@ These flags change the pick:
 | `--element SLOT=NAME` | any slot without its own flag, e.g. `--element sock="2019 White"` |
 | `--helmet-left` | football: add the left-helmet inset, for helmets whose two sides differ |
 | `--json PATH` | also write which file filled each placement, and anything missing or clipped |
+| `--pictures DIR` | also save the web pictures, as `DIR/{fingerprint}/{1600,800,400}.webp` |
 | `--diff PATH` | compare the result against a hand-made composite |
 
 ## Generate helmet Left and Right views from Marks

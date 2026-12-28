@@ -2,10 +2,26 @@
 """
 Compose a combination graphic from standardized elements.
 
-A SPIKE, not the composition service. It reads a view template from
-configs/view_templates.yaml, resolves each placement to a file on disk, and
-pastes. No database, no caching, no deterministic URLs — the point is to
-validate that the standardized assets, canvases and anchors actually compose.
+It reads a view template from configs/view_templates.yaml, resolves each
+placement to a file on disk, and pastes. Run it for one graphic, or import it:
+
+    c = Composer(root, "football")
+    plan = c.plan("Mississippi State", "full", {1: Kit({"helmet": "2025 Black", …}, number="0")}, season=2025)
+    fingerprint(plan)            # the recipe's name
+    save_pictures(draw(plan), folder)
+
+RECIPES. A plan is every file chosen and where it goes, before anything is
+drawn. Its recipe is what decides the finished picture and nothing else: the
+canvas, each file's sha256 with its position, scale and rotation in drawing
+order, the sizes saved, and VERSION. fingerprint() is the recipe's hash, so
+two games that look alike share one picture, and any change to a drawing or
+a layout gives a new one. RAISE VERSION when a change to draw() or
+save_pictures() makes the same recipe come out differently. A test holds
+draw() to it (test_drawing_is_pinned_to_the_version); nothing checks
+save_pictures().
+
+VIEWS. views() lists the layouts that show a whole combination and fit its
+sleeve cut. The wrong cut would clip silently (`-tq`, `-ls`).
 
     uv sync
 
@@ -20,6 +36,9 @@ validate that the standardized assets, canvases and anchors actually compose.
 
     # compare against a hand-made composite
     uv run scripts/pipeline/compose.py ... --diff "path/to/existing.png"
+
+    # also save the web pictures, as {fingerprint}/{1600,800,400}.webp
+    uv run scripts/pipeline/compose.py ... --pictures out/pictures
 
 RESOLUTION per placement, when a number is requested:
     1. {element}/{element} … {number} … .png   carrying exactly that number
@@ -40,10 +59,13 @@ per-element duplicates, so an unresolved placement is a real gap.
 """
 
 import argparse
+import hashlib
 import json
 import math
 import re
 import sys
+from collections import defaultdict
+from dataclasses import dataclass, field
 from pathlib import Path
 
 try:
@@ -57,12 +79,14 @@ from common import (
     add_root_arg,
     alpha_box,
     assets_root,
+    content_size,
     load_config,
     load_shell_rules,
     load_teams,
     load_vocabulary,
     load_yaml,
     longest_first,
+    match_era,
     nearest_shell,
     open_rgba,
     pngs,
@@ -71,7 +95,16 @@ from common import (
     slot_dirs,
     sport_dir,
     token_name,
+    tolerance,
 )
+
+# Part of every recipe. Raise it when a change to draw() or save_pictures()
+# makes the same recipe come out differently, so every picture is redrawn.
+VERSION = 1
+
+# The web pictures' longest sides and WebP quality; a smaller canvas is never enlarged.
+SIZES = (1600, 800, 400)
+QUALITY = 90
 
 
 def load_vocab(root: Path, sport: str):
@@ -114,15 +147,6 @@ def split_tail(stem, element, vocab_tokens):
         tail = (tail[: m.start()] + " " + tail[m.end() :]).strip()
     leftover = [w for w in tail.split() if w]
     return set(found), num, leftover
-
-
-def load_template(root: Path, sport: str, view_kind: str):
-    """The view template for this sport and view kind; exits if there is none."""
-    cfg = load_yaml(root / "configs" / "view_templates.yaml")
-    for t in cfg["templates"]:
-        if t["sport"] == sport and t["view_kind"] == view_kind:
-            return t
-    sys.exit(f"No template for {sport}/{view_kind}")
 
 
 def candidates(folder: Path, element: str, number, want, vocab, player=None):
@@ -203,17 +227,19 @@ def shell_order(root: Path, sport: str) -> list:
     return [token_name(v) for v in load_vocabulary(root, sport).tokens.values() if v.get("kind") == "shell"]
 
 
-def rule_shell(root: Path, sport: str, team: str, season) -> str | None:
+def rule_shell(root: Path, sport: str, team: str, season, rules=None, teams=None) -> str | None:
     """The shell the team's rule names for `season`: its own, else its level's; None without a season or a rule.
 
     A rule keyed by the team's name wins (Mississippi State went to
     Speedflex in 2015, Southern Miss in 2018); else the level comes from the
-    team registry: an `mshs` team is high_school.
+    team registry: an `mshs` team is high_school. `rules` and `teams` are
+    those two configs already loaded, for a caller asking many times.
     """
     if season is None:
         return None
-    rules = load_shell_rules(root, sport)
-    level = "high_school" if load_teams(root).get(team, {}).get("mshs") else None
+    rules = load_shell_rules(root, sport) if rules is None else rules
+    teams = load_teams(root) if teams is None else teams
+    level = "high_school" if teams.get(team, {}).get("mshs") else None
     steps = rules.get(team) or (rules.get(level) if level else None)
     return season_shell(steps, season) if steps else None
 
@@ -238,6 +264,8 @@ def resolve(
     vocab,
     player=None,
     shell=None,
+    slots=None,
+    order=None,
 ):
     """Return (path, how) or (None, reason).
 
@@ -246,14 +274,16 @@ def resolve(
     the slot's directory word comes from `directory_slots`. `shell` is the
     season rule's shell (rule_shell): unless `want` already names a shell,
     the element's file in that shell, or the nearest it has, is asked for.
+    `slots` and `order` are slot_dirs() and shell_order() already loaded.
     """
-    view_dir = f"{slot_dirs(load_config(root))[slot]} {viewpoint.title()}"
+    slots = slot_dirs(load_config(root)) if slots is None else slots
+    view_dir = f"{slots[slot]} {viewpoint.title()}"
     sd = sport_dir(assets_root(root), sport)
     if sd is None:
         return None, f"no file under {view_dir}/{element} (no directory for sport '{sport}')"
     base = sd / team / view_dir
 
-    order = shell_order(root, sport) if shell else []
+    order = (shell_order(root, sport) if order is None else order) if shell else []
     if shell and not set(want or ()) & set(order):
         chosen = pick_shell(base / element, element, vocab, shell, order)
         want = set(want or ()) | ({chosen} if chosen else set())
@@ -287,6 +317,337 @@ def resolve(
     # element names its own artwork. A miss here is a real gap, not something
     # to paper over.
     return None, f"no file under {base.name}/{element}"
+
+
+def constraints(view, sport, names):
+    """The jersey a template is laid out for, as {uniform: {rule: value}}; empty when any fits.
+
+    The rules: `cut`, the jersey eras the uniform must have; `no_cut`, those
+    it must not (its variant covers them); `keeper`, True for a keeper's
+    jersey only and False for a field player's only.
+
+    `names` is every template name for the sport: a view whose `-tq` or `-ls`
+    sibling exists must leave that cut to the sibling.
+    """
+    c = defaultdict(dict)
+    if sport in ("baseball", "softball"):
+        if view.endswith("-tq"):
+            c[1]["cut"] = {"tq"}
+        elif f"{view}-tq" in names:
+            c[1]["no_cut"] = {"tq"}
+    if sport == "soccer":
+        if "combo" in view:
+            c[1].update(keeper=False, cut={"ss"})
+            c[2]["keeper"] = True
+            if view.endswith("-ls"):
+                c[2]["cut"] = {"ls"}
+            elif f"{view}-ls" in names:
+                c[2]["cut"] = {"ss"}
+        elif view.endswith("-ls"):
+            c[1]["cut"] = {"ls"}
+        elif f"{view}-ls" in names:
+            c[1]["no_cut"] = {"ls"}
+    if sport == "volleyball":
+        m = re.search(r"-(ss|ls)-(ss|ls)$", view)
+        if m:
+            c[1]["cut"] = {m.group(1)}
+            c[2]["cut"] = {m.group(2)}
+    return c
+
+
+@dataclass
+class Kit:
+    """One uniform to draw: the element in each slot, and what picks among each element's files."""
+
+    elements: dict  # slot -> element name
+    number: str | None = None
+    player: str | None = None  # the surname in the filename
+    tokens: set = field(default_factory=set)  # asked for in every slot
+    slot_tokens: dict = field(default_factory=dict)  # slot -> tokens asked for in that slot alone
+    files: dict = field(default_factory=dict)  # (slot, viewpoint) -> the file to show, whatever would rank first
+
+    def want(self, slot: str) -> set:
+        """The tokens asked for in a slot."""
+        return set(self.tokens) | set(self.slot_tokens.get(slot, ()))
+
+
+@dataclass
+class Plan:
+    """Every placement of one view with the file chosen for it, before anything is drawn.
+
+    `placements` has one record per placement in drawing order; its `status`
+    is placed, missing (required, no file), skipped (if_available, no file),
+    not requested (explicit) or no element. `missing` lists (label, reason).
+    """
+
+    sport: str
+    view: str
+    team: str
+    season: int | None
+    shell: str | None
+    canvas: tuple
+    placements: list
+    missing: list
+
+
+def file_sha(path: Path) -> str:
+    """The first 16 hex characters of a file's sha256, as assets/inventory.tsv keeps it."""
+    with Path(path).open("rb") as fh:
+        return hashlib.file_digest(fh, "sha256").hexdigest()[:16]
+
+
+class Composer:
+    """Plans the views of one sport, with its configs loaded once.
+
+    `eras` maps a file, relative to the artwork root, to its era, from the
+    inventory; views() measures a jersey that isn't in it.
+    """
+
+    def __init__(self, root: Path, sport: str, eras: dict | None = None):
+        """Load the sport's templates, vocabulary, slots and shell rules."""
+        self.root, self.sport, self.eras = root, sport, eras or {}
+        self.cfg = load_config(root)
+        self.slots = slot_dirs(self.cfg)
+        self.vocab = load_vocab(root, sport)
+        self.order = shell_order(root, sport)
+        self.rules, self.teams = load_shell_rules(root, sport), load_teams(root)
+        self.templates = {
+            t["view_kind"]: t
+            for t in load_yaml(root / "configs" / "view_templates.yaml")["templates"]
+            if t["sport"] == sport
+        }
+
+    def template(self, view: str) -> dict:
+        """The sport's template for this view; exits if there is none."""
+        if view not in self.templates:
+            sys.exit(f"No template for {self.sport}/{view}")
+        return self.templates[view]
+
+    def find(self, team: str, slot: str, viewpoint: str, kit: Kit, shell=None):
+        """(path, how) for one view of a kit's element, or (None, reason); a file chosen for the view comes first."""
+        chosen = kit.files.get((slot, viewpoint))
+        if chosen is not None:
+            path = assets_root(self.root) / chosen
+            return (path, "chosen") if path.is_file() else (None, f"the chosen file {chosen} is not there")
+        return resolve(
+            self.root,
+            team,
+            self.sport,
+            slot,
+            viewpoint,
+            kit.elements[slot],
+            kit.number,
+            kit.want(slot),
+            self.vocab,
+            kit.player,
+            shell if slot == "helmet" else None,
+            self.slots,
+            self.order,
+        )
+
+    def plan(self, team: str, view: str, kits: dict, season=None, helmet_left=False) -> Plan:
+        """The files one view of these kits ({1: Kit, 2: Kit}) is made from; exits if the sport has no such view."""
+        tpl = self.template(view)
+        shell = rule_shell(self.root, self.sport, team, season, self.rules, self.teams)
+        placements, missing = [], []
+        for p in sorted(tpl["placements"], key=lambda p: p.get("z", 0)):
+            slot, vp, u = p["slot"], p["viewpoint"], p.get("uniform", 1)
+            req = p.get("requirement", "required")
+            kit = kits.get(u) or Kit({})
+            label = f"{slot}/{vp}" + (f" #{u}" if u != 1 else "")
+            rec = {
+                "label": label,
+                "slot": slot,
+                "viewpoint": vp,
+                "uniform": u,
+                "requirement": req,
+                "element": kit.elements.get(slot),
+                "file": None,
+            }
+            placements.append(rec)
+            if req == "explicit" and not (slot == "helmet" and vp == "left" and helmet_left):
+                rec["status"] = "not requested"
+                continue
+            if slot not in kit.elements:
+                rec["status"] = "no element"
+                if req == "required":
+                    missing.append((label, "no element given"))
+                continue
+            path, how = self.find(team, slot, vp, kit, shell)
+            if path is None:
+                rec |= {"status": "missing" if req == "required" else "skipped", "reason": how}
+                if req == "required":
+                    missing.append((label, how))
+                continue
+            toks, num, leftover = split_tail(path.stem, kit.elements[slot], self.vocab[0])
+            rec |= {
+                "file": str(path),
+                "status": "placed",
+                "how": how,
+                "number_requested": kit.number,
+                "number_found": num,
+                "player_requested": kit.player,
+                "player_found": " ".join(leftover) or None,
+                "tokens_requested": sorted(kit.want(slot)),
+                "tokens_found": sorted(toks),
+                "anchor": [p["x"], p["y"]],
+                "scale": float(p.get("scale", 1.0)),
+                "rotation": float(p.get("rotation", p.get("rotate", 0))),
+            }
+        size = (tpl["output"]["width"], tpl["output"]["height"])
+        return Plan(self.sport, view, team, season, shell, size, placements, missing)
+
+    def cut(self, team: str, kit: Kit) -> str | None:
+        """The era of a kit's jersey front, which is its sleeve cut (tq, ls, ss); None without a jersey, a file or an era."""
+        if "jersey" not in kit.elements:
+            return None
+        path, _ = self.find(team, "jersey", "front", kit)
+        if path is None:
+            return None
+        rel = path.relative_to(assets_root(self.root)).as_posix()
+        if rel in self.eras:
+            return self.eras[rel] or None
+        size = content_size(path)
+        profile = self.cfg["profiles"].get(f"{self.sport}-jersey-front")
+        found = match_era(profile, size, tolerance(self.cfg), post_scale=True) if size else None
+        return found["era"] if found else None
+
+    def views(self, team: str, kits: dict) -> list:
+        """The views that show a whole combination and fit it, in the config's order.
+
+        Whole: every slot of each uniform the view places, so a one-piece
+        view (helmets-3) is left out, and a combo is in only when there is a
+        second kit. Fits: its jerseys are the cut the view is laid out for
+        (constraints()).
+        """
+        cuts = {u: self.cut(team, k) for u, k in kits.items()}
+        keepers = {u: "Keeper" in k.elements.get("jersey", "").split() for u, k in kits.items()}
+        out = []
+        for view, tpl in self.templates.items():
+            placed = defaultdict(set)
+            for p in tpl["placements"]:
+                placed[p.get("uniform", 1)].add(p["slot"])
+            if any(u not in kits or placed[u] != set(kits[u].elements) for u in placed):
+                continue
+            rules = constraints(view, self.sport, self.templates)
+            if all(
+                cuts[u] in r.get("cut", {cuts[u]})
+                and cuts[u] not in r.get("no_cut", ())
+                and keepers[u] == r.get("keeper", keepers[u])
+                for u, r in rules.items()
+            ):
+                out.append(view)
+        return out
+
+
+def recipe(plan: Plan, shas: dict | None = None) -> dict:
+    """What decides a plan's finished pictures: canvas, files and where each goes, saved sizes and VERSION.
+
+    `shas` maps a file's full path to its sha256 (16 hex), as the inventory
+    has it; any other file is hashed. A plan with something missing has no
+    recipe.
+    """
+    if plan.missing:
+        raise ValueError(f"{plan.team} {plan.view}: nothing to draw for {plan.missing}")
+    shas = shas or {}
+    return {
+        "version": VERSION,
+        "canvas": list(plan.canvas),
+        "layers": [
+            {
+                "sha256": shas.get(p["file"]) or file_sha(p["file"]),
+                "at": [float(n) for n in p["anchor"]],
+                "scale": p["scale"],
+                "rotation": p["rotation"],
+            }
+            for p in plan.placements
+            if p["status"] == "placed"
+        ],
+        "saved": {"format": "webp", "quality": QUALITY, "sizes": list(SIZES)},
+    }
+
+
+def fingerprint(plan: Plan, shas: dict | None = None) -> str:
+    """A plan's recipe as 16 hex characters: the same recipe, the same pictures."""
+    text = json.dumps(recipe(plan, shas), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def draw(plan: Plan) -> Image.Image:
+    """Paste a plan's placed files onto its canvas, at full size.
+
+    Adds to each placed record where it went (`at`, `size`), the box of its
+    artwork on the canvas, and how far that runs past each edge.
+    """
+    W, H = plan.canvas
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for p in plan.placements:
+        if p["status"] != "placed":
+            continue
+        px, py = p["anchor"]
+        with open_rgba(Path(p["file"])) as img:
+            s = p["scale"]
+            if not math.isclose(s, 1.0):
+                img = img.resize((round(img.width * s), round(img.height * s)), Image.Resampling.LANCZOS)
+            rot = p["rotation"]
+            if rot:
+                # Rotate about the TOP-CENTRE ANCHOR, not the image centre.
+                # Photoshop pivots on the transform reference point, so the
+                # anchor coordinate keeps its meaning and the element swings
+                # around it. Positive = clockwise (Photoshop); PIL rotates
+                # counter-clockwise, hence the negation.
+                h0 = img.height
+                img = img.rotate(-rot, resample=Image.Resampling.BICUBIC, expand=True)
+                th = math.radians(rot)
+                # anchor offset (0, -h0/2) under a clockwise rotation, y-down
+                ax = img.width / 2 + (h0 / 2) * math.sin(th)
+                ay = img.height / 2 - (h0 / 2) * math.cos(th)
+                x = int(round(px - ax))
+                y = int(round(py - ay))
+            else:
+                x = int(px - img.width / 2)  # top-CENTRE anchor
+                y = int(py)
+            canvas.alpha_composite(img, (x, y))
+            # Clipping is judged on the ARTWORK, not the padded element canvas.
+            # Transparent padding hanging past the edge is harmless; only opaque
+            # pixels landing outside the view are a defect.
+            ab = alpha_box(img)
+            size = list(img.size)
+        box = [x + ab[0], y + ab[1], x + ab[2], y + ab[3]] if ab else [0, 0, 0, 0]
+        over = {"L": -box[0], "T": -box[1], "R": box[2] - W, "B": box[3] - H}
+        p |= {"at": [x, y], "size": size, "artwork_bbox": box, "clipped": {k: v for k, v in over.items() if v > 0}}
+    return canvas
+
+
+def save_pictures(image: Image.Image, folder: Path) -> list:
+    """Save the web pictures of a drawn view as {size}.webp in `folder`, transparent, never enlarged; return their paths."""
+    folder.mkdir(parents=True, exist_ok=True)
+    out = []
+    for longest in SIZES:
+        s = min(1.0, longest / max(image.size))
+        size = (max(1, round(image.width * s)), max(1, round(image.height * s)))
+        small = image if size == image.size else image.resize(size, Image.Resampling.LANCZOS)
+        out.append(folder / f"{longest}.webp")
+        small.save(out[-1], "WEBP", quality=QUALITY)
+    return out
+
+
+def print_plan(plan: Plan) -> None:
+    """Print one line per placement of a drawn plan: the file, why it was chosen and where it went."""
+    print(f"{'placement':<22} {'source':<44} {'how':<20} at")
+    print("-" * 108)
+    blank = {"not requested": "not requested", "no element": "no element given", "skipped": "skipped (absent)"}
+    for p in plan.placements:
+        label = f"{p['label']:<22}"
+        if p["status"] == "missing":
+            print(f"{label} {'—':<44} {'MISSING':<20} {p['reason']}")
+        elif p["status"] != "placed":
+            print(f"{label} {'—':<44} {blank[p['status']]:<20}")
+        else:
+            extra = f" rot {p['rotation']:g}deg" if p["rotation"] else ""
+            clip = "  CLIPPED " + ",".join(f"{k}{v}" for k, v in p["clipped"].items()) if p["clipped"] else ""
+            (x, y), (w, h) = p["at"], p["size"]
+            print(f"{label} {Path(p['file']).name[:40]:<40} {p['how']:<18} ({x}, {y}) {w}x{h}{extra}{clip}")
 
 
 def main():
@@ -378,13 +739,16 @@ def main():
         "how far its ARTWORK runs past the canvas. Written even "
         "when a required placement is missing.",
     )
+    ap.add_argument(
+        "--pictures",
+        metavar="DIR",
+        help="also save the web pictures, as DIR/{fingerprint}/{size}.webp",
+    )
     ap.add_argument("--diff", help="hand-made composite to compare against")
     args = ap.parse_args()
 
-    tpl = load_template(root, args.sport, args.view)
-    vocab = load_vocab(root, args.sport)
-    shell = rule_shell(root, args.sport, args.team, args.season)
-    W, H = tpl["output"]["width"], tpl["output"]["height"]
+    composer = Composer(root, args.sport)
+    tpl = composer.template(args.view)
     elements = {
         1: {s: getattr(args, s) for s in SLOTS if getattr(args, s)},
         2: {s: getattr(args, f"{s}2") for s in SLOTS if getattr(args, f"{s}2")},
@@ -405,7 +769,7 @@ def main():
     number = {1: args.number, 2: args.number2 or args.number}
     want = {1: set(args.want), 2: set(args.want2) or set(args.want)}
     player = {1: args.player, 2: args.player2 or args.player}
-    unknown = (want[1] | want[2]) - set(vocab[0])
+    unknown = (want[1] | want[2]) - set(composer.vocab[0])
     if unknown:
         sys.exit(f"Unknown token(s): {', '.join(sorted(unknown))}\nNot in configs/modifiers_{args.sport}.yaml")
 
@@ -423,129 +787,21 @@ def main():
             + f"\nNot supplied: {hint}"
         )
 
-    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    placements = sorted(tpl["placements"], key=lambda p: p.get("z", 0))
+    kits = {u: Kit(elements[u], number[u], player[u], want[u]) for u in (1, 2)}
+    plan = composer.plan(args.team, args.view, kits, args.season, args.helmet_left)
+    canvas = draw(plan)
+    W, H = plan.canvas
 
     two = any(p.get("uniform", 1) == 2 for p in tpl["placements"])
     print(
         f"{W} x {H}  team={args.team}  number={args.number or '-'}"
-        + (f"  season={args.season} ({shell or 'no shell rule'})" if args.season is not None else "")
+        + (f"  season={args.season} ({plan.shell or 'no shell rule'})" if args.season is not None else "")
         + (f"  |  uniform 2 number={number[2] or '-'}" if two else "")
         + "\n"
     )
-    print(f"{'placement':<22} {'source':<44} {'how':<20} at")
-    print("-" * 108)
-
-    missing = []
-    record = []  # one entry per placement, for --json
-    for p in placements:
-        slot, vp = p["slot"], p["viewpoint"]
-        u = p.get("uniform", 1)
-        req = p.get("requirement", "required")
-        label = f"{slot}/{vp}" + (f" #{u}" if u != 1 else "")
-
-        if req == "explicit" and not (slot == "helmet" and vp == "left" and args.helmet_left):
-            print(f"{label:<22} {'—':<44} {'not requested':<20}")
-            continue
-
-        if slot not in elements[u]:
-            print(f"{label:<22} {'—':<44} {'no element given':<20}")
-            continue
-        path, how = resolve(
-            root,
-            args.team,
-            args.sport,
-            slot,
-            vp,
-            elements[u][slot],
-            number[u],
-            want[u],
-            vocab,
-            player[u],
-            shell,
-        )
-        if path is None:
-            if req == "required":
-                missing.append((label, how))
-                print(f"{label:<22} {'—':<44} {'MISSING':<20} {how}")
-            else:
-                print(f"{label:<22} {'—':<44} {'skipped (absent)':<20}")
-            record.append(
-                {
-                    "label": label,
-                    "slot": slot,
-                    "viewpoint": vp,
-                    "uniform": u,
-                    "requirement": req,
-                    "element": elements[u][slot],
-                    "file": None,
-                    "status": "missing" if req == "required" else "skipped",
-                    "reason": how,
-                }
-            )
-            continue
-
-        with open_rgba(path) as img:
-            s = float(p.get("scale", 1.0))
-            if not math.isclose(s, 1.0):
-                img = img.resize((round(img.width * s), round(img.height * s)), Image.Resampling.LANCZOS)
-            rot = float(p.get("rotation", p.get("rotate", 0)))
-            if rot:
-                # Rotate about the TOP-CENTRE ANCHOR, not the image centre.
-                # Photoshop pivots on the transform reference point, so the
-                # anchor coordinate keeps its meaning and the element swings
-                # around it. Positive = clockwise (Photoshop); PIL rotates
-                # counter-clockwise, hence the negation.
-                h0 = img.height
-                img = img.rotate(-rot, resample=Image.Resampling.BICUBIC, expand=True)
-                th = math.radians(rot)
-                # anchor offset (0, -h0/2) under a clockwise rotation, y-down
-                ax = img.width / 2 + (h0 / 2) * math.sin(th)
-                ay = img.height / 2 - (h0 / 2) * math.cos(th)
-                x = int(round(p["x"] - ax))
-                y = int(round(p["y"] - ay))
-            else:
-                x = int(p["x"] - img.width / 2)  # top-CENTRE anchor
-                y = int(p["y"])
-            canvas.alpha_composite(img, (x, y))
-            # Clipping is judged on the ARTWORK, not the padded element canvas.
-            # Transparent padding hanging past the edge is harmless; only opaque
-            # pixels landing outside the view are a defect.
-            ab = alpha_box(img)
-            iw, ih = img.size
-        extra = f" rot {rot:g}deg" if rot else ""
-        if ab:
-            ax0, ay0, ax1, ay1 = x + ab[0], y + ab[1], x + ab[2], y + ab[3]
-        else:
-            ax0 = ay0 = ax1 = ay1 = 0
-        over = {k: v for k, v in (("L", -ax0), ("T", -ay0), ("R", ax1 - W), ("B", ay1 - H)) if v > 0}
-        clip = "  CLIPPED " + ",".join(f"{k}{v}" for k, v in over.items()) if over else ""
-        print(f"{label:<22} {path.name[:40]:<40} {how:<18} ({x}, {y}) {iw}x{ih}{extra}{clip}")
-        toks, num, leftover = split_tail(path.stem, elements[u][slot], vocab[0])
-        record.append(
-            {
-                "label": label,
-                "slot": slot,
-                "viewpoint": vp,
-                "uniform": u,
-                "requirement": req,
-                "element": elements[u][slot],
-                "file": str(path),
-                "status": "placed",
-                "number_requested": number[u],
-                "number_found": num,
-                "player_requested": player[u],
-                "player_found": " ".join(leftover) or None,
-                "tokens_requested": sorted(want[u]),
-                "tokens_found": sorted(toks),
-                "at": [x, y],
-                "size": [iw, ih],
-                "scale": float(p.get("scale", 1.0)),
-                "rotation": rot,
-                "artwork_bbox": [ax0, ay0, ax1, ay1],
-                "clipped": over,
-            }
-        )
+    print_plan(plan)
+    missing = plan.missing
+    record = [p for p in plan.placements if p["status"] in ("placed", "missing", "skipped")]
 
     def dump(written):
         """Write the --json result if one was asked for; `written` says whether the PNG was saved."""
@@ -560,9 +816,10 @@ def main():
                     "view": args.view,
                     "team": args.team,
                     "season": args.season,
-                    "shell_rule": shell,
+                    "shell_rule": plan.shell,
                     "canvas": [W, H],
                     "output": str(args.out) if written else None,
+                    "fingerprint": fingerprint(plan) if written else None,
                     "missing": [{"label": label, "reason": reason} for label, reason in missing],
                     "placements": record,
                 },
@@ -582,6 +839,9 @@ def main():
     canvas.save(out, dpi=(DPI, DPI))
     dump(True)
     print(f"\nWrote {out}")
+    if args.pictures:
+        for f in save_pictures(canvas, Path(args.pictures) / fingerprint(plan)):
+            print(f"Wrote {f}")
 
     if args.diff:
         ref_path = Path(args.diff)

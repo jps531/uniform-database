@@ -170,6 +170,7 @@ command line.
 | A pairing the golden planner gets wrong | `golden/pairings.yaml`, not `manifest.yaml`, which `golden_plan.py` overwrites. |
 | The golden plan (`manifest.yaml`), or any artwork the fixture copies | A refreshed `golden/fixture/`, committed with the change ([docs/golden_suite.md](docs/golden_suite.md), section 3). CI can't tell a stale fixture from a current one. |
 | A script, a command or an option | Its module docstring, CLAUDE.md's "Commands", README.md wherever it shows the command, and its tests in `tests/test_<script>.py`, which must keep it at 95% or more. |
+| What `compose.py` draws for the same files and layout | Its `VERSION`, and `tests/data/composer_v{VERSION}.webp` (delete the old one and run `tests/test_compose.py`, which saves the new one to look at). |
 | A new script | A `tests/test_<script>.py`; `coverage_gate.py` fails any script under 95%, including one with no tests. It takes `--root`, reads artwork through `common.assets_root`, and uses `common.py`'s helpers, not copies of them. Its tests draw artwork under the throwaway project's `assets/` (the `assets` fixture). |
 | A helper in `scripts/pipeline/common.py` | `tests/test_common.py`, and every script that calls it: a change there changes all of them. |
 | How the pipeline behaves (resolution, ranking, nesting rules) | The section of docs/reference.md that describes it (and CLAUDE.md if it touches a safety rule), and "Tried and reversed" if it undoes an earlier choice. |

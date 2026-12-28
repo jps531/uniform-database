@@ -341,7 +341,8 @@ minus everything that isn't design:
 `--hat`…) plus a `2` form for combo views (`--jersey2`, `--number2`); the
 template decides which it needs. `--with TOKEN` requires a token,
 `--player SURNAME` picks between same-number files, `--season YEAR` applies
-the team's shell rule, `--json` writes a structured result.
+the team's shell rule, `--json` writes a structured result, `--pictures`
+saves the web pictures.
 
 **Candidate ranking:** requested number → every `--with` token → requested
 player → FEWEST unrequested tokens → `default` form → filename. With
@@ -349,6 +350,20 @@ player → FEWEST unrequested tokens → `default` form → filename. With
 requested, unless `--with` names a shell. Ranking on
 number alone once picked `… Grad NCAA.png` over the plain file because a space
 sorts before a period.
+
+**Recipes.** Other scripts import `compose.py`. A `Composer` plans a view of
+one or two `Kit`s, `draw()` pastes it and `save_pictures()` saves it as WebP
+with 1600, 800 and 400 pixel longest sides. A plan's recipe is all that
+decides the finished picture: the canvas, each file's sha256 with its
+position, scale and rotation, the sizes saved, and `VERSION`. Its
+`fingerprint()` names the picture, so games that look alike share one and a
+changed drawing or layout makes a new one. Raise `VERSION` when a change to
+the drawing code makes the same recipe come out differently; a test compares
+a small drawing with `tests/data/composer_v{VERSION}.webp`.
+
+**Which views fit.** `Composer.views()` lists a combination's views: those
+that show every slot of each uniform, in its jersey's sleeve cut. The rules
+are `compose.constraints()`, which the golden planner uses too.
 
 **Templates** (`view_templates.yaml`, 48): football 8, baseball 8, softball 4,
 men's and women's basketball 6 each, soccer 10, volleyball 6.
@@ -359,9 +374,9 @@ men's and women's basketball 6 each, soccer 10, volleyball 6.
 - Cut variants (`-tq`, baseball only; `-ls`, soccer) exist because those
   eras sit on different canvases. Folded templates (`volleyball-jersey`,
   `volleyball-combo`, `soccer-condensed-combo`) accept any cut.
-- **Choosing the wrong cut variant clips silently** — the site must select
-  the view from the element's era, e.g. a long-sleeve keeper needs
-  `soccer-combo-ls`.
+- **Choosing the wrong cut variant clips silently**, so take a combination's
+  views from `Composer.views()`, which goes by the jersey's era: a
+  long-sleeve keeper needs `soccer-combo-ls`.
 - z-order: shorts under jersey except in condensed views; shorts front over
   back; the uniform-2 inset above uniform 1.
 

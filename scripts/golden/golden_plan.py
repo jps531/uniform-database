@@ -45,12 +45,11 @@ they are matched against each era's size AFTER its scale factor: the
 CLOSEST within the config's `tolerance`, as every script matches eras.
 
 Some templates constrain which eras may appear. Those rules are in
-CONSTRAINTS below and are printed in PLAN.md so you can check them.
+compose.constraints() and are printed in PLAN.md so you can check them.
 """
 
 import argparse
 import json
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -78,7 +77,7 @@ from common import (  # noqa: E402
     sport_dir,
     tolerance,
 )
-from compose import load_vocab, split_tail  # noqa: E402
+from compose import constraints, load_vocab, split_tail  # noqa: E402
 
 # The header golden/manifest.yaml is written with. A re-plan reproduces it,
 # warning included.
@@ -92,44 +91,6 @@ MANIFEST_HEADER = """\
 # golden/pairings.yaml, which the planner reads.
 
 """
-
-
-# --------------------------------------------------------------------------
-# Per-template era constraints. Anything not listed here may use any era.
-#   cut:    jersey era the uniform must have
-#   no_cut: jersey eras the uniform must NOT have (its variant covers them)
-#   keeper: True = a Keeper element, False = a field element
-# --------------------------------------------------------------------------
-def constraints(view, sport, names):
-    """Era rules a template imposes, as {uniform: {rule: value}} (see the table above).
-
-    `names` is every template name for the sport: a view whose `-tq` or `-ls`
-    sibling exists must leave that cut to the sibling.
-    """
-    c = defaultdict(dict)
-    if sport in ("baseball", "softball"):
-        if view.endswith("-tq"):
-            c[1]["cut"] = {"tq"}
-        elif f"{view}-tq" in names:
-            c[1]["no_cut"] = {"tq"}
-    if sport == "soccer":
-        if "combo" in view:
-            c[1].update(keeper=False, cut={"ss"})
-            c[2]["keeper"] = True
-            if view.endswith("-ls"):
-                c[2]["cut"] = {"ls"}
-            elif f"{view}-ls" in names:
-                c[2]["cut"] = {"ss"}
-        elif view.endswith("-ls"):
-            c[1]["cut"] = {"ls"}
-        elif f"{view}-ls" in names:
-            c[1]["no_cut"] = {"ls"}
-    if sport == "volleyball":
-        m = re.search(r"-(ss|ls)-(ss|ls)$", view)
-        if m:
-            c[1]["cut"] = {m.group(1)}
-            c[2]["cut"] = {m.group(2)}
-    return c
 
 
 def describe(c):
