@@ -37,7 +37,7 @@ the golden suite uses, so CI can run it.
 | Path | What it is |
 |---|---|
 | `assets/` | The artwork, not tracked: see below |
-| `db/` | The Postgres schema (Drizzle) and its migrations: [docs/schema.md](docs/schema.md) |
+| `db/` | The Postgres schema (Drizzle) and its migrations: [docs/schema.md](docs/schema.md), drawn in [docs/schema_diagram.md](docs/schema_diagram.md) |
 | `configs/` | Everything the pipeline knows, as YAML: canvases and era profiles, the 54 view templates, slots and colorways, and each sport's token vocabulary |
 | `scripts/` | The Python asset pipeline, in four folders: `pipeline/` (standardize, crop, compose, and `common.py`, the helpers they all share), `migration/` (bringing new artwork and marks in, and checking it), `golden/` (the golden suite), `publish/` (uploading artwork to the image bucket), `database/` (loading elements, and importing games and what was worn in them, into Postgres) |
 | `golden/` | The golden suite's approved plan (`manifest.yaml`, `PLAN.md`), known pairings, and `fixture/`: a copy of the artwork the suite needs, so CI can run it. Renders go to `golden/run/`, which isn't tracked |

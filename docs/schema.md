@@ -4,6 +4,8 @@ The site's Postgres database, defined with Drizzle in `db/schema.ts`. Its
 migrations are generated into `db/migrations/`. This page explains the
 tables and the decisions behind them; the schema file has a comment on
 every table and on the columns that need one.
+[schema_diagram.md](schema_diagram.md) draws every table and how they
+connect; it is written from the schema, never by hand.
 
 **Status:** four loaders write to it: every element and artwork file
 from the inventory (`scripts/database/elements.py`), Raleigh's and
@@ -1600,7 +1602,11 @@ npm run typecheck
 npm run generate -- --name what_changed
 ```
 
-Commit the schema and the migration together. `0000_init.sql` is the whole
+`npm run generate` also rewrites the diagram, `docs/schema_diagram.md`
+(`npm run diagram` does that alone). A new table needs a group in
+`db/diagram.mjs`, which stops until it has one.
+
+Commit the schema, the migration and the diagram together. `0000_init.sql` is the whole
 schema as it stood before the first deployment, the 26 migrations before it
 combined. Never edit a migration already merged, or combine them again: a
 deployed database has already run them, so each change is a new one.
@@ -1609,4 +1615,4 @@ Read what Drizzle generates before committing it. It can write a statement
 ahead of one it needs (a view before the view it reads), and can't declare
 everything (a deferrable constraint). `0000_init.sql` notes the two places
 it was changed by hand for that. CI regenerates and fails if the
-schema has a change no migration covers.
+schema has a change no migration covers, or the diagram is out of date.
