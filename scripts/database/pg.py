@@ -20,7 +20,8 @@ from publish import slug  # noqa: E402
 
 # What a load that can change a uniform picture says once it is written.
 PICTURES = (
-    "Uniform pictures may be out of date: scripts/publish/pictures.py says how many, and draws them with --apply."
+    "Uniform pictures may be out of date: scripts/publish/pictures.py says how many, and draws them with --apply.\n"
+    "data/worn.yaml may be too: scripts/database/worn.py says, once every program is loaded."
 )
 SPRING = ("baseball", "softball")  # a season's year is the one its school year ends in
 
