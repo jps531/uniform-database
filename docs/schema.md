@@ -673,9 +673,10 @@ rows, mapped to the drawn elements, with:
   drawn by their season: the 1980-1983 jerseys are 1973's.
 - **Held rows and `by_game`.** The 1996 interlocking helmet, worn again in
   2023, 2025 and 2026, and the 2000 white helmet, worn again in 2025 and
-  2026, are held. The "2011 Music City Bowl" helmet row is `2011 Maroon
-  Matte B` in 2011 and `2012 Maroon Matte B` in 2012, and with `by_game`
-  the 2014 bowl takes `2011 Maroon Matte B` again: a row's `by_game` gives
+  2026, are held, as are the 2015 black jersey and pants, back for the 2017
+  UMass game after `2016 Black`. The "2011 Music City Bowl" helmet row is
+  `2011 Maroon Matte B` in 2011 and `2012 Maroon Matte B` in 2012, and with
+  `by_game` the 2014 bowl takes `2011 Maroon Matte B` again: a row's `by_game` gives
   a game, by date, any of its listed elements, so an older piece can come
   back in any later game.
 - **Bowls.** A bowl jersey's old row is its base jersey, and the patch
@@ -693,7 +694,7 @@ rows, mapped to the drawn elements, with:
   in the 2020 opener, and #1 Kelley Jones from the 2026 LSU game on
   (Kamario Taylor before).
 
-Loaded into a scratch database: 566 appearances, 161 combinations (from
+Loaded into a scratch database: 566 appearances, 162 combinations (from
 242 old ones), 21 bowl patches and 73 number rules, every appearance
 numbered with its player (31 players); a second run changed nothing.
 
