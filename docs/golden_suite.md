@@ -2,8 +2,8 @@
 
 One composition per template per era, drawn from real elements, rendered and
 checked so every layout is seen working at least once before the site relies
-on it. Every era of every placement is covered — 90 of 90 archive-wide, 48 of
-48 templates — and clipping is judged on ARTWORK, not padding.
+on it. Every era of every placement is covered — 90 of 90 archive-wide, 54 of
+54 templates — and clipping is judged on ARTWORK, not padding.
 
 **Run it after ANY change to a template, canvas or profile.** It has caught
 a placement corrupted by a text replace, three templates with zero examples,

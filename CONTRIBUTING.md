@@ -164,7 +164,7 @@ command line.
 |---|---|
 | A colorway in any `modifiers_{sport}.yaml` | `configs/slots_global.yaml`. Cross-sport colour search reads the global list, which once drifted seven colorways behind. |
 | A token's `scope` or `kind` | Nothing else in config, but re-run `nest_elements.py --sport S` as a dry run: scope decides whether a token names the element or is stripped from it. |
-| A view template, a canvas or an era profile | Run the golden suite. If you added or removed a template, update the counts in CLAUDE.md, docs/reference.md and README.md. |
+| A view template, a canvas or an era profile | Run the golden suite. If you added or removed a template, update the counts in CLAUDE.md, docs/reference.md, docs/golden_suite.md and README.md, and `pieces` if it shows one element by itself. |
 | The canvas of anything a cropped football view is sized from | That view's canvas, which was derived from element extents. Anchors keep everything else still. |
 | An outline or stroke in the artwork | Re-measure the profile (`standardize.py survey`): restyling moves the content bounding box. |
 | A pairing the golden planner gets wrong | `golden/pairings.yaml`, not `manifest.yaml`, which `golden_plan.py` overwrites. |

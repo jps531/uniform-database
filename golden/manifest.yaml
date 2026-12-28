@@ -34,6 +34,54 @@
   covers:
   - '#1 jersey/back tq'
   - '#1 jersey/front tq'
+- id: baseball--diamond-hat--01
+  approved: true
+  sport: baseball
+  view: diamond-hat
+  team: Mississippi State
+  uniform1:
+    hat: 1976 Maroon
+  number: null
+  expect_eras:
+    1/hat/front: classic
+  covers:
+  - '#1 hat/front classic'
+- id: baseball--diamond-hat--02
+  approved: true
+  sport: baseball
+  view: diamond-hat
+  team: Mississippi State
+  uniform1:
+    hat: 2026 Gray
+  number: null
+  expect_eras:
+    1/hat/front: modern
+  covers:
+  - '#1 hat/front modern'
+- id: baseball--diamond-pants--01
+  approved: true
+  sport: baseball
+  view: diamond-pants
+  team: Mississippi State
+  uniform1:
+    pants: 1977 Gray
+  number: null
+  expect_eras:
+    1/pants/left: blt
+  covers:
+  - '#1 pants/left blt'
+- id: baseball--diamond-pants--02
+  approved: true
+  sport: baseball
+  view: diamond-pants
+  team: Mississippi State
+  uniform1:
+    pants: 2026 Gray
+  number: null
+  expect_eras:
+    1/pants/left: std
+  covers:
+  - '#1 pants/left std'
 - id: baseball--baseball-full--01
   approved: true
   sport: baseball
@@ -1132,6 +1180,90 @@
   - '#1 helmet/front C'
   - '#1 helmet/left C'
   - '#1 helmet/right C'
+- id: football--helmets-2--01
+  approved: true
+  sport: football
+  view: helmets-2
+  team: Mississippi State
+  uniform1:
+    helmet: 1939 Maroon
+  number: null
+  expect_eras:
+    1/helmet/left: A
+    1/helmet/right: A
+  covers:
+  - '#1 helmet/left A'
+  - '#1 helmet/right A'
+- id: football--helmets-2--02
+  approved: true
+  sport: football
+  view: helmets-2
+  team: Mississippi State
+  uniform1:
+    helmet: 1949 White
+  number: null
+  expect_eras:
+    1/helmet/left: B
+    1/helmet/right: B
+  covers:
+  - '#1 helmet/left B'
+  - '#1 helmet/right B'
+- id: football--helmets-2--03
+  approved: true
+  sport: football
+  view: helmets-2
+  team: Mississippi State
+  uniform1:
+    helmet: 1972 White
+  number: null
+  expect_eras:
+    1/helmet/left: C
+    1/helmet/right: C
+  covers:
+  - '#1 helmet/left C'
+  - '#1 helmet/right C'
+- id: football--helmets-2--04
+  approved: true
+  sport: football
+  view: helmets-2
+  team: Mississippi State
+  uniform1:
+    helmet: 2008 White BCA
+  number: null
+  expect_eras:
+    1/helmet/left: D
+    1/helmet/right: D
+  covers:
+  - '#1 helmet/left D'
+  - '#1 helmet/right D'
+- id: football--helmets-2--05
+  approved: true
+  sport: football
+  view: helmets-2
+  team: Mississippi State
+  uniform1:
+    helmet: 2014 Maroon DWS100
+  number: null
+  expect_eras:
+    1/helmet/left: E
+    1/helmet/right: E
+  covers:
+  - '#1 helmet/left E'
+  - '#1 helmet/right E'
+- id: football--helmets-2--06
+  approved: true
+  sport: football
+  view: helmets-2
+  team: Mississippi State
+  uniform1:
+    helmet: 2025 Black
+  number: null
+  expect_eras:
+    1/helmet/left: F
+    1/helmet/right: F
+  covers:
+  - '#1 helmet/left F'
+  - '#1 helmet/right F'
 - id: football--jersey-full--01
   approved: true
   sport: football
@@ -1321,6 +1453,30 @@
   covers:
   - '#1 helmet/icon all'
   - '#1 jersey/icon all'
+  - '#1 pants/icon all'
+- id: football--jersey-icon--01
+  approved: true
+  sport: football
+  view: jersey-icon
+  team: Mississippi State
+  uniform1:
+    jersey: 2025 Black
+  number: '0'
+  expect_eras:
+    1/jersey/icon: all
+  covers:
+  - '#1 jersey/icon all'
+- id: football--pants-icon--01
+  approved: true
+  sport: football
+  view: pants-icon
+  team: Mississippi State
+  uniform1:
+    pants: 2025 Black
+  number: null
+  expect_eras:
+    1/pants/icon: all
+  covers:
   - '#1 pants/icon all'
 - id: mens_basketball--mbk-jersey--01
   approved: true
@@ -1896,6 +2052,20 @@
   - '#2 jersey/front ls'
   - '#2 shorts/back all'
   - '#2 shorts/front all'
+- id: softball--diamond-jersey--01
+  approved: true
+  sport: softball
+  view: diamond-jersey
+  team: Mississippi State
+  uniform1:
+    jersey: 2026 Gray
+  number: '4'
+  expect_eras:
+    1/jersey/front: std
+    1/jersey/back: std
+  covers:
+  - '#1 jersey/back std'
+  - '#1 jersey/front std'
 - id: softball--diamond-pants--01
   approved: true
   sport: softball

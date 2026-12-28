@@ -21,7 +21,8 @@ draw() to it (test_drawing_is_pinned_to_the_version); nothing checks
 save_pictures().
 
 VIEWS. views() lists the layouts that show a whole combination and fit its
-sleeve cut. The wrong cut would clip silently (`-tq`, `-ls`).
+sleeve cut. The wrong cut would clip silently (`-tq`, `-ls`). piece() is
+the picture that stands for one element by itself.
 
     uv sync
 
@@ -411,11 +412,9 @@ class Composer:
         self.vocab = load_vocab(root, sport)
         self.order = shell_order(root, sport)
         self.rules, self.teams = load_shell_rules(root, sport), load_teams(root)
-        self.templates = {
-            t["view_kind"]: t
-            for t in load_yaml(root / "configs" / "view_templates.yaml")["templates"]
-            if t["sport"] == sport
-        }
+        layouts = load_yaml(root / "configs" / "view_templates.yaml")
+        self.templates = {t["view_kind"]: t for t in layouts["templates"] if t["sport"] == sport}
+        self.pieces = layouts.get("pieces", {}).get(sport, {})
 
     def template(self, view: str) -> dict:
         """The sport's template for this view; exits if there is none."""
@@ -512,16 +511,22 @@ class Composer:
         found = match_era(profile, size, tolerance(self.cfg), post_scale=True) if size else None
         return found["era"] if found else None
 
+    def fits(self, team: str, view: str, kits: dict) -> bool:
+        """Whether a view is laid out for these kits' jerseys: their sleeve cuts, and a keeper's or a field player's (constraints())."""
+        for u, r in constraints(view, self.sport, self.templates).items():
+            cut = self.cut(team, kits[u])
+            keeper = "Keeper" in kits[u].elements.get("jersey", "").split()
+            if cut not in r.get("cut", {cut}) or cut in r.get("no_cut", ()) or keeper != r.get("keeper", keeper):
+                return False
+        return True
+
     def views(self, team: str, kits: dict) -> list:
         """The views that show a whole combination and fit it, in the config's order.
 
         Whole: every slot of each uniform the view places, so a one-piece
         view (helmets-3) is left out, and a combo is in only when there is a
-        second kit. Fits: its jerseys are the cut the view is laid out for
-        (constraints()).
+        second kit. Fits: see fits().
         """
-        cuts = {u: self.cut(team, k) for u, k in kits.items()}
-        keepers = {u: "Keeper" in k.elements.get("jersey", "").split() for u, k in kits.items()}
         out = []
         for view, tpl in self.templates.items():
             placed = defaultdict(set)
@@ -529,15 +534,43 @@ class Composer:
                 placed[p.get("uniform", 1)].add(p["slot"])
             if any(u not in kits or placed[u] != set(kits[u].elements) for u in placed):
                 continue
-            rules = constraints(view, self.sport, self.templates)
-            if all(
-                cuts[u] in r.get("cut", {cuts[u]})
-                and cuts[u] not in r.get("no_cut", ())
-                and keepers[u] == r.get("keeper", keepers[u])
-                for u, r in rules.items()
-            ):
+            if self.fits(team, view, kits):
                 out.append(view)
         return out
+
+    def piece(self, team: str, slot: str, element: str, worn=()) -> Plan | None:
+        """The one picture that stands for an element by itself, as a history page shows it; None if nothing is drawn.
+
+        The view is the first in the config's `pieces` that fits the
+        element and has every drawing it needs. Of the numbers drawn in all
+        of its views, the plainest wins: no patch where there is a drawing
+        without one, then the number `worn` lists first ((number, surname)
+        pairs, most games first), then the lowest. The shell is the one its
+        first season calls for.
+        """
+        first = int(element[:4]) if element[:4].isdigit() else None
+        for view in self.pieces.get(slot, ()):
+            if not self.fits(team, view, {1: Kit({slot: element})}):
+                continue
+            viewpoints = {p["viewpoint"] for p in self.templates[view]["placements"]}
+            drawn = {n for vp in viewpoints for n in self.numbers(team, slot, vp, element)}
+            tries = [*worn, *((n, None) for n in sorted(drawn, key=lambda n: (len(n), n))), (None, None)]
+            plans = [self.plan(team, view, {1: Kit({slot: element}, n, who)}, first) for n, who in tries]
+            whole = [p for p in plans if not p.missing]
+            if whole:
+                return min(whole, key=self.extras)
+        return None
+
+    def numbers(self, team: str, slot: str, viewpoint: str, element: str) -> set:
+        """The numbers an element is drawn with in one view."""
+        sport = sport_dir(assets_root(self.root), self.sport)
+        folder = sport / team / f"{self.slots[slot]} {viewpoint.title()}" / element
+        return {n for f in pngs(folder, recursive=False) if (n := split_tail(f.stem, element, self.vocab[0])[1])}
+
+    def extras(self, plan: Plan) -> int:
+        """How many patches and variations a plan's files show that nobody asked for; a shell or a style isn't one."""
+        placed = [p for p in plan.placements if p["status"] == "placed"]
+        return len({t for p in placed for t in p["tokens_found"]} - self.vocab[1])
 
 
 def recipe(plan: Plan, shas: dict | None = None) -> dict:

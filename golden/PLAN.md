@@ -1,6 +1,6 @@
 # Golden example suite — plan
 
-**134 examples across 48 templates and 7 sports.** Every era of every viewpoint each template places appears in at least one example, drawn from real elements.
+**147 examples across 54 templates and 7 sports.** Every era of every viewpoint each template places appears in at least one example, drawn from real elements.
 
 Review this, edit `golden/manifest.yaml` (set `approved: false` to skip an example, or change any element), then run:
 
@@ -23,6 +23,18 @@ _Constraint: uniform 1: jersey tq only_
 | # | team | elements | eras covered |
 |---|---|---|---|
 | 1 | Mississippi State | jersey: 2015 Natural Wool **48** | jersey back **tq**, jersey front **tq** |
+
+### `diamond-hat` — 2 examples
+| # | team | elements | eras covered |
+|---|---|---|---|
+| 1 | Mississippi State | hat: 1976 Maroon | hat front **classic** |
+| 2 | Mississippi State | hat: 2026 Gray | hat front **modern** |
+
+### `diamond-pants` — 2 examples
+| # | team | elements | eras covered |
+|---|---|---|---|
+| 1 | Mississippi State | pants: 1977 Gray | pants left **blt** |
+| 2 | Mississippi State | pants: 2026 Gray | pants left **std** |
 
 ### `baseball-full` — 3 examples
 _Constraint: uniform 1: no tq jerseys_
@@ -133,6 +145,16 @@ _Constraint: uniform 1: jersey tq only_
 | 5 | Mississippi State | helmet: 1949 White | helmet back **BCD**, helmet front **B**, helmet left **B**, helmet right **B** |
 | 6 | Mississippi State | helmet: 1972 White | helmet back **BCD**, helmet front **C**, helmet left **C**, helmet right **C** |
 
+### `helmets-2` — 6 examples
+| # | team | elements | eras covered |
+|---|---|---|---|
+| 1 | Mississippi State | helmet: 1939 Maroon | helmet left **A**, helmet right **A** |
+| 2 | Mississippi State | helmet: 1949 White | helmet left **B**, helmet right **B** |
+| 3 | Mississippi State | helmet: 1972 White | helmet left **C**, helmet right **C** |
+| 4 | Mississippi State | helmet: 2008 White BCA | helmet left **D**, helmet right **D** |
+| 5 | Mississippi State | helmet: 2014 Maroon DWS100 | helmet left **E**, helmet right **E** |
+| 6 | Mississippi State | helmet: 2025 Black | helmet left **F**, helmet right **F** |
+
 ### `jersey-full` — 9 examples
 | # | team | elements | eras covered |
 |---|---|---|---|
@@ -160,6 +182,16 @@ _Constraint: uniform 1: jersey tq only_
 | # | team | elements | eras covered |
 |---|---|---|---|
 | 1 | Mississippi State | helmet: 2025 Black<br>jersey: 2025 Black **0**<br>pants: 2025 Black | helmet icon **all**, jersey icon **all**, pants icon **all** |
+
+### `jersey-icon` — 1 example
+| # | team | elements | eras covered |
+|---|---|---|---|
+| 1 | Mississippi State | jersey: 2025 Black **0** | jersey icon **all** |
+
+### `pants-icon` — 1 example
+| # | team | elements | eras covered |
+|---|---|---|---|
+| 1 | Mississippi State | pants: 2025 Black | pants icon **all** |
 
 
 ## Mens Basketball
@@ -284,6 +316,11 @@ _Constraint: uniform 1: jersey ss only, field jersey; uniform 2: jersey ls only,
 
 
 ## Softball
+
+### `diamond-jersey` — 1 example
+| # | team | elements | eras covered |
+|---|---|---|---|
+| 1 | Mississippi State | jersey: 2026 Gray **4** | jersey back **std**, jersey front **std** |
 
 ### `diamond-pants` — 2 examples
 | # | team | elements | eras covered |

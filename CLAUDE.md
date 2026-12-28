@@ -19,7 +19,7 @@ task touches before changing it.
 sports, from a Lightsail RDS MySQL 5.7 instance), Weebly prose crawled,
 blog-post seed list extracted, all PNG and PSD sources backed up.
 
-**The asset pipeline is done.** Seven sports standardized and verified, 48
+**The asset pipeline is done.** Seven sports standardized and verified, 54
 composition templates, every era of every viewpoint rendered and checked by
 the golden suite with zero defects. The element model — elements, eras,
 tokens with scope, form tokens, numbers, players — has held across all seven
@@ -175,7 +175,8 @@ Uniform Database/
 ├── db/                       the Postgres schema (Drizzle) and its migrations
 ├── configs/
 │   canvas_definitions.yaml   canvases, era profiles, assignments
-│   view_templates.yaml       composition layouts (48)
+│   view_templates.yaml       composition layouts (54), and the one that
+│                             shows each piece by itself (`pieces`)
 │   slots_global.yaml         slots, viewpoints, 31 colorways
 │   slots_hailstateunis.yaml  what a combination picks from, per sport
 │   teams.yaml                every team folder name, its old spellings,
