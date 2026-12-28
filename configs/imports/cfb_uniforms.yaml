@@ -411,7 +411,7 @@ programs:
       11: [2015 White]                                      # 2015 white jerseys
       12: [2014 White DWS100]                               # 2014 orange bowl white jerseys
       13: [2017 Maroon Veterans]                            # 2017 veterans day maroon jerseys
-      14: [2015 Black, 2016 Black]                          # 2015 black jerseys
+      14: { elements: [2015 Black], held: true }            # 2015 black jerseys (back for 2017 UMass, after 2016 Black)
       15: [2016 Black]                                      # 2016 black jerseys
       16: [2016 White Patriots]                             # 2016 patriots white jerseys
       17: [2014 Maroon DWS100]                              # 2014 dws 100 maroon jerseys
@@ -493,7 +493,7 @@ programs:
       9: [2016 Maroon Patriots]                             # 2016 patriots maroon pants
       10: [2016 Black]                                      # 2016 black pants
       11: [2017 Maroon Veterans]                            # 2017 veterans day maroon pants
-      12: [2015 Black, 2016 Black]                          # 2015 black pants
+      12: { elements: [2015 Black], held: true }            # 2015 black pants (back for 2017 UMass, after 2016 Black)
       13: [2015 Maroon]                                     # 2015 maroon pants
       14: [2015 White]                                      # 2015 white pants
       15: [2014 White]                                      # 2014 white pants
