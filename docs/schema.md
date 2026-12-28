@@ -1002,8 +1002,8 @@ conference records. 2020 is one game, in March 2021. Stadiums are from the box
 scores, as are two overtimes the schedule doesn't mark. The memberships are
 the American Southwest Conference in 2013 (Division III) and the Gulf South
 since (Division II). Every opponent has its conference, or its independence,
-for the seasons it was played, and the two no source names one for (Faith in
-2014, Fort Lauderdale in 2021) are unconfirmed. CollegeFootballData has 45 of
+for the seasons it was played; Faith's in 2014, which no source gives, is
+unconfirmed. CollegeFootballData has 45 of
 the games and agrees on every score; the box scores add up to the rest.
 Its opponents have no helmets recorded.
 

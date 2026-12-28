@@ -2739,15 +2739,13 @@ schools:
 
   Fort Lauderdale:
     all:
-      - { conference: Independent, first: 2021, last: 2021 } # https://www.si.com/college/2021/07/29/fort-lauderdale-football-chris-chambers: a member of the NCCAA, in no conference found
+      - { conference: Independent, first: 2021, last: 2021 } # the site owner; https://www.si.com/college/2021/07/29/fort-lauderdale-football-chris-chambers
     sports:
       football: [{ first: 2021, last: 2021 }, { first: 2026 }]
     levels:
       football: [{ level: Unknown, first: 2021, last: 2021 }, { level: Unknown, first: 2026 }]
-    unconfirmed:
-      football: [{ first: 2021, last: 2021, reason: none_named }, { first: 2026, reason: none_named }]
     football:
-      - { conference: Independent, first: 2026 } # https://uftlathletics.com/sports/football/schedule/2026
+      - { conference: Independent, first: 2026 } # the site owner; https://uftlathletics.com/sports/football/schedule/2026
 
   Fresno State:
     all:
