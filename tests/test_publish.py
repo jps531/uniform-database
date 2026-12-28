@@ -333,7 +333,7 @@ def test_build_venues():
 
 
 def test_sweep():
-    """Unreferenced prefixes wait 90 days, then every size goes; referenced ones leave the state; exports are kept."""
+    """Unreferenced prefixes wait 90 days, then every size goes; referenced ones leave the state; exports and pictures.py's pictures are kept."""
     today = dt.date(2026, 12, 16)
     stored = {
         "archive/a/11111111/original.png",
@@ -341,6 +341,7 @@ def test_sweep():
         "archive/b/22222222/original.png",
         "archive/c/33333333/original.png",
         "archive/d/44444444/original.png",
+        "archive/composed/football/raleigh/full/0123456789abcdef/1600.webp",
         "archive/export/v1/football.json",
         "archive/state/unreferenced.json",
     }

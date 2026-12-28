@@ -18,6 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
 import common  # noqa: E402
 from publish import slug  # noqa: E402
 
+# What a load that can change a uniform picture says once it is written.
+PICTURES = (
+    "Uniform pictures may be out of date: scripts/publish/pictures.py says how many, and draws them with --apply."
+)
 SPRING = ("baseball", "softball")  # a season's year is the one its school year ends in
 
 

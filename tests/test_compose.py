@@ -1118,3 +1118,33 @@ def test_piece_takes_the_view_of_its_cut(project):
     eras = {p.relative_to(assets_of(project)).as_posix(): "tq" for p in f}
     c = compose.Composer(project, "baseball", eras)
     assert shown(c.piece(MSU, "jersey", "2015 Natural"))[0] == "diamond-jersey-tq"
+
+
+def test_variations_are_one_file_for_each_set_of_patches(project):
+    """Each view's patches, alone and together, once: in the number worn most, else the lowest; a shell isn't one."""
+    for n in ("2015 Maroon Speed", "2015 Maroon Speedflex", "2015 Maroon Speedflex Banner", "2015 Maroon Speed Banner"):
+        put(project, "helmet", "right", "2015 Maroon", n)
+    c = compose.Composer(project, "football")
+    assert [(vp, f.stem) for vp, f in c.variations(MSU, "helmet", "2015 Maroon")] == [
+        ("right", "2015 Maroon Speedflex Banner")
+    ]
+    names = ("2026 Gray 4", "2026 Gray 4 NCAA", "2026 Gray 12 NCAA", "2026 Gray 4 Grad NCAA")
+    jerseys(project, "2026 Gray", *names)
+    put(project, "jersey", "icon", "2026 Gray", "2026 Gray NCAA", sport="Softball")
+    c = compose.Composer(project, "softball")
+
+    def stems(*worn):
+        """The files chosen, front then back."""
+        return [(vp, f.stem) for vp, f in c.variations(MSU, "jersey", "2026 Gray", [(n, None) for n in worn])]
+
+    both = [(vp, n) for vp in ("front", "back") for n in ("2026 Gray 4 Grad NCAA", "2026 Gray 4 NCAA")]
+    assert stems() == both
+    assert ("front", "2026 Gray 12 NCAA") in stems("12", "4")
+
+
+def test_a_drawing_by_itself(project):
+    """One file's plan is the file and nothing else."""
+    f = put(project, "jersey", "front", "2026 Gray", "2026 Gray 4 NCAA", sport="Softball")
+    with Image.open(f) as im:
+        plan = compose.Composer(project, "softball").drawing(MSU, "jersey", "front", "2026 Gray", f, im.size)
+        assert plan.view == "front" and compose.draw(plan).tobytes() == im.convert("RGBA").tobytes()
