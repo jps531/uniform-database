@@ -204,6 +204,31 @@ sources write to them:
   of its own.
 - `articles` and `game_articles`: write-ups linked to games.
 
+**Pictures.** The finished drawings `compose.py` makes, kept on the image
+bucket. Games that look alike share one.
+- `pictures`: one finished picture: its program, its view, `compose.py`'s
+  fingerprint of its drawings and layout, its size, and its folder on the
+  bucket. A row is added only once its files are uploaded, so every row can
+  be shown. A changed drawing makes a new row; one with no use left gets
+  `unused_since`, and is deleted 90 days later.
+- `appearance_pictures`: what a team wore in a game, one picture a view,
+  drawn with that game's number, patches and chosen files. A row marked
+  `keeper` shows the goalkeeper's or libero's kit alone; `with_combination_id`
+  is that kit's in a view of both. Each row names the combination it was
+  drawn for, so when a game's uniform is corrected its old picture stops
+  showing at once.
+- `element_pictures`: an element by itself, for the history pages. With no
+  `file_id` it is the one picture that stands for the element
+  (`docs/reference.md`, "One element by itself"); with one, it is that
+  drawing alone, for a patch or variation.
+- The view `combination_pictures` gives a combination's usual picture in
+  each view: the look worn in the most games, the earliest on a tie. The view
+  `game_pictures` gives the picture to show for each game: its own, or its
+  combination's usual one until its own is drawn. Then `own` is false, as the
+  number or patch may not be that day's.
+- An opponent known only by its helmet has no picture here: it shows the
+  helmet's own published file (`element_files.image_prefix`).
+
 **Legacy.**
 - `legacy_rows`: every row imported from the old MySQL database, keyed by
   schema, table and old id, with what it became (element, team, combination

@@ -169,6 +169,13 @@
       "when": 1798416799289,
       "tag": "0023_current_conferences",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798432052585,
+      "tag": "0024_uniform_pictures",
+      "breakpoints": true
     }
   ]
 }
