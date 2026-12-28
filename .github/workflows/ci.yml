@@ -46,11 +46,12 @@ jobs:
         run: npm ci
       - name: Typecheck
         run: npm run typecheck
-      - name: Migration matches the schema
+      # `generate` also rewrites the diagram (diagram.mjs).
+      - name: Migration and diagram match the schema
         run: |
           npm run generate
-          git status --porcelain -- migrations
-          test -z "$(git status --porcelain -- migrations)"
+          git status --porcelain -- migrations ../docs/schema_diagram.md
+          test -z "$(git status --porcelain -- migrations ../docs/schema_diagram.md)"
 
   checks:
     runs-on: ubuntu-24.04
