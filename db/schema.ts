@@ -4,7 +4,7 @@
  * DRAFT for review. docs/schema.md explains each table and the decisions
  * behind it; read it before changing one.
  *
- * Three groups of tables:
+ * Four groups of tables:
  *
  *   1. Who and what: sports, teams, programs, conferences, seasons and
  *      coaches (people, linked to seasons).
@@ -15,6 +15,8 @@
  *   3. Games: games, venues, tags, appearances (a team in a game),
  *      combinations (what it wore), articles, and legacy_rows, which records
  *      where every imported row came from in the old MySQL database.
+ *   4. Pictures: the finished drawings of uniforms worn and of single
+ *      elements, and which games, combinations and elements show each.
  *
  * Column names are camelCase here and snake_case in Postgres
  * (`casing: "snake_case"` in drizzle.config.ts).
@@ -1168,4 +1170,154 @@ export const appearanceNumbers = pgView("appearance_numbers", {
                  num_nonnulls(r.first_season, r.last_season) > 0 DESC, r.id
         LIMIT 1
       ) r`,
+);
+
+// ---------------------------------------------------------------- pictures
+
+/**
+ * A finished picture on the image bucket: one view (a `view_kind` of
+ * configs/view_templates.yaml) of what a program wore, drawn by compose.py.
+ * A row is added once its files are uploaded, so every row can be shown.
+ * `fingerprint` is compose.py's, of the drawings and the layout: games that
+ * look alike share a picture, and a changed drawing makes a new one.
+ */
+export const pictures = pgTable(
+  "pictures",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    programId: integer()
+      .notNull()
+      .references(() => programs.id),
+    /**
+     * `jersey-full`, `soccer-combo-ls`; or a viewpoint (`front`) for one drawing by itself, which has no layout.
+     */
+    view: text().notNull(),
+    fingerprint: text().notNull(),
+    /** The size it was drawn at, for its shape. The files saved are no longer than 1600, 800 and 400 pixels. */
+    width: integer().notNull(),
+    height: integer().notNull(),
+    /** Its folder on the bucket, ending in `/`; the files are `1600.webp`, `800.webp` and `400.webp`. */
+    imagePrefix: text().notNull().unique(),
+    /** The day it was found to have no use left; it is deleted 90 days later. Null while something uses it. */
+    unusedSince: date(),
+  },
+  (t) => [
+    unique().on(t.programId, t.view, t.fingerprint),
+    unique().on(t.id, t.view), // for appearance_pictures' foreign key
+    check("picture_fingerprint", sql`${t.fingerprint} ~ '^[0-9a-f]{16}$'`),
+    check("picture_size", sql`${t.width} > 0 AND ${t.height} > 0`),
+    check("picture_prefix", sql`${t.imagePrefix} ~ '^[^/].*/$'`),
+  ],
+);
+
+/**
+ * What a team wore in a game, drawn with that game's number, patches and
+ * chosen files: one picture a view. `combinationId` is the combination it
+ * was drawn for, and `withCombinationId` the goalkeeper's or libero's in a
+ * view that shows both. When a correction changes the game's combination
+ * the row no longer matches, and isn't shown (`game_pictures`), until it is
+ * drawn again.
+ */
+export const appearancePictures = pgTable(
+  "appearance_pictures",
+  {
+    appearanceId: integer()
+      .notNull()
+      .references(() => appearances.id, { onDelete: "cascade" }),
+    /** Whether it shows the goalkeeper's or libero's kit by itself (`appearance_keepers`). */
+    keeper: boolean().notNull().default(false),
+    /** The picture's view, so an appearance has one a view. */
+    view: text().notNull(),
+    combinationId: integer()
+      .notNull()
+      .references(() => combinations.id, { onDelete: "cascade" }),
+    withCombinationId: integer().references(() => combinations.id, { onDelete: "cascade" }),
+    pictureId: integer().notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.appearanceId, t.keeper, t.view] }),
+    foreignKey({ columns: [t.pictureId, t.view], foreignColumns: [pictures.id, pictures.view], name: "appearance_pictures_picture_fk" }),
+    index().on(t.pictureId),
+    index().on(t.combinationId),
+    index().on(t.withCombinationId),
+    check("keeper_alone", sql`NOT ${t.keeper} OR ${t.withCombinationId} IS NULL`),
+  ],
+);
+
+/**
+ * An element by itself, for its history page. With no `fileId`, the one
+ * picture that stands for it (compose.py's `piece()`); with one, that
+ * drawing alone, for a patch or variation: only the side that differs. The
+ * file must be one of the element's; the command that draws them checks.
+ */
+export const elementPictures = pgTable(
+  "element_pictures",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    elementId: integer()
+      .notNull()
+      .references(() => elements.id, { onDelete: "cascade" }),
+    fileId: integer().references(() => elementFiles.id, { onDelete: "cascade" }),
+    pictureId: integer()
+      .notNull()
+      .references(() => pictures.id),
+  },
+  (t) => [
+    unique().on(t.elementId, t.fileId).nullsNotDistinct(),
+    index().on(t.fileId),
+    index().on(t.pictureId),
+  ],
+);
+
+/**
+ * A combination's usual picture in each view: the look worn in the most
+ * games, the earliest worn on a tie. A goalkeeper's kit is a combination of
+ * its own here. A view showing two kits has a row for each pair
+ * (`withCombinationId`); a combination's own page wants those without.
+ */
+export const combinationPictures = pgView("combination_pictures", {
+  combinationId: integer().notNull(),
+  withCombinationId: integer(),
+  view: text().notNull(),
+  pictureId: integer().notNull(),
+  /** How many games show this picture. */
+  games: integer().notNull(),
+}).as(
+  sql`SELECT DISTINCT ON (ap.combination_id, ap.with_combination_id, ap.view)
+             ap.combination_id, ap.with_combination_id, ap.view, ap.picture_id, count(*)::int AS games
+      FROM appearance_pictures ap
+      JOIN appearances a ON a.id = ap.appearance_id
+      JOIN games g ON g.id = a.game_id
+      LEFT JOIN appearance_keepers k ON k.appearance_id = a.id
+      WHERE ap.combination_id = CASE WHEN ap.keeper THEN k.combination_id ELSE a.combination_id END
+        AND (ap.with_combination_id IS NULL OR ap.with_combination_id = k.combination_id)
+      GROUP BY ap.combination_id, ap.with_combination_id, ap.view, ap.picture_id
+      ORDER BY ap.combination_id, ap.with_combination_id, ap.view, count(*) DESC, min(g.played_on), ap.picture_id`,
+);
+
+/**
+ * The picture to show for each appearance in each view: its own, or its
+ * combination's usual one until its own is drawn (`own` false: the number
+ * or patch may not be that day's). A combination never drawn has no row.
+ */
+export const gamePictures = pgView("game_pictures", {
+  appearanceId: integer().notNull(),
+  keeper: boolean().notNull(),
+  view: text().notNull(),
+  pictureId: integer().notNull(),
+  own: boolean().notNull(),
+}).as(
+  sql`SELECT w.appearance_id, w.keeper, c.view, COALESCE(ap.picture_id, c.picture_id) AS picture_id,
+             ap.picture_id IS NOT NULL AS own
+      FROM (
+        SELECT a.id AS appearance_id, false AS keeper, a.combination_id, k.combination_id AS with_id
+        FROM appearances a LEFT JOIN appearance_keepers k ON k.appearance_id = a.id
+        UNION ALL
+        SELECT appearance_id, true, combination_id, NULL FROM appearance_keepers
+      ) w
+      JOIN combination_pictures c ON c.combination_id = w.combination_id
+        AND (c.with_combination_id IS NULL OR c.with_combination_id = w.with_id)
+      LEFT JOIN appearance_pictures ap ON ap.appearance_id = w.appearance_id AND ap.keeper = w.keeper
+        AND ap.view = c.view AND ap.combination_id = c.combination_id
+        AND ap.with_combination_id IS NOT DISTINCT FROM c.with_combination_id`,
 );
