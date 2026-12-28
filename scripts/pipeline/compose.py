@@ -415,6 +415,7 @@ class Composer:
         layouts = load_yaml(root / "configs" / "view_templates.yaml")
         self.templates = {t["view_kind"]: t for t in layouts["templates"] if t["sport"] == sport}
         self.pieces = layouts.get("pieces", {}).get(sport, {})
+        self.plain = self.vocab[1] | set(layouts.get("piece_patches", ()))
 
     def template(self, view: str) -> dict:
         """The sport's template for this view; exits if there is none."""
@@ -544,7 +545,8 @@ class Composer:
         The view is the first in the config's `pieces` that fits the
         element and has every drawing it needs. Of the numbers drawn in all
         of its views, the plainest wins: no patch where there is a drawing
-        without one, then the number `worn` lists first ((number, surname)
+        without one (the config's `piece_patches` don't count as patches),
+        then the number `worn` lists first ((number, surname)
         pairs, most games first), then the lowest. The shell is the one its
         first season calls for.
         """
@@ -568,9 +570,9 @@ class Composer:
         return {n for f in pngs(folder, recursive=False) if (n := split_tail(f.stem, element, self.vocab[0])[1])}
 
     def extras(self, plan: Plan) -> int:
-        """How many patches and variations a plan's files show that nobody asked for; a shell or a style isn't one."""
+        """How many patches and variations a plan's files show, not counting shells, styles and `piece_patches`."""
         placed = [p for p in plan.placements if p["status"] == "placed"]
-        return len({t for p in placed for t in p["tokens_found"]} - self.vocab[1])
+        return len({t for p in placed for t in p["tokens_found"]} - self.plain)
 
 
 def recipe(plan: Plan, shas: dict | None = None) -> dict:

@@ -50,6 +50,11 @@ pieces:
   volleyball:
     jersey: [volleyball-jersey]
 
+# Patches a piece may show by itself as if it had none, so the number worn
+# most is used even where it is only drawn with one. Any other patch gives
+# way to a number drawn without.
+piece_patches: [Grad]
+
 templates:
 
   - creator: hailstateunis
