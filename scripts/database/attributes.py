@@ -31,8 +31,26 @@ and element, the folder's name:
 A group (`stripe`, `logo`) takes one item or a list of them, `none`, or
 `yes` when that is all that is known. Its own yes/no is filled in. Under
 `with`, a patch or variation's labels replace the piece's when it was worn:
-a whole group at a time. An attribute not mentioned isn't labeled yet, and
+a whole group at a time. A part that can't apply (an M color, on a logo that
+isn't the M-State) is left out, and recorded as `none`. An attribute not mentioned isn't labeled yet, and
 the site says so; it never means `none`. Only reviewed labels belong here.
+
+VERSIONS. Where the drawings of one piece differ (its back came lettered A,
+B, C as the stickers changed), what isn't true of all of them says which:
+
+    2004 White:
+      back_bumper_style:
+        - {value: Blank, versions: [A]}
+        - {value: Bulldogs, versions: [B]}
+      sticker:
+        - {name: American flag}                 # on both
+        - {name: "SEC, pennant", versions: [B]} # so A has none of it
+
+A version is words of a drawing's name after the piece's own: `B`, `State`,
+or `Speedflex State` where the State of another helmet type differs. These
+are checked but NOT LOADED yet: the database can't say which version a game
+wore. The whole attribute or group waits, so the site counts the piece as
+not labeled with it rather than answer wrongly.
 
 CHECKS. Every piece must be in the inventory; every attribute and value
 approved for its slot; one value given where only one makes sense; and a
@@ -70,12 +88,14 @@ def values_of(given, colors: dict, patches: dict) -> dict:
     if given == "yes_no":
         return dict(YES_NO)
     named = {"colors": colors, "patches": patches}
+    if isinstance(given, list):  # names, each its own label
+        given = {v: v for v in given}
     listed = named[given] if isinstance(given, str) else {str(k): v for k, v in (given or {}).items()}
     return {**listed, NONE: "None"}
 
 
 def load_attributes(root: Path) -> dict:
-    """{slot: {key: {"label", "group", "part", "many", "order", "values"}}}, in the config's order; a group's own key has part None and its parts follow it."""
+    """{slot: {key: {"label", "group", "part", "many", "order", "only", "values"}}}, in the config's order; a group's own key has part None and its parts follow it."""
     ways = common.load_yaml(root / "configs" / "slots_global.yaml")["colorways"]
     colors = {k: (v or {}).get("label") or k.replace("_", " ").title() for k, v in ways.items()}
     patches = {}
@@ -100,6 +120,7 @@ def load_attributes(root: Path) -> dict:
                     "part": part,
                     "many": bool(e.get("many")),
                     "order": e.get("order") if e.get("many") else None,
+                    "only": e.get("only") or {},
                     "values": values_of(e["values"], colors, patches),
                 }
     return out
@@ -116,9 +137,10 @@ def text(value) -> str:
 class Reader:
     """Turns one piece's labels into rows, keeping what is wrong with them."""
 
-    def __init__(self, known: dict, where: str):
-        """`known` is the slot's attributes; `where` names the piece in a problem."""
+    def __init__(self, known: dict, where: str, drawn=()):
+        """`known` is the slot's attributes; `where` names the piece in a problem; `drawn` is its drawings, (view, words of the name after the piece's own)."""
         self.known, self.where, self.rows, self.problems = known, where, [], []
+        self.drawn, self.waiting = list(drawn), []
 
     def bad(self, line: str) -> None:
         """Keep a problem."""
@@ -136,6 +158,47 @@ class Reader:
             else:
                 self.rows.append((key, v, token, item, position))
 
+    def versions(self, key: str, given) -> set:
+        """The drawings some versions are, by their place in `drawn`; a problem for each version nothing is drawn as."""
+        found = set()
+        for v in given if isinstance(given, list) and given else [given]:
+            match = {i for i, (_, words) in enumerate(self.drawn) if v and set(str(v).split()) <= words}
+            if not match:
+                self.bad(f"{key}: nothing is drawn as version {v!r}.")
+            found |= match
+        return found
+
+    def varied(self, key: str, value: list, token) -> None:
+        """Check one attribute whose value differs by version: each drawing of those views has one value. Its rows wait."""
+        taken, kept = set(), len(self.rows)
+        for given in value:
+            if set(given) != {"value", "versions"}:
+                return self.bad(f"{key}, where versions differ, is a list of {{value, versions}}.")
+            these = self.versions(key, given["versions"])
+            if taken & these:
+                self.bad(f"{key}: {given['versions']} already has a value.")
+            taken |= these
+            self.put(key, given["value"], token)
+        views = {self.drawn[i][0] for i in taken}
+        if left := [
+            " ".join(sorted(words)) for i, (v, words) in enumerate(self.drawn) if v in views and i not in taken
+        ]:
+            self.bad(f"{key}: no value for {', '.join(sorted(set(left)))}.")
+        del self.rows[kept:]
+        self.waiting.append(key)
+
+    def inapplicable(self, key: str, parts: dict, item: dict, token, n: int) -> None:
+        """`none` for each part an item can't have (`only`), and a problem if it is given one. Unknown until the part it depends on is labeled."""
+        have = {part: [text(x) for x in (v if isinstance(v, list) else [v])] for part, v in item.items()}
+        for part, full in parts.items():
+            for other, allowed in self.known[full]["only"].items():
+                if other in have and not set(have[other]) & set(allowed):
+                    if part in item:
+                        self.bad(f"{key} has a {part} only where its {other} is {' or '.join(allowed)}.")
+                    else:
+                        self.put(full, NONE, token, n)
+                        have[part] = [NONE]
+
     def group(self, key: str, value, token) -> None:
         """The rows of a group: its yes/no, and each item's parts. `none` is none of every part."""
         parts = {a["part"]: k for k, a in self.known.items() if a["group"] == key and a["part"]}
@@ -148,13 +211,21 @@ class Reader:
         items = [items] if isinstance(items, dict) else items
         if not isinstance(items, list) or not all(isinstance(i, dict) and i for i in items) or value == []:
             return self.bad(f"{key} is `yes`, `none`, or its {', '.join(parts)}.")
+        kept = len(self.rows)
         self.put(key, "yes", token)
         for n, item in enumerate(items, 1):
+            if "versions" in item:
+                self.versions(key, item["versions"])
+                item = {part: v for part, v in item.items() if part != "versions"}
+            self.inapplicable(key, parts, item, token, n)
             for part, v in item.items():
                 if part in parts:
                     self.put(parts[part], v, token, n)
                 else:
                     self.bad(f"{key} has no {part!r}: only {', '.join(parts)}.")
+        if any("versions" in item for item in items):
+            del self.rows[kept:]
+            self.waiting.append(key)
 
     def read(self, labels: dict, token=None) -> None:
         """Every attribute of a piece, or of one of its variations."""
@@ -164,13 +235,24 @@ class Reader:
                 self.bad(f"{key!r} is not an attribute of its slot in {CONFIG}.")
             elif any(b["part"] and b["group"] == key for b in self.known.values()):
                 self.group(key, value, token)
+            elif isinstance(value, list) and value and all(isinstance(v, dict) for v in value):
+                self.varied(key, value, token)
             else:
                 self.put(key, value, token)
 
 
-def load_labels(root: Path, attributes: dict, built: dict) -> dict:
-    """{(team, sport, slot, element): [(attribute, value, token or None, item, position), …]}, checked against the pieces of elements.build."""
-    out, problems = {}, []
+def drawings(built: dict) -> dict:
+    """{piece: [(view, the words of a drawing's name after the piece's own, less any number)]}, of elements.build's files."""
+    out = {}
+    for f in built["files"]:
+        words = " ".join(filter(None, (f["form"], f["sequence"], *f["patches"]))).split()
+        out.setdefault(f["element"], []).append((f["viewpoint"], frozenset(words)))
+    return out
+
+
+def load_labels(root: Path, attributes: dict, built: dict, waiting: list | None = None) -> dict:
+    """{(team, sport, slot, element): [(attribute, value, token or None, item, position), …]}, checked against the pieces of elements.build. `waiting` gains each (piece, attribute) that differs by version, which has no rows."""
+    out, problems, drawn = {}, [], drawings(built)
     scoped = {s: {r[1] for r in rows if r[4] in elements.FILE_SCOPES} for s, rows in built["tokens"].items()}
     for path in sorted((root / LABELS).glob("*.yaml")):
         for sport, teams in (common.load_yaml(path) or {}).items():
@@ -184,7 +266,7 @@ def load_labels(root: Path, attributes: dict, built: dict) -> dict:
                         if key in out:
                             problems.append(f"{where}: labeled twice.")
                             continue
-                        r = Reader(attributes[slot], where)
+                        r = Reader(attributes[slot], where, drawn.get(key, ()))
                         r.read({k: v for k, v in labels.items() if k != "with"})
                         for token, changes in (labels.get("with") or {}).items():
                             if token not in scoped[sport]:
@@ -197,13 +279,15 @@ def load_labels(root: Path, attributes: dict, built: dict) -> dict:
                             r.bad(f"its name says {finish}, but it is labeled {said.pop()}.")
                         problems += r.problems
                         out[key] = r.rows
+                        if waiting is not None:
+                            waiting += [(key, a) for a in r.waiting]
     if problems:
         raise Problems(problems)
     return out
 
 
-def report(attributes: dict, labels: dict, built: dict, log=print) -> None:
-    """Print how many attributes there are, and how many pieces of each sport are labeled, of those with artwork in a sport's own tree (not an opponent's helmet)."""
+def report(attributes: dict, labels: dict, built: dict, waiting=(), log=print) -> None:
+    """Print how many attributes there are, and how many pieces of each sport are labeled, of those with artwork in a sport's own tree (not an opponent's helmet), and what waits for versions."""
     for slot, known in attributes.items():
         log(f"  {slot}: {len(known)} attributes")
     ours = {f["element"] for f in built["files"] if f["tree"] == "uniform"}
@@ -211,6 +295,10 @@ def report(attributes: dict, labels: dict, built: dict, log=print) -> None:
     log(f"{len(labels):,} of {len(ours):,} pieces labeled.")
     for sport in sorted(done):
         log(f"  {sport}: {done[sport]:,} of {pieces[sport]:,}")
+    if waiting:
+        log(
+            f"  {len(waiting)} attribute(s) of {len({k for k, _ in waiting})} piece(s) differ by version: not loaded yet."
+        )
 
 
 # ------------------------------------------------------------------ load
@@ -279,8 +367,9 @@ def main(argv=None, connector=connect) -> int:
     try:
         built = elements.build(root, root / args.inventory)
         attributes = load_attributes(root)
-        labels = load_labels(root, attributes, built)
-        report(attributes, labels, built)
+        waiting = []
+        labels = load_labels(root, attributes, built, waiting)
+        report(attributes, labels, built, waiting)
         if args.command == "check":
             return 0
         with connector(database_url(args)) as conn:

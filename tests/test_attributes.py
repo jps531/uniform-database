@@ -4,6 +4,8 @@ The load tests need a Postgres server (TEST_DATABASE_URL; see
 conftest.database) and skip without one.
 """
 
+import shutil
+
 import attributes
 import elements
 import psycopg
@@ -15,6 +17,11 @@ MSU = "Mississippi State"
 FILES = [
     f"Football/{MSU}/Helmets Front/2011 Maroon Matte A/2011 Maroon Matte A.png",
     f"Football/{MSU}/Helmets Front/2025 Black/2025 Black Speedflex.png",
+    f"Football/{MSU}/Helmets Front/2004 White/2004 White Classic State.png",
+    f"Football/{MSU}/Helmets Front/2004 White/2004 White Speedflex State.png",
+    f"Football/{MSU}/Helmets Back/2004 White/2004 White Classic A 12.png",
+    f"Football/{MSU}/Helmets Back/2004 White/2004 White Classic B 24.png",
+    f"Football/{MSU}/Helmets Back/2004 White/2004 White Classic B 25.png",
     f"Football/{MSU}/Jerseys Front/2023 Maroon/2023 Maroon 1.png",
     f"Football/{MSU}/Jerseys Front/2023 Maroon/2023 Maroon 1 Liberty Bowl.png",
     f"Football/{MSU}/Pants Front/2023 White/2023 White.png",
@@ -25,7 +32,8 @@ HELMET = {"facemask_color": "black", "stripe": {"style": "bordered", "color": ["
 
 @pytest.fixture
 def site(project):
-    """A function that writes the inventory and these labels ({slot: {element: labels}}, Mississippi State football's), and returns the project."""
+    """A function that writes the inventory and these labels ({slot: {element: labels}}, Mississippi State football's), and returns the project. The real labels, of pieces it doesn't have, are left out."""
+    shutil.rmtree(project / attributes.LABELS, ignore_errors=True)
     columns = (
         "path kind bytes sha256 width height mode dpi exif_orientation content_w content_h content_x content_y era"
     )
@@ -131,8 +139,10 @@ def test_labels_become_rows(site):
         ({"trim_color": []}, "trim_color takes"),
         ({"bill_color": "black"}, "'bill_color' is not an attribute of its slot"),
         ({"stripe_color": "black"}, "'stripe_color' is not an attribute of its slot"),
-        ({"stripe": {"width": "wide"}}, "stripe has no 'width': only style, color."),
-        ({"stripe": "black"}, "stripe is `yes`, `none`, or its style, color."),
+        ({"stripe": {"length": "long"}}, "stripe has no 'length': only location, style, width, end, color."),
+        ({"stripe": "black"}, "stripe is `yes`, `none`, or its location, style, width, end, color."),
+        ({"logo": {"name": "Flying M", "m_color": "white"}}, "logo has a m_color only where its name is M-State."),
+        ({"logo": {"outline": "single", "gap_color": "white"}}, "logo has a gap_color only where its outline is gap."),
         ({"stripe": []}, "stripe is `yes`, `none`, or its"),
         ({"stripe": [{}]}, "stripe is `yes`, `none`, or its"),
         ({"with": {"Nonesuch": {}}}, "'Nonesuch' is not a patch or variation of football."),
@@ -142,6 +152,65 @@ def test_labels_become_rows(site):
 def test_a_label_that_is_not_approved_is_refused(site, labels, said):
     """Each says what is wrong."""
     (line,) = problems(site({"helmet": {"2025 Black": labels}}))
+    assert line.startswith(said)
+
+
+def test_a_part_that_cannot_apply_is_none(site):
+    """A logo that isn't the M-State has no M color, and so on down; one whose name isn't labeled isn't guessed at."""
+    logo = {"name": "M-State", "outline": "single", "outline_color": "gray"}
+    found = read(site({"helmet": {"2025 Black": {"logo": [logo, {"name": "Flying M"}, {"location": "back"}]}}}))
+    rows = found[("helmet", "2025 Black")]
+    assert [r for r in rows if r[3] == 1] == [
+        ("logo", "yes", None, 1, 1),
+        ("logo_gap_color", "none", None, 1, 1),
+        ("logo_name", "M-State", None, 1, 1),
+        ("logo_outline", "single", None, 1, 1),
+        ("logo_outline_color", "gray", None, 1, 1),
+    ]
+    parts = ("style", "m_color", "banner_color", "outline", "gap_color", "outline_color")
+    assert [r for r in rows if r[3] == 2] == [
+        *((f"logo_{part}", "none", None, 2, 1) for part in parts),
+        ("logo_name", "Flying M", None, 2, 1),
+    ]
+    assert [r for r in rows if r[3] == 3] == [("logo_location", "back", None, 3, 1)]
+
+
+VARIED = {
+    "facemask_color": "white",
+    "back_bumper_style": [{"value": "Blank", "versions": ["A"]}, {"value": "Bulldogs", "versions": ["B"]}],
+    "front_bumper_style": [
+        {"value": "State", "versions": ["Classic State"]},
+        {"value": "State, outlined", "versions": ["Speedflex State"]},
+    ],
+    "sticker": [{"name": "American flag"}, {"name": "SEC, pennant", "versions": ["B"]}],
+}
+
+
+def test_what_differs_by_version_waits(site, capsys):
+    """It is checked, and counted, but has no rows: not even the part true of every version, which would read as all there is."""
+    root = site({"helmet": {"2004 White": VARIED}})
+    assert read(root) == {("helmet", "2004 White"): [("facemask_color", "white", None, 1, 1)]}
+    assert attributes.main(["check", "--root", str(root)]) == 0
+    assert "3 attribute(s) of 1 piece(s) differ by version: not loaded yet." in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "labels, said",
+    [
+        ({"sticker": {"name": "Orange Bowl", "versions": ["C"]}}, "sticker: nothing is drawn as version 'C'."),
+        ({"sticker": {"name": "Orange Bowl", "versions": []}}, "sticker: nothing is drawn as version []."),
+        ({"back_bumper_style": [{"value": "Blank", "versions": ["A"]}]}, "back_bumper_style: no value for B Classic."),
+        (
+            {"back_bumper_style": [{"value": "Blank", "versions": ["A", "B"]}, {"value": "Dawgs", "versions": ["B"]}]},
+            "back_bumper_style: ['B'] already has a value.",
+        ),
+        ({"back_bumper_style": [{"value": "Blank"}]}, "back_bumper_style, where versions differ, is a list of"),
+        ({"back_bumper_style": [{"value": "X", "versions": ["A", "B"]}]}, "back_bumper_style: 'X' is not an approved"),
+    ],
+)
+def test_versions_are_checked(site, labels, said):
+    """Each is one that is drawn, and each drawing has one value."""
+    (line,) = problems(site({"helmet": {"2004 White": labels}}))
     assert line.startswith(said)
 
 
@@ -171,7 +240,7 @@ def test_check_counts_what_is_labeled(site, capsys):
     """An opponent's helmet from Marks isn't one of the pieces to label."""
     assert attributes.main(["check", "--root", str(site({"helmet": {"2025 Black": HELMET}}))]) == 0
     out = capsys.readouterr().out
-    assert "1 of 4 pieces labeled." in out and "football: 1 of 4" in out
+    assert "1 of 5 pieces labeled." in out and "football: 1 of 5" in out
 
 
 def run(root, *flags) -> int:
