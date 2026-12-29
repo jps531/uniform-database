@@ -512,6 +512,14 @@ def test_drawn_patches_skip_undrawn_jerseys(extra):
     assert [g["patches"] for g in p["games"]] == [[("jersey", "SBC")], [("jersey", "SBC")], []]
 
 
+def test_a_patch_can_start_partway_through_its_seasons(extra):
+    """With `from`, a patch lands only on games that day or later."""
+    days = [g["date"] for g in build_extra(extra)["programs"][0]["games"]]
+    extra_mapping(extra, patches=[{"token": "SBC", "seasons": [2015, 2019], "from": days[1]}])
+    (p,) = build_extra(extra)["programs"]
+    assert [g["patches"] for g in p["games"]] == [[], [("jersey", "SBC")], [("jersey", "SBC")]]
+
+
 def test_extra_problems_are_listed_together(extra):
     """Undrawn files, unknown or unworn patches, an unknown jersey, rules that number no game or overlap, and a held row worn unheld."""
     extra_mapping(
@@ -555,6 +563,7 @@ def test_extra_problems_are_listed_together(extra):
     [
         {"patches": [{"token": "SBC", "seasons": [2015]}]},
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "slot": "hat"}]},
+        {"patches": [{"token": "SBC", "seasons": [2015, 2016], "from": "November"}]},
         {"event_patches": "socks"},
         {"unconfirmed": {"games": ["2015-09-04"], "reason": "No photo."}},
         {"unconfirmed": ["2015-09-04"]},

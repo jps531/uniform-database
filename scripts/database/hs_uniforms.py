@@ -91,6 +91,7 @@ stay on the Mac.
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -393,10 +394,11 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
                 not isinstance(rule.get("token"), str)
                 or not (isinstance(seasons, list) and len(seasons) == 2 and all(isinstance(y, int) for y in seasons))
                 or rule.get("slot", "jersey") not in slots
-                or not set(rule) <= {"token", "seasons", "slot", "drawn"}
+                or not set(rule) <= {"token", "seasons", "slot", "drawn", "from"}
+                or not re.fullmatch(r"\d{4}-\d\d-\d\d", str(rule.get("from", "2000-01-01")))
             ):
                 raise Problems([f"{program['schema']} patch {rule}: give a token, seasons [first, last], "
-                                "and optionally a slot and drawn."])  # fmt: skip
+                                "and optionally a slot, drawn and from (a day)."])  # fmt: skip
         if program.get("event_patches") not in (None, *slots):
             raise Problems([f"{program['schema']} event_patches: name a slot ({', '.join(slots)})."])
         since = program.get("event_patches_from")
@@ -685,7 +687,11 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
                     slot = rule.get("slot", "jersey")
                     first, last = rule["seasons"]
                     on = (team, sport, slot, chosen[slot])
-                    if first <= year <= last and (not rule.get("drawn") or rule["token"] in drawn.get(on, ())):
+                    if (
+                        first <= year <= last
+                        and str(rule.get("from", "")) <= game_day(g)
+                        and (not rule.get("drawn") or rule["token"] in drawn.get(on, ()))
+                    ):
                         worn_patches.append((slot, rule["token"]))
                         applied.add(n)
                 worn_patches += [("jersey", token) for token in program["jersey"][ids["jersey"]]["patches"]]
