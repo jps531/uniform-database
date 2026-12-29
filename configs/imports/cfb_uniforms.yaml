@@ -307,6 +307,8 @@ programs:
       - { element: 2015 Maroon B, slot: helmet, games: [2015-12-30], file: 2015 Maroon B Speedflex B 15 }  # Belk Bowl
       - { element: 2015 Maroon Matte, slot: helmet, seasons: [2015, 2015], file: 2015 Maroon Matte Speedflex A 15 }
       - { element: 2015 Maroon Matte, slot: helmet, games: [2015-11-21], file: 2015 Maroon Matte Speedflex B 15 }  # Arkansas
+      - { element: 2015 White, slot: helmet, seasons: [2018, 2018], file: 2015 White Speedflex C }  # Bulldog pride stickers: full
+      - { element: 2015 White, slot: helmet, seasons: [2019, 2019], file: 2015 White Speedflex D }  # and partial
       - { element: 2018 Maroon, slot: helmet, games: [2018-09-01], file: 2018 Maroon Speedflex A }  # Stephen F. Austin
       - { element: 2018 Maroon, slot: helmet, games: [2020-09-26], file: 2018 Maroon Speedflex B }  # LSU
       - { element: 2018 Maroon, slot: helmet, games: [2020-10-03], file: 2018 Maroon Speedflex C }  # Arkansas
