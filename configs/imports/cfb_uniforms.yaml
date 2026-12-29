@@ -323,6 +323,7 @@ programs:
       - { element: 2018 Maroon, slot: helmet, games: [2022-10-08], file: 2018 Maroon Speedflex L 2 }  # Arkansas
       - { element: 2018 Maroon, slot: helmet, games: [2022-10-22, 2022-11-12], file: 2018 Maroon Speedflex M 2 }  # Alabama, Georgia
       - { element: 2018 Maroon Matte, slot: helmet, seasons: [2018, 2018], file: 2018 Maroon Matte Speedflex A }  # and the January 2019 bowl
+      - { element: 2018 Maroon Matte, slot: helmet, seasons: [2019, 2019], file: 2018 Maroon Matte Speedflex B }  # Kansas State
       - { element: 2022 Maroon Script, slot: helmet, seasons: [2022, 2022], file: 2022 Maroon Script Speedflex A 2 }
       - { element: 2022 Maroon Script, slot: helmet, seasons: [2023, 2023], file: 2022 Maroon Script Speedflex B 14 }
       - { element: 2022 Maroon Script, slot: helmet, games: [2023-10-07], file: 2022 Maroon Script Speedflex C 14 }  # Western Michigan
@@ -352,7 +353,7 @@ programs:
     helmet:
       1: [2019 Maroon Egg Bowl]                             # 2019 m-state egg bowl gloss maroon helmets
       2: [2019 Maroon Matte]                                # 2019 m-state matte maroon helmets
-      3: [2018 Maroon Matte, 2019 Maroon Matte]             # 2018 m-state matte maroon helmets
+      3: { elements: [2018 Maroon Matte], held: true }      # 2018 m-state matte maroon helmets (its silver stripe back for 2019 Kansas State)
       4: [2018 Silver Statesman]                            # 2018 statesman silver helmets
       5: [2018 Maroon]                                      # 2018 m-state gloss maroon helmets
       6: [2016 Silver]                                      # 2016 m-state silver helmets
