@@ -19,9 +19,9 @@ so a cancelled game is never an opener.
         that site or in the conference. Only in a season with its full
         schedule: the first game we have of any other may not be its first.
         A neutral site is neither home nor away. In a doubleheader the first
-        game is the opener, the second the finale. `last` leaves out the
-        postseason (a game with an `event`), and waits until the day in
-        `regular_season_ends` has passed. `weekend` runs from the first game
+        game is the opener, the second the finale. The postseason (a game
+        with an `event`) is left out of all three, and `last` waits until the
+        day in `regular_season_ends` has passed. `weekend` runs from the first game
         through Sunday, and Monday if it is against a team played that
         weekend, or at a neutral site as Sunday's was; a first game on a
         Monday, Tuesday or Wednesday comes before the weekend.
@@ -45,7 +45,8 @@ a `once_a_season` tag, a removal of a tag the game doesn't have, a coach with
 a game before the season `coaches_began` gives, and a season
 whose first or last game can't be told because two on one day have no
 `game_of_day`. A team with no games loaded in the sport is passed over, and
-said, as is a coach in `coaches_began` with no game loaded.
+said, as are a date after the last game loaded of a team (a season not yet
+imported) and a coach in `coaches_began` with no game loaded.
 
 LOAD. One transaction, after every game is loaded: run it again after any
 change to the games. The tags are then exactly the config's. Without --apply
@@ -302,7 +303,12 @@ def picked(rule: dict, games: list, ends: dict, today: date, problems: list) -> 
     """The games a `pick` rule tags. An order that can't be told is a problem."""
     seasons = defaultdict(list)
     for g in games:
-        if g.complete and rule.get("site", g.site) == g.site and (g.conference or not rule.get("conference")):
+        if (
+            g.complete
+            and g.event is None
+            and rule.get("site", g.site) == g.site
+            and (g.conference or not rule.get("conference"))
+        ):
             seasons[g.season].append(g)
     out = []
     for season in seasons.values():
@@ -311,8 +317,8 @@ def picked(rule: dict, games: list, ends: dict, today: date, problems: list) -> 
             out += weekend(season)
             continue
         if rule["pick"] == "last":
-            season = [g for g in reversed(season) if g.event is None]
-            if not season or not over(season[0], ends, today):
+            season.reverse()
+            if not over(season[0], ends, today):
                 continue
         if len(season) > 1 and order(season[0]) == order(season[1]):
             g = season[0]
@@ -374,7 +380,7 @@ def tagged(rule: dict, games: list, cfg: dict, today: date, problems: list) -> l
 
 
 def assign(cfg: dict, games: list, today: date) -> tuple:
-    """Every tag on every game, {(tag, appearance): source}, and the programs and coaches listed but not loaded.
+    """Every tag on every game, {(tag, appearance): source}, and the programs, later dates and coaches listed but not loaded.
 
     `games` are every tracked team's. Raises Problems for a listed game that
     doesn't fit, or an order that can't be told.
@@ -387,16 +393,20 @@ def assign(cfg: dict, games: list, today: date) -> tuple:
                 if g.sport in t.get("sports", [g.sport]) and g.team in t.get("teams", [g.team]):
                     out[(key, g.appearance)] = "rule"
 
-    by_day, programs = defaultdict(list), {(g.team, g.sport) for g in games}
+    by_day, last = defaultdict(list), {}
     for g in games:
         by_day[(g.team, g.sport, g.played_on)].append(g)
+        last[(g.team, g.sport)] = max(g.played_on, last.get((g.team, g.sport), g.played_on))
     coached = {(g.team, g.sport, g.coach) for g in games}
     absent = {f"{coach} ({team} {sport})" for team, sport, coach in set(cfg["coaches_began"]) - coached}
     for source in ("games", "remove"):
         for tag, team, sport, day, number in cfg[source]:
             name = f"{cfg['tags'][tag]['label']}, {team} {sport}, {day}"
-            if (team, sport) not in programs:
+            if (team, sport) not in last:
                 absent.add(f"{team} {sport}")
+                continue
+            if day > last[(team, sport)]:
+                absent.add(f"{name} (after the last game loaded)")
                 continue
             found = [g for g in by_day[(team, sport, day)] if number in (None, g.game_of_day)]
             if not found:
@@ -440,7 +450,7 @@ def read_games(cur) -> list:
 
 
 def load(conn, cfg: dict, today: date) -> dict:
-    """Write the config's tags in the caller's transaction; returns {"tags": {label: games}, "absent": programs and coaches not loaded}."""
+    """Write the config's tags in the caller's transaction; returns {"tags": {label: games}, "absent": programs, later dates and coaches not loaded}."""
     with conn.cursor() as cur:
         given, absent = assign(cfg, read_games(cur), today)
         cur.execute("DELETE FROM appearance_tags")
@@ -502,7 +512,7 @@ def main(argv=None, connector=connect, today=None) -> int:
         for label, n in done["tags"].items():
             print(f"  {label}: {n}")
         if done["absent"]:
-            print(f"Passed over, with no games loaded: {', '.join(done['absent'])}.")
+            print(f"Passed over, as the games aren't loaded: {', '.join(done['absent'])}.")
         if args.apply:
             conn.commit()
             print("Written.")

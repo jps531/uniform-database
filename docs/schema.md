@@ -1332,7 +1332,9 @@ uv run scripts/database/tags.py load --apply    # write (without --apply: dry ru
 **To tag a game by hand**, add a line under `games` in the config, with the
 tag, team, sport and dates. `remove` takes an automatic tag off a game, with
 a reason. The load stops on a date with no game, and on a second homecoming
-in a season.
+in a season. A date after the last game loaded of a team is passed over, and
+said: Raleigh's and Taylorsville's 2025 and 2026 homecomings, until those
+seasons are imported.
 
 **Events.** A tournament, a showcase or a challenge between conferences is one
 entry under `events`: its name, its group and its games, by team and sport. To
@@ -1351,7 +1353,7 @@ we track:
   (`schedule_complete`), as the first game we have of any other may not be
   its first. A neutral-site game can be the Season Opener, but is neither a
   home nor a road opener. In a doubleheader the first game is the opener and
-  the second the finale. Finales leave out the postseason, and wait for the
+  the second the finale. A postseason game is none of them, and finales wait for the
   day in `regular_season_ends` to pass. 2020's seasons cut short have one
   too: the last game they played.
 - **Opening weekends** (baseball and softball) run from the first game

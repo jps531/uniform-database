@@ -241,7 +241,7 @@ def test_first_and_last():
     assert days({"pick": "last"}, games) == [("2019-11-28", 0)]
     assert days({"pick": "last", "site": "away"}, games) == [("2019-09-28", 0)]
     assert days({"pick": "last"}, games, date(2019, 12, 15)) == []  # the regular season isn't over
-    assert days({"pick": "last"}, games[-1:]) == []
+    assert days({"pick": "last"}, games[-1:]) == days({"pick": "first"}, games[-1:]) == []
     assert days({"pick": "first"}, [g._replace(complete=False) for g in games]) == []
 
 
@@ -381,6 +381,17 @@ def test_by_hand():
     )
 
 
+def test_a_date_after_the_last_game_loaded():
+    """A date in a season not imported yet is passed over and said, not a problem; one between games still is a problem."""
+    games = schedule(("2024-10-25", USM, "home"))
+    line = ("hc", STATE, "football")
+    later = config(HOMECOMING, games=[(*line, date(2024, 10, 25), None), (*line, date(2025, 10, 10), None)])
+    assert tags.assign(later, games, TODAY) == (
+        {("hc", games[0].appearance): "manual"},
+        ["Homecoming, Mississippi State football, 2025-10-10 (after the last game loaded)"],
+    )
+
+
 def test_hand_tags_that_dont_fit():
     """A date with no game, a second homecoming, and a removal of a tag that isn't there, stop the load."""
     games = schedule(("2019-09-07", USM, "home"), ("2019-11-23", LSU, "home"))
@@ -389,14 +400,18 @@ def test_hand_tags_that_dont_fit():
         tags.assign(
             config(
                 HOMECOMING | OPENER,
-                games=[(*line, date(2019, 9, 7), None), (*line, date(2019, 11, 23), None), (*line, TODAY, None)],
+                games=[
+                    (*line, date(2019, 9, 7), None),
+                    (*line, date(2019, 11, 23), None),
+                    (*line, date(2019, 10, 5), None),
+                ],
                 remove=[("opener", STATE, "football", date(2019, 11, 23), None)],
             ),
             games,
             TODAY,
         )
     assert e.value.lines == [
-        "Homecoming, Mississippi State football, 2026-12-28: no such game.",
+        "Homecoming, Mississippi State football, 2019-10-05: no such game.",
         "Homecoming, Mississippi State football: 2 games in 2019.",
         "Season Opener, Mississippi State football, 2019-11-23: doesn't have the tag to remove.",
     ]
@@ -459,7 +474,7 @@ def test_load(site, database, capsys):
     assert tags.main(argv, today=TODAY) == 0
     out = capsys.readouterr().out
     assert "5 tags, 4 of them automatic; 2 date(s) tagged by hand, 0 removed." in out
-    assert "Passed over, with no games loaded: Taylorsville football." in out and "Dry run" in out
+    assert "Passed over, as the games aren't loaded: Taylorsville football." in out and "Dry run" in out
     assert helpers.rows(database, TAGGED) == []
 
     assert tags.main([*argv, "--apply"]) == 0
