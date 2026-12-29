@@ -70,6 +70,28 @@ def test_one_drawing_of_each_view_and_variation(go):
     ]
 
 
+def test_each_helmet_type_has_its_own_drawing(go):
+    """A Speedflex isn't taken for the Classic with the same bumper, and an extra number is still left out."""
+    front, back = (f"Football/{MSU}/Helmets {v}/1996 Maroon/1996 Maroon" for v in ("Front", "Back"))
+    _, out, zips = go(
+        [
+            f"{front} Classic State.png",
+            f"{front} Speedflex State.png",
+            f"{front} Speedflex Stacked.png",
+            f"{back} Speedflex C 2.png",
+            f"{back} Speedflex C 14.png",
+        ]
+    )
+    assert "1 pieces, 4 drawings." in out
+    assert zips["previews-football-1.zip"] == [
+        "index.tsv",
+        f"{back} Speedflex C 2.webp",
+        f"{front} Classic State.webp",
+        f"{front} Speedflex Stacked.webp",
+        f"{front} Speedflex State.webp",
+    ]
+
+
 def test_zips_are_by_sport_and_size(go, monkeypatch, tmp_path):
     """A full zip starts another; a rerun of one sport replaces its own and leaves the rest."""
     files = [f"Football/{MSU}/Helmets Front/20{y} Black/20{y} Black.png" for y in (11, 12, 13)]
