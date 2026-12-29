@@ -278,6 +278,9 @@ first and pass their ids in (`x.appearance_id = ANY (ARRAY(SELECT a.id …))`).
 Joining the view straight to `games` gives the same answer about 20 times
 slower. With made-up labels on every piece and all 5,744 games, the
 record above took about 35 ms and the menu about 100 ms.
+With the reviewed labels of Mississippi State's 63 helmets, on every game,
+they took about 65 ms and 440 ms: the menu wants speeding up, or its counts
+kept, when the site's filter is built.
 
 **Pictures.** The finished drawings `compose.py` makes, kept on the image
 bucket. Games that look alike share one.
