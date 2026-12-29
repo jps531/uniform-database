@@ -1347,18 +1347,31 @@ we track:
 - **Holidays** are by date. Several have a first year: a June 19 game before
   2021 isn't tagged Juneteenth.
 - **Coach's First Game** needs the season before to be in the database, or
-  the coach to have taken over mid-season. The first coach we have of each
-  team gets none.
+  the coach to have taken over mid-season. `coaches_began` in the config has
+  the first season of the coaches who may have begun before our records, from
+  the owner: a first game in a season we have in full is tagged (Jim
+  Hatfield's, 1978-79), and an earlier one isn't.
 - **Multi-Sport Day** is on every game of a school that played more than one
   sport that day; **Multi-Sport Home Day** on its home games when more than
   one sport was at home. They know only the seasons we have: a day missing a
   sport may be one we haven't loaded.
 
+**Homecoming.** Mississippi State's are its football guide's list (1937 to
+2025), which agrees with every score we have; 2026's, and Southern Miss's, are
+marked on Wikipedia's season pages; Jones's from 2016, Northwest's and
+Mississippi College's are on their own schedules and recaps; the rest are the
+owner's. A homecoming whose game was cancelled (four schools' in 2020) tags no
+game. Mississippi State's 1939 is left out: the guide and that week's
+newspaper name different games.
+
+**Super Bulldog Weekend** is the home conference series alone, 2011 on, from
+the owner; 2020 had none.
+
 A high school's conference tags read `Region Opener` and so on
 (`tags.high_school_label`).
 
 Loaded into a scratch database with every program but Raleigh and
-Taylorsville football: 321 season openers, 307 conference openers, 60 first
+Taylorsville football: 321 season openers, 307 conference openers, 61 first
 games of a coach, 17 Easter games, and 747 days Mississippi State played more
 than one sport, 213 of them with more than one at home.
 

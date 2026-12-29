@@ -85,7 +85,8 @@ sources:
       and tournament pages. Mississippi State baseball's 2026 games, the
       season after its record book, and the record book's games checked
       against the game logs its season pages have. Southern Miss baseball's
-      2026 games, and its 2023 scores checked.
+      2026 games, and its 2023 scores checked. Southern Miss's homecoming
+      games, and Mississippi State's in 2026.
     games: true
   msu-football-record-book:
     name: Mississippi State Football 2026 Media Guide, Program History
@@ -94,7 +95,8 @@ sources:
     used_for: >-
       Every Mississippi State football game from 1936 checked against its
       year-by-year results: neutral sites, scores, forfeits and vacated
-      results, and the head coach of each season.
+      results, and the head coach of each season; and its homecoming games,
+      1937 through 2025.
     retrieved: 2026-12-20
   msu-baseball-record-book:
     name: Mississippi State Baseball 2026 Record Book

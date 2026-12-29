@@ -31,16 +31,19 @@ so a cancelled game is never an opener.
     { coach: first }
         A coach's first game with the team. Only when the season before is in
         the database too, under someone else, or the coach took over during
-        the season: the first coach we have of a team began before our records.
+        the season: the first coach we have of a team may have begun before
+        our records. `coaches_began` in the config gives the first season of
+        those a person has looked up, which settles it.
     { same_day: any|home }
         The school played another sport that day; `home`, both at home.
 
 CHECKS. Every tag, team and sport named must exist, and a rule be one of the
 above. The load stops on a hand-tagged date with no game, a second game with
-a `once_a_season` tag, a removal of a tag the game doesn't have, and a season
+a `once_a_season` tag, a removal of a tag the game doesn't have, a coach with
+a game before the season `coaches_began` gives, and a season
 whose first or last game can't be told because two on one day have no
 `game_of_day`. A team with no games loaded in the sport is passed over, and
-said.
+said, as is a coach in `coaches_began` with no game loaded.
 
 LOAD. One transaction, after every game is loaded: run it again after any
 change to the games. The tags are then exactly the config's. Without --apply
@@ -157,8 +160,24 @@ def listed(cfg: dict, key: str, sports: list, teams: dict, problems: list) -> li
     return out
 
 
+def beginnings(cfg: dict, sports: list, teams: dict, problems: list) -> dict:
+    """`coaches_began` as {(team, sport, coach): first season}, what is wrong added to `problems`."""
+    out = {}
+    for entry in cfg.get("coaches_began") or []:
+        team, sport, coach, first = (entry.get(k) for k in ("team", "sport", "coach", "first"))
+        name = f"coaches_began: {coach}, {team} {sport}"
+        if set(entry) != {"team", "sport", "coach", "first"} or type(first) is not int:
+            problems.append(f"{name}: give a team, a sport, a coach and the first season.")
+        if team not in teams or sport not in sports:
+            problems.append(f"{name}: no such team or sport.")
+        if (team, sport, coach) in out:
+            problems.append(f"{name}: listed twice.")
+        out[(team, sport, coach)] = first
+    return out
+
+
 def load_config(root: Path, path: Path = CONFIG) -> dict:
-    """The config, checked, with `games` and `remove` as lists of (tag, team, sport, date, game_of_day).
+    """The config, checked, with `games` and `remove` as lists of (tag, team, sport, date, game_of_day), and `coaches_began` by coach.
 
     Raises Problems, listing everything wrong together.
     """
@@ -184,6 +203,7 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
     labels = Counter(t.get("label") for t in cfg["tags"].values())
     problems += [f"Two tags are labeled {label!r}." for label, n in labels.items() if n > 1]
     out = {**cfg, **{key: listed(cfg, key, sports, teams, problems) for key in ("games", "remove")}}
+    out["coaches_began"] = beginnings(cfg, sports, teams, problems)
     if problems:
         raise Problems(problems)
     return out
@@ -278,8 +298,8 @@ def picked(rule: dict, games: list, ends: dict, today: date, problems: list) -> 
     return out
 
 
-def debuts(games: list) -> list:
-    """Each coach's first game with a team, where the records show it was the first."""
+def debuts(games: list, began: dict, problems: list) -> list:
+    """Each coach's first game with a team, where `began` or the records show it was the first."""
     programs = defaultdict(list)
     for g in games:
         programs[(g.team, g.sport)].append(g)
@@ -293,6 +313,12 @@ def debuts(games: list) -> list:
             if g.coach is None or g.coach in met:
                 continue
             met.add(g.coach)
+            if first := began.get((g.team, g.sport, g.coach)):
+                if g.year < first:
+                    problems.append(f"{g.coach}, {g.team} {g.sport}: has a {g.year} game, and began in {first}.")
+                if g.complete and g.year == first:
+                    out.append(g)
+                continue
             before = staff.get(g.year - 1)
             took_over = any(x.year == g.year and x.coach != g.coach and order(x) < order(g) for x in played)
             if g.complete and None not in staff[g.year] and (before and None not in before or took_over):
@@ -309,21 +335,21 @@ def shared_days(which: str, games: list) -> list:
     return [g for day in days.values() if len({g.sport for g in day}) > 1 for g in day]
 
 
-def tagged(rule: dict, games: list, ends: dict, today: date, problems: list) -> list:
+def tagged(rule: dict, games: list, cfg: dict, today: date, problems: list) -> list:
     """The games of `games`, all of them played, that a rule tags."""
     if "pick" in rule:
-        return picked(rule, games, ends, today, problems)
+        return picked(rule, games, cfg["regular_season_ends"], today, problems)
     if "holiday" in rule:
         return [g for g in games if g.played_on == holiday(rule["holiday"], g.played_on.year)]
     if "matchup" in rule:
         return [g for g in games if {g.team, g.opponent} == set(rule["matchup"])]
     if "coach" in rule:
-        return debuts(games)
+        return debuts(games, cfg["coaches_began"], problems)
     return shared_days(rule["same_day"], games)
 
 
 def assign(cfg: dict, games: list, today: date) -> tuple:
-    """Every tag on every game, {(tag, appearance): source}, and the (team, sport)s listed by hand but not loaded.
+    """Every tag on every game, {(tag, appearance): source}, and the programs and coaches listed but not loaded.
 
     `games` are every tracked team's. Raises Problems for a listed game that
     doesn't fit, or an order that can't be told.
@@ -332,14 +358,15 @@ def assign(cfg: dict, games: list, today: date) -> tuple:
     played = [g for g in games if g.status != "cancelled" and g.status != "scheduled" and g.played]
     for key, t in cfg["tags"].items():
         if "rule" in t:
-            for g in tagged(t["rule"], played, cfg["regular_season_ends"], today, problems):
+            for g in tagged(t["rule"], played, cfg, today, problems):
                 if g.sport in t.get("sports", [g.sport]) and g.team in t.get("teams", [g.team]):
                     out[(key, g.appearance)] = "rule"
 
     by_day, programs = defaultdict(list), {(g.team, g.sport) for g in games}
     for g in games:
         by_day[(g.team, g.sport, g.played_on)].append(g)
-    absent = set()
+    coached = {(g.team, g.sport, g.coach) for g in games}
+    absent = {f"{coach} ({team} {sport})" for team, sport, coach in set(cfg["coaches_began"]) - coached}
     for source in ("games", "remove"):
         for tag, team, sport, day, number in cfg[source]:
             name = f"{cfg['tags'][tag]['label']}, {team} {sport}, {day}"
@@ -375,10 +402,11 @@ def read_games(cur) -> list:
     cur.execute(
         "SELECT a.id, g.id, g.sport, t.name, o.name, s.id, s.year_start, s.schedule_complete, g.played_on, "
         "g.game_of_day, CASE WHEN g.neutral_site THEN 'neutral' ELSE a.side::text END, g.conference_game, g.event, "
-        "g.status::text, g.played, sc.coach_id FROM appearances a "
+        "g.status::text, g.played, c.name FROM appearances a "
         "JOIN games g ON g.id = a.game_id JOIN teams t ON t.id = a.team_id JOIN seasons s ON s.id = a.season_id "
         "LEFT JOIN season_coaches sc ON sc.season_id = a.season_id AND sc.ordinal = COALESCE(a.coach_ordinal, "
         "(SELECT max(x.ordinal) FROM season_coaches x WHERE x.season_id = a.season_id HAVING count(*) = 1)) "
+        "LEFT JOIN coaches c ON c.id = sc.coach_id "
         "LEFT JOIN appearances b ON b.game_id = a.game_id AND b.id <> a.id LEFT JOIN teams o ON o.id = b.team_id "
         "ORDER BY g.played_on, g.game_of_day NULLS FIRST, a.id"
     )
@@ -386,7 +414,7 @@ def read_games(cur) -> list:
 
 
 def load(conn, cfg: dict, today: date) -> dict:
-    """Write the config's tags in the caller's transaction; returns {"tags": {label: games}, "absent": programs not loaded}."""
+    """Write the config's tags in the caller's transaction; returns {"tags": {label: games}, "absent": programs and coaches not loaded}."""
     with conn.cursor() as cur:
         given, absent = assign(cfg, read_games(cur), today)
         cur.execute("DELETE FROM appearance_tags")
