@@ -17,9 +17,9 @@
 #
 # Patches. `patches` records a patch on every game in its seasons
 # ([first, last]); with `drawn: true`, only on games whose element in that
-# slot has a file drawn with it. `event_patches: jersey` gives a game whose
-# event is a patch's label in modifiers_football.yaml (a bowl) that patch on
-# its jersey; with `event_patches_from`, only from that season on.
+# slot has a file drawn with it; with `from`, only from that day on.
+# `event_patches: jersey` gives a game whose event is a patch's label in
+# modifiers_football.yaml (a bowl) that patch on its jersey; with `event_patches_from`, only from that season on.
 #
 # Files. The season picks a helmet's shell and the game's number its back;
 # `files` says which drawing was worn where two or more still fit. Each rule
@@ -227,6 +227,12 @@ programs:
     # Orange Bowl or Sun Bowl patch; the 2014 Orange Bowl's is part of the
     # 2014 White DWS100 jersey's drawing.)
     event_patches_from: 1981
+    patches:
+      - { token: Keffer, seasons: [1997, 1997] }
+      - { token: SEC75, seasons: [2007, 2007] }
+      # First worn at Alabama. In the 2010 Gator Bowl the team wore it but
+      # Chris Relf didn't: he wore Bell's No. 36, and the drawing is his.
+      - { token: Nick Bell, seasons: [2010, 2012], from: 2010-11-13 }
     numbers:
       - { number: "1" }  # program default
       - { number: "10", player: Pee Wee Armstrong, seasons: 1936 }
