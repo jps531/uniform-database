@@ -229,8 +229,13 @@ helmets with a silver stripe.
   patch or variation of that day taken into account. A bowl or season patch
   worn that day is a `patch` there without being labeled.
 
-A group, `stripe` or `logo`, is an attribute itself, yes or no, filled in
-from its parts. `none` means looked for and not there. **No row means not
+A helmet can have a second logo on its back, so a filter by logo should
+mean the one on the side: `logo_location` is `sides`, `left` or `right` for
+the same `item`.
+
+A group, such as `stripe` or `logo`, is an attribute itself, yes or no,
+filled in from its parts. A part that can't apply is `none`: the M color of
+a logo that isn't the M-State. `none` means looked for and not there. **No row means not
 labeled yet**, so a filter must count those apart and say so. A record in
 helmets with a silver stripe:
 
@@ -461,7 +466,10 @@ approved list in `configs/attributes.yaml`, whose comments explain its
 format, and the labels in `configs/labels/`, whose format is in the
 script's docstring. Only labels a person has reviewed go there. A piece not
 in the inventory, an attribute its slot doesn't have, a value not approved,
-or a finish that disagrees with the element's name stops the load; CI runs
+or a finish that disagrees with the element's name stops the load. What
+differs between the versions of one piece (its back drawn A, B and C as the
+stickers changed) is labeled and checked, but waits: nothing here says yet
+which version a game wore, so it isn't loaded, and `check` counts it. CI runs
 `attributes.py check` on every pull request. The database's attributes and
 labels become exactly the files'.
 
