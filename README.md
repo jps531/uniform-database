@@ -380,6 +380,18 @@ uv run scripts/database/attributes.py load             # dry run against DATABAS
 uv run scripts/database/attributes.py load --apply     # write
 ```
 
+## Record which drawing each game shows
+
+A helmet can have several backs, as its stickers changed. `drawings.py`
+works out which one every game shows, as its picture does, so a search for a
+sticker finds only the games that wore it. Run it after loading games,
+uniforms or elements.
+
+```
+uv run scripts/database/drawings.py load             # dry run against DATABASE_URL
+uv run scripts/database/drawings.py load --apply     # write
+```
+
 ## Make previews to label from
 
 `previews.py` makes a small picture of every piece, from each side, with each

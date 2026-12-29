@@ -40,6 +40,7 @@ const GROUPS = [
       "attributes",
       "attribute_values",
       "element_attributes",
+      "element_attribute_files",
     ],
   },
   {
@@ -56,6 +57,7 @@ const GROUPS = [
       "combination_elements",
       "appearance_keepers",
       "appearance_files",
+      "appearance_drawings",
       "appearance_tokens",
       "appearance_seeds",
       "tags",

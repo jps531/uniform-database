@@ -648,10 +648,12 @@ export const elementAttributes = pgTable(
     value: text().notNull(),
     /** The patch or variation it is true with (`NoName`), in place of the piece's own; null for the piece itself. */
     tokenId: integer().references(() => tokens.id),
-    /** Which of a group it is: 2 for a jersey's second stripe. 1 for everything else. */
+    /** Which of a group it is: 2 for a jersey's second stripe. Or which of the values that differ by drawing. 1 for everything else. */
     item: smallint().notNull().default(1),
     /** Its place among several, from 1, in the attribute's `value_order`. */
     position: smallint().notNull().default(1),
+    /** True only of the drawings in `element_attribute_files`: the sticker on back B. */
+    byDrawing: boolean().notNull().default(false),
   },
   (t) => [
     unique("element_attributes_place").on(t.elementId, t.attribute, t.tokenId, t.item, t.position).nullsNotDistinct(),
@@ -698,6 +700,20 @@ export const elementFiles = pgTable(
     imagePrefix: text(),
   },
   (t) => [index().on(t.elementId, t.viewpoint), check("number_is_text", sql`${t.number} <> ''`)],
+);
+
+/** The drawings of its piece that a label is true of, where it isn't true of them all (`by_drawing`). */
+export const elementAttributeFiles = pgTable(
+  "element_attribute_files",
+  {
+    labelId: integer()
+      .notNull()
+      .references(() => elementAttributes.id, { onDelete: "cascade" }),
+    fileId: integer()
+      .notNull()
+      .references(() => elementFiles.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.labelId, t.fileId] }), index().on(t.fileId)],
 );
 
 /** The patches and variations a file names, in file-name order. */
@@ -1010,6 +1026,29 @@ export const appearanceFiles = pgTable(
       .references(() => elementFiles.id),
   },
   (t) => [primaryKey({ columns: [t.appearanceId, t.keeper, t.slot, t.viewpoint] })],
+);
+
+/**
+ * The drawing of each piece a game shows from each side: the one chosen in
+ * `appearance_files`, else the one its number, helmet type and patches pick,
+ * as its pictures do. Worked out by drawings.py, never entered: it is what
+ * says which version of a helmet a game wore.
+ */
+export const appearanceDrawings = pgTable(
+  "appearance_drawings",
+  {
+    appearanceId: integer()
+      .notNull()
+      .references(() => appearances.id, { onDelete: "cascade" }),
+    /** Whether it is of the goalkeeper's kit (`appearance_keepers`), not the team's. */
+    keeper: boolean().notNull().default(false),
+    slot: slot().notNull(),
+    viewpoint: viewpoint().notNull(),
+    fileId: integer()
+      .notNull()
+      .references(() => elementFiles.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.appearanceId, t.keeper, t.slot, t.viewpoint] }), index().on(t.fileId)],
 );
 
 /**
@@ -1442,6 +1481,8 @@ export const gamePictures = pgView("game_pictures", {
  * What each uniform worn can be filtered by: the attributes of its pieces,
  * with a patch or variation worn that day (`appearance_tokens`) replacing
  * those it changes, and each patch worn that day as a `patch` of its own.
+ * A label true of some drawings only is there if the game shows one of them
+ * (`appearance_drawings`).
  * Values of one stripe or logo share `item`; a patch worn that day is 0.
  */
 export const appearanceAttributes = pgView("appearance_attributes", {
@@ -1462,7 +1503,10 @@ export const appearanceAttributes = pgView("appearance_attributes", {
       ) w
       JOIN combination_elements ce ON ce.combination_id = w.combination_id
       JOIN element_attributes ea ON ea.element_id = ce.element_id
-      WHERE CASE WHEN ea.token_id IS NOT NULL THEN EXISTS (
+      WHERE (NOT ea.by_drawing OR EXISTS (
+        SELECT 1 FROM element_attribute_files ef JOIN appearance_drawings d ON d.file_id = ef.file_id
+        WHERE ef.label_id = ea.id AND d.appearance_id = w.appearance_id AND d.keeper = w.keeper
+      )) AND CASE WHEN ea.token_id IS NOT NULL THEN EXISTS (
         SELECT 1 FROM appearance_tokens t
         WHERE t.appearance_id = w.appearance_id AND t.keeper = w.keeper AND t.slot = ea.slot AND t.token_id = ea.token_id
       ) ELSE NOT EXISTS (
