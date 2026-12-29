@@ -12,6 +12,7 @@
 #             colors   every colorway of slots_global.yaml
 #             patches  every patch in the sports' vocabularies, by its token
 #             yes_no   yes or no
+#             [A, B]   names, each shown as it is written
 #           An empty list ({}) is names still to be gathered: add each one
 #           here the first time a label needs it.
 #   many    a piece can have several, listed in the order `order` gives
@@ -19,33 +20,82 @@
 #           gold sleeve stripe is never taken for a gold side stripe. A
 #           piece can have several of the group. The group itself is a
 #           yes/no attribute, filled in from whether there are any.
+#   only    of a part: the values of another part it goes with. Any other
+#           item can't have one, so it is recorded as `none`.
 #
 # Every attribute also takes `none`: looked for, and not there. One with no
 # label at all hasn't been looked at.
+#
+# configs/labels/ has a file for each batch reviewed.
 
 slots:
   all: &all
     trim_color: { label: Trim color, values: colors, many: true, order: most prominent first }
     pattern:
       label: Pattern
-      values: { pinstripes: Pinstripes, camo: Camo, tonal: Tone-on-tone }
-    event: { label: Event, values: {} }
+      values: { pinstripes: Pinstripes, camo: Camo, tonal: Tone-on-tone, perforations: Perforations }
+    event:                            # made for, or in honor of
+      label: Event
+      values: [Egg Bowl, Breast Cancer Awareness, Davis Wade 100, Mike Leach memorial, Snow Bowl, Sonny Montgomery tribute, Whiteout]
     manufacturer:
       label: Manufacturer
       values: { adidas: adidas, nike: Nike, russell: Russell, under_armour: Under Armour }
 
   helmet:
-    logo: &logo
+    logo:                             # a filter by logo means the one on the side, unless it says otherwise
       label: Logo
       parts:
-        name: { label: Logo name, values: {} }
+        name:
+          label: Logo name
+          values:
+            - Block MS
+            - Bulldog head
+            - Bulldog outline
+            - Diagonal MSU            # 1986-95
+            - Flying M
+            - Interlocking MSU
+            - M over S
+            - M-State
+            - Mississippi Script
+            - Mississippi wordmark
+            - Original diagonal MSU   # 1979-85
+            - Pirate flag
+            - Player number
+            - Script "State"
+            - Thin MS
+        location:
+          label: Logo location
+          values: { sides: Both sides, left: Left side only, right: Right side only, front: Front, back: Back }
         type:
           label: Logo type
-          values: &logo_types { script: Script, letters: Letters, mascot: Mascot, number: Number }
+          values: &logo_types { script: Script, letters: Letters, mascot: Mascot, symbol: Symbol, number: Number }
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
+        # The M-State was worn in many variations, so it is broken down.
+        style: { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
+        m_color: { label: M color, values: colors, only: { name: [M-State] } }
+        banner_color: { label: Banner color, values: colors, only: { name: [M-State] } }
+        outline:
+          label: Logo outline
+          values:
+            single: Single
+            gap: Gap                  # a gap between the logo and its outline
+          only: { name: [M-State] }
+        gap_color: { label: Outline gap color, values: colors, only: { outline: [gap] } }
+        outline_color: { label: Logo outline color, values: colors, only: { outline: [single, gap] } }
+    number:
+      label: Number
+      parts:
+        location: { label: Number location, values: { sides: Sides, front: Front, back: Back } }
+        font:
+          label: Number font
+          values: [Athletic sans-serif, Block, "Block, outline only", Bulldog Bold, Condensed sans-serif, Slab serif]
+        color: { label: Number color, values: colors, many: true, order: from the number outward }
     stripe:
       label: Stripe
       parts:
+        location:
+          label: Stripe location
+          values: { front_to_back: Front to back, ear_to_ear: Ear to ear, around: Around the helmet }
         style:
           label: Stripe style
           values: &stripe_styles
@@ -57,17 +107,77 @@ slots:
             tapered: Tapered          # comes to a point
             piping: Piping            # a thin line along a seam or an edge
             panel: Panel              # a wide block of color
+        width: { label: Stripe width, values: { standard: Standard, thick: Thick } }
+        end: { label: Stripe ends, values: { plain: Plain, ribbon: Ribbon } }
         color: { label: Stripe color, values: colors, many: true, order: "left to right, seen from the front" }
     helmet_finish:
       label: Helmet finish
       values: &finishes { gloss: Gloss, matte: Matte, satin: Satin, metallic: Metallic, chrome: Chrome }
     facemask_color: { label: Facemask color, values: colors }
     facemask_finish: { label: Facemask finish, values: *finishes }
-    front_bumper_style: { label: Front bumper style, values: {} }
-    back_bumper_style: { label: Back bumper style, values: {} }
+    front_bumper_style:               # what it says or shows
+      label: Front bumper
+      values:
+        - Blank
+        - State
+        - State, outlined
+        - Mississippi State, stacked
+        - Mississippi State banner
+        - Dawgs
+        - M-State
+        - Flying M
+        - "#SnowBowl12"
+        - Two stars
+    front_bumper_color: { label: Front bumper color, values: colors }
+    front_bumper_text_color: { label: Front bumper lettering color, values: colors }   # or its picture's
+    back_bumper_style:
+      label: Back bumper
+      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery]
+    back_bumper_color: { label: Back bumper color, values: colors }
+    back_bumper_text_color: { label: Back bumper lettering color, values: colors }
+    sticker:
+      label: Sticker
+      parts:
+        name:
+          label: Sticker name
+          values:
+            - Air National Guard
+            - American flag
+            - American flag, gold
+            - Army National Guard
+            - DN (Dave Nichol)
+            - Hail State, Mississippi
+            - Jack Cristil
+            - Keffer McGee            # reads KEFFER
+            - Military medals
+            - Mississippi flag
+            - Mississippi outline
+            - MJ (Keith Joseph Jr.)
+            - Montgomery Foundation
+            - Navy emblem
+            - NCAA, football
+            - NCAA, pennant
+            - Orange Bowl
+            - Pink Ribbon (Breast Cancer Awareness)
+            - SEC, pennant
+            - SEC, round
+            - Stronger Together
+            - SW 78 (Sam Westmoreland)
+            - Teal ribbon (Tyler Hilinski)
+            - We Salute Our Military
+    pride_sticker:                    # earned by a player, and put on by the row
+      label: Pride sticker
+      parts:
+        shape: { label: Pride sticker shape, values: [Bone, Bulldog, Bulldog head, Star] }
+        color: { label: Pride sticker color, values: colors, many: true, order: most prominent first }
 
   hat:
-    logo: *logo
+    logo:
+      label: Logo
+      parts:
+        name: { label: Logo name, values: {} }
+        type: { label: Logo type, values: *logo_types }
+        color: { label: Logo color, values: colors, many: true, order: most prominent first }
     stripe:
       label: Stripe
       parts:

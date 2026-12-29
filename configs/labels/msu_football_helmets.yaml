@@ -1,0 +1,1388 @@
+# Mississippi State football's helmets, labeled by the owner on the labeling
+# page, piece by piece. The format is in scripts/database/attributes.py.
+
+football:
+  Mississippi State:
+    helmet:
+      1935 White:
+        helmet_finish: none
+        facemask_finish: none
+        facemask_color: none
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        number: none
+        stripe:
+          - {location: front_to_back, style: single, width: thick, end: plain, color: maroon}
+          - {location: ear_to_ear, style: single, width: thick, end: plain, color: maroon}
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1936 White:
+        helmet_finish: none
+        facemask_finish: none
+        facemask_color: none
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        number: none
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1938 Black:
+        helmet_finish: none
+        facemask_finish: none
+        facemask_color: none
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        number: none
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1939 Maroon:
+        helmet_finish: none
+        facemask_finish: none
+        facemask_color: none
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        number: none
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1947 Maroon:
+        helmet_finish: gloss
+        facemask_finish: none
+        facemask_color: none
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        number: none
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1949 White:
+        helmet_finish: gloss
+        facemask_finish: none
+        facemask_color: none
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1956 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1958 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [black, maroon]
+        logo: {name: Player number, location: sides, type: number, color: black}
+        number: {location: sides, font: Athletic sans-serif, color: black}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1960 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1963 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Bulldog head, location: sides, type: mascot, color: white}
+        number:
+          - {location: front, font: Condensed sans-serif, color: white}
+          - {location: back, font: Condensed sans-serif, color: white}
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1966 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Flying M, location: sides, type: letters, color: white}
+        number:
+          - {location: front, font: Condensed sans-serif, color: white}
+          - {location: back, font: Condensed sans-serif, color: white}
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1967 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Player number, location: sides, type: number, color: maroon}
+        number: {location: sides, font: Slab serif, color: maroon}
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1968 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Player number, location: sides, type: number, color: maroon}
+        number: {location: sides, font: Athletic sans-serif, color: maroon}
+        stripe: none
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1969 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Flying M, location: sides, type: letters, color: maroon}
+        number: {location: back, font: Block, color: maroon}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1972 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Player number, location: sides, type: number, color: maroon}
+        number: {location: sides, font: Block, color: maroon}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: none
+        front_bumper_color: none
+        front_bumper_text_color: none
+        back_bumper_style: none
+        back_bumper_color: none
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1973 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Block MS, location: sides, type: letters, color: white}
+        number: {location: back, font: Condensed sans-serif, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1978 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Block MS, location: sides, type: letters, color: white}
+        number: {location: back, font: Condensed sans-serif, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1979 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Original diagonal MSU, location: sides, type: letters, color: white}
+        number: {location: back, font: Condensed sans-serif, color: white}
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1986 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: Diagonal MSU, location: sides, type: letters, color: [white, gray]}
+        number: {location: back, font: Block, color: white, versions: [A]}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [gray, white, gray]}
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: {shape: Star, color: white, versions: [B]}
+      1989 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Diagonal MSU, location: sides, type: letters, color: white}
+        number:
+          - {location: back, font: "Block, outline only", color: white, versions: [B]}
+          - {location: back, font: Block, color: white, versions: [C]}
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: {shape: Bulldog head, color: white, versions: [A]}
+      1996 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Interlocking MSU, location: sides, type: letters, color: white}
+        number:
+          - {location: back, font: Block, color: white, versions: [A, B, C]}
+          - {location: back, font: Bulldog Bold, color: white, versions: [D, E]}
+        stripe: none
+        front_bumper_style:
+          - {value: State, versions: [Classic State]}
+          - {value: "Mississippi State, stacked", versions: [Speedflex Stacked]}
+          - {value: "State, outlined", versions: [Speedflex State]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style:
+          - {value: Blank, versions: [A, B, C, D]}
+          - {value: Bulldogs, versions: [E]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A, B, C, D]}
+          - {value: maroon, versions: [E]}
+        sticker:
+          - {name: Keffer McGee, versions: [B]}
+          - {name: "SEC, pennant", versions: [C]}
+          - {name: American flag, versions: [C, D, E]}
+          - {name: "SEC, round", versions: [D, E]}
+        pride_sticker: {shape: Bone, color: white, versions: [B]}
+      1998 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, black]
+        logo: {name: Interlocking MSU, location: sides, type: letters, color: [white, black]}
+        number: {location: back, font: Block, color: [white, black]}
+        stripe: none
+        front_bumper_style: "State, outlined"
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker:
+          - {name: "NCAA, football"}
+          - {name: American flag, versions: [B, C]}
+        pride_sticker: none
+      2000 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Interlocking MSU, location: sides, type: letters, color: maroon}
+        number:
+          - {location: back, font: Block, color: maroon, versions: [A, B]}
+          - {location: back, font: Bulldog Bold, color: white, versions: [C, D]}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style:
+          - {value: "State, outlined", versions: [Classic State, Speedflex State]}
+          - {value: "Mississippi State, stacked", versions: [Speedflex Stacked]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style:
+          - {value: Blank, versions: [A, B, C]}
+          - {value: Bulldogs, versions: [D]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A, B, C]}
+          - {value: maroon, versions: [D]}
+        sticker:
+          - {name: "NCAA, pennant", versions: [A, B]}
+          - {name: American flag, versions: [B, C, D]}
+          - {name: "SEC, round", versions: [C, D]}
+        pride_sticker: none
+      2003 White Egg Bowl:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: Egg Bowl
+        pattern: none
+        trim_color: maroon
+        logo: {name: Player number, location: sides, type: number, color: maroon}
+        number: {location: sides, font: Block, color: maroon}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: "State, outlined"
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker:
+          - {name: "NCAA, pennant"}
+          - {name: American flag}
+        pride_sticker: none
+      2004 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: M-State, location: sides, type: letters, style: original, m_color: maroon, banner_color: white, outline: none, color: maroon}
+        number: {location: back, font: Block, color: maroon}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style:
+          - {value: Dawgs, versions: [Dawgs]}
+          - {value: State, versions: [State]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style:
+          - {value: Blank, versions: [A]}
+          - {value: Bulldogs, versions: [B]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A]}
+          - {value: maroon, versions: [B]}
+        sticker:
+          - {name: American flag}
+          - {name: "SEC, pennant"}
+        pride_sticker: none
+      2008 White BCA:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: Breast Cancer Awareness
+        pattern: none
+        trim_color: [maroon, pink]
+        logo: {name: M-State, location: sides, type: letters, style: original, m_color: maroon, banner_color: white, outline: none, color: [maroon, pink]}
+        number: {location: back, font: Block, color: maroon}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: American flag}
+          - {name: "SEC, pennant"}
+        pride_sticker: none
+      2009 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style:
+          - {value: Mississippi State banner, versions: [Banner]}
+          - {value: Dawgs, versions: [Dawgs]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style:
+          - {value: Blank, versions: [A]}
+          - {value: Dawgs, versions: [B]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A]}
+          - {value: maroon, versions: [B]}
+        sticker:
+          - {name: American flag}
+          - {name: "SEC, pennant"}
+        pride_sticker: none
+      2011 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: Mississippi outline}
+          - {name: American flag}
+          - {name: "SEC, pennant"}
+        pride_sticker: none
+      2011 Maroon Egg Bowl:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: Egg Bowl
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gold, color: [white, gold]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: Mississippi outline}
+          - {name: American flag}
+          - {name: "SEC, pennant"}
+        pride_sticker: none
+      2011 Maroon Matte A:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: Mississippi outline}
+          - {name: American flag}
+          - {name: "SEC, pennant"}
+        pride_sticker: none
+      2011 Maroon Matte B:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: Mississippi outline, versions: [A]}
+          - {name: American flag}
+          - {name: "SEC, pennant", versions: [A]}
+          - {name: "SEC, round", versions: [B]}
+          - {name: Orange Bowl, versions: [B]}
+          - {name: Jack Cristil, versions: [B]}
+        pride_sticker: none
+      2012 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: single, width: thick, end: ribbon, color: white}
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "NCAA, pennant", versions: [A]}
+          - {name: "SEC, round", versions: [B]}
+          - {name: American flag, versions: [B]}
+        pride_sticker: none
+      2012 Maroon Egg Bowl:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: Egg Bowl
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gold, color: [white, gold]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker: {name: "NCAA, pennant"}
+        pride_sticker: none
+      2012 Maroon Matte A:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: single, width: thick, end: ribbon, color: white}
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "NCAA, pennant", versions: [A]}
+          - {name: "SEC, round", versions: [B, C]}
+          - {name: American flag, versions: [B, C]}
+          - {name: Jack Cristil, versions: [C]}
+        pride_sticker: none
+      2012 Maroon Matte B:
+        helmet_finish: matte
+        facemask_finish: metallic
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker: {name: "NCAA, pennant"}
+        pride_sticker: none
+      2012 White Bulldog:
+        helmet_finish: matte
+        facemask_finish: metallic
+        facemask_color: gray
+        manufacturer: none
+        event: Snow Bowl
+        pattern: none
+        trim_color: [gray, maroon]
+        logo:
+          - {name: Bulldog outline, location: sides, type: mascot, color: gray}
+          - {name: M-State, location: back, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, gray]}
+        number: none
+        stripe: none
+        front_bumper_style: "#SnowBowl12"
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker: none
+        pride_sticker: none
+      2013 Gold Egg Bowl:
+        helmet_finish: chrome
+        facemask_finish: chrome
+        facemask_color: maroon
+        manufacturer: none
+        event: Egg Bowl
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: gap, gap_color: white, outline_color: maroon, color: [maroon, white]}
+        number: {location: back, font: Bulldog Bold, color: maroon}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker: {name: American flag}
+        pride_sticker: none
+      2013 Maroon Bulldog:
+        helmet_finish: satin
+        facemask_finish: satin
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gray, white]
+        logo:
+          - {name: Bulldog outline, location: sides, type: mascot, color: gray}
+          - {name: M-State, location: back, type: letters, style: modern, m_color: white, banner_color: maroon, outline: single, outline_color: gray, color: [white, gray]}
+        number: none
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+        pride_sticker: none
+      2014 Maroon DWS100:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: Davis Wade 100
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+          - {name: Jack Cristil, versions: [B]}
+        pride_sticker: none
+      2014 Maroon Egg Bowl:
+        helmet_finish: chrome
+        facemask_finish: chrome
+        facemask_color: gold
+        manufacturer: none
+        event: Egg Bowl
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gold, color: [white, gold]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: Jack Cristil}
+          - {name: American flag}
+        pride_sticker: none
+      2015 Maroon A:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: maroon, outline: single, outline_color: gray, color: [white, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+        pride_sticker: none
+      2015 Maroon B:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: maroon, outline: none, color: white}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+          - {name: MJ (Keith Joseph Jr.), versions: [B]}
+          - {name: "Hail State, Mississippi", versions: [C]}
+        pride_sticker: none
+      2015 Maroon Matte:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: maroon, outline: none, color: white}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+          - {name: MJ (Keith Joseph Jr.), versions: [B]}
+        pride_sticker: none
+      2015 White:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, gray]}
+        number: {location: back, font: Bulldog Bold, color: maroon, versions: [A, B]}
+        stripe: none
+        front_bumper_style:
+          - {value: Mississippi State banner, versions: [Banner]}
+          - {value: State, versions: [State]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+          - {name: "Hail State, Mississippi", versions: [B]}
+        pride_sticker: {shape: Bulldog, color: maroon, versions: [C, D]}
+      2016 Silver:
+        helmet_finish: metallic
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: white, outline: none, color: [maroon, white]}
+        number: {location: back, font: Bulldog Bold, color: maroon}
+        stripe: none
+        front_bumper_style: Mississippi State banner
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+          - {name: "Hail State, Mississippi", versions: [B]}
+        pride_sticker: none
+      2018 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: white}
+        number: {location: back, font: Bulldog Bold, color: white, versions: [H, I, J, K, L, M]}
+        stripe: none
+        front_bumper_style:
+          - {value: Mississippi State banner, versions: [Banner]}
+          - {value: State, versions: [State]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style:
+          - {value: Bulldogs, versions: [A, B, C, D, E, F, G, J, K, L, M]}
+          - {value: Hail State, versions: [H, I]}
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+          - {name: Stronger Together, versions: [B, C, D, E, F, G, H, I, J, K, L, M]}
+          - {name: Teal ribbon (Tyler Hilinski), versions: [C, E, L]}
+          - {name: Pink Ribbon (Breast Cancer Awareness), versions: [D, I, K]}
+          - {name: Mississippi flag, versions: [F, G, H, I]}
+          - {name: Navy emblem, versions: [G]}
+          - {name: We Salute Our Military, versions: [G]}
+          - {name: DN (Dave Nichol), versions: [J, K, L, M]}
+          - {name: SW 78 (Sam Westmoreland), versions: [M]}
+        pride_sticker: none
+      2018 Maroon Matte:
+        helmet_finish: matte
+        facemask_finish: metallic
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: silver
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: silver, outline: single, outline_color: silver, color: silver}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: silver}
+        front_bumper_style: State
+        front_bumper_color: silver
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: silver
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+        pride_sticker: {shape: Bulldog, color: silver}
+      2018 Silver Statesman:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: Sonny Montgomery tribute
+        pattern: none
+        trim_color: [black, maroon]
+        number: none
+        stripe: {location: around, style: bordered, width: thick, end: plain, color: [black, maroon, black]}
+        front_bumper_style: Two stars
+        front_bumper_color: black
+        front_bumper_text_color: silver
+        back_bumper_style: G.V. "Sonny" Montgomery
+        back_bumper_color: black
+        back_bumper_text_color: silver
+        sticker:
+          - {name: American flag}
+          - {name: Air National Guard}
+          - {name: Military medals}
+          - {name: Montgomery Foundation}
+          - {name: Army National Guard}
+        pride_sticker: none
+      2019 Maroon Egg Bowl:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: Egg Bowl
+        pattern: none
+        trim_color: gold
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: gold, outline: single, outline_color: gold, color: gold}
+        number: none
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: "American flag, gold"}
+        pride_sticker: none
+      2019 Maroon Matte:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: silver
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: silver, outline: single, outline_color: silver, color: silver}
+        number: none
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: silver
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: silver
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+        pride_sticker: {shape: Bulldog, color: silver}
+      2020 Black:
+        helmet_finish: matte
+        facemask_finish: metallic
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: silver
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: black, banner_color: silver, outline: single, outline_color: silver, color: silver}
+        number: none
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: black
+        front_bumper_text_color: silver
+        back_bumper_style: Bulldogs
+        back_bumper_color: black
+        back_bumper_text_color: silver
+        sticker:
+          - {name: American flag}
+          - {name: Mississippi flag}
+          - {name: Stronger Together}
+          - {name: "SEC, round"}
+        pride_sticker: none
+      2020 White:
+        helmet_finish: matte
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, gray]}
+        number: {location: back, font: Block, color: maroon}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: American flag}
+          - {name: Mississippi flag}
+          - {name: Stronger Together}
+        pride_sticker: none
+      2020 White Flying M:
+        helmet_finish: matte
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Flying M, location: sides, type: letters, color: maroon}
+        number: {location: back, font: Block, color: maroon}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: Flying M
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: American flag}
+          - {name: Mississippi flag}
+          - {name: Stronger Together}
+        pride_sticker: none
+      2021 Maroon M over S:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: M over S, location: sides, type: letters, color: white}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Hail State
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: American flag}
+          - {name: Mississippi flag}
+          - {name: Stronger Together}
+          - {name: "SEC, round"}
+        pride_sticker: none
+      2021 White:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, gray]}
+        number: {location: back, font: Bulldog Bold, color: maroon}
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Hail State
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: American flag}
+          - {name: Mississippi flag}
+          - {name: Stronger Together}
+          - {name: "SEC, round"}
+        pride_sticker: none
+      2022 Maroon Leach:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: Mike Leach memorial
+        pattern: none
+        trim_color: white
+        logo:
+          - {name: M-State, location: right, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: white}
+          - {name: Pirate flag, location: left, type: symbol, color: white}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: American flag}
+          - {name: SW 78 (Sam Westmoreland)}
+          - {name: DN (Dave Nichol)}
+          - {name: Stronger Together}
+          - {name: "SEC, round"}
+        pride_sticker: none
+      2022 Maroon Script:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Script "State", location: sides, type: script, color: white}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: none
+        front_bumper_style:
+          - {value: M-State, versions: [MState]}
+          - {value: "Mississippi State, stacked", versions: [Stacked]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: American flag}
+          - {name: SW 78 (Sam Westmoreland), versions: [A]}
+          - {name: DN (Dave Nichol), versions: [A]}
+          - {name: Stronger Together, versions: [A]}
+          - {name: "SEC, round"}
+          - {name: Pink Ribbon (Breast Cancer Awareness), versions: [C]}
+        pride_sticker: none
+      2022 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: sides, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, gray]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: DN (Dave Nichol)}
+          - {name: SW 78 (Sam Westmoreland)}
+          - {name: American flag}
+          - {name: Stronger Together}
+          - {name: "SEC, round"}
+        pride_sticker: none
+      2022 White MS:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Thin MS, location: sides, type: letters, color: maroon}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: State
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: DN (Dave Nichol)}
+          - {name: American flag}
+          - {name: Stronger Together}
+          - {name: "SEC, round"}
+        pride_sticker: none
+      2022 White Script:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Script "State", location: sides, type: script, color: maroon}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style:
+          - {value: M-State, versions: [MState]}
+          - {value: "Mississippi State, stacked", versions: [Stacked]}
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: DN (Dave Nichol), versions: [A, B]}
+          - {name: American flag}
+          - {name: Stronger Together, versions: [A, B]}
+          - {name: "SEC, round"}
+          - {name: SW 78 (Sam Westmoreland), versions: [B]}
+          - {name: Teal ribbon (Tyler Hilinski), versions: [D]}
+        pride_sticker: none
+      2024 White Whiteout:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: Whiteout
+        pattern: perforations
+        trim_color: maroon
+        logo: {name: Script "State", location: sides, type: script, color: [maroon, white]}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
+        front_bumper_style: "Mississippi State, stacked"
+        front_bumper_color: white
+        front_bumper_text_color: maroon
+        back_bumper_style: Bulldogs
+        back_bumper_color: white
+        back_bumper_text_color: maroon
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+        pride_sticker: none
+      2025 Black:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, maroon]
+        logo: {name: Script "State", location: sides, type: script, color: white}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [white, maroon, white]}
+        front_bumper_style: "Mississippi State, stacked"
+        front_bumper_color: black
+        front_bumper_text_color: white
+        back_bumper_style: Bulldogs
+        back_bumper_color: black
+        back_bumper_text_color: white
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+        pride_sticker: none
+      2025 Black Interlocking:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, maroon]
+        logo: {name: Interlocking MSU, location: sides, type: letters, color: white}
+        number: {location: back, font: Bulldog Bold, color: white}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [white, maroon, white]}
+        front_bumper_style: "Mississippi State, stacked"
+        front_bumper_color: black
+        front_bumper_text_color: white
+        back_bumper_style: Bulldogs
+        back_bumper_color: black
+        back_bumper_text_color: white
+        sticker:
+          - {name: "SEC, round"}
+          - {name: American flag}
+        pride_sticker: none
