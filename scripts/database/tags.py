@@ -18,7 +18,7 @@ so a cancelled game is never an opener.
         One season's first or last game, or its first weekend, among those at
         that site or in the conference. Only in a season with its full
         schedule: the first game we have of any other may not be its first.
-        A neutral site is neither home nor away. In a doubleheader the first
+        A neutral site is neither home nor away, and nor is one not known. In a doubleheader the first
         game is the opener, the second the finale. `last` leaves out the
         postseason (a game with an `event`), and waits until the day in
         `regular_season_ends` has passed. `weekend` runs from the first game
@@ -425,7 +425,8 @@ def read_games(cur) -> list:
     """Every tracked team's games: those of an appearance with a season. A game names its coach only when the season had more than one."""
     cur.execute(
         "SELECT a.id, g.id, g.sport, t.name, o.name, s.id, s.year_start, s.schedule_complete, g.played_on, "
-        "g.game_of_day, CASE WHEN g.neutral_site THEN 'neutral' ELSE a.side::text END, g.conference_game, g.event, "
+        "g.game_of_day, CASE WHEN g.neutral_site THEN 'neutral' WHEN g.neutral_site IS NULL THEN 'unknown' "
+        "ELSE a.side::text END, g.conference_game, g.event, "
         "g.status::text, g.played, c.name FROM appearances a "
         "JOIN games g ON g.id = a.game_id JOIN teams t ON t.id = a.team_id JOIN seasons s ON s.id = a.season_id "
         "LEFT JOIN season_coaches sc ON sc.season_id = a.season_id AND sc.ordinal = COALESCE(a.coach_ordinal, "

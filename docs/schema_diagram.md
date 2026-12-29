@@ -2,7 +2,7 @@
 
 <!-- Written by db/diagram.mjs. Don't edit it by hand: run `npm run diagram` in db/. -->
 
-Every table in the database, as of migration `0001_game_tags`. [schema.md](schema.md) says what each is for.
+Every table in the database, as of migration `0002_unknown_sites`. [schema.md](schema.md) says what each is for.
 
 **Keeping it current:** this page is written from the schema, never by hand. `npm run generate` (in `db/`), which every schema change needs, rewrites it; commit it with the migration. CI fails if it's out of date. A new table also needs a group in `db/diagram.mjs`, which stops until it has one.
 
@@ -364,7 +364,7 @@ erDiagram
         date played_on
         smallint game_of_day "null"
         game_status status
-        boolean neutral_site
+        boolean neutral_site "null"
         integer venue_id FK "null"
         boolean forfeit
         boolean played

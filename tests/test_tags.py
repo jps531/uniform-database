@@ -483,6 +483,12 @@ def test_load(site, database, capsys):
         ("mens_basketball", "football", True),
     ]
 
+    with helpers.psycopg_connect(database) as conn:  # where the football game was isn't known
+        conn.execute("UPDATE games SET neutral_site = NULL WHERE sport = 'football' AND played_on = '2019-11-28'")
+    assert tags.main([*argv, "--apply"]) == 0
+    assert [row[2] for row in helpers.rows(database, TAGGED)] == ["hc", "opener", "debut", "opener", "turkey", "turkey"]
+    assert [row[2] for row in helpers.rows(database, SHARED)] == [False, False]
+
     site({"hc": given["hc"]}, games=by_hand[:1])
     assert tags.main([*argv, "--apply"]) == 0
     assert helpers.rows(database, TAGGED) == [("2018-09-01", "football", "hc", "manual")]
