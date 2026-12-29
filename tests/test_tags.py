@@ -22,14 +22,15 @@ def tag(label: str, **more) -> dict:
     return {"label": label, "group": "Season", "description": f"{label}.", **more}
 
 
-def config(given: dict, games=(), remove=()) -> dict:
-    """A tags config of the tags given."""
+def config(given: dict, games=(), remove=(), began=()) -> dict:
+    """A tags config of the tags given, as load_config returns it."""
     return {
         "groups": ["Events", "Season"],
         "regular_season_ends": ENDS,
         "tags": given,
         "games": list(games),
         "remove": list(remove),
+        "coaches_began": dict(began),
     }
 
 
@@ -37,9 +38,10 @@ def config(given: dict, games=(), remove=()) -> dict:
 def site(project):
     """A function that writes a tags config, and returns the project."""
 
-    def write(*args, **kwargs):
-        """Write the config."""
-        (project / tags.CONFIG).write_text(yaml.safe_dump(config(*args, **kwargs), sort_keys=False))
+    def write(*args, coaches=(), **kwargs):
+        """Write the config, `coaches` its `coaches_began` entries."""
+        cfg = {**config(*args, **kwargs), "coaches_began": list(coaches)}
+        (project / tags.CONFIG).write_text(yaml.safe_dump(cfg, sort_keys=False))
         return project
 
     return write
@@ -71,9 +73,9 @@ def schedule(*rows, team=STATE, sport="football", year=2019, **same) -> list:
     return out
 
 
-def days(rule: dict, games: list, today: date = TODAY, problems=None) -> list:
+def days(rule: dict, games: list, today: date = TODAY, problems=None, began=()) -> list:
     """What a rule tags, as [(day, game of the day)]."""
-    found = tags.tagged(rule, games, ENDS, today, [] if problems is None else problems)
+    found = tags.tagged(rule, games, config({}, began=began), today, [] if problems is None else problems)
     return sorted((str(g.played_on), g.game_of_day or 0) for g in found)
 
 
@@ -265,6 +267,35 @@ def test_coaches():
         *schedule(("2017-09-01", LSU, "home"), year=2017, coach=6),  # nor who coached in 2016
     ]
     assert days({"coach": "first"}, games) == [("2011-09-03", 0), ("2011-12-30", 0)]
+
+
+def test_coaches_a_person_looked_up():
+    """A first season given settles it: tagged in a full season, not in an earlier one's or a part one's, and never guessed."""
+    games = [
+        *schedule(("1993-09-03", LSU, "home"), ("1993-09-10", LSU, "home"), year=1993, coach="Boyles"),
+        *schedule(("1998-09-04", LSU, "home"), year=1998, coach="White", complete=False),
+        *schedule(("2007-09-07", LSU, "home"), year=2007, coach="Merchant"),
+        *schedule(("2008-09-07", LSU, "home"), year=2008, coach="Anderson"),
+    ]
+    first = {"Boyles": 1993, "White": 1998, "Merchant": 1990, "Anderson": 2010}
+    began = {(STATE, "football", coach): year for coach, year in first.items()}
+    problems = []
+    assert days({"coach": "first"}, games, problems=problems, began=began) == [("1993-09-03", 0)]
+    assert problems == ["Anderson, Mississippi State football: has a 2008 game, and began in 2010."]
+    cfg = config({}, began={**began, (USM, "football", "Bower"): 1990})
+    assert tags.assign(cfg, games, TODAY) == ({}, ["Bower (Southern Miss football)"])
+
+
+def test_coaches_began_problems(site, capsys):
+    """A coach listed twice, a year that isn't one, and an unknown team are listed."""
+    line = {"team": STATE, "sport": "football", "coach": "Sasse", "first": 1935}
+    root = site({}, coaches=[line, line, {**line, "coach": "A", "first": "1935"}, {**line, "team": "Nowhere Tech"}])
+    assert tags.main(["check", "--root", str(root)]) == 1
+    assert capsys.readouterr().out.splitlines()[1:] == [
+        "  coaches_began: Sasse, Mississippi State football: listed twice.",
+        "  coaches_began: A, Mississippi State football: give a team, a sport, a coach and the first season.",
+        "  coaches_began: Sasse, Nowhere Tech football: no such team or sport.",
+    ]
 
 
 # ------------------------------------------------------------- hand tagging
