@@ -487,13 +487,20 @@ record. Region finishes are in `hs_softball_seeds.yaml`.
 configured by `configs/imports/hs_football.yaml`). Every season the old
 database has, through 2024, is imported with its full schedule from
 AHSFHS, so `schedule_complete` is true and the record is derived. The
-head coach comes from the old database. From 2025 on the playoff engine is
-the source, in a later import.
+head coach comes from the old database, or the program's `coaches` in the
+config for a season it doesn't have. From 2025 on, up to the config's
+`engine_through`, the source is the playoff engine (mshsfootball.com, read
+by `engine.py`), checked against the old database the same way; its id for
+each game is `engine_game_id`, by which a game it later moves is found
+again. `fetch` asks for the latest season afresh each time, since it is
+still being played, and a game with no final result is left out with a note.
+Raise `engine_through` for each new season.
 
 Each old game is matched to an AHSFHS game of the same season and
 opponent: the same date, else the nearest within a week, else the same
 score. A difference in date, score or side, or an old game AHSFHS doesn't
-have, needs a decision in the config (`keep: legacy` or `keep: ahsfhs`).
+have, needs a decision in the config (`keep: legacy`, or the
+season's source, `ahsfhs` or `engine`).
 An unsettled difference, a decision that matches nothing, or an opponent
 missing from `configs/teams.yaml` stops the import and is listed. The
 config's `games` entries add what neither source has: a venue, or a
@@ -551,8 +558,8 @@ Mac, but `tests/test_configs.py` checks every element the config names
 against the inventory.
 
 Each old game's tracked team gets its combination, through the game's
-`legacy_rows` row. Old games not in the database (2025 and 2026, which a
-later engine import loads) are counted but not written. Every old
+`legacy_rows` row. Old games not in the database (after
+`engine_through`, or left out by decision) are counted but not written. Every old
 helmet, jersey, pants and combination row gets a `legacy_rows` row
 pointing at its element or combination, the earliest where it was split,
 with the split in its notes. A combination of these programs that nothing

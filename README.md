@@ -400,13 +400,15 @@ listed: regenerate the inventory and run it again.
 
 `hs_games.py` imports Raleigh's and Taylorsville's football games: every
 season the old database has, through 2024, with its full schedule from
-AHSFHS (ahsfhs.org), checked game by game against the old database. Each
+AHSFHS (ahsfhs.org), and 2025 on from mshsfootball.com, checked game by game
+against the old database. For a new season, raise `engine_through` in the
+config, then fetch, check and load. Each
 difference is settled in `configs/imports/hs_football.yaml`; one that isn't
 stops the import and is listed. The old database's dump files stay on the
 Mac and are passed with `--dump`.
 
 ```
-uv run scripts/database/hs_games.py fetch --dump DIR            # AHSFHS pages into cache/ (10+ seconds apart)
+uv run scripts/database/hs_games.py fetch --dump DIR            # AHSFHS pages and mshsfootball.com seasons into cache/
 uv run scripts/database/hs_games.py check --dump DIR            # match, settle, report
 uv run scripts/database/hs_games.py load --dump DIR             # dry run against DATABASE_URL
 uv run scripts/database/hs_games.py load --dump DIR --apply     # write

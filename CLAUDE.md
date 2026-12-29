@@ -37,7 +37,8 @@ sports without structural change.
    `docs/schema_diagram.md`: commit both, and never edit that page by hand
    (a new table needs a group in `db/diagram.mjs`).
 2. **Import the MySQL dump**, done: every program it has. Raleigh and Taylorsville football
-   are done (`scripts/database/hs_games.py`): AHSFHS schedules, checked
+   are done (`scripts/database/hs_games.py`): AHSFHS schedules through 2024 and
+   mshsfootball.com's after (`engine.py`; raise `engine_through` for a new season), checked
    against the dump, every difference settled in
    `configs/imports/hs_football.yaml`. Elements and their files load from
    the inventory (`scripts/database/elements.py`), and what Raleigh and
@@ -213,7 +214,7 @@ Uniform Database/
 │                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
 │                             conferences, tags, worn, with
 │                             game_checks (every game passes it), pg (shared), legacy_dump (the MySQL dump),
-│                             ahsfhs, cfbd, cbbd, media_guide, sidearm and wikipedia
+│                             ahsfhs, engine, cfbd, cbbd, media_guide, sidearm and wikipedia
 ├── tests/                    pytest: test_<script>.py, test_configs.py,
 │                             conftest.py, coverage_gate.py
 ├── data/worn.yaml            generated: every look worn, by worn.py
@@ -388,7 +389,7 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   small pictures of every piece, in zips, to
                                                   label attributes from; no database
             hs_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
-                                                  Raleigh and Taylorsville games: AHSFHS
+                                                  Raleigh and Taylorsville games: AHSFHS and mshsfootball.com
                                                   against the legacy dump, into Postgres
             cfb_games.py fetch|check|load --dump DIR [--database-url URL] [--apply]
                                                   college games (Southern Miss, Mississippi State): CFBD

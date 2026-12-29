@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Import Raleigh's and Taylorsville's football games: AHSFHS's schedules, checked against the legacy database.
+Import Raleigh's and Taylorsville's football games: AHSFHS's and mshsfootball.com's schedules, checked against the legacy database.
 
-    uv run scripts/database/hs_games.py fetch --dump DIR            # AHSFHS pages into cache/ahsfhs/
+    uv run scripts/database/hs_games.py fetch --dump DIR            # schedules into cache/
     uv run scripts/database/hs_games.py check --dump DIR            # match, settle, report; writes nothing
     uv run scripts/database/hs_games.py load --dump DIR             # dry run against the database
     uv run scripts/database/hs_games.py load --dump DIR --apply     # write
@@ -12,12 +12,17 @@ season AHSFHS is the source for (`through`). Every season the legacy
 database has, up to then, is imported with its full schedule from AHSFHS
 (so `schedule_complete` is true and the record is derived), its head coach
 from the legacy database, and every game once: Raleigh against
-Taylorsville is one game, from both pages.
+Taylorsville is one game, from both pages. The seasons after `through`, up
+to `engine_through`, come the same way from the playoff engine
+(mshsfootball.com, engine.py), whether or not the legacy database has them;
+raise `engine_through` to bring in the next season. A coach the legacy
+database doesn't have is in the program's `coaches`, by season. A game with
+no final result yet is left out, with a note.
 
-MATCHING. Each legacy game is matched to an AHSFHS game of the same season
+MATCHING. Each legacy game is matched to its source's game of the same season
 and opponent: the same date, else the nearest within MATCH_DAYS days, else
 one with the same score. A difference in date, score or side, or a legacy
-game AHSFHS doesn't have, must be settled by a decision in the config;
+game the source doesn't have, must be settled by a decision in the config;
 an unsettled difference, an unused decision or an opponent missing from
 configs/teams.yaml stops the import and is listed. Season records the
 legacy database stored are compared with the games, for information.
@@ -34,7 +39,8 @@ the transaction (migration 0000). Without --apply the transaction is rolled back
 printed. The database is DATABASE_URL, or --database-url.
 
 The dump folder (`--dump`) is the legacy database's mysqldump files, which
-stay on the Mac; AHSFHS pages are cached in cache/ahsfhs/, gitignored.
+stay on the Mac; AHSFHS pages are cached in cache/ahsfhs/ and the engine's
+seasons in cache/engine/, both gitignored.
 """
 
 import argparse
@@ -47,6 +53,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "publish"))
 
 import ahsfhs  # noqa: E402
 import common  # noqa: E402
+import engine  # noqa: E402
 import game_checks  # noqa: E402
 import legacy_dump  # noqa: E402
 import pg  # noqa: E402
@@ -66,6 +73,8 @@ ROUNDS = {
 PLAYOFF_LOCATIONS = ("playoffsSouthState", "playoffsNorthState")
 VENUE_KEYS = {"city", "state", "latitude", "longitude", "home_team", "engine_location"}
 FIELDS = ("score", "date", "side", "missing")
+ENGINE_ROUNDS = ("First Round", "Second Round", "Quarterfinals", "Semifinals", "Championship Game")
+SOURCES = {"ahsfhs": "AHSFHS", "engine": "mshsfootball.com"}
 EVENT = "MHSAA Playoffs"
 RECORD = ("wins", "losses", "ties", "conference_wins", "conference_losses", "conference_ties")
 
@@ -105,8 +114,13 @@ def load_config(root: Path) -> dict:
     """The import config, with decision and game dates as `date` objects and keys checked."""
     cfg = common.load_yaml(root / CONFIG)
     for d in cfg.get("decisions") or []:
-        if d.get("field") not in FIELDS or d.get("keep") not in ("legacy", "ahsfhs"):
-            raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or ahsfhs."])
+        if d.get("field") not in FIELDS or d.get("keep") not in ("legacy", *SOURCES):
+            raise Problems(
+                [f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy, ahsfhs or engine."]
+            )
+        source = "engine" if d["date"].year > cfg["through"] else "ahsfhs"
+        if d["keep"] not in ("legacy", source):
+            raise Problems([f"Decision {d}: that season's source is {source}, so `keep` is legacy or {source}."])
     cfg.setdefault("decisions", [])
     cfg.setdefault("games", [])
     cfg["venues"] = cfg.get("venues") or {}
@@ -125,11 +139,17 @@ def pages(cfg: dict, dump: Path) -> list:
     return sorted(out)
 
 
+def engine_seasons(cfg: dict) -> list:
+    """Every (team, season) that comes from the playoff engine: each program's after `through`, up to `engine_through`."""
+    years = range(cfg["through"] + 1, cfg.get("engine_through", cfg["through"]) + 1)
+    return [(program["team"], year) for program in cfg["programs"] for year in years]
+
+
 # ------------------------------------------------------------------ matching
 
 
 def pair(legacy: list, web: list) -> tuple:
-    """Match legacy games to AHSFHS games of the same opponent: same date, else nearest within MATCH_DAYS, else same score.
+    """Match legacy games to the source's games of the same opponent: same date, else nearest within MATCH_DAYS, else same score.
 
     Returns ([(legacy game, web game), …], [unmatched legacy games]).
     """
@@ -149,7 +169,7 @@ def pair(legacy: list, web: list) -> tuple:
 
 
 def differences(g: dict, w: dict) -> dict:
-    """{field: (legacy value, AHSFHS value)} for each of date, score and side where the two disagree."""
+    """{field: (legacy value, source's value)} for each of date, score and side where the two disagree."""
     out = {}
     if g["date"] != w["date"]:
         out["date"] = (g["date"], w["date"])
@@ -173,7 +193,7 @@ class Decisions:
         self.used = set()
 
     def keep(self, team: str, when: date, opponent: str, field: str) -> str | None:
-        """`legacy` or `ahsfhs` for this difference, or None when no decision covers it."""
+        """`legacy`, `ahsfhs` or `engine` for this difference, or None when no decision covers it."""
         key = (when, frozenset((team, opponent)), field)
         if key not in self.entries:
             return None
@@ -231,12 +251,32 @@ def web_games(text: str, year: int, index: dict, problems: list, team: str) -> l
         if w["round"] is not None and w["round"] not in ROUNDS:
             problems.append(f"AHSFHS {team} {year}: unknown round {w['round']!r}.")
             continue
-        out.append({**w, "opponent": opponent})
+        out.append({**w, "opponent": opponent, "round": ROUNDS.get(w["round"]), "source": "ahsfhs"})
+    return out
+
+
+def engine_games(text: str, year: int, index: dict, problems: list, team: str, notes: list) -> list:
+    """One season's games from the playoff engine, with the opponent resolved; one with no final result is a note."""
+    out = []
+    played, unplayed = engine.parse(text, team)
+    notes += [
+        f"{team} {w['date']} vs. {w['opponent']}: no final result on mshsfootball.com ({w['status']}); left out."
+        for w in unplayed
+    ]
+    for w in played:
+        opponent = resolve(index, w["opponent"])
+        if opponent is None:
+            problems.append(f"mshsfootball.com {team} {year}: opponent {w['opponent']!r} is not in configs/teams.yaml.")
+            continue
+        if w["round"] is not None and w["round"] not in ENGINE_ROUNDS:
+            problems.append(f"mshsfootball.com {team} {year}: unknown round {w['round']!r}.")
+            continue
+        out.append({**w, "opponent": opponent, "source": "engine"})
     return out
 
 
 def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems: list) -> dict:
-    """One game as `team` played it: AHSFHS's, with each legacy difference settled by its decision."""
+    """One game as `team` played it: the source's, with each legacy difference settled by its decision."""
     view = {
         "team": team,
         "opponent": w["opponent"],
@@ -249,12 +289,13 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         "conference_game": w["district"],
         "playoffs": w["playoffs"],
         "event": EVENT if w["playoffs"] else None,
-        "round": ROUNDS.get(w["round"]) if w["round"] else None,
+        "round": w["round"],
         "site": w["site"],
         "sub_event": None,
-        "venue": None,
+        "venue": w["site"] if w["source"] == "engine" else None,
         "legacy": [],
-        "source": "ahsfhs",
+        "source": w["source"],
+        "engine_game_id": w.get("engine_game_id"),
     }
     if g is None:
         return view
@@ -263,7 +304,7 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
         keep = decisions.keep(team, g["date"], g["opponent"], field)
         if keep is None:
             problems.append(
-                f"{team} {g['date']} vs. {g['opponent']}: {field} is {old} in the legacy database, {new} on AHSFHS."
+                f"{team} {g['date']} vs. {g['opponent']}: {field} is {old} in the legacy database, {new} on {SOURCES[w['source']]}."
             )
         elif keep == "legacy" and field == "date":
             view["date"] = old
@@ -276,13 +317,13 @@ def team_view(team: str, w: dict, g: dict | None, decisions: Decisions, problems
     return view
 
 
-def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, dropped: list) -> dict | None:
-    """A legacy game AHSFHS doesn't have: kept only by a `missing` decision of `legacy`; one of `ahsfhs` drops it."""
+def legacy_only(team: str, g: dict, decisions: Decisions, problems: list, dropped: list, source: str) -> dict | None:
+    """A legacy game its `source` doesn't have: kept only by a `missing` decision of `legacy`; one of the source drops it."""
     keep = decisions.keep(team, g["date"], g["opponent"], "missing")
     if keep is None:
-        problems.append(f"{team} {g['date']} vs. {g['opponent']}: in the legacy database, not on AHSFHS.")
+        problems.append(f"{team} {g['date']} vs. {g['opponent']}: in the legacy database, not on {SOURCES[source]}.")
         return None
-    if keep == "ahsfhs":
+    if keep == source:
         dropped.append((g["schema"], g["id"], g["name"]))
         return None
     side = g["side"] or "neutral"
@@ -359,44 +400,65 @@ def as_game(view: dict) -> dict:
     }
 
 
-def build(root: Path, dump: Path, cache: Path) -> dict:
+def source_games(
+    root: Path, team: str, year: int, source: str, index: dict, problems: list, notes: list
+) -> list | None:
+    """One season's games from the cached page of its source; None, with a problem, where none is cached."""
+    path = ahsfhs.page_path(root / ahsfhs.CACHE, team, year)
+    if source == "engine":
+        path = engine.season_path(root / engine.CACHE, team, year)
+    if not path.is_file():
+        problems.append(f"No {SOURCES[source]} page for {team} {year}: run `hs_games.py fetch` first.")
+        return None
+    if source == "engine":
+        return engine_games(path.read_text(), year, index, problems, team, notes)
+    return web_games(ahsfhs.read_page(path), year, index, problems, team)
+
+
+def build(root: Path, dump: Path) -> dict:
     """Everything the load writes: {"seasons": […], "games": […], "notes": […]}; raises Problems if anything is unsettled."""
     cfg = load_config(root)
     teams = common.load_teams(root)
     index = name_index(teams)
     decisions = Decisions(cfg["decisions"], index)
-    problems, notes, seasons, views, dropped = [], [], [], {}, []
+    problems, notes, seasons, views, dropped, places = [], [], [], {}, [], {}
     for program in cfg["programs"]:
         team, schema = program["team"], program["schema"]
         legacy = legacy_dump.read_schema(dump, schema)
-        for s in legacy["season"]:
-            year = s["yr"]
-            if year > cfg["through"]:
+        stored_seasons = {s["yr"]: s for s in legacy["season"]}
+        years = [y for y in stored_seasons if y <= cfg["through"]] + [y for t, y in engine_seasons(cfg) if t == team]
+        for year in years:
+            source = "engine" if year > cfg["through"] else "ahsfhs"
+            web = source_games(root, team, year, source, index, problems, notes)
+            if web is None:
                 continue
-            path = ahsfhs.page_path(cache, team, year)
-            if not path.is_file():
-                problems.append(f"No AHSFHS page for {team} {year}: run `hs_games.py fetch` first.")
-                continue
-            web = web_games(ahsfhs.read_page(path), year, index, problems, team)
+            s = stored_seasons.get(year, {})
+            for w in web:
+                if w["site"] and source == "engine":
+                    places[w["site"]] = w["place"]
             old = legacy_games(legacy["game"], year, index, problems, schema)
             pairs, unmatched = pair(old, web)
             matched = {id(w): g for g, w in pairs}
             season_views = [team_view(team, w, matched.get(id(w)), decisions, problems) for w in web]
-            season_views += [v for g in unmatched if (v := legacy_only(team, g, decisions, problems, dropped))]
-            name_rounds(season_views, team, year, year in (program.get("four_rounds") or []), problems)
+            season_views += [v for g in unmatched if (v := legacy_only(team, g, decisions, problems, dropped, source))]
+            if source == "ahsfhs":
+                name_rounds(season_views, team, year, year in (program.get("four_rounds") or []), problems)
             for v in season_views:
                 v["season"] = (team, year)
                 views.setdefault((v["date"], frozenset((team, v["opponent"]))), []).append(v)
-            seasons.append({"team": team, "year": year, "coach": s["head_coach"]})
-            stored = (s["wins"], s["losses"])
+            coach = (program.get("coaches") or {}).get(year) or s.get("head_coach")
+            if coach is None:
+                notes.append(f"{team} {year}: no head coach known.")
+            seasons.append({"team": team, "year": year, "coach": coach})
+            stored = (s.get("wins"), s.get("losses"))
             derived = tuple(sum(1 for v in season_views if won(v) is w) for w in (True, False))
-            if stored != derived:
+            if None not in stored and stored != derived:
                 notes.append(
                     f"{team} {year}: the legacy database stored {stored[0]}-{stored[1]}; the games give {derived[0]}-{derived[1]}."
                 )
     games = merge(views, problems)
     apply_extras(games, cfg["games"], cfg["venues"], index, problems)
-    venues = {}
+    venues = dict(places)
     for name, details in cfg["venues"].items():
         details = dict(details or {})
         if "home_team" in details:
@@ -420,7 +482,7 @@ def build(root: Path, dump: Path, cache: Path) -> dict:
         "venues": venues,
         "dropped": sorted(dropped),
         "notes": notes,
-        "source": "AHSFHS",
+        "source": "AHSFHS or mshsfootball.com",
     }
 
 
@@ -665,14 +727,15 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 sport, g["date"], g["neutral"], venue, g["forfeit"], g["played"], g["ruling"], g["conference_game"],
                 g["overtimes"], g["event"], g["sub_event"], g["round"], g["source"], g.get("status", "final"),
                 g.get("note"), g.get("innings"), g.get("scheduled_innings"), g.get("game_of_day"),
+                g.get("engine_game_id"),
             )  # fmt: skip
             gid = existing(cur, g, team_ids, sport)
             if gid is None:
                 gid = one(
                     cur,
                     "INSERT INTO games (sport, played_on, neutral_site, venue_id, forfeit, played, ruling, conference_game, "
-                    "overtimes, event, sub_event, round, source, status, note, innings, scheduled_innings, game_of_day) "
-                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                    "overtimes, event, sub_event, round, source, status, note, innings, scheduled_innings, game_of_day, engine_game_id) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
                     fields,
                 )
                 counts["games inserted"] += 1
@@ -680,7 +743,8 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
                 cur.execute(
                     "UPDATE games SET sport = %s, played_on = %s, neutral_site = %s, venue_id = %s, forfeit = %s, "
                     "played = %s, ruling = %s, conference_game = %s, overtimes = %s, event = %s, sub_event = %s, round = %s, "
-                    "source = %s, status = %s, note = %s, innings = %s, scheduled_innings = %s, game_of_day = %s WHERE id = %s",
+                    "source = %s, status = %s, note = %s, innings = %s, scheduled_innings = %s, game_of_day = %s, "
+                    "engine_game_id = %s WHERE id = %s",
                     (*fields, gid),
                 )
                 swapped = g["away"] is not None and one(
@@ -734,11 +798,15 @@ def load(conn, root: Path, result: dict, sport: str) -> dict:
 
 
 def existing(cur, g: dict, team_ids: dict, sport: str) -> int | None:
-    """The id of the game already written for `g`: the same sport, date (or the date it moved from), two teams and, in a doubleheader, game.
+    """The id of the game already written for `g`: the playoff engine's id for it, where it has one, else the same sport, date (or the date it moved from), two teams and, in a doubleheader, game.
 
     A game with no opponent (cancelled before one was known) is the one on
     that date with the home team's appearance alone.
     """
+    if g.get("engine_game_id"):
+        found = one(cur, "SELECT id FROM games WHERE engine_game_id = %s", (g["engine_game_id"],))
+        if found:
+            return found
     if g["away"] is None:
         return one(
             cur,
@@ -807,14 +875,17 @@ def main(argv=None, connector=connect) -> int:
     args = parser.parse_args(argv)
     root = common.root_from(args)
     dump = Path(args.dump).expanduser()
-    cache = root / ahsfhs.CACHE
     try:
         cfg = load_config(root)
         if args.command == "fetch":
-            n = ahsfhs.fetch(cache, pages(cfg, dump))
+            n = ahsfhs.fetch(root / ahsfhs.CACHE, pages(cfg, dump))
             print(f"Fetched {n} page(s); the rest were already cached in {ahsfhs.CACHE.as_posix()}/.")
+            n = engine.fetch(root / engine.CACHE, engine_seasons(cfg), refresh=(cfg.get("engine_through"),))
+            print(
+                f"Fetched {n} season(s) from mshsfootball.com into {engine.CACHE.as_posix()}/, the latest one afresh."
+            )
             return 0
-        result = build(root, dump, cache)
+        result = build(root, dump)
     except Problems as e:
         print(f"{len(e.lines)} problem(s) to settle in {CONFIG.as_posix()} or configs/teams.yaml:")
         for line in e.lines:

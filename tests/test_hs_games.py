@@ -8,15 +8,18 @@ test gets a new database with db/migrations applied, dropped afterwards.
 Without TEST_DATABASE_URL those tests skip, and the coverage gate notices.
 """
 
+import json
 from datetime import date
 from pathlib import Path
 
 import ahsfhs
+import engine
 import helpers
 import hs_games
 import pytest
 import yaml
 from test_ahsfhs import PLAYOFFS, page, row
+from test_engine import game
 
 TEAMS = {
     "teams": {
@@ -173,7 +176,7 @@ def by_date(result: dict) -> dict:
 
 def test_build_settles_every_difference(site):
     """Matched games take AHSFHS's facts except where a decision keeps the legacy one; extras apply; 2025 is skipped."""
-    result = hs_games.build(site["root"], site["dump"], site["cache"])
+    result = hs_games.build(site["root"], site["dump"])
     games = by_date(result)
     assert sorted(games) == [
         date(2019, 8, 1), date(2019, 8, 29), date(2019, 9, 6), date(2019, 9, 12),
@@ -214,6 +217,7 @@ def test_build_settles_every_difference(site):
     ]
     assert result["notes"] == [
         "Raleigh 2019: the legacy database stored 3-1; the games give 2-2.",
+        "Taylorsville 2019: no head coach known.",
         "2019-10-02 Heidelberg at Taylorsville: AHSFHS gives the site as Laurel; no venue is loaded.",
     ]
 
@@ -259,7 +263,7 @@ def test_unsettled_problems_are_listed_together(site):
     )
     ahsfhs.page_path(site["cache"], "Raleigh", 2019).write_text(text)
     with pytest.raises(hs_games.Problems) as e:
-        hs_games.build(site["root"], site["dump"], site["cache"])
+        hs_games.build(site["root"], site["dump"])
     lines = e.value.lines
     assert "AHSFHS Raleigh 2019: opponent 'Unknown U' is not in configs/teams.yaml." in lines
     assert "AHSFHS Raleigh 2019: unknown round 'Bowl Game'." in lines
@@ -280,7 +284,7 @@ def test_unknown_legacy_opponent(site):
     teams = {"teams": {k: v for k, v in TEAMS["teams"].items() if k != "Heidelberg"}}
     (site["root"] / "configs" / "teams.yaml").write_text(yaml.safe_dump(teams))
     with pytest.raises(hs_games.Problems) as e:
-        hs_games.build(site["root"], site["dump"], site["cache"])
+        hs_games.build(site["root"], site["dump"])
     assert "AHSFHS Taylorsville 2019: opponent 'Heidelberg' is not in configs/teams.yaml." in e.value.lines
     dump_file(
         site["dump"],
@@ -289,7 +293,7 @@ def test_unknown_legacy_opponent(site):
         [(9, 2019, "2019-10-02", "Heidelberg", "Win", 1, 0, "home", 1)],
     )
     with pytest.raises(hs_games.Problems) as e:
-        hs_games.build(site["root"], site["dump"], site["cache"])
+        hs_games.build(site["root"], site["dump"])
     assert "taylorsvilletabledata game 9: opponent 'Heidelberg' is not in configs/teams.yaml." in e.value.lines
 
 
@@ -298,7 +302,7 @@ def test_tracked_teams_must_agree(site):
     path = ahsfhs.page_path(site["cache"], "Taylorsville", 2019)
     path.write_text(path.read_text().replace("&nbsp;36&nbsp;", "&nbsp;35&nbsp;"))
     with pytest.raises(hs_games.Problems) as e:
-        hs_games.build(site["root"], site["dump"], site["cache"])
+        hs_games.build(site["root"], site["dump"])
     assert "Raleigh and Taylorsville disagree about their game of 2019-08-29." in e.value.lines
 
 
@@ -349,9 +353,14 @@ def test_main_fetch(site, monkeypatch, capsys):
     """fetch asks for every legacy season through `through`, from each program's dump."""
     asked = []
     monkeypatch.setattr(ahsfhs, "fetch", lambda cache, pages: asked.extend(pages) or 1)
+    seasons = []
+    monkeypatch.setattr(engine, "fetch", lambda cache, wanted, refresh: seasons.append((wanted, refresh)) or 2)
+    rewrite(site, engine_through=2026)
     assert run(site, "fetch") == 0
     assert asked == [("Raleigh", 2019), ("Taylorsville", 2019)]
-    assert "Fetched 1 page(s)" in capsys.readouterr().out
+    assert seasons == [([(t, y) for t in ("Raleigh", "Taylorsville") for y in (2025, 2026)], (2026,))]
+    out = capsys.readouterr().out
+    assert "Fetched 1 page(s)" in out and "Fetched 2 season(s)" in out
 
 
 def test_load_needs_a_database(site, monkeypatch):
@@ -492,7 +501,7 @@ def with_rulings(site, entries) -> None:
 def test_rulings_set_official_results(site):
     """An unplayed forfeit has no result on the field; a vacated win and a forfeit the loser won count officially."""
     with_rulings(site, RULINGS)
-    games = by_date(hs_games.build(site["root"], site["dump"], site["cache"]))
+    games = by_date(hs_games.build(site["root"], site["dump"]))
     unplayed, vacated, forfeit = games[date(2019, 10, 2)], games[date(2019, 10, 9)], games[date(2019, 9, 6)]
     assert (unplayed["played"], unplayed["forfeit"], unplayed["official"]) == (False, True, {})
     assert hs_games.result(unplayed, "Taylorsville") == "win"
@@ -524,7 +533,7 @@ def test_bad_rulings_are_listed(site):
         ],
     )
     with pytest.raises(hs_games.Problems) as e:
-        hs_games.build(site["root"], site["dump"], site["cache"])
+        hs_games.build(site["root"], site["dump"])
     text = "\n".join(e.value.lines)
     assert "official result for 'Amory', who didn't play in it" in text
     assert "official result 'won' for Mize" in text
@@ -570,7 +579,7 @@ def test_side_and_date_corrections(site):
             {"team": "Raleigh", "date": date(2019, 8, 29), "opponent": "Taylorsville", "side": "home"},
         ],
     )
-    games = by_date(hs_games.build(site["root"], site["dump"], site["cache"]))
+    games = by_date(hs_games.build(site["root"], site["dump"]))
     mize = games[date(2019, 9, 7)]
     assert (mize["home"], mize["home_score"], mize["away"], mize["away_score"], mize["neutral"]) == (
         "Raleigh", 21, "Mize", 10, False,
@@ -579,7 +588,7 @@ def test_side_and_date_corrections(site):
     assert games[date(2019, 8, 29)]["home"] == "Raleigh"
     with_rulings(site, [{"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "side": "road"}])
     with pytest.raises(hs_games.Problems) as e:
-        hs_games.build(site["root"], site["dump"], site["cache"])
+        hs_games.build(site["root"], site["dump"])
     assert "Game entry for Raleigh 2019-09-06: side 'road' is not home, away or neutral." in e.value.lines
 
 
@@ -643,8 +652,143 @@ def test_checked_names_a_check(site):
     """A games entry's `checked` must be one of game_checks.CHECKS."""
     with_rulings(site, [CONFIG["games"][1], {**CONFIG["games"][2], "checked": ["home", "weather"]}])
     with pytest.raises(hs_games.Problems) as e:
-        hs_games.build(site["root"], site["dump"], site["cache"])
+        hs_games.build(site["root"], site["dump"])
     assert (
         "Game entry for Taylorsville 2019-10-09: `checked` 'weather' is not one of home, day, score, overtimes, innings."
         in e.value.lines
     )
+
+
+# ------------------------------------------------------------------ the playoff engine's seasons
+
+
+def rewrite(site, **changes) -> None:
+    """Write the import config again with `changes`."""
+    (site["root"] / hs_games.CONFIG).write_text(yaml.safe_dump({**CONFIG, **changes}))
+
+
+def engine_season(site, team: str, year: int, *games: dict) -> None:
+    """Cache one team's season from the playoff engine."""
+    cache = site["root"] / engine.CACHE
+    cache.mkdir(parents=True, exist_ok=True)
+    engine.season_path(cache, team, year).write_text(json.dumps(games))
+
+
+@pytest.fixture
+def engine_site(site) -> dict:
+    """The site with 2025 from the engine: a legacy difference settled, a title game, and a game not yet played."""
+    with (site["root"] / "configs" / "venues.yaml").open("a") as venues:
+        venues.write("  Title Stadium: { city: Jackson, state: MS }\n")
+    amory = {"team": "Raleigh", "date": date(2025, 8, 29), "opponent": "Amory"}
+    programs = [CONFIG["programs"][0], {**CONFIG["programs"][1], "coaches": {2025: "Coach T"}}]
+    rewrite(
+        site,
+        engine_through=2025,
+        programs=programs,
+        decisions=[*CONFIG["decisions"], {**amory, "field": "score", "keep": "engine"}],
+    )
+    shared = ("2025-09-05", "Raleigh", "Taylorsville", (46, 0), "away")
+    title = {"round": "Championship Game", "venue": {"name": "Title Stadium", "city": "Jackson, MS"}}
+    engine_season(
+        site,
+        "Raleigh",
+        2025,
+        game(1, "2025-08-29", "Raleigh", "Amory", (12, 0), "home", is_region_game=True),
+        game(2, *shared),
+        game(3, "2025-12-06", "Raleigh", "Mize", (12, 6), "neutral", **title),
+        game(4, "2025-12-13", "Raleigh", "Mize", (None, None), "home", status="scheduled", final=False),
+    )
+    engine_season(site, "Taylorsville", 2025, game(2, *shared))
+    return site
+
+
+def test_engine_seasons(engine_site):
+    """A season after `through` is the engine's, checked against the legacy game it has, under the engine's rounds."""
+    result = hs_games.build(engine_site["root"], engine_site["dump"])
+    games = by_date(result)
+    first = games[date(2025, 8, 29)]
+    assert (first["home"], first["home_score"], first["source"], first["engine_game_id"]) == (
+        "Raleigh",
+        12,
+        "engine",
+        "1",
+    )
+    assert first["conference_game"] and first["legacy"] == [("raleightabledata", 5, "Amory")]
+    shared = games[date(2025, 9, 5)]
+    assert (shared["home"], shared["away_score"]) == ("Taylorsville", 46)
+    assert shared["seasons"] == [("Raleigh", 2025), ("Taylorsville", 2025)]
+    title = games[date(2025, 12, 6)]
+    assert (title["neutral"], title["venue"], title["round"], title["event"]) == (
+        True,
+        "Title Stadium",
+        "Championship Game",
+        "MHSAA Playoffs",
+    )
+    assert date(2025, 12, 13) not in games
+    coaches = {(s["team"], s["year"]): s["coach"] for s in result["seasons"]}
+    assert coaches[("Raleigh", 2025)] == "Coach R" and coaches[("Taylorsville", 2025)] == "Coach T"
+    notes = "\n".join(result["notes"])
+    assert "Raleigh 2025-12-13 vs. Mize: no final result on mshsfootball.com (scheduled); left out." in notes
+    assert "Taylorsville 2019: no head coach known." in notes
+    assert "Raleigh 2025: the legacy database stored 0-0; the games give 3-0." in notes
+
+
+def test_engine_problems(engine_site):
+    """An unsettled difference, an unknown opponent or round, a stadium not in venues.yaml and a missing season stop it."""
+    rewrite(engine_site, engine_through=2025)
+    engine_season(
+        engine_site,
+        "Raleigh",
+        2025,
+        game(1, "2025-08-29", "Raleigh", "Amory", (12, 0), "home"),
+        game(2, "2025-09-05", "Raleigh", "Nowhere", (1, 0), "home"),
+        game(3, "2025-09-12", "Raleigh", "Mize", (7, 0), "home", round="Fifth Round"),
+        game(
+            4,
+            "2025-09-19",
+            "Raleigh",
+            "Heidelberg",
+            (7, 0),
+            "neutral",
+            venue={"name": "Somewhere", "city": "Laurel, MS"},
+        ),
+    )
+    engine.season_path(engine_site["root"] / engine.CACHE, "Taylorsville", 2025).unlink()
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.build(engine_site["root"], engine_site["dump"])
+    text = "\n".join(e.value.lines)
+    assert "score is (1, 0) in the legacy database, (12, 0) on mshsfootball.com." in text
+    assert "mshsfootball.com Raleigh 2025: opponent 'Nowhere' is not in configs/teams.yaml." in text
+    assert "unknown round 'Fifth Round'" in text
+    assert "Somewhere" in text
+    assert "No mshsfootball.com page for Taylorsville 2025" in text
+
+
+def test_a_decision_keeps_its_seasons_source(site):
+    """`keep: ahsfhs` for a season the engine is the source of is refused."""
+    rewrite(
+        site,
+        decisions=[
+            {"team": "Raleigh", "date": date(2025, 8, 29), "opponent": "Amory", "field": "date", "keep": "ahsfhs"}
+        ],
+    )
+    with pytest.raises(hs_games.Problems) as e:
+        hs_games.load_config(site["root"])
+    assert "that season's source is engine" in e.value.lines[0]
+
+
+def test_an_engine_game_is_found_by_its_id(engine_site, database, capsys):
+    """The engine's id is stored, and a game it later moves to another date is updated rather than added."""
+    assert run(engine_site, "load", "--apply") == 0
+    ids = "SELECT engine_game_id, played_on FROM games WHERE source = 'engine' ORDER BY 1"
+    assert helpers.rows(database, ids) == [
+        ("1", date(2025, 8, 29)), ("2", date(2025, 9, 5)), ("3", date(2025, 12, 6)),
+    ]  # fmt: skip
+    moved = game(2, "2025-09-06", "Raleigh", "Taylorsville", (46, 0), "away")
+    for team in ("Raleigh", "Taylorsville"):
+        path = engine.season_path(engine_site["root"] / engine.CACHE, team, 2025)
+        path.write_text(json.dumps([moved if g["game_id"] == 2 else g for g in json.loads(path.read_text())]))
+    capsys.readouterr()
+    assert run(engine_site, "load", "--apply") == 0
+    assert "games inserted: 0" in capsys.readouterr().out
+    assert helpers.rows(database, ids)[1] == ("2", date(2025, 9, 6))
