@@ -382,10 +382,10 @@ uv run scripts/database/attributes.py load --apply     # write
 
 ## Make previews to label from
 
-`previews.py` makes a small picture of every piece, from each side and with
-each variation, so its attributes can be labeled without the full artwork.
-It needs the artwork and no database, and changes neither the artwork nor
-the inventory.
+`previews.py` makes a small picture of every piece, from each side, with each
+variation and in each form (a Classic and a Speedflex helmet, say), so its
+attributes can be labeled without the full artwork. It needs the artwork and
+no database, and changes neither the artwork nor the inventory.
 
 ```
 uv run scripts/database/previews.py                      # every piece, into out/previews/

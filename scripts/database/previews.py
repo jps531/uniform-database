@@ -7,9 +7,10 @@ Make a small preview of every piece, to label its attributes from (attributes.py
 
 WHAT. One WebP of each view of each piece, up to 640 px on its longer side
 with a clear background, and another of each variation that changes it (a
-bumper, `NoName`) and of each lettered version. Of the files that show the
-same thing, one is taken: a plain one before one with a patch, and one with
-a number before one without. An icon is used only for a piece with nothing
+bumper, `NoName`), of each lettered version, and of each form (a Classic and
+a Speedflex helmet, say). Of the files that show the same thing, one is
+taken: a plain one before one with a patch, and one with a number before one
+without. An icon is used only for a piece with nothing
 else. Opponents' helmets (Marks/) aren't labeled, so they aren't here.
 
 OUT. Zip files, previews-{sport}-{n}.zip, none over 25 MB, so they can be
@@ -51,7 +52,7 @@ PROGRESS = 200
 
 
 def chosen(built: dict, sports: set, teams: set) -> list:
-    """The files to preview, of elements.build's: one for each piece, view, variation and lettered version."""
+    """The files to preview, of elements.build's: one for each piece, view, form, variation and lettered version."""
     variations = {s: {r[1] for r in rows if r[4] == "variation"} for s, rows in built["tokens"].items()}
     groups, viewed = defaultdict(list), set()
     for f in built["files"]:
@@ -59,7 +60,7 @@ def chosen(built: dict, sports: set, teams: set) -> list:
         if f["tree"] != "uniform" or (sports and sport not in sports) or (teams and team not in teams):
             continue
         changes = frozenset(variations[sport] & set(f["patches"]))
-        groups[(f["element"], f["viewpoint"], changes, f["sequence"])].append(f)
+        groups[(f["element"], f["viewpoint"], f["form"], changes, f["sequence"])].append(f)
         if f["viewpoint"] != "icon":
             viewed.add(f["element"])
 
