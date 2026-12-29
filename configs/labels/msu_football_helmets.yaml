@@ -1026,6 +1026,9 @@ football:
         event: Sonny Montgomery tribute
         pattern: none
         trim_color: [black, maroon]
+        logo:
+          - {name: Mississippi Script, location: sides, type: letters, color: silver}
+          - {name: State wordmark, location: sides, type: letters, color: black}
         number: none
         stripe: {location: around, style: bordered, width: thick, end: plain, color: [black, maroon, black]}
         front_bumper_style: Two stars
@@ -1064,7 +1067,7 @@ football:
         pride_sticker: none
       2019 Maroon Matte:
         helmet_finish: matte
-        facemask_finish: matte
+        facemask_finish: metallic
         facemask_color: silver
         manufacturer: none
         event: none
