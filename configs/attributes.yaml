@@ -100,10 +100,12 @@ slots:
           label: Stripe style
           values: &stripe_styles
             single: Single            # one stripe
-            bordered: Bordered        # one stripe with another color touching each side
+            bordered: Single with thin edges   # a thin line of another color touching each side
             double: Double            # two stripes, the piece's own color between them
-            triple: Triple            # three
-            multiple: Four or more
+            triple: Triple, spaced    # three, the piece's own color between them
+            triple_touching: Triple, touching              # three equal bands, no gaps
+            multiple: Four or more, spaced
+            multiple_touching: Four or more, touching
             tapered: Tapered          # comes to a point
             piping: Piping            # a thin line along a seam or an edge
             panel: Panel              # a wide block of color
