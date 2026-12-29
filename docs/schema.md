@@ -880,7 +880,7 @@ first rounds differ: 2021's field was 16, so its first round is the
 `Round of 24` (Wikipedia's tournament pages). Six SEC Tournament games only the guide
 has take their round from its headings, in `games` entries. A game at an
 event is never a conference game. In-season tournaments aren't events;
-they are to become tags.
+they are tags ("Tags", below).
 
 The guide marks the 17 wins of 2018-19 later vacated (`[V]`); each is
 Mississippi State's official result `vacated`, with the season's ruling
@@ -1329,6 +1329,16 @@ uv run scripts/database/tags.py load --apply    # write (without --apply: dry ru
 tag, team, sport and dates. `remove` takes an automatic tag off a game, with
 a reason. The load stops on a date with no game, and on a second homecoming
 in a season.
+
+**Events.** A tournament, a showcase or a challenge between conferences is one
+entry under `events`: its name, its group and its games, by team and sport. To
+add a season, add its dates. The 149 there are from Mississippi State's
+basketball, baseball, softball and volleyball record books, volleyball's match
+notes and Wikipedia's season pages, reviewed by the owner. Where names differ
+the record book's is used, except for volleyball's 2021 and 2025 (the match
+notes'); an event under two sponsors is one tag, by its newer name. A trip no
+source names has no tag. Postseason tournaments aren't tags: they are
+`games.event`.
 
 **The rules**, on games that were played or begun, for the teams whose games
 we track:

@@ -130,6 +130,48 @@ def test_config_problems_are_listed_together(site, capsys):
     ]
 
 
+def test_events(site, capsys):
+    """An event is a tag and its games in one, described by its group unless it says; its games are checked as any others are."""
+    maui = {
+        "label": "Maui Invitational",
+        "group": "Events",
+        "games": {STATE: {"mens_basketball": [date(2012, 11, 19)]}},
+    }
+    bell = {**maui, "label": "Bell", "description": "A bell.", "games": {USM: {"football": [date(2019, 10, 5)]}}}
+    root = site(HOMECOMING)
+    path = root / tags.CONFIG
+    base = {**yaml.safe_load(path.read_text()), "event_descriptions": {"Events": "An event."}}
+
+    def write(**events):
+        """Write the config with these events."""
+        path.write_text(yaml.safe_dump({**base, "events": events}, sort_keys=False))
+
+    write(maui=maui, bell=bell)
+    cfg = tags.load_config(root)
+    assert cfg["games"] == [
+        ("maui", STATE, "mens_basketball", date(2012, 11, 19), None),
+        ("bell", USM, "football", date(2019, 10, 5), None),
+    ]
+    assert [cfg["tags"][k]["description"] for k in ("maui", "bell")] == ["An event.", "A bell."]
+
+    write(
+        hc=maui,
+        a={**maui, "games": [1]},
+        b={**maui, "dates": 1},
+        c={**maui, "games": {STATE: []}},
+        d={**bell, "games": {}},
+    )
+    assert tags.main(["check", "--root", str(root)]) == 1
+    how = "give an event a label, a group and its games, by team and sport."
+    assert capsys.readouterr().out.splitlines()[1:] == [
+        "  hc: is both a tag and an event.",
+        f"  a: {how}",
+        f"  b: {how}",
+        f"  c: {how}",
+        f"  d: {how}",
+    ]
+
+
 @pytest.mark.parametrize(
     ("rule", "ok"),
     [

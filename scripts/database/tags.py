@@ -7,7 +7,8 @@ Tag the games in Postgres: Season Opener, Easter and the rest by rule, Homecomin
     uv run scripts/database/tags.py load --apply      # write
 
 WHAT. configs/tags.yaml has every tag, its rule if it has one, and the games
-tagged by hand. A tag is on a team's game (`appearance_tags`), for the teams
+tagged by hand. An entry under `events` is a tag and its games in one:
+`games: {team: {sport: [dates]}}`. A tag is on a team's game (`appearance_tags`), for the teams
 whose games we track; an opponent gets none.
 
 RULES. A rule sees only games that were played (or begun: a suspended one),
@@ -64,6 +65,7 @@ import common  # noqa: E402
 from pg import Problems, connect, database_url  # noqa: E402
 
 CONFIG = Path("configs/tags.yaml")
+EVENT_KEYS = {"label", "group", "description", "games"}
 KEYS = {"label", "high_school", "group", "description", "rule", "sports", "teams", "once_a_season"}
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 MONTH_DAY = re.compile(r"\d\d-\d\d")
@@ -160,6 +162,27 @@ def listed(cfg: dict, key: str, sports: list, teams: dict, problems: list) -> li
     return out
 
 
+def with_events(cfg: dict, problems: list) -> dict:
+    """The config with each of its `events` made a tag, and a `games` entry for each team and sport it lists."""
+    tags, games = dict(cfg["tags"]), list(cfg.get("games") or [])
+    for key, e in (cfg.get("events") or {}).items():
+        if key in tags:
+            problems.append(f"{key}: is both a tag and an event.")
+        teams = e.get("games")
+        named = isinstance(teams, dict) and teams and all(isinstance(t, dict) for t in teams.values())
+        if not set(e) <= EVENT_KEYS or not named:
+            problems.append(f"{key}: give an event a label, a group and its games, by team and sport.")
+            continue
+        default = (cfg.get("event_descriptions") or {}).get(e.get("group"))
+        tags[key] = {"label": e.get("label"), "group": e.get("group"), "description": e.get("description", default)}
+        games += [
+            {"tag": key, "team": team, "sport": sport, "dates": dates}
+            for team, sports in teams.items()
+            for sport, dates in sports.items()
+        ]
+    return {**cfg, "tags": tags, "games": games}
+
+
 def beginnings(cfg: dict, sports: list, teams: dict, problems: list) -> dict:
     """`coaches_began` as {(team, sport, coach): first season}, what is wrong added to `problems`."""
     out = {}
@@ -181,10 +204,11 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
 
     Raises Problems, listing everything wrong together.
     """
-    cfg = common.load_yaml(root / path)
+    problems = []
+    cfg = with_events(common.load_yaml(root / path), problems)
     teams = common.load_teams(root)
     sports = sorted(cfg["regular_season_ends"])
-    problems = [
+    problems += [
         f"regular_season_ends: {sport}'s {day!r} is not a month and day."
         for sport, day in cfg["regular_season_ends"].items()
         if not month_day(day)

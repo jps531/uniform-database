@@ -87,6 +87,7 @@ sources:
       against the game logs its season pages have. Southern Miss baseball's
       2026 games, and its 2023 scores checked. Southern Miss's homecoming
       games, and Mississippi State's in 2026.
+      Names of in-season tournaments and other events.
     games: true
   msu-football-record-book:
     name: Mississippi State Football 2026 Media Guide, Program History
@@ -107,6 +108,7 @@ sources:
       all-time results, pages 56-86), its postseason games before 2011
       that the HailStateUnis Database records, and the record of each of
       those seasons.
+      Its in-season tournaments and the Governor's Cup.
     retrieved: 2026-12-20
     games: true
   msu-soccer-record-book:
@@ -251,6 +253,7 @@ sources:
       Mississippi State volleyball's 2025 schedule, from the season's
       statistics on page 3; the season's other match notes give where its road
       matches were played.
+      Names of volleyball's in-season tournaments.
     retrieved: 2026-12-24
     games: true
   msu-volleyball-record-book:
@@ -260,6 +263,7 @@ sources:
     used_for: >-
       Checking every Mississippi State volleyball match from 2021 through 2025
       (its annual results, pages 53-54), and each season's coach.
+      Its in-season tournaments, 2021 through 2025.
     retrieved: 2026-12-24
   msu-volleyball-box-scores:
     name: Mississippi State volleyball box scores
@@ -277,6 +281,7 @@ sources:
       Mississippi State softball schedules from 2015 through 2025 (its
       annual results, pages 93-97), its SEC and NCAA tournament games from
       2012 through 2014, and the record of each of those seasons.
+      Its in-season tournaments, 2015 through 2025.
     retrieved: 2026-12-23
     games: true
   msu-softball-notes-2026:
@@ -407,6 +412,7 @@ sources:
       2010-11 (its year-by-year results, pages 328-358), the wins vacated
       in 2018-19, the rounds of SEC Tournament games the HailStateUnis
       Database lacks, and every season's record, checked.
+      Its in-season tournaments, 1962-63 on.
     retrieved: 2026-12-20
     games: true
   msu-womens-basketball-record-book:
@@ -417,6 +423,7 @@ sources:
       Mississippi State women's basketball schedules for every season from
       1997-98 through 2025-26 but 2018-19 (its year-by-year schedule
       history, pages 112-122), and every season's record, checked.
+      Its in-season tournaments, 1997-98 on.
     retrieved: 2026-12-21
     games: true
   msu-womens-basketball-record-book-2025:
