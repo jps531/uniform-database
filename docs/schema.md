@@ -1337,8 +1337,7 @@ uv run scripts/database/tags.py load --apply    # write (without --apply: dry ru
 tag, team, sport and dates. `remove` takes an automatic tag off a game, with
 a reason. The load stops on a date with no game, and on a second homecoming
 in a season. A date after the last game loaded of a team is passed over, and
-said: Raleigh's and Taylorsville's 2025 and 2026 homecomings, until those
-seasons are imported.
+said, until its season is imported.
 
 **Events.** A tournament, a showcase or a challenge between conferences is one
 entry under `events`: its name, its group and its games, by team and sport. To
