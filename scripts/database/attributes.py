@@ -47,10 +47,9 @@ B, C as the stickers changed), what isn't true of all of them says which:
         - {name: "SEC, pennant", versions: [B]} # so A has none of it
 
 A version is words of a drawing's name after the piece's own: `B`, `State`,
-or `Speedflex State` where the State of another helmet type differs. These
-are checked but NOT LOADED yet: the database can't say which version a game
-wore. The whole attribute or group waits, so the site counts the piece as
-not labeled with it rather than answer wrongly.
+or `Speedflex State` where the State of another helmet type differs. Such a
+label is loaded with its drawings, and is true of a game that shows one of
+them (`appearance_drawings`, from drawings.py: run it after the games).
 
 CHECKS. Every piece must be in the inventory; every attribute and value
 approved for its slot; one value given where only one makes sense; and a
@@ -138,16 +137,16 @@ class Reader:
     """Turns one piece's labels into rows, keeping what is wrong with them."""
 
     def __init__(self, known: dict, where: str, drawn=()):
-        """`known` is the slot's attributes; `where` names the piece in a problem; `drawn` is its drawings, (view, words of the name after the piece's own)."""
+        """`known` is the slot's attributes; `where` names the piece in a problem; `drawn` is its drawings, (view, words of the name after the piece's own, path)."""
         self.known, self.where, self.rows, self.problems = known, where, [], []
-        self.drawn, self.waiting = list(drawn), []
+        self.drawn = list(drawn)
 
     def bad(self, line: str) -> None:
         """Keep a problem."""
         self.problems.append(f"{self.where}: {line}")
 
-    def put(self, key: str, value, token, item: int = 1) -> None:
-        """The rows of one attribute: a value, or several in order."""
+    def put(self, key: str, value, token, item: int = 1, only=None) -> None:
+        """The rows of one attribute: a value, or several in order; of `only` some of its drawings, if given."""
         a = self.known[key]
         given = [text(v) for v in (value if isinstance(value, list) else [value])]
         if not given or (len(given) > 1 and (not a["many"] or NONE in given)):
@@ -156,38 +155,39 @@ class Reader:
             if v not in a["values"]:
                 self.bad(f"{key}: {v!r} is not an approved value. If it is right, add it to {CONFIG}.")
             else:
-                self.rows.append((key, v, token, item, position))
+                paths = None if only is None else tuple(sorted(self.drawn[i][2] for i in only))
+                self.rows.append((key, v, token, item, position, paths))
 
     def versions(self, key: str, given) -> set:
         """The drawings some versions are, by their place in `drawn`; a problem for each version nothing is drawn as."""
         found = set()
         for v in given if isinstance(given, list) and given else [given]:
-            match = {i for i, (_, words) in enumerate(self.drawn) if v and set(str(v).split()) <= words}
+            match = {i for i, (_, words, _) in enumerate(self.drawn) if v and set(str(v).split()) <= words}
             if not match:
                 self.bad(f"{key}: nothing is drawn as version {v!r}.")
             found |= match
         return found
 
     def varied(self, key: str, value: list, token) -> None:
-        """Check one attribute whose value differs by version: each drawing of those views has one value. Its rows wait."""
-        taken, kept = set(), len(self.rows)
-        for given in value:
+        """The rows of one attribute whose value differs by version, an `item` each: every drawing of those views has one value."""
+        taken = set()
+        for n, given in enumerate(value, 1):
             if set(given) != {"value", "versions"}:
                 return self.bad(f"{key}, where versions differ, is a list of {{value, versions}}.")
             these = self.versions(key, given["versions"])
             if taken & these:
                 self.bad(f"{key}: {given['versions']} already has a value.")
             taken |= these
-            self.put(key, given["value"], token)
-        views = {self.drawn[i][0] for i in taken}
-        if left := [
-            " ".join(sorted(words)) for i, (v, words) in enumerate(self.drawn) if v in views and i not in taken
-        ]:
-            self.bad(f"{key}: no value for {', '.join(sorted(set(left)))}.")
-        del self.rows[kept:]
-        self.waiting.append(key)
+            self.put(key, given["value"], token, n, these)
+        if left := {" ".join(sorted(self.drawn[i][1])) for i in self.others(taken)}:
+            self.bad(f"{key}: no value for {', '.join(sorted(left))}.")
 
-    def inapplicable(self, key: str, parts: dict, item: dict, token, n: int) -> None:
+    def others(self, taken: set) -> set:
+        """The drawings of the same views that aren't among these."""
+        views = {self.drawn[i][0] for i in taken}
+        return {i for i, d in enumerate(self.drawn) if d[0] in views} - taken
+
+    def inapplicable(self, key: str, parts: dict, item: dict, token, n: int, only=None) -> None:
         """`none` for each part an item can't have (`only`), and a problem if it is given one. Unknown until the part it depends on is labeled."""
         have = {part: [text(x) for x in (v if isinstance(v, list) else [v])] for part, v in item.items()}
         for part, full in parts.items():
@@ -196,36 +196,37 @@ class Reader:
                     if part in item:
                         self.bad(f"{key} has a {part} only where its {other} is {' or '.join(allowed)}.")
                     else:
-                        self.put(full, NONE, token, n)
+                        self.put(full, NONE, token, n, only)
                         have[part] = [NONE]
 
     def group(self, key: str, value, token) -> None:
         """The rows of a group: its yes/no, and each item's parts. `none` is none of every part."""
         parts = {a["part"]: k for k, a in self.known.items() if a["group"] == key and a["part"]}
         if not isinstance(value, (dict, list)) and text(value) in (NONE, "no"):
-            self.put(key, "no", token)
-            for full in parts.values():
-                self.put(full, NONE, token)
-            return
+            return self.without(key, parts, token)
         items = [] if not isinstance(value, (dict, list)) and text(value) == "yes" else value
         items = [items] if isinstance(items, dict) else items
         if not isinstance(items, list) or not all(isinstance(i, dict) and i for i in items) or value == []:
             return self.bad(f"{key} is `yes`, `none`, or its {', '.join(parts)}.")
-        kept = len(self.rows)
-        self.put(key, "yes", token)
-        for n, item in enumerate(items, 1):
-            if "versions" in item:
-                self.versions(key, item["versions"])
-                item = {part: v for part, v in item.items() if part != "versions"}
-            self.inapplicable(key, parts, item, token, n)
+        drawn = [self.versions(key, i["versions"]) if "versions" in i else None for i in items]
+        having = set().union(*drawn) if drawn and None not in drawn else None
+        self.put(key, "yes", token, 1, having)
+        for n, (item, only) in enumerate(zip(items, drawn), 1):
+            item = {part: v for part, v in item.items() if part != "versions"}
+            self.inapplicable(key, parts, item, token, n, only)
             for part, v in item.items():
                 if part in parts:
-                    self.put(parts[part], v, token, n)
+                    self.put(parts[part], v, token, n, only)
                 else:
                     self.bad(f"{key} has no {part!r}: only {', '.join(parts)}.")
-        if any("versions" in item for item in items):
-            del self.rows[kept:]
-            self.waiting.append(key)
+        if having and (rest := self.others(having)):
+            self.without(key, parts, token, len(items) + 1, rest)
+
+    def without(self, key: str, parts: dict, token, item: int = 1, only=None) -> None:
+        """The rows of a piece, or of some of its drawings, with none of a group."""
+        self.put(key, "no", token, item, only)
+        for full in parts.values():
+            self.put(full, NONE, token, item, only)
 
     def read(self, labels: dict, token=None) -> None:
         """Every attribute of a piece, or of one of its variations."""
@@ -242,16 +243,16 @@ class Reader:
 
 
 def drawings(built: dict) -> dict:
-    """{piece: [(view, the words of a drawing's name after the piece's own, less any number)]}, of elements.build's files."""
+    """{piece: [(view, the words of a drawing's name after the piece's own, less any number, path)]}, of elements.build's files."""
     out = {}
     for f in built["files"]:
         words = " ".join(filter(None, (f["form"], f["sequence"], *f["patches"]))).split()
-        out.setdefault(f["element"], []).append((f["viewpoint"], frozenset(words)))
+        out.setdefault(f["element"], []).append((f["viewpoint"], frozenset(words), f["path"]))
     return out
 
 
-def load_labels(root: Path, attributes: dict, built: dict, waiting: list | None = None) -> dict:
-    """{(team, sport, slot, element): [(attribute, value, token or None, item, position), …]}, checked against the pieces of elements.build. `waiting` gains each (piece, attribute) that differs by version, which has no rows."""
+def load_labels(root: Path, attributes: dict, built: dict) -> dict:
+    """{(team, sport, slot, element): [(attribute, value, token or None, item, position, the drawings it is true of or None for all), …]}, checked against the pieces of elements.build."""
     out, problems, drawn = {}, [], drawings(built)
     scoped = {s: {r[1] for r in rows if r[4] in elements.FILE_SCOPES} for s, rows in built["tokens"].items()}
     for path in sorted((root / LABELS).glob("*.yaml")):
@@ -279,15 +280,13 @@ def load_labels(root: Path, attributes: dict, built: dict, waiting: list | None 
                             r.bad(f"its name says {finish}, but it is labeled {said.pop()}.")
                         problems += r.problems
                         out[key] = r.rows
-                        if waiting is not None:
-                            waiting += [(key, a) for a in r.waiting]
     if problems:
         raise Problems(problems)
     return out
 
 
-def report(attributes: dict, labels: dict, built: dict, waiting=(), log=print) -> None:
-    """Print how many attributes there are, and how many pieces of each sport are labeled, of those with artwork in a sport's own tree (not an opponent's helmet), and what waits for versions."""
+def report(attributes: dict, labels: dict, built: dict, log=print) -> None:
+    """Print how many attributes there are, and how many pieces of each sport are labeled, of those with artwork in a sport's own tree (not an opponent's helmet), and how many differ by version."""
     for slot, known in attributes.items():
         log(f"  {slot}: {len(known)} attributes")
     ours = {f["element"] for f in built["files"] if f["tree"] == "uniform"}
@@ -295,10 +294,8 @@ def report(attributes: dict, labels: dict, built: dict, waiting=(), log=print) -
     log(f"{len(labels):,} of {len(ours):,} pieces labeled.")
     for sport in sorted(done):
         log(f"  {sport}: {done[sport]:,} of {pieces[sport]:,}")
-    if waiting:
-        log(
-            f"  {len(waiting)} attribute(s) of {len({k for k, _ in waiting})} piece(s) differ by version: not loaded yet."
-        )
+    if n := sum(any(paths for *_, paths in rows) for rows in labels.values()):
+        log(f"  {n:,} with something that differs between versions")
 
 
 # ------------------------------------------------------------------ load
@@ -337,14 +334,26 @@ def load(conn, attributes: dict, labels: dict) -> dict:
             "INSERT INTO attribute_values (slot, attribute, value, label, position) VALUES (%s, %s, %s, %s, %s)", values
         )
         rows = [
-            (ids[k], k[2], attribute, value, tokens[(k[1], token)] if token else None, item, position)
+            (ids[k], k[2], attribute, value, tokens[(k[1], token)] if token else None, item, position, bool(paths))
             for k, found in labels.items()
-            for attribute, value, token, item, position in found
+            for attribute, value, token, item, position, paths in found
         ]
         cur.executemany(
-            "INSERT INTO element_attributes (element_id, slot, attribute, value, token_id, item, position) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+            "INSERT INTO element_attributes (element_id, slot, attribute, value, token_id, item, position, by_drawing) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
             rows,
+        )
+        cur.executemany(
+            "INSERT INTO element_attribute_files (label_id, file_id) "
+            "SELECT ea.id, f.id FROM element_attributes ea JOIN element_files f ON f.element_id = ea.element_id "
+            "WHERE ea.element_id = %s AND ea.attribute = %s AND ea.token_id IS NOT DISTINCT FROM %s "
+            "AND ea.item = %s AND ea.position = %s AND f.path = ANY(%s)",
+            [
+                (ids[k], attribute, tokens[(k[1], token)] if token else None, item, position, list(paths))
+                for k, found in labels.items()
+                for attribute, _, token, item, position, paths in found
+                if paths
+            ],
         )
     return {"attributes": len(names), "approved values": len(values), "labels": len(rows)}
 
@@ -367,9 +376,8 @@ def main(argv=None, connector=connect) -> int:
     try:
         built = elements.build(root, root / args.inventory)
         attributes = load_attributes(root)
-        waiting = []
-        labels = load_labels(root, attributes, built, waiting)
-        report(attributes, labels, built, waiting)
+        labels = load_labels(root, attributes, built)
+        report(attributes, labels, built)
         if args.command == "check":
             return 0
         with connector(database_url(args)) as conn:

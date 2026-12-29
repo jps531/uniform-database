@@ -209,7 +209,7 @@ Uniform Database/
 │                             the export the playoff engine reads;
 │                             pictures: the finished uniform pictures
 │   database/                 imports into Postgres: elements, attributes (and
-│                             previews, to label them from), hs_games,
+│                             previews, to label them from), drawings, hs_games,
 │                             hs_uniforms, cfb_games, cfb_wikipedia,
 │                             opponent_helmets, cbb_games, baseball_games, listed_games, seeds,
 │                             conferences, tags, worn, with
@@ -385,6 +385,11 @@ database/   elements.py check|load [--inventory FILE] [--database-url URL] [--ap
                                                   reviewed labels, after elements.py. No label
                                                   means not looked at, never `none`: don't
                                                   add one a person hasn't approved
+            drawings.py load [--inventory FILE] [--database-url URL] [--apply]
+                                                  which drawing of each piece every game shows,
+                                                  so a search knows which version of a helmet
+                                                  it wore; after any change to games, uniforms
+                                                  or elements
             previews.py [--sport S] [--team T] [--out out/previews] [--jobs N]
                                                   small pictures of every piece, in zips, to
                                                   label attributes from; no database

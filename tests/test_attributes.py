@@ -56,7 +56,7 @@ def read(root) -> dict:
     """The labels of a project, {(slot, element): rows}."""
     built = elements.build(root, root / elements.INVENTORY)
     found = attributes.load_labels(root, attributes.load_attributes(root), built)
-    return {k[2:]: v for k, v in found.items()}
+    return {k[2:]: [r[:5] if r[5] is None else r for r in v] for k, v in found.items()}
 
 
 def problems(root) -> list:
@@ -186,12 +186,27 @@ VARIED = {
 }
 
 
-def test_what_differs_by_version_waits(site, capsys):
-    """It is checked, and counted, but has no rows: not even the part true of every version, which would read as all there is."""
-    root = site({"helmet": {"2004 White": VARIED}})
-    assert read(root) == {("helmet", "2004 White"): [("facemask_color", "white", None, 1, 1)]}
+def test_what_differs_by_version_names_its_drawings(site, capsys):
+    """Each value has the drawings it is true of; the drawings with none of a group say so."""
+    root = site(
+        {"helmet": {"2004 White": VARIED | {"pride_sticker": {"shape": "Bone", "color": "white", "versions": ["B"]}}}}
+    )
+    found = {}
+    for key, value, _, item, _, *paths in read(root)[("helmet", "2004 White")]:
+        names = tuple(p.rsplit("2004 White ", 1)[1].removesuffix(".png") for p in paths[0]) if paths else "all"
+        found.setdefault(key, []).append((value, item, names))
+    backs = ("Classic B 24", "Classic B 25")
+    assert found["back_bumper_style"] == [("Blank", 1, ("Classic A 12",)), ("Bulldogs", 2, backs)]
+    assert found["front_bumper_style"] == [
+        ("State", 1, ("Classic State",)),
+        ("State, outlined", 2, ("Speedflex State",)),
+    ]
+    assert found["sticker"] == [("yes", 1, "all")]
+    assert found["sticker_name"] == [("American flag", 1, "all"), ("SEC, pennant", 2, backs)]
+    assert found["pride_sticker"] == [("yes", 1, backs), ("no", 2, ("Classic A 12",))]
+    assert found["pride_sticker_shape"] == [("Bone", 1, backs), ("none", 2, ("Classic A 12",))]
     assert attributes.main(["check", "--root", str(root)]) == 0
-    assert "3 attribute(s) of 1 piece(s) differ by version: not loaded yet." in capsys.readouterr().out
+    assert "1 with something that differs between versions" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(

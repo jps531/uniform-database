@@ -22,6 +22,13 @@
       "when": 1798513923100,
       "tag": "0002_unknown_sites",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798523798737,
+      "tag": "0003_label_drawings",
+      "breakpoints": true
     }
   ]
 }

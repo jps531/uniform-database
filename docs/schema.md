@@ -28,6 +28,8 @@ say something:
 | `elements`, `element_files`, `element_file_tokens` | `assets/inventory.tsv`, by `elements.py` |
 | `attributes`, `attribute_values` | `configs/attributes.yaml`, by `attributes.py` |
 | `element_attributes` | the reviewed labels in `configs/labels/`, by `attributes.py` |
+| `element_attribute_files` | the same labels, for those true of some drawings only |
+| `appearance_drawings` | worked out from the games and the drawings, by `drawings.py` |
 | `logos` | `assets/inventory.tsv`, in a later loader |
 | `programs`, `seasons`, `coaches`, `season_coaches`, `games`, `appearances`, `appearance_keepers`, `appearance_files`, `appearance_tokens`, `appearance_seeds`, `combinations`, `articles` | the legacy MySQL database first; then the importers and the site |
 | `conferences`, `conference_names`, `conference_memberships`, `conference_levels`, `program_levels`, `level_names` | `configs/conferences.yaml`, by `conferences.py` |
@@ -165,6 +167,11 @@ sources write to them:
   two. A file is one drawn image in one view, so each view drawn gets its
   own row, and a number and a patch show together only where a file was
   drawn with both.
+- `appearance_drawings`: the drawing a game shows of each piece from each
+  side: the file chosen above, else the one its number, helmet type and
+  patches pick. `drawings.py` works it out just as the pictures are, so it
+  is never entered. It is how a search knows which version of a helmet a
+  game wore.
 - `appearance_tokens`: the patches and variations worn in a game beyond
   its combination's elements: a bowl patch, a season patch (Southern Miss's
   CFB150 in 2019), a memorial sticker.
@@ -225,9 +232,14 @@ helmets with a silver stripe.
   what the order means). A jersey's second stripe is `item` 2, so its
   style, colors and location stay together. A row with a `token_id` is true
   when that patch or variation is worn, in place of the piece's own.
+- `element_attribute_files`: the drawings a fact is true of, when it isn't
+  true of them all (`by_drawing`). The 1996 Maroon helmet's Keffer McGee
+  sticker is on back B alone, so only the games showing back B have it.
 - The view `appearance_attributes` puts them on each uniform worn, with any
   patch or variation of that day taken into account. A bowl or season patch
-  worn that day is a `patch` there without being labeled.
+  worn that day is a `patch` there without being labeled. A fact true of
+  some drawings is there only if the game shows one of them, so it reads as
+  not labeled until `drawings.py` has run.
 
 A helmet can have a second logo on its back, so a filter by logo should
 mean the one on the side: `logo_location` is `sides`, `left` or `right` for
@@ -468,10 +480,14 @@ script's docstring. Only labels a person has reviewed go there. A piece not
 in the inventory, an attribute its slot doesn't have, a value not approved,
 or a finish that disagrees with the element's name stops the load. What
 differs between the versions of one piece (its back drawn A, B and C as the
-stickers changed) is labeled and checked, but waits: nothing here says yet
-which version a game wore, so it isn't loaded, and `check` counts it. CI runs
-`attributes.py check` on every pull request. The database's attributes and
-labels become exactly the files'.
+stickers changed) names its versions, and is loaded with their drawings. CI
+runs `attributes.py check` on every pull request. The database's attributes
+and labels become exactly the files'.
+
+**Drawings** (`scripts/database/drawings.py`), after the games and what they
+wore: which drawing of each piece every game shows, chosen by `compose.py`
+from the inventory as `pictures.py` does. Run it again after any change to
+games, uniforms or elements. The table becomes exactly what the games show.
 
 **Taylorsville baseball** (`scripts/database/listed_games.py`, configured by
 `configs/imports/hs_baseball.yaml`). Every playoff game from 2011 through
