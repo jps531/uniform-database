@@ -487,7 +487,7 @@ programs:
       0: [2018 White]                                       # 2018 white pants
       1: [2019 Maroon Egg Bowl]                             # 2019 egg bowl maroon pants
       2: [2019 Black]                                       # 2019 black pants
-      3: [2018 Gray, 2021 Gray]                             # 2018 gray pants
+      3: { elements: [2018 Gray], held: true }              # 2018 gray pants (still worn 2021 to 2023, after 2021 Gray)
       4: [2018 Maroon]                                      # 2018 maroon pants
       5: [2018 Gray Statesman]                              # 2018 statesman gray pants
       6: [2015 Gray]                                        # 2015 gray pants
@@ -500,10 +500,10 @@ programs:
       13: [2015 Maroon]                                     # 2015 maroon pants
       14: [2015 White]                                      # 2015 white pants
       15: [2014 White]                                      # 2014 white pants
-      16: [1984 White, 2012 White]                          # solid white pants
-      17: [1935 Maroon, 1984 Maroon, 2009 Maroon]           # solid maroon pants
+      16: [1984 White, 2012 White Egg Bowl]                 # solid white pants
+      17: [1935 Maroon, 1984 Maroon, 2011 Maroon Egg Bowl]  # solid maroon pants
       18: [2012 Maroon]                                     # 2012 maroon pants
-      19: [2012 White, 2014 White]                          # 2012 white pants
+      19: { elements: [2012 White], held: true }            # 2012 white pants (still worn in 2014, after 2014 White)
       20: [2012 White Snow Bowl]                            # 2012 snow bowl white pants
       21: [2012 Gray]                                       # 2012 gray pants
       22: [2013 Maroon Egg Bowl]                            # 2013 egg bowl maroon pants
