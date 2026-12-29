@@ -554,7 +554,7 @@ def test_rulings_are_loaded(site, database, capsys):
 
 
 def test_side_and_date_corrections(site):
-    """`side` makes a team home or away (swapping sides and scores) or the site neutral; `moved_to` sets the date."""
+    """`side` makes a team home or away (swapping sides and scores), or the site neutral or not known; `moved_to` sets the date."""
     with_rulings(
         site,
         [
@@ -577,10 +577,15 @@ def test_side_and_date_corrections(site):
     )  # fmt: skip
     assert (games[date(2019, 10, 9)]["home"], games[date(2019, 10, 9)]["neutral"]) == ("Taylorsville", True)
     assert games[date(2019, 8, 29)]["home"] == "Raleigh"
+    with_rulings(
+        site, [CONFIG["games"][1], {"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "side": "unknown"}]
+    )
+    unknown = by_date(hs_games.build(site["root"], site["dump"], site["cache"]))[date(2019, 9, 6)]
+    assert unknown["neutral"] is None and {unknown["home"], unknown["away"]} == {"Raleigh", "Mize"}
     with_rulings(site, [{"team": "Raleigh", "date": date(2019, 9, 6), "opponent": "Mize", "side": "road"}])
     with pytest.raises(hs_games.Problems) as e:
         hs_games.build(site["root"], site["dump"], site["cache"])
-    assert "Game entry for Raleigh 2019-09-06: side 'road' is not home, away or neutral." in e.value.lines
+    assert "Game entry for Raleigh 2019-09-06: side 'road' is not home, away, neutral or unknown." in e.value.lines
 
 
 def test_a_moved_game_is_found_at_its_old_date(site, database, capsys):

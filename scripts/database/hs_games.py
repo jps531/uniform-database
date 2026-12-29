@@ -488,7 +488,7 @@ def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems:
 
     A venue is one of the config's `venues`, or a team's name for its home
     ground. `side` is `team`'s side (home, away or neutral) where both
-    sources have it wrong; `moved_to` the date it was really played;
+    sources have it wrong, or `unknown` where none says where it was; `moved_to` the date it was really played;
     `overtimes` how many it went to, where the source is wrong or silent;
     `checked` the game_checks.CHECKS a person has confirmed, for a game
     that really was that odd. A ruling is `forfeit`, `played: false` for a forfeit never
@@ -527,12 +527,12 @@ def apply_extras(games: dict, extras: list, venues: dict, index: dict, problems:
 
 
 def set_side(game: dict, team: str, side: str, problems: list, where: str) -> None:
-    """Make `team` the home or away side, not at a neutral site; or keep its side and make the site neutral."""
-    if side == "neutral":
-        game["neutral"] = True
+    """Make `team` the home or away side, not at a neutral site; or keep its side and make the site neutral, or not known (None)."""
+    if side in ("neutral", "unknown"):
+        game["neutral"] = True if side == "neutral" else None
         return
     if side not in ("home", "away"):
-        problems.append(f"{where}: side {side!r} is not home, away or neutral.")
+        problems.append(f"{where}: side {side!r} is not home, away, neutral or unknown.")
         return
     game["neutral"] = False
     if (game["home"] == team) != (side == "home"):

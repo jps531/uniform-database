@@ -15,6 +15,13 @@
       "when": 1798494966122,
       "tag": "0001_game_tags",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798513923100,
+      "tag": "0002_unknown_sites",
+      "breakpoints": true
     }
   ]
 }

@@ -196,7 +196,7 @@ def innings_faults(sport: str, g: dict, college: bool = True) -> list:
     full, margin = scheduled or regular, g["home_score"] - g["away_score"]
     if innings < full and not any(abs(margin) >= runs and innings >= full - early for runs, early in run_rules.items()):
         out.append(f"ended after {innings} of {full} innings, won by {abs(margin)}: not by the run rule")
-    if innings > full and not g["neutral"] and margin > WALK_OFF:
+    if innings > full and g["neutral"] is False and margin > WALK_OFF:
         out.append(f"the home team won by {margin} in extra innings, where it can't by more than {WALK_OFF}")
     return out
 
@@ -217,7 +217,7 @@ def home_faults(g: dict, registry: dict, current: dict, teams: dict) -> list:
         return []
     if g["away"] in homes and not g["event"]:
         return [f"{g['away']} is the visitor at its own stadium, {g['venue']}"]
-    if not g["neutral"]:
+    if g["neutral"] is False:
         return [f"a home game at {g['venue']}, which isn't one of {g['home']}'s stadiums in configs/venues.yaml"]
     return []
 
