@@ -2,7 +2,7 @@
 
 <!-- Written by db/diagram.mjs. Don't edit it by hand: run `npm run diagram` in db/. -->
 
-Every table in the database, as of migration `0002_unknown_sites`. [schema.md](schema.md) says what each is for.
+Every table in the database, as of migration `0003_label_drawings`. [schema.md](schema.md) says what each is for.
 
 **Keeping it current:** this page is written from the schema, never by hand. `npm run generate` (in `db/`), which every schema change needs, rewrites it; commit it with the migration. CI fails if it's out of date. A new table also needs a group in `db/diagram.mjs`, which stops until it has one.
 
@@ -14,6 +14,7 @@ How the tables connect, without their columns.
 
 ```mermaid
 erDiagram
+    appearance_drawings
     appearance_files
     appearance_keepers
     appearance_pictures
@@ -31,6 +32,7 @@ erDiagram
     conference_memberships
     conference_names
     conferences
+    element_attribute_files
     element_attributes
     element_file_tokens
     element_files
@@ -56,6 +58,7 @@ erDiagram
     venue_names
     venues
     appearances |o--o{ number_rules : "appearance_id"
+    appearances ||--o{ appearance_drawings : "appearance_id"
     appearances ||--o{ appearance_files : "appearance_id"
     appearances ||--o{ appearance_pictures : "appearance_id"
     appearances ||--o{ appearance_seeds : "appearance_id"
@@ -76,8 +79,11 @@ erDiagram
     conferences |o--o{ conference_memberships : "conference_id"
     conferences ||--o{ conference_levels : "conference_id"
     conferences ||--o{ conference_names : "conference_id"
+    element_attributes ||--o{ element_attribute_files : "label_id"
     element_files |o--o{ element_pictures : "file_id"
+    element_files ||--o{ appearance_drawings : "file_id"
     element_files ||--o{ appearance_files : "file_id"
+    element_files ||--o{ element_attribute_files : "file_id"
     element_files ||--o{ element_file_tokens : "file_id"
     elements |o--o{ legacy_rows : "element_id"
     elements |o--o{ number_rules : "element_id"
@@ -338,6 +344,11 @@ erDiagram
         integer token_id FK "null"
         smallint item
         smallint position
+        boolean by_drawing
+    }
+    element_attribute_files {
+        integer label_id PK, FK
+        integer file_id PK, FK
     }
     sports ||--o{ tokens : "sport"
     programs ||--o{ elements : "program_id"
@@ -350,6 +361,8 @@ erDiagram
     attribute_values ||--o{ element_attributes : "slot, attribute, value"
     elements ||--o{ element_attributes : "element_id, slot"
     tokens |o--o{ element_attributes : "token_id"
+    element_attributes ||--o{ element_attribute_files : "label_id"
+    element_files ||--o{ element_attribute_files : "file_id"
 ```
 
 ## Games
@@ -475,6 +488,13 @@ erDiagram
         viewpoint viewpoint PK
         integer file_id FK
     }
+    appearance_drawings {
+        integer appearance_id PK, FK
+        boolean keeper PK
+        slot slot PK
+        viewpoint viewpoint PK
+        integer file_id FK
+    }
     appearance_tokens {
         integer appearance_id PK, FK
         boolean keeper PK
@@ -524,6 +544,8 @@ erDiagram
     combinations ||--o{ appearance_keepers : "combination_id"
     appearances ||--o{ appearance_files : "appearance_id"
     element_files ||--o{ appearance_files : "file_id"
+    appearances ||--o{ appearance_drawings : "appearance_id"
+    element_files ||--o{ appearance_drawings : "file_id"
     appearances ||--o{ appearance_tokens : "appearance_id"
     tokens ||--o{ appearance_tokens : "token_id"
     appearances ||--o{ appearance_seeds : "appearance_id"

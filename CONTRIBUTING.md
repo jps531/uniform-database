@@ -185,6 +185,7 @@ command line.
 | What a piece can be filtered by | `configs/attributes.yaml` and the labels in `configs/labels/`, then `scripts/database/attributes.py load --apply`. Only reviewed labels go in; leave out what hasn't been looked at. |
 | A game, or what one wore | `data/worn.yaml`: load every program, then `uv run scripts/database/worn.py --apply`, and commit it. Nothing in CI can tell it is stale. |
 | What a game wore, an element's artwork or a view template, once pictures are published | Nothing in git: run `scripts/publish/pictures.py` after loading it. It draws only what changed. |
+| What a game wore, or an element's artwork, once loaded | Nothing in git: run `scripts/database/drawings.py load --apply`, so searches know which version of a helmet each game wore. |
 | The publish key layout, sizes or export fields | The playoff engine reads them: agree a change with it first, bump the export's `v1` path for anything that breaks a reader, and update docs/reference.md, "Publishing". |
 | The database schema (`db/schema.ts`) | A new migration and the diagram, `docs/schema_diagram.md`: `npm run generate -- --name …` in `db/` writes both, and CI fails if either is out of date. A new table also goes in a group in `db/diagram.mjs`, and docs/schema.md says what it is for. |
 | A dependency | `pyproject.toml` and `uv.lock`, through `uv add` or `uv lock`. |
