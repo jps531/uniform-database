@@ -4,8 +4,10 @@
 # SOURCES. AHSFHS (ahsfhs.org) is the source for every game through `through`,
 # for every season the legacy database (hailstateunisdatabase.com) has
 # uniforms for. The legacy database's own games are matched to AHSFHS's;
-# where the two disagree, a decision below says which to keep. From 2025 on
-# the playoff engine is the source, and a later import loads it.
+# where the two disagree, a decision below says which to keep. After
+# `through`, up to `engine_through`, the playoff engine (mshsfootball.com) is
+# the source, checked against the legacy database the same way. To bring in
+# the next season: raise `engine_through`, run `fetch`, then `check`.
 #
 # A difference with no decision stops the import, and so does a decision
 # that matches no difference: when either source changes, the import says
@@ -16,12 +18,15 @@
 
 sport: football
 through: 2024
+engine_through: 2026
 
 # `four_rounds`: the playoff seasons whose class had four rounds rather than
 # five, by the headings of AHSFHS's playoff page for the class and year. The
 # round before the Semifinals is the Quarterfinals, the playoff engine's name:
 # the second of four rounds, the third of five. 2020's pages lack some games;
-# both teams played a third round, so it had five.
+# both teams played a third round, so it had five. The engine names its own
+# rounds, so none after `through` is listed. `coaches: {2027: Name}` gives a
+# head coach the legacy database doesn't have.
 programs:
   - team: Raleigh
     schema: raleightabledata
@@ -32,7 +37,8 @@ programs:
 
 # One per difference. `date` is the legacy database's date for the game;
 # `field` is score, date, side or missing (a legacy game AHSFHS doesn't
-# have); `keep` is legacy or ahsfhs. A game between Raleigh and Taylorsville
+# have); `keep` is legacy, or the season's source: ahsfhs through `through`,
+# engine after it. A game between Raleigh and Taylorsville
 # needs one decision, named from either side.
 decisions:
   - { team: Raleigh, date: 2011-08-19, opponent: Puckett, field: score, keep: ahsfhs }
@@ -61,6 +67,9 @@ decisions:
   - { team: Taylorsville, date: 2017-12-01, opponent: Winona, field: date, keep: legacy }
   - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: date, keep: legacy }
   - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: score, keep: legacy }
+
+  # The site owner's word, December 2026.
+  - { team: Raleigh, date: 2025-11-07, opponent: Pisgah, field: score, keep: engine }
 
   # Neutral in the legacy database, home on AHSFHS: played at Wayne County
   # (below). AHSFHS's home team stays the designated home team.
