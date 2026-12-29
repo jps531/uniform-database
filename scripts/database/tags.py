@@ -18,13 +18,14 @@ so a cancelled game is never an opener.
         One season's first or last game, or its first weekend, among those at
         that site or in the conference. Only in a season with its full
         schedule: the first game we have of any other may not be its first.
-        A neutral site is neither home nor away, and nor is one not known. In a doubleheader the first
+        A neutral site is neither home nor away. In a doubleheader the first
         game is the opener, the second the finale. `last` leaves out the
         postseason (a game with an `event`), and waits until the day in
         `regular_season_ends` has passed. `weekend` runs from the first game
         through Sunday, and Monday if it is against a team played that
         weekend, or at a neutral site as Sunday's was; a first game on a
         Monday, Tuesday or Wednesday comes before the weekend.
+        A site not known is neither home nor away, as a neutral one is.
     { holiday: {date: MM-DD} | {month, weekday, nth} | {easter: days after} }
         By date. `nth: -1` is the month's last, `plus` a number of days
         after, `from` the first year.
