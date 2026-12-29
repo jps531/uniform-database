@@ -1314,10 +1314,11 @@ output. Run it after the games; a rerun replaces the seeds.
   nothing. The other 13 are the 12 WNIT games, which had no seeds, and the
   2024 WBIT's first round, Georgia Tech being unseeded.
 - **High school football** (`configs/imports/hs_football_seeds.yaml`):
-  Raleigh's and Taylorsville's 116 MHSAA playoff games, 1991 to 2024, each
+  Raleigh's and Taylorsville's 126 MHSAA playoff games, 1991 to 2026, each
   team's finish in its own region (`region`). Read from AHSFHS's region
-  standings, with ties settled by its champion marks and the playoff
-  pairings; the config says how. Loaded into a scratch database: 232 seeds,
+  standings through 2024, with ties settled by its champion marks and the playoff
+  pairings, and from mshsfootball.com's brackets after; the config says how.
+  Loaded into a scratch database: 252 seeds,
   both teams seeded in every game; a second run changed nothing.
 
 ### Tags
