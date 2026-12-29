@@ -1361,8 +1361,8 @@ we track:
 marked on Wikipedia's season pages; Jones's from 2016, Northwest's and
 Mississippi College's are on their own schedules and recaps; the rest are the
 owner's. A homecoming whose game was cancelled (four schools' in 2020) tags no
-game. Mississippi State's 1939 is left out: the guide and that week's
-newspaper name different games.
+game. Mississippi State's 1939 was October 21, by its yearbook and the next
+day's newspaper, not the guide's November 4.
 
 **Super Bulldog Weekend** is the home conference series alone, 2011 on, from
 the owner; 2020 had none.
