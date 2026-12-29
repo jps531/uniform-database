@@ -420,6 +420,7 @@ teams:
   Penn State:
   Pepperdine:
   Perry Central: { mshs: true }
+  Petal: { mshs: true }
   Philadelphia: { mshs: true }
   Picayune: { mshs: true }
   Pine Bluff: { aliases: ["Arkansas • Pine Bluff", Arkansas-Pine Bluff, AUPB, UAPB] }

@@ -68,10 +68,8 @@ decisions:
   - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: date, keep: legacy }
   - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: score, keep: legacy }
 
-  # The site owner's word on both, December 2026. mshsfootball.com has
-  # Resurrection as the home team, from AHSFHS.
+  # The site owner's word, December 2026.
   - { team: Raleigh, date: 2025-11-07, opponent: Pisgah, field: score, keep: engine }
-  - { team: Taylorsville, date: 2025-10-10, opponent: Resurrection, field: side, keep: legacy }
 
   # Neutral in the legacy database, home on AHSFHS: played at Wayne County
   # (below). AHSFHS's home team stays the designated home team.
@@ -81,8 +79,11 @@ decisions:
 
 # Venues a `games` entry names, with the playoff engine's details where it
 # has the venue (`engine_location` is its locations.id). A venue named for a
-# team, like Wayne County, is that team's home ground and needs no entry.
+# team, like Wayne County, is that team's home ground: its entry gives only
+# where it is, from the engine (mshsfootball.com).
 venues:
+  Petal: { city: Petal, state: MS, latitude: 31.351576, longitude: -89.20436 }
+  Wayne County: { city: Waynesboro, state: MS, latitude: 31.688971, longitude: -88.632767 }
   Mississippi Veterans Memorial Stadium:
     city: Jackson
     state: MS
@@ -93,6 +94,20 @@ venues:
 games:
   - { team: Raleigh, date: 2022-08-26, opponent: Bay Springs, venue: Wayne County }
   - { team: Taylorsville, date: 2022-08-26, opponent: Magee, venue: Wayne County }
+  # Neutral in both sources; where, by the site owner's word.
+  - { team: Taylorsville, date: 2012-09-01, opponent: Collins, venue: Petal }
+  # AHSFHS doesn't say who was home in Taylorsville's 1991 regular season (a
+  # name with neither "vs." nor "@", which it also writes for a neutral site).
+  - { team: Taylorsville, date: 1991-09-05, opponent: Stringer, side: unknown }
+  - { team: Taylorsville, date: 1991-09-13, opponent: Bay Springs, side: unknown }
+  - { team: Taylorsville, date: 1991-09-20, opponent: Mount Olive, side: unknown }
+  - { team: Taylorsville, date: 1991-09-27, opponent: Mize, side: unknown }
+  - { team: Taylorsville, date: 1991-10-04, opponent: Enterprise Clarke, side: unknown }
+  - { team: Taylorsville, date: 1991-10-11, opponent: Clarkdale, side: unknown }
+  - { team: Taylorsville, date: 1991-10-18, opponent: Southeast Lauderdale, side: unknown }
+  - { team: Taylorsville, date: 1991-10-25, opponent: Seminary, side: unknown }
+  - { team: Taylorsville, date: 1991-11-01, opponent: North Forrest, side: unknown }
+  - { team: Taylorsville, date: 1991-11-08, opponent: Raleigh, side: unknown }
   # Taylorsville's 2020 title game; AHSFHS gives the site as "Jackson".
   - { team: Taylorsville, date: 2020-12-05, opponent: Calhoun City, venue: Mississippi Veterans Memorial Stadium }
   # Raleigh hosted, by the site owner's word; AHSFHS has it at Jefferson

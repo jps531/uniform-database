@@ -307,7 +307,9 @@ bucket. Games that look alike share one.
   neutral-site flag, and the event. A side is `home` or `away`, and every
   game has one of each: at a neutral site the designated home team is
   `home`. For example, `orangeBowl` becomes a neutral-site game with event
-  `Orange Bowl`.
+  `Orange Bowl`. Where no source says where a game was, `neutral_site` is
+  null and its sides mean nothing: show it as neither home, away nor
+  neutral. Only Taylorsville's ten regular-season games of 1991 are so.
 - **An event has three levels:** event, sub-event and round. A regional
   final in Starkville is event `NCAA Tournament`, sub-event `Starkville
   Regional`, round `Game 7`; a Mississippi high school football playoff game
@@ -361,7 +363,7 @@ bucket. Games that look alike share one.
     official one, as the sources publish it.
 - **A game's venue is set when it is known,** neutral sites first:
   Raleigh's and Taylorsville's 2022 openers were played at Wayne County,
-  and Taylorsville's 2020 title game at Mississippi Veterans Memorial
+  Taylorsville's 2012 game against Collins at Petal, and Taylorsville's 2020 title game at Mississippi Veterans Memorial
   Stadium.
 - **A stadium's name depends on the day.** `configs/venues.yaml` lists every
   stadium with its city, the years it was open and its former names, by
@@ -513,7 +515,9 @@ location 4. A site AHSFHS gives with no venue loaded is listed as a note.
 AHSFHS details: `@` is away, `vs.` home, neither a neutral site; `*` marks
 a district (region) game, which becomes `conference_game`; `W (2OT)` is a
 win in double overtime; `#Won` is a forfeit. A neutral-site game with no
-designated home team takes the opponent as home. Playoff games get event
+designated home team takes the opponent as home. AHSFHS writes a game
+whose site it doesn't know the same way as a neutral one: `side: unknown` in
+`games` says so. Playoff games get event
 `MHSAA Playoffs` and the playoff engine's round names: `First Round`, `Second
 Round`, `Quarterfinals`, `Semifinals` and `Championship Game`. AHSFHS numbers
 the rounds before the semifinals, so the last of those is the Quarterfinals:

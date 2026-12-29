@@ -25,6 +25,7 @@ so a cancelled game is never an opener.
         through Sunday, and Monday if it is against a team played that
         weekend, or at a neutral site as Sunday's was; a first game on a
         Monday, Tuesday or Wednesday comes before the weekend.
+        A site not known is neither home nor away, as a neutral one is.
     { holiday: {date: MM-DD} | {month, weekday, nth} | {easter: days after} }
         By date. `nth: -1` is the month's last, `plus` a number of days
         after, `from` the first year.
@@ -435,7 +436,8 @@ def read_games(cur) -> list:
     """Every tracked team's games: those of an appearance with a season. A game names its coach only when the season had more than one."""
     cur.execute(
         "SELECT a.id, g.id, g.sport, t.name, o.name, s.id, s.year_start, s.schedule_complete, g.played_on, "
-        "g.game_of_day, CASE WHEN g.neutral_site THEN 'neutral' ELSE a.side::text END, g.conference_game, g.event, "
+        "g.game_of_day, CASE WHEN g.neutral_site THEN 'neutral' WHEN g.neutral_site IS NULL THEN 'unknown' "
+        "ELSE a.side::text END, g.conference_game, g.event, "
         "g.status::text, g.played, c.name FROM appearances a "
         "JOIN games g ON g.id = a.game_id JOIN teams t ON t.id = a.team_id JOIN seasons s ON s.id = a.season_id "
         "LEFT JOIN season_coaches sc ON sc.season_id = a.season_id AND sc.ordinal = COALESCE(a.coach_ordinal, "

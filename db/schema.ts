@@ -833,8 +833,11 @@ export const games = pgTable(
     /** The game of a baseball or softball doubleheader, 1 or 2 (3 for a third, finished from the day before); null otherwise. */
     gameOfDay: smallint(),
     status: gameStatus().notNull().default("final"),
-    /** Played at neither team's home. */
-    neutralSite: boolean().notNull().default(false),
+    /**
+     * Played at neither team's home. Null when no source says where it was played (Taylorsville's 1991 regular
+     * season): its two `side`s then mean nothing, and it is shown as neither home, away nor neutral.
+     */
+    neutralSite: boolean().default(false),
     /** Where it was played, when known: Wayne County for Raleigh's and Taylorsville's 2022 openers. */
     venueId: integer().references(() => venues.id),
     /**
@@ -1275,7 +1278,8 @@ export const sameDayAppearances = pgView("same_day_appearances", {
   bothHome: boolean().notNull(),
 }).as(
   sql`SELECT a.id AS appearance_id, b.id AS other_appearance_id, a.team_id, g.played_on,
-             a.side = 'home' AND b.side = 'home' AND NOT g.neutral_site AND NOT h.neutral_site AS both_home
+             a.side = 'home' AND b.side = 'home'
+             AND g.neutral_site IS FALSE AND h.neutral_site IS FALSE AS both_home
       FROM appearances a
       JOIN games g ON g.id = a.game_id
       JOIN games h ON h.played_on = g.played_on AND h.sport <> g.sport
