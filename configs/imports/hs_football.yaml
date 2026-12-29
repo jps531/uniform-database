@@ -68,6 +68,11 @@ decisions:
   - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: date, keep: legacy }
   - { team: Taylorsville, date: 2002-12-07, opponent: Eupora, field: score, keep: legacy }
 
+  # The site owner's word on both, December 2026. mshsfootball.com has
+  # Resurrection as the home team, from AHSFHS.
+  - { team: Raleigh, date: 2025-11-07, opponent: Pisgah, field: score, keep: engine }
+  - { team: Taylorsville, date: 2025-10-10, opponent: Resurrection, field: side, keep: legacy }
+
   # Neutral in the legacy database, home on AHSFHS: played at Wayne County
   # (below). AHSFHS's home team stays the designated home team.
   - { team: Raleigh, date: 2022-08-26, opponent: Bay Springs, field: side, keep: legacy }
