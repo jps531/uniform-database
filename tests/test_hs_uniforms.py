@@ -7,6 +7,7 @@ without one; they load the elements with elements.py and write the games
 the legacy rows point at directly.
 """
 
+from datetime import date
 from pathlib import Path
 
 import elements
@@ -1054,6 +1055,59 @@ def test_one_table_load(mbk, database, capsys):
         ("2018-11-06", "2017 White / 2019 White"),
         ("2019-11-05", "2020 White / 2020 White"),
     ]
+
+
+def test_a_game_since_the_dump(mbk, database, capsys):
+    """A `later` game takes the legacy row it names, and its number, and is found in the database by its date."""
+    mbk_mapping(mbk, program={"later": {date(2020, 12, 28): 1, "2021-01-02 game 2": 2}})
+    (p,) = build_mbk(mbk)["programs"]
+    game, second = p["games"][-2:]
+    assert (game["id"], game["date"], game["year"]) == (None, "2020-12-28", 2020)
+    assert (game["elements"], game["number"], game["player"]) == (("2020 White", "2020 White"), "1", "Reggie Perry")
+    assert (second["date"], second["year"], second["number"]) == ("2021-01-02 game 2", 2020, "0")
+    assert elements.main(["load", "--apply", "--root", str(mbk["root"])]) == 0
+    with helpers.psycopg_connect(database) as conn:
+        conn.execute("INSERT INTO sports (slug, directory, label) VALUES ('mens_basketball', 'Men''s Basketball', 'x') "
+                     "ON CONFLICT DO NOTHING")  # fmt: skip
+        team = conn.execute("SELECT id FROM teams WHERE name = 'Mississippi State'").fetchone()[0]
+        new = conn.execute(
+            "INSERT INTO games (sport, played_on, source) VALUES ('mens_basketball', '2020-12-28', 'cbbd') RETURNING id"
+        ).fetchone()[0]
+        conn.execute("INSERT INTO appearances (game_id, team_id, side) VALUES (%s, %s, 'home')", (new, team))
+    run = ["load", "--apply", "--dump", str(mbk["dump"]), "--root", str(mbk["root"]), "--config", str(MBK_CONFIG)]
+    assert hs_uniforms.main(run) == 0
+    assert "appearances given a combination: 1" in capsys.readouterr().out
+    assert [(str(d), c) for d, _, c in helpers.rows(database, WORN)] == [("2020-12-28", "2020 White / 2020 White")]
+
+
+def test_later_problems(mbk):
+    """A `later` game the dump has, or one with no date or row, stops the import."""
+    mbk_mapping(mbk, program={"later": {"2020-11-25": 1}})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_mbk(mbk)
+    assert e.value.lines == ["mbktabledata later 2020-11-25: the dump has that game."]
+    mbk_mapping(mbk, program={"later": {"December": 1, "2020-12-28": "white"}})
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_mbk(mbk)
+    assert e.value.lines == [
+        "mbktabledata later 2020-12-28: give a date and the legacy row worn.",
+        "mbktabledata later December: give a date and the legacy row worn.",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("day", "academic", "yr"),
+    [
+        ("2026-12-28", True, "26-2027"),
+        ("2027-01-02", True, "26-2027"),
+        ("2027-01-01", False, 2026),
+        ("2026-09-05", False, 2026),
+    ],
+)
+def test_later_games_have_their_season(day, academic, yr):
+    """A two-year season began the July before; a January bowl is the season before's."""
+    (g,) = hs_uniforms.later_games({"later": {day: 7}}, "comboID", academic)
+    assert (g["yr"], g["comboID"], hs_uniforms.season(g["yr"], academic)) == (yr, 7, 2026)
 
 
 # --- a program that lists its own games ---------------------------------------

@@ -1184,6 +1184,12 @@ jerseys go with each season's plain white shorts. 2026-27's three rows
 show a stand-in back, 27 BULLDOGS, and take number 27 with no player, so
 their games show the drawings made to match.
 
+**Games since the old database was copied** (17 December 2026) go in a
+program's `later`, in the same uniform config: the game's date and the old
+uniform row worn (`2026-12-28: 116`). It takes that row's pieces, number and
+drawings, and is found by its date. A later copy of the old database that has
+the game stops the import until the line is taken out.
+
 Patches: the NCAA Tournament's and the WBIT's on their games, as the
 event's patch, from 2006-07; the SEC 75th anniversary's on 2007-08's
 jerseys drawn with it. The SEC patch, worn on every jersey from 2008-09

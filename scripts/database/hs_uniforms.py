@@ -55,6 +55,13 @@ program may give `files` rules, as one listing its games does (a row's own
 `file` wins), list season `patches` and set `event_patches` (from the
 season `event_patches_from`, if given), which put patches on games (`appearance_tokens`): see cfb_uniforms.yaml.
 
+A game played since the dump was taken goes in the program's `later`, by its
+date (with ` game 2` for a doubleheader's second): the legacy row worn, as
+the dump's games name one (`2026-12-28: 116`), so its elements, number,
+player and drawing are that row's. It is found in the database by its date,
+having no legacy row of its own; one the dump turns out to have stops the
+import.
+
 A program's `unconfirmed` lists the games whose uniform isn't certain, each
 group with its `reason` (`appearances.unconfirmed_reason`): no photo or video
 of them was found, and the uniform is the likeliest.
@@ -111,6 +118,7 @@ LEGACY = {
     "jersey": ("jerseyID", "jName", "jImage"),
     "pants": ("pantsID", "pName", "pImage"),
 }
+LATER = re.compile(r"\d{4}-\d\d-\d\d( game \d)?")  # a game played since the dump: its date
 COMBINATION = ("combination", "comboID", "cName", "cImage")
 KIND = ("colorway", "finish", "design", "sequence")
 BESIDE = (
@@ -384,6 +392,9 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
         program["unconfirmed"] = unconfirmed_games(program.get("unconfirmed") or [])
         if program["unconfirmed"] is None:
             raise Problems([f"{program['schema']} unconfirmed: list groups of games (their dates) and a reason."])
+        program["later"] = {str(day): row for day, row in (program.get("later") or {}).items()}
+        if bad := [d for d, row in program["later"].items() if not LATER.fullmatch(d) or type(row) is not int]:
+            raise Problems([f"{program['schema']} later {d}: give a date and the legacy row worn." for d in bad])
         program["files"], wrong = file_rules(program["schema"], program.get("files") or [], slots)
         if wrong:
             raise Problems(wrong)
@@ -431,6 +442,22 @@ def newer(name: str, known: dict, year: int) -> list:
 def game_day(g: dict) -> str:
     """A legacy game's date, with its number in a doubleheader (`dh`, baseball's): `2017-06-05 game 2`."""
     return f"{g['gameday']} game {g['dh']}" if g.get("dh") else str(g["gameday"])
+
+
+def later_games(program: dict, column: str, academic: bool) -> list:
+    """The program's `later` games as rows of the dump's game table, with no `gameID`; `column` names the row worn.
+
+    A season that spans two years begins by July; another sport's January
+    game (a bowl) is the season's before.
+    """
+    out = []
+    for when, row in program["later"].items():
+        day, _, number = when.partition(" game ")
+        year, month = int(day[:4]), int(day[5:7])
+        start = year - (month < 7 if academic else month == 1)
+        yr = f"{start % 100:02d}-{start + 1}" if academic else start
+        out.append({"gameID": None, "yr": yr, "gameday": day, "dh": int(number) if number else None, column: row})
+    return out
 
 
 def postseason(g: dict) -> bool:
@@ -589,6 +616,9 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
         if dump is None:
             raise Problems([f"{schema}: give the legacy dump's folder with --dump."])
         legacy = legacy_dump.read_schema(dump, schema)
+        in_dump = {game_day(g) for g in legacy["game"]}
+        problems += [f"{schema} later {d}: the dump has that game." for d in program["later"] if d in in_dump]
+        legacy["game"] = [*legacy["game"], *later_games(program, lay["game"], academic)]
         rows = {slot: {r[lay["slots"][slot][1]]: r for r in legacy[lay["slots"][slot][0]]} for slot in slots}
         empty = {slot: {i for i, r in rows[slot].items() if r[lay["slots"][slot][2]] is None} for slot in slots}
         if lay["combination"] is None:  # a row no game names is a combination never worn: it needn't be mapped
@@ -630,7 +660,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
             continue
         combos = {c[COMBINATION[1]]: c for c in legacy[COMBINATION[0]]} if lay["combination"] else {}
         games, worn, used, applied, used_files = [], {}, set(), set(), set()
-        for g in sorted(legacy["game"], key=lambda g: (g["gameday"], g["gameID"])):
+        for g in sorted(legacy["game"], key=lambda g: (str(g["gameday"]), g["gameID"] or 0)):
             year = season(g["yr"], academic)
             pieces = year + 1 if academic else year  # an element's first year is the year a season ends
             if lay["combination"]:
@@ -1041,8 +1071,8 @@ def write_numbers(cur, program: int, rules: list, ids: dict, combos: dict, appea
 
 
 def game_id(cur, team: int, sport: str, schema: str | None, g: dict) -> int | None:
-    """The database's game for one the import read: by its legacy row, or by the team's own date and doubleheader game."""
-    if schema is not None:
+    """The database's game for one the import read: by its legacy row, or, without one, by the team's own date and doubleheader game."""
+    if schema is not None and g["id"] is not None:
         return one(
             cur,
             "SELECT game_id FROM legacy_rows WHERE schema = %s AND \"table\" = 'game' AND legacy_id = %s",
