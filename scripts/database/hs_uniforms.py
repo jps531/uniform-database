@@ -74,7 +74,7 @@ LOAD. One transaction, after hs_games.py and elements.py have loaded the
 games and elements. Combinations are matched by their elements, so the load
 can run again. Each legacy game's tracked team gets its combination, found
 through the game's `legacy_rows` row; a legacy game not in the database
-(after hs_football.yaml's `through`, or left out by decision) is counted,
+(after hs_football.yaml's `engine_through`, or left out by decision) is counted,
 not written. Every helmet, jersey, pants and combination row gets a
 `legacy_rows` row: its element or combination, the first by season where
 it was split, with the split in its notes. A combination of these programs

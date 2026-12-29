@@ -25,6 +25,9 @@
 # confirms the year's finishes. The hosting rules were different that year,
 # so who hosted says nothing about a finish.
 #
+# From 2025 on, the finishes are the playoff engine's (mshsfootball.com): the
+# seeds in its bracket for the class and season.
+#
 # Leake County in 2002 was named South Leake.
 
 sport: football
@@ -215,3 +218,19 @@ tournaments:
       Region 6-2A: { Raleigh: 1 }
       Region 7-2A: { Loyd Star: 1, Wilkinson County: 4 }
       Region 8-2A: { Heidelberg: 1 }
+  - event: MHSAA Playoffs
+    season: 2025
+    region:
+      Region 5-1A: { Leake County: 2 }
+      Region 6-1A: { Simmons: 1, South Delta: 2 }
+      Region 7-1A: { West Lincoln: 4 }
+      Region 8-1A: { Taylorsville: 1 }
+      Region 4-3A: { Noxubee County: 2 }
+      Region 5-3A: { Union: 1, Pisgah: 4 }
+      Region 6-3A: { Raleigh: 1, Seminary: 2 }
+      Region 8-3A: { Presbyterian Christian: 2 }
+  - event: MHSAA Playoffs
+    season: 2026
+    region:
+      Region 6-3A: { Raleigh: 3 }
+      Region 8-3A: { Presbyterian Christian: 2 }
