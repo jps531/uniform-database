@@ -83,13 +83,16 @@ slots:
             - Flying M
             - Gulf Coast M
             - Interlocking EM
+            - Interlocking MC         # 2023 on: the C wraps across the M
             - Interlocking MSU
             - Lion head
             - M over S
             - M-State
+            - MC arrowhead            # Mississippi College, 2006-19
             - Mississippi Script
             - N with NORTHWEST        # Northwest, 2011-12
             - Original diagonal MSU   # 1979-85
+            - Original Interlocking MC   # on the 2021 and 2022 helmets
             - Pirate flag
             - Player number
             - Ranger Star             # Northwest, 2014 on
@@ -108,9 +111,9 @@ slots:
           label: Logo type
           values: &logo_types { script: Script, letters: Letters, mascot: Mascot, symbol: Symbol, number: Number }
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
-        # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style, and the Ranger Star and Interlocking EM.
+        # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style, and the Ranger Star, Interlocking EM and both Interlocking MCs.
         style: &m_style { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
-        letter_color: &letter_color { label: Letter color, values: colors, only: { name: [Interlocking EM] } }
+        letter_color: &letter_color { label: Letter color, values: colors, only: { name: [Interlocking EM, Interlocking MC, Original Interlocking MC] } }
         star_color: &star_color { label: Star color, values: colors, only: { name: [Ranger Star] } }
         m_color: &m_color { label: M color, values: colors, only: { name: [M-State, Gulf Coast M] } }
         banner_color: &banner_color { label: Banner color, values: colors, only: { name: [M-State, Gulf Coast M] } }
@@ -119,7 +122,7 @@ slots:
           values:
             single: Single
             gap: Gap                  # a gap between the logo and its outline
-          only: { name: [M-State, Gulf Coast M, Ranger Star, Interlocking EM] }
+          only: { name: [M-State, Gulf Coast M, Ranger Star, Interlocking EM, Interlocking MC, Original Interlocking MC] }
         gap_color: &gap_color { label: Outline gap color, values: colors, only: { outline: [gap] } }
         outline_color: &logo_outline_color { label: Logo outline color, values: colors, only: { outline: [single, gap] } }
     number:
@@ -151,6 +154,7 @@ slots:
             piping: Piping            # a thin line along a seam or an edge
             panel: Panel              # a wide block of color
             x: X stripe               # two that cross
+            feather: Feather          # drawn as one long feather
         width: &stripe_width { label: Stripe width, values: { standard: Standard, thick: Thick } }
         end:
           label: Stripe ends
@@ -186,7 +190,7 @@ slots:
     front_bumper_text_color: { label: Front bumper lettering color, values: colors }   # or its picture's
     back_bumper_style:
       label: Back bumper
-      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College, Rangers]
+      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College, Rangers, Choctaws]
     back_bumper_color: { label: Back bumper color, values: colors }
     back_bumper_text_color: { label: Back bumper lettering color, values: colors }
     sticker:
@@ -275,7 +279,7 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Tucson, Vapor Strike, Vapor Strike Italic] }
+        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Tucson, Vapor Strike, Vapor Strike Italic] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:
@@ -286,7 +290,7 @@ slots:
     wording:
       label: Front lettering
       parts:
-        text: { label: What the front says, values: [BULLDOGS, Bulldogs, EMCC, GULF COAST, HAIL STATE, JONES, LIONS, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, RANGERS, STATE] }
+        text: { label: What the front says, values: [BULLDOGS, Bulldogs, CHOCTAWS, EMCC, GULF COAST, HAIL STATE, JONES, LIONS, MISS. STATE, "MISS. STATE, arched", MISSISSIPPI COLLEGE, Mississippi State banner, RANGERS, STATE] }
         font: { label: Front lettering font, values: *fonts }
         color: { label: Front lettering color, values: colors }
         pattern: { label: Pattern inside the front lettering, values: *inside }
@@ -295,7 +299,7 @@ slots:
     wording_on_back:                  # in place of a name, or with it
       label: Back lettering
       parts:
-        text: { label: What the back says, values: [BULLDOGS, HAIL STATE] }
+        text: { label: What the back says, values: [BULLDOGS, CHOCTAWS, HAIL STATE] }
         font: { label: Back lettering font, values: *fonts }
         color: { label: Back lettering color, values: colors }
         pattern: { label: Pattern inside the back lettering, values: *inside }
@@ -319,13 +323,16 @@ slots:
             - Diagonal JC
             - Diagonal MSU
             - "Dowsing x Bell: 50 Years"
+            - Eagle head              # Mississippi College, 2024 on
             - Five stars
             - Gulf Coast M
             - Interlocking EM
+            - Interlocking MC         # 2023 on: the C wraps across the M
             - Interlocking MSU
             - M-State
             - Mississippi outline
             - NWCC Rangers            # Northwest, 2012
+            - Original Interlocking MC
             - Ranger over N
             - Script "State"
             - Skull and crossbones
@@ -433,7 +440,7 @@ slots:
     logo:
       label: Logo
       parts:
-        name: { label: Logo name, values: [Angular JC, Block N, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking EM, Interlocking MSU, M-State, Ranger Star] }
+        name: { label: Logo name, values: [Angular JC, Block N, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking EM, Interlocking MC, Interlocking MSU, M-State, Original Interlocking MC, Ranger Star] }
         location:
           label: Logo location
           values: { both_hips: Both hips, right_hip: Right hip, left_hip: Left hip, right_thigh: Right thigh, left_thigh: Left thigh }
