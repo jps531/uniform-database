@@ -480,7 +480,8 @@ checks are listed in `docs/schema.md`, "Safeguards for new games".
 
 **Fetched data stays out of git.** AHSFHS and Wikipedia pages and API
 responses go in `cache/` (gitignored; CI fails if any is tracked), at
-least 10 seconds apart for AHSFHS and 15 for Wikipedia, never fetched twice. API keys come from the keychain or
+least 10 seconds apart for AHSFHS and 15 for Wikipedia, never fetched twice, except
+the season under way (`cbb_games.py` and `hs_games.py fetch`). API keys come from the keychain or
 the environment, never a tracked file. The legacy dump stays on the Mac.
 
 `--sport`, `--only`, `--with`, `--with2` and `--element` repeat.

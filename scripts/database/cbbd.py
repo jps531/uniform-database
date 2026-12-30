@@ -22,8 +22,8 @@ set the variable to any placeholder: the proxy replaces the header.
 
 CACHE. Responses go in cache/cbbd/ under the project root, gitignored: like
 CollegeFootballData's, CBBD's terms forbid republishing their data. A
-response already cached is never fetched again, and a failed request stops
-the run.
+response already cached is never fetched again, except the season under way
+(`refresh`), and a failed request stops the run, leaving what was cached.
 """
 
 import json
@@ -50,17 +50,17 @@ def games_path(cache: Path, team_slug: str, season: int) -> Path:
 
 
 def fetch(
-    cache: Path, seasons: list, opener=urllib.request.urlopen, sleep=time.sleep, log=print, env=os.environ
+    cache: Path, seasons: list, refresh=(), opener=urllib.request.urlopen, sleep=time.sleep, log=print, env=os.environ
 ) -> int:
-    """Fetch each (team, team slug, season) not already cached, INTERVAL seconds apart; returns how many were fetched.
+    """Fetch each (team, team slug, season) not already cached, or of a season to `refresh`, INTERVAL seconds apart; returns how many were fetched.
 
     Exits when there is something to fetch and no key in KEY_VARIABLE.
     """
     todo = [
-        (games_path(cache, s, y), f"{API}/games?{urllib.parse.urlencode({'team': t, 'season': y})}")
+        (games_path(cache, s, y), y, f"{API}/games?{urllib.parse.urlencode({'team': t, 'season': y})}")
         for t, s, y in seasons
     ]
-    todo = [(path, url) for path, url in todo if not (path.is_file() and path.stat().st_size)]
+    todo = [(path, url) for path, y, url in todo if y in refresh or not (path.is_file() and path.stat().st_size)]
     if todo and not env.get(KEY_VARIABLE):
         raise SystemExit(f"Set {KEY_VARIABLE} to a CollegeBasketballData API key (from the keychain, never a file).")
     fetched = 0

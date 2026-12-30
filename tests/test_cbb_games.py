@@ -290,8 +290,8 @@ def test_main_fetch_check_and_problems(site, monkeypatch, capsys):
     """fetch asks for the guide and each CBBD season; check prints the summary; problems exit 1."""
     asked = []
     monkeypatch.setattr(media_guide, "fetch", lambda cache, url: asked.append(url) or True)
-    monkeypatch.setattr(cbbd, "fetch", lambda cache, seasons: asked.extend(seasons) or 1)
-    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles: asked.extend(titles) or 0)
+    monkeypatch.setattr(cbbd, "fetch", lambda cache, seasons, refresh: asked.extend(seasons) or 1)
+    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles, refresh: asked.extend(titles) or 0)
     assert run(site, "fetch") == 0
     assert asked == ["https://example.com/pdf/Guide.pdf", (MS, "mississippi_state", 2011)]
     assert "Fetched 1 guide(s), 1 CBBD response(s) and 0 Wikipedia page(s)" in capsys.readouterr().out
@@ -504,8 +504,8 @@ def test_womens_fetch_asks_for_wikipedia_pages(wsite, monkeypatch, capsys):
     """fetch asks for each guide and each season after them from Wikipedia, and nothing from CBBD."""
     asked = []
     monkeypatch.setattr(media_guide, "fetch", lambda cache, url: asked.append(url) or False)
-    monkeypatch.setattr(cbbd, "fetch", lambda cache, seasons: asked.extend(seasons) or 0)
-    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles: asked.extend(titles) or 1)
+    monkeypatch.setattr(cbbd, "fetch", lambda cache, seasons, refresh: asked.extend(seasons) or 0)
+    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles, refresh: asked.extend(titles) or 1)
     args = ["fetch", "--config", W_CONFIG_PATH, "--dump", str(wsite["dump"]), "--root", str(wsite["root"])]
     assert cbb_games.main(args) == 0
     assert asked == [
@@ -513,3 +513,36 @@ def test_womens_fetch_asks_for_wikipedia_pages(wsite, monkeypatch, capsys):
         "2024\u201325 Mississippi State Bulldogs women's basketball team",
     ]  # fmt: skip
     assert "0 CBBD response(s) and 1 Wikipedia page(s)" in capsys.readouterr().out
+
+
+def test_fetch_refreshes_the_season_under_way(wsite, monkeypatch):
+    """Only the season under way is asked for again: by the year it ends of CBBD, by its page of Wikipedia."""
+    assert cbb_games.under_way(date(2026, 12, 29)) == cbb_games.under_way(date(2027, 6, 30)) == 2026
+    assert cbb_games.under_way(date(2027, 7, 1)) == 2027
+    asked = []
+    monkeypatch.setattr(cbb_games, "under_way", lambda today: 2024)
+    monkeypatch.setattr(media_guide, "fetch", lambda cache, url: False)
+    monkeypatch.setattr(cbbd, "fetch", lambda cache, seasons, refresh: asked.append(refresh) or 0)
+    monkeypatch.setattr(wikipedia, "fetch", lambda cache, titles, refresh: asked.append((set(titles), refresh)) or 0)
+    args = ["fetch", "--config", W_CONFIG_PATH, "--dump", str(wsite["dump"]), "--root", str(wsite["root"])]
+    assert cbb_games.main(args) == 0
+    (years, (titles, live)) = asked
+    assert years == {2025} and len(live) == 1 and live <= titles and "2024–25" in next(iter(live))
+
+
+def test_a_score_wikipedia_lacks(wsite):
+    """A `scores` entry fills a score the page lacks and may agree with one it has; another score, or no such game, stops it."""
+    lsu = {"team": MS, "date": date(2025, 3, 5), "opponent": "LSU", "score": [70, 60]}
+    troy = {"team": MS, "date": date(2024, 11, 7), "opponent": "Troy", "score": [100, 56]}
+    games = [
+        {"team": MS, "date": date(2025, 3, 5), "opponent": "LSU", "event": "SEC Tournament", "round": "Second Round"}
+    ]
+    result = wbuild(wsite, scores=[lsu, troy], games=games)
+    (filled,) = [g for g in result["games"] if g["date"] == date(2025, 3, 5)]
+    assert {filled["home"]: filled["home_score"], filled["away"]: filled["away_score"]} == {MS: 70, "LSU": 60}
+    with pytest.raises(Problems) as e:
+        wbuild(wsite, scores=[{**troy, "score": [99, 56]}, {**lsu, "date": date(2025, 3, 6)}])
+    assert e.value.lines == [
+        f"{MS} 2024-11-07 vs. Troy: `scores` has 99-56, Wikipedia 100-56.",
+        f"Score for {MS} 2025-03-06 vs. LSU matches no game on Wikipedia.",
+    ]

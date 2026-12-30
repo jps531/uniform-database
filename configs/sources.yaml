@@ -273,6 +273,14 @@ sources:
       Where Mississippi State volleyball's matches were played, in every season
       since 2021 but 2025.
     retrieved: 2026-12-24
+  msu-womens-basketball-recaps:
+    name: Mississippi State women's basketball game recaps
+    publisher: Mississippi State Athletics
+    url: https://hailstate.com/news/2026/12/28/womens-basketball-bulldogs-move-to-13-1-with-win-over-jackson-state
+    used_for: >-
+      The score of a 2026-27 game Wikipedia's season page didn't have yet
+      (Jackson State, December 28, 2026).
+    retrieved: 2026-12-29
   msu-softball-record-book:
     name: Mississippi State Softball 2026 Record Book
     publisher: Mississippi State Athletics

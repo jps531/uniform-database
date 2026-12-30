@@ -26,7 +26,8 @@ gives way to an older one. Later seasons come from CollegeBasketballData
 wikipedia`, from the program's Wikipedia season pages (`wikipedia`, a
 title with `{label}` for the season's label, `2026–27`): every game but an
 exhibition, a game not yet played being left out with a note. All are
-cached under cache/, gitignored.
+cached under cache/, gitignored; `fetch` asks again only for the season
+under way, so run it after a game to bring in the result.
 
 MATCHING. As cfb_games.py does: each legacy game is matched to a source game
 of the same season and opponent, by date, else the nearest within a week,
@@ -64,6 +65,11 @@ left out with a note. A cancelled one is loaded only with a `cancelled`
 entry (`team`, `date`, `note`, and `event` and `round` if it had them): a
 game with status `cancelled`, no scores and, where its opponent was never
 known, no opponent.
+
+SCORES. A game played whose score Wikipedia doesn't have yet takes the one a
+`scores` entry gives (`team`, `date`, `opponent` as Wikipedia names it, and
+`score`, ours first), from the school's own recap. Once the page has the
+score the two must agree.
 
 COACHES. A season's head coach is the legacy database's, or the config's
 `coaches` where it has one (a list, as cfb_games.py takes, for a season
@@ -115,7 +121,7 @@ def load_config(root: Path, config: Path = CONFIG) -> dict:
     for d in cfg.get("decisions") or []:
         if d.get("field") not in FIELDS or d.get("keep") not in ("legacy", "source"):
             raise Problems([f"Decision {d}: `field` must be one of {', '.join(FIELDS)}, `keep` legacy or source."])
-    for key in ("decisions", "games", "cancelled"):
+    for key in ("decisions", "games", "cancelled", "scores"):
         cfg[key] = cfg.get(key) or []
     for key in ("types", "venues", "coaches", "vacated", "names"):
         cfg[key] = cfg.get(key) or {}
@@ -176,6 +182,11 @@ def wanted(cfg: dict, dump: Path) -> list:
 def wanted_pages(cfg: dict, dump: Path) -> list:
     """The Wikipedia title of every season the import takes from Wikipedia."""
     return sorted(wiki_title(p, start) for p, start in after_seasons(cfg, dump, "wikipedia"))
+
+
+def under_way(today: date) -> int:
+    """The start year of the season under way on `today`, or last played: a new one from July."""
+    return today.year - (today.month < 7)
 
 
 def guide(root: Path, program: dict, problems: list, notes: list) -> dict:
@@ -255,10 +266,29 @@ def guide_games(season: dict, team: str, source: str, index: dict, problems: lis
     return out
 
 
-def wiki_games(text: str, team: str, index: dict, problems: list, notes: list, names: dict) -> list:
+def fill_scores(schedule: list, team: str, scores: list, problems: list) -> None:
+    """Give a game with no score on Wikipedia the one the config's `scores` has; one that differs from the page's is a problem."""
+    for e in scores:
+        found = [w for w in schedule if e["team"] == team and w["date"] == e["date"] and w["opponent"] == e["opponent"]]
+        if not found:
+            continue
+        e["used"] = True
+        given = (found[0]["points_for"], found[0]["points_against"])
+        if given == (None, None):
+            found[0]["points_for"], found[0]["points_against"] = e["score"]
+        elif given != tuple(e["score"]):
+            problems.append(
+                f"{team} {e['date']} vs. {e['opponent']}: `scores` has {e['score'][0]}-{e['score'][1]}, "
+                f"Wikipedia {given[0]}-{given[1]}."
+            )
+
+
+def wiki_games(text: str, team: str, index: dict, problems: list, notes: list, names: dict, scores: list = ()) -> list:
     """One Wikipedia season page's games, the opponent resolved: no exhibition, and none not yet played (a note)."""
     out = []
-    for w in wikipedia.cbb_schedule(text):
+    schedule = wikipedia.cbb_schedule(text)
+    fill_scores(schedule, team, scores, problems)
+    for w in schedule:
         if (w["section"] or "").lower().startswith("exhibition"):
             continue
         if w["date"] is None or w["points_for"] is None:
@@ -427,7 +457,7 @@ def season_views(root, cfg, program, start, legacy, guide_seasons, cache, index,
         if text is None:
             problems.append(f"No Wikipedia page for {team} {label(start)}: run `cbb_games.py fetch` first.")
             return []
-        web, where = wiki_games(text, team, index, problems, notes, cfg["names"]), "Wikipedia"
+        web, where = wiki_games(text, team, index, problems, notes, cfg["names"], cfg["scores"]), "Wikipedia"
     else:
         path = cbbd.games_path(cache, slug(team), start + 1)
         if not path.is_file():
@@ -481,6 +511,11 @@ def build(root: Path, dump: Path, cache: Path, config: Path = CONFIG) -> dict:
     problems += [
         f"Cancelled entry for {e['team']} {e['date']} matches no cancelled CBBD game."
         for e in cfg["cancelled"]
+        if not e.pop("used", False)
+    ]
+    problems += [
+        f"Score for {e['team']} {e['date']} vs. {e['opponent']} matches no game on Wikipedia."
+        for e in cfg["scores"]
         if not e.pop("used", False)
     ]
     for s in seasons:
@@ -577,8 +612,10 @@ def main(argv=None, connector=connect) -> int:
         cfg = load_config(root, args.config)
         if args.command == "fetch":
             guides = sum(media_guide.fetch(root / GUIDE_CACHE, g["url"]) for p in cfg["programs"] for g in p["guides"])
-            n = cbbd.fetch(cache, wanted(cfg, dump))
-            pages = wikipedia.fetch(root / wikipedia.CACHE, wanted_pages(cfg, dump))
+            now = under_way(date.today())
+            n = cbbd.fetch(cache, wanted(cfg, dump), refresh={now + 1})
+            live = {wiki_title(p, now) for p in cfg["programs"] if p["after"] == "wikipedia"}
+            pages = wikipedia.fetch(root / wikipedia.CACHE, wanted_pages(cfg, dump), refresh=live)
             print(
                 f"Fetched {guides} guide(s), {n} CBBD response(s) and {pages} Wikipedia page(s); "
                 "the rest were already cached."

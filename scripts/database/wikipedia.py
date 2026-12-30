@@ -1,4 +1,4 @@
-"""Wikipedia's college football and basketball season pages: fetched once each into `cache/`, and read.
+"""Wikipedia's college football and basketball season pages: fetched into `cache/`, and read.
 
 A football season page's schedule is a run of `{{CFB schedule entry}}`
 templates, one per game: its date, result, side, opponent, site and score.
@@ -9,8 +9,9 @@ coach. The list of games the NCAA ordered vacated
 is a table of team seasons.
 
 Pages are fetched as raw wikitext (`index.php?action=raw`), at least
-INTERVAL seconds apart, and never twice: a page that doesn't exist is
-recorded as a `.missing` file beside the others. A redirect is followed.
+INTERVAL seconds apart, and never twice, except the page of a season under
+way (`refresh`): a page that doesn't exist is recorded as a `.missing` file
+beside the others. A redirect is followed.
 The cache is gitignored; nothing fetched is committed.
 """
 
@@ -91,8 +92,8 @@ def patiently(get, title: str, sleep, log):
 PACE = {"asked": False}
 
 
-def fetch(cache: Path, titles: list, get=download, sleep=time.sleep, log=print) -> int:
-    """Fetch every page of `titles` not already cached, following redirects; returns how many were fetched.
+def fetch(cache: Path, titles: list, refresh=(), get=download, sleep=time.sleep, log=print) -> int:
+    """Fetch every page of `titles` not already cached, or among those to `refresh`, following redirects; returns how many were fetched.
 
     Every request after the first in this process waits INTERVAL seconds,
     across calls (PACE), so fetching one title at a time keeps the pace.
@@ -100,19 +101,24 @@ def fetch(cache: Path, titles: list, get=download, sleep=time.sleep, log=print) 
     cache.mkdir(parents=True, exist_ok=True)
     fetched = 0
     for title in titles:
+        again = title in refresh  # and the page it redirects to
         for _ in range(3):
-            if page_path(cache, title).is_file() or missing_path(cache, title).is_file():
+            if not again and (page_path(cache, title).is_file() or missing_path(cache, title).is_file()):
                 break
             if PACE["asked"]:
                 sleep(INTERVAL)
             PACE["asked"] = True
             text = patiently(get, title, sleep, log)
             fetched += 1
+            if text is None and page_path(cache, title).is_file():
+                log(f"  no page now, so the cached one is kept: {title}")
+                break
             if text is None:
                 missing_path(cache, title).write_text("")
                 log(f"  no page: {title}")
                 break
             page_path(cache, title).write_text(text)
+            missing_path(cache, title).unlink(missing_ok=True)
             target = redirect(text)
             if target is None:
                 break
