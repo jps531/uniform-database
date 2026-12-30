@@ -1,0 +1,402 @@
+# Mississippi College football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  Mississippi College:
+    helmet:
+      2006 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: MC arrowhead, location: sides, type: symbol, color: [white, navy, gold]}
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2014 Navy:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: MC arrowhead, location: sides, type: symbol, color: [white, navy, gold]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: tapered, color: [white, gold, white]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Choctaws
+        back_bumper_color: white
+        back_bumper_text_color: navy
+        sticker: none
+        pride_sticker: none
+      2019 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: MC arrowhead, location: sides, type: symbol, color: [white, navy, gold]}
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2020 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2021 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Original Interlocking MC, location: left, type: letters, letter_color: white, outline: single, outline_color: gold, color: [white, gold]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2022 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Original Interlocking MC, location: sides, type: letters, letter_color: white, outline: single, outline_color: gold, color: [white, gold]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2023 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Interlocking MC, location: sides, type: letters, letter_color: gold, outline: single, outline_color: white, color: [gold, white]}
+        number: {location: back, font: Block, color: gold}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2024 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, powder]
+        logo: {name: Interlocking MC, location: sides, type: letters, letter_color: white, outline: single, outline_color: powder, color: [white, powder]}
+        number: {location: back, font: Block, color: white}
+        stripe: {location: front_to_back, style: feather, width: standard, end: tapered, color: [white, powder]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+    jersey:
+      2013 Navy:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: gold
+        logo: {name: Original Interlocking MC, location: chest, type: letters, letter_color: gold, outline: none, color: gold}
+        number: {location: both, font: Block, style: none, color: gold, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: tapered, color: gold, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2013 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Original Interlocking MC, location: chest, type: letters, letter_color: navy, outline: none, color: navy}
+        number: {location: both, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: tapered, color: [navy, gold], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: Blacksburg, style: gap, outline_color: gold, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: gap, pattern: none}
+        wording: {text: CHOCTAWS, font: Condensed slab, style: single, outline_color: gold, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple, color: [gold, white, gold], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: none
+        number: {location: both, font: Blacksburg, style: gap, outline_color: gold, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: gap, pattern: none}
+        wording: {text: CHOCTAWS, font: Condensed slab, style: single, outline_color: gold, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple, color: [navy, gold, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2019 Gold:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [navy, white]
+        logo: none
+        number: {location: both, font: Michigan State, style: single, outline_color: white, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: Michigan State, style: single, pattern: none}
+        wording: {text: MISSISSIPPI COLLEGE, font: Bureau, style: single, outline_color: white, color: navy, pattern: none}
+        wording_on_back: {text: CHOCTAWS, font: Bureau, style: none, color: navy, pattern: none}
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2019 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: none
+        number: {location: both, font: Michigan State, style: single, outline_color: gold, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: Michigan State, style: single, pattern: none}
+        wording: {text: MISSISSIPPI COLLEGE, font: Bureau, style: single, outline_color: gold, color: navy, pattern: none}
+        wording_on_back: {text: CHOCTAWS, font: Bureau, style: none, color: navy, pattern: none}
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [white, powder]
+        logo: {name: Eagle head, location: front_collar, type: mascot, color: [gold, navy]}
+        number: {location: both, font: Block, style: single, outline_color: powder, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: CHOCTAWS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: powder
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [navy, powder]
+        logo: {name: Interlocking MC, location: front_collar, type: letters, letter_color: navy, outline: none, color: navy}
+        number: {location: both, font: Block, style: single, outline_color: powder, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: CHOCTAWS, font: Condensed slab, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: powder
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      2013 White:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [gold, navy, black]
+        logo: none
+        wording: none
+        stripe: {location: side, style: bordered, width: thick, end: tapered, color: [gold, navy, gold], pattern: none}
+      2014 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple, width: standard, end: tapered, color: [navy, gold, navy], pattern: none}
+      2015 Navy:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: gold}
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple, width: standard, end: tapered, color: [white, gold, white], pattern: none}
+      2019 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Original Interlocking MC, location: right_hip, type: letters, letter_color: navy, outline: single, outline_color: gold, color: [navy, gold], pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: plain, color: navy, pattern: none}
+      2024 Navy:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [powder, white]
+        logo: {name: Interlocking MC, location: right_hip, type: letters, letter_color: powder, outline: single, outline_color: white, color: [powder, white], pattern: none}
+        wording: none
+        stripe: none
+      2024 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, powder]
+        logo: {name: Interlocking MC, location: right_hip, type: letters, letter_color: navy, outline: single, outline_color: powder, color: [navy, powder], pattern: none}
+        wording: none
+        stripe: none
