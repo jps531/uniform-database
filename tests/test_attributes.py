@@ -131,14 +131,13 @@ def test_labels_become_rows(site):
         ("name_on_back", "no", "NoName", 1, 1),
         *((f"name_on_back_{part}", "none", "NoName", 1, 1) for part in NAME_PARTS),
     ]
+    logo = "name location type color pattern style m_color banner_color outline gap_color outline_color"
+    stripe = "location style width end color pattern"
     assert found[("pants", "2023 White")] == [
         ("logo", "no", None, 1, 1),
-        ("logo_name", "none", None, 1, 1),
-        ("logo_type", "none", None, 1, 1),
+        *((f"logo_{part}", "none", None, 1, 1) for part in logo.split()),
         ("stripe", "no", None, 1, 1),
-        ("stripe_location", "none", None, 1, 1),
-        ("stripe_style", "none", None, 1, 1),
-        ("stripe_color", "none", None, 1, 1),
+        *((f"stripe_{part}", "none", None, 1, 1) for part in stripe.split()),
     ]
 
 
