@@ -780,12 +780,14 @@ the same way, with four things Raleigh and Taylorsville didn't need:
   `hs_uniforms.yaml`, from the owner's form (December 2026). The last rule
   that fits wins, view by view, so a back and a front each have their own.
 - **Patches** (`appearance_tokens`, on the jersey). Season patches, each
-  over its seasons, and with `drawn` only where the game's jersey has a
-  file drawn with it: USM100 (2010), USMFB100 (2012), CFB150 (2019), SBC
+  over its seasons (`from` and `to` give days within them), and with
+  `drawn` only where the game's jersey has a file drawn with it: USM100 (2010), USMFB100 (2012), CFB150 (2019), SBC
   (2022-2025) and For Life (2026). With `event_patches`, a game whose event
   is a patch's label gets that patch: each bowl's event name is its
   patch's label in `modifiers_football.yaml` (whose `token` keeps the file
-  spelling, `Beef O Bradys Bowl` for "Beef 'O' Brady's Bowl").
+  spelling, `Beef O Bradys Bowl` for "Beef 'O' Brady's Bowl"). A
+  variation is recorded the same way: Mississippi State's first three games
+  of 2015 wore Empty Shoulders.
 
 A bowl jersey's old row is its base element; the patch comes from the game.
 That folds Southern Miss's 171 old combinations into 123. The import owns

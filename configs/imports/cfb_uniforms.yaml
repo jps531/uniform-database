@@ -17,7 +17,9 @@
 #
 # Patches. `patches` records a patch on every game in its seasons
 # ([first, last]); with `drawn: true`, only on games whose element in that
-# slot has a file drawn with it; with `from`, only from that day on.
+# slot has a file drawn with it; with `from`, only from that day on, and
+# with `to`, only through that day. A variation (`Empty Shoulders`) is
+# recorded the same way.
 # `event_patches: jersey` gives a game whose event is a patch's label in
 # modifiers_football.yaml (a bowl) that patch on its jersey; with `event_patches_from`, only from that season on.
 #
@@ -233,6 +235,8 @@ programs:
       # First worn at Alabama. In the 2010 Gator Bowl the team wore it but
       # Chris Relf didn't: he wore Bell's No. 36, and the drawing is his.
       - { token: Nick Bell, seasons: [2010, 2012], from: 2010-11-13 }
+      # Shoulder numbers weren't sewn on until the fourth game, at Auburn.
+      - { token: Empty Shoulders, seasons: [2015, 2015], to: 2015-09-19 }
     numbers:
       - { number: "1" }  # program default
       - { number: "10", player: Pee Wee Armstrong, seasons: 1936 }
