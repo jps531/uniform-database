@@ -1,0 +1,687 @@
+# Jones football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  Jones:
+    helmet:
+      2010 Cardinal:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Bobcat over JC, location: sides, type: mascot, color: [white, gold, cardinal]}
+        number: {location: back, font: Block, color: gold}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2011 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: cardinal
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: none
+        number:
+          - {location: sides, font: Block, color: cardinal}
+          - {location: back, font: Block, color: cardinal}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: cardinal}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2014 Black:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, cardinal, white]
+        logo: {name: Curved JC, location: sides, type: letters, color: [gold, cardinal, white]}
+        number: {location: back, font: Block, color: gold}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [gold, cardinal, gold]}
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2015 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: cardinal
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, cardinal]
+        logo: {name: Curved JC, location: left, type: letters, color: [gold, cardinal, white]}
+        number: {location: right, font: Block, color: cardinal}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [gold, cardinal, gold]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2016 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: cardinal
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: {name: Diagonal JC, location: sides, type: letters, color: [cardinal, gold]}
+        number: {location: back, font: Block, color: cardinal}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [gold, cardinal, gold]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2017 Cardinal:
+        helmet_finish: gloss
+        facemask_finish: chrome
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Curved JC, location: sides, type: letters, color: [cardinal, gold, white]}
+        number: {location: back, font: Block, color: gold}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2017 Gold:
+        helmet_finish: gloss
+        facemask_finish:
+          - {value: chrome, versions: [Speed]}
+          - {value: gloss, versions: [Speedflex]}
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [cardinal, white]
+        logo: {name: Curved JC, location: sides, type: letters, color: [gold, cardinal, white]}
+        number: {location: back, font: Block, color: cardinal}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: cardinal}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2018 Cardinal:
+        helmet_finish: gloss
+        facemask_finish:
+          - {value: chrome, versions: [Speed]}
+          - {value: gloss, versions: [Speedflex]}
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Curved JC, location: sides, type: letters, color: [gold, white]}
+        number: {location: back, font: Block, color: gold}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2021 Cardinal:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Angular JC, location: sides, type: letters, color: [gold, cardinal, white]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2021 Gold:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [cardinal, white]
+        logo: {name: Angular JC, location: sides, type: letters, color: [gold, cardinal, white]}
+        number: {location: back, font: Block, color: cardinal}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: cardinal}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2022 Cardinal:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Angular JC, location: sides, type: letters, color: [gold, cardinal, white]}
+        number: {location: back, font: Block, color: gold}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: gold}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2024 Cardinal:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [vegas_gold, white]
+        logo: {name: Angular JC, location: sides, type: letters, color: [vegas_gold, cardinal, white]}
+        number: {location: back, font: Block, color: vegas_gold}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: vegas_gold}
+        front_bumper_style: Cats
+        front_bumper_color: white
+        front_bumper_text_color: cardinal
+        back_bumper_style: Jones College
+        back_bumper_color: white
+        back_bumper_text_color: cardinal
+        sticker: {name: American flag}
+        pride_sticker: none
+      2024 Gold:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: cardinal
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: {name: Script "Cats", location: sides, type: script, color: cardinal}
+        number: {location: back, font: Block, color: cardinal}
+        stripe: none
+        front_bumper_style:
+          - {value: Cats, versions: [Speedflex Cats]}
+          - {value: Angular JC, versions: [Speedflex JC]}
+        front_bumper_color: white
+        front_bumper_text_color: cardinal
+        back_bumper_style: Jones College
+        back_bumper_color: white
+        back_bumper_text_color: cardinal
+        sticker: {name: American flag}
+        pride_sticker: none
+    jersey:
+      2010 Cardinal:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: gold
+        logo: {name: Diagonal JC, location: front_collar, type: letters, color: gold}
+        number: {location: both, font: Block, style: none, color: gold, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: tapered, color: gold, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: cardinal
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: cardinal
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2010 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: {name: Diagonal JC, location: front_collar, type: letters, color: cardinal}
+        number: {location: both, font: Block, style: none, color: cardinal, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: tapered, color: cardinal, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 Black:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: JONES, font: Condensed slab, style: single, outline_color: gold, color: cardinal, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 Cardinal:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: JONES, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: cardinal
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: none
+        number: {location: both, font: Block, style: none, color: cardinal, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: JONES, font: Condensed slab, style: none, color: cardinal, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: cardinal
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: cardinal
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 Black:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: JONES, font: Condensed slab, style: single, outline_color: gold, color: cardinal, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe:
+          - {location: shoulder, style: single, color: cardinal, pattern: none}
+          - {location: side, style: tapered, color: [cardinal, gold], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 Camo:
+        manufacturer: wilson
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: camo
+        trim_color: [cardinal, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
+        sleeve_number: none
+        wording: {text: JONES, font: Condensed slab, style: single, outline_color: gold, color: cardinal, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: {name: National Guard}
+        collar_style: v_neck
+        collar_color: camo
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: camo
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: cardinal}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: JONES, font: Condensed slab, style: none, color: cardinal, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: triple_touching, color: [cardinal, gold, cardinal], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: cardinal
+        cuff_style: solid
+        cuff_color: cardinal
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2017 Cardinal:
+        manufacturer: under_armour
+        maker_logo: {style: logo_only, color: gold}
+        event: none
+        pattern: none
+        trim_color: gold
+        logo: none
+        number: {location: both, font: Block, style: none, color: gold, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: JONES, font: Block, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: single, color: gold, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: cardinal
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: cardinal
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2017 White:
+        manufacturer: under_armour
+        maker_logo: {style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        wording: {text: JONES, font: Block, style: none, color: cardinal, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple_touching, color: [cardinal, gold, cardinal], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: [cardinal, gold, cardinal]
+        sleeve_cap_style: solid
+      2020 Cardinal:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: gold}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: gold
+        logo: none
+        number: {location: both, font: Block, style: none, color: gold, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: JONES, font: Condensed slab, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: single, color: gold, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: cardinal
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: cardinal
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2020 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: cardinal}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: JONES, font: Condensed slab, style: none, color: cardinal, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: single, color: cardinal, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 Cardinal:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: vegas_gold}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [vegas_gold, white]
+        logo: {name: Angular JC, location: front_collar, type: letters, color: [vegas_gold, cardinal]}
+        number: {location: both, font: Block, style: single, outline_color: white, color: vegas_gold, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: vegas_gold
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: vegas_gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: cardinal}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [cardinal, vegas_gold]
+        logo: {name: Angular JC, location: front_collar, type: letters, color: [vegas_gold, cardinal]}
+        number: {location: both, font: Block, style: single, outline_color: vegas_gold, color: cardinal, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: cardinal
+        collar_stripe_color: none
+        cuff_style: solid
+        cuff_color: cardinal
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      2010 Gold:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [cardinal, cardinal], pattern: none}
+      2011 Black:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
+      2011 Gray:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
+      2012 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
+      2014 Black:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [gold, cardinal, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: tapered, width: thick, end: plain, color: [gold, cardinal], pattern: none}
+      2015 Gray:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: [cardinal, white, gold]
+        logo: {name: Curved JC, location: right_hip, type: letters, color: [gold, cardinal, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [cardinal, white, gold, white, cardinal], pattern: none}
+      2017 Gold:
+        manufacturer: under_armour
+        maker_logo: {location: right_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: none
+        wording: none
+        stripe: none
+      2017 White:
+        manufacturer: under_armour
+        maker_logo: {location: right_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: [cardinal, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
+      2020 Gold:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: none
+        wording: none
+        stripe: {location: side, style: single, width: standard, end: plain, color: cardinal, pattern: none}
+      2021 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: none
+        wording: none
+        stripe: {location: side, style: single, width: standard, end: plain, color: cardinal, pattern: none}
+      2024 Gold:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: cardinal}
+        event: none
+        pattern: none
+        trim_color: cardinal
+        logo: {name: Angular JC, location: right_hip, type: letters, color: [vegas_gold, cardinal], pattern: none}
+        wording: none
+        stripe: none
+      2025 Cardinal:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: vegas_gold}
+        event: none
+        pattern: none
+        trim_color: [vegas_gold, white]
+        logo: {name: Angular JC, location: right_hip, type: letters, color: [vegas_gold, cardinal, white], pattern: none}
+        wording: none
+        stripe: none
