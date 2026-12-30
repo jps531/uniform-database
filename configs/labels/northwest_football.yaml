@@ -1,0 +1,677 @@
+# Northwest football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  Northwest:
+    helmet:
+      2011 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: {name: N with NORTHWEST, location: sides, type: letters, color: [red, white, navy]}
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2012 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: {name: N with NORTHWEST, location: sides, type: letters, color: [red, white, navy]}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2014 Navy:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, silver]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: silver, color: [red, silver, navy]}
+        number: none
+        stripe: {location: front_to_back, style: bordered, width: standard, end: tapered, color: [silver, red, silver]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2014 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, silver]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: single, outline_color: silver, color: [navy, silver]}
+        number: {location: back, font: Block, color: navy}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: tapered, color: [navy, silver, navy]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2015 Navy:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, white]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: single, outline_color: silver, color: [navy, silver]}
+        number: {location: back, font: Block, color: white}
+        stripe: {location: front_to_back, style: triple, width: standard, end: tapered, color: [silver, silver, silver]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2016 Navy A:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2016 Navy B:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy]}
+        number: {location: back, font: Block, color: white, versions: [A]}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [white, red, white]}
+        front_bumper_style:
+          - {value: Blank, versions: [Speed]}
+          - {value: Ranger Star, versions: [Speedflex]}
+        front_bumper_color: white
+        front_bumper_text_color:
+          - {value: none, versions: [Speed]}
+          - {value: navy, versions: [Speedflex]}
+        back_bumper_style:
+          - {value: Blank, versions: [A]}
+          - {value: Rangers, versions: [B]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A]}
+          - {value: red, versions: [B]}
+        sticker: none
+        pride_sticker: none
+      2016 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
+        number: {location: back, font: Block, color: red, versions: [A]}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [navy, red, navy]}
+        front_bumper_style:
+          - {value: Blank, versions: [Speed]}
+          - {value: Ranger Star, versions: [Speedflex]}
+        front_bumper_color: white
+        front_bumper_text_color:
+          - {value: none, versions: [Speed]}
+          - {value: navy, versions: [Speedflex]}
+        back_bumper_style:
+          - {value: Blank, versions: [A]}
+          - {value: Rangers, versions: [B]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A]}
+          - {value: red, versions: [B]}
+        sticker: none
+        pride_sticker: none
+      2019 Chrome:
+        helmet_finish: chrome
+        facemask_finish: chrome
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, navy]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: silver, outline_color: navy, color: [red, navy, silver]}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_style: Ranger Star
+        front_bumper_color: white
+        front_bumper_text_color: navy
+        back_bumper_style: Rangers
+        back_bumper_color: white
+        back_bumper_text_color: red
+        sticker: none
+        pride_sticker: none
+      2020 Silver:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: silver, outline_color: red, color: [navy, red, silver]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [navy, red, navy]}
+        front_bumper_style: Ranger Star
+        front_bumper_color: white
+        front_bumper_text_color: navy
+        back_bumper_style: Rangers
+        back_bumper_color: white
+        back_bumper_text_color: navy
+        sticker: none
+        pride_sticker: none
+      2021 Powder:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, red, white]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
+        number: none
+        stripe: {location: front_to_back, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy]}
+        front_bumper_style: Ranger Star
+        front_bumper_color: white
+        front_bumper_text_color: navy
+        back_bumper_style: Rangers
+        back_bumper_color: white
+        back_bumper_text_color: navy
+        sticker: none
+        pride_sticker: none
+      2024 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [white, red, white]}
+        front_bumper_style: Ranger Star
+        front_bumper_color: white
+        front_bumper_text_color: navy
+        back_bumper_style: Rangers
+        back_bumper_color: white
+        back_bumper_text_color: navy
+        sticker: none
+        pride_sticker: none
+      2024 Powder:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, red, white]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
+        number: none
+        stripe: {location: front_to_back, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy]}
+        front_bumper_style: Ranger Star
+        front_bumper_color: white
+        front_bumper_text_color: navy
+        back_bumper_style: Rangers
+        back_bumper_color: white
+        back_bumper_text_color: navy
+        sticker: none
+        pride_sticker: none
+      2024 Silver:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: silver, outline_color: red, color: [navy, red, silver]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [navy, red, navy]}
+        front_bumper_style: Ranger Star
+        front_bumper_color: white
+        front_bumper_text_color: navy
+        back_bumper_style: Rangers
+        back_bumper_color: white
+        back_bumper_text_color: navy
+        sticker: none
+        pride_sticker: none
+      2024 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [navy, red, navy]}
+        front_bumper_style: Ranger Star
+        front_bumper_color: white
+        front_bumper_text_color: navy
+        back_bumper_style: Rangers
+        back_bumper_color: white
+        back_bumper_text_color: red
+        sticker: none
+        pride_sticker: none
+    jersey:
+      2011 Navy:
+        manufacturer: wilson
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo: none
+        number: {location: both, font: Patriots Block, style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Patriots Block, style: single, pattern: none}
+        wording: {text: RANGERS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: side, style: panel, color: red, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 White:
+        manufacturer: wilson
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: none
+        number: {location: both, font: Patriots Block, style: single, outline_color: red, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: Patriots Block, style: single, pattern: none}
+        wording: {text: RANGERS, font: Condensed slab, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: side, style: panel, color: navy, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2012 Red:
+        manufacturer: wilson
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, navy]
+        logo:
+          - {name: NWCC Rangers, location: chest, type: letters, color: [white, navy, red]}
+          - {name: Ranger over N, location: sleeves, type: mascot, color: [red, white, navy]}
+        number: {location: both, font: Block, style: shadow, outline_color: navy, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: shadow, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: side, style: piping, color: navy, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [white, gray, red]
+        logo: none
+        number: {location: both, font: Blacksburg, style: double, outline_color: [gray, red], color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: double, pattern: none}
+        wording: {text: RANGERS, font: Glades Bold Italic, style: none, color: red, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: single, color: red, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: red
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [navy, gray, red]
+        logo: none
+        number: {location: both, font: Blacksburg, style: double, outline_color: [gray, red], color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: double, pattern: none}
+        wording: {text: RANGERS, font: Glades Bold Italic, style: none, color: red, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: single, color: red, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: red
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: navy
+        sleeve_cap_style: solid
+      2015 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Mach Speed
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: none
+        number: {location: both, font: Bureau, style: none, color: navy, pattern: none}
+        sleeve_number: none
+        wording: {text: RANGERS, font: Glades Bold Italic, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: double, color: [red, red], pattern: speed_stripe}
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gray
+        shoulder_color: none
+        sleeve_cap_color: navy
+        sleeve_cap_style: solid
+      2017 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: none
+        number: {location: both, font: Block, style: none, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: RANGERS, font: Michigan State Italic, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple, color: [navy, red, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2018 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: RANGERS, font: Vapor Strike Italic, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple, color: [white, red, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2018 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [white, navy]
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: RANGERS, font: Vapor Strike Italic, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: multiple_touching, color: [navy, white, red, white, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2019 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [navy, white, red]
+        logo: none
+        number: {location: both, font: Block, style: none, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: RANGERS, font: Boulder, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: multiple_touching, color: [navy, white, red, white, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gray
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2021 Powder:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [white, navy, red]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: navy, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        wording: {text: RANGERS, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: multiple_touching, color: [navy, white, red, white, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: powder
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: powder
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: none
+        number: {location: both, font: Block, style: none, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: RANGERS, font: Michigan State Italic, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple, color: [navy, red, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      2011 Navy:
+        manufacturer: wilson
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo: {name: Block N, location: left_hip, type: letters, color: [white, red], pattern: none}
+        wording: none
+        stripe: none
+      2011 White:
+        manufacturer: wilson
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: {name: Block N, location: left_hip, type: letters, color: [navy, red], pattern: none}
+        wording: none
+        stripe: none
+      2014 Navy:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: {name: Ranger Star, location: left_hip, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy], pattern: none}
+        wording: none
+        stripe: none
+      2014 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [red, navy]
+        logo: {name: Ranger Star, location: left_hip, type: symbol, star_color: red, outline: single, outline_color: navy, color: [red, navy], pattern: none}
+        wording: none
+        stripe: none
+      2016 Gray:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, white, red]
+        logo: none
+        wording: none
+        stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy], pattern: none}
+      2017 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, red]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple, width: standard, end: plain, color: [navy, red, navy], pattern: none}
+      2019 Navy:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: red}
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple, width: standard, end: plain, color: [white, red, white], pattern: none}
+      2020 Red:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [navy, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple, width: standard, end: plain, color: [navy, white, navy], pattern: none}
+      2021 Powder:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, white, red]
+        logo: none
+        wording: none
+        stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy], pattern: none}

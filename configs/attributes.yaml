@@ -83,9 +83,11 @@ slots:
             - M over S
             - M-State
             - Mississippi Script
+            - N with NORTHWEST        # Northwest, 2011-12
             - Original diagonal MSU   # 1979-85
             - Pirate flag
             - Player number
+            - Ranger Star             # Northwest, 2014 on
             - Script "Cats"
             - Script "State"
             - State wordmark
@@ -97,8 +99,9 @@ slots:
           label: Logo type
           values: &logo_types { script: Script, letters: Letters, mascot: Mascot, symbol: Symbol, number: Number }
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
-        # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style.
+        # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style, and the Ranger Star.
         style: &m_style { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
+        star_color: &star_color { label: Star color, values: colors, only: { name: [Ranger Star] } }
         m_color: &m_color { label: M color, values: colors, only: { name: [M-State, Gulf Coast M] } }
         banner_color: &banner_color { label: Banner color, values: colors, only: { name: [M-State, Gulf Coast M] } }
         outline: &logo_outline
@@ -106,7 +109,7 @@ slots:
           values:
             single: Single
             gap: Gap                  # a gap between the logo and its outline
-          only: { name: [M-State, Gulf Coast M] }
+          only: { name: [M-State, Gulf Coast M, Ranger Star] }
         gap_color: &gap_color { label: Outline gap color, values: colors, only: { outline: [gap] } }
         outline_color: &logo_outline_color { label: Logo outline color, values: colors, only: { outline: [single, gap] } }
     number:
@@ -160,11 +163,12 @@ slots:
         - Two stars
         - Angular JC
         - Cats
+        - Ranger Star
     front_bumper_color: { label: Front bumper color, values: colors }
     front_bumper_text_color: { label: Front bumper lettering color, values: colors }   # or its picture's
     back_bumper_style:
       label: Back bumper
-      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College]
+      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College, Rangers]
     back_bumper_color: { label: Back bumper color, values: colors }
     back_bumper_text_color: { label: Back bumper lettering color, values: colors }
     sticker:
@@ -238,6 +242,7 @@ slots:
             circuit_board: Circuit board
             carbon_fiber: Carbon fiber
             mississippi_outline: State of Mississippi outline
+            speed_stripe: Speed Stripe   # Nike's, breaking up into small triangles
             slashes: Slashes          # slanted lines cutting through it
         style:
           label: Number outline
@@ -252,7 +257,7 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Block, Boulder, Bulldog Bold, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Morgantown, Notched Block, Patriots Block, Script, Tucson, Vapor Strike, Vapor Strike Italic] }
+        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Script, Tucson, Vapor Strike, Vapor Strike Italic] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:
@@ -263,7 +268,7 @@ slots:
     wording:
       label: Front lettering
       parts:
-        text: { label: What the front says, values: [BULLDOGS, Bulldogs, GULF COAST, HAIL STATE, JONES, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, STATE] }
+        text: { label: What the front says, values: [BULLDOGS, Bulldogs, GULF COAST, HAIL STATE, JONES, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, RANGERS, STATE] }
         font: { label: Front lettering font, values: *fonts }
         color: { label: Front lettering color, values: colors }
         pattern: { label: Pattern inside the front lettering, values: *inside }
@@ -300,6 +305,8 @@ slots:
             - Interlocking MSU
             - M-State
             - Mississippi outline
+            - NWCC Rangers            # Northwest, 2012
+            - Ranger over N
             - Script "State"
             - State banner over Mississippi
         location:
@@ -314,6 +321,7 @@ slots:
         type: { label: Logo type, values: *logo_types }
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
         style: *m_style
+        star_color: *star_color
         m_color: *m_color
         banner_color: *banner_color
         outline: *logo_outline
@@ -402,7 +410,7 @@ slots:
     logo:
       label: Logo
       parts:
-        name: { label: Logo name, values: [Angular JC, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking MSU, M-State] }
+        name: { label: Logo name, values: [Angular JC, Block N, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking MSU, M-State, Ranger Star] }
         location:
           label: Logo location
           values: { both_hips: Both hips, right_hip: Right hip, left_hip: Left hip, right_thigh: Right thigh, left_thigh: Left thigh }
@@ -410,6 +418,7 @@ slots:
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
         pattern: { label: Pattern inside the logo, values: *inside }
         style: *m_style
+        star_color: *star_color
         m_color: *m_color
         banner_color: *banner_color
         outline: *logo_outline
