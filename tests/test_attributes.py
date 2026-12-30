@@ -152,7 +152,10 @@ def test_labels_become_rows(site):
         ({"stripe_color": "black"}, "'stripe_color' is not an attribute of its slot"),
         ({"stripe": {"length": "long"}}, "stripe has no 'length': only location, style, width, end, color."),
         ({"stripe": "black"}, "stripe is `yes`, `none`, or its location, style, width, end, color."),
-        ({"logo": {"name": "Flying M", "m_color": "white"}}, "logo has a m_color only where its name is M-State."),
+        (
+            {"logo": {"name": "Flying M", "m_color": "white"}},
+            "logo has a m_color only where its name is M-State or Gulf Coast M.",
+        ),
         ({"logo": {"outline": "single", "gap_color": "white"}}, "logo has a gap_color only where its outline is gap."),
         ({"stripe": []}, "stripe is `yes`, `none`, or its"),
         ({"stripe": [{}]}, "stripe is `yes`, `none`, or its"),

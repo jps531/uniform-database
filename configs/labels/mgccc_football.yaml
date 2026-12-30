@@ -1,0 +1,759 @@
+# MGCCC football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  MGCCC:
+    helmet:
+      2011 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: gold, banner_color: navy, outline: single, outline_color: white, color: [gold, navy, white]}
+        number: {location: back, font: Block, color: gold}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2012 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
+        number: {location: back, font: Block, color: navy}
+        stripe: {location: front_to_back, style: double, width: standard, end: plain, color: [navy, navy]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Bulldogs
+        back_bumper_color: navy
+        back_bumper_text_color: white
+        sticker: none
+        pride_sticker: none
+      2014 Navy:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: gold, banner_color: navy, outline: single, outline_color: white, color: [gold, navy, white]}
+        number: {location: back, font: Block, color: gold}
+        stripe: {location: front_to_back, style: triple, width: standard, end: tapered, color: [white, gold, white]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2015 Silver:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold, white]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
+        number: {location: back, font: Block, color: navy}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [gold, navy, gold]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2015 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
+        number: {location: back, font: Block, color: navy}
+        stripe: {location: front_to_back, style: triple_touching, width: standard, end: plain, color: [navy, gold, navy]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2017 Gold A:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: navy
+        logo: none
+        number:
+          - {location: sides, font: Block, color: navy}
+          - {location: back, font: Block, color: navy}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2017 Gold B:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: navy
+        logo: none
+        number:
+          - {location: sides, font: Block, color: navy}
+          - {location: back, font: Block, color: navy}
+        stripe: {location: front_to_back, style: single, width: thick, end: plain, color: navy}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2018 Gold:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: navy
+        logo: none
+        number: {location: back, font: Block, color: navy}
+        stripe: {location: front_to_back, style: single, width: thick, end: plain, color: navy}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2018 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
+        number: {location: back, font: Block, color: navy}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2019 Navy:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, white]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: silver, banner_color: silver, outline: none, color: [silver, navy]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Bulldogs
+        back_bumper_color: navy
+        back_bumper_text_color: white
+        sticker: none
+        pride_sticker: none
+      2021 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, navy]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: silver, banner_color: silver, outline: single, outline_color: navy, color: [silver, navy]}
+        number: {location: back, font: Block, color: silver}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [navy, silver, navy]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2022 Navy:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: gold, banner_color: navy, outline: single, outline_color: white, color: [gold, navy, white]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2024 Silver:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: silver, outline: single, outline_color: gold, color: [navy, silver, gold]}
+        number: {location: back, font: Block, color: navy}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: plain, color: [gold, navy, gold]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2024 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: right, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
+        number:
+          - {location: left, font: Block, color: navy}
+          - {location: back, font: Block, color: navy}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2025 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
+        number: {location: back, font: Block, color: navy}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2026 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
+        number: {location: back, font: Block, color: navy}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+    jersey:
+      2011 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: GULF COAST, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: GULF COAST, font: Condensed slab, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2012 Gold:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, white]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: white, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: GULF COAST, font: Condensed slab, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: none
+        number: {location: both, font: Morgantown, style: single, outline_color: gold, color: navy, pattern: none}
+        sleeve_number: none
+        wording: {text: GULF COAST, font: Boulder, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: single, color: gold, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: navy
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: navy
+        sleeve_cap_style: solid
+      2015 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: gold}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [navy, gray, gold]
+        logo: none
+        number: {location: both, font: Boulder, style: double, outline_color: [gray, gold], color: navy, pattern: none}
+        sleeve_number: none
+        wording: {text: GULF COAST, font: Boulder, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: [gray, navy]
+        sleeve_cap_style: solid
+      2018 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Mach Speed
+        event: none
+        pattern: none
+        trim_color: [white, gray, gold]
+        logo: {name: Gulf Coast M, location: chest, type: letters, m_color: gold, banner_color: white, outline: single, outline_color: white, color: [gold, white, navy]}
+        number: {location: both, font: Tuscon, style: single, outline_color: gray, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Tuscon, style: single, pattern: none}
+        wording: {text: BULLDOGS, font: Condensed slab, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: white
+        sleeve_cap_style: solid
+      2019 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: gold, banner_color: white, outline: none, color: [gold, white, navy]}
+        number: {location: both, font: Tuscon, style: none, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Tuscon, style: none, pattern: none}
+        wording: {text: BULLDOGS, font: Condensed slab, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: double, color: [gold, gold], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: navy
+        sleeve_cap_style: solid
+      2022 Gold:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: navy
+        logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
+        number: {location: both, font: Vapor Strike, style: none, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, pattern: none}
+        wording: {text: GULF COAST, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: double, color: [gold, gold], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: navy
+        sleeve_cap_style: solid
+      2022 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
+        number: {location: both, font: Vapor Strike, style: none, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, pattern: none}
+        wording: {text: GULF COAST, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple_touching, color: [navy, gold, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2022 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [navy, gray, gold]
+        logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
+        number: {location: both, font: Vapor Strike, style: single, outline_color: gray, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: single, pattern: none}
+        wording: {text: GULF COAST, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple_touching, color: [navy, gold, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: gray
+        sleeve_cap_style: solid
+      2024 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: gold}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: gold
+        logo: none
+        number: {location: both, font: Vapor Strike, style: none, color: gold, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, pattern: none}
+        wording: {text: BULLDOGS, font: Condensed slab, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: tapered, color: gold, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [gold, powder]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: powder, color: gold, pattern: none}
+        sleeve_number: none
+        wording: {text: Bulldogs, font: Script, style: single, outline_color: powder, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: triple_touching, color: [powder, gold, powder], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 Powder:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [white, navy]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: navy, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: Bulldogs, font: Script, style: single, outline_color: navy, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: triple_touching, color: [navy, white, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: powder
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: powder
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: powder}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        trim_color: [gold, powder]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: powder, color: gold, pattern: none}
+        sleeve_number: none
+        wording: {text: Bulldogs, font: Script, style: single, outline_color: powder, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: triple_touching, color: [powder, gold, powder], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      2011 Navy:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2011 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: navy
+        logo: none
+        wording: none
+        stripe: none
+      2012 Gold:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: navy
+        logo: none
+        wording: none
+        stripe: {location: side, style: piping, width: standard, end: plain, color: navy, pattern: none}
+      2015 Gray:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple, width: standard, end: tapered, color: [navy, gold, navy], pattern: none}
+      2015 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: tapered, width: standard, end: plain, color: [navy, gold], pattern: none}
+      2021 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: navy
+        logo: none
+        wording: {text: MGCCC, location: left_leg, font: Boulder, style: none, color: navy, pattern: none}
+        stripe: none
+      2022 Gold:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, white]
+        logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: none, color: [navy, white], pattern: none}
+        wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
+        stripe: none
+      2022 Gray:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, white, gold]
+        logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
+        wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
+        stripe: none
+      2022 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        trim_color: [navy, gold]
+        logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
+        wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
+        stripe: none
+      2024 Navy:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: gold}
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: gold, banner_color: white, outline: single, outline_color: white, color: [gold, white, navy], pattern: none}
+        wording: none
+        stripe: none
+      2025 Powder:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [navy, white, gold]
+        logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
+        wording: none
+        stripe: none
+      2025 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: powder}
+        event: none
+        pattern: none
+        trim_color: [powder, gold]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [powder, gold, powder], pattern: none}

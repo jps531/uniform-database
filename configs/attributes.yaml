@@ -78,6 +78,7 @@ slots:
             - Diagonal JC
             - Diagonal MSU            # 1986-95
             - Flying M
+            - Gulf Coast M
             - Interlocking MSU
             - M over S
             - M-State
@@ -96,16 +97,16 @@ slots:
           label: Logo type
           values: &logo_types { script: Script, letters: Letters, mascot: Mascot, symbol: Symbol, number: Number }
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
-        # The M-State was worn in many variations, so it is broken down.
+        # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style.
         style: &m_style { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
-        m_color: &m_color { label: M color, values: colors, only: { name: [M-State] } }
-        banner_color: &banner_color { label: Banner color, values: colors, only: { name: [M-State] } }
+        m_color: &m_color { label: M color, values: colors, only: { name: [M-State, Gulf Coast M] } }
+        banner_color: &banner_color { label: Banner color, values: colors, only: { name: [M-State, Gulf Coast M] } }
         outline: &logo_outline
           label: Logo outline
           values:
             single: Single
             gap: Gap                  # a gap between the logo and its outline
-          only: { name: [M-State] }
+          only: { name: [M-State, Gulf Coast M] }
         gap_color: &gap_color { label: Outline gap color, values: colors, only: { outline: [gap] } }
         outline_color: &logo_outline_color { label: Logo outline color, values: colors, only: { outline: [single, gap] } }
     number:
@@ -137,7 +138,7 @@ slots:
             piping: Piping            # a thin line along a seam or an edge
             panel: Panel              # a wide block of color
         width: &stripe_width { label: Stripe width, values: { standard: Standard, thick: Thick } }
-        end: &stripe_end { label: Stripe ends, values: { plain: Plain, ribbon: Ribbon } }
+        end: &stripe_end { label: Stripe ends, values: { plain: Plain, ribbon: Ribbon, tapered: Tapered } }
         color: { label: Stripe color, values: colors, many: true, order: "left to right, seen from the front" }
     helmet_finish:
       label: Helmet finish
@@ -251,7 +252,7 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Block, Bulldog Bold, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Notched Block, Patriots Block] }
+        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Block, Boulder, Bulldog Bold, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Morgantown, Notched Block, Patriots Block, Script, Tuscon, Vapor Strike, Vapor Strike Italic] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:
@@ -262,7 +263,7 @@ slots:
     wording:
       label: Front lettering
       parts:
-        text: { label: What the front says, values: [HAIL STATE, JONES, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, STATE] }
+        text: { label: What the front says, values: [BULLDOGS, Bulldogs, GULF COAST, HAIL STATE, JONES, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, STATE] }
         font: { label: Front lettering font, values: *fonts }
         color: { label: Front lettering color, values: colors }
         pattern: { label: Pattern inside the front lettering, values: *inside }
@@ -295,6 +296,7 @@ slots:
             - Diagonal JC
             - Diagonal MSU
             - "Dowsing x Bell: 50 Years"
+            - Gulf Coast M
             - Interlocking MSU
             - M-State
             - Mississippi outline
@@ -353,6 +355,7 @@ slots:
         - Adidas Adizero Chaos
         - Adidas Adizero Electric
         - Nike Elite 51
+        - Nike Mach Speed
         - Nike Vapor F.U.S.E.
         - Nike Vapor Untouchable
     patch:                            # and any the games record: a bowl's, or a season's
@@ -399,7 +402,7 @@ slots:
     logo:
       label: Logo
       parts:
-        name: { label: Logo name, values: [Angular JC, Curved JC, Diagonal MSU, Interlocking MSU, M-State] }
+        name: { label: Logo name, values: [Angular JC, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking MSU, M-State] }
         location:
           label: Logo location
           values: { both_hips: Both hips, right_hip: Right hip, left_hip: Left hip, right_thigh: Right thigh, left_thigh: Left thigh }
@@ -415,7 +418,7 @@ slots:
     wording:
       label: Lettering
       parts:
-        text: { label: What the pants say, values: [BULLDOGS, MISSISSIPPI STATE, Spirit of G.V. "Sonny" Montgomery] }
+        text: { label: What the pants say, values: [BULLDOGS, MGCCC, MISSISSIPPI STATE, Spirit of G.V. "Sonny" Montgomery] }
         location:
           label: Lettering location
           values: { both_legs: Both legs, right_leg: Right leg, left_leg: Left leg, right_hip: Right hip, left_hip: Left hip }
@@ -430,7 +433,7 @@ slots:
         location: { label: Stripe location, values: { side: Side, hem: Hem } }
         style: { label: Stripe style, values: *stripe_styles }
         width: *stripe_width
-        end: *stripe_end              # the top one
+        end: *stripe_end              # a ribbon's is the top one
         color: { label: Stripe color, values: colors, many: true, order: "front to back, or top to bottom" }
         pattern: { label: Pattern inside the stripe, values: *inside }
     belt_color: { label: Belt color, values: colors }
