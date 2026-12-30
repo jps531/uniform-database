@@ -23,7 +23,7 @@ USUAL = [
     (2, False, "back", "2024 White 12.png"),
     (3, False, "back", "2024 White 12.png"),
 ]
-FILTER = "SELECT DISTINCT appearance_id, value FROM appearance_attributes WHERE attribute = 'patch' ORDER BY 1, 2"
+FILTER = "SELECT DISTINCT appearance_id, value FROM appearance_attributes WHERE attribute = 'patch_name' ORDER BY 1, 2"
 
 
 def run(root, url, *more):
@@ -61,7 +61,7 @@ def test_a_label_of_one_version_is_true_of_the_games_that_show_it(season, databa
     folder = season / attributes.LABELS
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir()
-    labels = {"patch": [{"value": "NCAA", "versions": ["A"]}, {"value": "SEC", "versions": ["B"]}]}
+    labels = {"patch": [{"name": "NCAA", "versions": ["A"]}, {"name": "SEC", "versions": ["B"]}]}
     slots = {"Mississippi State": {"jersey": {"2024 White": labels}}}
     (folder / "volleyball.yaml").write_text(yaml.safe_dump({"volleyball": slots}))
     assert attributes.main(["load", "--apply", "--root", str(season), "--database-url", database]) == 0

@@ -2,7 +2,7 @@
 
 <!-- Written by db/diagram.mjs. Don't edit it by hand: run `npm run diagram` in db/. -->
 
-Every table in the database, as of migration `0003_label_drawings`. [schema.md](schema.md) says what each is for.
+Every table in the database, as of migration `0004_season_labels`. [schema.md](schema.md) says what each is for.
 
 **Keeping it current:** this page is written from the schema, never by hand. `npm run generate` (in `db/`), which every schema change needs, rewrites it; commit it with the migration. CI fails if it's out of date. A new table also needs a group in `db/diagram.mjs`, which stops until it has one.
 
@@ -345,6 +345,8 @@ erDiagram
         smallint item
         smallint position
         boolean by_drawing
+        smallint first_season "null"
+        smallint last_season "null"
     }
     element_attribute_files {
         integer label_id PK, FK
