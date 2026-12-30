@@ -55,6 +55,7 @@ programs:
     # Games played since the dump was taken (17 December 2026), by the legacy
     # row worn, from the site owner's word.
     later:
+      2026-12-19: 116  # VCU: 2027 white uniforms hubbard
       2026-12-28: 116  # Campbell: 2027 white uniforms hubbard
     event_patches: jersey
     event_patches_from: 2006

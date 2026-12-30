@@ -90,6 +90,8 @@ def test_fetch_once_with_the_key(tmp_path):
     ]
     assert cbbd.read(cbbd.games_path(cache, "mississippi_state", 2026)) == [asked[0][0]]
     assert cbbd.fetch(cache, seasons, opener=opener, sleep=sleeps.append, log=logs.append, env={}) == 0
+    again = {seasons[-1][2]}
+    assert cbbd.fetch(cache, seasons, again, opener=opener, sleep=sleeps.append, log=logs.append, env=env) == 1
 
 
 def test_fetch_needs_a_key_and_stops_on_a_bad_response(tmp_path):

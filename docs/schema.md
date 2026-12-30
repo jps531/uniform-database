@@ -1684,6 +1684,10 @@ CollegeFootballData and CollegeBasketballData terms forbid publishing their
 data as a dataset or putting a key in a public repository. AHSFHS pages
 are fetched at least 10 seconds apart and never twice; Wikipedia's season
 pages at least 15 seconds apart, waiting out a rate limit, and never twice.
+The one exception is basketball's season under way, which each
+`cbb_games.py fetch` asks CBBD and Wikipedia for again. A women's score
+Wikipedia doesn't have yet goes in the config's `scores`, from the school's
+recap.
 API keys come from
 the keychain or the environment. The old database's dump stays on the Mac.
 

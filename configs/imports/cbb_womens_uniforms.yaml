@@ -55,6 +55,7 @@ programs:
     # Games played since the dump was taken (17 December 2026), by the legacy
     # row worn, from the site owner's word.
     later:
+      2026-12-20: 111  # at Davidson: 2027 black uniforms
       2026-12-28: 109  # Jackson State: 2027 white uniforms
     event_patches: jersey
     event_patches_from: 2006

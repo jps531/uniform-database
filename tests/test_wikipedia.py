@@ -367,3 +367,14 @@ def test_bsb_log_reads_every_row():
     )  # fmt: skip
     assert len(wikipedia.bsb_log(GAME_LOG.split("== Rankings")[0], 2026)) == 4
     assert wikipedia.bsb_log("nothing", 2026) == []
+
+
+def test_fetch_again_to_refresh(tmp_path):
+    """A page to refresh is fetched again, with the page it redirects to; one gone since keeps its cached copy."""
+    pages = {"A": "#REDIRECT [[B]]", "B": "old", "C": "kept", "D": None}
+    kw = {"get": lambda title: pages[title], "sleep": lambda s: None, "log": lambda m: None}
+    wikipedia.fetch(tmp_path, ["A", "C", "D"], **kw)
+    pages |= {"B": "new", "C": None, "D": "written"}
+    assert wikipedia.fetch(tmp_path, ["A", "C", "D"], refresh={"A", "C", "D"}, **kw) == 4
+    assert [wikipedia.page_path(tmp_path, t).read_text() for t in "BCD"] == ["new", "kept", "written"]
+    assert not wikipedia.missing_path(tmp_path, "D").exists() and not wikipedia.missing_path(tmp_path, "C").exists()
