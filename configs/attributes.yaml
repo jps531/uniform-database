@@ -60,7 +60,7 @@ slots:
         - Whiteout
     manufacturer:
       label: Manufacturer
-      values: { adidas: adidas, apex: Apex, nike: Nike, russell: Russell, under_armour: Under Armour }
+      values: { adidas: adidas, apex: Apex, nike: Nike, russell: Russell, under_armour: Under Armour, wilson: Wilson }
 
   helmet:
     logo:                             # a filter by logo means the one on the side, unless it says otherwise
@@ -69,9 +69,13 @@ slots:
         name:
           label: Logo name
           values:
+            - Angular JC              # Jones, 2021 on
             - Block MS
+            - Bobcat over JC
             - Bulldog head
             - Bulldog outline
+            - Curved JC               # Jones, 2014-18
+            - Diagonal JC
             - Diagonal MSU            # 1986-95
             - Flying M
             - Interlocking MSU
@@ -81,6 +85,7 @@ slots:
             - Original diagonal MSU   # 1979-85
             - Pirate flag
             - Player number
+            - Script "Cats"
             - Script "State"
             - State wordmark
             - Thin MS
@@ -106,7 +111,7 @@ slots:
     number:
       label: Number
       parts:
-        location: { label: Number location, values: { sides: Sides, front: Front, back: Back } }
+        location: { label: Number location, values: { sides: Sides, left: Left side only, right: Right side only, front: Front, back: Back } }
         font:
           label: Number font
           values: [Athletic sans-serif, Block, "Block, outline only", Bulldog Bold, Condensed sans-serif, Slab serif]
@@ -152,11 +157,13 @@ slots:
         - Flying M
         - "#SnowBowl12"
         - Two stars
+        - Angular JC
+        - Cats
     front_bumper_color: { label: Front bumper color, values: colors }
     front_bumper_text_color: { label: Front bumper lettering color, values: colors }   # or its picture's
     back_bumper_style:
       label: Back bumper
-      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery]
+      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College]
     back_bumper_color: { label: Back bumper color, values: colors }
     back_bumper_text_color: { label: Back bumper lettering color, values: colors }
     sticker:
@@ -255,7 +262,7 @@ slots:
     wording:
       label: Front lettering
       parts:
-        text: { label: What the front says, values: [HAIL STATE, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, STATE] }
+        text: { label: What the front says, values: [HAIL STATE, JONES, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, STATE] }
         font: { label: Front lettering font, values: *fonts }
         color: { label: Front lettering color, values: colors }
         pattern: { label: Pattern inside the front lettering, values: *inside }
@@ -284,6 +291,8 @@ slots:
         name:
           label: Logo name
           values:
+            - Angular JC
+            - Diagonal JC
             - Diagonal MSU
             - "Dowsing x Bell: 50 Years"
             - Interlocking MSU
@@ -326,6 +335,7 @@ slots:
     collar_style: { label: Collar style, values: { v_neck: V-neck, crew: Crew neck } }
     collar_color: { label: Collar color, values: colors }
     collar_stripe_color: { label: Collar stripe color, values: colors, many: true, order: from the neck outward }   # every band, the collar's own color too
+    flywire_color: { label: Flywire color, values: colors }     # Nike's thin cords, showing at the collar
     cuff_style: { label: Cuff style, values: { solid: Solid } }
     cuff_color: { label: Cuff color, values: colors, many: true, order: top to bottom }
     shoulder_color: { label: Shoulder color, values: colors }   # where it isn't the body's
@@ -334,7 +344,17 @@ slots:
     sleeve_cap_style: { label: Sleeve cap style, values: { solid: Solid, gradient: Gradient } }
     template:
       label: Jersey template
-      values: [Adidas TechFit, Adidas Shockweb, Adidas Primeknit, Adidas Primeknit A1, Adidas Primeknit A1 Ghost, Adidas Adizero Chaos, Adidas Adizero Electric]
+      values:
+        - Adidas TechFit
+        - Adidas Shockweb
+        - Adidas Primeknit
+        - Adidas Primeknit A1
+        - Adidas Primeknit A1 Ghost
+        - Adidas Adizero Chaos
+        - Adidas Adizero Electric
+        - Nike Elite 51
+        - Nike Vapor F.U.S.E.
+        - Nike Vapor Untouchable
     patch:                            # and any the games record: a bowl's, or a season's
       label: Patch
       parts:
@@ -345,6 +365,7 @@ slots:
             - 97 (Rodney Stowers)
             - RS (Rodney Stowers)
             - CFB 125
+            - National Guard
             - Orange Bowl
             - Scott Field at Davis Wade Stadium 100 Years
             - SEC, pennant
@@ -378,7 +399,7 @@ slots:
     logo:
       label: Logo
       parts:
-        name: { label: Logo name, values: [Diagonal MSU, Interlocking MSU, M-State] }
+        name: { label: Logo name, values: [Angular JC, Curved JC, Diagonal MSU, Interlocking MSU, M-State] }
         location:
           label: Logo location
           values: { both_hips: Both hips, right_hip: Right hip, left_hip: Left hip, right_thigh: Right thigh, left_thigh: Left thigh }
