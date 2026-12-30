@@ -39,6 +39,7 @@ slots:
         pinstripes: Pinstripes
         camo: Camo
         tonal: Tone-on-tone
+        gradient: Gradient            # one color fading into another
         perforations: Perforations
         shockweb: Shockweb            # adidas fabrics, 2013-22
         primeknit: Primeknit
@@ -130,8 +131,8 @@ slots:
             tapered: Tapered          # comes to a point
             piping: Piping            # a thin line along a seam or an edge
             panel: Panel              # a wide block of color
-        width: { label: Stripe width, values: { standard: Standard, thick: Thick } }
-        end: { label: Stripe ends, values: { plain: Plain, ribbon: Ribbon } }
+        width: &stripe_width { label: Stripe width, values: { standard: Standard, thick: Thick } }
+        end: &stripe_end { label: Stripe ends, values: { plain: Plain, ribbon: Ribbon } }
         color: { label: Stripe color, values: colors, many: true, order: "left to right, seen from the front" }
     helmet_finish:
       label: Helmet finish
@@ -229,6 +230,7 @@ slots:
             circuit_board: Circuit board
             carbon_fiber: Carbon fiber
             mississippi_outline: State of Mississippi outline
+            slashes: Slashes          # slanted lines cutting through it
         style:
           label: Number outline
           values: &outlines
@@ -367,4 +369,47 @@ slots:
 
   pants:
     <<: *shorts
+    maker_logo:                       # the manufacturer's
+      label: Manufacturer logo
+      parts:
+        location: { label: Manufacturer logo location, values: { right_hip: Right hip, left_hip: Left hip } }
+        style: { label: Manufacturer logo style, values: { with_text: With its name, logo_only: Logo only } }
+        color: { label: Manufacturer logo color, values: colors }
+    logo:
+      label: Logo
+      parts:
+        name: { label: Logo name, values: [Diagonal MSU, Interlocking MSU, M-State] }
+        location:
+          label: Logo location
+          values: { both_hips: Both hips, right_hip: Right hip, left_hip: Left hip, right_thigh: Right thigh, left_thigh: Left thigh }
+        type: { label: Logo type, values: *logo_types }
+        color: { label: Logo color, values: colors, many: true, order: most prominent first }
+        pattern: { label: Pattern inside the logo, values: *inside }
+        style: *m_style
+        m_color: *m_color
+        banner_color: *banner_color
+        outline: *logo_outline
+        gap_color: *gap_color
+        outline_color: *logo_outline_color
+    wording:
+      label: Lettering
+      parts:
+        text: { label: What the pants say, values: [BULLDOGS, MISSISSIPPI STATE, Spirit of G.V. "Sonny" Montgomery] }
+        location:
+          label: Lettering location
+          values: { both_legs: Both legs, right_leg: Right leg, left_leg: Left leg, right_hip: Right hip, left_hip: Left hip }
+        font: { label: Lettering font, values: *fonts }
+        color: { label: Lettering color, values: colors }
+        pattern: { label: Pattern inside the lettering, values: *inside }
+        style: { label: Lettering outline, values: *outlines }
+        outline_color: { label: Lettering outline color, values: colors, many: true, order: from the letters outward, only: *outlined }
+    stripe:
+      label: Stripe
+      parts:
+        location: { label: Stripe location, values: { side: Side, hem: Hem } }
+        style: { label: Stripe style, values: *stripe_styles }
+        width: *stripe_width
+        end: *stripe_end              # the top one
+        color: { label: Stripe color, values: colors, many: true, order: "front to back, or top to bottom" }
+        pattern: { label: Pattern inside the stripe, values: *inside }
     belt_color: { label: Belt color, values: colors }

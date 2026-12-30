@@ -1,0 +1,530 @@
+# Mississippi State football's pants, labeled by the owner on the labeling
+# page, piece by piece. The format is in scripts/database/attributes.py.
+
+football:
+  Mississippi State:
+    pants:
+      1935 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        wording: none
+        stripe: none
+      1939 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: single, width: standard, end: plain, color: white, pattern: none}
+      1949 White:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: single, width: standard, end: plain, color: maroon, pattern: none}
+      1951 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: plain, color: white, pattern: none}
+      1953 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
+      1953 White:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
+      1984 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        wording: none
+        stripe: none
+      1984 White:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        wording: none
+        stripe: none
+      1986 Silver:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
+      1987 White:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
+      1991 White:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Diagonal MSU, location: both_hips, type: letters, color: maroon, pattern: none}
+        wording: none
+        stripe: none
+      1992 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Diagonal MSU, location: both_hips, type: letters, color: white, pattern: none}
+        wording: none
+        stripe: none
+      1993 Maroon:
+        manufacturer: apex
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Diagonal MSU, location: both_hips, type: letters, color: white, pattern: none}
+        wording: none
+        stripe: none
+      1993 White:
+        manufacturer: apex
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Diagonal MSU, location: both_hips, type: letters, color: maroon, pattern: none}
+        wording: none
+        stripe: none
+      1995 Maroon:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Diagonal MSU, location: both_hips, type: letters, color: white, pattern: none}
+        wording: none
+        stripe: none
+      1995 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Diagonal MSU, location: both_hips, type: letters, color: maroon, pattern: none}
+        wording: none
+        stripe: none
+      1996 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Diagonal MSU, location: left_hip, type: letters, color: maroon, pattern: none}
+        wording: none
+        stripe: none
+      1997 Maroon:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Interlocking MSU, location: left_hip, type: letters, color: white, pattern: none}
+        wording: none
+        stripe: none
+      1997 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Interlocking MSU, location: left_hip, type: letters, color: maroon, pattern: none}
+        wording: none
+        stripe: none
+      2004 White:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
+      2006 Maroon:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
+      2009 Maroon:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: gray, color: [white, gray], pattern: none}
+        wording: none
+        stripe: none
+      2009 White:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: gray, color: [maroon, gray], pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: plain, color: maroon, pattern: none}
+      2010 Black:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [maroon, gray, white]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: gray, color: [maroon, gray], pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: plain, color: maroon, pattern: none}
+      2011 Maroon Egg Bowl:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: Egg Bowl
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray], pattern: none}
+        wording: none
+        stripe: none
+      2012 Gray:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: none, color: maroon, pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: ribbon, color: maroon, pattern: none}
+      2012 Maroon:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: white, banner_color: white, outline: none, color: white, pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: ribbon, color: white, pattern: none}
+      2012 White:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: gray, color: [maroon, gray], pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: ribbon, color: maroon, pattern: none}
+      2012 White Egg Bowl:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: Egg Bowl
+        pattern: none
+        trim_color: maroon
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: none, color: maroon, pattern: none}
+        wording: none
+        stripe: none
+      2012 White Snow Bowl:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: Snow Bowl
+        pattern: none
+        trim_color: [silver, maroon]
+        logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: silver, banner_color: silver, outline: single, outline_color: maroon, color: [silver, maroon], pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: ribbon, color: silver, pattern: none}
+      2013 Maroon Egg Bowl:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: Egg Bowl
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: maroon, outline: none, color: [white, maroon], pattern: none}
+        wording: {text: MISSISSIPPI STATE, location: left_leg, font: Bulldog Bold, style: none, color: gold, pattern: none}
+        stripe: none
+      2014 White:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: slashes}
+        wording: none
+        stripe: none
+      2015 Black:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: silver}
+        event: none
+        pattern: primeknit
+        trim_color: [silver, maroon]
+        logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: silver, banner_color: silver, outline: single, outline_color: maroon, color: [silver, maroon], pattern: slashes}
+        wording: none
+        stripe: none
+      2015 Gray:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: primeknit
+        trim_color: [maroon, white]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
+      2015 Maroon:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: primeknit
+        trim_color: white
+        logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: white, color: [maroon, white], pattern: slashes}
+        wording: none
+        stripe: none
+      2015 White:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: primeknit
+        trim_color: maroon
+        logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: slashes}
+        wording: none
+        stripe: none
+      2016 Black:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: Military Appreciation
+        pattern: primeknit
+        trim_color: white
+        logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: black, banner_color: black, outline: single, outline_color: white, color: [black, white], pattern: slashes}
+        wording: none
+        stripe: none
+      2016 Maroon:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: primeknit
+        trim_color: [white, gray]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: maroon, outline: single, outline_color: gray, color: [white, maroon, gray], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, gray, white], pattern: none}
+      2016 Maroon Patriots:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: Patriots
+        pattern: primeknit
+        trim_color: [gray, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: multiple_touching, width: thick, end: plain, color: [gray, dark_gray, maroon, dark_gray, gray], pattern: none}
+      2016 White:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: maroon}
+        event: none
+        pattern: primeknit
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, white, gray], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, gray, maroon], pattern: none}
+      2017 Maroon Veterans:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: silver}
+        event: Military Appreciation
+        pattern: primeknit
+        trim_color: silver
+        logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: silver, banner_color: maroon, outline: none, color: [silver, maroon], pattern: flag}
+        wording: none
+        stripe: none
+      2018 Gray:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: none, color: [maroon, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
+      2018 Gray Statesman:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: black}
+        event: Military Appreciation
+        pattern: none
+        trim_color: black
+        logo: none
+        wording:
+          - {text: MISSISSIPPI STATE, location: left_leg, font: Air Force Block, style: none, color: black, pattern: none}
+          - {text: Spirit of G.V. "Sonny" Montgomery, location: right_hip, style: none, color: black, pattern: none}
+        stripe: none
+      2018 Maroon:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: white, banner_color: maroon, outline: single, outline_color: gray, color: [white, maroon, gray], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, gray, white], pattern: none}
+      2018 White:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, white, gray], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, gray, maroon], pattern: none}
+      2019 Black:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: white}
+        event: TK Martin Appreciation
+        pattern: none
+        trim_color: [green, maroon, gray, white]
+        logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: [maroon, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [green, maroon, gray, maroon, green], pattern: circuit_board}
+      2019 Maroon Egg Bowl:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: gold}
+        event: Egg Bowl
+        pattern: gradient
+        trim_color: [gold, black]
+        logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: gold, banner_color: black, outline: single, outline_color: gold, color: [gold, black], pattern: none}
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [gold, gold], pattern: none}
+      2020 Black:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: silver}
+        event: none
+        pattern: none
+        trim_color: silver
+        logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: black, banner_color: silver, outline: single, outline_color: silver, color: [black, silver], pattern: none}
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [silver, silver], pattern: carbon_fiber}
+      2020 White Flying M:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
+      2021 Gray:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: [maroon, white], pattern: none}
+        wording: {text: BULLDOGS, location: left_leg, font: Bulldog Bold, style: single, outline_color: maroon, color: white, pattern: none}
+        stripe: none
+      2023 Maroon:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
+      2023 White:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
+      2023 White Interlocking:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: "25th Anniversary of 1998 SEC West Championship Team"
+        pattern: none
+        trim_color: maroon
+        logo: {name: Interlocking MSU, location: right_hip, type: letters, color: maroon, pattern: none}
+        wording: none
+        stripe: none
+      2024 Gray:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
+      2024 White Whiteout:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: Whiteout
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: perforations}
+      2025 Black:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, maroon]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, maroon, white], pattern: none}
+      2025 Maroon:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
+      2025 White:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
