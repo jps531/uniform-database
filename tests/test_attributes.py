@@ -505,7 +505,7 @@ def test_what_a_game_wore_that_season(site, database):
                     )
     worn = rows(
         database,
-        "SELECT g.played_on::text, array_agg(x.value ORDER BY x.value) FROM appearance_attributes x "
+        'SELECT g.played_on::text, array_agg(x.value ORDER BY x.value COLLATE "C") FROM appearance_attributes x '
         "JOIN appearances a ON a.id = x.appearance_id JOIN games g ON g.id = a.game_id "
         "WHERE x.attribute IN ('patch_name', 'manufacturer') GROUP BY 1 ORDER BY 1",
     )
