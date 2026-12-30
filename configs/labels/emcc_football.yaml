@@ -1,0 +1,1411 @@
+# EMCC football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  EMCC:
+    helmet:
+      2011 Black:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo:
+          - {name: Skull and crossbones, location: sides, type: symbol, color: [white, black], versions: [A, C]}
+          - {name: Skull and crossbones, location: sides, type: symbol, color: [white, black], versions: [B, D]}
+          - {name: Five stars, location: back, type: symbol, color: red, versions: [B, D]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2011 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: red
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [black, red]
+        logo:
+          - {name: Lion head, location: sides, type: mascot, color: [black, red]}
+          - {name: Five stars, location: back, type: symbol, color: white}
+        number: {location: back, font: Block, color: [red, black]}
+        stripe: {location: front_to_back, style: triple, width: standard, end: tapered, color: [black, red, black]}
+        front_bumper_style: Lions
+        front_bumper_color: white
+        front_bumper_text_color: red
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2013 Red:
+        helmet_finish: gloss
+        facemask_finish: metallic
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
+        number: {location: back, font: Block, color: silver}
+        stripe: {location: front_to_back, style: tapered, width: thick, end: plain, color: silver}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2013 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: red
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
+        number: {location: back, font: Block, color: red}
+        stripe: {location: front_to_back, style: single, width: thick, end: plain, color: red}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2014 Red:
+        helmet_finish: gloss
+        facemask_finish: metallic
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
+        number: {location: back, font: Block, color: silver}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2014 Silver:
+        helmet_finish: metallic
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [black, white, red]
+        logo: none
+        number: {location: right, font: Condensed sans-serif, color: black}
+        stripe: {location: front_to_back, style: multiple_touching, width: thick, end: plain, color: [black, white, red, white, black]}
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2014 White A:
+        helmet_finish: matte
+        facemask_finish: metallic
+        facemask_color: red
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
+        number: {location: back, font: Block, color: red}
+        stripe: {location: front_to_back, style: single, width: thick, end: above_vent, color: red}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2014 White B:
+        helmet_finish: matte
+        facemask_finish: chrome
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: gap, gap_color: white, outline_color: black, color: [silver, black, white]}
+        number: {location: back, font: Block, color: silver}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2015 Black A:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, red, white]
+        logo:
+          - {name: Skull and crossbones, location: sides, type: symbol, color: [silver, black]}
+          - {name: Five stars, location: back, type: symbol, color: red}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2015 Black B:
+        helmet_finish: matte
+        facemask_finish: chrome
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, white]
+        logo: {name: Skull and crossbones, location: sides, type: symbol, color: [silver, black]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2015 Gray A:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: "Detroit Lion, outline", location: sides, type: mascot, color: red}
+        number: {location: back, font: Block, color: [black, red]}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2015 Gray B:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Detroit Lion, location: right, type: mascot, color: [silver, black]}
+        number: {location: left, font: Condensed sans-serif, color: black}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2016 Red:
+        helmet_finish: gloss
+        facemask_finish: metallic
+        facemask_color: red
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
+        number: {location: back, font: Block, color: silver}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2016 White A:
+        helmet_finish: matte
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
+        number: {location: back, font: Block, color: red}
+        stripe: {location: front_to_back, style: bordered, width: thick, end: above_vent, color: [black, red, black]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2016 White B:
+        helmet_finish: matte
+        facemask_finish: chrome
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: gap, gap_color: white, outline_color: black, color: [silver, black, white]}
+        number: {location: back, font: Block, color: silver}
+        stripe: {location: front_to_back, style: bordered, width: standard, end: above_vent, color: [black, silver, black]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Chrome A:
+        helmet_finish: chrome
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: black
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: single, outline_color: black, color: [silver, black]}
+        number: {location: back, font: Block, color: black}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Chrome B:
+        helmet_finish: chrome
+        facemask_finish: chrome
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: black
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: single, outline_color: black, color: [silver, black]}
+        number: {location: back, font: Block, color: black}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Chrome C:
+        helmet_finish: chrome
+        facemask_finish: metallic
+        facemask_color: red
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: silver, outline_color: black, color: [red, black, silver]}
+        number: {location: back, font: Block, color: black}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2018 Chrome:
+        helmet_finish: chrome
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: black
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: single, outline_color: black, color: [silver, black]}
+        number: {location: back, font: Block, color: black}
+        stripe: {location: front_to_back, style: single, width: thick, end: above_vent, color: black}
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2018 Red:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
+        number: {location: back, font: Block, color: silver}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2019 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, red]
+        logo:
+          - {name: Skull and crossbones, location: front, type: symbol, color: [silver, black]}
+          - {name: Interlocking EM, location: back, type: letters, letter_color: silver, outline: gap, gap_color: black, outline_color: red, color: [silver, red, black]}
+        number: none
+        stripe: {location: front_to_back, style: x, width: standard, end: plain, color: red}
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2019 Red:
+        helmet_finish: satin
+        facemask_finish: metallic
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
+        number: {location: back, font: Block, color: silver}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2021 Black Scooba Tech:
+        helmet_finish: matte
+        facemask_finish: metallic
+        facemask_color: silver
+        manufacturer: none
+        event: none
+        pattern: gradient
+        trim_color: [silver, red]
+        logo: {name: SCOOBA TECH, location: sides, type: letters, color: [silver, red]}
+        number: {location: back, font: Block, color: silver}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2021 Red:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: white, outline: none, color: white}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2022 Black:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo:
+          - {name: Skull and crossbones, location: sides, type: symbol, color: [white, black]}
+          - {name: Five stars, location: back, type: symbol, color: red}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2022 White:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
+        number: {location: back, font: Block, color: red}
+        stripe: {location: front_to_back, style: single, width: thick, end: above_vent, color: red}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2024 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo:
+          - {name: "Skull and crossbones, Mississippi", location: sides, type: symbol, color: [white, black], versions: [A, C]}
+          - {name: Five stars, location: back, type: symbol, color: red, versions: [A, C]}
+          - {name: "Skull and crossbones, Mississippi", location: sides, type: symbol, color: [white, black], versions: [B]}
+        number: {location: back, font: Block, color: white}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2024 White:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: black
+        logo: {name: "Skull and crossbones, Mississippi", location: sides, type: symbol, color: [black, white]}
+        number: {location: back, font: Block, color: black}
+        stripe: {location: front_to_back, style: double, width: standard, end: above_vent, color: [black, black]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2026 Black:
+        helmet_finish: matte
+        facemask_finish: metallic
+        facemask_color: red
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: red
+        logo:
+          - {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: none, color: red}
+          - {name: Five stars, location: front, type: symbol, color: red}
+        number: {location: back, font: Block, color: red}
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: black
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2026 Red Scooba:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Script "Scooba", location: sides, type: script, color: white}
+        number: {location: back, font: Block, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: white}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2026 White:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: black
+        logo: {name: "Skull and crossbones, Mississippi", location: sides, type: symbol, color: [black, white]}
+        number: {location: back, font: Block, color: black}
+        stripe: {location: front_to_back, style: double, width: standard, end: plain, color: [black, black]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+    jersey:
+      2011 Black:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo: {name: Five stars, location: chest, type: symbol, color: white}
+        number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: tapered, color: [red, white, red], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, black]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: black, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
+        stripe: {location: side, style: panel, color: white, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: chest, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, white, black]}
+        number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed slab, style: none, color: red, pattern: none}
+        stripe:
+          - {location: sleeve, style: piping, color: [black, red], pattern: none}
+          - {location: side, style: panel, color: red, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2012 Black:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo: {name: Five stars, location: upper_back, type: symbol, color: white}
+        number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: side, style: panel, color: red, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2012 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: red, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed slab, style: none, color: red, pattern: none, seasons: 2012 to 2013}   # none in 2014
+        stripe: {location: sleeve, style: piping, color: red, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: [red, white]
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2013 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: tapered, color: red, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: gray
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: {name: Interlocking EM, location: front_collar, type: letters, letter_color: white, outline: single, outline_color: black, color: [white, black]}
+        number: {location: both, font: Block, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: none
+        wording: {text: LIONS, font: Condensed slab, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple_touching, color: [black, white, black], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: red
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2014 White A:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: front_collar, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, white, black]}
+        number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
+        sleeve_number: none
+        wording: {text: LIONS, font: Condensed slab, style: none, color: red, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: red
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: red
+        sleeve_cap_style: solid
+      2014 White B:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [silver, black]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
+        sleeve_number: none
+        wording: {text: LIONS, font: Block, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 Black:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Shockweb
+        event: none
+        pattern: shockweb
+        trim_color: [white, red]
+        logo:
+          - {name: Skull and crossbones, location: sleeves, type: symbol, color: [white, black]}
+          - {name: Five stars, location: upper_back, type: symbol, color: white}
+        number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: LIONS, font: Block, style: single, outline_color: red, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 Gray:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Shockweb
+        event: none
+        pattern: shockweb
+        trim_color: [black, red]
+        logo: none
+        number: {location: both, font: Red Zone, style: single, outline_color: red, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: Red Zone, style: single, pattern: none}
+        wording: {text: LIONS, font: Red Zone, style: single, outline_color: red, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gray
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 Red:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Shockweb
+        event: none
+        pattern: shockweb
+        trim_color: [black, white]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: none
+        wording: {text: LIONS, font: Block, style: single, outline_color: white, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple, color: [white, black, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 White A:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: black}
+        template: Adidas Shockweb
+        event: none
+        pattern: shockweb
+        trim_color: red
+        logo: none
+        number: {location: both, font: Block, style: none, color: red, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: red, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: double, color: [red, red], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 White B:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: black}
+        template: Adidas Shockweb
+        event: none
+        pattern: shockweb
+        trim_color: [silver, black]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Block, style: single, outline_color: black, color: silver, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2016 Black:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit
+        event: none
+        pattern: primeknit
+        trim_color: silver
+        logo: none
+        number: {location: both, font: Block, style: none, color: silver, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: EMCC, font: Block, style: none, color: silver, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2016 Gray:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit
+        event: none
+        pattern: primeknit
+        trim_color: [white, red]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: EMCC, font: Block, style: single, outline_color: white, color: red, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: double, color: [red, white], pattern: speed_stripe}
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gray
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2016 Red:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Shockweb
+        event: none
+        pattern: shockweb
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2017 Black:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit
+        event: none
+        pattern: primeknit
+        trim_color: [white, red]
+        logo: {name: Five stars, location: chest, type: symbol, color: red}
+        number: {location: both, font: Block, style: gap, outline_color: red, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: horizontal_shoulder, style: double, color: [white, red], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2019 White:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: black}
+        template: Adidas Primeknit A1
+        event: none
+        pattern: primeknit_a1
+        trim_color: [silver, black]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Block, style: single, outline_color: black, color: silver, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: crew
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2021 Red:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit A1
+        event: none
+        pattern: primeknit_a1
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: crew
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2023 Black:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: white}
+        template: Adidas Primeknit A1 Ghost
+        event: none
+        pattern: none
+        trim_color: [white, red]
+        logo:
+          - {name: Skull and crossbones, location: sleeves, type: symbol, color: [white, black]}
+          - {name: Five stars, location: chest, type: symbol, color: white}
+        number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2023 White:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: black}
+        template: Adidas Primeknit A1 Ghost
+        event: none
+        pattern: none
+        trim_color: red
+        logo: none
+        number: {location: both, font: Block, style: none, color: red, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: red, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 Red:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: white}
+        template: Adidas Primeknit A1 Ghost
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: {name: Interlocking EM, location: upper_back, type: letters, letter_color: black, outline: single, outline_color: white, color: [black, white]}
+        number: {location: both, font: Block, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Block, style: single, outline_color: white, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 White:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: black}
+        template: Adidas Primeknit A1 Ghost
+        event: none
+        pattern: none
+        trim_color: black
+        logo: {name: Skull and crossbones, location: upper_back, type: symbol, color: [black, white]}
+        number: {location: both, font: Block, style: none, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 Red:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: white}
+        template: Adidas Primeknit A1 Ghost
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      2011 Black:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: bordered, width: thick, end: tapered, color: [red, white, red], pattern: none}
+      2011 Red:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: piping, width: standard, end: plain, color: white, pattern: none}
+      2011 White:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: none
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: tapered, color: red, pattern: none}
+      2012 Black:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [red, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}
+      2012 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}
+      2013 Gray:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}
+      2014 Red:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: tapered, color: [black, white, black], pattern: none}
+      2014 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        logo: none
+        wording: none
+        stripe: none
+      2015 Black:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: red}
+        event: none
+        pattern: none
+        trim_color: red
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [red, red], pattern: none}
+      2015 Gray:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2015 Red A:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2015 Red B:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [white, black]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, black, white], pattern: none}
+      2015 White A:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        logo: none
+        wording: none
+        stripe: none
+      2015 White B:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: red}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [red, red], pattern: none}
+      2016 Black:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: primeknit
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2016 Gray:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: primeknit
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2017 Black:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: primeknit
+        trim_color: [white, red]
+        logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: white, outline: gap, gap_color: black, outline_color: red, color: [white, red, black], pattern: none}
+        wording: none
+        stripe: none
+      2021 White:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [silver, red, black]
+        logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: silver, outline: gap, gap_color: white, outline_color: red, color: [silver, red, white], pattern: none}
+        wording: none
+        stripe: none
+      2023 Red:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2024 White A:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: red}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: {name: Interlocking EM, location: right_hip, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [red, red], pattern: none}
+      2024 White B:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [black, black], pattern: none}
+      2025 White:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [red, black]
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}
