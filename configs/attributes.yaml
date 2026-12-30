@@ -252,7 +252,7 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Block, Boulder, Bulldog Bold, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Morgantown, Notched Block, Patriots Block, Script, Tuscon, Vapor Strike, Vapor Strike Italic] }
+        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Block, Boulder, Bulldog Bold, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Morgantown, Notched Block, Patriots Block, Script, Tucson, Vapor Strike, Vapor Strike Italic] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:

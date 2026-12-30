@@ -440,8 +440,8 @@ football:
         pattern: none
         trim_color: [white, gray, gold]
         logo: {name: Gulf Coast M, location: chest, type: letters, m_color: gold, banner_color: white, outline: single, outline_color: white, color: [gold, white, navy]}
-        number: {location: both, font: Tuscon, style: single, outline_color: gray, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Tuscon, style: single, pattern: none}
+        number: {location: both, font: Tucson, style: single, outline_color: gray, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Tucson, style: single, pattern: none}
         wording: {text: BULLDOGS, font: Condensed slab, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -464,8 +464,8 @@ football:
         pattern: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: gold, banner_color: white, outline: none, color: [gold, white, navy]}
-        number: {location: both, font: Tuscon, style: none, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Tuscon, style: none, pattern: none}
+        number: {location: both, font: Tucson, style: none, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: Tucson, style: none, pattern: none}
         wording: {text: BULLDOGS, font: Condensed slab, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
