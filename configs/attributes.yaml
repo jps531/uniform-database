@@ -60,7 +60,7 @@ slots:
         - Whiteout
     manufacturer:
       label: Manufacturer
-      values: { adidas: adidas, apex: Apex, nike: Nike, russell: Russell, under_armour: Under Armour, wilson: Wilson }
+      values: { adidas: adidas, apex: Apex, bsn: BSN, nike: Nike, russell: Russell, under_armour: Under Armour, wilson: Wilson }
 
   helmet:
     logo:                             # a filter by logo means the one on the side, unless it says otherwise
@@ -79,12 +79,14 @@ slots:
             - Detroit Lion, outline
             - Diagonal JC
             - Diagonal MSU            # 1986-95
+            - Diagonal RHS            # Raleigh, 2004
             - Five stars
             - Flying M
             - Gulf Coast M
             - Interlocking EM
             - Interlocking MC         # 2023 on: the C wraps across the M
             - Interlocking MSU
+            - Interlocking RHS        # 2020 on
             - Lion head
             - M over S
             - M-State
@@ -92,6 +94,7 @@ slots:
             - Mississippi Script
             - N with NORTHWEST        # Northwest, 2011-12
             - Original diagonal MSU   # 1979-85
+            - Original Diagonal RHS   # 1995
             - Original Interlocking MC   # on the 2021 and 2022 helmets
             - Pirate flag
             - Player number
@@ -104,6 +107,7 @@ slots:
             - Skull and crossbones, Mississippi   # the state on its forehead; EMCC, 2024 on
             - State wordmark
             - Thin MS
+            - Walking lion            # in an RHS sweater; Raleigh, 2025 on
         location:
           label: Logo location
           values: { sides: Both sides, left: Left side only, right: Right side only, front: Front, back: Back }
@@ -111,9 +115,9 @@ slots:
           label: Logo type
           values: &logo_types { script: Script, letters: Letters, mascot: Mascot, symbol: Symbol, number: Number }
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
-        # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style, and the Ranger Star, Interlocking EM and both Interlocking MCs.
+        # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style, and the Ranger Star, Interlocking EM, both Interlocking MCs and the three RHSs.
         style: &m_style { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
-        letter_color: &letter_color { label: Letter color, values: colors, only: { name: [Interlocking EM, Interlocking MC, Original Interlocking MC] } }
+        letter_color: &letter_color { label: Letter color, values: colors, only: { name: [Interlocking EM, Interlocking MC, Original Interlocking MC, Interlocking RHS, Diagonal RHS, Original Diagonal RHS] } }
         star_color: &star_color { label: Star color, values: colors, only: { name: [Ranger Star] } }
         m_color: &m_color { label: M color, values: colors, only: { name: [M-State, Gulf Coast M] } }
         banner_color: &banner_color { label: Banner color, values: colors, only: { name: [M-State, Gulf Coast M] } }
@@ -122,7 +126,7 @@ slots:
           values:
             single: Single
             gap: Gap                  # a gap between the logo and its outline
-          only: { name: [M-State, Gulf Coast M, Ranger Star, Interlocking EM, Interlocking MC, Original Interlocking MC] }
+          only: { name: [M-State, Gulf Coast M, Ranger Star, Interlocking EM, Interlocking MC, Original Interlocking MC, Interlocking RHS, Diagonal RHS, Original Diagonal RHS] }
         gap_color: &gap_color { label: Outline gap color, values: colors, only: { outline: [gap] } }
         outline_color: &logo_outline_color { label: Logo outline color, values: colors, only: { outline: [single, gap] } }
     number:
@@ -155,6 +159,7 @@ slots:
             panel: Panel              # a wide block of color
             x: X stripe               # two that cross
             feather: Feather          # drawn as one long feather
+            vapor_pro: Vapor Pro      # Nike's: slanted ends, the middle one bent at the top
         width: &stripe_width { label: Stripe width, values: { standard: Standard, thick: Thick } }
         end:
           label: Stripe ends
@@ -211,6 +216,7 @@ slots:
             - Mississippi flag
             - Mississippi outline
             - MJ (Keith Joseph Jr.)
+            - MR (M'Kayla Robinson)
             - Montgomery Foundation
             - Navy emblem
             - NCAA, football
@@ -226,7 +232,7 @@ slots:
     pride_sticker:                    # earned by a player, and put on by the row
       label: Pride sticker
       parts:
-        shape: { label: Pride sticker shape, values: [Bone, Bulldog, Bulldog head, Star] }
+        shape: { label: Pride sticker shape, values: [Bone, Bulldog, Bulldog head, Lion, Star] }
         color: { label: Pride sticker color, values: colors, many: true, order: most prominent first }
 
   hat:
@@ -279,7 +285,7 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Tucson, Vapor Strike, Vapor Strike Italic] }
+        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Bold sans-serif, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Tucson, Vapor Strike, Vapor Strike Italic] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:
@@ -290,7 +296,7 @@ slots:
     wording:
       label: Front lettering
       parts:
-        text: { label: What the front says, values: [BULLDOGS, Bulldogs, CHOCTAWS, EMCC, GULF COAST, HAIL STATE, JONES, LIONS, MISS. STATE, "MISS. STATE, arched", MISSISSIPPI COLLEGE, Mississippi State banner, RANGERS, STATE] }
+        text: { label: What the front says, values: [BULLDOGS, Bulldogs, CHOCTAWS, EMCC, GULF COAST, HAIL STATE, JONES, LIONS, MISS. STATE, "MISS. STATE, arched", MISSISSIPPI COLLEGE, Mississippi State banner, RALEIGH, RANGERS, STATE] }
         font: { label: Front lettering font, values: *fonts }
         color: { label: Front lettering color, values: colors }
         pattern: { label: Pattern inside the front lettering, values: *inside }
@@ -321,6 +327,7 @@ slots:
           values:
             - Angular JC
             - Diagonal JC
+            - Detroit Lion
             - Diagonal MSU
             - "Dowsing x Bell: 50 Years"
             - Eagle head              # Mississippi College, 2024 on
@@ -329,6 +336,8 @@ slots:
             - Interlocking EM
             - Interlocking MC         # 2023 on: the C wraps across the M
             - Interlocking MSU
+            - Interlocking RHS
+            - Lion with RHS           # standing behind the letters
             - M-State
             - Mississippi outline
             - NWCC Rangers            # Northwest, 2012
@@ -379,7 +388,7 @@ slots:
     cuff_style: { label: Cuff style, values: { solid: Solid } }
     cuff_color: { label: Cuff color, values: colors, many: true, order: top to bottom }
     shoulder_color: { label: Shoulder color, values: colors }   # where it isn't the body's
-    shoulder_pattern: { label: Shoulder pattern, values: { flag: Flag } }
+    shoulder_pattern: { label: Shoulder pattern, values: { flag: Flag, claw_marks: Claw marks } }
     sleeve_cap_color: { label: Sleeve cap color, values: colors, many: true, order: top to bottom }
     sleeve_cap_style: { label: Sleeve cap style, values: { solid: Solid, gradient: Gradient } }
     template:
@@ -440,7 +449,7 @@ slots:
     logo:
       label: Logo
       parts:
-        name: { label: Logo name, values: [Angular JC, Block N, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking EM, Interlocking MC, Interlocking MSU, M-State, Original Interlocking MC, Ranger Star] }
+        name: { label: Logo name, values: [Angular JC, Block N, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking EM, Interlocking MC, Interlocking MSU, Interlocking RHS, Lion with RHS, M-State, Original Interlocking MC, Ranger Star] }
         location:
           label: Logo location
           values: { both_hips: Both hips, right_hip: Right hip, left_hip: Left hip, right_thigh: Right thigh, left_thigh: Left thigh }
