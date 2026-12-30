@@ -23,6 +23,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -46,6 +47,7 @@ football:
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -69,6 +71,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -92,6 +95,7 @@ football:
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -115,6 +119,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -138,6 +143,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: maroon
@@ -161,6 +167,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -184,6 +191,7 @@ football:
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: maroon
@@ -207,6 +215,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -230,6 +239,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: maroon
@@ -253,6 +263,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -276,6 +287,7 @@ football:
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -299,6 +311,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -322,6 +335,7 @@ football:
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -345,6 +359,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -368,6 +383,7 @@ football:
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -391,6 +407,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -414,6 +431,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -437,6 +455,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -460,6 +479,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -483,6 +503,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -506,6 +527,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -529,6 +551,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -552,6 +575,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -575,6 +599,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -598,6 +623,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -621,6 +647,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -644,6 +671,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -667,6 +695,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -690,6 +719,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -713,6 +743,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -736,6 +767,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -759,6 +791,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -782,6 +815,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -809,6 +843,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -836,6 +871,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -862,6 +898,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -885,6 +922,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -908,6 +946,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -931,6 +970,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -954,6 +994,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -980,6 +1021,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1008,6 +1050,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1031,6 +1074,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1056,6 +1100,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1080,6 +1125,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1104,6 +1150,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1128,6 +1175,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1152,6 +1200,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1176,6 +1225,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1206,6 +1256,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1232,6 +1283,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1258,6 +1310,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1282,6 +1335,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1306,6 +1360,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, silver, maroon]
+        flywire_color: none
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
@@ -1330,6 +1385,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1357,6 +1413,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, maroon, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1384,6 +1441,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
@@ -1408,6 +1466,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1436,6 +1495,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1460,6 +1520,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1484,6 +1545,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1508,6 +1570,7 @@ football:
         collar_style: crew
         collar_color: black
         collar_stripe_color: [black, maroon, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: gray
         shoulder_color: none
@@ -1532,6 +1595,7 @@ football:
         collar_style: crew
         collar_color: white
         collar_stripe_color: [white, gray, white]
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1556,6 +1620,7 @@ football:
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: [maroon, gray, maroon]
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1582,6 +1647,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
@@ -1608,6 +1674,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: [white, gray, white]
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1634,6 +1701,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1660,6 +1728,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, gray, maroon]
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1684,6 +1753,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
@@ -1708,6 +1778,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1734,6 +1805,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1758,6 +1830,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1784,6 +1857,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1808,6 +1882,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1834,6 +1909,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1860,6 +1936,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
@@ -1886,6 +1963,7 @@ football:
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
@@ -1912,6 +1990,7 @@ football:
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
@@ -1938,6 +2017,7 @@ football:
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
+        flywire_color: none
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
