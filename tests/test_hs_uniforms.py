@@ -521,6 +521,14 @@ def test_a_patch_can_start_partway_through_its_seasons(extra):
     assert [g["patches"] for g in p["games"]] == [[], [("jersey", "SBC")], [("jersey", "SBC")]]
 
 
+def test_a_variation_can_end_partway_through_its_seasons(extra):
+    """With `to`, it lands only on games through that day; a variation is recorded as a patch is."""
+    days = [g["date"] for g in build_extra(extra)["programs"][0]["games"]]
+    extra_mapping(extra, patches=[{"token": "NoName", "seasons": [2015, 2019], "to": days[1]}])
+    (p,) = build_extra(extra)["programs"]
+    assert [g["patches"] for g in p["games"]] == [[("jersey", "NoName")], [("jersey", "NoName")], []]
+
+
 def test_extra_problems_are_listed_together(extra):
     """Undrawn files, unknown or unworn patches, an unknown jersey, rules that number no game or overlap, and a held row worn unheld."""
     extra_mapping(
@@ -534,7 +542,7 @@ def test_extra_problems_are_listed_together(extra):
         build_extra(extra)
     assert e.value.lines == [
         "raleightabledata jersey 2: no element it lists has a file 'Nothing'.",
-        "raleightabledata patch 'Nope' is not a football patch in the vocabulary.",
+        "raleightabledata patch 'Nope' is not a football patch or variation in the vocabulary.",
         "raleightabledata number rule 1: jersey 'Nope' is not a Raleigh jersey element.",
     ]
     extra_mapping(
@@ -565,6 +573,7 @@ def test_extra_problems_are_listed_together(extra):
         {"patches": [{"token": "SBC", "seasons": [2015]}]},
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "slot": "hat"}]},
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "from": "November"}]},
+        {"patches": [{"token": "SBC", "seasons": [2015, 2016], "to": "November"}]},
         {"event_patches": "socks"},
         {"unconfirmed": {"games": ["2015-09-04"], "reason": "No photo."}},
         {"unconfirmed": ["2015-09-04"]},

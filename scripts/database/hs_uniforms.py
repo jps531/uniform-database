@@ -70,7 +70,7 @@ CHECKS. Every helmet, jersey and pants row of the dump with a name must be
 mapped, and every mapped row must exist; every element named must be in
 the inventory, and must be taken by some game; a file named must be drawn;
 every game, combination or jersey number rule must give some game its
-number, and no two rules of one scope may cover the same season; every patch must be a patch in the vocabulary and land on some
+number, and no two rules of one scope may cover the same season; every patch must be a patch or variation in the vocabulary and land on some
 game; every `unconfirmed` game must be one of the program's, listed once;
 every game must find an element for each slot; and no game may take
 an element when a newer one of the same colorway, finish, design and
@@ -405,11 +405,11 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
                 not isinstance(rule.get("token"), str)
                 or not (isinstance(seasons, list) and len(seasons) == 2 and all(isinstance(y, int) for y in seasons))
                 or rule.get("slot", "jersey") not in slots
-                or not set(rule) <= {"token", "seasons", "slot", "drawn", "from"}
-                or not re.fullmatch(r"\d{4}-\d\d-\d\d", str(rule.get("from", "2000-01-01")))
+                or not set(rule) <= {"token", "seasons", "slot", "drawn", "from", "to"}
+                or not all(re.fullmatch(r"\d{4}-\d\d-\d\d", str(rule.get(k, "2000-01-01"))) for k in ("from", "to"))
             ):
                 raise Problems([f"{program['schema']} patch {rule}: give a token, seasons [first, last], "
-                                "and optionally a slot, drawn and from (a day)."])  # fmt: skip
+                                "and optionally a slot, drawn, and from and to (days)."])  # fmt: skip
         if program.get("event_patches") not in (None, *slots):
             raise Problems([f"{program['schema']} event_patches: name a slot ({', '.join(slots)})."])
         since = program.get("event_patches_from")
@@ -538,7 +538,7 @@ def build_worn(program: dict, slots: list, sport: str, known: dict, by_element: 
     used_files, dated = set(), {}
     for rule in program["patches"]:
         if rule["token"] not in patches:
-            problems.append(f"{team} patch {rule['token']!r} is not a {sport} patch in the vocabulary.")
+            problems.append(f"{team} patch {rule['token']!r} is not a {sport} patch or variation in the vocabulary.")
         problems += [
             f"{team} patch {rule['token']}: no game on {d}." for d in rule["games"] if d not in program["games"]
         ]
@@ -593,7 +593,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
     slots, academic = list(lay["slots"]), cfg.get("seasons") == "academic"
     inv = elements.build(root, inventory)
     found = inv["elements"]
-    patches = {row[1] for row in inv["tokens"].get(sport, []) if row[4] == "patch"}
+    patches = {row[1] for row in inv["tokens"].get(sport, []) if row[4] in elements.FILE_SCOPES}
     drawn = {}
     for f in inv["files"]:
         drawn.setdefault(f["element"], set()).update(f["patches"])
@@ -641,12 +641,12 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
                 if not any(named(by_element, (team, sport, slot, n), stem) for n in m["elements"])
             ]
         problems += [
-            f"{schema} patch {rule['token']!r} is not a {sport} patch in the vocabulary."
+            f"{schema} patch {rule['token']!r} is not a {sport} patch or variation in the vocabulary."
             for rule in program["patches"]
             if rule["token"] not in patches
         ]
         problems += [
-            f"{schema} jersey {i}: {token!r} is not a {sport} patch in the vocabulary."
+            f"{schema} jersey {i}: {token!r} is not a {sport} patch or variation in the vocabulary."
             for i, m in sorted(program["jersey"].items())
             for token in m["patches"]
             if token not in patches
@@ -719,7 +719,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
                     on = (team, sport, slot, chosen[slot])
                     if (
                         first <= year <= last
-                        and str(rule.get("from", "")) <= game_day(g)
+                        and str(rule.get("from", "")) <= game_day(g) <= str(rule.get("to", "9999"))
                         and (not rule.get("drawn") or rule["token"] in drawn.get(on, ()))
                     ):
                         worn_patches.append((slot, rule["token"]))
