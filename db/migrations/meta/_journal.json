@@ -29,6 +29,13 @@
       "when": 1798523798737,
       "tag": "0003_label_drawings",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798601663340,
+      "tag": "0004_season_labels",
+      "breakpoints": true
     }
   ]
 }

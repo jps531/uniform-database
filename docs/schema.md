@@ -235,9 +235,14 @@ helmets with a silver stripe.
 - `element_attribute_files`: the drawings a fact is true of, when it isn't
   true of them all (`by_drawing`). The 1996 Maroon helmet's Keffer McGee
   sticker is on back B alone, so only the games showing back B have it.
+- A fact true in some seasons only has its `first_season` and `last_season`,
+  either empty for no limit: the 1991 White jersey had a CFB 125 patch in
+  1994 alone.
 - The view `appearance_attributes` puts them on each uniform worn, with any
-  patch or variation of that day taken into account. A bowl or season patch
-  worn that day is a `patch` there without being labeled. A fact true of
+  patch or variation of that day, and the season, taken into account. A bowl
+  or season patch worn that day is a `patch` there, with its `patch_name`,
+  without being labeled, so a jersey with no patch of its own doesn't say
+  `none` that day. A fact true of
   some drawings is there only if the game shows one of them, so it reads as
   not labeled until `drawings.py` has run.
 
@@ -483,7 +488,8 @@ script's docstring. Only labels a person has reviewed go there. A piece not
 in the inventory, an attribute its slot doesn't have, a value not approved,
 or a finish that disagrees with the element's name stops the load. What
 differs between the versions of one piece (its back drawn A, B and C as the
-stickers changed) names its versions, and is loaded with their drawings. CI
+stickers changed) names its versions, and is loaded with their drawings;
+what was true in some seasons only (a memorial patch) names its seasons. CI
 runs `attributes.py check` on every pull request. The database's attributes
 and labels become exactly the files'.
 

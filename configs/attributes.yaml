@@ -15,6 +15,8 @@
 #             [A, B]   names, each shown as it is written
 #           An empty list ({}) is names still to be gathered: add each one
 #           here the first time a label needs it.
+#   also    more names, after a named list: patches no game's uniform
+#           row carries, as they are part of the jersey's own drawing
 #   many    a piece can have several, listed in the order `order` gives
 #   parts   a GROUP: attributes that belong to one stripe or one logo, so a
 #           gold sleeve stripe is never taken for a gold side stripe. A
@@ -33,13 +35,31 @@ slots:
     trim_color: { label: Trim color, values: colors, many: true, order: most prominent first }
     pattern:
       label: Pattern
-      values: { pinstripes: Pinstripes, camo: Camo, tonal: Tone-on-tone, perforations: Perforations }
+      values:                         # of the whole piece: its fabric's, or printed on it
+        pinstripes: Pinstripes
+        camo: Camo
+        tonal: Tone-on-tone
+        perforations: Perforations
+        shockweb: Shockweb            # adidas fabrics, 2013-22
+        primeknit: Primeknit
+        primeknit_a1: Primeknit A1
     event:                            # made for, or in honor of
       label: Event
-      values: [Egg Bowl, Breast Cancer Awareness, Davis Wade 100, Mike Leach memorial, Snow Bowl, Sonny Montgomery tribute, Whiteout]
+      values:
+        - 25th Anniversary of 1998 SEC West Championship Team
+        - Breast Cancer Awareness
+        - "Dowsing x Bell: 50 Years"
+        - Egg Bowl
+        - Mike Leach memorial
+        - Military Appreciation
+        - Patriots
+        - Scott Field at Davis Wade Stadium 100 Years
+        - Snow Bowl
+        - TK Martin Appreciation
+        - Whiteout
     manufacturer:
       label: Manufacturer
-      values: { adidas: adidas, nike: Nike, russell: Russell, under_armour: Under Armour }
+      values: { adidas: adidas, apex: Apex, nike: Nike, russell: Russell, under_armour: Under Armour }
 
   helmet:
     logo:                             # a filter by logo means the one on the side, unless it says otherwise
@@ -71,17 +91,17 @@ slots:
           values: &logo_types { script: Script, letters: Letters, mascot: Mascot, symbol: Symbol, number: Number }
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
         # The M-State was worn in many variations, so it is broken down.
-        style: { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
-        m_color: { label: M color, values: colors, only: { name: [M-State] } }
-        banner_color: { label: Banner color, values: colors, only: { name: [M-State] } }
-        outline:
+        style: &m_style { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
+        m_color: &m_color { label: M color, values: colors, only: { name: [M-State] } }
+        banner_color: &banner_color { label: Banner color, values: colors, only: { name: [M-State] } }
+        outline: &logo_outline
           label: Logo outline
           values:
             single: Single
             gap: Gap                  # a gap between the logo and its outline
           only: { name: [M-State] }
-        gap_color: { label: Outline gap color, values: colors, only: { outline: [gap] } }
-        outline_color: { label: Logo outline color, values: colors, only: { outline: [single, gap] } }
+        gap_color: &gap_color { label: Outline gap color, values: colors, only: { outline: [gap] } }
+        outline_color: &logo_outline_color { label: Logo outline color, values: colors, only: { outline: [single, gap] } }
     number:
       label: Number
       parts:
@@ -102,6 +122,7 @@ slots:
             single: Single            # one stripe
             bordered: Single with thin edges   # a thin line of another color touching each side
             double: Double            # two stripes, the piece's own color between them
+            double_bordered: Double with thin edges
             triple: Triple, spaced    # three, the piece's own color between them
             triple_touching: Triple, touching              # three equal bands, no gaps
             multiple: Four or more, spaced
@@ -190,40 +211,143 @@ slots:
     button_color: { label: Button color, values: colors }
 
   jersey:
-    number_color: { label: Number color, values: colors }
-    number_outline_color: { label: Number outline color, values: colors, many: true, order: from the number outward }
-    number_outline_style:
-      label: Number outline style
-      values: &outlines
-        single: Single
-        double: Double
-        gap: Gap                      # the jersey shows between the number and its outline
-        shadow: Drop shadow
-    number_font: { label: Number font, values: {} }
-    sleeve_number:                    # on the sleeve or the shoulder
-      label: Sleeve numbers
+    maker_logo:                       # the manufacturer's, on the front
+      label: Manufacturer logo
       parts:
-        style: { label: Sleeve number outline style, values: *outlines }
-        font: { label: Sleeve number font, values: {} }
-    wording: { label: Wording on the front, values: {} }
-    name_on_back: { label: Name on back, values: yes_no }
-    collar_style: { label: Collar style, values: { v_neck: V-neck, crew: Crew neck } }
-    collar_color: { label: Collar color, values: colors }
-    collar_logo: { label: Collar logo, values: {} }
-    collar_stripe_color: { label: Collar stripe color, values: colors, many: true, order: top to bottom }
-    cuff_style: { label: Cuff style, values: {} }
-    cuff_color: { label: Cuff color, values: colors, many: true, order: top to bottom }
-    sleeve_cap_color: { label: Sleeve cap color, values: colors }
-    template: { label: Jersey template, values: {} }
+        style: { label: Manufacturer logo style, values: { with_text: With its name, logo_only: Logo only } }
+        color: { label: Manufacturer logo color, values: colors }
+    number:
+      label: Number
+      parts:
+        location: { label: Number location, values: { both: Front and back, front: Front, back: Back } }
+        color: { label: Number color, values: colors }
+        pattern:                      # inside the numbers, letters or stripes
+          label: Pattern inside the number
+          values: &inside
+            perforations: Perforations
+            flag: Flag
+            circuit_board: Circuit board
+            carbon_fiber: Carbon fiber
+            mississippi_outline: State of Mississippi outline
+        style:
+          label: Number outline
+          values: &outlines
+            single: Single
+            double: Double
+            gap: Gap                  # the jersey shows between the number and its outline
+            shadow: Drop shadow
+        outline_color:
+          label: Number outline color
+          values: colors
+          many: true
+          order: from the number outward
+          only: &outlined { style: [single, double, gap, shadow] }
+        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Block, Bulldog Bold, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Notched Block, Patriots Block] }
+    sleeve_number:                    # the smaller numbers
+      label: Sleeve or shoulder numbers
+      parts:
+        location: { label: Sleeve number location, values: { sleeve: Sleeve, shoulder: Shoulder } }
+        pattern: { label: Pattern inside the sleeve number, values: *inside }
+        style: { label: Sleeve number outline, values: *outlines }
+        font: { label: Sleeve number font, values: *fonts }
+    wording:
+      label: Front lettering
+      parts:
+        text: { label: What the front says, values: [HAIL STATE, MISS. STATE, "MISS. STATE, arched", Mississippi State banner, STATE] }
+        font: { label: Front lettering font, values: *fonts }
+        color: { label: Front lettering color, values: colors }
+        pattern: { label: Pattern inside the front lettering, values: *inside }
+        style: { label: Front lettering outline, values: *outlines }
+        outline_color: { label: Front lettering outline color, values: colors, many: true, order: from the letters outward, only: *outlined }
+    wording_on_back:                  # in place of a name, or with it
+      label: Back lettering
+      parts:
+        text: { label: What the back says, values: [BULLDOGS, HAIL STATE] }
+        font: { label: Back lettering font, values: *fonts }
+        color: { label: Back lettering color, values: colors }
+        pattern: { label: Pattern inside the back lettering, values: *inside }
+        style: { label: Back lettering outline, values: *outlines }
+        outline_color: { label: Back lettering outline color, values: colors, many: true, order: from the letters outward, only: *outlined }
+    name_on_back:                     # `none` is no name
+      label: Player name
+      parts:
+        font: { label: Player name font, values: *fonts }
+        color: { label: Player name color, values: colors }
+        pattern: { label: Pattern inside the player name, values: *inside }
+        style: { label: Player name outline, values: *outlines }
+        outline_color: { label: Player name outline color, values: colors, many: true, order: from the letters outward, only: *outlined }
+    logo:
+      label: Logo
+      parts:
+        name:
+          label: Logo name
+          values:
+            - Diagonal MSU
+            - "Dowsing x Bell: 50 Years"
+            - Interlocking MSU
+            - M-State
+            - Mississippi outline
+            - Script "State"
+            - State banner over Mississippi
+        location:
+          label: Logo location
+          values:
+            sleeves: Sleeves
+            chest: Center chest
+            right_chest: Right chest
+            left_chest: Left chest
+            front_collar: Front of the collar
+            back_collar: Back of the collar
+        type: { label: Logo type, values: *logo_types }
+        color: { label: Logo color, values: colors, many: true, order: most prominent first }
+        style: *m_style
+        m_color: *m_color
+        banner_color: *banner_color
+        outline: *logo_outline
+        gap_color: *gap_color
+        outline_color: *logo_outline_color
     stripe:
       label: Stripe
       parts:
         location:
           label: Stripe location
-          values: { shoulder: Shoulder, sleeve: Sleeve, chest: Chest, side: Side, hem: Hem }
+          values:
+            shoulder: Shoulder
+            horizontal_shoulder: Horizontal shoulder
+            sleeve: Sleeve
+            chest: Chest
+            side: Side
+            hem: Hem
         style: { label: Stripe style, values: *stripe_styles }
         color: { label: Stripe color, values: colors, many: true, order: top to bottom }
-    patch: { label: Patch, values: patches, many: true, order: any }
+        pattern: { label: Pattern inside the stripe, values: *inside }
+    collar_style: { label: Collar style, values: { v_neck: V-neck, crew: Crew neck } }
+    collar_color: { label: Collar color, values: colors }
+    collar_stripe_color: { label: Collar stripe color, values: colors, many: true, order: from the neck outward }   # every band, the collar's own color too
+    cuff_style: { label: Cuff style, values: { solid: Solid } }
+    cuff_color: { label: Cuff color, values: colors, many: true, order: top to bottom }
+    shoulder_color: { label: Shoulder color, values: colors }   # where it isn't the body's
+    shoulder_pattern: { label: Shoulder pattern, values: { flag: Flag } }
+    sleeve_cap_color: { label: Sleeve cap color, values: colors, many: true, order: top to bottom }
+    sleeve_cap_style: { label: Sleeve cap style, values: { solid: Solid, gradient: Gradient } }
+    template:
+      label: Jersey template
+      values: [Adidas TechFit, Adidas Shockweb, Adidas Primeknit, Adidas Primeknit A1, Adidas Primeknit A1 Ghost, Adidas Adizero Chaos, Adidas Adizero Electric]
+    patch:                            # and any the games record: a bowl's, or a season's
+      label: Patch
+      parts:
+        name:
+          label: Patch name
+          values: patches
+          also:
+            - 97 (Rodney Stowers)
+            - RS (Rodney Stowers)
+            - CFB 125
+            - Orange Bowl
+            - Scott Field at Davis Wade Stadium 100 Years
+            - SEC, pennant
+            - SEC, round
+        color: { label: Patch color, values: colors, many: true, order: most prominent first, only: { name: ["SEC, pennant", "SEC, round"] } }
 
   shorts: &shorts
     stripe:

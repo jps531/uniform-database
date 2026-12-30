@@ -21,12 +21,11 @@ and element, the folder's name:
             pattern: none                       # looked for, and not there
         jersey:
           2023 Maroon:
-            name_on_back: yes
             stripe:                             # two of them
               - {location: sleeve, color: [white, maroon, white]}
               - {location: side, style: single}
             with:
-              NoName: {name_on_back: no}        # what a variation changes
+              NoName: {name_on_back: none}      # what a variation changes
 
 A group (`stripe`, `logo`) takes one item or a list of them, `none`, or
 `yes` when that is all that is known. Its own yes/no is filled in. Under
@@ -51,6 +50,24 @@ or `Speedflex State` where the State of another helmet type differs. Such a
 label is loaded with its drawings, and is true of a game that shows one of
 them (`appearance_drawings`, from drawings.py: run it after the games).
 
+SEASONS. What was true in some seasons only says which: `1994`, `1991 to
+1992` or `1993 on`, by the season's own year (`seasons.year_start`):
+
+    1991 White:
+      manufacturer:
+        - {value: none, seasons: 1991 to 1992}
+        - {value: Apex, seasons: 1993 on}
+      patch:                                    # none in any other season
+        - {name: CFB 125, seasons: 1994}
+      with:
+        Peach Bowl: {patch: {name: RS (Rodney Stowers), seasons: 1992}}
+
+Under `with`, the piece's own labels stand in the other seasons. One entry
+can't have both versions and seasons. A patch the games themselves record
+(`appearance_tokens`: a bowl's, Keffer) isn't labeled, as every game that
+wore it has it already; where it took the place of the piece's own patch,
+`with: {SEC75: {patch: none}}` says so.
+
 CHECKS. Every piece must be in the inventory; every attribute and value
 approved for its slot; one value given where only one makes sense; and a
 helmet whose name says its finish must be labeled with it. Everything wrong
@@ -62,9 +79,11 @@ The database is DATABASE_URL, or --database-url.
 """
 
 import argparse
+import re
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 
@@ -77,20 +96,44 @@ LABELS = Path("configs/labels")
 NONE = "none"
 YES_NO = {"yes": "Yes", "no": "No"}
 EVERY = "all"  # the slot whose attributes every other has too
+SPAN = re.compile(r"(\d{4})(?: to (\d{4})| (on))?")
+
+
+class Span(NamedTuple):
+    """The first and last seasons something is true in; None is no limit."""
+
+    first: int | None
+    last: int | None
+
+    def __str__(self) -> str:
+        """As a label writes it."""
+        if self.last is None:
+            return f"{self.first} on"
+        return str(self.first) if self.first == self.last else f"{self.first} to {self.last}"
+
+
+def outside(spans: list) -> list:
+    """The spans of seasons that none of these cover, in order."""
+    out, start = [], 0
+    for first, last in sorted((s.first or 0, 9999 if s.last is None else s.last) for s in spans):
+        if first > start:
+            out.append(Span(start or None, first - 1))
+        start = max(start, last + 1)
+    return out if start > 9999 else [*out, Span(start or None, None)]
 
 
 # ------------------------------------------------------------------ attributes
 
 
-def values_of(given, colors: dict, patches: dict) -> dict:
-    """An attribute's approved values, {value: label}, `none` last but for a yes/no."""
+def values_of(given, colors: dict, patches: dict, also=()) -> dict:
+    """An attribute's approved values, {value: label}, with the names in `also` after them, and `none` last but for a yes/no."""
     if given == "yes_no":
         return dict(YES_NO)
     named = {"colors": colors, "patches": patches}
     if isinstance(given, list):  # names, each its own label
         given = {v: v for v in given}
     listed = named[given] if isinstance(given, str) else {str(k): v for k, v in (given or {}).items()}
-    return {**listed, NONE: "None"}
+    return {**listed, **{v: v for v in also}, NONE: "None"}
 
 
 def load_attributes(root: Path) -> dict:
@@ -120,7 +163,7 @@ def load_attributes(root: Path) -> dict:
                     "many": bool(e.get("many")),
                     "order": e.get("order") if e.get("many") else None,
                     "only": e.get("only") or {},
-                    "values": values_of(e["values"], colors, patches),
+                    "values": values_of(e["values"], colors, patches, e.get("also") or ()),
                 }
     return out
 
@@ -146,7 +189,7 @@ class Reader:
         self.problems.append(f"{self.where}: {line}")
 
     def put(self, key: str, value, token, item: int = 1, only=None) -> None:
-        """The rows of one attribute: a value, or several in order; of `only` some of its drawings, if given."""
+        """The rows of one attribute: a value, or several in order; of `only` some of its drawings (a set), or in some seasons (a Span), if given."""
         a = self.known[key]
         given = [text(v) for v in (value if isinstance(value, list) else [value])]
         if not given or (len(given) > 1 and (not a["many"] or NONE in given)):
@@ -155,8 +198,9 @@ class Reader:
             if v not in a["values"]:
                 self.bad(f"{key}: {v!r} is not an approved value. If it is right, add it to {CONFIG}.")
             else:
-                paths = None if only is None else tuple(sorted(self.drawn[i][2] for i in only))
-                self.rows.append((key, v, token, item, position, paths))
+                span = only if isinstance(only, Span) else Span(None, None)
+                paths = tuple(sorted(self.drawn[i][2] for i in only)) if isinstance(only, set) else None
+                self.rows.append((key, v, token, item, position, paths, span))
 
     def versions(self, key: str, given) -> set:
         """The drawings some versions are, by their place in `drawn`; a problem for each version nothing is drawn as."""
@@ -168,12 +212,34 @@ class Reader:
             found |= match
         return found
 
+    def span(self, key: str, given) -> Span | None:
+        """The seasons an entry says, `1991 to 1992`; None, and a problem, if they can't be read."""
+        m = SPAN.fullmatch(str(given))
+        if m and (not m[2] or m[1] < m[2]):
+            return Span(int(m[1]), None if m[3] else int(m[2] or m[1]))
+        return self.bad(f"{key}: seasons {given!r} should be written `1994`, `1991 to 1992` or `1993 on`.")
+
+    def by_season(self, key: str, value: list, token) -> None:
+        """The rows of one attribute whose value differs by season, an `item` each: one value a season, with no season left out between them."""
+        spans = [self.span(key, given["seasons"]) for given in value]
+        if None in spans:
+            return
+        for before, after in zip(spans, spans[1:]):
+            if before.last is None or after.first != before.last + 1:
+                self.bad(f"{key}: {after} doesn't follow {before}.")
+        for n, (given, span) in enumerate(zip(value, spans), 1):
+            self.put(key, given["value"], token, n, span)
+
     def varied(self, key: str, value: list, token) -> None:
         """The rows of one attribute whose value differs by version, an `item` each: every drawing of those views has one value."""
+        if all(set(given) == {"value", "seasons"} for given in value):
+            return self.by_season(key, value, token)
         taken = set()
         for n, given in enumerate(value, 1):
             if set(given) != {"value", "versions"}:
-                return self.bad(f"{key}, where versions differ, is a list of {{value, versions}}.")
+                return self.bad(
+                    f"{key}, where versions differ, is a list of {{value, versions}}, or by season of {{value, seasons}}."
+                )
             these = self.versions(key, given["versions"])
             if taken & these:
                 self.bad(f"{key}: {given['versions']} already has a value.")
@@ -208,11 +274,22 @@ class Reader:
         items = [items] if isinstance(items, dict) else items
         if not isinstance(items, list) or not all(isinstance(i, dict) and i for i in items) or value == []:
             return self.bad(f"{key} is `yes`, `none`, or its {', '.join(parts)}.")
-        drawn = [self.versions(key, i["versions"]) if "versions" in i else None for i in items]
-        having = set().union(*drawn) if drawn and None not in drawn else None
-        self.put(key, "yes", token, 1, having)
+        if any("seasons" in i for i in items) and any("versions" in i for i in items):
+            return self.bad(f"{key} differs by version or by season, not both.")
+        seasonal = any("seasons" in i for i in items)
+        if seasonal:
+            drawn = [self.span(key, i["seasons"]) if "seasons" in i else None for i in items]
+            if any(d is None and "seasons" in i for i, d in zip(items, drawn)):
+                return
+        else:
+            drawn = [self.versions(key, i["versions"]) if "versions" in i else None for i in items]
+        some = drawn and None not in drawn
+        having = set().union(*drawn) if some and not seasonal else None
+        without = outside(drawn) if some and seasonal else []
+        for n, only in enumerate(outside(without) if without else [having], 1):
+            self.put(key, "yes", token, n, only)
         for n, (item, only) in enumerate(zip(items, drawn), 1):
-            item = {part: v for part, v in item.items() if part != "versions"}
+            item = {part: v for part, v in item.items() if part not in ("versions", "seasons")}
             self.inapplicable(key, parts, item, token, n, only)
             for part, v in item.items():
                 if part in parts:
@@ -221,6 +298,8 @@ class Reader:
                     self.bad(f"{key} has no {part!r}: only {', '.join(parts)}.")
         if having and (rest := self.others(having)):
             self.without(key, parts, token, len(items) + 1, rest)
+        for n, span in enumerate(without if token is None else [], len(items) + 1):
+            self.without(key, parts, token, n, span)
 
     def without(self, key: str, parts: dict, token, item: int = 1, only=None) -> None:
         """The rows of a piece, or of some of its drawings, with none of a group."""
@@ -252,7 +331,7 @@ def drawings(built: dict) -> dict:
 
 
 def load_labels(root: Path, attributes: dict, built: dict) -> dict:
-    """{(team, sport, slot, element): [(attribute, value, token or None, item, position, the drawings it is true of or None for all), …]}, checked against the pieces of elements.build."""
+    """{(team, sport, slot, element): [(attribute, value, token or None, item, position, the drawings it is true of or None for all, its Span of seasons), …]}, checked against the pieces of elements.build."""
     out, problems, drawn = {}, [], drawings(built)
     scoped = {s: {r[1] for r in rows if r[4] in elements.FILE_SCOPES} for s, rows in built["tokens"].items()}
     for path in sorted((root / LABELS).glob("*.yaml")):
@@ -294,8 +373,10 @@ def report(attributes: dict, labels: dict, built: dict, log=print) -> None:
     log(f"{len(labels):,} of {len(ours):,} pieces labeled.")
     for sport in sorted(done):
         log(f"  {sport}: {done[sport]:,} of {pieces[sport]:,}")
-    if n := sum(any(paths for *_, paths in rows) for rows in labels.values()):
+    if n := sum(any(paths for *_, paths, _ in rows) for rows in labels.values()):
         log(f"  {n:,} with something that differs between versions")
+    if n := sum(any(any(span) for *_, span in rows) for rows in labels.values()):
+        log(f"  {n:,} with something that differs between seasons")
 
 
 # ------------------------------------------------------------------ load
@@ -334,13 +415,23 @@ def load(conn, attributes: dict, labels: dict) -> dict:
             "INSERT INTO attribute_values (slot, attribute, value, label, position) VALUES (%s, %s, %s, %s, %s)", values
         )
         rows = [
-            (ids[k], k[2], attribute, value, tokens[(k[1], token)] if token else None, item, position, bool(paths))
+            (
+                ids[k],
+                k[2],
+                attribute,
+                value,
+                tokens[(k[1], token)] if token else None,
+                item,
+                position,
+                bool(paths),
+                *span,
+            )
             for k, found in labels.items()
-            for attribute, value, token, item, position, paths in found
+            for attribute, value, token, item, position, paths, span in found
         ]
         cur.executemany(
-            "INSERT INTO element_attributes (element_id, slot, attribute, value, token_id, item, position, by_drawing) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+            "INSERT INTO element_attributes (element_id, slot, attribute, value, token_id, item, position, by_drawing, "
+            "first_season, last_season) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             rows,
         )
         cur.executemany(
@@ -351,7 +442,7 @@ def load(conn, attributes: dict, labels: dict) -> dict:
             [
                 (ids[k], attribute, tokens[(k[1], token)] if token else None, item, position, list(paths))
                 for k, found in labels.items()
-                for attribute, _, token, item, position, paths in found
+                for attribute, _, token, item, position, paths, _ in found
                 if paths
             ],
         )

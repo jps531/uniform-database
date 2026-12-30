@@ -27,6 +27,7 @@ FILES = [
     f"Football/{MSU}/Pants Front/2023 White/2023 White.png",
     "Marks/Football/Alabama/Helmets Left/2020 Crimson/2020 Crimson.png",
 ]
+NAME_PARTS = ("font", "color", "pattern", "style", "outline_color")
 HELMET = {"facemask_color": "black", "stripe": {"style": "bordered", "color": ["white", "maroon", "white"]}}
 
 
@@ -52,11 +53,17 @@ def site(project):
     return write
 
 
+def short(row) -> tuple:
+    """A label's row without the drawings and seasons it is limited to, where it isn't."""
+    *row, paths, span = row
+    return (*row, *([] if paths is None else [paths]), *([tuple(span)] if any(span) else []))
+
+
 def read(root) -> dict:
     """The labels of a project, {(slot, element): rows}."""
     built = elements.build(root, root / elements.INVENTORY)
     found = attributes.load_labels(root, attributes.load_attributes(root), built)
-    return {k[2:]: [r[:5] if r[5] is None else r for r in v] for k, v in found.items()}
+    return {k[2:]: [short(r) for r in v] for k, v in found.items()}
 
 
 def problems(root) -> list:
@@ -74,8 +81,9 @@ def test_the_approved_list():
     assert stripe["values"] == {"yes": "Yes", "no": "No"} and color["group"] == "stripe"
     assert color["many"] and color["order"] == "top to bottom" and known["helmet"]["facemask_color"]["order"] is None
     assert color["values"]["dark_gray"] == "Dark Gray" and color["values"]["powder"] == "Powder Blue"
-    assert known["jersey"]["patch"]["values"]["Liberty Bowl"] == "Liberty Bowl"
-    assert "NoName" not in known["jersey"]["patch"]["values"]
+    patches = known["jersey"]["patch_name"]["values"]
+    assert patches["Liberty Bowl"] == "Liberty Bowl" and patches["SEC, round"] == "SEC, round"
+    assert "NoName" not in patches and list(patches)[-1] == "none"
     assert "belt_color" in known["pants"] and "belt_color" not in known["shorts"]
     assert set(known["shorts"]) < set(known["pants"])
     for slot in known.values():
@@ -92,9 +100,9 @@ def test_labels_become_rows(site):
                 "helmet": {"2025 Black": HELMET | {"pattern": "none", "logo": "yes"}},
                 "jersey": {
                     "2023 Maroon": {
-                        "name_on_back": True,
+                        "name_on_back": {"color": "white"},
                         "stripe": [{"location": "sleeve", "color": "white"}, {"location": "side"}],
-                        "with": {"NoName": {"name_on_back": False}},
+                        "with": {"NoName": {"name_on_back": "none"}},
                     }
                 },
                 "pants": {"2023 White": {"stripe": "none", "logo": False}},
@@ -113,11 +121,13 @@ def test_labels_become_rows(site):
     ]
     assert found[("jersey", "2023 Maroon")] == [
         ("name_on_back", "yes", None, 1, 1),
+        ("name_on_back_color", "white", None, 1, 1),
         ("stripe", "yes", None, 1, 1),
         ("stripe_color", "white", None, 1, 1),
         ("stripe_location", "sleeve", None, 1, 1),
         ("stripe_location", "side", None, 2, 1),
         ("name_on_back", "no", "NoName", 1, 1),
+        *((f"name_on_back_{part}", "none", "NoName", 1, 1) for part in NAME_PARTS),
     ]
     assert found[("pants", "2023 White")] == [
         ("logo", "no", None, 1, 1),
@@ -209,6 +219,78 @@ def test_what_differs_by_version_names_its_drawings(site, capsys):
     assert "1 with something that differs between versions" in capsys.readouterr().out
 
 
+ROUND = {"name": "SEC, round", "color": ["white", "maroon"]}
+SEASONAL = {
+    "manufacturer": [{"value": "none", "seasons": "1991 to 1992"}, {"value": "apex", "seasons": "1993 on"}],
+    "maker_logo": {"color": "white", "seasons": "1993 on"},
+    "patch": [
+        {"name": "CFB 125", "seasons": 1994},
+        {"name": "97 (Rodney Stowers)", "seasons": 1992},
+        ROUND | {"seasons": "1994 to 1996"},
+    ],
+    "with": {"Peach Bowl": {"patch": {"name": "RS (Rodney Stowers)", "seasons": 1992}}},
+}
+
+
+def test_what_differs_by_season_says_which(site, capsys):
+    """Each value has its seasons; the ones with none of a group are filled in, but not under `with`, where the piece's own stand."""
+    root = site({"jersey": {"2023 Maroon": SEASONAL}})
+    found = {}
+    for key, value, token, item, position, *span in read(root)[("jersey", "2023 Maroon")]:
+        found.setdefault((key, token), []).append((value, item, position, *span))
+    assert found[("manufacturer", None)] == [("none", 1, 1, (1991, 1992)), ("apex", 2, 1, (1993, None))]
+    assert found[("maker_logo", None)] == [("yes", 1, 1, (1993, None)), ("no", 2, 1, (None, 1992))]
+    assert found[("maker_logo_color", None)] == [("white", 1, 1, (1993, None)), ("none", 2, 1, (None, 1992))]
+    others = [("no", 4, 1, (None, 1991)), ("no", 5, 1, (1993, 1993)), ("no", 6, 1, (1997, None))]
+    assert found[("patch", None)] == [("yes", 1, 1, (1992, 1992)), ("yes", 2, 1, (1994, 1996)), *others]
+    assert found[("patch_color", None)][:4] == [
+        ("none", 1, 1, (1994, 1994)),
+        ("none", 2, 1, (1992, 1992)),
+        ("white", 3, 1, (1994, 1996)),
+        ("maroon", 3, 2, (1994, 1996)),
+    ]
+    assert found[("patch", "Peach Bowl")] == [("yes", 1, 1, (1992, 1992))]
+    assert attributes.main(["check", "--root", str(root)]) == 0
+    assert "1 with something that differs between seasons" in capsys.readouterr().out
+
+
+def test_a_patch_worn_every_season_beside_one_that_was_not(site):
+    """It has a patch in every season, so nothing is filled in."""
+    found = read(site({"jersey": {"2023 Maroon": {"patch": [{"name": "CFB150", "seasons": 2019}, ROUND]}}}))
+    rows = [r for r in found[("jersey", "2023 Maroon")] if r[0] in ("patch", "patch_name")]
+    assert rows == [
+        ("patch", "yes", None, 1, 1),
+        ("patch_name", "CFB150", None, 1, 1, (2019, 2019)),
+        ("patch_name", "SEC, round", None, 2, 1),
+    ]
+
+
+@pytest.mark.parametrize(
+    "labels, said",
+    [
+        ({"patch": {"name": "CFB 125", "seasons": "1994-95"}}, "patch: seasons '1994-95' should be written `1994`"),
+        ({"patch": {"name": "CFB 125", "seasons": "1995 to 1994"}}, "patch: seasons '1995 to 1994' should be"),
+        (
+            {"patch": [{"name": "CFB 125", "seasons": 1994}, {"name": "CFB150", "versions": ["A"]}]},
+            "patch differs by version or by season, not both.",
+        ),
+        ({"manufacturer": [{"value": "nike", "seasons": "x"}]}, "manufacturer: seasons 'x' should be"),
+        (
+            {"manufacturer": [{"value": "nike", "seasons": 1991}, {"value": "apex", "seasons": "1993 on"}]},
+            "manufacturer: 1993 on doesn't follow 1991.",
+        ),
+        (
+            {"manufacturer": [{"value": "nike", "seasons": "1991 on"}, {"value": "apex", "seasons": "1993 to 1994"}]},
+            "manufacturer: 1993 to 1994 doesn't follow 1991 on.",
+        ),
+    ],
+)
+def test_seasons_are_checked(site, labels, said):
+    """They are written one way, in order, with none left out."""
+    (line,) = problems(site({"jersey": {"2023 Maroon": labels}}))
+    assert line.startswith(said)
+
+
 @pytest.mark.parametrize(
     "labels, said",
     [
@@ -266,7 +348,7 @@ def run(root, *flags) -> int:
 def test_load(site, database, capsys):
     """Needs the pieces first; a dry run writes nothing; a rerun leaves the same; a label removed is gone; the database refuses what isn't approved."""
     root = site(
-        {"helmet": {"2025 Black": HELMET}, "jersey": {"2023 Maroon": {"with": {"NoName": {"name_on_back": "no"}}}}}
+        {"helmet": {"2025 Black": HELMET}, "jersey": {"2023 Maroon": {"with": {"NoName": {"collar_color": "white"}}}}}
     )
     assert run(root, "--apply") == 1 and "Run elements.py load --apply first" in capsys.readouterr().out
     assert elements.main(["load", "--root", str(root), "--apply"]) == 0
@@ -281,7 +363,7 @@ def test_load(site, database, capsys):
             ("stripe_color", "maroon", False, 2),
             ("stripe_color", "white", False, 3),
             ("stripe_style", "bordered", False, 1),
-            ("name_on_back", "no", True, 1),
+            ("collar_color", "white", True, 1),
         ]
     with psycopg_connect(database) as conn:
         for slot, attribute, value in (
@@ -307,6 +389,7 @@ def test_what_a_game_can_be_filtered_by(site, database):
             "jersey": {
                 "2023 Maroon": {
                     "name_on_back": "yes",
+                    "patch": "none",
                     "stripe": [{"location": "sleeve", "color": "white"}, {"location": "side", "color": "gold"}],
                     "with": {"NoName": {"name_on_back": "no", "stripe": {"location": "hem"}}},
                 }
@@ -362,6 +445,9 @@ def test_what_a_game_can_be_filtered_by(site, database):
 
     assert worn(0) == [
         ("name_on_back", "yes", 1, 1),
+        ("patch", "no", 1, 1),
+        ("patch_color", "none", 1, 1),
+        ("patch_name", "none", 1, 1),
         ("stripe", "yes", 1, 1),
         ("stripe_color", "white", 1, 1),
         ("stripe_color", "gold", 2, 1),
@@ -370,8 +456,64 @@ def test_what_a_game_can_be_filtered_by(site, database):
     ]
     assert worn(1) == [
         ("name_on_back", "no", 1, 1),
-        ("patch", "Liberty Bowl", 0, 1),
+        *((f"name_on_back_{part}", "none", 1, 1) for part in sorted(NAME_PARTS)),
+        ("patch", "yes", 0, 1),
+        ("patch_color", "none", 1, 1),
+        ("patch_name", "Liberty Bowl", 0, 1),
         ("stripe", "yes", 1, 1),
         ("stripe_location", "hem", 1, 1),
     ]
     assert len(worn(0, True, "helmet")) == 6 and worn(0, True) == [] and len(worn(1, slot="helmet")) == 6
+
+
+def test_what_a_game_wore_that_season(site, database):
+    """A label for some seasons is a game's only in one of them: the usual patch gives way to a bowl's in 1992 and not in 1994."""
+    root = site({"jersey": {"2023 Maroon": SEASONAL}})
+    assert elements.main(["load", "--root", str(root), "--apply"]) == 0
+    assert run(root, "--apply") == 0
+    with psycopg_connect(database) as conn:
+        program, team = conn.execute(
+            "SELECT p.id, p.team_id FROM programs p JOIN teams t ON t.id = p.team_id WHERE t.name = %s", (MSU,)
+        ).fetchone()
+
+        def add(sql, *params):
+            """Insert a row, returning its id."""
+            return conn.execute(sql + " RETURNING id", params).fetchone()[0]
+
+        c = add("INSERT INTO combinations (program_id) VALUES (%s)", program)
+        conn.execute(
+            "INSERT INTO combination_elements SELECT %s, slot, id FROM elements WHERE name = '2023 Maroon'", (c,)
+        )
+        for year in (1991, 1992, 1994):
+            season = add(
+                "INSERT INTO seasons (program_id, year_start, label) VALUES (%s, %s, %s)", program, year, str(year)
+            )
+            for day in ("09-01", "12-31"):
+                g = add(
+                    "INSERT INTO games (sport, played_on, source) VALUES ('football', %s, 'manual')", f"{year}-{day}"
+                )
+                a = add(
+                    "INSERT INTO appearances (game_id, team_id, side, combination_id, season_id) "
+                    "VALUES (%s, %s, 'home', %s, %s)",
+                    g, team, c, season,
+                )  # fmt: skip
+                if day == "12-31":
+                    conn.execute(
+                        "INSERT INTO appearance_tokens (appearance_id, slot, token_id) "
+                        "SELECT %s, 'jersey', id FROM tokens WHERE sport = 'football' AND token = 'Peach Bowl'",
+                        (a,),
+                    )
+    worn = rows(
+        database,
+        'SELECT g.played_on::text, array_agg(x.value ORDER BY x.value COLLATE "C") FROM appearance_attributes x '
+        "JOIN appearances a ON a.id = x.appearance_id JOIN games g ON g.id = a.game_id "
+        "WHERE x.attribute IN ('patch_name', 'manufacturer') GROUP BY 1 ORDER BY 1",
+    )
+    assert worn == [
+        ("1991-09-01", ["none", "none"]),
+        ("1991-12-31", ["Peach Bowl", "none"]),
+        ("1992-09-01", ["97 (Rodney Stowers)", "none"]),
+        ("1992-12-31", ["Peach Bowl", "RS (Rodney Stowers)", "none"]),
+        ("1994-09-01", ["CFB 125", "SEC, round", "apex"]),
+        ("1994-12-31", ["CFB 125", "Peach Bowl", "SEC, round", "apex"]),
+    ]

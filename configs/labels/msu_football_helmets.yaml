@@ -813,7 +813,7 @@ football:
         facemask_finish: gloss
         facemask_color: white
         manufacturer: none
-        event: Davis Wade 100
+        event: Scott Field at Davis Wade Stadium 100 Years
         pattern: none
         trim_color: [white, gray]
         logo: {name: M-State, location: sides, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray]}
@@ -1023,7 +1023,7 @@ football:
         facemask_finish: gloss
         facemask_color: black
         manufacturer: none
-        event: Sonny Montgomery tribute
+        event: Military Appreciation
         pattern: none
         trim_color: [black, maroon]
         logo:
