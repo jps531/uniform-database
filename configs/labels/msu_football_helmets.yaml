@@ -1334,7 +1334,7 @@ football:
         event: Whiteout
         pattern: perforations
         trim_color: maroon
-        logo: {name: Script "State", location: sides, type: script, color: [maroon, white]}
+        logo: {name: Script "State", location: sides, type: script, color: [maroon, white], pattern: perforations}
         number: {location: back, font: Bulldog Bold, color: white}
         stripe: {location: front_to_back, style: single, width: standard, end: plain, color: maroon}
         front_bumper_style: "Mississippi State, stacked"

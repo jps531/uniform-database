@@ -33,7 +33,8 @@ A group (`stripe`, `logo`) takes one item or a list of them, `none`, or
 a whole group at a time. A part that can't apply (an M color, on a logo that
 isn't the M-State) is left out, and recorded as `none`. A part with a
 `default` can be left out where the default is right: a sticker is on the
-back unless its label gives another `location`. An attribute not mentioned
+back unless its label gives another `location`, and a helmet's or jersey's
+logo has no `pattern` inside it unless one is given. An attribute not mentioned
 isn't labeled yet, and the site says so; it never means `none`. Only
 reviewed labels belong here.
 

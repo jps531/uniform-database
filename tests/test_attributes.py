@@ -179,16 +179,20 @@ def test_a_part_that_cannot_apply_is_none(site):
         ("logo_letter_color", "none", None, 1, 1),
         ("logo_star_color", "none", None, 1, 1),
         ("logo_gap_color", "none", None, 1, 1),
+        ("logo_pattern", "none", None, 1, 1),
         ("logo_name", "M-State", None, 1, 1),
         ("logo_outline", "single", None, 1, 1),
         ("logo_outline_color", "gray", None, 1, 1),
     ]
     parts = ("style", "letter_color", "star_color", "m_color", "banner_color", "outline", "gap_color", "outline_color")
     assert [r for r in rows if r[3] == 2] == [
-        *((f"logo_{part}", "none", None, 2, 1) for part in parts),
+        *((f"logo_{part}", "none", None, 2, 1) for part in (*parts, "pattern")),
         ("logo_name", "Flying M", None, 2, 1),
     ]
-    assert [r for r in rows if r[3] == 3] == [("logo_location", "back", None, 3, 1)]
+    assert [r for r in rows if r[3] == 3] == [
+        ("logo_pattern", "none", None, 3, 1),
+        ("logo_location", "back", None, 3, 1),
+    ]
 
 
 VARIED = {
@@ -235,6 +239,17 @@ def test_a_part_left_out_takes_its_default(site):
         "2025 Black": [("sticker_location", "back", None, 1, 1), ("sticker_location", "right", None, 2, 1)],
         "2004 White": [("sticker_location", "none", None, 1, 1)],
     }
+
+
+def test_a_pattern_inside_a_logo_and_bumper_lettering_of_several_colors(site):
+    """A stars-and-stripes logo keeps its plain name and says so by its pattern; the lettering's colors keep their order."""
+    label = {"logo": {"name": "Flying M", "pattern": "flag"}, "front_bumper_text_color": ["maroon", "white"]}
+    rows = read(site({"helmet": {"2025 Black": label}}))[("helmet", "2025 Black")]
+    assert [r for r in rows if r[0] in ("logo_pattern", "front_bumper_text_color")] == [
+        ("front_bumper_text_color", "maroon", None, 1, 1),
+        ("front_bumper_text_color", "white", None, 1, 2),
+        ("logo_pattern", "flag", None, 1, 1),
+    ]
 
 
 ROUND = {"name": "SEC, round", "color": ["white", "maroon"]}
