@@ -67,7 +67,10 @@ programs:
       # Backs
       - { element: 2003 Black, slot: helmet, seasons: [2006, 2007], file: 2003 Black Classic A 25 }
       - { element: 2003 Black, slot: helmet, seasons: [2008, 2008], file: 2003 Black Classic B 25 }
-      - { element: 2003 Black, slot: helmet, seasons: [2009, 2009], file: 2003 Black Speed C 25 }
+      - { element: 2003 Black, slot: helmet, seasons: [2009, 2009], file: 2003 Black Speed C 25 }   # with PW, from Memphis, October 17
+      - { element: 2003 Black, slot: helmet, games: [2009-09-05, 2009-09-12, 2009-09-19, 2009-09-26, 2009-10-01, 2009-10-10], file: 2003 Black Speed M 25 }
+      - { element: 2003 Black, slot: helmet, seasons: [2012, 2012], file: 2003 Black Speed E 18 }   # with DW, from Boise State, October 6
+      - { element: 2003 Black, slot: helmet, games: [2012-09-01, 2012-09-15, 2012-09-22, 2012-09-29], file: 2003 Black Speed N 18 }
       - { element: 2003 Black, slot: helmet, seasons: [2017, 2017], file: 2003 Black Speed H 25 }
       - { element: 2003 Black, slot: helmet, seasons: [2018, 2018], file: 2003 Black Speedflex I 15 }
       - { element: 2003 Black, slot: helmet, seasons: [2019, 2019], file: 2003 Black Speedflex J 15 }
