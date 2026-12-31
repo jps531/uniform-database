@@ -219,10 +219,22 @@ def test_what_differs_by_version_names_its_drawings(site, capsys):
     ]
     assert found["sticker"] == [("yes", 1, "all")]
     assert found["sticker_name"] == [("American flag", 1, "all"), ("SEC, pennant", 2, backs)]
+    assert found["sticker_location"] == [("back", 1, "all"), ("back", 2, backs)]
     assert found["pride_sticker"] == [("yes", 1, backs), ("no", 2, ("Classic A 12",))]
     assert found["pride_sticker_shape"] == [("Bone", 1, backs), ("none", 2, ("Classic A 12",))]
     assert attributes.main(["check", "--root", str(root)]) == 0
     assert "1 with something that differs between versions" in capsys.readouterr().out
+
+
+def test_a_part_left_out_takes_its_default(site):
+    """A sticker is on the back unless its label says otherwise; a piece without one has no place for it."""
+    stickers = [{"name": "Orange Bowl"}, {"name": "American flag", "location": "right"}]
+    root = site({"helmet": {"2025 Black": {"sticker": stickers}, "2004 White": {"sticker": "none"}}})
+    found = {name: [r for r in rows if r[0] == "sticker_location"] for (_, name), rows in read(root).items()}
+    assert found == {
+        "2025 Black": [("sticker_location", "back", None, 1, 1), ("sticker_location", "right", None, 2, 1)],
+        "2004 White": [("sticker_location", "none", None, 1, 1)],
+    }
 
 
 ROUND = {"name": "SEC, round", "color": ["white", "maroon"]}

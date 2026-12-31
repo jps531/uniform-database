@@ -31,8 +31,11 @@ A group (`stripe`, `logo`) takes one item or a list of them, `none`, or
 `yes` when that is all that is known. Its own yes/no is filled in. Under
 `with`, a patch or variation's labels replace the piece's when it was worn:
 a whole group at a time. A part that can't apply (an M color, on a logo that
-isn't the M-State) is left out, and recorded as `none`. An attribute not mentioned isn't labeled yet, and
-the site says so; it never means `none`. Only reviewed labels belong here.
+isn't the M-State) is left out, and recorded as `none`. A part with a
+`default` can be left out where the default is right: a sticker is on the
+back unless its label gives another `location`. An attribute not mentioned
+isn't labeled yet, and the site says so; it never means `none`. Only
+reviewed labels belong here.
 
 VERSIONS. Where the drawings of one piece differ (its back came lettered A,
 B, C as the stickers changed), what isn't true of all of them says which:
@@ -137,7 +140,7 @@ def values_of(given, colors: dict, patches: dict, also=()) -> dict:
 
 
 def load_attributes(root: Path) -> dict:
-    """{slot: {key: {"label", "group", "part", "many", "order", "only", "values"}}}, in the config's order; a group's own key has part None and its parts follow it."""
+    """{slot: {key: {"label", "group", "part", "many", "order", "only", "default", "values"}}}, in the config's order; a group's own key has part None and its parts follow it."""
     ways = common.load_yaml(root / "configs" / "slots_global.yaml")["colorways"]
     colors = {k: (v or {}).get("label") or k.replace("_", " ").title() for k, v in ways.items()}
     patches = {}
@@ -163,6 +166,7 @@ def load_attributes(root: Path) -> dict:
                     "many": bool(e.get("many")),
                     "order": e.get("order") if e.get("many") else None,
                     "only": e.get("only") or {},
+                    "default": e.get("default"),
                     "values": values_of(e["values"], colors, patches, e.get("also") or ()),
                 }
     return out
@@ -266,8 +270,9 @@ class Reader:
                         have[part] = [NONE]
 
     def group(self, key: str, value, token) -> None:
-        """The rows of a group: its yes/no, and each item's parts. `none` is none of every part."""
+        """The rows of a group: its yes/no, and each item's parts, with the default of any it leaves out. `none` is none of every part."""
         parts = {a["part"]: k for k, a in self.known.items() if a["group"] == key and a["part"]}
+        usual = {part: self.known[full]["default"] for part, full in parts.items() if self.known[full]["default"]}
         if not isinstance(value, (dict, list)) and text(value) in (NONE, "no"):
             return self.without(key, parts, token)
         items = [] if not isinstance(value, (dict, list)) and text(value) == "yes" else value
@@ -289,7 +294,7 @@ class Reader:
         for n, only in enumerate(outside(without) if without else [having], 1):
             self.put(key, "yes", token, n, only)
         for n, (item, only) in enumerate(zip(items, drawn), 1):
-            item = {part: v for part, v in item.items() if part not in ("versions", "seasons")}
+            item = usual | {part: v for part, v in item.items() if part not in ("versions", "seasons")}
             self.inapplicable(key, parts, item, token, n, only)
             for part, v in item.items():
                 if part in parts:
