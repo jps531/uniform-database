@@ -24,6 +24,7 @@
 #           yes/no attribute, filled in from whether there are any.
 #   only    of a part: the values of another part it goes with. Any other
 #           item can't have one, so it is recorded as `none`.
+#   default of a part: what an item has when its label leaves it out.
 #
 # Every attribute also takes `none`: looked for, and not there. One with no
 # label at all hasn't been looked at.
@@ -234,6 +235,7 @@ slots:
             - SW 78 (Sam Westmoreland)
             - Teal ribbon (Tyler Hilinski)
             - We Salute Our Military
+        location: { label: Sticker location, default: back, values: { back: Back, left: Left side, right: Right side } }
     pride_sticker:                    # earned by a player, and put on by the row
       label: Pride sticker
       parts:
