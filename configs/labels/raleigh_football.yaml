@@ -1,0 +1,755 @@
+# Raleigh football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  Raleigh:
+    helmet:
+      1995 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Original Diagonal RHS, location: sides, type: letters, letter_color: white, outline: none, color: white}
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2004 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Diagonal RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2012 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: {name: Detroit Lion, location: sides, type: mascot, color: [white, gray]}
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2014 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Player number, location: sides, type: number, color: white}
+        number: {location: sides, font: Block, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: white}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2017 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Detroit Lion, location: sides, type: mascot, color: white}
+        number: none
+        stripe: none
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2020 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: white}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: MR (M'Kayla Robinson), versions: [B]}
+        pride_sticker: {shape: Lion, color: white}
+      2022 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, dark_gray]
+        logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
+        number: none
+        stripe: {location: front_to_back, style: triple_touching, width: standard, end: plain, color: [dark_gray, white, dark_gray]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: {shape: Lion, color: white}
+      2024 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: maroon, outline: gap, gap_color: white, outline_color: maroon, color: maroon}
+        number: none
+        stripe: {location: front_to_back, style: double, width: standard, end: plain, color: [maroon, maroon]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2025 Maroon:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, dark_gray]
+        logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
+        number:
+          - {location: back, font: Block, color: [maroon, white], versions: [A]}
+          - {location: back, font: Block, color: [white, dark_gray], versions: [B]}
+        stripe: {location: front_to_back, style: triple_touching, width: standard, end: above_vent, color: [dark_gray, white, dark_gray]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: {shape: Lion, color: white, versions: [A]}
+      2025 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [brown, maroon]
+        logo:
+          - {name: Walking lion, location: sides, type: mascot, color: [brown, maroon, white]}
+          - {name: Interlocking RHS, location: back, type: letters, letter_color: maroon, outline: gap, gap_color: white, outline_color: maroon, color: maroon}
+        number: {location: back, font: Block, color: [white, maroon]}
+        stripe: {location: front_to_back, style: triple, width: standard, end: above_vent, color: [maroon, maroon, maroon]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      2026 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: maroon
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [brown, maroon, dark_gray]
+        logo: {name: Walking lion, location: sides, type: mascot, color: [brown, maroon, white]}
+        number: {location: back, font: Block, color: [maroon, dark_gray]}
+        stripe: {location: front_to_back, style: triple_touching, width: standard, end: above_vent, color: [dark_gray, maroon, dark_gray]}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: {shape: Lion, color: maroon}
+    jersey:
+      1995 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 Maroon:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: tapered, color: white, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2011 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        number: {location: both, font: Block, style: none, color: maroon, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Block, style: none, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: tapered, color: maroon, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2013 Gray:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, maroon]
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe:
+          - {location: shoulder, style: triple_touching, color: [maroon, white, maroon], pattern: none}
+          - {location: side, style: panel, color: maroon, pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2013 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        number: {location: both, font: Block, style: gap, outline_color: maroon, color: maroon, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: gap, pattern: none}
+        wording: {text: RALEIGH, font: Condensed slab, style: none, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 Maroon:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        number: {location: both, font: Block, style: none, color: maroon, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: RALEIGH, font: Condensed slab, style: none, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2018 Black:
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: Detroit Lion, location: sleeves, type: mascot, color: [maroon, white]}
+        number: {location: both, font: Block, style: single, outline_color: white, color: maroon, pattern: none}
+        sleeve_number: none
+        wording: {text: LIONS, font: Condensed slab, style: single, outline_color: white, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        shoulder_pattern: claw_marks
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2018 Maroon:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gray]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gray, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gray
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2018 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, gray]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: gray, color: maroon, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        wording: {text: LIONS, font: Condensed slab, style: none, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: none
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2021 Maroon:
+        manufacturer: russell
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: RALEIGH, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2021 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: {name: Interlocking RHS, location: upper_back, type: letters, letter_color: maroon, outline: gap, gap_color: white, outline_color: maroon, color: maroon}
+        number: {location: both, font: Block, style: none, color: maroon, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: RALEIGH, font: Condensed slab, style: none, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: double, color: [maroon, maroon], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2022 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [white, maroon]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: maroon, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        wording: {text: RALEIGH, font: Condensed slab, style: single, outline_color: maroon, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: multiple_touching, color: [white, maroon, white, maroon, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2022 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: maroon}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        trim_color: [maroon, black]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: black, color: maroon, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        wording: {text: RALEIGH, font: Condensed slab, style: single, outline_color: black, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple, color: [black, maroon, black], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2023 Maroon:
+        manufacturer: russell
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: {text: RALEIGH, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 Black:
+        manufacturer: bsn
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: Interlocking RHS, location: front_collar, type: letters, letter_color: white, outline: none, color: white}
+        number: {location: both, font: Block, style: single, outline_color: white, color: maroon, pattern: none}
+        sleeve_number: none
+        wording: {text: RALEIGH, font: Condensed slab, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: triple_touching, color: [maroon, white, maroon], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 Maroon:
+        manufacturer: russell
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, black]
+        logo: {name: Lion with RHS, location: upper_back, type: mascot, color: [brown, maroon, white]}
+        number: {location: both, font: Bold sans-serif, style: single, outline_color: black, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: Bold sans-serif, style: single, pattern: none}
+        wording: {text: RALEIGH, font: Bold sans-serif, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: multiple_touching, color: [black, white, black, white, black], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 White:
+        manufacturer: russell
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [maroon, black]
+        logo: {name: Lion with RHS, location: upper_back, type: mascot, color: [brown, maroon, white]}
+        number: {location: both, font: Block, style: none, color: maroon, pattern: none}
+        sleeve_number: none
+        wording: {text: RALEIGH, font: Condensed slab, style: none, color: maroon, pattern: none}
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: sleeve, style: multiple, color: [black, maroon, white, black, maroon], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: maroon
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: maroon
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      1995 Maroon:
+        manufacturer: none
+        maker_logo: none
+        event: none
+        pattern: none
+        trim_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2011 Maroon:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2011 White:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        logo: none
+        wording: none
+        stripe: none
+      2013 Dark Gray:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2018 Light Gray:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: none
+      2018 Maroon:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: none
+      2020 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: maroon
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
+      2021 Maroon:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: white
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [white, white], pattern: none}
+      2022 Dark Gray:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: {name: Interlocking RHS, location: right_hip, type: letters, letter_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: none}
+        wording: none
+        stripe: {location: side, style: vapor_pro, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
+      2022 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: maroon}
+        event: none
+        pattern: none
+        trim_color: [maroon, dark_gray]
+        logo: {name: Interlocking RHS, location: right_hip, type: letters, letter_color: maroon, outline: none, color: maroon, pattern: none}
+        wording: none
+        stripe: {location: side, style: vapor_pro, width: standard, end: plain, color: [maroon, dark_gray, maroon], pattern: none}
+      2024 Black:
+        manufacturer: bsn
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [maroon, white]
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
+      2025 Maroon:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, black, brown]
+        logo: {name: Lion with RHS, location: left_hip, type: mascot, color: [brown, maroon, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, black, white], pattern: none}
+      2025 White:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [maroon, black, brown]
+        logo: {name: Lion with RHS, location: left_hip, type: mascot, color: [brown, maroon, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, black, maroon], pattern: none}
