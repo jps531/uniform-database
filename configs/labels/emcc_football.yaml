@@ -1217,6 +1217,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: bordered, width: thick, end: tapered, color: [red, white, red], pattern: none}
@@ -1226,6 +1227,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: piping, width: standard, end: plain, color: white, pattern: none}
@@ -1235,6 +1237,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, black]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: thick, end: tapered, color: red, pattern: none}
@@ -1244,6 +1247,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}
@@ -1253,6 +1257,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, black]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}
@@ -1262,6 +1267,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, black]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}
@@ -1271,6 +1277,7 @@ football:
         event: none
         pattern: none
         trim_color: [black, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: tapered, color: [black, white, black], pattern: none}
@@ -1280,6 +1287,7 @@ football:
         event: none
         pattern: none
         trim_color: black
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -1289,6 +1297,7 @@ football:
         event: none
         pattern: none
         trim_color: red
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [red, red], pattern: none}
@@ -1298,6 +1307,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -1307,6 +1317,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -1316,6 +1327,7 @@ football:
         event: none
         pattern: none
         trim_color: [white, black]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, black, white], pattern: none}
@@ -1325,6 +1337,7 @@ football:
         event: none
         pattern: none
         trim_color: black
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -1334,6 +1347,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, black]
+        back_color: none
         logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white], pattern: none}
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [red, red], pattern: none}
@@ -1343,6 +1357,7 @@ football:
         event: none
         pattern: primeknit
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -1352,6 +1367,7 @@ football:
         event: none
         pattern: primeknit
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -1361,6 +1377,7 @@ football:
         event: none
         pattern: primeknit
         trim_color: [white, red]
+        back_color: none
         logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: white, outline: gap, gap_color: black, outline_color: red, color: [white, red, black], pattern: none}
         wording: none
         stripe: none
@@ -1370,6 +1387,7 @@ football:
         event: none
         pattern: none
         trim_color: [silver, red, black]
+        back_color: none
         logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: silver, outline: gap, gap_color: white, outline_color: red, color: [silver, red, white], pattern: none}
         wording: none
         stripe: none
@@ -1379,6 +1397,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -1388,6 +1407,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, black]
+        back_color: none
         logo: {name: Interlocking EM, location: right_hip, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white], pattern: none}
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [red, red], pattern: none}
@@ -1397,6 +1417,7 @@ football:
         event: none
         pattern: none
         trim_color: black
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [black, black], pattern: none}
@@ -1406,6 +1427,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, black]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: tapered, color: [red, red], pattern: none}

@@ -352,6 +352,7 @@ football:
         event: none
         pattern: none
         trim_color: [gold, navy, black]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: bordered, width: thick, end: tapered, color: [gold, navy, gold], pattern: none}
@@ -361,6 +362,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: tapered, color: [navy, gold, navy], pattern: none}
@@ -370,6 +372,7 @@ football:
         event: none
         pattern: none
         trim_color: [white, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: tapered, color: [white, gold, white], pattern: none}
@@ -379,6 +382,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, gold]
+        back_color: none
         logo: {name: Original Interlocking MC, location: right_hip, type: letters, letter_color: navy, outline: single, outline_color: gold, color: [navy, gold], pattern: none}
         wording: none
         stripe: {location: side, style: single, width: thick, end: plain, color: navy, pattern: none}
@@ -388,6 +392,7 @@ football:
         event: none
         pattern: none
         trim_color: [powder, white]
+        back_color: none
         logo: {name: Interlocking MC, location: right_hip, type: letters, letter_color: powder, outline: single, outline_color: white, color: [powder, white], pattern: none}
         wording: none
         stripe: none
@@ -397,6 +402,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, powder]
+        back_color: none
         logo: {name: Interlocking MC, location: right_hip, type: letters, letter_color: navy, outline: single, outline_color: powder, color: [navy, powder], pattern: none}
         wording: none
         stripe: none

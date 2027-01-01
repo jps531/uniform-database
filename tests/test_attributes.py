@@ -85,6 +85,7 @@ def test_the_approved_list():
     assert patches["Liberty Bowl"] == "Liberty Bowl" and patches["SEC, round"] == "SEC, round"
     assert "NoName" not in patches and list(patches)[-1] == "none"
     assert "belt_color" in known["pants"] and "belt_color" not in known["shorts"]
+    assert "back_color" in known["pants"] and "back_color" not in known["shorts"]
     assert set(known["shorts"]) < set(known["pants"])
     assert "stripe_width" in known["pants"] and "stripe_width" not in known["shorts"]
     assert set(known["pants"]["logo_location"]["values"]) >= {"both_hips", "left_thigh", "none"}
