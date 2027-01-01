@@ -45,6 +45,7 @@ slots:
         shockweb: Shockweb            # adidas fabrics, 2013-22
         primeknit: Primeknit
         primeknit_a1: Primeknit A1
+        heathered: Heathered          # flecked with another shade
     event:                            # made for, or in honor of
       label: Event
       values:
@@ -71,6 +72,7 @@ slots:
           label: Logo name
           values:
             - Angular JC              # Jones, 2021 on
+            - Attack Eagle
             - Block MS
             - Block T                 # Taylorsville
             - Bobcat over JC
@@ -82,8 +84,10 @@ slots:
             - Diagonal JC
             - Diagonal MSU            # 1986-95
             - Diagonal RHS            # Raleigh, 2004
+            - EAGLES, underlined      # Southern Miss
             - Five stars
             - Flying M
+            - Golden Eagle head       # Southern Miss
             - Gulf Coast M
             - HTS                     # Taylorsville
             - Interlocking EM
@@ -95,10 +99,13 @@ slots:
             - M-State
             - MC arrowhead            # Mississippi College, 2006-19
             - Mississippi Script
+            - Modern Attack Eagle
             - N with NORTHWEST        # Northwest, 2011-12
             - Original diagonal MSU   # 1979-85
             - Original Diagonal RHS   # 1995
+            - Original Golden Eagle head
             - Original Interlocking MC   # on the 2021 and 2022 helmets
+            - Original Southern Miss wordmark   # on the 1991 Black
             - Oval HTS                # Taylorsville, 1993 and 2004
             - Oval T                  # Taylorsville, 2008
             - Pirate flag
@@ -110,8 +117,15 @@ slots:
             - Script "State"
             - Skull and crossbones
             - Skull and crossbones, Mississippi   # the state on its forehead; EMCC, 2024 on
+            - Southern Miss over feather
+            - Southern Miss wordmark  # 2003 on
+            - Southern Miss wordmark, outline
+            - Southern Miss wordmark, serif   # 2019 Black Monotone
+            - SOUTHERN MISS, outline
             - State wordmark
             - Thin MS
+            - USM with eagle
+            - USM, large S
             - Walking lion            # in an RHS sweater; Raleigh, 2025 on
         location:
           label: Logo location
@@ -131,6 +145,8 @@ slots:
             mississippi_outline: State of Mississippi outline
             speed_stripe: Speed Stripe   # Nike's, breaking up into small triangles
             slashes: Slashes          # slanted lines cutting through it
+            camo: Camo
+            scratch: Scratch          # thin lines crossing at all angles; Southern Miss, 2013
         # The M-State was worn in many variations, so it is broken down; the Gulf Coast M is too, but has one style, and the Ranger Star, Interlocking EM, both Interlocking MCs, the three RHSs, the HTS and the Block T.
         style: &m_style { label: M-State style, values: { original: Original, modern: Modern }, only: { name: [M-State] } }
         letter_color: &letter_color { label: Letter color, values: colors, only: { name: [Interlocking EM, Interlocking MC, Original Interlocking MC, Interlocking RHS, Diagonal RHS, Original Diagonal RHS, HTS, Block T] } }
@@ -151,7 +167,7 @@ slots:
         location: { label: Number location, values: { sides: Sides, left: Left side only, right: Right side only, front: Front, back: Back } }
         font:
           label: Number font
-          values: [Athletic sans-serif, Block, "Block, outline only", Bulldog Bold, Condensed sans-serif, Slab serif]
+          values: [Athletic sans-serif, Block, "Block, outline only", Bulldog Bold, Condensed sans-serif, Slab serif, USM, "USM, outline only"]
         color: { label: Number color, values: colors, many: true, order: from the number outward }
     stripe:
       label: Stripe
@@ -171,6 +187,7 @@ slots:
             multiple: Four or more, spaced
             multiple_touching: Four or more, touching
             tapered: Tapered          # comes to a point
+            tapered_half: Tapered, half   # only partway; Southern Miss, 2011
             piping: Piping            # a thin line along a seam or an edge
             panel: Panel              # a wide block of color
             x: X stripe               # two that cross
@@ -208,11 +225,20 @@ slots:
         - Cats
         - Ranger Star
         - Lions
+        - USM
+        - Eagles
+        - Attack
+        - Finish
+        - A.I.E.
+        - W.G.W.W.D.
+        - 11 Brothers
+        - "601"                         # Hattiesburg's area code
+        - Golden Eagle head
     front_bumper_color: { label: Front bumper color, values: colors }
     front_bumper_text_color: { label: Front bumper lettering color, values: colors, many: true, order: left to right }   # or its picture's
     back_bumper_style:
       label: Back bumper
-      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College, Rangers, Choctaws]
+      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College, Rangers, Choctaws, To The Top]
     back_bumper_color: { label: Back bumper color, values: colors }
     back_bumper_text_color: { label: Back bumper lettering color, values: colors, many: true, order: left to right }
     sticker:
@@ -221,11 +247,14 @@ slots:
         name:
           label: Sticker name
           values:
+            - 25 (Eric Sorey)
             - Air National Guard
             - American flag
             - American flag, gold
             - Army National Guard
+            - C-USA, pennant
             - DN (Dave Nichol)
+            - DW (Devon Walker)
             - Hail State, Mississippi
             - Jack Cristil
             - Keffer McGee            # reads KEFFER
@@ -233,16 +262,21 @@ slots:
             - Mississippi flag
             - Mississippi outline
             - MJ (Keith Joseph Jr.)
+            - MJ 11 (MJ Daniels)
             - MR (M'Kayla Robinson)
             - Montgomery Foundation
             - Navy emblem
             - NCAA, football
             - NCAA, pennant
+            - OB (OB Bowen)
             - Orange Bowl
             - Pink Ribbon (Breast Cancer Awareness)
+            - PW (Peter Wilkes)
             - SEC, pennant
             - SEC, round
+            - Slive, C-USA
             - Stronger Together
+            - Sun Belt
             - SW 78 (Sam Westmoreland)
             - Teal ribbon (Tyler Hilinski)
             - We Salute Our Military
@@ -250,7 +284,7 @@ slots:
     pride_sticker:                    # earned by a player, and put on by the row
       label: Pride sticker
       parts:
-        shape: { label: Pride sticker shape, values: [Bone, Bulldog, Bulldog head, Lion, Star] }
+        shape: { label: Pride sticker shape, values: [Attack Eagle, Bone, Bulldog, Bulldog head, Golden Eagle head, Lion, Star] }
         color: { label: Pride sticker color, values: colors, many: true, order: most prominent first }
 
   hat:
@@ -294,7 +328,7 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Bold sans-serif, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Invader, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Thick Block, Tucson, Vapor Strike, Vapor Strike Italic] }
+        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Bold sans-serif, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Invader, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Thick Block, Tucson, USM, USM Italic, USM Rounded, USM Serif, Vapor Strike, Vapor Strike Italic, Wide sans-serif] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:
@@ -305,7 +339,7 @@ slots:
     wording:
       label: Front lettering
       parts:
-        text: { label: What the front says, values: [BULLDOGS, Bulldogs, CHOCTAWS, EMCC, GULF COAST, HAIL STATE, JONES, LIONS, MISS. STATE, "MISS. STATE, arched", MISSISSIPPI COLLEGE, Mississippi State banner, RALEIGH, RANGERS, STATE, TARTARS, TAYLORSVILLE] }
+        text: { label: What the front says, values: [BULLDOGS, Bulldogs, CHOCTAWS, EMCC, GULF COAST, HAIL STATE, JONES, LIONS, MISS. STATE, "MISS. STATE, arched", MISSISSIPPI COLLEGE, Mississippi State banner, RALEIGH, RANGERS, SOUTHERN MISS, STATE, TARTARS, TAYLORSVILLE] }
         font: { label: Front lettering font, values: *fonts }
         color: { label: Front lettering color, values: colors }
         pattern: { label: Pattern inside the front lettering, values: *inside }
@@ -335,6 +369,7 @@ slots:
           label: Logo name
           values:
             - Angular JC
+            - Attack Eagle
             - Diagonal JC
             - Detroit Lion
             - Diagonal MSU
@@ -351,6 +386,7 @@ slots:
             - M-State
             - Mississippi outline
             - NWCC Rangers            # Northwest, 2012
+            - Original Golden Eagle head
             - Original Interlocking MC
             - Ranger over N
             - Script "State"
@@ -427,12 +463,15 @@ slots:
             - 97 (Rodney Stowers)
             - RS (Rodney Stowers)
             - CFB 125
+            - C-USA, pennant
+            - C-USA, wordmark
             - National Guard
             - Orange Bowl
             - Scott Field at Davis Wade Stadium 100 Years
             - SEC, pennant
             - SEC, round
-        color: { label: Patch color, values: colors, many: true, order: most prominent first, only: { name: ["SEC, pennant", "SEC, round"] } }
+            - Sun Belt
+        color: { label: Patch color, values: colors, many: true, order: most prominent first, only: { name: ["SEC, pennant", "SEC, round", "C-USA, pennant", "C-USA, wordmark", Sun Belt] } }
 
   shorts: &shorts
     stripe:
@@ -461,7 +500,7 @@ slots:
     logo:
       label: Logo
       parts:
-        name: { label: Logo name, values: [Angular JC, Block N, Curved JC, Diagonal MSU, Gulf Coast M, Interlocking EM, Interlocking MC, Interlocking MSU, Interlocking RHS, Lion with RHS, M-State, Original Interlocking MC, Ranger Star] }
+        name: { label: Logo name, values: [Angular JC, Block N, Curved JC, Diagonal MSU, Golden Eagle head, Gulf Coast M, Interlocking EM, Interlocking MC, Interlocking MSU, Interlocking RHS, Lion with RHS, M-State, Original Golden Eagle head, Original Interlocking MC, Ranger Star] }
         location:
           label: Logo location
           values: { both_hips: Both hips, right_hip: Right hip, left_hip: Left hip, right_thigh: Right thigh, left_thigh: Left thigh }
