@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Original Diagonal RHS, location: sides, type: letters, letter_color: white, outline: none, color: white}
         number: none
@@ -30,6 +31,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Diagonal RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
         number: none
@@ -49,6 +51,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
         logo: {name: Detroit Lion, location: sides, type: mascot, color: [white, gray]}
         number: none
@@ -68,6 +71,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Player number, location: sides, type: number, color: white}
         number: {location: sides, font: Block, color: white}
@@ -87,6 +91,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Detroit Lion, location: sides, type: mascot, color: white}
         number: none
@@ -106,6 +111,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
         number: none
@@ -125,6 +131,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, dark_gray]
         logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
         number: none
@@ -144,6 +151,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: maroon, outline: gap, gap_color: white, outline_color: maroon, color: maroon}
         number: none
@@ -163,6 +171,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, dark_gray]
         logo: {name: Interlocking RHS, location: sides, type: letters, letter_color: white, outline: gap, gap_color: maroon, outline_color: white, color: white}
         number:
@@ -184,6 +193,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [brown, maroon]
         logo:
           - {name: Walking lion, location: sides, type: mascot, color: [brown, maroon, white]}
@@ -205,6 +215,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [brown, maroon, dark_gray]
         logo: {name: Walking lion, location: sides, type: mascot, color: [brown, maroon, white]}
         number: {location: back, font: Block, color: [maroon, dark_gray]}
@@ -223,6 +234,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -246,6 +258,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -269,6 +282,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -292,6 +306,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, maroon]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -317,6 +332,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: gap, outline_color: maroon, color: maroon, pattern: none}
@@ -340,6 +356,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -363,6 +380,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -384,6 +402,7 @@ football:
       2018 Black:
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
         logo: {name: Detroit Lion, location: sleeves, type: mascot, color: [maroon, white]}
         number: {location: both, font: Block, style: single, outline_color: white, color: maroon, pattern: none}
@@ -408,6 +427,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gray, color: white, pattern: none}
@@ -431,6 +451,7 @@ football:
         maker_logo: {style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gray, color: maroon, pattern: none}
@@ -454,6 +475,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -477,6 +499,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: {name: Interlocking RHS, location: upper_back, type: letters, letter_color: maroon, outline: gap, gap_color: white, outline_color: maroon, color: maroon}
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -501,6 +524,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, maroon]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: maroon, color: white, pattern: none}
@@ -525,6 +549,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: maroon, pattern: none}
@@ -548,6 +573,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -571,6 +597,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
         logo: {name: Interlocking RHS, location: front_collar, type: letters, letter_color: white, outline: none, color: white}
         number: {location: both, font: Block, style: single, outline_color: white, color: maroon, pattern: none}
@@ -594,6 +621,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, black]
         logo: {name: Lion with RHS, location: upper_back, type: mascot, color: [brown, maroon, white]}
         number: {location: both, font: Bold sans-serif, style: single, outline_color: black, color: white, pattern: none}
@@ -617,6 +645,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, black]
         logo: {name: Lion with RHS, location: upper_back, type: mascot, color: [brown, maroon, white]}
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -641,6 +670,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
         back_color: none
         logo: none
@@ -651,6 +681,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -661,6 +692,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -671,6 +703,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -681,6 +714,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         back_color: none
         logo: none
@@ -691,6 +725,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -701,6 +736,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         back_color: none
         logo: none
@@ -711,6 +747,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -721,6 +758,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
         back_color: none
         logo: {name: Interlocking RHS, location: right_hip, type: letters, letter_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: none}
@@ -731,6 +769,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, dark_gray]
         back_color: none
         logo: {name: Interlocking RHS, location: right_hip, type: letters, letter_color: maroon, outline: none, color: maroon, pattern: none}
@@ -741,6 +780,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
         back_color: none
         logo: none
@@ -751,6 +791,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, black, brown]
         back_color: none
         logo: {name: Lion with RHS, location: left_hip, type: mascot, color: [brown, maroon, white], pattern: none}
@@ -761,6 +802,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, black, brown]
         back_color: none
         logo: {name: Lion with RHS, location: left_hip, type: mascot, color: [brown, maroon, white], pattern: none}

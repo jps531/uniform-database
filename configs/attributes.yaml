@@ -46,6 +46,8 @@ slots:
         primeknit: Primeknit
         primeknit_a1: Primeknit A1
         heathered: Heathered          # flecked with another shade
+    # A printed pattern's own colors, a camo's or a gradient's; `none` for a fabric in the piece's color.
+    pattern_color: { label: Pattern colors, values: colors, many: true, order: most of it first }
     event:                            # made for, or in honor of
       label: Event
       values:

@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: MC arrowhead, location: sides, type: symbol, color: [white, navy, gold]}
         number: none
@@ -30,6 +31,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: MC arrowhead, location: sides, type: symbol, color: [white, navy, gold]}
         number: none
@@ -49,6 +51,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: MC arrowhead, location: sides, type: symbol, color: [white, navy, gold]}
         number: none
@@ -68,6 +71,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
         logo: none
         number: none
@@ -87,6 +91,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Original Interlocking MC, location: left, type: letters, letter_color: white, outline: single, outline_color: gold, color: [white, gold]}
         number: {location: back, font: Block, color: white}
@@ -106,6 +111,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Original Interlocking MC, location: sides, type: letters, letter_color: white, outline: single, outline_color: gold, color: [white, gold]}
         number: {location: back, font: Block, color: white}
@@ -125,6 +131,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Interlocking MC, location: sides, type: letters, letter_color: gold, outline: single, outline_color: white, color: [gold, white]}
         number: {location: back, font: Block, color: gold}
@@ -144,6 +151,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, powder]
         logo: {name: Interlocking MC, location: sides, type: letters, letter_color: white, outline: single, outline_color: powder, color: [white, powder]}
         number: {location: back, font: Block, color: white}
@@ -162,6 +170,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         logo: {name: Original Interlocking MC, location: chest, type: letters, letter_color: gold, outline: none, color: gold}
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
@@ -185,6 +194,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Original Interlocking MC, location: chest, type: letters, letter_color: navy, outline: none, color: navy}
         number: {location: both, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
@@ -208,6 +218,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Blacksburg, style: gap, outline_color: gold, color: white, pattern: none}
@@ -231,6 +242,7 @@ football:
         maker_logo: {style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: none
         number: {location: both, font: Blacksburg, style: gap, outline_color: gold, color: navy, pattern: none}
@@ -255,6 +267,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white]
         logo: none
         number: {location: both, font: Michigan State, style: single, outline_color: white, color: navy, pattern: none}
@@ -279,6 +292,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: none
         number: {location: both, font: Michigan State, style: single, outline_color: gold, color: navy, pattern: none}
@@ -303,6 +317,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, powder]
         logo: {name: Eagle head, location: front_collar, type: mascot, color: [gold, navy]}
         number: {location: both, font: Block, style: single, outline_color: powder, color: white, pattern: none}
@@ -327,6 +342,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, powder]
         logo: {name: Interlocking MC, location: front_collar, type: letters, letter_color: navy, outline: none, color: navy}
         number: {location: both, font: Block, style: single, outline_color: powder, color: navy, pattern: none}
@@ -351,6 +367,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, navy, black]
         back_color: none
         logo: none
@@ -361,6 +378,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         back_color: none
         logo: none
@@ -371,6 +389,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: gold}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         back_color: none
         logo: none
@@ -381,6 +400,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         back_color: none
         logo: {name: Original Interlocking MC, location: right_hip, type: letters, letter_color: navy, outline: single, outline_color: gold, color: [navy, gold], pattern: none}
@@ -391,6 +411,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [powder, white]
         back_color: none
         logo: {name: Interlocking MC, location: right_hip, type: letters, letter_color: powder, outline: single, outline_color: white, color: [powder, white], pattern: none}
@@ -401,6 +422,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, powder]
         back_color: none
         logo: {name: Interlocking MC, location: right_hip, type: letters, letter_color: navy, outline: single, outline_color: powder, color: [navy, powder], pattern: none}

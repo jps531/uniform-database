@@ -11,6 +11,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: back, font: Block, style: none, color: white, pattern: none}
@@ -35,6 +36,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: back, font: Block, style: none, color: maroon, pattern: none}
@@ -59,6 +61,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -83,6 +86,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -107,6 +111,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Notched Block, style: none, color: white, pattern: none}
@@ -131,6 +136,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Notched Block, style: none, color: maroon, pattern: none}
@@ -155,6 +161,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -179,6 +186,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -203,6 +211,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Clarendon, style: none, color: white, pattern: none}
@@ -227,6 +236,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Clarendon, style: none, color: maroon, pattern: none}
@@ -251,6 +261,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -275,6 +286,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -299,6 +311,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -323,6 +336,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -347,6 +361,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -371,6 +386,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -395,6 +411,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -419,6 +436,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -443,6 +461,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -467,6 +486,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -491,6 +511,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -515,6 +536,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -539,6 +561,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -563,6 +586,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -587,6 +611,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -611,6 +636,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -635,6 +661,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -659,6 +686,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -683,6 +711,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -707,6 +736,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -731,6 +761,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
         logo: {name: Diagonal MSU, location: sleeves, type: letters, color: [white, gray]}
         number: {location: both, font: Block, style: gap, outline_color: gray, color: white, pattern: none}
@@ -755,6 +786,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray]
         logo: {name: Diagonal MSU, location: sleeves, type: letters, color: [maroon, gray]}
         number: {location: both, font: Block, style: gap, outline_color: maroon, color: maroon, pattern: none}
@@ -779,6 +811,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -803,6 +836,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -829,6 +863,7 @@ football:
         maker_logo: {style: with_text, color: white, seasons: 1993 on}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -857,6 +892,7 @@ football:
         maker_logo: {style: with_text, color: maroon, seasons: 1993 on}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -886,6 +922,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -910,6 +947,7 @@ football:
         maker_logo: {style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -934,6 +972,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, black]
         logo: {name: Interlocking MSU, location: sleeves, type: letters, color: [white, maroon]}
         number: {location: both, font: Block, style: shadow, outline_color: black, color: white, pattern: none}
@@ -958,6 +997,7 @@ football:
         maker_logo: {style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, black]
         logo: {name: Interlocking MSU, location: sleeves, type: letters, color: [maroon, white]}
         number: {location: both, font: Block, style: shadow, outline_color: black, color: maroon, pattern: none}
@@ -982,6 +1022,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: M-State, location: chest, type: letters, style: original, m_color: white, banner_color: white, outline: none, color: white}
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -1009,6 +1050,7 @@ football:
         maker_logo: {style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo: {name: M-State, location: chest, type: letters, style: original, m_color: maroon, banner_color: maroon, outline: none, color: maroon}
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
@@ -1036,6 +1078,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray, white]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: maroon, pattern: none}
@@ -1062,6 +1105,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: white, pattern: none}
@@ -1086,6 +1130,7 @@ football:
         maker_logo: {style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: maroon, pattern: none}
@@ -1113,6 +1158,7 @@ football:
         template: Adidas TechFit
         event: Egg Bowl
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: State banner over Mississippi, location: sleeves, type: symbol, color: [white, gold]}
         number: {location: both, font: Block, style: single, outline_color: white, color: gold, pattern: none}
@@ -1138,6 +1184,7 @@ football:
         template: Adidas TechFit
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: gray}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: white, pattern: none}
@@ -1163,6 +1210,7 @@ football:
         template: Adidas TechFit
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [gray, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: maroon, pattern: none}
@@ -1188,6 +1236,7 @@ football:
         template: Adidas TechFit
         event: Egg Bowl
         pattern: none
+        pattern_color: none
         trim_color: [gold, maroon]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [gold, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: gold, pattern: none}
@@ -1213,6 +1262,7 @@ football:
         template: Adidas TechFit
         event: Snow Bowl
         pattern: none
+        pattern_color: none
         trim_color: [silver, maroon]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [silver, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: silver, pattern: none}
@@ -1242,6 +1292,7 @@ football:
         template: Adidas Shockweb
         event: Egg Bowl
         pattern: shockweb
+        pattern_color: none
         trim_color: gold
         logo:
           - {name: M-State, location: right_chest, type: letters, style: modern, m_color: white, banner_color: maroon, outline: none, color: white}
@@ -1269,6 +1320,7 @@ football:
         template: Adidas Shockweb
         event: Scott Field at Davis Wade Stadium 100 Years
         pattern: shockweb
+        pattern_color: none
         trim_color: [white, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
@@ -1296,6 +1348,7 @@ football:
         template: Adidas Shockweb
         event: Scott Field at Davis Wade Stadium 100 Years
         pattern: shockweb
+        pattern_color: none
         trim_color: [maroon, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: maroon, pattern: none}
@@ -1323,6 +1376,7 @@ football:
         template: Adidas Shockweb
         event: Egg Bowl
         pattern: shockweb
+        pattern_color: none
         trim_color: [gold, maroon]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [gold, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: gold, pattern: mississippi_outline}
@@ -1348,6 +1402,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [silver, maroon]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [silver, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: silver, pattern: none}
@@ -1373,6 +1428,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [white, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
@@ -1401,6 +1457,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [maroon, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: maroon, pattern: none}
@@ -1429,6 +1486,7 @@ football:
         template: Adidas Primeknit
         event: Military Appreciation
         pattern: primeknit
+        pattern_color: none
         trim_color: [white, silver]
         logo: none
         number: {location: both, font: Bulldog Bold, style: none, color: white, pattern: none}
@@ -1454,6 +1512,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, black]}
         number: {location: both, font: Bulldog Bold, style: none, color: maroon, pattern: none}
@@ -1479,6 +1538,7 @@ football:
         template: Adidas Primeknit
         event: Patriots
         pattern: primeknit
+        pattern_color: none
         trim_color: [maroon, gray]
         logo:
           - {name: M-State, location: sleeves, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, white, gray]}
@@ -1508,6 +1568,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [white, gray, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
@@ -1533,6 +1594,7 @@ football:
         template: Adidas Primeknit
         event: Military Appreciation
         pattern: primeknit
+        pattern_color: none
         trim_color: [black, white, silver]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: silver, pattern: flag}
@@ -1558,6 +1620,7 @@ football:
         template: Adidas Primeknit A1
         event: Military Appreciation
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [black, maroon, light_gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [light_gray, black]}
         number: {location: both, font: Air Force Block, style: single, outline_color: light_gray, color: black, pattern: none}
@@ -1583,6 +1646,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [white, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: white, pattern: none}
@@ -1608,6 +1672,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: maroon, pattern: none}
@@ -1633,6 +1698,7 @@ football:
         template: Adidas Primeknit A1
         event: TK Martin Appreciation
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [white, green, maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: white}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: green, color: white, pattern: circuit_board}
@@ -1660,6 +1726,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [white, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: white, pattern: none}
@@ -1687,6 +1754,7 @@ football:
         template: Adidas Primeknit A1
         event: Egg Bowl
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [gold, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [gold, black]}
         number: {location: both, font: Bulldog Bold, style: none, color: gold, pattern: none}
@@ -1714,6 +1782,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: maroon, pattern: none}
@@ -1741,6 +1810,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: silver
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [black, silver]}
         number: {location: both, font: Bulldog Bold, style: none, color: silver, pattern: carbon_fiber}
@@ -1766,6 +1836,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -1791,6 +1862,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [white, maroon]
         logo:
           - {name: M-State, location: chest, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: [maroon, white]}
@@ -1818,6 +1890,7 @@ football:
         template: Adidas Primeknit A1
         event: "Dowsing x Bell: 50 Years"
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: white
         logo: {name: "Dowsing x Bell: 50 Years", location: back_collar, type: symbol, color: white}
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -1843,6 +1916,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo:
           - {name: Mississippi outline, location: back_collar, type: symbol, color: white}
@@ -1870,6 +1944,7 @@ football:
         template: Adidas Adizero Chaos
         event: "25th Anniversary of 1998 SEC West Championship Team"
         pattern: none
+        pattern_color: none
         trim_color: [white, black]
         logo: {name: Interlocking MSU, location: sleeves, type: letters, color: [white, maroon]}
         number: {location: both, font: Block, style: shadow, outline_color: black, color: white, pattern: none}
@@ -1895,6 +1970,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo:
           - {name: M-State, location: front_collar, type: letters, style: modern, m_color: maroon, banner_color: white, outline: none, color: [maroon, white]}
@@ -1922,6 +1998,7 @@ football:
         template: Adidas Adizero Electric
         event: Whiteout
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo:
           - {name: M-State, location: front_collar, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, white]}
@@ -1949,6 +2026,7 @@ football:
         template: Adidas Adizero Electric
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, maroon]
         logo:
           - {name: Script "State", location: front_collar, type: script, color: [white, maroon]}
@@ -1976,6 +2054,7 @@ football:
         template: Adidas Adizero Electric
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo:
           - {name: Script "State", location: front_collar, type: script, color: white}
@@ -2003,6 +2082,7 @@ football:
         template: Adidas Adizero Electric
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
         logo:
           - {name: Script "State", location: front_collar, type: script, color: maroon}

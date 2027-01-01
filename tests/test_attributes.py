@@ -90,7 +90,7 @@ def test_the_approved_list():
     assert "stripe_width" in known["pants"] and "stripe_width" not in known["shorts"]
     assert set(known["pants"]["logo_location"]["values"]) >= {"both_hips", "left_thigh", "none"}
     for slot in known.values():
-        assert {"trim_color", "pattern", "event", "manufacturer"} <= set(slot)
+        assert {"trim_color", "pattern", "pattern_color", "event", "manufacturer"} <= set(slot)
         for a in slot.values():
             assert a["label"] and ("none" in a["values"] or a["values"] == attributes.YES_NO)
 

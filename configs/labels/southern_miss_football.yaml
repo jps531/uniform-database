@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: vegas_gold
         logo: {name: USM with eagle, location: sides, type: letters, color: vegas_gold}
         stripe: {location: front_to_back, style: single, width: standard, end: plain, color: vegas_gold}
@@ -25,6 +26,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, vegas_gold]
         logo: {name: "EAGLES, underlined", location: sides, type: letters, color: white}
         number: {location: back, font: Athletic sans-serif, color: white}
@@ -44,6 +46,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, vegas_gold]
         logo: {name: "EAGLES, underlined", location: sides, type: letters, color: white}
         number: none
@@ -59,6 +62,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, vegas_gold]
         logo: none
         number: {location: back, font: Athletic sans-serif, color: white}
@@ -78,6 +82,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, vegas_gold]
         logo: {name: Original Southern Miss wordmark, location: sides, type: letters, color: [white, vegas_gold]}
         number:
@@ -107,6 +112,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
         number: {location: back, font: USM, color: white}
@@ -149,6 +155,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss wordmark, location: left, type: letters, color: [white, gold]}
         number: {location: right, font: USM, color: gold}
@@ -170,6 +177,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss over feather, location: left, type: letters, color: [white, gold]}
         number: {location: right, font: USM, color: gold}
@@ -191,6 +199,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         logo: none
         number: {location: right, font: USM, color: gold}
@@ -212,6 +221,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         logo: {name: "SOUTHERN MISS, outline", location: left, type: letters, color: gold}
         number: {location: right, font: "USM, outline only", color: gold}
@@ -233,6 +243,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss wordmark, location: left, type: letters, color: [white, gold]}
         number: {location: right, font: USM, color: gold}
@@ -254,6 +265,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Modern Attack Eagle, location: left, type: mascot, color: [gold, black, white]}
         number: {location: right, font: USM, color: gold}
@@ -275,6 +287,7 @@ football:
         manufacturer: none
         event: Military Appreciation
         pattern: none
+        pattern_color: none
         trim_color: [red, white, blue]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [red, white, blue], pattern: flag}
         number: {location: back, font: USM, color: white}
@@ -297,6 +310,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         logo: {name: "USM, large S", location: sides, type: letters, color: black}
         number: {location: back, font: USM, color: black}
@@ -319,6 +333,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, black]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, black]}
         number: {location: back, font: USM, color: black}
@@ -338,6 +353,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: "Southern Miss wordmark, outline", location: sides, type: letters, color: gold}
         number: {location: back, font: USM, color: white}
@@ -368,6 +384,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
         number: {location: back, font: USM, color: white}
@@ -387,6 +404,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Golden Eagle head, location: sides, type: mascot, color: black}
         number: {location: back, font: USM, color: white}
@@ -406,6 +424,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Golden Eagle head, location: sides, type: mascot, color: [gold, white]}
         number: {location: back, font: USM, color: white}
@@ -425,6 +444,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Golden Eagle head, location: right, type: mascot, color: [gold, white]}
         number:
@@ -446,6 +466,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
         number: {location: back, font: USM, color: white}
@@ -465,6 +486,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: USM with eagle, location: sides, type: letters, color: gold}
         number: {location: back, font: USM, color: white}
@@ -491,6 +513,7 @@ football:
         manufacturer: none
         event: Military Appreciation
         pattern: none
+        pattern_color: none
         trim_color: [red, white, blue]
         logo: {name: Golden Eagle head, location: sides, type: mascot, color: [red, white, blue], pattern: flag}
         number: {location: back, font: USM, color: white}
@@ -518,6 +541,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: "Southern Miss wordmark, outline", location: sides, type: letters, color: gold}
         number: {location: back, font: USM, color: white}
@@ -540,6 +564,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Golden Eagle head, location: left, type: mascot, color: [gold, white]}
         number:
@@ -563,6 +588,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: "Southern Miss wordmark, serif", location: sides, type: letters, color: white}
         number: {location: back, font: USM, color: white}
@@ -584,6 +610,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: USM with eagle, location: sides, type: letters, color: gold}
         number: {location: back, font: USM, color: white}
@@ -603,6 +630,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, black]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black]}
         number: {location: back, font: USM, color: black}
@@ -622,6 +650,7 @@ football:
         manufacturer: none
         event: Military Appreciation
         pattern: none
+        pattern_color: none
         trim_color: [gold, black]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black, white], pattern: camo}
         number: {location: back, font: USM, color: black}
@@ -641,6 +670,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
         number: {location: back, font: USM, color: black}
@@ -667,6 +697,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, black]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black]}
         number: {location: back, font: USM, color: white}
@@ -693,6 +724,7 @@ football:
         manufacturer: none
         event: Military Appreciation
         pattern: none
+        pattern_color: none
         trim_color: [gold, black]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black, white], pattern: camo}
         number: {location: back, font: USM, color: white}
@@ -714,6 +746,7 @@ football:
         manufacturer: none
         event: Military Appreciation
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold, black], pattern: camo}
         number: {location: back, font: USM, color: black}
@@ -740,6 +773,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: USM with eagle, location: sides, type: letters, color: gold}
         number: {location: back, font: USM, color: black}
@@ -762,6 +796,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Golden Eagle head, location: right, type: mascot, color: white}
         number: {location: left, font: "USM, outline only", color: white}
@@ -782,6 +817,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: gold, pattern: none}
@@ -805,6 +841,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
@@ -828,6 +865,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
@@ -851,6 +889,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [black, gold]}
         number: {location: both, font: USM, style: single, outline_color: gold, color: white, pattern: none}
@@ -874,6 +913,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [gold, black]}
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
@@ -897,6 +937,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [gold, black]}
         number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
@@ -920,6 +961,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: Block, style: none, color: black, pattern: none}
@@ -943,6 +985,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: USM, style: none, color: white, pattern: scratch}
@@ -969,6 +1012,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white, camo]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
@@ -994,6 +1038,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM, style: none, color: black, pattern: scratch}
@@ -1020,6 +1065,7 @@ football:
         maker_logo: {style: with_text, color: gold}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [dark_gray, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: dark_gray, pattern: none}
@@ -1043,6 +1089,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
@@ -1066,6 +1113,7 @@ football:
         maker_logo: {style: with_text, color: vegas_gold}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [vegas_gold, white]
         logo: {name: Attack Eagle, location: sleeves, type: mascot, color: [vegas_gold, white]}
         number: {location: both, font: Block, style: shadow, outline_color: white, color: vegas_gold, pattern: none}
@@ -1089,6 +1137,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
@@ -1113,6 +1162,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: white, color: gold, pattern: none}
@@ -1137,6 +1187,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [dark_gray, gold, white]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: dark_gray, pattern: none}
@@ -1161,6 +1212,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
@@ -1185,6 +1237,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [black, dark_gray]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: dark_gray, color: black, pattern: none}
@@ -1209,6 +1262,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: heathered
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
@@ -1233,6 +1287,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
@@ -1257,6 +1312,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
@@ -1284,6 +1340,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [white, black]
         logo: none
         number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
@@ -1313,6 +1370,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: none, color: black, pattern: none}
@@ -1342,6 +1400,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
@@ -1366,6 +1425,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: none, color: black, pattern: none}
@@ -1390,6 +1450,7 @@ football:
         template: Adidas Adizero Chaos
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: white, pattern: none}
@@ -1414,6 +1475,7 @@ football:
         template: Adidas Adizero Chaos
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
@@ -1443,6 +1505,7 @@ football:
         template: Adidas Adizero Electric
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: white, pattern: none}
@@ -1469,6 +1532,7 @@ football:
         template: Adidas Adizero Electric
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
@@ -1495,6 +1559,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         back_color: none
         logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, white], pattern: none}
@@ -1505,6 +1570,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         back_color: none
         logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
@@ -1515,6 +1581,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, black]
         back_color: none
         logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
@@ -1525,6 +1592,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         back_color: none
         logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, white], pattern: none}
@@ -1535,6 +1603,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         back_color: none
         logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [black, gold], pattern: none}
@@ -1545,6 +1614,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         back_color: none
         logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
@@ -1555,6 +1625,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         back_color: none
         logo: none
@@ -1565,6 +1636,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         back_color: gold
         logo: none
@@ -1575,6 +1647,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, gold]
         back_color: gold
         logo: none
@@ -1585,6 +1658,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: gold}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         back_color: none
         logo: none
@@ -1595,6 +1669,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -1605,6 +1680,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -1615,6 +1691,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -1625,6 +1702,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1635,6 +1713,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1645,6 +1724,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [black, white]
         back_color: none
         logo: {name: Golden Eagle head, location: left_hip, type: mascot, color: [black, gold, white], pattern: none}
@@ -1655,6 +1735,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [black, gold]
         back_color: none
         logo: {name: Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
@@ -1665,6 +1746,7 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: white}
         event: none
         pattern: heathered
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: white, pattern: none}
@@ -1675,6 +1757,7 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -1685,6 +1768,7 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         back_color: none
         logo: none
@@ -1695,6 +1779,7 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         back_color: none
         logo: none
@@ -1705,6 +1790,7 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, black]
         back_color: none
         logo: none
@@ -1715,6 +1801,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         back_color: none
         logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: [gold, white], pattern: none}
@@ -1725,6 +1812,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         back_color: none
         logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: [black, white], pattern: none}
@@ -1735,6 +1823,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, black]
         back_color: none
         logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: [gold, black], pattern: none}
