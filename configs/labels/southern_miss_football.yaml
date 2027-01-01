@@ -1,0 +1,1742 @@
+# Southern Miss football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  Southern Miss:
+    helmet:
+      1980 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: vegas_gold
+        logo: {name: USM with eagle, location: sides, type: letters, color: vegas_gold}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: vegas_gold}
+        front_bumper_color: white
+        back_bumper_color: white
+        sticker: none
+        pride_sticker: none
+      1982 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, vegas_gold]
+        logo: {name: "EAGLES, underlined", location: sides, type: letters, color: white}
+        number: {location: back, font: Athletic sans-serif, color: white}
+        stripe: {location: front_to_back, style: triple_touching, width: standard, end: plain, color: [vegas_gold, white, vegas_gold]}
+        front_bumper_style: USM
+        front_bumper_color: white
+        front_bumper_text_color: black
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1986 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, vegas_gold]
+        logo: {name: "EAGLES, underlined", location: sides, type: letters, color: white}
+        number: none
+        stripe: {location: front_to_back, style: triple_touching, width: standard, end: plain, color: [vegas_gold, white, vegas_gold]}
+        front_bumper_color: white
+        back_bumper_color: white
+        sticker: {name: "25 (Eric Sorey)", location: right}
+        pride_sticker: none
+      1988 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, vegas_gold]
+        logo: none
+        number: {location: back, font: Athletic sans-serif, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: vegas_gold}
+        front_bumper_style: Blank
+        front_bumper_color: white
+        front_bumper_text_color: none
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: none
+        pride_sticker: none
+      1991 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, vegas_gold]
+        logo: {name: Original Southern Miss wordmark, location: sides, type: letters, color: [white, vegas_gold]}
+        number:
+          - {location: back, font: Condensed sans-serif, color: vegas_gold, versions: [A, B, C]}
+          - {location: back, font: USM, color: white, versions: [D]}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: vegas_gold}
+        front_bumper_style:
+          - {value: Eagles, versions: [Classic Eagles]}
+          - {value: Blank, versions: [Speed Blank]}
+        front_bumper_color:
+          - {value: white, versions: [Classic Eagles]}
+          - {value: black, versions: [Speed Blank]}
+        front_bumper_text_color:
+          - {value: black, versions: [Classic Eagles]}
+          - {value: none, versions: [Speed Blank]}
+        back_bumper_style: Blank
+        back_bumper_color:
+          - {value: white, versions: [A, B, C]}
+          - {value: black, versions: [D]}
+        back_bumper_text_color: none
+        sticker: {name: American flag, versions: [D]}
+        pride_sticker: {shape: Attack Eagle, color: white, versions: [C]}
+      2003 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: tapered, width: standard, end: tapered, color: gold}
+        front_bumper_style:
+          - {value: Attack, versions: [Classic Attack, Speed Attack]}
+          - {value: Eagles, versions: [Classic Eagles, Speed Eagles]}
+          - {value: "11 Brothers", versions: [Speed Brothers, Speedflex Brothers]}
+          - {value: Finish, versions: [Speed Finish]}
+          - {value: A.I.E., versions: [Speedflex AIE]}
+          - {value: "601", versions: [Speedflex Area Code]}
+        front_bumper_color: black
+        front_bumper_text_color:
+          - {value: gold, versions: [Classic Attack, Speed Attack]}
+          - {value: gold, versions: [Classic Eagles, Speed Eagles]}
+          - {value: gold, versions: [Speed Brothers, Speedflex Brothers]}
+          - {value: gold, versions: [Speed Finish]}
+          - {value: white, versions: [Speedflex AIE]}
+          - {value: gold, versions: [Speedflex Area Code]}
+        back_bumper_style:
+          - {value: Blank, versions: [A, B, C, D, E, F, G, H, I, J, K, M, N]}
+          - {value: To The Top, versions: [L]}
+        back_bumper_color: black
+        back_bumper_text_color:
+          - {value: none, versions: [A, B, C, D, E, F, G, H, I, J, K, M, N]}
+          - {value: white, versions: [L]}
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant", versions: [A, B, C, D, E, G, M, N]}
+          - {name: PW (Peter Wilkes), versions: [C]}
+          - {name: DW (Devon Walker), versions: [E]}
+          - {name: "Slive, C-USA", versions: [I]}
+          - {name: OB (OB Bowen), versions: [I]}
+          - {name: Stronger Together, versions: [K]}
+        pride_sticker: {shape: Golden Eagle head, color: white, versions: [A]}
+      2011 Black A:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss wordmark, location: left, type: letters, color: [white, gold]}
+        number: {location: right, font: USM, color: gold}
+        stripe: {location: front_to_back, style: tapered, width: standard, end: tapered, color: gold}
+        front_bumper_style: Attack
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+        pride_sticker: none
+      2011 Black B:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss over feather, location: left, type: letters, color: [white, gold]}
+        number: {location: right, font: USM, color: gold}
+        stripe: {location: front_to_back, style: single, width: thick, end: plain, color: gold}
+        front_bumper_style: Attack
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+        pride_sticker: none
+      2011 Black C:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: gold
+        logo: none
+        number: {location: right, font: USM, color: gold}
+        stripe: none
+        front_bumper_style: Attack
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+        pride_sticker: none
+      2011 Black D:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: gold
+        logo: {name: "SOUTHERN MISS, outline", location: left, type: letters, color: gold}
+        number: {location: right, font: "USM, outline only", color: gold}
+        stripe: none
+        front_bumper_style: Attack
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+        pride_sticker: none
+      2011 Black E:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss wordmark, location: left, type: letters, color: [white, gold]}
+        number: {location: right, font: USM, color: gold}
+        stripe: {location: front_to_back, style: tapered_half, width: standard, end: tapered, color: gold}
+        front_bumper_style: Attack
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+        pride_sticker: none
+      2011 Black F:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Modern Attack Eagle, location: left, type: mascot, color: [gold, black, white]}
+        number: {location: right, font: USM, color: gold}
+        stripe: {location: front_to_back, style: tapered_half, width: standard, end: tapered, color: gold}
+        front_bumper_style: Attack
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+        pride_sticker: none
+      2012 Black America:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        trim_color: [red, white, blue]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [red, white, blue], pattern: flag}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: tapered, width: standard, end: tapered, color: [red, white, blue]}
+        front_bumper_style: Eagles
+        front_bumper_color: black
+        front_bumper_text_color: [red, blue]
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+          - {name: DW (Devon Walker)}
+        pride_sticker: none
+      2012 Gold:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: {name: "USM, large S", location: sides, type: letters, color: black}
+        number: {location: back, font: USM, color: black}
+        stripe: {location: front_to_back, style: triple_touching, width: standard, end: plain, color: [black, white, black]}
+        front_bumper_style: Eagles
+        front_bumper_color: white
+        front_bumper_text_color: white
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant"}
+          - {name: DW (Devon Walker)}
+        pride_sticker: none
+      2013 Gold:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, black]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, black]}
+        number: {location: back, font: USM, color: black}
+        stripe: {location: front_to_back, style: tapered, width: standard, end: tapered, color: black}
+        front_bumper_style: Eagles
+        front_bumper_color: white
+        front_bumper_text_color: white
+        back_bumper_style: Blank
+        back_bumper_color: white
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2015 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: "Southern Miss wordmark, outline", location: sides, type: letters, color: gold}
+        number: {location: back, font: USM, color: white}
+        stripe: none
+        front_bumper_style:
+          - {value: "11 Brothers", versions: [Speed Brothers, Speedflex Brothers]}
+          - {value: Finish, versions: [Speed Finish]}
+          - {value: "601", versions: [Speedflex Area Code]}
+        front_bumper_color: black
+        front_bumper_text_color:
+          - {value: gold, versions: [Speed Brothers, Speedflex Brothers]}
+          - {value: gold, versions: [Speed Finish]}
+          - {value: gold, versions: [Speedflex Area Code]}
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "C-USA, pennant", versions: [A]}
+          - {name: "Slive, C-USA", versions: [C]}
+          - {name: OB (OB Bowen), versions: [C]}
+          - {name: Stronger Together, versions: [E]}
+        pride_sticker: none
+      2016 Black Matte:
+        helmet_finish: matte
+        facemask_finish: matte
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: gold}
+        front_bumper_style: W.G.W.W.D.
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Black Blackout:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Golden Eagle head, location: sides, type: mascot, color: black}
+        number: {location: back, font: USM, color: white}
+        stripe: none
+        front_bumper_style: "11 Brothers"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Black Eagle:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Golden Eagle head, location: sides, type: mascot, color: [gold, white]}
+        number: {location: back, font: USM, color: white}
+        stripe: none
+        front_bumper_style: "11 Brothers"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Black EagleNumber:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Golden Eagle head, location: right, type: mascot, color: [gold, white]}
+        number:
+          - {location: left, font: USM, color: gold}
+          - {location: back, font: USM, color: white}
+        stripe: none
+        front_bumper_style: "11 Brothers"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Black Single:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: gold}
+        front_bumper_style: "11 Brothers"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2017 Black USM:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: USM with eagle, location: sides, type: letters, color: gold}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: gold}
+        front_bumper_style:
+          - {value: "11 Brothers", versions: [Speed Brothers]}
+          - {value: "601", versions: [Speedflex Area Code]}
+        front_bumper_color: black
+        front_bumper_text_color:
+          - {value: gold, versions: [Speed Brothers]}
+          - {value: gold, versions: [Speedflex Area Code]}
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "Slive, C-USA", versions: [B]}
+          - {name: OB (OB Bowen), versions: [B]}
+        pride_sticker: none
+      2018 Black America:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        trim_color: [red, white, blue]
+        logo: {name: Golden Eagle head, location: sides, type: mascot, color: [red, white, blue], pattern: flag}
+        number: {location: back, font: USM, color: white}
+        stripe: none
+        front_bumper_style:
+          - {value: "601", versions: [Speedflex Area Code]}
+          - {value: "11 Brothers", versions: [Speedflex Brothers]}
+        front_bumper_color: black
+        front_bumper_text_color:
+          - {value: gold, versions: [Speedflex Area Code]}
+          - {value: gold, versions: [Speedflex Brothers]}
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag, versions: [B, C]}
+          - {name: "Slive, C-USA", versions: [A]}
+          - {name: OB (OB Bowen), versions: [A]}
+          - {name: Stronger Together, versions: [C]}
+        pride_sticker: none
+      2018 Black Ghost Single:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: "Southern Miss wordmark, outline", location: sides, type: letters, color: gold}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: gold}
+        front_bumper_style: "601"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: "Slive, C-USA"}
+          - {name: OB (OB Bowen)}
+        pride_sticker: none
+      2018 Black NumberEagle:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: Golden Eagle head, location: left, type: mascot, color: [gold, white]}
+        number:
+          - {location: right, font: USM, color: gold}
+          - {location: back, font: USM, color: white}
+        stripe: none
+        front_bumper_style: "601"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: "Slive, C-USA"}
+          - {name: OB (OB Bowen)}
+        pride_sticker: none
+      2019 Black Monotone:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: "Southern Miss wordmark, serif", location: sides, type: letters, color: white}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: white}
+        front_bumper_style: "11 Brothers"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker:
+          - {name: American flag}
+          - {name: Stronger Together, versions: [B]}
+        pride_sticker: none
+      2019 Black USM:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: USM with eagle, location: sides, type: letters, color: gold}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: double, width: standard, end: plain, color: [gold, gold]}
+        front_bumper_style: "11 Brothers"
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: Blank
+        back_bumper_color: black
+        back_bumper_text_color: none
+        sticker: {name: American flag}
+        pride_sticker: none
+      2021 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, black]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black]}
+        number: {location: back, font: USM, color: black}
+        stripe: {location: front_to_back, style: tapered, width: standard, end: tapered, color: black}
+        front_bumper_style: A.I.E.
+        front_bumper_color: white
+        front_bumper_text_color: black
+        back_bumper_style: To The Top
+        back_bumper_color: white
+        back_bumper_text_color: black
+        sticker: {name: American flag}
+        pride_sticker: none
+      2021 White Camo:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        trim_color: [gold, black]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black, white], pattern: camo}
+        number: {location: back, font: USM, color: black}
+        stripe: {location: front_to_back, style: tapered, width: standard, end: tapered, color: black}
+        front_bumper_style: A.I.E.
+        front_bumper_color: white
+        front_bumper_text_color: black
+        back_bumper_style: To The Top
+        back_bumper_color: white
+        back_bumper_text_color: black
+        sticker: {name: American flag}
+        pride_sticker: none
+      2022 Black:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold]}
+        number: {location: back, font: USM, color: black}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [gold, white, gold]}
+        front_bumper_style:
+          - {value: A.I.E., versions: [Speedflex AIE]}
+          - {value: Golden Eagle head, versions: [Speedflex EagleHead]}
+        front_bumper_color: black
+        front_bumper_text_color:
+          - {value: white, versions: [Speedflex AIE]}
+          - {value: gold, versions: [Speedflex EagleHead]}
+        back_bumper_style: To The Top
+        back_bumper_color: black
+        back_bumper_text_color: white
+        sticker:
+          - {name: American flag}
+          - {name: Sun Belt}
+          - {name: MJ 11 (MJ Daniels), versions: [B]}
+        pride_sticker: none
+      2022 White:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, black]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black]}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [black, gold, black]}
+        front_bumper_style:
+          - {value: A.I.E., versions: [Speedflex AIE]}
+          - {value: Golden Eagle head, versions: [Speedflex EagleHead]}
+        front_bumper_color: white
+        front_bumper_text_color:
+          - {value: black, versions: [Speedflex AIE]}
+          - {value: gold, versions: [Speedflex EagleHead]}
+        back_bumper_style: To The Top
+        back_bumper_color: white
+        back_bumper_text_color: black
+        sticker:
+          - {name: American flag}
+          - {name: Sun Belt}
+          - {name: MJ 11 (MJ Daniels), versions: [B]}
+        pride_sticker: none
+      2022 White Camo:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        trim_color: [gold, black]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [gold, black, white], pattern: camo}
+        number: {location: back, font: USM, color: white}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [black, gold, black]}
+        front_bumper_style: A.I.E.
+        front_bumper_color: white
+        front_bumper_text_color: black
+        back_bumper_style: To The Top
+        back_bumper_color: white
+        back_bumper_text_color: black
+        sticker:
+          - {name: American flag}
+          - {name: Sun Belt}
+        pride_sticker: none
+      2024 Black Camo:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Southern Miss wordmark, location: sides, type: letters, color: [white, gold, black], pattern: camo}
+        number: {location: back, font: USM, color: black}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [gold, white, gold]}
+        front_bumper_style:
+          - {value: A.I.E., versions: [Speedflex AIE]}
+          - {value: Golden Eagle head, versions: [Speedflex EagleHead]}
+        front_bumper_color: black
+        front_bumper_text_color:
+          - {value: white, versions: [Speedflex AIE]}
+          - {value: gold, versions: [Speedflex EagleHead]}
+        back_bumper_style: To The Top
+        back_bumper_color: black
+        back_bumper_text_color: white
+        sticker:
+          - {name: American flag}
+          - {name: Sun Belt}
+          - {name: MJ 11 (MJ Daniels), versions: [A]}
+        pride_sticker: none
+      2024 Black USM:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: {name: USM with eagle, location: sides, type: letters, color: gold}
+        number: {location: back, font: USM, color: black}
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [gold, white, gold]}
+        front_bumper_style: A.I.E.
+        front_bumper_color: black
+        front_bumper_text_color: white
+        back_bumper_style: To The Top
+        back_bumper_color: black
+        back_bumper_text_color: white
+        sticker:
+          - {name: American flag}
+          - {name: Sun Belt}
+          - {name: MJ 11 (MJ Daniels)}
+        pride_sticker: none
+      2026 Black EagleNumber:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: black
+        manufacturer: none
+        event: none
+        pattern: none
+        trim_color: white
+        logo: {name: Golden Eagle head, location: right, type: mascot, color: white}
+        number: {location: left, font: "USM, outline only", color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: white}
+        front_bumper_style: Golden Eagle head
+        front_bumper_color: black
+        front_bumper_text_color: gold
+        back_bumper_style: To The Top
+        back_bumper_color: black
+        back_bumper_text_color: white
+        sticker:
+          - {name: American flag}
+          - {name: Sun Belt}
+        pride_sticker: none
+    jersey:
+      2003 Black:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: white, color: gold, pattern: none}
+        sleeve_number: {location: shoulder, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: white, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: white}
+        collar_style: v_neck
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2003 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
+        sleeve_number: {location: shoulder, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: gold, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2008 Gold:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: {location: shoulder, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: white, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, pennant", color: [gold, black]}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2009 Black:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [black, gold]}
+        number: {location: both, font: USM, style: single, outline_color: gold, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: gold, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
+        stripe: {location: chest, style: piping, color: gold, pattern: none}
+        patch: {name: "C-USA, pennant", color: [gold, white]}
+        collar_style: v_neck
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2009 Gold:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [gold, black]}
+        number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: white, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: {location: chest, style: piping, color: black, pattern: none}
+        patch: {name: "C-USA, pennant", color: [gold, black]}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2009 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [gold, black]}
+        number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: gold, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: {location: chest, style: piping, color: black, pattern: none}
+        patch: {name: "C-USA, pennant", color: [gold, black]}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2012 White Throwback:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: Block, style: none, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: {location: shoulder, style: triple_touching, color: [gold, black, gold], pattern: none}
+        patch: {name: "C-USA, pennant", color: [gold, black]}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: [black, gold, black]
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: [black, gold, black]
+        shoulder_color: none
+        sleeve_cap_color: black
+        sleeve_cap_style: solid
+      2013 Black:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: USM, style: none, color: white, pattern: scratch}
+        sleeve_number: {location: sleeve, font: USM, style: none, pattern: scratch}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
+        stripe:
+          - {location: shoulder, style: triple_touching, color: [white, gold, white], pattern: none}
+          - {location: side, style: panel, color: gold, pattern: none}
+          - {location: chest, style: piping, color: white, pattern: none}
+        patch: {name: "C-USA, wordmark", color: white}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2013 Gold:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white, camo]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe:
+          - {location: side, style: panel, color: camo, pattern: camo}
+          - {location: chest, style: piping, color: black, pattern: none}
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: v_neck
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: camo
+        sleeve_cap_style: solid
+      2013 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM, style: none, color: black, pattern: scratch}
+        sleeve_number: {location: sleeve, font: USM, style: none, pattern: scratch}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe:
+          - {location: shoulder, style: triple_touching, color: [black, gold, black], pattern: none}
+          - {location: side, style: panel, color: gold, pattern: none}
+          - {location: chest, style: piping, color: black, pattern: none}
+        patch: {name: "C-USA, wordmark", color: gold}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2015 Black:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: gold}
+        event: none
+        pattern: none
+        trim_color: [dark_gray, gold]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: gold, color: dark_gray, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: gold}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: dark_gray
+        sleeve_cap_style: solid
+      2015 White:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: black
+        sleeve_cap_style: solid
+      2017 Black Throwback:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: vegas_gold}
+        event: none
+        pattern: none
+        trim_color: [vegas_gold, white]
+        logo: {name: Attack Eagle, location: sleeves, type: mascot, color: [vegas_gold, white]}
+        number: {location: both, font: Block, style: shadow, outline_color: white, color: vegas_gold, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: Condensed slab, style: single, outline_color: white, color: vegas_gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
+        stripe: {location: sleeve, style: double_bordered, color: [vegas_gold, vegas_gold, white], pattern: none}
+        patch: {name: "C-USA, wordmark", color: vegas_gold}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2017 Gold:
+        manufacturer: russell
+        maker_logo: {style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: black
+        sleeve_cap_style: solid
+      2018 Black A:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit
+        event: none
+        pattern: primeknit
+        trim_color: [gold, white]
+        logo: none
+        number: {location: both, font: USM Rounded, style: single, outline_color: white, color: gold, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: gold}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2018 Black B:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit
+        event: none
+        pattern: primeknit
+        trim_color: [dark_gray, gold, white]
+        logo: none
+        number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: dark_gray, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: gold}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2018 White:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: black}
+        template: Adidas Primeknit
+        event: none
+        pattern: primeknit
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2019 Gold:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit
+        event: none
+        pattern: primeknit
+        trim_color: [black, dark_gray]
+        logo: none
+        number: {location: both, font: USM Rounded, style: single, outline_color: dark_gray, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: dark_gray, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: v_neck
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gold
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2019 Gray:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit A1
+        event: none
+        pattern: heathered
+        trim_color: white
+        logo: none
+        number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: none, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: white, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: [black, white]}
+        collar_style: crew
+        collar_color: dark_gray
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: dark_gray
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2020 White:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: black}
+        template: Adidas Primeknit A1
+        event: none
+        pattern: primeknit_a1
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: none
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: crew
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2021 Black:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit A1
+        event: none
+        pattern: primeknit_a1
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Wide sans-serif, style: none, color: gold, pattern: none}
+        stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
+        patch: {name: "C-USA, wordmark", color: gold}
+        collar_style: crew
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          SBC:
+            patch: {name: Sun Belt, color: gold}
+      2021 Gold:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: white}
+        template: Adidas Primeknit A1
+        event: none
+        pattern: primeknit_a1
+        trim_color: [white, black]
+        logo: none
+        number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back:
+          - {font: Wide sans-serif, style: none, color: black, pattern: none, seasons: "2021 to 2022"}
+          - {font: Condensed sans-serif, style: none, color: black, pattern: none, seasons: "2023 on"}
+        stripe: {location: sleeve, style: double, color: [white, black], pattern: none}
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: crew
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          SBC:
+            patch: {name: Sun Belt, color: black}
+      2021 White:
+        manufacturer: adidas
+        maker_logo: {style: with_text, color: black}
+        template: Adidas Primeknit A1
+        event: none
+        pattern: primeknit_a1
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM Rounded, style: none, color: black, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back:
+          - {font: Wide sans-serif, style: none, color: black, pattern: none, seasons: "2021 to 2022"}
+          - {font: Condensed sans-serif, style: none, color: black, pattern: none, seasons: "2023 on"}
+        stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
+        patch: {name: "C-USA, wordmark", color: black}
+        collar_style: crew
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          SBC:
+            patch: {name: Sun Belt, color: [black, gold]}
+      2023 Black:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: white}
+        template: Adidas Primeknit A1 Ghost
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
+        stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
+        patch: {name: Sun Belt, color: gold}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 White:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: black}
+        template: Adidas Primeknit A1 Ghost
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM Rounded, style: none, color: black, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
+        patch: {name: Sun Belt, color: [black, gold]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 Black:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: white}
+        template: Adidas Adizero Chaos
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: gold, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
+        stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
+        patch: {name: Sun Belt, color: white}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 Gold:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: black}
+        template: Adidas Adizero Chaos
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: white, color: black, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: {location: sleeve, style: double, color: [white, black], pattern: none}
+        patch: {name: Sun Belt, color: [black, white]}
+        collar_style: v_neck
+        collar_color: gold
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          For Life:
+            patch:
+              - {name: Sun Belt, color: [black, white]}
+              - {name: For Life}
+      2026 Black:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: white}
+        template: Adidas Adizero Electric
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: gold, color: white, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
+        stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
+        patch:
+          - {name: Sun Belt, color: white}
+          - {name: For Life}
+        collar_style: v_neck
+        collar_color: black
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: black
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2026 White:
+        manufacturer: adidas
+        maker_logo: {style: logo_only, color: black}
+        template: Adidas Adizero Electric
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        logo: none
+        number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
+        sleeve_number: none
+        wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: gold, pattern: none}
+        wording_on_back: none
+        name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
+        stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
+        patch:
+          - {name: Sun Belt, color: black}
+          - {name: For Life}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      2003 Black:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        back_color: none
+        logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, white], pattern: none}
+        wording: none
+        stripe: none
+      2003 Gold:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        back_color: none
+        logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
+        wording: none
+        stripe: none
+      2006 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [gold, black]
+        back_color: none
+        logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
+        wording: none
+        stripe: none
+      2009 Black:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        back_color: none
+        logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: tapered, width: standard, end: plain, color: gold, pattern: none}
+      2009 Gold:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        back_color: none
+        logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [black, gold], pattern: none}
+        wording: none
+        stripe: {location: side, style: tapered, width: standard, end: plain, color: black, pattern: none}
+      2009 White:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        back_color: none
+        logo: {name: Original Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
+        wording: none
+        stripe: {location: side, style: tapered, width: standard, end: plain, color: black, pattern: none}
+      2012 Gold:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [black, white, black], pattern: none}
+      2013 Black:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [white, gold]
+        back_color: gold
+        logo: none
+        wording: none
+        stripe: {location: side, style: bordered, width: standard, end: plain, color: [black, white, black], pattern: none}
+      2013 White:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, gold]
+        back_color: gold
+        logo: none
+        wording: none
+        stripe: {location: side, style: bordered, width: standard, end: plain, color: [white, black, white], pattern: none}
+      2015 Black:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: gold}
+        event: none
+        pattern: none
+        trim_color: gold
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2016 White:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2017 Gold:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: plain, color: black, pattern: none}
+      2017 Vegas Gold:
+        manufacturer: russell
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2018 Black:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: primeknit
+        trim_color: white
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2018 Gold A:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: white}
+        event: none
+        pattern: primeknit
+        trim_color: white
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2018 Gold B:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: primeknit
+        trim_color: [black, white]
+        back_color: none
+        logo: {name: Golden Eagle head, location: left_hip, type: mascot, color: [black, gold, white], pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: plain, color: black, pattern: none}
+      2018 White:
+        manufacturer: adidas
+        maker_logo: {location: right_hip, style: with_text, color: black}
+        event: none
+        pattern: primeknit
+        trim_color: [black, gold]
+        back_color: none
+        logo: {name: Golden Eagle head, location: left_hip, type: mascot, color: [gold, black], pattern: none}
+        wording: none
+        stripe: {location: side, style: single, width: thick, end: plain, color: black, pattern: none}
+      2019 Gray:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: white}
+        event: none
+        pattern: heathered
+        trim_color: white
+        back_color: none
+        logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: white, pattern: none}
+        wording: none
+        stripe: none
+      2020 White:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: black
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2021 Black:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [gold, white], pattern: none}
+      2021 Gold:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: white}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [black, white], pattern: none}
+      2021 White:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: with_text, color: black}
+        event: none
+        pattern: none
+        trim_color: [gold, black]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: tapered, color: [gold, black], pattern: none}
+      2025 Black:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        trim_color: [gold, white]
+        back_color: none
+        logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: [gold, white], pattern: none}
+        wording: none
+        stripe: none
+      2025 Gold:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [black, white]
+        back_color: none
+        logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: [black, white], pattern: none}
+        wording: none
+        stripe: none
+      2026 White:
+        manufacturer: adidas
+        maker_logo: {location: left_hip, style: logo_only, color: black}
+        event: none
+        pattern: none
+        trim_color: [gold, black]
+        back_color: none
+        logo: {name: Golden Eagle head, location: right_hip, type: mascot, color: [gold, black], pattern: none}
+        wording: none
+        stripe: none
