@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo:
           - {name: Skull and crossbones, location: sides, type: symbol, color: [white, black], versions: [A, C]}
@@ -33,6 +34,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, red]
         logo:
           - {name: Lion head, location: sides, type: mascot, color: [black, red]}
@@ -54,6 +56,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
         number: {location: back, font: Block, color: silver}
@@ -73,6 +76,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
         number: {location: back, font: Block, color: red}
@@ -92,6 +96,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
         number: {location: back, font: Block, color: silver}
@@ -111,6 +116,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white, red]
         logo: none
         number: {location: right, font: Condensed sans-serif, color: black}
@@ -130,6 +136,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
         number: {location: back, font: Block, color: red}
@@ -149,6 +156,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: gap, gap_color: white, outline_color: black, color: [silver, black, white]}
         number: {location: back, font: Block, color: silver}
@@ -168,6 +176,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, red, white]
         logo:
           - {name: Skull and crossbones, location: sides, type: symbol, color: [silver, black]}
@@ -189,6 +198,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, white]
         logo: {name: Skull and crossbones, location: sides, type: symbol, color: [silver, black]}
         number: {location: back, font: Block, color: white}
@@ -208,6 +218,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: "Detroit Lion, outline", location: sides, type: mascot, color: red}
         number: {location: back, font: Block, color: [black, red]}
@@ -227,6 +238,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Detroit Lion, location: right, type: mascot, color: [silver, black]}
         number: {location: left, font: Condensed sans-serif, color: black}
@@ -246,6 +258,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
         number: {location: back, font: Block, color: silver}
@@ -265,6 +278,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
         number: {location: back, font: Block, color: red}
@@ -284,6 +298,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: gap, gap_color: white, outline_color: black, color: [silver, black, white]}
         number: {location: back, font: Block, color: silver}
@@ -303,6 +318,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: single, outline_color: black, color: [silver, black]}
         number: {location: back, font: Block, color: black}
@@ -322,6 +338,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: single, outline_color: black, color: [silver, black]}
         number: {location: back, font: Block, color: black}
@@ -341,6 +358,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: silver, outline_color: black, color: [red, black, silver]}
         number: {location: back, font: Block, color: black}
@@ -360,6 +378,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: silver, outline: single, outline_color: black, color: [silver, black]}
         number: {location: back, font: Block, color: black}
@@ -379,6 +398,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
         number: {location: back, font: Block, color: silver}
@@ -398,6 +418,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, red]
         logo:
           - {name: Skull and crossbones, location: front, type: symbol, color: [silver, black]}
@@ -419,6 +440,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: {name: Detroit Lion, location: sides, type: mascot, color: [silver, black]}
         number: {location: back, font: Block, color: silver}
@@ -438,6 +460,7 @@ football:
         manufacturer: none
         event: none
         pattern: gradient
+        pattern_color: [black, silver]
         trim_color: [silver, red]
         logo: {name: SCOOBA TECH, location: sides, type: letters, color: [silver, red]}
         number: {location: back, font: Block, color: silver}
@@ -457,6 +480,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: white, outline: none, color: white}
         number: {location: back, font: Block, color: white}
@@ -476,6 +500,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo:
           - {name: Skull and crossbones, location: sides, type: symbol, color: [white, black]}
@@ -497,6 +522,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white]}
         number: {location: back, font: Block, color: red}
@@ -516,6 +542,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo:
           - {name: "Skull and crossbones, Mississippi", location: sides, type: symbol, color: [white, black], versions: [A, C]}
@@ -538,6 +565,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         logo: {name: "Skull and crossbones, Mississippi", location: sides, type: symbol, color: [black, white]}
         number: {location: back, font: Block, color: black}
@@ -557,6 +585,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: red
         logo:
           - {name: Interlocking EM, location: sides, type: letters, letter_color: red, outline: none, color: red}
@@ -578,6 +607,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: {name: Script "Scooba", location: sides, type: script, color: white}
         number: {location: back, font: Block, color: white}
@@ -597,6 +627,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         logo: {name: "Skull and crossbones, Mississippi", location: sides, type: symbol, color: [black, white]}
         number: {location: back, font: Block, color: black}
@@ -615,6 +646,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo: {name: Five stars, location: chest, type: symbol, color: white}
         number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
@@ -638,6 +670,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: white, pattern: none}
@@ -661,6 +694,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: chest, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, white, black]}
         number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
@@ -686,6 +720,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo: {name: Five stars, location: upper_back, type: symbol, color: white}
         number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
@@ -709,6 +744,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
@@ -733,6 +769,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
@@ -757,6 +794,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         logo: {name: Interlocking EM, location: front_collar, type: letters, letter_color: white, outline: single, outline_color: black, color: [white, black]}
         number: {location: both, font: Block, style: single, outline_color: white, color: black, pattern: none}
@@ -781,6 +819,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: front_collar, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, white, black]}
         number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
@@ -804,6 +843,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
@@ -828,6 +868,7 @@ football:
         template: Adidas Shockweb
         event: none
         pattern: shockweb
+        pattern_color: none
         trim_color: [white, red]
         logo:
           - {name: Skull and crossbones, location: sleeves, type: symbol, color: [white, black]}
@@ -854,6 +895,7 @@ football:
         template: Adidas Shockweb
         event: none
         pattern: shockweb
+        pattern_color: none
         trim_color: [black, red]
         logo: none
         number: {location: both, font: Red Zone, style: single, outline_color: red, color: black, pattern: none}
@@ -878,6 +920,7 @@ football:
         template: Adidas Shockweb
         event: none
         pattern: shockweb
+        pattern_color: none
         trim_color: [black, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: black, pattern: none}
@@ -902,6 +945,7 @@ football:
         template: Adidas Shockweb
         event: none
         pattern: shockweb
+        pattern_color: none
         trim_color: red
         logo: none
         number: {location: both, font: Block, style: none, color: red, pattern: none}
@@ -926,6 +970,7 @@ football:
         template: Adidas Shockweb
         event: none
         pattern: shockweb
+        pattern_color: none
         trim_color: [silver, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
@@ -950,6 +995,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: silver
         logo: none
         number: {location: both, font: Block, style: none, color: silver, pattern: none}
@@ -974,6 +1020,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [white, red]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
@@ -998,6 +1045,7 @@ football:
         template: Adidas Shockweb
         event: none
         pattern: shockweb
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -1022,6 +1070,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [white, red]
         logo: {name: Five stars, location: chest, type: symbol, color: red}
         number: {location: both, font: Block, style: gap, outline_color: red, color: white, pattern: none}
@@ -1046,6 +1095,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: [silver, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
@@ -1070,6 +1120,7 @@ football:
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -1094,6 +1145,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo:
           - {name: Skull and crossbones, location: sleeves, type: symbol, color: [white, black]}
@@ -1120,6 +1172,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: red
         logo: none
         number: {location: both, font: Block, style: none, color: red, pattern: none}
@@ -1144,6 +1197,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         logo: {name: Interlocking EM, location: upper_back, type: letters, letter_color: black, outline: single, outline_color: white, color: [black, white]}
         number: {location: both, font: Block, style: single, outline_color: white, color: black, pattern: none}
@@ -1168,6 +1222,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         logo: {name: Skull and crossbones, location: upper_back, type: symbol, color: [black, white]}
         number: {location: both, font: Block, style: none, color: black, pattern: none}
@@ -1192,6 +1247,7 @@ football:
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -1216,6 +1272,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
         back_color: none
         logo: none
@@ -1226,6 +1283,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1236,6 +1294,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         back_color: none
         logo: none
@@ -1246,6 +1305,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
         back_color: none
         logo: none
@@ -1256,6 +1316,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         back_color: none
         logo: none
@@ -1266,6 +1327,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         back_color: none
         logo: none
@@ -1276,6 +1338,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [black, white]
         back_color: none
         logo: none
@@ -1286,6 +1349,7 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -1296,6 +1360,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: red}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: red
         back_color: none
         logo: none
@@ -1306,6 +1371,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1316,6 +1382,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1326,6 +1393,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, black]
         back_color: none
         logo: none
@@ -1336,6 +1404,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -1346,6 +1415,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: red}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         back_color: none
         logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white], pattern: none}
@@ -1356,6 +1426,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1366,6 +1437,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1376,6 +1448,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [white, red]
         back_color: none
         logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: white, outline: gap, gap_color: black, outline_color: red, color: [white, red, black], pattern: none}
@@ -1386,6 +1459,7 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, red, black]
         back_color: none
         logo: {name: Interlocking EM, location: left_hip, type: letters, letter_color: silver, outline: gap, gap_color: white, outline_color: red, color: [silver, red, white], pattern: none}
@@ -1396,6 +1470,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
         back_color: none
         logo: none
@@ -1406,6 +1481,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: red}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         back_color: none
         logo: {name: Interlocking EM, location: right_hip, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, black, white], pattern: none}
@@ -1416,6 +1492,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: black
         back_color: none
         logo: none
@@ -1426,6 +1503,7 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, black]
         back_color: none
         logo: none
