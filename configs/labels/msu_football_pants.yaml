@@ -517,6 +517,7 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: gold}
         event: Egg Bowl
         pattern: gradient
+        pattern_color: [maroon, black]
         trim_color: [gold, black]
         back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: gold, banner_color: black, outline: single, outline_color: gold, color: [gold, black], pattern: none}

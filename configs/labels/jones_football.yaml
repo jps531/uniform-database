@@ -424,6 +424,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: camo
+        pattern_color: [gray, light_gray, dark_gray]
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}

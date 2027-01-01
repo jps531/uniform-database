@@ -460,6 +460,7 @@ football:
         manufacturer: none
         event: none
         pattern: gradient
+        pattern_color: [black, silver]
         trim_color: [silver, red]
         logo: {name: SCOOBA TECH, location: sides, type: letters, color: [silver, red]}
         number: {location: back, font: Block, color: silver}
