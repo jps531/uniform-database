@@ -642,6 +642,7 @@ football:
         event: none
         pattern: none
         trim_color: none
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -651,6 +652,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -660,6 +662,7 @@ football:
         event: none
         pattern: none
         trim_color: black
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -669,6 +672,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -678,6 +682,7 @@ football:
         event: none
         pattern: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -687,6 +692,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -696,6 +702,7 @@ football:
         event: none
         pattern: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
@@ -705,6 +712,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: tapered, color: [white, white], pattern: none}
@@ -714,6 +722,7 @@ football:
         event: none
         pattern: none
         trim_color: [maroon, white]
+        back_color: none
         logo: {name: Interlocking RHS, location: right_hip, type: letters, letter_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: none}
         wording: none
         stripe: {location: side, style: vapor_pro, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
@@ -723,6 +732,7 @@ football:
         event: none
         pattern: none
         trim_color: [maroon, dark_gray]
+        back_color: none
         logo: {name: Interlocking RHS, location: right_hip, type: letters, letter_color: maroon, outline: none, color: maroon, pattern: none}
         wording: none
         stripe: {location: side, style: vapor_pro, width: standard, end: plain, color: [maroon, dark_gray, maroon], pattern: none}
@@ -732,6 +742,7 @@ football:
         event: none
         pattern: none
         trim_color: [maroon, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
@@ -741,6 +752,7 @@ football:
         event: none
         pattern: none
         trim_color: [white, black, brown]
+        back_color: none
         logo: {name: Lion with RHS, location: left_hip, type: mascot, color: [brown, maroon, white], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, black, white], pattern: none}
@@ -750,6 +762,7 @@ football:
         event: none
         pattern: none
         trim_color: [maroon, black, brown]
+        back_color: none
         logo: {name: Lion with RHS, location: left_hip, type: mascot, color: [brown, maroon, white], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, black, maroon], pattern: none}

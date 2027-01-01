@@ -655,6 +655,7 @@ football:
         event: none
         pattern: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -664,6 +665,7 @@ football:
         event: none
         pattern: none
         trim_color: navy
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -673,6 +675,7 @@ football:
         event: none
         pattern: none
         trim_color: navy
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: piping, width: standard, end: plain, color: navy, pattern: none}
@@ -682,6 +685,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: tapered, color: [navy, gold, navy], pattern: none}
@@ -691,6 +695,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: tapered, width: standard, end: plain, color: [navy, gold], pattern: none}
@@ -700,6 +705,7 @@ football:
         event: none
         pattern: none
         trim_color: navy
+        back_color: none
         logo: none
         wording: {text: MGCCC, location: left_leg, font: Boulder, style: none, color: navy, pattern: none}
         stripe: none
@@ -709,6 +715,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, white]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: none, color: [navy, white], pattern: none}
         wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
         stripe: none
@@ -718,6 +725,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, white, gold]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
         wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
         stripe: none
@@ -727,6 +735,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, gold]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
         wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
         stripe: none
@@ -736,6 +745,7 @@ football:
         event: none
         pattern: none
         trim_color: [gold, white]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: gold, banner_color: white, outline: single, outline_color: white, color: [gold, white, navy], pattern: none}
         wording: none
         stripe: none
@@ -745,6 +755,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, white, gold]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
         wording: none
         stripe: none
@@ -754,6 +765,7 @@ football:
         event: none
         pattern: none
         trim_color: [powder, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [powder, gold, powder], pattern: none}

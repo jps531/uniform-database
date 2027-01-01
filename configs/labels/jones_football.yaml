@@ -596,6 +596,7 @@ football:
         event: none
         pattern: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [cardinal, cardinal], pattern: none}
@@ -605,6 +606,7 @@ football:
         event: none
         pattern: none
         trim_color: [cardinal, gold, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -614,6 +616,7 @@ football:
         event: none
         pattern: none
         trim_color: [cardinal, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -623,6 +626,7 @@ football:
         event: none
         pattern: none
         trim_color: [cardinal, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -632,6 +636,7 @@ football:
         event: none
         pattern: none
         trim_color: [gold, cardinal, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: tapered, width: thick, end: plain, color: [gold, cardinal], pattern: none}
@@ -641,6 +646,7 @@ football:
         event: none
         pattern: none
         trim_color: [cardinal, white, gold]
+        back_color: none
         logo: {name: Curved JC, location: right_hip, type: letters, color: [gold, cardinal, white], pattern: none}
         wording: none
         stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [cardinal, white, gold, white, cardinal], pattern: none}
@@ -650,6 +656,7 @@ football:
         event: none
         pattern: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -659,6 +666,7 @@ football:
         event: none
         pattern: none
         trim_color: [cardinal, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -668,6 +676,7 @@ football:
         event: none
         pattern: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: standard, end: plain, color: cardinal, pattern: none}
@@ -677,6 +686,7 @@ football:
         event: none
         pattern: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: standard, end: plain, color: cardinal, pattern: none}
@@ -686,6 +696,7 @@ football:
         event: none
         pattern: none
         trim_color: cardinal
+        back_color: none
         logo: {name: Angular JC, location: right_hip, type: letters, color: [vegas_gold, cardinal], pattern: none}
         wording: none
         stripe: none
@@ -695,6 +706,7 @@ football:
         event: none
         pattern: none
         trim_color: [vegas_gold, white]
+        back_color: none
         logo: {name: Angular JC, location: right_hip, type: letters, color: [vegas_gold, cardinal, white], pattern: none}
         wording: none
         stripe: none

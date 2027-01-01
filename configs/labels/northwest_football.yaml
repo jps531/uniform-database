@@ -600,6 +600,7 @@ football:
         event: none
         pattern: none
         trim_color: [white, red]
+        back_color: none
         logo: {name: Block N, location: left_hip, type: letters, color: [white, red], pattern: none}
         wording: none
         stripe: none
@@ -609,6 +610,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, red]
+        back_color: none
         logo: {name: Block N, location: left_hip, type: letters, color: [navy, red], pattern: none}
         wording: none
         stripe: none
@@ -618,6 +620,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, white]
+        back_color: none
         logo: {name: Ranger Star, location: left_hip, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy], pattern: none}
         wording: none
         stripe: none
@@ -627,6 +630,7 @@ football:
         event: none
         pattern: none
         trim_color: [red, navy]
+        back_color: none
         logo: {name: Ranger Star, location: left_hip, type: symbol, star_color: red, outline: single, outline_color: navy, color: [red, navy], pattern: none}
         wording: none
         stripe: none
@@ -636,6 +640,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, white, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy], pattern: none}
@@ -645,6 +650,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [navy, red, navy], pattern: none}
@@ -654,6 +660,7 @@ football:
         event: none
         pattern: none
         trim_color: [white, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [white, red, white], pattern: none}
@@ -663,6 +670,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [navy, white, navy], pattern: none}
@@ -672,6 +680,7 @@ football:
         event: none
         pattern: none
         trim_color: [navy, white, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy], pattern: none}

@@ -498,3 +498,4 @@ slots:
         color: { label: Stripe color, values: colors, many: true, order: "front to back, or top to bottom" }
         pattern: { label: Pattern inside the stripe, values: *inside }
     belt_color: { label: Belt color, values: colors }
+    back_color: { label: Back color, values: colors }       # where the whole back isn't the front's
