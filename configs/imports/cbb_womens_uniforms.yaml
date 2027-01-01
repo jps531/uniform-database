@@ -57,6 +57,7 @@ programs:
     later:
       2026-12-20: 111  # at Davidson: 2027 black uniforms
       2026-12-28: 109  # Jackson State: 2027 white uniforms
+      2026-12-31: 111  # at Missouri: 2027 black uniforms
     event_patches: jersey
     event_patches_from: 2006
     patches:

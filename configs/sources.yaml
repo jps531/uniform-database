@@ -281,6 +281,14 @@ sources:
       The score of a 2026-27 game Wikipedia's season page didn't have yet
       (Jackson State, December 28, 2026).
     retrieved: 2026-12-29
+  missouri-womens-basketball-recaps:
+    name: Missouri women's basketball game recaps
+    publisher: Missouri Athletics
+    url: https://mutigers.com/news/2026/12/31/womens-basketball-vs-mississippi-state-recap
+    used_for: >-
+      The score of Mississippi State women's basketball's game at Missouri on
+      December 31, 2026, which Wikipedia's season page didn't have yet.
+    retrieved: 2026-12-31
   msu-softball-record-book:
     name: Mississippi State Softball 2026 Record Book
     publisher: Mississippi State Athletics

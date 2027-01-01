@@ -117,11 +117,12 @@ decisions:
   - { team: Mississippi State, date: 2022-11-25, opponent: Georgetown, field: opponent, keep: legacy }
   - { team: Mississippi State, date: 2022-12-19, opponent: Old Dominion, field: opponent, keep: legacy }
 
-# Scores Wikipedia's page didn't have yet, ours first, from hailstate.com's
-# recap of the game. Harmless once the page has the same one; the import
+# Scores Wikipedia's page didn't have yet, ours first, from a school's own
+# recap of the game: hailstate.com's, or mutigers.com's for Missouri. Harmless once the page has the same one; the import
 # stops if it has another.
 scores:
   - { team: Mississippi State, date: 2026-12-28, opponent: Jackson State, score: [85, 44] }
+  - { team: Mississippi State, date: 2026-12-31, opponent: Missouri, score: [81, 69] }
 
 # The guides' names for a team that configs/teams.yaml can't take as an
 # alias, read as the teams.yaml name given: misspellings, and Howard
