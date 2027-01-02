@@ -39,6 +39,7 @@ slots:
       values:                         # of the whole piece: its fabric's, or printed on it
         pinstripes: Pinstripes
         camo: Camo
+        realtree_camo: Realtree Camo  # a photo-like print of Realtree's; Ole Miss
         tonal: Tone-on-tone
         gradient: Gradient            # one color fading into another
         perforations: Perforations
@@ -64,7 +65,7 @@ slots:
         - Whiteout
     manufacturer:
       label: Manufacturer
-      values: { adidas: adidas, apex: Apex, bsn: BSN, nike: Nike, riddell: Riddell, russell: Russell, under_armour: Under Armour, wilson: Wilson }
+      values: { adidas: adidas, apex: Apex, bsn: BSN, nike: Nike, riddell: Riddell, russell: Russell, sports_belle: Sports Belle, under_armour: Under Armour, wilson: Wilson }
 
   helmet:
     logo:                             # a filter by logo means the one on the side, unless it says otherwise
@@ -80,6 +81,7 @@ slots:
             - Bobcat over JC
             - Bulldog head
             - Bulldog outline
+            - Colonel Reb             # Ole Miss, 1979
             - Curved JC               # Jones, 2014-18
             - Detroit Lion            # EMCC's lion, like the Detroit Lions'
             - Detroit Lion, outline
@@ -115,6 +117,7 @@ slots:
             - Ranger Star             # Northwest, 2014 on
             - SCOOBA TECH
             - Script "Cats"
+            - Script "Ole Miss", stacked   # on two lines
             - Script "Scooba"
             - Script "State"
             - Skull and crossbones
@@ -236,11 +239,12 @@ slots:
         - 11 Brothers
         - "601"                         # Hattiesburg's area code
         - Golden Eagle head
+        - REBS
     front_bumper_color: { label: Front bumper color, values: colors }
     front_bumper_text_color: { label: Front bumper lettering color, values: colors, many: true, order: left to right }   # or its picture's
     back_bumper_style:
       label: Back bumper
-      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College, Rangers, Choctaws, To The Top]
+      values: [Blank, Bulldogs, Dawgs, Hail State, G.V. "Sonny" Montgomery, Jones College, Rangers, Choctaws, To The Top, Script "Ole Miss", HOTTY TODDY]
     back_bumper_color: { label: Back bumper color, values: colors }
     back_bumper_text_color: { label: Back bumper lettering color, values: colors, many: true, order: left to right }
     sticker:
@@ -255,6 +259,7 @@ slots:
             - American flag, gold
             - Army National Guard
             - C-USA, pennant
+            - CA 91 (Corey Adams)
             - DN (Dave Nichol)
             - DW (Devon Walker)
             - Hail State, Mississippi
@@ -265,6 +270,7 @@ slots:
             - Mississippi outline
             - MJ (Keith Joseph Jr.)
             - MJ 11 (MJ Daniels)
+            - Monte Kiffin            # his silhouette
             - MR (M'Kayla Robinson)
             - Montgomery Foundation
             - Navy emblem
@@ -330,7 +336,7 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts [90s Nike, Air Force Block, Blacksburg, Block, Bold sans-serif, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Invader, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Thick Block, Tucson, USM, USM Italic, USM Rounded, USM Serif, Vapor Strike, Vapor Strike Italic, Wide sans-serif] }
+        font: { label: Number font, values: &fonts ["'00s Block", "'10s Block", 90s Nike, Air Force Block, Blacksburg, Block, Bold sans-serif, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Invader, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Thick Block, Tucson, USM, USM Italic, USM Rounded, USM Serif, Vapor Strike, Vapor Strike Italic, Wide sans-serif] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:
@@ -391,6 +397,7 @@ slots:
             - Original Golden Eagle head
             - Original Interlocking MC
             - Ranger over N
+            - Script "Ole Miss"
             - Script "State"
             - Skull and crossbones
             - State banner over Mississippi
@@ -520,7 +527,7 @@ slots:
     wording:
       label: Lettering
       parts:
-        text: { label: What the pants say, values: [BULLDOGS, MGCCC, MISSISSIPPI STATE, Spirit of G.V. "Sonny" Montgomery] }
+        text: { label: What the pants say, values: [BULLDOGS, MGCCC, MISSISSIPPI STATE, REBELS, Spirit of G.V. "Sonny" Montgomery] }
         location:
           label: Lettering location
           values: { both_legs: Both legs, right_leg: Right leg, left_leg: Left leg, right_hip: Right hip, left_hip: Left hip }
