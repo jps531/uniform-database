@@ -222,7 +222,7 @@ baseball:
         pattern: camo
         pattern_color: [beige, brown]
         trim_color: [white, beige]
-        logo: {name: M over S, type: letters, outline: none, color: white}
+        logo: {name: Bold M over S, type: letters, outline: none, color: white}
         stripe: none
         front_panel_color: none
         bill_color: camo
