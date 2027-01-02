@@ -39,6 +39,7 @@ slots:
       values:                         # of the whole piece: its fabric's, or printed on it
         pinstripes: Pinstripes
         camo: Camo
+        mossy_oak_camo: Mossy Oak Camo   # Mossy Oak's, also photo-like; Mississippi State baseball, 2016
         realtree_camo: Realtree Camo  # a photo-like print of Realtree's; Ole Miss
         tonal: Tone-on-tone
         gradient: Gradient            # one color fading into another
@@ -54,19 +55,22 @@ slots:
       values:
         - 25th Anniversary of 1998 SEC West Championship Team
         - Blackout
+        - Boston Strong
         - Breast Cancer Awareness
         - "Dowsing x Bell: 50 Years"
         - Egg Bowl
         - Mike Leach memorial
         - Military Appreciation
+        - Mother's Day
         - Patriots
         - Scott Field at Davis Wade Stadium 100 Years
         - Snow Bowl
+        - St. Patrick's Day
         - TK Martin Appreciation
         - Whiteout
     manufacturer:
       label: Manufacturer
-      values: { adidas: adidas, apex: Apex, bsn: BSN, nike: Nike, riddell: Riddell, russell: Russell, sports_belle: Sports Belle, under_armour: Under Armour, wilson: Wilson }
+      values: { adidas: adidas, apex: Apex, bsn: BSN, new_era: New Era, nike: Nike, riddell: Riddell, russell: Russell, sports_belle: Sports Belle, under_armour: Under Armour, wilson: Wilson }
 
   helmet:
     logo:                             # a filter by logo means the one on the side, unless it says otherwise
@@ -300,9 +304,22 @@ slots:
     logo:
       label: Logo
       parts:
-        name: { label: Logo name, values: {} }
+        name:
+          label: Logo name
+          values:
+            - 1976 M over S           # thinner, the S inside the M
+            - Block M                 # 1960
+            - Bold M over S
+            - Boston B
+            - M over S
+            - Narrow M                # no serifs; 1919-59
+            - Narrow slab M           # 1928 and 1940
         type: { label: Logo type, values: *logo_types }
+        outline: { label: Logo outline, values: { single: Single, gap: Gap } }
+        gap_color: *gap_color
+        outline_color: *logo_outline_color
         color: { label: Logo color, values: colors, many: true, order: most prominent first }
+        pattern: { label: Pattern inside the logo, default: none, values: *inside }
     stripe:
       label: Stripe
       parts:
@@ -311,6 +328,7 @@ slots:
     bill_color: { label: Bill color, values: colors }
     front_panel_color: { label: Front panel color, values: colors }
     button_color: { label: Button color, values: colors }
+    eyelet_color: { label: Eyelet color, values: colors }   # the hat's or front panel's, unless drawn in its own
 
   jersey:
     maker_logo:                       # the manufacturer's
