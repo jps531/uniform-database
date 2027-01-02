@@ -80,6 +80,10 @@ uv run ruff format .         # format
 
 **Dependencies.** Add one with `uv add NAME` (or `uv add --dev NAME` for a
 tool), which updates `pyproject.toml` and `uv.lock` together. Commit both.
+The `overrides` in `db/package.json` keeps a retired package drizzle-kit
+still lists (`@esbuild-kit/core-utils`) off an esbuild with a known flaw.
+Remove it once drizzle-kit no longer brings that package in
+(`npm ls @esbuild-kit/core-utils` in `db/`).
 
 **Shared helpers.** Anything more than one script needs — finding the
 root and `--root`, the artwork root (`assets_root`), reading config and `tolerance`, sport slugs and
