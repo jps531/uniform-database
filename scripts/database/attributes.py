@@ -50,7 +50,9 @@ B, C as the stickers changed), what isn't true of all of them says which:
         - {name: "SEC, pennant", versions: [B]} # so A has none of it
 
 A version is words of a drawing's name after the piece's own: `B`, `State`,
-or `Speedflex State` where the State of another helmet type differs. Such a
+or `Speedflex State` where the State of another helmet type differs. A
+player's number is one too: `"4"`, or `2 A` where the number is drawn twice,
+for a jersey whose players wore different fonts. Such a
 label is loaded with its drawings, and is true of a game that shows one of
 them (`appearance_drawings`, from drawings.py: run it after the games).
 
@@ -263,7 +265,8 @@ class Reader:
                 self.bad(f"{key}: {given['versions']} already has a value.")
             taken |= these
             self.put(key, given["value"], token, n, these)
-        if left := {" ".join(sorted(self.drawn[i][1])) for i in self.others(taken)}:
+        words = [sorted(self.drawn[i][1]) for i in self.others(taken)]
+        if left := {" ".join([w for w in ws if not w.isdigit()] or ws) for ws in words}:
             self.bad(f"{key}: no value for {', '.join(sorted(left))}.")
 
     def others(self, taken: set) -> set:
@@ -361,10 +364,10 @@ class Reader:
 
 
 def drawings(built: dict) -> dict:
-    """{piece: [(view, the words of a drawing's name after the piece's own, less any number, path)]}, of elements.build's files."""
+    """{piece: [(view, the words of a drawing's name after the piece's own, less any surname, path)]}, of elements.build's files."""
     out = {}
     for f in built["files"]:
-        words = " ".join(filter(None, (f["form"], f["sequence"], *f["patches"]))).split()
+        words = " ".join(filter(None, (f["form"], f["number"], f["sequence"], *f["patches"]))).split()
         out.setdefault(f["element"], []).append((f["viewpoint"], frozenset(words), f["path"]))
     return out
 

@@ -236,6 +236,23 @@ def test_what_differs_by_version_names_its_drawings(site, capsys):
     assert "1 with something that differs between versions" in capsys.readouterr().out
 
 
+def test_a_version_can_be_a_players_number(site):
+    """Players of one jersey wore different fonts: each number drawn has its own, and a number drawn twice both."""
+    fonts = [{"font": "Block", "versions": ["2 B", 4]}, {"font": "Bulldog Bold", "versions": ["2 A", "42"]}]
+    root = site({"jersey": {"2010 Black": {"number": fonts}}})
+    drawn = [f"Football/{MSU}/Jerseys Back/2010 Black/2010 Black {n}.png" for n in ("2 A", "2 B", "4", "42")]
+    with (root / elements.INVENTORY).open("a") as f:
+        f.writelines(
+            f"{p}\tpng\t1\t{i:016d}\t100\t90\tRGBA\t300\t\t100\t90\t0\t0\tA\n" for i, p in enumerate(drawn, 50)
+        )
+    rows = read(root)[("jersey", "2010 Black")]
+    assert [r for r in rows if r[0] == "number"] == [("number", "yes", None, 1, 1, tuple(drawn))]
+    assert [(r[1], r[5]) for r in rows if r[0] == "number_font"] == [
+        ("Block", (drawn[1], drawn[2])),
+        ("Bulldog Bold", (drawn[0], drawn[3])),
+    ]
+
+
 def test_a_part_left_out_takes_its_default(site):
     """A sticker is on the back unless its label says otherwise; a piece without one has no place for it."""
     stickers = [{"name": "Orange Bowl"}, {"name": "American flag", "location": "right"}]
