@@ -794,7 +794,7 @@ football:
         facemask_finish: gloss
         facemask_color: black
         manufacturer: none
-        event: none
+        event: Blackout
         pattern: none
         pattern_color: none
         trim_color: white
