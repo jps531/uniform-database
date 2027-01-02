@@ -405,11 +405,12 @@ def load_config(root: Path, path: Path = CONFIG) -> dict:
                 not isinstance(rule.get("token"), str)
                 or not (isinstance(seasons, list) and len(seasons) == 2 and all(isinstance(y, int) for y in seasons))
                 or rule.get("slot", "jersey") not in slots
-                or not set(rule) <= {"token", "seasons", "slot", "drawn", "from", "to"}
+                or not set(rule) <= {"token", "seasons", "slot", "drawn", "elements", "from", "to"}
+                or not isinstance(rule.get("elements", []), list)
                 or not all(re.fullmatch(r"\d{4}-\d\d-\d\d", str(rule.get(k, "2000-01-01"))) for k in ("from", "to"))
             ):
                 raise Problems([f"{program['schema']} patch {rule}: give a token, seasons [first, last], "
-                                "and optionally a slot, drawn, and from and to (days)."])  # fmt: skip
+                                "and optionally a slot, drawn, elements (a list), and from and to (days)."])  # fmt: skip
         if program.get("event_patches") not in (None, *slots):
             raise Problems([f"{program['schema']} event_patches: name a slot ({', '.join(slots)})."])
         since = program.get("event_patches_from")
@@ -646,6 +647,12 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
             if rule["token"] not in patches
         ]
         problems += [
+            f"{schema} patch {rule['token']!r}: {name!r} is not a {team} {rule.get('slot', 'jersey')} element."
+            for rule in program["patches"]
+            for name in rule.get("elements") or []
+            if name not in known[rule.get("slot", "jersey")]
+        ]
+        problems += [
             f"{schema} jersey {i}: {token!r} is not a {sport} patch or variation in the vocabulary."
             for i, m in sorted(program["jersey"].items())
             for token in m["patches"]
@@ -721,6 +728,7 @@ def build(root: Path, dump: Path | None, inventory: Path, config: Path = CONFIG)
                         first <= year <= last
                         and str(rule.get("from", "")) <= game_day(g) <= str(rule.get("to", "9999"))
                         and (not rule.get("drawn") or rule["token"] in drawn.get(on, ()))
+                        and ("elements" not in rule or chosen[slot] in rule["elements"])
                     ):
                         worn_patches.append((slot, rule["token"]))
                         applied.add(n)

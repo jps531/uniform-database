@@ -62,7 +62,7 @@ programs:
       - { token: USMFB100, seasons: [2012, 2012], drawn: true }    # football centennial; not on the throwback
       - { token: CFB150, seasons: [2019, 2019] }
       - { token: SBC, seasons: [2022, 2025], drawn: true }         # on the 2021 jerseys only
-      - { token: For Life, seasons: [2026, 2026] }                 # drawn into every 2026 jersey
+      - { token: For Life, seasons: [2026, 2026], drawn: true }    # not recorded for the 2026 jerseys, which always have it
     files:
       # Backs
       - { element: 2003 Black, slot: helmet, seasons: [2006, 2007], file: 2003 Black Classic A 25 }
@@ -233,11 +233,19 @@ programs:
     # 2014 White DWS100 jersey's drawing.)
     event_patches_from: 1981
     patches:
+      # A patch a jersey always had is in its labels alone (configs/labels/);
+      # these came and went. 97 was for Rodney Stowers, and RS took its place
+      # in the Peach Bowl.
+      - { token: Stowers 97, seasons: [1992, 1992], to: 1992-12-31 }
+      - { token: Stowers RS, seasons: [1992, 1992], from: 1993-01-01 }
+      - { token: CFB125, seasons: [1994, 1994] }
       - { token: Keffer, seasons: [1997, 1997] }
+      - { token: SEC, seasons: [1998, 2003], elements: [1996 Maroon, 1996 White] }        # the pennant
       - { token: SEC75, seasons: [2007, 2007] }
       # First worn at Alabama. In the 2010 Gator Bowl the team wore it but
       # Chris Relf didn't: he wore Bell's No. 36, and the drawing is his.
-      - { token: Nick Bell, seasons: [2010, 2012], from: 2010-11-13 }
+      - { token: Nick Bell, seasons: [2010, 2012], from: 2010-11-13, drawn: true }
+      - { token: CFB150, seasons: [2019, 2019], elements: [2019 Maroon, 2019 White] }
       # Shoulder numbers weren't sewn on until the fourth game, at Auburn.
       - { token: Empty Shoulders, seasons: [2015, 2015], to: 2015-09-19 }
     numbers:

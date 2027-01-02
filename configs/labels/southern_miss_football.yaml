@@ -826,7 +826,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: white}
+        patch:
+          - {name: "C-USA, wordmark", color: white}
+          - {name: GMAC Bowl, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -850,7 +852,11 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: black}
+        patch:
+          - {name: "C-USA, wordmark", color: black}
+          - {name: Papa Johns Bowl, worn: by game}
+          - {name: Liberty Bowl, worn: by game}
+          - {name: New Orleans Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -874,7 +880,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
-        patch: {name: "C-USA, pennant", color: [gold, black]}
+        patch:
+          - {name: "C-USA, pennant", color: [gold, black]}
+          - {name: New Orleans Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -898,7 +906,11 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: {location: chest, style: piping, color: gold, pattern: none}
-        patch: {name: "C-USA, pennant", color: [gold, white]}
+        patch:
+          - {name: "C-USA, pennant", color: [gold, white]}
+          - {name: USM100, worn: by game}
+          - {name: USMFB100, worn: by game}
+          - {name: Hawaii Bowl, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -946,7 +958,12 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: chest, style: piping, color: black, pattern: none}
-        patch: {name: "C-USA, pennant", color: [gold, black]}
+        patch:
+          - {name: "C-USA, pennant", color: [gold, black]}
+          - {name: USM100, worn: by game}
+          - {name: USMFB100, worn: by game}
+          - {name: Beef O Bradys Bowl, worn: by game}
+          - {name: New Orleans Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1074,7 +1091,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: gold}
+        patch:
+          - {name: "C-USA, wordmark", color: gold}
+          - {name: Heart of Dallas Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1098,7 +1117,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: black}
+        patch:
+          - {name: "C-USA, wordmark", color: black}
+          - {name: New Orleans Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1146,7 +1167,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: black}
+        patch:
+          - {name: "C-USA, wordmark", color: black}
+          - {name: Independence Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1196,7 +1219,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: gold}
+        patch:
+          - {name: "C-USA, wordmark", color: gold}
+          - {name: CFB150, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1221,7 +1246,10 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: black}
+        patch:
+          - {name: "C-USA, wordmark", color: black}
+          - {name: CFB150, worn: by game}
+          - {name: Armed Forces Bowl, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1246,7 +1274,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: black}
+        patch:
+          - {name: "C-USA, wordmark", color: black}
+          - {name: CFB150, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -1271,7 +1301,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: [black, white]}
+        patch:
+          - {name: "C-USA, wordmark", color: [black, white]}
+          - {name: CFB150, worn: by game}
         collar_style: crew
         collar_color: dark_gray
         collar_stripe_color: none
@@ -1321,7 +1353,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Wide sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
-        patch: {name: "C-USA, wordmark", color: gold}
+        patch:
+          - {name: "C-USA, wordmark", color: gold}
+          - {name: LendingTree Bowl, worn: by game}
         collar_style: crew
         collar_color: black
         collar_stripe_color: none
@@ -1333,7 +1367,7 @@ football:
         sleeve_cap_style: none
         with:
           SBC:
-            patch: {name: Sun Belt, color: gold}
+            patch: {name: SBC, color: gold}
       2021 Gold:
         manufacturer: adidas
         maker_logo: {style: with_text, color: white}
@@ -1363,7 +1397,7 @@ football:
         sleeve_cap_style: none
         with:
           SBC:
-            patch: {name: Sun Belt, color: black}
+            patch: {name: SBC, color: black}
       2021 White:
         manufacturer: adidas
         maker_logo: {style: with_text, color: black}
@@ -1393,7 +1427,7 @@ football:
         sleeve_cap_style: none
         with:
           SBC:
-            patch: {name: Sun Belt, color: [black, gold]}
+            patch: {name: SBC, color: [black, gold]}
       2023 Black:
         manufacturer: adidas
         maker_logo: {style: logo_only, color: white}
@@ -1409,7 +1443,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
-        patch: {name: Sun Belt, color: gold}
+        patch: {name: SBC, color: gold}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1434,7 +1468,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
-        patch: {name: Sun Belt, color: [black, gold]}
+        patch: {name: SBC, color: [black, gold]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1459,7 +1493,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
-        patch: {name: Sun Belt, color: white}
+        patch:
+          - {name: SBC, color: white}
+          - {name: New Orleans Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1484,7 +1520,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, black], pattern: none}
-        patch: {name: Sun Belt, color: [black, white]}
+        patch:
+          - {name: SBC, color: [black, white]}
+          - {name: For Life, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -1494,11 +1532,6 @@ football:
         shoulder_color: none
         sleeve_cap_color: none
         sleeve_cap_style: none
-        with:
-          For Life:
-            patch:
-              - {name: Sun Belt, color: [black, white]}
-              - {name: For Life}
       2026 Black:
         manufacturer: adidas
         maker_logo: {style: logo_only, color: white}
@@ -1515,7 +1548,7 @@ football:
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
         patch:
-          - {name: Sun Belt, color: white}
+          - {name: SBC, color: white}
           - {name: For Life}
         collar_style: v_neck
         collar_color: black
@@ -1542,7 +1575,7 @@ football:
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
         patch:
-          - {name: Sun Belt, color: black}
+          - {name: SBC, color: black}
           - {name: For Life}
         collar_style: v_neck
         collar_color: white

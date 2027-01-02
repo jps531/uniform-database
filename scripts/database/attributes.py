@@ -60,17 +60,29 @@ SEASONS. What was true in some seasons only says which: `1994`, `1991 to
     1991 White:
       manufacturer:
         - {value: none, seasons: 1991 to 1992}
-        - {value: Apex, seasons: 1993 on}
-      patch:                                    # none in any other season
-        - {name: CFB 125, seasons: 1994}
-      with:
-        Peach Bowl: {patch: {name: RS (Rodney Stowers), seasons: 1992}}
+        - {value: apex, seasons: 1993 on}
+      maker_logo: {color: maroon, seasons: 1993 on}   # none in any other season
 
 Under `with`, the piece's own labels stand in the other seasons. One entry
-can't have both versions and seasons. A patch the games themselves record
-(`appearance_tokens`: a bowl's, Keffer) isn't labeled, as every game that
-wore it has it already; where it took the place of the piece's own patch,
-`with: {SEC75: {patch: none}}` says so.
+can't have both versions and seasons.
+
+PATCHES. A jersey's labels describe every patch it ever had. One it didn't
+always have is recorded on the games that wore it (`appearance_tokens`), and
+says so here:
+
+    2012 Maroon:
+      patch:
+        - {name: "SEC, round", color: [white, maroon]}   # on it every day
+        - {name: Nick Bell, worn: by game}               # and beside it, some days
+        - {name: Liberty Bowl, worn: by game}
+    2004 White:
+      patch: {name: "SEC, pennant", color: [white, maroon]}
+      with:
+        SEC75: {patch: {name: SEC75}}                    # in the pennant's place
+
+`name` is then the patch's token, as in configs/modifiers_{sport}.yaml. A
+patch any of a jersey's drawings names must be described, once its `patch`
+is labeled.
 
 CHECKS. Every piece must be in the inventory; every attribute and value
 approved for its slot; one value given where only one makes sense; and a
@@ -184,10 +196,10 @@ def text(value) -> str:
 class Reader:
     """Turns one piece's labels into rows, keeping what is wrong with them."""
 
-    def __init__(self, known: dict, where: str, drawn=()):
-        """`known` is the slot's attributes; `where` names the piece in a problem; `drawn` is its drawings, (view, words of the name after the piece's own, path)."""
+    def __init__(self, known: dict, where: str, drawn=(), patches=()):
+        """`known` is the slot's attributes; `where` names the piece in a problem; `drawn` is its drawings, (view, words of the name after the piece's own, path); `patches` is the sport's patch tokens."""
         self.known, self.where, self.rows, self.problems = known, where, [], []
-        self.drawn = list(drawn)
+        self.drawn, self.patches, self.adds = list(drawn), patches, False
 
     def bad(self, line: str) -> None:
         """Keep a problem."""
@@ -205,7 +217,7 @@ class Reader:
             else:
                 span = only if isinstance(only, Span) else Span(None, None)
                 paths = tuple(sorted(self.drawn[i][2] for i in only)) if isinstance(only, set) else None
-                self.rows.append((key, v, token, item, position, paths, span))
+                self.rows.append((key, v, token, item, position, paths, span, self.adds))
 
     def versions(self, key: str, given) -> set:
         """The drawings some versions are, by their place in `drawn`; a problem for each version nothing is drawn as."""
@@ -280,6 +292,12 @@ class Reader:
         items = [items] if isinstance(items, dict) else items
         if not isinstance(items, list) or not all(isinstance(i, dict) and i for i in items) or value == []:
             return self.bad(f"{key} is `yes`, `none`, or its {', '.join(parts)}.")
+        if by_game := [i for i in items if "worn" in i]:
+            if always := [i for i in items if "worn" not in i]:
+                self.group(key, always, token)
+            else:
+                self.without(key, parts, token)
+            return self.by_game(key, by_game, token)
         if any("seasons" in i for i in items) and any("versions" in i for i in items):
             return self.bad(f"{key} differs by version or by season, not both.")
         seasonal = any("seasons" in i for i in items)
@@ -306,6 +324,20 @@ class Reader:
             self.without(key, parts, token, len(items) + 1, rest)
         for n, span in enumerate(without if token is None else [], len(items) + 1):
             self.without(key, parts, token, n, span)
+
+    def by_game(self, key: str, items: list, token) -> None:
+        """The rows of patches that games record: each true with its token, as well as what the piece always has."""
+        for n, item in enumerate(items, 1 + max((r[3] for r in self.rows if r[0] == key), default=0)):
+            name = item.get("name")
+            if key != "patch" or token or item["worn"] != "by game" or {"versions", "seasons"} & set(item):
+                self.bad(f"{key}: only a piece's own patch is `worn: by game`, and then not by version or season.")
+            elif name not in self.patches:
+                self.bad(f"{key}: {name!r} is worn by game, so it must be a patch in the sport's vocabulary.")
+            else:
+                self.adds = True
+                self.group(key, {k: v for k, v in item.items() if k != "worn"}, name)
+                self.rows = [(*r[:3], n, *r[4:]) if r[7] and r[2] == name else r for r in self.rows]
+                self.adds = False
 
     def without(self, key: str, parts: dict, token, item: int = 1, only=None) -> None:
         """The rows of a piece, or of some of its drawings, with none of a group."""
@@ -337,9 +369,12 @@ def drawings(built: dict) -> dict:
 
 
 def load_labels(root: Path, attributes: dict, built: dict) -> dict:
-    """{(team, sport, slot, element): [(attribute, value, token or None, item, position, the drawings it is true of or None for all, its Span of seasons), …]}, checked against the pieces of elements.build."""
-    out, problems, drawn = {}, [], drawings(built)
+    """{(team, sport, slot, element): [(attribute, value, token or None, item, position, the drawings it is true of or None for all, its Span of seasons, whether it adds to the piece's own), …]}, checked against the pieces of elements.build."""
+    out, problems, drawn, patches = {}, [], drawings(built), {}
+    for f in built["files"]:
+        patches.setdefault(f["element"], set()).update(f["patches"])
     scoped = {s: {r[1] for r in rows if r[4] in elements.FILE_SCOPES} for s, rows in built["tokens"].items()}
+    worn = {s: {r[1] for r in rows if r[4] == "patch"} for s, rows in built["tokens"].items()}
     for path in sorted((root / LABELS).glob("*.yaml")):
         for sport, teams in (common.load_yaml(path) or {}).items():
             for team, slots in teams.items():
@@ -352,7 +387,7 @@ def load_labels(root: Path, attributes: dict, built: dict) -> dict:
                         if key in out:
                             problems.append(f"{where}: labeled twice.")
                             continue
-                        r = Reader(attributes[slot], where, drawn.get(key, ()))
+                        r = Reader(attributes[slot], where, drawn.get(key, ()), worn[sport])
                         r.read({k: v for k, v in labels.items() if k != "with"})
                         for token, changes in (labels.get("with") or {}).items():
                             if token not in scoped[sport]:
@@ -363,6 +398,11 @@ def load_labels(root: Path, attributes: dict, built: dict) -> dict:
                         said = {v for k, v, token, *_ in r.rows if k == "helmet_finish" and token is None}
                         if finish and said and said != {finish.lower()}:
                             r.bad(f"its name says {finish}, but it is labeled {said.pop()}.")
+                        described = {token for k, _, token, *_ in r.rows if k == "patch"}
+                        for token in sorted(
+                            patches.get(key, set()) & worn[sport] - described if "patch" in labels else ()
+                        ):
+                            r.bad(f"{token} is drawn on it, but its labels don't describe it.")
                         problems += r.problems
                         out[key] = r.rows
     if problems:
@@ -379,9 +419,9 @@ def report(attributes: dict, labels: dict, built: dict, log=print) -> None:
     log(f"{len(labels):,} of {len(ours):,} pieces labeled.")
     for sport in sorted(done):
         log(f"  {sport}: {done[sport]:,} of {pieces[sport]:,}")
-    if n := sum(any(paths for *_, paths, _ in rows) for rows in labels.values()):
+    if n := sum(any(r[5] for r in rows) for rows in labels.values()):
         log(f"  {n:,} with something that differs between versions")
-    if n := sum(any(any(span) for *_, span in rows) for rows in labels.values()):
+    if n := sum(any(any(r[6]) for r in rows) for rows in labels.values()):
         log(f"  {n:,} with something that differs between seasons")
 
 
@@ -431,13 +471,14 @@ def load(conn, attributes: dict, labels: dict) -> dict:
                 position,
                 bool(paths),
                 *span,
+                adds,
             )
             for k, found in labels.items()
-            for attribute, value, token, item, position, paths, span in found
+            for attribute, value, token, item, position, paths, span, adds in found
         ]
         cur.executemany(
             "INSERT INTO element_attributes (element_id, slot, attribute, value, token_id, item, position, by_drawing, "
-            "first_season, last_season) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            "first_season, last_season, adds) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             rows,
         )
         cur.executemany(
@@ -448,7 +489,7 @@ def load(conn, attributes: dict, labels: dict) -> dict:
             [
                 (ids[k], attribute, tokens[(k[1], token)] if token else None, item, position, list(paths))
                 for k, found in labels.items()
-                for attribute, _, token, item, position, paths, _ in found
+                for attribute, _, token, item, position, paths, *_ in found
                 if paths
             ],
         )

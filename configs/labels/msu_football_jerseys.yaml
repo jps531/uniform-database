@@ -670,7 +670,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: none
-        patch: none
+        patch: {name: Hall of Fame Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -873,8 +873,9 @@ football:
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: none
         patch:
-          - {name: "97 (Rodney Stowers)", seasons: 1992}
-          - {name: CFB 125, seasons: 1994}
+          - {name: Stowers 97, worn: by game}
+          - {name: CFB125, worn: by game}
+          - {name: Liberty Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -902,8 +903,10 @@ football:
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: none
         patch:
-          - {name: "97 (Rodney Stowers)", seasons: 1992}
-          - {name: CFB 125, seasons: 1994}
+          - {name: Stowers 97, worn: by game}
+          - {name: CFB125, worn: by game}
+          - {name: Stowers RS, worn: by game}
+          - {name: Peach Bowl, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -914,9 +917,6 @@ football:
         shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
-        with:
-          Peach Bowl:
-            patch: {name: RS (Rodney Stowers), seasons: 1992}
       1995 Maroon:
         manufacturer: nike
         maker_logo: {style: logo_only, color: white}
@@ -981,7 +981,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple, color: [white, black, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [white, maroon], seasons: 1998 to 2003}
+        patch:
+          - {name: Keffer, worn: by game}
+          - {name: Peach Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
@@ -992,6 +994,9 @@ football:
         shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
+        with:
+          SEC:
+            patch: {name: "SEC, pennant", color: [white, maroon]}
       1996 White:
         manufacturer: nike
         maker_logo: {style: logo_only, color: maroon}
@@ -1006,7 +1011,10 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: triple, color: [maroon, black, maroon], pattern: none}
-        patch: {name: "SEC, pennant", color: [white, maroon], seasons: 1998 to 2003}
+        patch:
+          - {name: Keffer, worn: by game}
+          - {name: Cotton Bowl, worn: by game}
+          - {name: Independence Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
@@ -1017,6 +1025,9 @@ football:
         shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
+        with:
+          SEC:
+            patch: {name: "SEC, pennant", color: [white, maroon]}
       2004 Maroon:
         manufacturer: russell
         maker_logo: {style: with_text, color: white}
@@ -1031,7 +1042,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: none
-        patch: {name: "SEC, pennant", color: [white, maroon]}
+        patch:
+          - {name: "SEC, pennant", color: [white, maroon]}
+          - {name: Liberty Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1044,7 +1057,7 @@ football:
         sleeve_cap_style: none
         with:
           SEC75:
-            patch: none
+            patch: {name: SEC75}
       2004 White:
         manufacturer: russell
         maker_logo: {style: with_text, color: maroon}
@@ -1072,7 +1085,7 @@ football:
         sleeve_cap_style: none
         with:
           SEC75:
-            patch: none
+            patch: {name: SEC75}
       2009 Black:
         manufacturer: adidas
         maker_logo: {style: with_text, color: white}
@@ -1089,7 +1102,9 @@ football:
         stripe:
           - {location: shoulder, style: piping, color: maroon, pattern: none}
           - {location: side, style: panel, color: maroon, pattern: none}
-        patch: {name: "SEC, pennant", color: [white, maroon]}
+        patch:
+          - {name: "SEC, pennant", color: [white, maroon]}
+          - {name: Nick Bell, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1114,7 +1129,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: piping, color: gray, pattern: none}
-        patch: {name: "SEC, pennant", color: [white, maroon]}
+        patch:
+          - {name: "SEC, pennant", color: [white, maroon]}
+          - {name: Nick Bell, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1141,7 +1158,11 @@ football:
         stripe:
           - {location: shoulder, style: piping, color: maroon, pattern: none}
           - {location: side, style: panel, color: maroon, pattern: none}
-        patch: {name: "SEC, pennant", color: [white, maroon]}
+        patch:
+          - {name: "SEC, pennant", color: [white, maroon]}
+          - {name: Nick Bell, worn: by game}
+          - {name: Music City Bowl, worn: by game}
+          - {name: Gator Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1167,7 +1188,9 @@ football:
         wording_on_back: {text: HAIL STATE, font: Bulldog Bold, style: none, color: white, pattern: none}
         name_on_back: none
         stripe: none
-        patch: {name: "SEC, pennant", color: [white, maroon]}
+        patch:
+          - {name: "SEC, pennant", color: [white, maroon]}
+          - {name: Nick Bell}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1193,7 +1216,10 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: horizontal_shoulder, style: single, color: white, pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Nick Bell, worn: by game}
+          - {name: Liberty Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1219,7 +1245,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: {location: horizontal_shoulder, style: single, color: maroon, pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Nick Bell, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1245,7 +1273,9 @@ football:
         wording_on_back: {text: HAIL STATE, font: Condensed block, style: none, color: maroon, pattern: none}
         name_on_back: none
         stripe: none
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Nick Bell}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1271,7 +1301,10 @@ football:
         wording_on_back: {text: HAIL STATE, font: Condensed block, style: none, color: maroon, pattern: none}
         name_on_back: none
         stripe: {location: horizontal_shoulder, style: single, color: silver, pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Nick Bell}
+          - {name: Gator Bowl, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1437,7 +1470,10 @@ football:
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [black, white, black], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon, gray]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon, gray]}
+          - {name: Belk Bowl, worn: by game}
+          - {name: St Petersburg Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
@@ -1577,7 +1613,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [white, gray, white], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon, gray]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon, gray]}
+          - {name: TaxSlayer Bowl, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1681,7 +1719,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [maroon, gray, maroon], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Outback Bowl, worn: by game}
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: [maroon, gray, maroon]
@@ -1736,8 +1776,11 @@ football:
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [white, gray, white], pattern: none}
         patch:
-          - {name: CFB150, seasons: 2019}
           - {name: "SEC, round", color: [white, maroon]}
+          - {name: CFB150, worn: by game}
+          - {name: Liberty Bowl, worn: by game}
+          - {name: ReliaQuest Bowl, worn: by game}
+          - {name: Armed Forces Bowl, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: [white, gray, white]
@@ -1792,8 +1835,9 @@ football:
         name_on_back: {font: Condensed slab, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [maroon, gray, maroon], pattern: none}
         patch:
-          - {name: CFB150, seasons: 2019}
           - {name: "SEC, round", color: [white, maroon]}
+          - {name: CFB150, worn: by game}
+          - {name: Music City Bowl, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, gray, maroon]
@@ -2037,7 +2081,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [white, maroon, white], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch:
+          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Mayo Bowl, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none

@@ -513,6 +513,18 @@ def test_drawn_patches_skip_undrawn_jerseys(extra):
     assert [g["patches"] for g in p["games"]] == [[("jersey", "SBC")], [("jersey", "SBC")], []]
 
 
+def test_a_patch_can_be_on_some_jerseys_only(extra):
+    """With `elements`, it lands only on games in one of them; a name that isn't one stops the import."""
+    extra_mapping(extra, patches=[{"token": "SBC", "seasons": [2015, 2019], "elements": ["2018 White"]}])
+    (p,) = build_extra(extra)["programs"]
+    worn = [(g["elements"][1], bool(g["patches"])) for g in p["games"]]
+    assert {jersey for jersey, patched in worn if patched} == {"2018 White"} and not all(patched for _, patched in worn)
+    extra_mapping(extra, patches=[{"token": "SBC", "seasons": [2015, 2019], "elements": ["2018 Wite"]}])
+    with pytest.raises(hs_uniforms.Problems) as e:
+        build_extra(extra)
+    assert e.value.lines == ["raleightabledata patch 'SBC': '2018 Wite' is not a Raleigh jersey element."]
+
+
 def test_a_patch_can_start_partway_through_its_seasons(extra):
     """With `from`, a patch lands only on games that day or later."""
     days = [g["date"] for g in build_extra(extra)["programs"][0]["games"]]
@@ -574,6 +586,7 @@ def test_extra_problems_are_listed_together(extra):
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "slot": "hat"}]},
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "from": "November"}]},
         {"patches": [{"token": "SBC", "seasons": [2015, 2016], "to": "November"}]},
+        {"patches": [{"token": "SBC", "seasons": [2015, 2016], "elements": "2015 White"}]},
         {"event_patches": "socks"},
         {"unconfirmed": {"games": ["2015-09-04"], "reason": "No photo."}},
         {"unconfirmed": ["2015-09-04"]},
@@ -678,7 +691,7 @@ def test_load_writes_files_and_patches(extra, database, capsys):
     ]  # fmt: skip
     first = helpers.rows(database, PATCHES)
     assert [(str(d), t) for d, t in first] == [
-        ("2015-09-04", "Sun Belt Conference"), ("2016-12-30", "Liberty Bowl"), ("2016-12-30", "Sun Belt Conference"),
+        ("2015-09-04", "Sun Belt"), ("2016-12-30", "Liberty Bowl"), ("2016-12-30", "Sun Belt"),
         ("2019-09-06", "CFB 150"),
     ]  # fmt: skip
     assert helpers.rows(database, APPEARANCE_FILES) == [
@@ -694,9 +707,9 @@ def test_load_writes_files_and_patches(extra, database, capsys):
     assert hs_uniforms.main(argv) == 0
     assert "combinations inserted: 0" in capsys.readouterr().out
     assert [t for _, t in helpers.rows(database, PATCHES)] == [
-        "Sun Belt Conference",
+        "Sun Belt",
         "Liberty Bowl",
-        "Sun Belt Conference",
+        "Sun Belt",
     ]
     assert helpers.rows(database, APPEARANCE_FILES) == [
         ("front", R + "Jerseys Front/2015 White/2015 White 9 Liberty Bowl B.png")

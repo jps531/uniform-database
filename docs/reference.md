@@ -81,7 +81,7 @@ Token kinds, in `modifiers_{sport}.yaml`:
 | `kind: sequence` | either | `A`, `B` — bare disambiguators, no meaning |
 
 - **`token` vs `label`.** Token is the exact filename string, label the
-  display name (`SBC` / "Sun Belt Conference"). Colorways match on either
+  display name (`SBC` / "Sun Belt"). Colorways match on either
   the key or the label (`Powder` / "Powder Blue").
 - **`default: true`** on a form token makes it win unasked: Speedflex for
   football helmets, Modern for baseball hats.

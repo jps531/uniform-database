@@ -36,6 +36,13 @@
       "when": 1798601663340,
       "tag": "0004_season_labels",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798861021002,
+      "tag": "0005_patches_described",
+      "breakpoints": true
     }
   ]
 }
