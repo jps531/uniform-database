@@ -5,9 +5,11 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+import attributes
 import common
 import compose
 import conferences
+import elements
 import nest_elements
 import pytest
 import seeds
@@ -441,6 +443,22 @@ def test_no_key_is_given_twice(path):
         elif isinstance(node, yaml.SequenceNode):
             nodes += node.value
     assert not twice
+
+
+def test_jerseys_describe_every_patch_a_game_records():
+    """The labels say what a jersey's patch is; its games only that it was worn (data/worn.yaml)."""
+    built = elements.build(REPO, REPO / elements.INVENTORY)
+    labels = attributes.load_labels(REPO, attributes.load_attributes(REPO), built)
+    patches = {(sport, r[1]) for sport, rows in built["tokens"].items() for r in rows if r[4] == "patch"}
+    missing = set()
+    for look in load("../data/worn.yaml"):
+        for slot, tokens in (look.get("with") or {}).items():
+            rows = labels.get((look["team"], look["sport"], slot, look[slot]), ())
+            described = {token for attribute, _, token, *_ in rows if attribute == "patch"}
+            if any(attribute == "patch" for attribute, *_ in rows):
+                worn = {t for t in tokens if (look["sport"], t) in patches}
+                missing |= {(look["team"], look[slot], t) for t in worn - described}
+    assert not missing
 
 
 def test_every_slot_has_a_view_of_its_own():

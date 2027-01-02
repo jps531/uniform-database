@@ -16,7 +16,7 @@
 #           An empty list ({}) is names still to be gathered: add each one
 #           here the first time a label needs it.
 #   also    more names, after a named list: patches no game's uniform
-#           row carries, as they are part of the jersey's own drawing
+#           row carries, as they were always on the jersey
 #   many    a piece can have several, listed in the order `order` gives
 #   parts   a GROUP: attributes that belong to one stripe or one logo, so a
 #           gold sleeve stripe is never taken for a gold side stripe. A
@@ -462,16 +462,13 @@ slots:
         - Nike Mach Speed
         - Nike Vapor F.U.S.E.
         - Nike Vapor Untouchable
-    patch:                            # and any the games record: a bowl's, or a season's
+    patch:                            # every one it had; `worn: by game` if not every day
       label: Patch
       parts:
         name:
           label: Patch name
           values: patches
           also:
-            - 97 (Rodney Stowers)
-            - RS (Rodney Stowers)
-            - CFB 125
             - C-USA, pennant
             - C-USA, wordmark
             - National Guard
@@ -479,8 +476,7 @@ slots:
             - Scott Field at Davis Wade Stadium 100 Years
             - SEC, pennant
             - SEC, round
-            - Sun Belt
-        color: { label: Patch color, values: colors, many: true, order: most prominent first, only: { name: ["SEC, pennant", "SEC, round", "C-USA, pennant", "C-USA, wordmark", Sun Belt] } }
+        color: { label: Patch color, values: colors, many: true, order: most prominent first, only: { name: ["SEC, pennant", "SEC, round", "C-USA, pennant", "C-USA, wordmark", SBC] } }
 
   shorts: &shorts
     stripe:

@@ -654,6 +654,8 @@ export const elementAttributes = pgTable(
     position: smallint().notNull().default(1),
     /** True only of the drawings in `element_attribute_files`: the sticker on back B. */
     byDrawing: boolean().notNull().default(false),
+    /** With a token: true as well as the piece's own, not in place of them. A bowl patch beside the SEC's. */
+    adds: boolean().notNull().default(false),
     /** The first and last seasons (`seasons.year_start`) it is true in; null for no limit. The 1991 jersey had a CFB 125 patch in 1994 alone. */
     firstSeason: smallint(),
     lastSeason: smallint(),
@@ -668,6 +670,7 @@ export const elementAttributes = pgTable(
       name: "element_attributes_value_fk",
     }),
     check("item_and_position_from_1", sql`${t.item} >= 1 AND ${t.position} >= 1`),
+    check("adds_with_a_token", sql`NOT ${t.adds} OR ${t.tokenId} IS NOT NULL`),
     check("label_span", sql`${t.lastSeason} >= ${t.firstSeason}`),
   ],
 );
@@ -1484,10 +1487,11 @@ export const gamePictures = pgView("game_pictures", {
 /**
  * What each uniform worn can be filtered by: the attributes of its pieces,
  * with a patch or variation worn that day (`appearance_tokens`) replacing
- * those it changes, and each patch worn that day as a `patch` of its own.
+ * those it changes, or beside them (`adds`). A patch worn that day is as the
+ * jersey's labels describe it; one they don't is a `patch` of its own, with its name alone.
  * A label true of some drawings only is there if the game shows one of them
  * (`appearance_drawings`), and one true in some seasons only if it was one of them.
- * Values of one stripe or logo share `item`; a patch worn that day is 0. It is a patch, so a piece that has none of
+ * Values of one stripe or logo share `item`; a patch no label describes is 0. It is a patch, so a piece that has none of
  * its own doesn't say `none` that day.
  */
 export const appearanceAttributes = pgView("appearance_attributes", {
@@ -1520,26 +1524,35 @@ export const appearanceAttributes = pgView("appearance_attributes", {
         WHERE t.appearance_id = w.appearance_id AND t.keeper = w.keeper AND t.slot = ea.slot AND t.token_id = ea.token_id
       ) ELSE NOT EXISTS (
         SELECT 1 FROM appearance_tokens t
-        JOIN element_attributes o ON o.element_id = ea.element_id AND o.token_id = t.token_id
+        JOIN element_attributes o ON o.element_id = ea.element_id AND o.token_id = t.token_id AND NOT o.adds
         JOIN attributes ao ON ao.slot = o.slot AND ao.key = o.attribute
         JOIN attributes a ON a.slot = ea.slot AND a.key = ea.attribute AND a.group_key = ao.group_key
         WHERE t.appearance_id = w.appearance_id AND t.keeper = w.keeper AND t.slot = ea.slot
           AND (o.first_season IS NULL OR w.season >= o.first_season)
           AND (o.last_season IS NULL OR w.season <= o.last_season)
       ) END
-      AND NOT (ea.attribute IN ('patch', 'patch_name') AND ea.value IN ('no', 'none') AND EXISTS (
-        SELECT 1 FROM appearance_tokens t
+      AND NOT EXISTS (
+        SELECT 1 FROM element_attributes n
+        JOIN attributes na ON na.slot = ea.slot AND na.key = ea.attribute AND na.group_key = 'patch'
+        JOIN appearance_tokens t ON t.appearance_id = w.appearance_id AND t.keeper = w.keeper AND t.slot = ea.slot
         JOIN tokens k ON k.id = t.token_id AND k.scope = 'patch'
         JOIN attribute_values v ON v.slot = t.slot AND v.attribute = 'patch_name' AND v.value = k.token
-        WHERE t.appearance_id = w.appearance_id AND t.keeper = w.keeper AND t.slot = ea.slot
-      ))
+        WHERE n.element_id = ea.element_id AND n.token_id IS NOT DISTINCT FROM ea.token_id AND n.item = ea.item
+          AND n.attribute = 'patch' AND n.value = 'no'
+      )
       UNION ALL
       SELECT DISTINCT t.appearance_id, t.keeper, ce.element_id, t.slot, v.attribute, v.value, 0::smallint, 1::smallint
       FROM appearance_tokens t
       JOIN tokens k ON k.id = t.token_id AND k.scope = 'patch'
       JOIN attribute_values v ON v.slot = t.slot AND (v.attribute, v.value) IN (('patch', 'yes'), ('patch_name', k.token))
       JOIN appearances a ON a.id = t.appearance_id
+      LEFT JOIN seasons s ON s.id = a.season_id
       LEFT JOIN appearance_keepers g ON g.appearance_id = t.appearance_id
       JOIN combination_elements ce ON ce.slot = t.slot
-        AND ce.combination_id = CASE WHEN t.keeper THEN g.combination_id ELSE a.combination_id END`,
+        AND ce.combination_id = CASE WHEN t.keeper THEN g.combination_id ELSE a.combination_id END
+      WHERE NOT EXISTS (
+        SELECT 1 FROM element_attributes d
+        WHERE d.element_id = ce.element_id AND d.token_id = t.token_id AND d.attribute = 'patch' AND d.value = 'yes'
+          AND (d.first_season IS NULL OR s.year_start >= d.first_season) AND (d.last_season IS NULL OR s.year_start <= d.last_season)
+      )`,
 );

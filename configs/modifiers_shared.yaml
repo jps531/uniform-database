@@ -52,7 +52,7 @@ tokens:
   wbit:  { token: WBIT, label: WBIT,                   scope: patch, kind: modifier, theme: postseason }
   sec:   { token: SEC, label: SEC,                     scope: patch, kind: modifier, theme: conference }
   sec75: { token: SEC75, label: SEC 75th Anniversary,  scope: patch, kind: modifier, theme: commemorative }
-  sbc:   { token: SBC, label: Sun Belt Conference,     scope: patch, kind: modifier, theme: conference }
+  sbc:   { token: SBC, label: Sun Belt,     scope: patch, kind: modifier, theme: conference }
   grad:  { label: Grad,                                scope: patch, kind: modifier, theme: special }
 
 colorways: [maroon, white, black, gray, cream, blue, green, purple, pink]

@@ -717,7 +717,7 @@ football:
           NoName:
             name_on_back: none
           SEC75:
-            patch: none
+            patch: {name: SEC75}
       2007 Red:
         manufacturer: nike
         maker_logo: {style: logo_only, color: white}
@@ -746,7 +746,7 @@ football:
           NoName:
             name_on_back: none
           SEC75:
-            patch: none
+            patch: {name: SEC75}
       2007 White:
         manufacturer: nike
         maker_logo: {style: logo_only, color: navy}
@@ -775,7 +775,7 @@ football:
           NoName:
             name_on_back: none
           SEC75:
-            patch: none
+            patch: {name: SEC75}
       2009 Navy:
         manufacturer: nike
         maker_logo: {style: logo_only, color: white}
@@ -1005,7 +1005,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white]}
+        patch:
+          - {name: "SEC, round", color: [navy, white]}
+          - {name: CFB150, worn: by game}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -1033,7 +1035,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [red, white]}
+        patch:
+          - {name: "SEC, round", color: [red, white]}
+          - {name: CFB150, worn: by game}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -1061,7 +1065,9 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
         stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
-        patch: {name: "SEC, round", color: [red, white]}
+        patch:
+          - {name: "SEC, round", color: [red, white]}
+          - {name: CFB150, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none

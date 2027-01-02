@@ -231,18 +231,22 @@ helmets with a silver stripe.
   is three rows, in order (`position`; the attribute's `value_order` says
   what the order means). A jersey's second stripe is `item` 2, so its
   style, colors and location stay together. A row with a `token_id` is true
-  when that patch or variation is worn, in place of the piece's own.
+  when that patch or variation is worn, in place of the piece's own, or
+  beside them if it `adds`.
 - `element_attribute_files`: the drawings a fact is true of, when it isn't
   true of them all (`by_drawing`). The 1996 Maroon helmet's Keffer McGee
   sticker is on back B alone, so only the games showing back B have it.
 - A fact true in some seasons only has its `first_season` and `last_season`,
-  either empty for no limit: the 1991 White jersey had a CFB 125 patch in
-  1994 alone.
+  either empty for no limit: the 1991 White jersey was Apex's from 1993.
+- **Patches.** A jersey's labels describe every patch it ever had; its games
+  record only that one was worn (`appearance_tokens`), and only if the jersey
+  didn't always have it. So the 2019 Maroon jersey's labels have the SEC's,
+  CFB 150 and three bowls', and a game of 2019 has the token `CFB150`.
 - The view `appearance_attributes` puts them on each uniform worn, with any
-  patch or variation of that day, and the season, taken into account. A bowl
-  or season patch worn that day is a `patch` there, with its `patch_name`,
-  without being labeled, so a jersey with no patch of its own doesn't say
-  `none` that day. A fact true of
+  patch or variation of that day, and the season, taken into account. A
+  patch worn that day is there as the jersey's labels describe it. One they
+  don't (a sport not labeled yet) is there by its name alone. Either way, a
+  jersey with no patch of its own doesn't say `none` that day. A fact true of
   some drawings is there only if the game shows one of them, so it reads as
   not labeled until `drawings.py` has run.
 
@@ -489,7 +493,8 @@ in the inventory, an attribute its slot doesn't have, a value not approved,
 or a finish that disagrees with the element's name stops the load. What
 differs between the versions of one piece (its back drawn A, B and C as the
 stickers changed) names its versions, and is loaded with their drawings;
-what was true in some seasons only (a memorial patch) names its seasons. CI
+what was true in some seasons only (its manufacturer) names its seasons. A
+patch any of a jersey's drawings names must be described. CI
 runs `attributes.py check` on every pull request. The database's attributes
 and labels become exactly the files'.
 
@@ -786,9 +791,11 @@ the same way, with four things Raleigh and Taylorsville didn't need:
   `hs_uniforms.yaml`, from the owner's form (December 2026). The last rule
   that fits wins, view by view, so a back and a front each have their own.
 - **Patches** (`appearance_tokens`, on the jersey). Season patches, each
-  over its seasons (`from` and `to` give days within them), and with
-  `drawn` only where the game's jersey has a file drawn with it: USM100 (2010), USMFB100 (2012), CFB150 (2019), SBC
-  (2022-2025) and For Life (2026). With `event_patches`, a game whose event
+  over its seasons (`from` and `to` give days within them), and only where
+  the jersey didn't always have it: with `drawn`, one with a file drawn with
+  it, and with `elements`, those listed. Southern Miss's are USM100 (2010),
+  USMFB100 (2012), CFB150 (2019), SBC (2022-2025) and For Life (2026, on the
+  2025 Gold alone); Mississippi State's are in its config. With `event_patches`, a game whose event
   is a patch's label gets that patch: each bowl's event name is its
   patch's label in `modifiers_football.yaml` (whose `token` keeps the file
   spelling, `Beef O Bradys Bowl` for "Beef 'O' Brady's Bowl"). A
