@@ -323,14 +323,14 @@ football:
     jersey:
       2011 Navy:
         manufacturer: wilson
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: right_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, red]
         logo: none
         number: {location: both, font: Patriots Block, style: single, outline_color: red, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Patriots Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Patriots Block, style: single, outline_color: red, color: white, pattern: none}
         wording: {text: RANGERS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -343,18 +343,19 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 White:
         manufacturer: wilson
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: right_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [navy, red]
         logo: none
         number: {location: both, font: Patriots Block, style: single, outline_color: red, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: Patriots Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Patriots Block, style: single, outline_color: red, color: navy, pattern: none}
         wording: {text: RANGERS, font: Condensed slab, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -367,11 +368,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2012 Red:
         manufacturer: wilson
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: right_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -380,7 +382,7 @@ football:
           - {name: NWCC Rangers, location: chest, type: letters, color: [white, navy, red]}
           - {name: Ranger over N, location: sleeves, type: mascot, color: [red, white, navy]}
         number: {location: both, font: Block, style: shadow, outline_color: navy, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: shadow, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: shadow, outline_color: navy, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -393,11 +395,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -405,7 +408,7 @@ football:
         trim_color: [white, gray, red]
         logo: none
         number: {location: both, font: Blacksburg, style: double, outline_color: [gray, red], color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Blacksburg, style: double, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: double, outline_color: [gray, red], color: white, pattern: none}
         wording: {text: RANGERS, font: Glades Bold Italic, style: none, color: red, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -418,11 +421,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -430,7 +434,7 @@ football:
         trim_color: [navy, gray, red]
         logo: none
         number: {location: both, font: Blacksburg, style: double, outline_color: [gray, red], color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Blacksburg, style: double, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: double, outline_color: [gray, red], color: navy, pattern: none}
         wording: {text: RANGERS, font: Glades Bold Italic, style: none, color: red, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -443,11 +447,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: navy
         sleeve_cap_style: solid
       2015 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Mach Speed
         event: none
         pattern: none
@@ -468,11 +473,12 @@ football:
         cuff_style: solid
         cuff_color: gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: navy
         sleeve_cap_style: solid
       2017 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -480,7 +486,7 @@ football:
         trim_color: [navy, red]
         logo: none
         number: {location: both, font: Block, style: none, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: navy, pattern: none}
         wording: {text: RANGERS, font: Michigan State Italic, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -493,11 +499,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2018 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -505,7 +512,7 @@ football:
         trim_color: [white, red]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: white, pattern: none}
         wording: {text: RANGERS, font: Vapor Strike Italic, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -518,11 +525,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2018 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -530,7 +538,7 @@ football:
         trim_color: [white, navy]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: white, pattern: none}
         wording: {text: RANGERS, font: Vapor Strike Italic, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -543,11 +551,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -555,7 +564,7 @@ football:
         trim_color: [navy, white, red]
         logo: none
         number: {location: both, font: Block, style: none, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: navy, pattern: none}
         wording: {text: RANGERS, font: Boulder, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -568,11 +577,12 @@ football:
         cuff_style: solid
         cuff_color: gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2021 Powder:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -580,7 +590,7 @@ football:
         trim_color: [white, navy, red]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: navy, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: navy, color: white, pattern: none}
         wording: {text: RANGERS, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -593,11 +603,12 @@ football:
         cuff_style: solid
         cuff_color: powder
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -605,7 +616,7 @@ football:
         trim_color: [navy, red]
         logo: none
         number: {location: both, font: Block, style: none, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: navy, pattern: none}
         wording: {text: RANGERS, font: Michigan State Italic, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -618,6 +629,7 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:

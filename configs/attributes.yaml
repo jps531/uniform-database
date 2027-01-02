@@ -53,6 +53,7 @@ slots:
       label: Event
       values:
         - 25th Anniversary of 1998 SEC West Championship Team
+        - Blackout
         - Breast Cancer Awareness
         - "Dowsing x Bell: 50 Years"
         - Egg Bowl
@@ -312,11 +313,21 @@ slots:
     button_color: { label: Button color, values: colors }
 
   jersey:
-    maker_logo:                       # the manufacturer's, on the front
+    maker_logo:                       # the manufacturer's
       label: Manufacturer logo
       parts:
+        location:
+          label: Manufacturer logo location
+          values: &jersey_spots       # right and left are the player's own
+            chest: Center chest
+            right_chest: Right chest
+            left_chest: Left chest
+            front_collar: Front of the collar
+            shoulders: Both shoulders
+            right_sleeve: Right sleeve
+            left_sleeve: Left sleeve
         style: { label: Manufacturer logo style, values: { with_text: With its name, logo_only: Logo only } }
-        color: { label: Manufacturer logo color, values: colors }
+        color: { label: Manufacturer logo color, values: colors, many: true, order: most prominent first }   # Russell's can have three
     number:
       label: Number
       parts:
@@ -336,13 +347,15 @@ slots:
           many: true
           order: from the number outward
           only: &outlined { style: [single, double, gap, shadow] }
-        font: { label: Number font, values: &fonts ["'00s Block", "'10s Block", 90s Nike, Air Force Block, Blacksburg, Block, Bold sans-serif, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Invader, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Script, Thick Block, Tucson, USM, USM Italic, USM Rounded, USM Serif, Vapor Strike, Vapor Strike Italic, Wide sans-serif] }
+        font: { label: Number font, values: &fonts ["'00s Block", "'10s Block", 90s Nike, Air Force Block, Blacksburg, Block, Bold sans-serif, Boulder, Bulldog Bold, Bureau, Clarendon, Condensed block, Condensed sans-serif, Condensed slab, Glades Bold Italic, Invader, Michigan State, Michigan State Italic, Morgantown, Notched Block, Patriots Block, Red Zone, Roman serif, Script, Thick Block, Tucson, USM, USM Italic, USM Rounded, USM Serif, Vapor Strike, Vapor Strike Italic, Wide sans-serif] }
     sleeve_number:                    # the smaller numbers
       label: Sleeve or shoulder numbers
       parts:
         location: { label: Sleeve number location, values: { sleeve: Sleeve, shoulder: Shoulder } }
+        color: { label: Sleeve number color, values: colors }
         pattern: { label: Pattern inside the sleeve number, values: *inside }
         style: { label: Sleeve number outline, values: *outlines }
+        outline_color: { label: Sleeve number outline color, values: colors, many: true, order: from the number outward, only: *outlined }
         font: { label: Sleeve number font, values: *fonts }
     wording:
       label: Front lettering
@@ -476,6 +489,7 @@ slots:
             - Scott Field at Davis Wade Stadium 100 Years
             - SEC, pennant
             - SEC, round
+        location: { label: Patch location, values: *jersey_spots }
         color: { label: Patch color, values: colors, many: true, order: most prominent first, only: { name: ["SEC, pennant", "SEC, round", "C-USA, pennant", "C-USA, wordmark", SBC] } }
 
   shorts: &shorts
@@ -501,7 +515,7 @@ slots:
       parts:
         location: { label: Manufacturer logo location, values: { right_hip: Right hip, left_hip: Left hip } }
         style: { label: Manufacturer logo style, values: { with_text: With its name, logo_only: Logo only } }
-        color: { label: Manufacturer logo color, values: colors }
+        color: { label: Manufacturer logo color, values: colors, many: true, order: most prominent first }
     logo:
       label: Logo
       parts:

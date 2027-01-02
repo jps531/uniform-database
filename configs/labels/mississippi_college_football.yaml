@@ -167,14 +167,14 @@ football:
     jersey:
       2013 Navy:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: gold
         logo: {name: Original Interlocking MC, location: chest, type: letters, letter_color: gold, outline: none, color: gold}
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: gold, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -187,18 +187,19 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Original Interlocking MC, location: chest, type: letters, letter_color: navy, outline: none, color: navy}
         number: {location: both, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -211,18 +212,19 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Blacksburg, style: gap, outline_color: gold, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Blacksburg, style: gap, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: gap, outline_color: gold, color: white, pattern: none}
         wording: {text: CHOCTAWS, font: Condensed slab, style: single, outline_color: gold, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -235,18 +237,19 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [navy, gold]
         logo: none
         number: {location: both, font: Blacksburg, style: gap, outline_color: gold, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Blacksburg, style: gap, pattern: none}
+        sleeve_number: {location: shoulder, font: Blacksburg, style: gap, outline_color: gold, color: navy, pattern: none}
         wording: {text: CHOCTAWS, font: Condensed slab, style: single, outline_color: gold, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -259,11 +262,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 Gold:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -271,7 +275,7 @@ football:
         trim_color: [navy, white]
         logo: none
         number: {location: both, font: Michigan State, style: single, outline_color: white, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: Michigan State, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Michigan State, style: single, outline_color: white, color: navy, pattern: none}
         wording: {text: MISSISSIPPI COLLEGE, font: Bureau, style: single, outline_color: white, color: navy, pattern: none}
         wording_on_back: {text: CHOCTAWS, font: Bureau, style: none, color: navy, pattern: none}
         name_on_back: none
@@ -284,11 +288,12 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -296,7 +301,7 @@ football:
         trim_color: [navy, gold]
         logo: none
         number: {location: both, font: Michigan State, style: single, outline_color: gold, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: Michigan State, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Michigan State, style: single, outline_color: gold, color: navy, pattern: none}
         wording: {text: MISSISSIPPI COLLEGE, font: Bureau, style: single, outline_color: gold, color: navy, pattern: none}
         wording_on_back: {text: CHOCTAWS, font: Bureau, style: none, color: navy, pattern: none}
         name_on_back: none
@@ -309,11 +314,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -321,7 +327,7 @@ football:
         trim_color: [white, powder]
         logo: {name: Eagle head, location: front_collar, type: mascot, color: [gold, navy]}
         number: {location: both, font: Block, style: single, outline_color: powder, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: powder, color: white, pattern: none}
         wording: {text: CHOCTAWS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -334,11 +340,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -346,7 +353,7 @@ football:
         trim_color: [navy, powder]
         logo: {name: Interlocking MC, location: front_collar, type: letters, letter_color: navy, outline: none, color: navy}
         number: {location: both, font: Block, style: single, outline_color: powder, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: powder, color: navy, pattern: none}
         wording: {text: CHOCTAWS, font: Condensed slab, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -359,6 +366,7 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:

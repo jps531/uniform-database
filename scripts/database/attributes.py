@@ -72,17 +72,18 @@ says so here:
 
     2012 Maroon:
       patch:
-        - {name: "SEC, round", color: [white, maroon]}   # on it every day
-        - {name: Nick Bell, worn: by game}               # and beside it, some days
-        - {name: Liberty Bowl, worn: by game}
+        - {name: "SEC, round", location: left_chest, color: [white, maroon]}   # on it every day
+        - {name: Nick Bell, location: left_chest, worn: by game}               # and beside it, some days
+        - {name: Liberty Bowl, location: right_chest, worn: by game}
     2004 White:
-      patch: {name: "SEC, pennant", color: [white, maroon]}
+      patch: {name: "SEC, pennant", location: left_chest, color: [white, maroon]}
       with:
-        SEC75: {patch: {name: SEC75}}                    # in the pennant's place
+        SEC75: {patch: {name: SEC75, location: left_chest}}                    # in the pennant's place
 
 `name` is then the patch's token, as in configs/modifiers_{sport}.yaml. A
 patch any of a jersey's drawings names must be described, once its `patch`
-is labeled.
+is labeled. Its `location`, like a manufacturer logo's, is the player's own
+right or left, not the viewer's.
 
 CHECKS. Every piece must be in the inventory; every attribute and value
 approved for its slot; one value given where only one makes sense; and a

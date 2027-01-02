@@ -275,14 +275,14 @@ football:
     jersey:
       2010 Cardinal:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: gold
         logo: {name: Diagonal JC, location: front_collar, type: letters, color: gold}
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: gold, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -295,18 +295,19 @@ football:
         cuff_style: solid
         cuff_color: cardinal
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2010 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: cardinal
         logo: {name: Diagonal JC, location: front_collar, type: letters, color: cardinal}
         number: {location: both, font: Block, style: none, color: cardinal, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: cardinal, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -319,18 +320,19 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 Black:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
         wording: {text: JONES, font: Condensed slab, style: single, outline_color: gold, color: cardinal, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -343,18 +345,19 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 Cardinal:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: JONES, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -367,18 +370,19 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: cardinal}
+        maker_logo: {location: left_chest, style: logo_only, color: cardinal}
         event: none
         pattern: none
         pattern_color: none
         trim_color: cardinal
         logo: none
         number: {location: both, font: Block, style: none, color: cardinal, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: cardinal, pattern: none}
         wording: {text: JONES, font: Condensed slab, style: none, color: cardinal, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -391,18 +395,19 @@ football:
         cuff_style: solid
         cuff_color: cardinal
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 Black:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
         wording: {text: JONES, font: Condensed slab, style: single, outline_color: gold, color: cardinal, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -417,11 +422,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 Camo:
         manufacturer: wilson
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: camo
         pattern_color: [gray, light_gray, dark_gray]
@@ -433,7 +439,7 @@ football:
         wording_on_back: none
         name_on_back: none
         stripe: none
-        patch: {name: National Guard}
+        patch: {name: National Guard, location: left_sleeve}
         collar_style: v_neck
         collar_color: camo
         collar_stripe_color: none
@@ -441,11 +447,12 @@ football:
         cuff_style: solid
         cuff_color: camo
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: cardinal}
+        maker_logo: {location: left_chest, style: logo_only, color: cardinal}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -453,7 +460,7 @@ football:
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
         wording: {text: JONES, font: Condensed slab, style: none, color: cardinal, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -466,18 +473,19 @@ football:
         cuff_style: solid
         cuff_color: cardinal
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2017 Cardinal:
         manufacturer: under_armour
-        maker_logo: {style: logo_only, color: gold}
+        maker_logo: {location: left_chest, style: logo_only, color: gold}
         event: none
         pattern: none
         pattern_color: none
         trim_color: gold
         logo: none
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: gold, pattern: none}
         wording: {text: JONES, font: Block, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -490,18 +498,19 @@ football:
         cuff_style: solid
         cuff_color: cardinal
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2017 White:
         manufacturer: under_armour
-        maker_logo: {style: logo_only, color: cardinal}
+        maker_logo: {location: left_chest, style: logo_only, color: cardinal}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
         wording: {text: JONES, font: Block, style: none, color: cardinal, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -514,11 +523,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: [cardinal, gold, cardinal]
         sleeve_cap_style: solid
       2020 Cardinal:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: gold}
+        maker_logo: {location: left_chest, style: logo_only, color: gold}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -526,7 +536,7 @@ football:
         trim_color: gold
         logo: none
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: gold, pattern: none}
         wording: {text: JONES, font: Condensed slab, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -539,11 +549,12 @@ football:
         cuff_style: solid
         cuff_color: cardinal
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2020 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: cardinal}
+        maker_logo: {location: left_chest, style: logo_only, color: cardinal}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -551,7 +562,7 @@ football:
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
         wording: {text: JONES, font: Condensed slab, style: none, color: cardinal, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -564,11 +575,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 Cardinal:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: vegas_gold}
+        maker_logo: {location: left_chest, style: logo_only, color: vegas_gold}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -576,7 +588,7 @@ football:
         trim_color: [vegas_gold, white]
         logo: {name: Angular JC, location: front_collar, type: letters, color: [vegas_gold, cardinal]}
         number: {location: both, font: Block, style: single, outline_color: white, color: vegas_gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: white, color: vegas_gold, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -589,11 +601,12 @@ football:
         cuff_style: solid
         cuff_color: vegas_gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: cardinal}
+        maker_logo: {location: left_chest, style: logo_only, color: cardinal}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -601,7 +614,7 @@ football:
         trim_color: [cardinal, vegas_gold]
         logo: {name: Angular JC, location: front_collar, type: letters, color: [vegas_gold, cardinal]}
         number: {location: both, font: Block, style: single, outline_color: vegas_gold, color: cardinal, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: vegas_gold, color: cardinal, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -614,6 +627,7 @@ football:
         cuff_style: solid
         cuff_color: cardinal
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:

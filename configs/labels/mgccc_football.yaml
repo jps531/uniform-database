@@ -333,14 +333,14 @@ football:
     jersey:
       2011 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: white, pattern: none}
         wording: {text: GULF COAST, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -353,18 +353,19 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [navy, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
         wording: {text: GULF COAST, font: Condensed slab, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -377,18 +378,19 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2012 Gold:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [navy, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: white, color: navy, pattern: none}
         wording: {text: GULF COAST, font: Condensed slab, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -401,11 +403,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -426,11 +429,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: navy
         sleeve_cap_style: solid
       2015 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: gold}
+        maker_logo: {location: left_chest, style: logo_only, color: gold}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -451,11 +455,12 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: [gray, navy]
         sleeve_cap_style: solid
       2018 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Mach Speed
         event: none
         pattern: none
@@ -463,7 +468,7 @@ football:
         trim_color: [white, gray, gold]
         logo: {name: Gulf Coast M, location: chest, type: letters, m_color: gold, banner_color: white, outline: single, outline_color: white, color: [gold, white, navy]}
         number: {location: both, font: Tucson, style: single, outline_color: gray, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Tucson, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Tucson, style: single, outline_color: gray, color: white, pattern: none}
         wording: {text: BULLDOGS, font: Condensed slab, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -476,11 +481,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: white
         sleeve_cap_style: solid
       2019 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -488,7 +494,7 @@ football:
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: gold, banner_color: white, outline: none, color: [gold, white, navy]}
         number: {location: both, font: Tucson, style: none, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Tucson, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Tucson, style: none, color: navy, pattern: none}
         wording: {text: BULLDOGS, font: Condensed slab, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -501,11 +507,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: navy
         sleeve_cap_style: solid
       2022 Gold:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -513,7 +520,7 @@ football:
         trim_color: navy
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: both, font: Vapor Strike, style: none, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, color: navy, pattern: none}
         wording: {text: GULF COAST, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -526,11 +533,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: navy
         sleeve_cap_style: solid
       2022 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -538,7 +546,7 @@ football:
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: both, font: Vapor Strike, style: none, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, color: navy, pattern: none}
         wording: {text: GULF COAST, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -551,11 +559,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2022 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -563,7 +572,7 @@ football:
         trim_color: [navy, gray, gold]
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: both, font: Vapor Strike, style: single, outline_color: gray, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: Vapor Strike, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: single, outline_color: gray, color: navy, pattern: none}
         wording: {text: GULF COAST, font: Vapor Strike Italic, style: none, color: navy, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -576,11 +585,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: gray
         sleeve_cap_style: solid
       2024 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: gold}
+        maker_logo: {location: left_chest, style: logo_only, color: gold}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -588,7 +598,7 @@ football:
         trim_color: gold
         logo: none
         number: {location: both, font: Vapor Strike, style: none, color: gold, pattern: none}
-        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Vapor Strike, style: none, color: gold, pattern: none}
         wording: {text: BULLDOGS, font: Condensed slab, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -601,11 +611,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -626,11 +637,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 Powder:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -651,11 +663,12 @@ football:
         cuff_style: solid
         cuff_color: powder
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: powder}
+        maker_logo: {location: left_chest, style: logo_only, color: powder}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -676,6 +689,7 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:

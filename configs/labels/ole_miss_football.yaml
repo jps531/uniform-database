@@ -290,6 +290,7 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1995 Red:
@@ -313,6 +314,7 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1995 White:
@@ -336,11 +338,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1996 Red:
         manufacturer: sports_belle
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_sleeve, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -360,14 +363,15 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           SEC:
-            patch: {name: "SEC, round", color: white}
+            patch: {name: "SEC, round", location: front_collar, color: white}
       1996 White:
         manufacturer: sports_belle
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_sleeve, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
@@ -387,14 +391,15 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           SEC:
-            patch: {name: "SEC, round", color: [red, white]}
+            patch: {name: "SEC, round", location: front_collar, color: [red, white]}
       1998 Red:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: blue}
+        maker_logo: {location: right_chest, style: logo_only, color: [blue, red, white]}
         event: none
         pattern: none
         pattern_color: none
@@ -406,7 +411,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double_bordered, color: [white, navy, navy, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -414,11 +419,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1998 White:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: blue}
+        maker_logo: {location: right_chest, style: logo_only, color: [blue, red]}
         event: none
         pattern: none
         pattern_color: none
@@ -430,7 +436,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
         stripe: {location: shoulder, style: double_bordered, color: [red, navy, navy, red], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -438,23 +444,24 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2000 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, red]
         logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, red]}
         number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, pattern: none}
+        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, outline_color: red, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -462,23 +469,24 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2000 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, navy]
         logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, navy]}
         number: {location: both, font: "'00s Block", style: shadow, outline_color: navy, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, pattern: none}
+        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, outline_color: navy, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -486,23 +494,24 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2000 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [navy, red]
         logo: {name: Script "Ole Miss", location: chest, type: script, color: [navy, red]}
         number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: navy, pattern: none}
-        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, pattern: none}
+        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, outline_color: red, color: navy, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
         stripe: none
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -510,23 +519,24 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2002 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, red]
         logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, red]}
         number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, pattern: none}
+        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, outline_color: red, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -534,23 +544,24 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2002 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, navy]
         logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, navy]}
         number: {location: both, font: "'00s Block", style: shadow, outline_color: navy, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, pattern: none}
+        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, outline_color: navy, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -558,23 +569,24 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2002 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [navy, red]
         logo: {name: Script "Ole Miss", location: chest, type: script, color: [navy, red]}
         number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: navy, pattern: none}
-        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, pattern: none}
+        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, outline_color: red, color: navy, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
         stripe: {location: shoulder, style: triple_touching, color: [navy, red, navy], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -582,11 +594,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2003 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -598,7 +611,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -606,6 +619,7 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
@@ -613,7 +627,7 @@ football:
             name_on_back: none
       2003 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -625,7 +639,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -633,6 +647,7 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
@@ -640,7 +655,7 @@ football:
             name_on_back: none
       2003 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
@@ -652,7 +667,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
         stripe: {location: shoulder, style: triple_touching, color: [navy, red, navy], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -660,6 +675,7 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
@@ -667,7 +683,7 @@ football:
             name_on_back: none
       2006 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
@@ -687,11 +703,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2007 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -703,7 +720,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -711,16 +728,17 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           NoName:
             name_on_back: none
           SEC75:
-            patch: {name: SEC75}
+            patch: {name: SEC75, location: right_chest}
       2007 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -732,7 +750,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -740,16 +758,17 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           NoName:
             name_on_back: none
           SEC75:
-            patch: {name: SEC75}
+            patch: {name: SEC75, location: right_chest}
       2007 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
@@ -761,7 +780,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
         stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -769,16 +788,17 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           NoName:
             name_on_back: none
           SEC75:
-            patch: {name: SEC75}
+            patch: {name: SEC75, location: right_chest}
       2009 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -790,7 +810,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -798,14 +818,15 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Round SEC:
-            patch: {name: "SEC, round", color: [navy, white, red]}
+            patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
       2009 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -817,7 +838,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -825,14 +846,15 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Round SEC:
-            patch: {name: "SEC, round", color: [navy, white]}
+            patch: {name: "SEC, round", location: right_chest, color: [navy, white]}
       2009 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: red}
+        maker_logo: {location: left_chest, style: logo_only, color: red}
         event: none
         pattern: none
         pattern_color: none
@@ -844,7 +866,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
         stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
-        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [red, navy, white]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -852,14 +874,15 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Round SEC:
-            patch: {name: "SEC, round", color: [navy, white, red]}
+            patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
       2010 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         event: none
         pattern: none
         pattern_color: none
@@ -879,14 +902,15 @@ football:
         cuff_style: solid
         cuff_color: gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Round SEC:
-            patch: {name: "SEC, round", color: [navy, white, red]}
+            patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
       2013 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -899,7 +923,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -907,11 +931,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -924,7 +949,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -932,14 +957,15 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Mono SEC:
-            patch: {name: "SEC, round", color: [red, white]}
+            patch: {name: "SEC, round", location: right_chest, color: [red, white]}
       2013 White N:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: navy}
+        maker_logo: {location: left_chest, style: logo_only, color: navy}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -952,7 +978,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
         stripe: {location: shoulder, style: double, color: [navy, navy], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -960,11 +986,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 White R:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: red}
+        maker_logo: {location: left_chest, style: logo_only, color: red}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -977,7 +1004,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
         stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -985,14 +1012,15 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Mono SEC:
-            patch: {name: "SEC, round", color: [red, white]}
+            patch: {name: "SEC, round", location: right_chest, color: [red, white]}
       2017 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -1006,8 +1034,8 @@ football:
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
         patch:
-          - {name: "SEC, round", color: [navy, white]}
-          - {name: CFB150, worn: by game}
+          - {name: "SEC, round", location: right_chest, color: [navy, white]}
+          - {name: CFB150, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -1015,14 +1043,15 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Contrast SEC:
-            patch: {name: "SEC, round", color: [navy, white, red]}
+            patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
       2017 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -1036,8 +1065,8 @@ football:
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
         patch:
-          - {name: "SEC, round", color: [red, white]}
-          - {name: CFB150, worn: by game}
+          - {name: "SEC, round", location: right_chest, color: [red, white]}
+          - {name: CFB150, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -1045,14 +1074,15 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Contrast SEC:
-            patch: {name: "SEC, round", color: [navy, white]}
+            patch: {name: "SEC, round", location: right_chest, color: [navy, white]}
       2017 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: red}
+        maker_logo: {location: left_chest, style: logo_only, color: red}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -1066,8 +1096,8 @@ football:
         name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
         stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
         patch:
-          - {name: "SEC, round", color: [red, white]}
-          - {name: CFB150, worn: by game}
+          - {name: "SEC, round", location: right_chest, color: [red, white]}
+          - {name: CFB150, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1075,14 +1105,15 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           Contrast SEC:
-            patch: {name: "SEC, round", color: [navy, white, red]}
+            patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
       2020 Powder:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -1095,7 +1126,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white, red]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
         collar_style: v_neck
         collar_color: powder
         collar_stripe_color: none
@@ -1103,11 +1134,12 @@ football:
         cuff_style: solid
         cuff_color: powder
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 Navy:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -1120,7 +1152,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white, red]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
         collar_style: v_neck
         collar_color: navy
         collar_stripe_color: none
@@ -1128,11 +1160,12 @@ football:
         cuff_style: solid
         cuff_color: navy
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 Powder:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -1145,7 +1178,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white, red]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
         collar_style: v_neck
         collar_color: powder
         collar_stripe_color: none
@@ -1153,11 +1186,12 @@ football:
         cuff_style: solid
         cuff_color: powder
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: red}
+        maker_logo: {location: left_chest, style: logo_only, color: red}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -1170,7 +1204,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: powder, pattern: none}
         stripe: {location: shoulder, style: double, color: [powder, powder], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white, red]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white, red]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1178,11 +1212,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
@@ -1195,7 +1230,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [navy, white]}
+        patch: {name: "SEC, round", location: right_chest, color: [navy, white]}
         collar_style: v_neck
         collar_color: red
         collar_stripe_color: none
@@ -1203,6 +1238,7 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:
