@@ -415,7 +415,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -440,7 +440,7 @@ football:
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -465,7 +465,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -490,7 +490,7 @@ football:
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -565,7 +565,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -590,7 +590,7 @@ football:
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -665,12 +665,12 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: none
-        patch: {name: Hall of Fame Bowl, worn: by game}
+        patch: {name: Hall of Fame Bowl, location: shoulders, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -690,7 +690,7 @@ football:
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
@@ -765,7 +765,7 @@ football:
         trim_color: [white, gray]
         logo: {name: Diagonal MSU, location: sleeves, type: letters, color: [white, gray]}
         number: {location: both, font: Block, style: gap, outline_color: gray, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: gap, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: gap, outline_color: gray, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
@@ -790,7 +790,7 @@ football:
         trim_color: [maroon, gray]
         logo: {name: Diagonal MSU, location: sleeves, type: letters, color: [maroon, gray]}
         number: {location: both, font: Block, style: gap, outline_color: maroon, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: gap, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: gap, outline_color: maroon, color: maroon, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
@@ -815,7 +815,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
@@ -840,7 +840,7 @@ football:
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
@@ -860,22 +860,24 @@ football:
         manufacturer:
           - {value: none, seasons: 1991 to 1992}
           - {value: apex, seasons: 1993 on}
-        maker_logo: {style: with_text, color: white, seasons: 1993 on}
+        maker_logo:
+          - {location: right_sleeve, style: with_text, color: white, seasons: 1993}
+          - {location: left_chest, style: with_text, color: white, seasons: 1994 on}
         event: none
         pattern: none
         pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: white, pattern: none}
         wording: {text: MISS. STATE, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: none
         patch:
-          - {name: Stowers 97, worn: by game}
-          - {name: CFB125, worn: by game}
-          - {name: Liberty Bowl, worn: by game}
+          - {name: Stowers 97, location: left_chest, worn: by game}
+          - {name: CFB125, location: right_chest, worn: by game}
+          - {name: Liberty Bowl, location: left_sleeve, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -890,23 +892,25 @@ football:
         manufacturer:
           - {value: none, seasons: 1991 to 1992}
           - {value: apex, seasons: 1993 on}
-        maker_logo: {style: with_text, color: maroon, seasons: 1993 on}
+        maker_logo:
+          - {location: right_sleeve, style: with_text, color: maroon, seasons: 1993}
+          - {location: left_chest, style: with_text, color: maroon, seasons: 1994 on}
         event: none
         pattern: none
         pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: maroon, pattern: none}
         wording: {text: MISS. STATE, font: Condensed slab, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: none
         patch:
-          - {name: Stowers 97, worn: by game}
-          - {name: CFB125, worn: by game}
-          - {name: Stowers RS, worn: by game}
-          - {name: Peach Bowl, worn: by game}
+          - {name: Stowers 97, location: left_chest, worn: by game}
+          - {name: CFB125, location: right_chest, worn: by game}
+          - {name: Stowers RS, location: right_chest, worn: by game}
+          - {name: Peach Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -919,14 +923,14 @@ football:
         sleeve_cap_style: none
       1995 Maroon:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: MISS. STATE, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
@@ -944,14 +948,14 @@ football:
         sleeve_cap_style: none
       1995 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: maroon}
+        maker_logo: {location: left_chest, style: logo_only, color: maroon}
         event: none
         pattern: none
         pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: {text: MISS. STATE, font: Condensed slab, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
@@ -969,21 +973,21 @@ football:
         sleeve_cap_style: none
       1996 Maroon:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, black]
         logo: {name: Interlocking MSU, location: sleeves, type: letters, color: [white, maroon]}
         number: {location: both, font: Block, style: shadow, outline_color: black, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: shadow, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: shadow, outline_color: black, color: white, pattern: none}
         wording: {text: MISS. STATE, font: "90s Nike", style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple, color: [white, black, white], pattern: none}
         patch:
-          - {name: Keffer, worn: by game}
-          - {name: Peach Bowl, worn: by game}
+          - {name: Keffer, location: left_chest, worn: by game}
+          - {name: Peach Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
@@ -996,25 +1000,25 @@ football:
         sleeve_cap_style: none
         with:
           SEC:
-            patch: {name: "SEC, pennant", color: [white, maroon]}
+            patch: {name: "SEC, pennant", location: right_chest, color: [white, maroon]}
       1996 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: maroon}
+        maker_logo: {location: left_chest, style: logo_only, color: maroon}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [maroon, black]
         logo: {name: Interlocking MSU, location: sleeves, type: letters, color: [maroon, white]}
         number: {location: both, font: Block, style: shadow, outline_color: black, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: shadow, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: shadow, outline_color: black, color: maroon, pattern: none}
         wording: {text: MISS. STATE, font: "90s Nike", style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: triple, color: [maroon, black, maroon], pattern: none}
         patch:
-          - {name: Keffer, worn: by game}
-          - {name: Cotton Bowl, worn: by game}
-          - {name: Independence Bowl, worn: by game}
+          - {name: Keffer, location: left_chest, worn: by game}
+          - {name: Cotton Bowl, location: right_chest, worn: by game}
+          - {name: Independence Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
@@ -1027,24 +1031,24 @@ football:
         sleeve_cap_style: none
         with:
           SEC:
-            patch: {name: "SEC, pennant", color: [white, maroon]}
+            patch: {name: "SEC, pennant", location: right_chest, color: [white, maroon]}
       2004 Maroon:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: white
         logo: {name: M-State, location: chest, type: letters, style: original, m_color: white, banner_color: white, outline: none, color: white}
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: none
         patch:
-          - {name: "SEC, pennant", color: [white, maroon]}
-          - {name: Liberty Bowl, worn: by game}
+          - {name: "SEC, pennant", location: left_chest, color: [white, maroon]}
+          - {name: Liberty Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1057,22 +1061,22 @@ football:
         sleeve_cap_style: none
         with:
           SEC75:
-            patch: {name: SEC75}
+            patch: {name: SEC75, location: left_chest}
       2004 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: right_chest, style: with_text, color: maroon}
         event: none
         pattern: none
         pattern_color: none
         trim_color: maroon
         logo: {name: M-State, location: chest, type: letters, style: original, m_color: maroon, banner_color: maroon, outline: none, color: maroon}
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: maroon, pattern: none}
         stripe: none
-        patch: {name: "SEC, pennant", color: [white, maroon]}
+        patch: {name: "SEC, pennant", location: left_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1085,17 +1089,17 @@ football:
         sleeve_cap_style: none
         with:
           SEC75:
-            patch: {name: SEC75}
+            patch: {name: SEC75, location: left_chest}
       2009 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [maroon, gray, white]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gray, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
@@ -1103,8 +1107,8 @@ football:
           - {location: shoulder, style: piping, color: maroon, pattern: none}
           - {location: side, style: panel, color: maroon, pattern: none}
         patch:
-          - {name: "SEC, pennant", color: [white, maroon]}
-          - {name: Nick Bell, worn: by game}
+          - {name: "SEC, pennant", location: left_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1117,21 +1121,21 @@ football:
         sleeve_cap_style: none
       2009 Maroon:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gray]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gray, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: shoulder, style: piping, color: gray, pattern: none}
         patch:
-          - {name: "SEC, pennant", color: [white, maroon]}
-          - {name: Nick Bell, worn: by game}
+          - {name: "SEC, pennant", location: left_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1144,14 +1148,14 @@ football:
         sleeve_cap_style: none
       2009 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: right_chest, style: with_text, color: maroon}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [maroon, gray]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gray, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
@@ -1159,10 +1163,10 @@ football:
           - {location: shoulder, style: piping, color: maroon, pattern: none}
           - {location: side, style: panel, color: maroon, pattern: none}
         patch:
-          - {name: "SEC, pennant", color: [white, maroon]}
-          - {name: Nick Bell, worn: by game}
-          - {name: Music City Bowl, worn: by game}
-          - {name: Gator Bowl, worn: by game}
+          - {name: "SEC, pennant", location: left_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest, worn: by game}
+          - {name: Music City Bowl, location: right_chest, worn: by game}
+          - {name: Gator Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1175,7 +1179,7 @@ football:
         sleeve_cap_style: none
       2011 Maroon Egg Bowl:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas TechFit
         event: Egg Bowl
         pattern: none
@@ -1189,8 +1193,8 @@ football:
         name_on_back: none
         stripe: none
         patch:
-          - {name: "SEC, pennant", color: [white, maroon]}
-          - {name: Nick Bell}
+          - {name: "SEC, pennant", location: right_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1203,7 +1207,7 @@ football:
         sleeve_cap_style: none
       2012 Maroon:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         template: Adidas TechFit
         event: none
         pattern: none
@@ -1211,15 +1215,15 @@ football:
         trim_color: [white, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: gray}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, outline_color: gray, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: horizontal_shoulder, style: single, color: white, pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: Nick Bell, worn: by game}
-          - {name: Liberty Bowl, worn: by game}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest, worn: by game}
+          - {name: Liberty Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1232,7 +1236,7 @@ football:
         sleeve_cap_style: none
       2012 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: right_chest, style: with_text, color: maroon}
         template: Adidas TechFit
         event: none
         pattern: none
@@ -1240,14 +1244,14 @@ football:
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [gray, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: gray, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, outline_color: gray, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: {location: horizontal_shoulder, style: single, color: maroon, pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: Nick Bell, worn: by game}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1260,7 +1264,7 @@ football:
         sleeve_cap_style: none
       2012 White Egg Bowl:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: right_chest, style: with_text, color: maroon}
         template: Adidas TechFit
         event: Egg Bowl
         pattern: none
@@ -1268,14 +1272,14 @@ football:
         trim_color: [gold, maroon]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [gold, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, outline_color: maroon, color: gold, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: {text: HAIL STATE, font: Condensed block, style: none, color: maroon, pattern: none}
         name_on_back: none
         stripe: none
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: Nick Bell}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1288,7 +1292,7 @@ football:
         sleeve_cap_style: none
       2012 White Snow Bowl:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: right_chest, style: with_text, color: maroon}
         template: Adidas TechFit
         event: Snow Bowl
         pattern: none
@@ -1296,15 +1300,15 @@ football:
         trim_color: [silver, maroon]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [silver, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: silver, pattern: none}
-        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Bulldog Bold, style: single, outline_color: maroon, color: silver, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: {text: HAIL STATE, font: Condensed block, style: none, color: maroon, pattern: none}
         name_on_back: none
         stripe: {location: horizontal_shoulder, style: single, color: silver, pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: Nick Bell}
-          - {name: Gator Bowl, worn: by game}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon]}
+          - {name: Nick Bell, location: left_chest}
+          - {name: Gator Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1321,7 +1325,7 @@ football:
             wording_on_back: none
       2013 Maroon Egg Bowl:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Shockweb
         event: Egg Bowl
         pattern: shockweb
@@ -1331,12 +1335,12 @@ football:
           - {name: M-State, location: right_chest, type: letters, style: modern, m_color: white, banner_color: maroon, outline: none, color: white}
           - {name: Mississippi outline, location: back_collar, type: symbol, color: gold}
         number: {location: both, font: Bulldog Bold, style: none, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Bulldog Bold, style: none, color: gold, pattern: none}
         wording: {text: HAIL STATE, font: Bulldog Bold, style: none, color: gold, pattern: none}
         wording_on_back: {text: BULLDOGS, font: Condensed block, style: none, color: white, pattern: none}
         name_on_back: none
         stripe: none
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: left_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1349,7 +1353,7 @@ football:
         sleeve_cap_style: none
       2014 Maroon DWS100:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Shockweb
         event: Scott Field at Davis Wade Stadium 100 Years
         pattern: shockweb
@@ -1357,14 +1361,14 @@ football:
         trim_color: [white, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [black, white, black], pattern: none}
         patch:
-          - {name: Scott Field at Davis Wade Stadium 100 Years}
-          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Scott Field at Davis Wade Stadium 100 Years, location: right_chest}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
@@ -1377,7 +1381,7 @@ football:
         sleeve_cap_style: none
       2014 White DWS100:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: chest, style: with_text, color: maroon}
         template: Adidas Shockweb
         event: Scott Field at Davis Wade Stadium 100 Years
         pattern: shockweb
@@ -1385,14 +1389,14 @@ football:
         trim_color: [maroon, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: black, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [black, maroon, black], pattern: none}
         patch:
-          - {name: Orange Bowl}
-          - {name: "SEC, round", color: [white, maroon]}
+          - {name: Orange Bowl, location: right_chest}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1405,7 +1409,7 @@ football:
         sleeve_cap_style: none
       2014 White Egg Bowl:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: right_chest, style: with_text, color: maroon}
         template: Adidas Shockweb
         event: Egg Bowl
         pattern: shockweb
@@ -1418,7 +1422,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: single, outline_color: maroon, color: gold, pattern: none}
         stripe: none
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: left_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1431,7 +1435,7 @@ football:
         sleeve_cap_style: none
       2015 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: silver}
+        maker_logo: {location: chest, style: with_text, color: silver}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1439,12 +1443,12 @@ football:
         trim_color: [silver, maroon]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [silver, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: silver, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: maroon, color: silver, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: silver, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: silver, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [silver, maroon, silver], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: left_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, silver, maroon]
@@ -1457,7 +1461,7 @@ football:
         sleeve_cap_style: none
       2015 Maroon:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1465,15 +1469,15 @@ football:
         trim_color: [white, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [black, white, black], pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon, gray]}
-          - {name: Belk Bowl, worn: by game}
-          - {name: St Petersburg Bowl, worn: by game}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon, gray]}
+          - {name: Belk Bowl, location: right_chest, worn: by game}
+          - {name: St Petersburg Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
@@ -1489,7 +1493,7 @@ football:
             sleeve_number: none
       2015 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: chest, style: with_text, color: maroon}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1497,12 +1501,12 @@ football:
         trim_color: [maroon, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: black, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [black, maroon, black], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: left_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, maroon, black]
@@ -1518,7 +1522,7 @@ football:
             sleeve_number: none
       2016 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: Military Appreciation
         pattern: primeknit
@@ -1526,12 +1530,12 @@ football:
         trim_color: [white, silver]
         logo: none
         number: {location: both, font: Bulldog Bold, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [white, black, white], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon, gray]}
+        patch: {name: "SEC, round", location: left_chest, color: [white, maroon, gray]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
@@ -1544,7 +1548,7 @@ football:
         sleeve_cap_style: none
       2016 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: chest, style: with_text, color: maroon}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1552,12 +1556,12 @@ football:
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, black]}
         number: {location: both, font: Bulldog Bold, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [maroon, gray, maroon], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon, gray]}
+        patch: {name: "SEC, round", location: left_chest, color: [white, maroon, gray]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1570,7 +1574,7 @@ football:
         sleeve_cap_style: none
       2016 White Patriots:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: chest, style: with_text, color: maroon}
         template: Adidas Primeknit
         event: Patriots
         pattern: primeknit
@@ -1580,7 +1584,7 @@ football:
           - {name: M-State, location: sleeves, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, white, gray]}
           - {name: Mississippi outline, location: back_collar, type: symbol, color: [gray, maroon]}
         number: {location: both, font: Patriots Block, style: gap, outline_color: gray, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: gap, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: gap, outline_color: gray, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Patriots Block, style: none, color: maroon, pattern: none}
@@ -1600,7 +1604,7 @@ football:
         sleeve_cap_style: none
       2017 Maroon:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1608,14 +1612,14 @@ football:
         trim_color: [white, gray, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, black]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: black, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [white, gray, white], pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon, gray]}
-          - {name: TaxSlayer Bowl, worn: by game}
+          - {name: "SEC, round", location: left_chest, color: [white, maroon, gray]}
+          - {name: TaxSlayer Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1628,7 +1632,7 @@ football:
         sleeve_cap_style: none
       2017 Maroon Veterans:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: gray}
+        maker_logo: {location: right_chest, style: with_text, color: gray}
         template: Adidas Primeknit
         event: Military Appreciation
         pattern: primeknit
@@ -1636,12 +1640,12 @@ football:
         trim_color: [black, white, silver]
         logo: none
         number: {location: both, font: Bulldog Bold, style: single, outline_color: black, color: silver, pattern: flag}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: flag}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: black, color: silver, pattern: flag}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: silver, pattern: flag}
         wording_on_back: none
         name_on_back: {font: Bulldog Bold, style: none, color: silver, pattern: flag}
         stripe: {location: sleeve, style: double_bordered, color: [black, silver, black], pattern: flag}
-        patch: {name: "SEC, round", color: [white, silver]}
+        patch: {name: "SEC, round", location: left_chest, color: [white, silver]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, white, black]
@@ -1654,7 +1658,7 @@ football:
         sleeve_cap_style: none
       2018 Gray Statesman:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: left_chest, style: with_text, color: black}
         template: Adidas Primeknit A1
         event: Military Appreciation
         pattern: primeknit_a1
@@ -1662,12 +1666,12 @@ football:
         trim_color: [black, maroon, light_gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [light_gray, black]}
         number: {location: both, font: Air Force Block, style: single, outline_color: light_gray, color: black, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: light_gray, color: black, pattern: none}
         wording: {text: STATE, font: Air Force Block, style: none, color: black, pattern: none}
         wording_on_back: none
         name_on_back: none
         stripe: {location: sleeve, style: triple_touching, color: [black, maroon, black], pattern: none}
-        patch: {name: "SEC, round", color: [black, gray]}
+        patch: {name: "SEC, round", location: right_chest, color: [black, gray]}
         collar_style: crew
         collar_color: black
         collar_stripe_color: [black, maroon, black]
@@ -1680,7 +1684,7 @@ football:
         sleeve_cap_style: none
       2018 Maroon:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1688,12 +1692,12 @@ football:
         trim_color: [white, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [white, gray, white], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: crew
         collar_color: white
         collar_stripe_color: [white, gray, white]
@@ -1706,7 +1710,7 @@ football:
         sleeve_cap_style: none
       2018 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: left_chest, style: with_text, color: maroon}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1714,14 +1718,14 @@ football:
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [maroon, gray, maroon], pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: Outback Bowl, worn: by game}
+          - {name: "SEC, round", location: right_chest, color: [white, maroon]}
+          - {name: Outback Bowl, location: right_chest, worn: by game}
         collar_style: crew
         collar_color: maroon
         collar_stripe_color: [maroon, gray, maroon]
@@ -1734,7 +1738,7 @@ football:
         sleeve_cap_style: none
       2019 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: TK Martin Appreciation
         pattern: primeknit_a1
@@ -1742,14 +1746,14 @@ football:
         trim_color: [white, green, maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: white}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: green, color: white, pattern: circuit_board}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: green, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: multiple_touching, color: [green, maroon, gray, maroon, green], pattern: circuit_board}
         patch:
-          - {name: CFB150}
-          - {name: "SEC, round", color: [white, maroon]}
+          - {name: CFB150, location: right_chest}
+          - {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1762,7 +1766,7 @@ football:
         sleeve_cap_style: none
       2019 Maroon:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1770,17 +1774,17 @@ football:
         trim_color: [white, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [white, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [white, gray, white], pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: CFB150, worn: by game}
-          - {name: Liberty Bowl, worn: by game}
-          - {name: ReliaQuest Bowl, worn: by game}
-          - {name: Armed Forces Bowl, worn: by game}
+          - {name: "SEC, round", location: right_chest, color: [white, maroon]}
+          - {name: CFB150, location: right_chest, worn: by game}
+          - {name: Liberty Bowl, location: left_chest, worn: by game}
+          - {name: ReliaQuest Bowl, location: left_chest, worn: by game}
+          - {name: Armed Forces Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: [white, gray, white]
@@ -1793,7 +1797,7 @@ football:
         sleeve_cap_style: none
       2019 Maroon Egg Bowl:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: gold}
+        maker_logo: {location: left_chest, style: with_text, color: gold}
         template: Adidas Primeknit A1
         event: Egg Bowl
         pattern: primeknit_a1
@@ -1801,14 +1805,14 @@ football:
         trim_color: [gold, black]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [gold, black]}
         number: {location: both, font: Bulldog Bold, style: none, color: gold, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, color: gold, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [gold, gold], pattern: none}
         patch:
-          - {name: CFB150}
-          - {name: "SEC, round", color: [gold, maroon]}
+          - {name: CFB150, location: right_chest}
+          - {name: "SEC, round", location: right_chest, color: [gold, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1821,7 +1825,7 @@ football:
         sleeve_cap_style: gradient
       2019 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: left_chest, style: with_text, color: maroon}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1829,15 +1833,15 @@ football:
         trim_color: [maroon, gray]
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [maroon, gray]}
         number: {location: both, font: Bulldog Bold, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [maroon, gray, maroon], pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: CFB150, worn: by game}
-          - {name: Music City Bowl, worn: by game}
+          - {name: "SEC, round", location: right_chest, color: [white, maroon]}
+          - {name: CFB150, location: right_chest, worn: by game}
+          - {name: Music City Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, gray, maroon]
@@ -1850,7 +1854,7 @@ football:
         sleeve_cap_style: none
       2020 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: silver}
+        maker_logo: {location: left_chest, style: with_text, color: silver}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1858,12 +1862,12 @@ football:
         trim_color: silver
         logo: {name: Mississippi outline, location: back_collar, type: symbol, color: [black, silver]}
         number: {location: both, font: Bulldog Bold, style: none, color: silver, pattern: carbon_fiber}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, pattern: carbon_fiber}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: none, color: silver, pattern: carbon_fiber}
         wording: {text: Mississippi State banner, font: Bulldog Bold, style: none, color: silver, pattern: carbon_fiber}
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: silver, pattern: carbon_fiber}
         stripe: {location: sleeve, style: double, color: [silver, silver], pattern: carbon_fiber}
-        patch: {name: "SEC, round", color: [silver, black]}
+        patch: {name: "SEC, round", location: right_chest, color: [silver, black]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1876,7 +1880,7 @@ football:
         sleeve_cap_style: none
       2020 Maroon Flying M:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1884,12 +1888,12 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1902,7 +1906,7 @@ football:
         sleeve_cap_style: none
       2021 Gray:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: maroon}
+        maker_logo: {location: left_chest, style: with_text, color: maroon}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1912,12 +1916,12 @@ football:
           - {name: M-State, location: chest, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: [maroon, white]}
           - {name: Mississippi outline, location: back_collar, type: symbol, color: [white, maroon]}
         number: {location: both, font: Bulldog Bold, style: single, outline_color: maroon, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bulldog Bold, style: single, outline_color: maroon, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: none
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1930,7 +1934,7 @@ football:
         sleeve_cap_style: none
       2022 Maroon Dowsing Bell:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: "Dowsing x Bell: 50 Years"
         pattern: primeknit_a1
@@ -1943,7 +1947,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
         stripe: none
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1956,7 +1960,7 @@ football:
         sleeve_cap_style: none
       2023 Maroon:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1971,7 +1975,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -1984,7 +1988,7 @@ football:
         sleeve_cap_style: none
       2023 Maroon Interlocking:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Adizero Chaos
         event: "25th Anniversary of 1998 SEC West Championship Team"
         pattern: none
@@ -1992,12 +1996,12 @@ football:
         trim_color: [white, black]
         logo: {name: Interlocking MSU, location: sleeves, type: letters, color: [white, maroon]}
         number: {location: both, font: Block, style: shadow, outline_color: black, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: shadow, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: shadow, outline_color: black, color: white, pattern: none}
         wording: {text: MISS. STATE, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple, color: [white, black, white], pattern: none}
-        patch: {name: "SEC, pennant", color: [white, maroon]}
+        patch: {name: "SEC, pennant", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: [maroon, white, black]
@@ -2010,7 +2014,7 @@ football:
         sleeve_cap_style: none
       2023 White:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: maroon}
+        maker_logo: {location: left_chest, style: logo_only, color: maroon}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -2025,7 +2029,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: double, color: [maroon, maroon], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -2038,7 +2042,7 @@ football:
         sleeve_cap_style: none
       2024 White Whiteout:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: maroon}
+        maker_logo: {location: left_chest, style: logo_only, color: maroon}
         template: Adidas Adizero Electric
         event: Whiteout
         pattern: none
@@ -2053,7 +2057,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: double, color: [maroon, maroon], pattern: perforations}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -2066,7 +2070,7 @@ football:
         sleeve_cap_style: none
       2025 Black:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Adizero Electric
         event: none
         pattern: none
@@ -2082,8 +2086,8 @@ football:
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: triple_touching, color: [white, maroon, white], pattern: none}
         patch:
-          - {name: "SEC, round", color: [white, maroon]}
-          - {name: Mayo Bowl, worn: by game}
+          - {name: "SEC, round", location: right_chest, color: [white, maroon]}
+          - {name: Mayo Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -2096,7 +2100,7 @@ football:
         sleeve_cap_style: none
       2025 Maroon:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Adizero Electric
         event: none
         pattern: none
@@ -2111,7 +2115,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: maroon
         collar_stripe_color: none
@@ -2124,7 +2128,7 @@ football:
         sleeve_cap_style: none
       2025 White:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: maroon}
+        maker_logo: {location: left_chest, style: logo_only, color: maroon}
         template: Adidas Adizero Electric
         event: none
         pattern: none
@@ -2139,7 +2143,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: maroon, pattern: none}
         stripe: {location: sleeve, style: double, color: [maroon, maroon], pattern: none}
-        patch: {name: "SEC, round", color: [white, maroon]}
+        patch: {name: "SEC, round", location: right_chest, color: [white, maroon]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none

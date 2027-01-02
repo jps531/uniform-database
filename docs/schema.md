@@ -241,7 +241,8 @@ helmets with a silver stripe.
 - **Patches.** A jersey's labels describe every patch it ever had; its games
   record only that one was worn (`appearance_tokens`), and only if the jersey
   didn't always have it. So the 2019 Maroon jersey's labels have the SEC's,
-  CFB 150 and three bowls', and a game of 2019 has the token `CFB150`.
+  CFB 150 and three bowls', and a game of 2019 has the token `CFB150`. Where
+  each sits (`patch_location`) is the player's own right or left.
 - The view `appearance_attributes` puts them on each uniform worn, with any
   patch or variation of that day, and the season, taken into account. A
   patch worn that day is there as the jersey's labels describe it. One they

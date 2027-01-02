@@ -148,6 +148,8 @@ tokens:
   # Rodney Stowers, 1992: in no file's name, as each is part of a number's own drawing.
   stowers_97: { token: Stowers 97, label: 97 (Rodney Stowers), scope: patch, kind: modifier, theme: memorial, teams: [Mississippi State] }
   stowers_rs: { token: Stowers RS, label: RS (Rodney Stowers), scope: patch, kind: modifier, theme: memorial, teams: [Mississippi State] }
+  # For Jeff Hammond, in the 2007 Papa Johns Bowl: part of that bowl's drawing.
+  4id:       { token: 4ID, label: 4th Infantry Division (Jeff Hammond), scope: patch, kind: modifier, theme: special, teams: [Southern Miss] }
   keffer:    { label: Keffer,                    scope: patch, kind: modifier, theme: memorial,      teams: [Mississippi State] }
   cfb150:    { token: CFB150, label: CFB 150,                   scope: patch, kind: modifier, theme: commemorative, teams: [Mississippi State, Ole Miss, Southern Miss] }
   cfb125:    { token: CFB125, label: CFB 125,                   scope: patch, kind: modifier, theme: commemorative, teams: [Mississippi State] }

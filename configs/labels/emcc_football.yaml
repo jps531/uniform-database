@@ -643,7 +643,7 @@ football:
     jersey:
       2011 Black:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -663,18 +663,19 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: front_collar, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: black, color: white, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: white, pattern: none}
@@ -687,18 +688,19 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [red, black]
         logo: {name: Interlocking EM, location: chest, type: letters, letter_color: red, outline: gap, gap_color: white, outline_color: black, color: [red, white, black]}
         number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: black, color: red, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: red, pattern: none}
@@ -713,18 +715,19 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2012 Black:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: front_collar, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, red]
         logo: {name: Five stars, location: upper_back, type: symbol, color: white}
         number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: red, color: white, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -737,18 +740,19 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2012 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [red, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: red, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: black, color: red, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: red, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed slab, style: none, color: red, pattern: none, seasons: 2012 to 2013}   # none in 2014
@@ -761,11 +765,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -773,7 +778,7 @@ football:
         trim_color: [white, red]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: red, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: red, color: white, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -786,11 +791,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 Red:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -811,11 +817,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2014 White A:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         template: Nike Elite 51
         event: none
         pattern: none
@@ -836,11 +843,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: red
         sleeve_cap_style: solid
       2014 White B:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
@@ -860,11 +868,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Shockweb
         event: none
         pattern: shockweb
@@ -887,11 +896,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 Gray:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Shockweb
         event: none
         pattern: shockweb
@@ -899,7 +909,7 @@ football:
         trim_color: [black, red]
         logo: none
         number: {location: both, font: Red Zone, style: single, outline_color: red, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: Red Zone, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Red Zone, style: single, outline_color: red, color: black, pattern: none}
         wording: {text: LIONS, font: Red Zone, style: single, outline_color: red, color: black, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -912,11 +922,12 @@ football:
         cuff_style: solid
         cuff_color: gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 Red:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Shockweb
         event: none
         pattern: shockweb
@@ -937,11 +948,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 White A:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: chest, style: with_text, color: black}
         template: Adidas Shockweb
         event: none
         pattern: shockweb
@@ -949,7 +961,7 @@ football:
         trim_color: red
         logo: none
         number: {location: both, font: Block, style: none, color: red, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: red, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: red, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -962,11 +974,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 White B:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: chest, style: with_text, color: black}
         template: Adidas Shockweb
         event: none
         pattern: shockweb
@@ -974,7 +987,7 @@ football:
         trim_color: [silver, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: black, color: silver, pattern: none}
         wording: {text: LIONS, font: Block, style: single, outline_color: black, color: silver, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -987,11 +1000,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2016 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -999,7 +1013,7 @@ football:
         trim_color: silver
         logo: none
         number: {location: both, font: Block, style: none, color: silver, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: silver, pattern: none}
         wording: {text: EMCC, font: Block, style: none, color: silver, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1012,11 +1026,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2016 Gray:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1037,11 +1052,12 @@ football:
         cuff_style: solid
         cuff_color: gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2016 Red:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Shockweb
         event: none
         pattern: shockweb
@@ -1049,7 +1065,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1062,11 +1078,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2017 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1087,11 +1104,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: left_chest, style: with_text, color: black}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1099,7 +1117,7 @@ football:
         trim_color: [silver, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: silver, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: black, color: silver, pattern: none}
         wording: {text: LIONS, font: Block, style: single, outline_color: black, color: silver, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1112,11 +1130,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2021 Red:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1124,7 +1143,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1137,11 +1156,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2023 Black:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1164,11 +1184,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2023 White:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1176,7 +1197,7 @@ football:
         trim_color: red
         logo: none
         number: {location: both, font: Block, style: none, color: red, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: red, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: red, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1189,11 +1210,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 Red:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1201,7 +1223,7 @@ football:
         trim_color: [black, white]
         logo: {name: Interlocking EM, location: upper_back, type: letters, letter_color: black, outline: single, outline_color: white, color: [black, white]}
         number: {location: both, font: Block, style: single, outline_color: white, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: white, color: black, pattern: none}
         wording: {text: LIONS, font: Block, style: single, outline_color: white, color: black, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1214,11 +1236,12 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 White:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1226,7 +1249,7 @@ football:
         trim_color: black
         logo: {name: Skull and crossbones, location: upper_back, type: symbol, color: [black, white]}
         number: {location: both, font: Block, style: none, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: black, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: black, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1239,11 +1262,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 Red:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1251,7 +1275,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -1264,6 +1288,7 @@ football:
         cuff_style: solid
         cuff_color: red
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:

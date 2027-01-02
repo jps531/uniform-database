@@ -461,6 +461,27 @@ def test_jerseys_describe_every_patch_a_game_records():
     assert not missing
 
 
+def test_football_patches_and_logos_say_where_they_are():
+    """Each patch and manufacturer logo of a labeled football jersey has its location."""
+    built = elements.build(REPO, REPO / elements.INVENTORY)
+    missing = []
+    for (team, sport, slot, name), rows in attributes.load_labels(
+        REPO, attributes.load_attributes(REPO), built
+    ).items():
+        if (sport, slot) != ("football", "jersey"):
+            continue
+        for group in ("patch", "maker_logo"):
+            has = {
+                (r[2], r[3], r[6])
+                for r in rows
+                if r[0] == f"{group}_color" and group == "maker_logo" and r[1] != "none"
+            }
+            has |= {(r[2], r[3], r[6]) for r in rows if r[0] == "patch_name" and group == "patch" and r[1] != "none"}
+            placed = {(r[2], r[3], r[6]) for r in rows if r[0] == f"{group}_location" and r[1] != "none"}
+            missing += [(team, name, group, where) for where in has - placed]
+    assert not missing
+
+
 def test_every_slot_has_a_view_of_its_own():
     """`pieces` gives every uniform slot of every sport real views, and each shows that slot and nothing else."""
     layouts = common.load_yaml(REPO / "configs" / "view_templates.yaml")

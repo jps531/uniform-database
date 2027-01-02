@@ -521,6 +521,7 @@ def test_what_a_game_can_be_filtered_by(site, database):
         ("name_on_back", "yes", 1, 1),
         ("patch", "no", 1, 1),
         ("patch_color", "none", 1, 1),
+        ("patch_location", "none", 1, 1),
         ("patch_name", "none", 1, 1),
         ("stripe", "yes", 1, 1),
         ("stripe_color", "white", 1, 1),

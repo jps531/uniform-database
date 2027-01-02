@@ -402,7 +402,7 @@ football:
         facemask_finish: gloss
         facemask_color: black
         manufacturer: none
-        event: none
+        event: Blackout
         pattern: none
         pattern_color: none
         trim_color: white
@@ -794,7 +794,7 @@ football:
         facemask_finish: gloss
         facemask_color: black
         manufacturer: none
-        event: none
+        event: Blackout
         pattern: none
         pattern_color: none
         trim_color: white
@@ -814,21 +814,22 @@ football:
     jersey:
       2003 Black:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: gold, pattern: none}
-        sleeve_number: {location: shoulder, font: USM, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: USM, style: single, outline_color: white, color: gold, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: white, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: white}
-          - {name: GMAC Bowl, worn: by game}
+          - {name: "C-USA, wordmark", location: right_chest, color: white, seasons: 2003 to 2005}
+          - {name: "C-USA, pennant", location: right_chest, color: [gold, white], seasons: 2006 on}
+          - {name: GMAC Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -836,27 +837,30 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2003 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
-        sleeve_number: {location: shoulder, font: USM, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: USM, style: single, outline_color: gold, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: gold, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: black}
-          - {name: Papa Johns Bowl, worn: by game}
-          - {name: Liberty Bowl, worn: by game}
-          - {name: New Orleans Bowl, worn: by game}
+          - {name: "C-USA, wordmark", location: right_chest, color: black, seasons: 2003 to 2005}
+          - {name: "C-USA, pennant", location: right_chest, color: [gold, black], seasons: 2006 on}
+          - {name: 4ID, location: right_chest, worn: by game}
+          - {name: Papa Johns Bowl, location: left_chest, worn: by game}
+          - {name: Liberty Bowl, location: left_chest, worn: by game}
+          - {name: New Orleans Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -864,25 +868,26 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2008 Gold:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, white]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
-        sleeve_number: {location: shoulder, font: USM, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: USM, style: single, outline_color: white, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: white, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, pennant", color: [gold, black]}
-          - {name: New Orleans Bowl, worn: by game}
+          - {name: "C-USA, pennant", location: right_chest, color: [gold, black]}
+          - {name: New Orleans Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -890,27 +895,28 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2009 Black:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gold]
         logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [black, gold]}
         number: {location: both, font: USM, style: single, outline_color: gold, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, outline_color: gold, color: white, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: gold, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: {location: chest, style: piping, color: gold, pattern: none}
         patch:
-          - {name: "C-USA, pennant", color: [gold, white]}
-          - {name: USM100, worn: by game}
-          - {name: USMFB100, worn: by game}
-          - {name: Hawaii Bowl, worn: by game}
+          - {name: "C-USA, pennant", location: right_chest, color: [gold, white]}
+          - {name: USM100, location: left_chest, worn: by game}
+          - {name: USMFB100, location: left_chest, worn: by game}
+          - {name: Hawaii Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -918,23 +924,24 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2009 Gold:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, white]
         logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [gold, black]}
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, outline_color: white, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: white, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: chest, style: piping, color: black, pattern: none}
-        patch: {name: "C-USA, pennant", color: [gold, black]}
+        patch: {name: "C-USA, pennant", location: right_chest, color: [gold, black]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -942,28 +949,29 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2009 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, gold]
         logo: {name: Original Golden Eagle head, location: front_collar, type: mascot, color: [gold, black]}
         number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, outline_color: gold, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: single, outline_color: gold, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: chest, style: piping, color: black, pattern: none}
         patch:
-          - {name: "C-USA, pennant", color: [gold, black]}
-          - {name: USM100, worn: by game}
-          - {name: USMFB100, worn: by game}
-          - {name: Beef O Bradys Bowl, worn: by game}
-          - {name: New Orleans Bowl, worn: by game}
+          - {name: "C-USA, pennant", location: right_chest, color: [gold, black]}
+          - {name: USM100, location: left_chest, worn: by game}
+          - {name: USMFB100, location: left_chest, worn: by game}
+          - {name: Beef O Bradys Bowl, location: right_chest, worn: by game}
+          - {name: New Orleans Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -971,23 +979,24 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2012 White Throwback:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: Block, style: none, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: black, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: shoulder, style: triple_touching, color: [gold, black, gold], pattern: none}
-        patch: {name: "C-USA, pennant", color: [gold, black]}
+        patch: {name: "C-USA, pennant", location: right_chest, color: [gold, black]}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: [black, gold, black]
@@ -995,18 +1004,19 @@ football:
         cuff_style: solid
         cuff_color: [black, gold, black]
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: black
         sleeve_cap_style: solid
       2013 Black:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: USM, style: none, color: white, pattern: scratch}
-        sleeve_number: {location: sleeve, font: USM, style: none, pattern: scratch}
+        sleeve_number: {location: sleeve, font: USM, style: none, color: white, pattern: scratch}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
@@ -1014,7 +1024,7 @@ football:
           - {location: shoulder, style: triple_touching, color: [white, gold, white], pattern: none}
           - {location: side, style: panel, color: gold, pattern: none}
           - {location: chest, style: piping, color: white, pattern: none}
-        patch: {name: "C-USA, wordmark", color: white}
+        patch: {name: "C-USA, wordmark", location: left_chest, color: white}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1022,11 +1032,12 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 Gold:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
@@ -1040,7 +1051,7 @@ football:
         stripe:
           - {location: side, style: panel, color: camo, pattern: camo}
           - {location: chest, style: piping, color: black, pattern: none}
-        patch: {name: "C-USA, wordmark", color: black}
+        patch: {name: "C-USA, wordmark", location: left_chest, color: black}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -1048,18 +1059,19 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: camo
         sleeve_cap_style: solid
       2013 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM, style: none, color: black, pattern: scratch}
-        sleeve_number: {location: sleeve, font: USM, style: none, pattern: scratch}
+        sleeve_number: {location: sleeve, font: USM, style: none, color: black, pattern: scratch}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
@@ -1067,7 +1079,7 @@ football:
           - {location: shoulder, style: triple_touching, color: [black, gold, black], pattern: none}
           - {location: side, style: panel, color: gold, pattern: none}
           - {location: chest, style: piping, color: black, pattern: none}
-        patch: {name: "C-USA, wordmark", color: gold}
+        patch: {name: "C-USA, wordmark", location: left_chest, color: gold}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1075,25 +1087,26 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 Black:
         manufacturer: russell
-        maker_logo: {style: with_text, color: gold}
+        maker_logo: {location: right_chest, style: with_text, color: gold}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [dark_gray, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: dark_gray, pattern: none}
-        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, outline_color: gold, color: dark_gray, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: gold}
-          - {name: Heart of Dallas Bowl, worn: by game}
+          - {name: "C-USA, wordmark", location: left_chest, color: gold}
+          - {name: Heart of Dallas Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1101,25 +1114,26 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: dark_gray
         sleeve_cap_style: solid
       2015 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: gold, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, outline_color: gold, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: black}
-          - {name: New Orleans Bowl, worn: by game}
+          - {name: "C-USA, wordmark", location: left_chest, color: black}
+          - {name: New Orleans Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1127,11 +1141,12 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: black
         sleeve_cap_style: solid
       2017 Black Throwback:
         manufacturer: russell
-        maker_logo: {style: with_text, color: vegas_gold}
+        maker_logo: {location: right_chest, style: with_text, color: vegas_gold}
         event: none
         pattern: none
         pattern_color: none
@@ -1143,7 +1158,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: {location: sleeve, style: double_bordered, color: [vegas_gold, vegas_gold, white], pattern: none}
-        patch: {name: "C-USA, wordmark", color: vegas_gold}
+        patch: {name: "C-USA, wordmark", location: left_chest, color: vegas_gold}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1151,25 +1166,26 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2017 Gold:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [black, white]
         logo: none
         number: {location: both, font: USM, style: single, outline_color: white, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: USM, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM, style: single, outline_color: white, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Serif, style: none, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: black}
-          - {name: Independence Bowl, worn: by game}
+          - {name: "C-USA, wordmark", location: left_chest, color: black}
+          - {name: Independence Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1177,11 +1193,12 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: black
         sleeve_cap_style: solid
       2018 Black A:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1189,12 +1206,12 @@ football:
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: white, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, outline_color: white, color: gold, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: gold}
+        patch: {name: "C-USA, wordmark", location: left_chest, color: gold}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1202,11 +1219,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2018 Black B:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1214,14 +1232,14 @@ football:
         trim_color: [dark_gray, gold, white]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: dark_gray, pattern: none}
-        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, outline_color: gold, color: dark_gray, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: gold}
-          - {name: CFB150, worn: by game}
+          - {name: "C-USA, wordmark", location: left_chest, color: gold}
+          - {name: CFB150, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1229,11 +1247,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2018 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: chest, style: with_text, color: black}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1241,15 +1260,15 @@ football:
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: black}
-          - {name: CFB150, worn: by game}
-          - {name: Armed Forces Bowl, worn: by game}
+          - {name: "C-USA, wordmark", location: left_chest, color: black}
+          - {name: CFB150, location: left_chest, worn: by game}
+          - {name: Armed Forces Bowl, location: right_chest, worn: by game}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1257,11 +1276,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 Gold:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -1269,14 +1289,14 @@ football:
         trim_color: [black, dark_gray]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: dark_gray, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, outline_color: dark_gray, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: dark_gray, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: black}
-          - {name: CFB150, worn: by game}
+          - {name: "C-USA, wordmark", location: left_chest, color: black}
+          - {name: CFB150, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -1284,11 +1304,12 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 Gray:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: none
         pattern: heathered
@@ -1296,14 +1317,14 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: USM Rounded, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: USM Rounded, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: none, color: white, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Italic, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: white, pattern: none}
         stripe: none
         patch:
-          - {name: "C-USA, wordmark", color: [black, white]}
-          - {name: CFB150, worn: by game}
+          - {name: "C-USA, wordmark", location: right_chest, color: [black, white]}
+          - {name: CFB150, location: right_chest, worn: by game}
         collar_style: crew
         collar_color: dark_gray
         collar_stripe_color: none
@@ -1311,11 +1332,12 @@ football:
         cuff_style: solid
         cuff_color: dark_gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2020 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: left_chest, style: with_text, color: black}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1323,12 +1345,12 @@ football:
         trim_color: [black, gold]
         logo: none
         number: {location: both, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
-        sleeve_number: {location: sleeve, font: USM Rounded, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: USM Rounded, style: single, outline_color: gold, color: black, pattern: none}
         wording: {text: SOUTHERN MISS, font: USM Italic, style: single, outline_color: gold, color: black, pattern: none}
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: none
-        patch: {name: "C-USA, wordmark", color: black}
+        patch: {name: "C-USA, wordmark", location: right_chest, color: black}
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
@@ -1336,11 +1358,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2021 Black:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1354,8 +1377,8 @@ football:
         name_on_back: {font: Wide sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
         patch:
-          - {name: "C-USA, wordmark", color: gold}
-          - {name: LendingTree Bowl, worn: by game}
+          - {name: "C-USA, wordmark", location: right_chest, color: gold}
+          - {name: LendingTree Bowl, location: left_chest, worn: by game}
         collar_style: crew
         collar_color: black
         collar_stripe_color: none
@@ -1363,14 +1386,15 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           SBC:
-            patch: {name: SBC, color: gold}
+            patch: {name: SBC, location: right_chest, color: gold}
       2021 Gold:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: left_chest, style: with_text, color: white}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1385,7 +1409,7 @@ football:
           - {font: Wide sans-serif, style: none, color: black, pattern: none, seasons: "2021 to 2022"}
           - {font: Condensed sans-serif, style: none, color: black, pattern: none, seasons: "2023 on"}
         stripe: {location: sleeve, style: double, color: [white, black], pattern: none}
-        patch: {name: "C-USA, wordmark", color: black}
+        patch: {name: "C-USA, wordmark", location: right_chest, color: black}
         collar_style: crew
         collar_color: gold
         collar_stripe_color: none
@@ -1393,14 +1417,15 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           SBC:
-            patch: {name: SBC, color: black}
+            patch: {name: SBC, location: right_chest, color: black}
       2021 White:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: left_chest, style: with_text, color: black}
         template: Adidas Primeknit A1
         event: none
         pattern: primeknit_a1
@@ -1415,7 +1440,7 @@ football:
           - {font: Wide sans-serif, style: none, color: black, pattern: none, seasons: "2021 to 2022"}
           - {font: Condensed sans-serif, style: none, color: black, pattern: none, seasons: "2023 on"}
         stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
-        patch: {name: "C-USA, wordmark", color: black}
+        patch: {name: "C-USA, wordmark", location: right_chest, color: black}
         collar_style: crew
         collar_color: white
         collar_stripe_color: none
@@ -1423,14 +1448,15 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
         with:
           SBC:
-            patch: {name: SBC, color: [black, gold]}
+            patch: {name: SBC, location: right_chest, color: [black, gold]}
       2023 Black:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1443,7 +1469,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
-        patch: {name: SBC, color: gold}
+        patch: {name: SBC, location: right_chest, color: gold}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1451,11 +1477,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 White:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         template: Adidas Primeknit A1 Ghost
         event: none
         pattern: none
@@ -1468,7 +1495,7 @@ football:
         wording_on_back: none
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
-        patch: {name: SBC, color: [black, gold]}
+        patch: {name: SBC, location: right_chest, color: [black, gold]}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1476,11 +1503,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 Black:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Adizero Chaos
         event: none
         pattern: none
@@ -1494,8 +1522,8 @@ football:
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
         patch:
-          - {name: SBC, color: white}
-          - {name: New Orleans Bowl, worn: by game}
+          - {name: SBC, location: right_chest, color: white}
+          - {name: New Orleans Bowl, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1503,11 +1531,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 Gold:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         template: Adidas Adizero Chaos
         event: none
         pattern: none
@@ -1521,8 +1550,8 @@ football:
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, black], pattern: none}
         patch:
-          - {name: SBC, color: [black, white]}
-          - {name: For Life, worn: by game}
+          - {name: SBC, location: right_chest, color: [black, white]}
+          - {name: For Life, location: left_chest, worn: by game}
         collar_style: v_neck
         collar_color: gold
         collar_stripe_color: none
@@ -1530,11 +1559,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2026 Black:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Adidas Adizero Electric
         event: none
         pattern: none
@@ -1548,8 +1578,8 @@ football:
         name_on_back: {font: Condensed sans-serif, style: none, color: gold, pattern: none}
         stripe: {location: sleeve, style: double, color: [white, gold], pattern: none}
         patch:
-          - {name: SBC, color: white}
-          - {name: For Life}
+          - {name: SBC, location: right_chest, color: white}
+          - {name: For Life, location: left_chest}
         collar_style: v_neck
         collar_color: black
         collar_stripe_color: none
@@ -1557,11 +1587,12 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2026 White:
         manufacturer: adidas
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: left_chest, style: logo_only, color: black}
         template: Adidas Adizero Electric
         event: none
         pattern: none
@@ -1575,8 +1606,8 @@ football:
         name_on_back: {font: Condensed sans-serif, style: none, color: black, pattern: none}
         stripe: {location: sleeve, style: double, color: [black, gold], pattern: none}
         patch:
-          - {name: SBC, color: black}
-          - {name: For Life}
+          - {name: SBC, location: right_chest, color: black}
+          - {name: For Life, location: left_chest}
         collar_style: v_neck
         collar_color: white
         collar_stripe_color: none
@@ -1584,6 +1615,7 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:

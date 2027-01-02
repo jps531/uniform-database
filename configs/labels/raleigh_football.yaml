@@ -238,7 +238,7 @@ football:
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -251,18 +251,19 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 Maroon:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: white, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -275,18 +276,19 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2011 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: maroon, pattern: none}
         wording: {text: LIONS, font: Block, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -299,18 +301,19 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 Gray:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, maroon]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -325,18 +328,19 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: gap, outline_color: maroon, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: gap, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: gap, outline_color: maroon, color: maroon, pattern: none}
         wording: {text: RALEIGH, font: Condensed slab, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -349,18 +353,19 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 Maroon:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -373,18 +378,19 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2015 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: maroon
         logo: none
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: {text: RALEIGH, font: Condensed slab, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -397,6 +403,7 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2018 Black:
@@ -424,14 +431,14 @@ football:
         sleeve_cap_style: none
       2018 Maroon:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gray]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gray, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: gray, color: white, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -444,18 +451,19 @@ football:
         cuff_style: solid
         cuff_color: gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2018 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: maroon}
+        maker_logo: {location: left_chest, style: logo_only, color: maroon}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [maroon, gray]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gray, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: gray, color: maroon, pattern: none}
         wording: {text: LIONS, font: Condensed slab, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -468,18 +476,19 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2021 Maroon:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: right_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: RALEIGH, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -492,18 +501,19 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2021 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: maroon
         logo: {name: Interlocking RHS, location: upper_back, type: letters, letter_color: maroon, outline: gap, gap_color: white, outline_color: maroon, color: maroon}
         number: {location: both, font: Block, style: none, color: maroon, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: maroon, pattern: none}
         wording: {text: RALEIGH, font: Condensed slab, style: none, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -516,11 +526,12 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2022 Gray:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -528,7 +539,7 @@ football:
         trim_color: [white, maroon]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: maroon, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: maroon, color: white, pattern: none}
         wording: {text: RALEIGH, font: Condensed slab, style: single, outline_color: maroon, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -541,11 +552,12 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2022 White:
         manufacturer: nike
-        maker_logo: {style: logo_only, color: maroon}
+        maker_logo: {location: left_chest, style: logo_only, color: maroon}
         template: Nike Vapor Untouchable
         event: none
         pattern: none
@@ -553,7 +565,7 @@ football:
         trim_color: [maroon, black]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: black, color: maroon, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: black, color: maroon, pattern: none}
         wording: {text: RALEIGH, font: Condensed slab, style: single, outline_color: black, color: maroon, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -566,18 +578,19 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2023 Maroon:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: right_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: white
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: white, pattern: none}
         wording: {text: RALEIGH, font: Condensed slab, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -590,11 +603,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 Black:
         manufacturer: bsn
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: left_chest, style: logo_only, color: white}
         event: none
         pattern: none
         pattern_color: none
@@ -614,18 +628,19 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2024 Maroon:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: right_chest, style: logo_only, color: [white, gray, black]}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, black]
         logo: {name: Lion with RHS, location: upper_back, type: mascot, color: [brown, maroon, white]}
         number: {location: both, font: Bold sans-serif, style: single, outline_color: black, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Bold sans-serif, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Bold sans-serif, style: single, outline_color: black, color: white, pattern: none}
         wording: {text: RALEIGH, font: Bold sans-serif, style: none, color: white, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -638,11 +653,12 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 White:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: right_chest, style: logo_only, color: [white, gray, black]}
         event: none
         pattern: none
         pattern_color: none
@@ -662,6 +678,7 @@ football:
         cuff_style: solid
         cuff_color: maroon
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:
@@ -788,7 +805,7 @@ football:
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
       2025 Maroon:
         manufacturer: russell
-        maker_logo: {location: right_hip, style: logo_only, color: white}
+        maker_logo: {location: right_hip, style: logo_only, color: [white, gray, black]}
         event: none
         pattern: none
         pattern_color: none
@@ -799,7 +816,7 @@ football:
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, black, white], pattern: none}
       2025 White:
         manufacturer: russell
-        maker_logo: {location: right_hip, style: logo_only, color: black}
+        maker_logo: {location: right_hip, style: logo_only, color: [white, gray, black]}
         event: none
         pattern: none
         pattern_color: none

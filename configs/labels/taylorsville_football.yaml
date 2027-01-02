@@ -267,6 +267,7 @@ football:
         cuff_style: solid
         cuff_color: green
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1990 White:
@@ -291,6 +292,7 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1995 White:
@@ -315,6 +317,7 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1997 Green:
@@ -339,6 +342,7 @@ football:
         cuff_style: solid
         cuff_color: green
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       1999 Gold:
@@ -363,6 +367,7 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2004 Green:
@@ -374,7 +379,7 @@ football:
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Thick Block, style: single, outline_color: gold, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Thick Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Thick Block, style: single, outline_color: gold, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -389,6 +394,7 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2004 White:
@@ -400,7 +406,7 @@ football:
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Thick Block, style: single, outline_color: gold, color: green, pattern: none}
-        sleeve_number: {location: shoulder, font: Thick Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Thick Block, style: single, outline_color: gold, color: green, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -415,18 +421,19 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2008 Green:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [white, gold]
         logo: {name: Two-tone T, location: chest, type: letters, color: [gold, white]}
         number: {location: both, font: Block, style: none, color: white, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: white, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -439,18 +446,19 @@ football:
         cuff_style: solid
         cuff_color: green
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2008 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: green
         logo: {name: Two-tone T, location: chest, type: letters, color: [green, gold]}
         number: {location: both, font: Block, style: none, color: green, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: none, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: none, color: green, pattern: none}
         wording: none
         wording_on_back: none
         name_on_back: none
@@ -463,10 +471,11 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2012 Gold:
-        manufacturer: none
+        manufacturer: riddell
         maker_logo: none
         event: none
         pattern: none
@@ -474,7 +483,7 @@ football:
         trim_color: [green, white]
         logo: none
         number: {location: both, font: Block, style: none, color: green, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: green, pattern: none}
         wording: {text: TAYLORSVILLE, font: Block, style: none, color: green, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -487,18 +496,19 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2012 White:
         manufacturer: russell
-        maker_logo: {style: with_text, color: black}
+        maker_logo: {location: right_chest, style: with_text, color: black}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Block, style: none, color: green, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: green, pattern: none}
         wording: {text: TAYLORSVILLE, font: Condensed slab, style: none, color: green, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -511,18 +521,19 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2013 Green:
         manufacturer: russell
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: right_chest, style: with_text, color: white}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: none, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: none, color: gold, pattern: none}
         wording: {text: TAYLORSVILLE, font: Condensed slab, style: none, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -535,11 +546,12 @@ football:
         cuff_style: solid
         cuff_color: green
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2017 Gray:
         manufacturer: adidas
-        maker_logo: {style: with_text, color: white}
+        maker_logo: {location: chest, style: with_text, color: white}
         template: Adidas Primeknit
         event: none
         pattern: primeknit
@@ -547,7 +559,7 @@ football:
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Invader, style: single, outline_color: gold, color: green, pattern: none}
-        sleeve_number: {location: sleeve, font: Invader, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Invader, style: single, outline_color: gold, color: green, pattern: none}
         wording: {text: TAYLORSVILLE, font: Invader, style: single, outline_color: green, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -560,6 +572,7 @@ football:
         cuff_style: solid
         cuff_color: dark_gray
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 Black:
@@ -571,7 +584,7 @@ football:
         trim_color: [gold, green]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: green, color: gold, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: green, color: gold, pattern: none}
         wording: {text: TAYLORSVILLE, font: Condensed slab, style: single, outline_color: green, color: gold, pattern: none}
         wording_on_back: {text: TARTARS, font: Condensed slab, style: single, outline_color: green, color: gold, pattern: none}
         name_on_back: none
@@ -584,6 +597,7 @@ football:
         cuff_style: solid
         cuff_color: black
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 Gold:
@@ -595,7 +609,7 @@ football:
         trim_color: [green, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: green, pattern: none}
-        sleeve_number: {location: shoulder, font: Block, style: single, pattern: none}
+        sleeve_number: {location: shoulder, font: Block, style: single, outline_color: white, color: green, pattern: none}
         wording: {text: TAYLORSVILLE, font: Condensed slab, style: single, outline_color: white, color: green, pattern: none}
         wording_on_back: {text: TARTARS, font: Condensed slab, style: single, outline_color: white, color: green, pattern: none}
         name_on_back: none
@@ -608,6 +622,7 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 Green:
@@ -619,7 +634,7 @@ football:
         trim_color: [gold, white]
         logo: {name: HTS, location: front_collar, type: letters, letter_color: gold, outline: single, outline_color: white, color: [gold, white]}
         number: {location: both, font: Block, style: single, outline_color: white, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: white, color: gold, pattern: none}
         wording: {text: TAYLORSVILLE, font: Condensed slab, style: single, outline_color: white, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -632,6 +647,7 @@ football:
         cuff_style: solid
         cuff_color: green
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2019 White:
@@ -643,7 +659,7 @@ football:
         trim_color: [green, gold]
         logo: {name: HTS, location: front_collar, type: letters, letter_color: green, outline: single, outline_color: gold, color: [green, gold]}
         number: {location: both, font: Block, style: single, outline_color: gold, color: green, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: green, pattern: none}
         wording: {text: TAYLORSVILLE, font: Condensed slab, style: single, outline_color: gold, color: green, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -656,18 +672,19 @@ football:
         cuff_style: solid
         cuff_color: white
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 Green:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: white}
+        maker_logo: {location: right_chest, style: logo_only, color: [white, gray, black]}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [gold, white]
         logo: {name: HTS, location: upper_back, type: letters, letter_color: gold, outline: single, outline_color: white, color: [gold, white]}
         number: {location: both, font: Block, style: single, outline_color: white, color: gold, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: white, color: gold, pattern: none}
         wording: {text: TARTARS, font: Condensed slab, style: single, outline_color: white, color: gold, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -680,18 +697,19 @@ football:
         cuff_style: solid
         cuff_color: gold
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
       2025 White:
         manufacturer: russell
-        maker_logo: {style: logo_only, color: black}
+        maker_logo: {location: right_chest, style: logo_only, color: [white, gray, black]}
         event: none
         pattern: none
         pattern_color: none
         trim_color: [green, gold]
         logo: {name: HTS, location: upper_back, type: letters, letter_color: green, outline: single, outline_color: gold, color: [green, gold]}
         number: {location: both, font: Block, style: single, outline_color: gold, color: green, pattern: none}
-        sleeve_number: {location: sleeve, font: Block, style: single, pattern: none}
+        sleeve_number: {location: sleeve, font: Block, style: single, outline_color: gold, color: green, pattern: none}
         wording: {text: TAYLORSVILLE, font: Condensed slab, style: single, outline_color: gold, color: green, pattern: none}
         wording_on_back: none
         name_on_back: none
@@ -704,6 +722,7 @@ football:
         cuff_style: solid
         cuff_color: green
         shoulder_color: none
+        shoulder_pattern: none
         sleeve_cap_color: none
         sleeve_cap_style: none
     pants:

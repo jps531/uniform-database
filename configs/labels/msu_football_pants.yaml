@@ -477,7 +477,7 @@ football:
         logo: none
         wording:
           - {text: MISSISSIPPI STATE, location: left_leg, font: Air Force Block, style: none, color: black, pattern: none}
-          - {text: Spirit of G.V. "Sonny" Montgomery, location: right_hip, style: none, color: black, pattern: none}
+          - {text: Spirit of G.V. "Sonny" Montgomery, location: right_hip, font: Roman serif, style: none, color: black, pattern: none}
         stripe: none
       2018 Maroon:
         manufacturer: adidas
