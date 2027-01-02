@@ -1,0 +1,374 @@
+# Mississippi State baseball's hats, labeled by the owner on the labeling page,
+# piece by piece. The format is in scripts/database/attributes.py.
+
+baseball:
+  Mississippi State:
+    hat:
+      1919 Natural:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: Narrow M, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: natural
+        button_color: natural
+        eyelet_color: natural
+      1922 Natural:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: none
+        logo: none
+        stripe: none
+        front_panel_color: none
+        bill_color: natural
+        button_color: natural
+        eyelet_color: natural
+      1923 Natural:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: Narrow M, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: natural
+        eyelet_color: natural
+      1924 Natural:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: Narrow M, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: natural
+        button_color: natural
+        eyelet_color: natural
+      1928 Maroon:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: none
+        logo: none
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: maroon
+      1928 Natural:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: Narrow slab M, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: natural
+        button_color: natural
+        eyelet_color: natural
+      1940 Natural:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: Narrow slab M, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: natural
+        eyelet_color: natural
+      1950 Natural:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: Narrow M, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: natural
+        eyelet_color: natural
+      1959 White:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: Narrow M, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: white
+        eyelet_color: white
+      1960 Maroon:
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Block M, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: maroon
+      1968 Maroon:
+        manufacturer:                     # not known before 2010
+          - {value: adidas, seasons: 2010 to 2025}
+          - {value: new_era, seasons: 2026 on}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: maroon
+      1976 Maroon:
+        manufacturer:                     # not known before 2010
+          - {value: adidas, seasons: 2010 to 2025}
+          - {value: new_era, seasons: 2026 on}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: 1976 M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: maroon
+      2008 White:
+        manufacturer:                     # not known before 2010
+          - {value: adidas, seasons: 2010 to 2025}
+          - {value: new_era, seasons: 2026 on}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: M over S, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: maroon
+      2010 Camo:
+        manufacturer: adidas
+        event: Military Appreciation
+        pattern: camo
+        pattern_color: [green, dark_gray, light_gray]
+        trim_color: [maroon, white]
+        logo: {name: M over S, type: letters, outline: single, outline_color: white, color: [maroon, white]}
+        stripe: none
+        front_panel_color: none
+        bill_color: camo
+        button_color: maroon
+        eyelet_color: camo
+      2011 White America:
+        manufacturer: adidas
+        event: Military Appreciation
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy, black, maroon]
+        logo: {name: M over S, type: letters, outline: single, outline_color: black, color: [red, white, navy, black], pattern: flag}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: white
+        eyelet_color: white
+      2012 Black:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: black
+        button_color: white
+        eyelet_color: maroon
+      2012 Green:
+        manufacturer: adidas
+        event: St. Patrick's Day
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: green
+        button_color: green
+        eyelet_color: green
+      2013 Maroon Boston Strong:
+        manufacturer: adidas
+        event: Boston Strong
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Boston B, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: maroon
+      2014 Camo:
+        manufacturer: adidas
+        event: Military Appreciation
+        pattern: camo
+        pattern_color: [beige, brown]
+        trim_color: [white, beige]
+        logo: {name: M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: camo
+        button_color: beige
+        eyelet_color: camo
+      2014 Cream:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: maroon
+        logo: {name: M over S, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: none
+        bill_color: cream
+        button_color: maroon
+        eyelet_color: maroon
+      2014 Maroon Mothers Day:
+        manufacturer: adidas
+        event: Mother's Day
+        pattern: none
+        pattern_color: none
+        trim_color: pink
+        logo: {name: M over S, type: letters, outline: none, color: pink}
+        stripe: none
+        front_panel_color: none
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: maroon
+      2015 Black White Panel:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [maroon, white]
+        logo: {name: M over S, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: white
+        bill_color: black
+        button_color: maroon
+        eyelet_color: maroon
+      2015 Green White Panel:
+        manufacturer: adidas
+        event: St. Patrick's Day
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: M over S, type: letters, outline: none, color: green}
+        stripe: none
+        front_panel_color: white
+        bill_color: green
+        button_color: green
+        eyelet_color: green
+      2015 Maroon Fauxback:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Bold M over S, type: letters, outline: none, color: white}
+        stripe: {style: piping, color: white}
+        front_panel_color: none
+        bill_color: white
+        button_color: white
+        eyelet_color: maroon
+      2016 Black:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: black
+        button_color: white
+        eyelet_color: black
+      2016 Camo:
+        manufacturer: adidas
+        event: none
+        pattern: mossy_oak_camo
+        pattern_color: [brown, green, beige]
+        trim_color: [white, maroon]
+        logo: {name: M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: camo
+        button_color: maroon
+        eyelet_color: maroon
+      2016 Maroon White Panel:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: M over S, type: letters, outline: none, color: maroon}
+        stripe: none
+        front_panel_color: white
+        bill_color: maroon
+        button_color: maroon
+        eyelet_color: white
+      2018 Black:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: M over S, type: letters, outline: none, color: white}
+        stripe: none
+        front_panel_color: none
+        bill_color: black
+        button_color: white
+        eyelet_color: white
+      2019 Black:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, maroon]
+        logo: {name: M over S, type: letters, outline: single, outline_color: maroon, color: [white, maroon]}
+        stripe: none
+        front_panel_color: none
+        bill_color: black
+        button_color: white
+        eyelet_color: white
+      2024 Camo:
+        manufacturer: adidas
+        event: Military Appreciation
+        pattern: camo
+        pattern_color: [green, beige]
+        trim_color: [maroon, white]
+        logo: {name: M over S, type: letters, outline: single, outline_color: white, color: [maroon, white]}
+        stripe: none
+        front_panel_color: none
+        bill_color: camo
+        button_color: maroon
+        eyelet_color: maroon
+      2026 Gray:
+        manufacturer: adidas
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [maroon, white]
+        logo: {name: M over S, type: letters, outline: single, outline_color: white, color: [maroon, white]}
+        stripe: none
+        front_panel_color: none
+        bill_color: gray
+        button_color: maroon
+        eyelet_color: gray
