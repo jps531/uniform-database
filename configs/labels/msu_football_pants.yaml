@@ -9,7 +9,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -18,7 +20,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: standard, end: plain, color: white, pattern: none}
@@ -27,7 +31,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: standard, end: plain, color: maroon, pattern: none}
@@ -36,7 +42,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: thick, end: plain, color: white, pattern: none}
@@ -45,7 +53,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
@@ -54,7 +64,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
@@ -63,7 +75,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -72,7 +86,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -81,7 +97,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
@@ -90,7 +108,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
@@ -99,7 +119,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: Diagonal MSU, location: both_hips, type: letters, color: maroon, pattern: none}
         wording: none
         stripe: none
@@ -108,7 +130,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: {name: Diagonal MSU, location: both_hips, type: letters, color: white, pattern: none}
         wording: none
         stripe: none
@@ -117,7 +141,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: {name: Diagonal MSU, location: both_hips, type: letters, color: white, pattern: none}
         wording: none
         stripe: none
@@ -126,7 +152,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: Diagonal MSU, location: both_hips, type: letters, color: maroon, pattern: none}
         wording: none
         stripe: none
@@ -135,7 +163,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: {name: Diagonal MSU, location: both_hips, type: letters, color: white, pattern: none}
         wording: none
         stripe: none
@@ -144,7 +174,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: Diagonal MSU, location: both_hips, type: letters, color: maroon, pattern: none}
         wording: none
         stripe: none
@@ -153,7 +185,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: Diagonal MSU, location: left_hip, type: letters, color: maroon, pattern: none}
         wording: none
         stripe: none
@@ -162,7 +196,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: {name: Interlocking MSU, location: left_hip, type: letters, color: white, pattern: none}
         wording: none
         stripe: none
@@ -171,7 +207,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: Interlocking MSU, location: left_hip, type: letters, color: maroon, pattern: none}
         wording: none
         stripe: none
@@ -180,7 +218,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
@@ -189,7 +229,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
@@ -198,7 +240,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: gray, color: [white, gray], pattern: none}
         wording: none
         stripe: none
@@ -207,7 +251,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: gray, color: [maroon, gray], pattern: none}
         wording: none
         stripe: {location: side, style: single, width: thick, end: plain, color: maroon, pattern: none}
@@ -216,7 +262,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray, white]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: gray, color: [maroon, gray], pattern: none}
         wording: none
         stripe: {location: side, style: single, width: thick, end: plain, color: maroon, pattern: none}
@@ -225,7 +273,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: Egg Bowl
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: white, outline: gap, gap_color: maroon, outline_color: gray, color: [white, gray], pattern: none}
         wording: none
         stripe: none
@@ -234,7 +284,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
+        back_color: none
         logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: none, color: maroon, pattern: none}
         wording: none
         stripe: {location: side, style: single, width: thick, end: ribbon, color: maroon, pattern: none}
@@ -243,7 +295,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: white, banner_color: white, outline: none, color: white, pattern: none}
         wording: none
         stripe: {location: side, style: single, width: thick, end: ribbon, color: white, pattern: none}
@@ -252,7 +306,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray]
+        back_color: none
         logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: gray, color: [maroon, gray], pattern: none}
         wording: none
         stripe: {location: side, style: single, width: thick, end: ribbon, color: maroon, pattern: none}
@@ -261,7 +317,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: Egg Bowl
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: none, color: maroon, pattern: none}
         wording: none
         stripe: none
@@ -270,7 +328,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: Snow Bowl
         pattern: none
+        pattern_color: none
         trim_color: [silver, maroon]
+        back_color: none
         logo: {name: M-State, location: both_hips, type: letters, style: modern, m_color: silver, banner_color: silver, outline: single, outline_color: maroon, color: [silver, maroon], pattern: none}
         wording: none
         stripe: {location: side, style: single, width: thick, end: ribbon, color: silver, pattern: none}
@@ -279,7 +339,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: Egg Bowl
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: maroon, outline: none, color: [white, maroon], pattern: none}
         wording: {text: MISSISSIPPI STATE, location: left_leg, font: Bulldog Bold, style: none, color: gold, pattern: none}
         stripe: none
@@ -288,7 +350,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: slashes}
         wording: none
         stripe: none
@@ -297,7 +361,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: silver}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [silver, maroon]
+        back_color: none
         logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: silver, banner_color: silver, outline: single, outline_color: maroon, color: [silver, maroon], pattern: slashes}
         wording: none
         stripe: none
@@ -306,7 +372,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [maroon, white]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
@@ -315,7 +383,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: maroon, banner_color: maroon, outline: single, outline_color: white, color: [maroon, white], pattern: slashes}
         wording: none
         stripe: none
@@ -324,7 +394,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: white, banner_color: white, outline: single, outline_color: maroon, color: [white, maroon], pattern: slashes}
         wording: none
         stripe: none
@@ -333,7 +405,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: Military Appreciation
         pattern: primeknit
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: {name: M-State, location: left_thigh, type: letters, style: modern, m_color: black, banner_color: black, outline: single, outline_color: white, color: [black, white], pattern: slashes}
         wording: none
         stripe: none
@@ -342,7 +416,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [white, gray]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: white, banner_color: maroon, outline: single, outline_color: gray, color: [white, maroon, gray], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, gray, white], pattern: none}
@@ -351,7 +427,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: Patriots
         pattern: primeknit
+        pattern_color: none
         trim_color: [gray, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: multiple_touching, width: thick, end: plain, color: [gray, dark_gray, maroon, dark_gray, gray], pattern: none}
@@ -360,7 +438,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: maroon}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [maroon, gray]
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, white, gray], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, gray, maroon], pattern: none}
@@ -369,7 +449,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: silver}
         event: Military Appreciation
         pattern: primeknit
+        pattern_color: none
         trim_color: silver
+        back_color: none
         logo: {name: M-State, location: left_hip, type: letters, style: modern, m_color: silver, banner_color: maroon, outline: none, color: [silver, maroon], pattern: flag}
         wording: none
         stripe: none
@@ -378,7 +460,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
+        back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: none, color: [maroon, white], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
@@ -387,7 +471,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: black}
         event: Military Appreciation
         pattern: none
+        pattern_color: none
         trim_color: black
+        back_color: none
         logo: none
         wording:
           - {text: MISSISSIPPI STATE, location: left_leg, font: Air Force Block, style: none, color: black, pattern: none}
@@ -398,7 +484,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray]
+        back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: white, banner_color: maroon, outline: single, outline_color: gray, color: [white, maroon, gray], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, gray, white], pattern: none}
@@ -407,7 +495,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, gray]
+        back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: gray, color: [maroon, white, gray], pattern: none}
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, gray, maroon], pattern: none}
@@ -416,7 +506,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: white}
         event: TK Martin Appreciation
         pattern: none
+        pattern_color: none
         trim_color: [green, maroon, gray, white]
+        back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: [maroon, white], pattern: none}
         wording: none
         stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [green, maroon, gray, maroon, green], pattern: circuit_board}
@@ -425,7 +517,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: gold}
         event: Egg Bowl
         pattern: gradient
+        pattern_color: [maroon, black]
         trim_color: [gold, black]
+        back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: gold, banner_color: black, outline: single, outline_color: gold, color: [gold, black], pattern: none}
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [gold, gold], pattern: none}
@@ -434,7 +528,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: silver}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: silver
+        back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: black, banner_color: silver, outline: single, outline_color: silver, color: [black, silver], pattern: none}
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [silver, silver], pattern: carbon_fiber}
@@ -443,7 +539,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
@@ -452,7 +550,9 @@ football:
         maker_logo: {location: left_hip, style: with_text, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
+        back_color: none
         logo: {name: M-State, location: right_hip, type: letters, style: modern, m_color: maroon, banner_color: white, outline: single, outline_color: white, color: [maroon, white], pattern: none}
         wording: {text: BULLDOGS, location: left_leg, font: Bulldog Bold, style: single, outline_color: maroon, color: white, pattern: none}
         stripe: none
@@ -461,7 +561,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
@@ -470,7 +572,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}
@@ -479,7 +583,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: "25th Anniversary of 1998 SEC West Championship Team"
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: {name: Interlocking MSU, location: right_hip, type: letters, color: maroon, pattern: none}
         wording: none
         stripe: none
@@ -488,7 +594,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [maroon, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [maroon, white, maroon], pattern: none}
@@ -497,7 +605,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: Whiteout
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: perforations}
@@ -506,7 +616,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, maroon]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [white, maroon, white], pattern: none}
@@ -515,7 +627,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [white, white], pattern: none}
@@ -524,7 +638,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: maroon}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: maroon
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [maroon, maroon], pattern: none}

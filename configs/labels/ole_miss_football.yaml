@@ -1,0 +1,1295 @@
+# Ole Miss football, labeled by the owner on the labeling page, piece by piece.
+# The format is in scripts/database/attributes.py.
+
+football:
+  Ole Miss:
+    helmet:
+      1958 Powder:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, red]
+        logo: none
+        number: {location: sides, font: Athletic sans-serif, color: white}
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      1979 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: red
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, white]
+        logo: {name: Colonel Reb, location: sides, type: mascot, color: [red, white, navy]}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      1983 Powder:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, white]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, white]}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_style: REBS
+        front_bumper_color: white
+        front_bumper_text_color: red
+        back_bumper_style:
+          - {value: Blank, versions: [A]}
+          - {value: Script "Ole Miss", versions: [B]}
+          - {value: HOTTY TODDY, versions: [C, D]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A]}
+          - {value: red, versions: [B, C, D]}
+        sticker:
+          - {name: American flag, versions: [B, C, D]}
+          - {name: Mississippi outline, versions: [B, C]}
+          - {name: "SEC, round", versions: [C, D]}
+          - {name: CA 91 (Corey Adams), versions: [D]}
+          - {name: Monte Kiffin, versions: [D]}
+        pride_sticker: none
+      1995 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, white]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, white]}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_style: REBS
+        front_bumper_color: white
+        front_bumper_text_color: red
+        back_bumper_style:
+          - {value: Blank, versions: [A, B]}
+          - {value: Script "Ole Miss", versions: [C, D, E]}
+          - {value: HOTTY TODDY, versions: [F]}
+        back_bumper_color: white
+        back_bumper_text_color:
+          - {value: none, versions: [A, B]}
+          - {value: red, versions: [C, D, E, F]}
+        sticker:
+          - {name: American flag, versions: [B, C, D, E, F]}
+          - {name: "NCAA, pennant", versions: [B]}
+          - {name: Mississippi outline, versions: [C, D, E]}
+          - {name: "SEC, pennant", versions: [C]}
+          - {name: "SEC, round", versions: [E, F]}
+          - {name: CA 91 (Corey Adams), versions: [F]}
+          - {name: Monte Kiffin, versions: [F]}
+        pride_sticker: none
+      2013 Navy:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, white]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, white]}
+        number: none
+        stripe: none
+        front_bumper_style: REBS
+        front_bumper_color: white
+        front_bumper_text_color: red
+        back_bumper_style: Script "Ole Miss"
+        back_bumper_color: white
+        back_bumper_text_color: red
+        sticker:
+          - {name: American flag}
+          - {name: Mississippi outline}
+        pride_sticker: none
+      2017 Navy America:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        pattern_color: none
+        trim_color: [red, white, gray]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, white, navy, gray], pattern: flag}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2018 White A:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: red
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: red}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2018 White America:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy, gray]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, white, navy, gray], pattern: flag}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2020 Powder America:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: Military Appreciation
+        pattern: none
+        pattern_color: none
+        trim_color: [red, white, navy, gray]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, white, navy, gray], pattern: flag}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2021 White B:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, powder]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, powder]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [red, powder, red]}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2022 White C:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [navy, red]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [navy, red]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [red, navy, red]}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2022 White Realtree:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: white
+        manufacturer: none
+        event: none
+        pattern: realtree_camo
+        pattern_color: [white, light_gray, powder]
+        trim_color: [red, powder]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, powder]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [red, powder, red]}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2024 Navy Realtree:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: navy
+        manufacturer: none
+        event: none
+        pattern: realtree_camo
+        pattern_color: [navy, powder, white]
+        trim_color: [red, white]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, white]}
+        number: none
+        stripe: {location: front_to_back, style: single, width: standard, end: plain, color: red}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2025 White Realtree A:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: realtree_camo
+        pattern_color: [white, gray]
+        trim_color: [red, navy]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, navy]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [red, navy, red]}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+      2025 White Realtree B:
+        helmet_finish: gloss
+        facemask_finish: gloss
+        facemask_color: gray
+        manufacturer: none
+        event: none
+        pattern: realtree_camo
+        pattern_color: [white, gray]
+        trim_color: [red, powder]
+        logo: {name: "Script \"Ole Miss\", stacked", location: sides, type: script, color: [red, powder]}
+        number: none
+        stripe: {location: front_to_back, style: triple, width: standard, end: plain, color: [red, powder, red]}
+        front_bumper_color: white
+        back_bumper_color: white
+        pride_sticker: none
+    jersey:
+      1995 Navy:
+        maker_logo: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      1995 Red:
+        maker_logo: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: none
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      1995 White:
+        maker_logo: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: red
+        logo: none
+        number: {location: both, font: Block, style: none, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
+        stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      1996 Red:
+        manufacturer: sports_belle
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, navy]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: navy, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Bold sans-serif, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double_bordered, color: [white, navy, navy, white], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          SEC:
+            patch: {name: "SEC, round", color: white}
+      1996 White:
+        manufacturer: sports_belle
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: navy, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Bold sans-serif, style: none, color: red, pattern: none}
+        stripe: {location: shoulder, style: double_bordered, color: [red, navy, navy, red], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          SEC:
+            patch: {name: "SEC, round", color: [red, white]}
+      1998 Red:
+        manufacturer: russell
+        maker_logo: {style: logo_only, color: blue}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, navy]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: navy, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double_bordered, color: [white, navy, navy, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      1998 White:
+        manufacturer: russell
+        maker_logo: {style: logo_only, color: blue}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        logo: none
+        number: {location: both, font: Block, style: single, outline_color: navy, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
+        stripe: {location: shoulder, style: double_bordered, color: [red, navy, navy, red], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2000 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, red]}
+        number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2000 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, navy]}
+        number: {location: both, font: "'00s Block", style: shadow, outline_color: navy, color: white, pattern: none}
+        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: sleeve, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2000 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [navy, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [navy, red]}
+        number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: navy, pattern: none}
+        sleeve_number: {location: shoulder, font: "'00s Block", style: shadow, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
+        stripe: none
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2002 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, red]}
+        number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2002 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, navy]}
+        number: {location: both, font: "'00s Block", style: shadow, outline_color: navy, color: white, pattern: none}
+        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2002 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [navy, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [navy, red]}
+        number: {location: both, font: "'00s Block", style: shadow, outline_color: red, color: navy, pattern: none}
+        sleeve_number: {location: sleeve, font: "'00s Block", style: shadow, pattern: none}
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
+        stripe: {location: shoulder, style: triple_touching, color: [navy, red, navy], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2003 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, red]}
+        number: {location: both, font: "'00s Block", style: single, outline_color: red, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          NoName:
+            name_on_back: none
+      2003 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, navy]}
+        number: {location: both, font: "'00s Block", style: single, outline_color: navy, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          NoName:
+            name_on_back: none
+      2003 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [navy, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [navy, red]}
+        number: {location: both, font: "'00s Block", style: single, outline_color: red, color: navy, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
+        stripe: {location: shoulder, style: triple_touching, color: [navy, red, navy], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          NoName:
+            name_on_back: none
+      2006 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [red, navy]}
+        number: {location: both, font: Block, style: none, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: none
+        stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2007 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, red]}
+        number: {location: both, font: "'00s Block", style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          NoName:
+            name_on_back: none
+          SEC75:
+            patch: {name: SEC75}
+      2007 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, navy]}
+        number: {location: both, font: "'00s Block", style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          NoName:
+            name_on_back: none
+          SEC75:
+            patch: {name: SEC75}
+      2007 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [red, navy]}
+        number: {location: both, font: "'00s Block", style: none, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
+        stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          NoName:
+            name_on_back: none
+          SEC75:
+            patch: {name: SEC75}
+      2009 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, red]}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Round SEC:
+            patch: {name: "SEC, round", color: [navy, white, red]}
+      2009 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [white, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [white, navy]}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Round SEC:
+            patch: {name: "SEC, round", color: [navy, white]}
+      2009 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: red}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [red, navy]}
+        number: {location: both, font: Block, style: none, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
+        stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
+        patch: {name: "SEC, pennant", color: [red, navy, white]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Round SEC:
+            patch: {name: "SEC, round", color: [navy, white, red]}
+      2010 Gray:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [navy, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: [navy, red]}
+        number: {location: both, font: Block, style: single, outline_color: red, color: navy, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
+        stripe: {location: shoulder, style: triple_touching, color: [navy, red, navy], pattern: none}
+        patch: none
+        collar_style: v_neck
+        collar_color: gray
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: gray
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Round SEC:
+            patch: {name: "SEC, round", color: [navy, white, red]}
+      2013 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: "'10s Block", style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: navy
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2013 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: "'10s Block", style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: red
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Mono SEC:
+            patch: {name: "SEC, round", color: [red, white]}
+      2013 White N:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: navy}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: navy
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: navy}
+        number: {location: both, font: "'10s Block", style: none, color: navy, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: navy, pattern: none}
+        stripe: {location: shoulder, style: double, color: [navy, navy], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: white
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2013 White R:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: red}
+        template: Nike Elite 51
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: red
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: red}
+        number: {location: both, font: "'10s Block", style: none, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
+        stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: white
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Mono SEC:
+            patch: {name: "SEC, round", color: [red, white]}
+      2017 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch:
+          - {name: "SEC, round", color: [navy, white]}
+          - {name: CFB150, worn: by game}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Contrast SEC:
+            patch: {name: "SEC, round", color: [navy, white, red]}
+      2017 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch:
+          - {name: "SEC, round", color: [red, white]}
+          - {name: CFB150, worn: by game}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Contrast SEC:
+            patch: {name: "SEC, round", color: [navy, white]}
+      2017 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: red}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: red
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: red}
+        number: {location: both, font: Block, style: none, color: red, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: red, pattern: none}
+        stripe: {location: shoulder, style: double, color: [red, red], pattern: none}
+        patch:
+          - {name: "SEC, round", color: [red, white]}
+          - {name: CFB150, worn: by game}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+        with:
+          Contrast SEC:
+            patch: {name: "SEC, round", color: [navy, white, red]}
+      2020 Powder:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor Untouchable
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white, red]}
+        collar_style: v_neck
+        collar_color: powder
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: powder
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 Navy:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white, red]}
+        collar_style: v_neck
+        collar_color: navy
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: navy
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 Powder:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white, red]}
+        collar_style: v_neck
+        collar_color: powder
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: powder
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2024 White:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: red}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [powder, red]
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: red}
+        number: {location: both, font: Block, style: none, color: powder, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: powder, pattern: none}
+        stripe: {location: shoulder, style: double, color: [powder, powder], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white, red]}
+        collar_style: v_neck
+        collar_color: white
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: white
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+      2025 Red:
+        manufacturer: nike
+        maker_logo: {style: logo_only, color: white}
+        template: Nike Vapor F.U.S.E.
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        logo: {name: Script "Ole Miss", location: chest, type: script, color: white}
+        number: {location: both, font: Block, style: none, color: white, pattern: none}
+        sleeve_number: none
+        wording: none
+        wording_on_back: none
+        name_on_back: {font: Condensed block, style: none, color: white, pattern: none}
+        stripe: {location: shoulder, style: double, color: [white, white], pattern: none}
+        patch: {name: "SEC, round", color: [navy, white]}
+        collar_style: v_neck
+        collar_color: red
+        collar_stripe_color: none
+        flywire_color: none
+        cuff_style: solid
+        cuff_color: red
+        shoulder_color: none
+        sleeve_cap_color: none
+        sleeve_cap_style: none
+    pants:
+      1999 Gray:
+        maker_logo: none
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [red, navy], pattern: none}
+      2000 Gray:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [navy, red]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [navy, red, navy], pattern: none}
+      2008 Gray:
+        manufacturer: nike
+        maker_logo: {location: right_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [red, navy], pattern: none}
+      2013 Gray:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: [red, navy]
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [red, navy], pattern: none}
+      2013 Navy:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: white}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: white
+        back_color: none
+        logo: none
+        wording: {text: REBELS, location: left_leg, font: Condensed slab, style: none, color: white, pattern: none}
+        stripe: none
+      2013 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: navy}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: navy
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none
+      2015 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: red}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: red
+        back_color: none
+        logo: none
+        wording: none
+        stripe: {location: side, style: double, width: standard, end: plain, color: [red, red], pattern: none}
+      2019 White:
+        manufacturer: nike
+        maker_logo: {location: left_hip, style: logo_only, color: red}
+        event: none
+        pattern: none
+        pattern_color: none
+        trim_color: red
+        back_color: none
+        logo: none
+        wording: none
+        stripe: none

@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
         logo: {name: N with NORTHWEST, location: sides, type: letters, color: [red, white, navy]}
         number: none
@@ -30,6 +31,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
         logo: {name: N with NORTHWEST, location: sides, type: letters, color: [red, white, navy]}
         number: none
@@ -49,6 +51,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, silver]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: silver, color: [red, silver, navy]}
         number: none
@@ -68,6 +71,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, silver]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: single, outline_color: silver, color: [navy, silver]}
         number: {location: back, font: Block, color: navy}
@@ -87,6 +91,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, white]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: single, outline_color: silver, color: [navy, silver]}
         number: {location: back, font: Block, color: white}
@@ -106,6 +111,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy]}
         number: {location: back, font: Block, color: white}
@@ -125,6 +131,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy]}
         number: {location: back, font: Block, color: white, versions: [A]}
@@ -152,6 +159,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
         number: {location: back, font: Block, color: red, versions: [A]}
@@ -179,6 +187,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, navy]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: silver, outline_color: navy, color: [red, navy, silver]}
         number: none
@@ -198,6 +207,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: silver, outline_color: red, color: [navy, red, silver]}
         number: none
@@ -217,6 +227,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red, white]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
         number: none
@@ -236,6 +247,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy]}
         number: none
@@ -255,6 +267,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red, white]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
         number: none
@@ -274,6 +287,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: silver, outline_color: red, color: [navy, red, silver]}
         number: none
@@ -293,6 +307,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: {name: Ranger Star, location: sides, type: symbol, star_color: navy, outline: gap, gap_color: white, outline_color: red, color: [navy, red, white]}
         number: none
@@ -311,6 +326,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo: none
         number: {location: both, font: Patriots Block, style: single, outline_color: red, color: white, pattern: none}
@@ -334,6 +350,7 @@ football:
         maker_logo: {style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: none
         number: {location: both, font: Patriots Block, style: single, outline_color: red, color: navy, pattern: none}
@@ -357,6 +374,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, navy]
         logo:
           - {name: NWCC Rangers, location: chest, type: letters, color: [white, navy, red]}
@@ -383,6 +401,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray, red]
         logo: none
         number: {location: both, font: Blacksburg, style: double, outline_color: [gray, red], color: white, pattern: none}
@@ -407,6 +426,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gray, red]
         logo: none
         number: {location: both, font: Blacksburg, style: double, outline_color: [gray, red], color: navy, pattern: none}
@@ -431,6 +451,7 @@ football:
         template: Nike Mach Speed
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: none
         number: {location: both, font: Bureau, style: none, color: navy, pattern: none}
@@ -455,6 +476,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: none
         number: {location: both, font: Block, style: none, color: navy, pattern: none}
@@ -479,6 +501,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -503,6 +526,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, navy]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -527,6 +551,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white, red]
         logo: none
         number: {location: both, font: Block, style: none, color: navy, pattern: none}
@@ -551,6 +576,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, navy, red]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: navy, color: white, pattern: none}
@@ -575,6 +601,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
         logo: none
         number: {location: both, font: Block, style: none, color: navy, pattern: none}
@@ -599,7 +626,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
+        back_color: none
         logo: {name: Block N, location: left_hip, type: letters, color: [white, red], pattern: none}
         wording: none
         stripe: none
@@ -608,7 +637,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
+        back_color: none
         logo: {name: Block N, location: left_hip, type: letters, color: [navy, red], pattern: none}
         wording: none
         stripe: none
@@ -617,7 +648,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, white]
+        back_color: none
         logo: {name: Ranger Star, location: left_hip, type: symbol, star_color: red, outline: gap, gap_color: navy, outline_color: white, color: [red, white, navy], pattern: none}
         wording: none
         stripe: none
@@ -626,7 +659,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [red, navy]
+        back_color: none
         logo: {name: Ranger Star, location: left_hip, type: symbol, star_color: red, outline: single, outline_color: navy, color: [red, navy], pattern: none}
         wording: none
         stripe: none
@@ -635,7 +670,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy], pattern: none}
@@ -644,7 +681,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [navy, red, navy], pattern: none}
@@ -653,7 +692,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: red}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [white, red, white], pattern: none}
@@ -662,7 +703,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [navy, white, navy], pattern: none}
@@ -671,7 +714,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white, red]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [navy, white, red, white, navy], pattern: none}

@@ -54,9 +54,14 @@ def site(project):
 
 
 def short(row) -> tuple:
-    """A label's row without the drawings and seasons it is limited to, where it isn't."""
-    *row, paths, span = row
-    return (*row, *([] if paths is None else [paths]), *([tuple(span)] if any(span) else []))
+    """A label's row without the drawings and seasons it is limited to, where it isn't, and with `adds` last if it does."""
+    *row, paths, span, adds = row
+    return (
+        *row,
+        *([] if paths is None else [paths]),
+        *([tuple(span)] if any(span) else []),
+        *(["adds"] if adds else []),
+    )
 
 
 def read(root) -> dict:
@@ -85,11 +90,12 @@ def test_the_approved_list():
     assert patches["Liberty Bowl"] == "Liberty Bowl" and patches["SEC, round"] == "SEC, round"
     assert "NoName" not in patches and list(patches)[-1] == "none"
     assert "belt_color" in known["pants"] and "belt_color" not in known["shorts"]
+    assert "back_color" in known["pants"] and "back_color" not in known["shorts"]
     assert set(known["shorts"]) < set(known["pants"])
     assert "stripe_width" in known["pants"] and "stripe_width" not in known["shorts"]
     assert set(known["pants"]["logo_location"]["values"]) >= {"both_hips", "left_thigh", "none"}
     for slot in known.values():
-        assert {"trim_color", "pattern", "event", "manufacturer"} <= set(slot)
+        assert {"trim_color", "pattern", "pattern_color", "event", "manufacturer"} <= set(slot)
         for a in slot.values():
             assert a["label"] and ("none" in a["values"] or a["values"] == attributes.YES_NO)
 
@@ -252,16 +258,18 @@ def test_a_pattern_inside_a_logo_and_bumper_lettering_of_several_colors(site):
     ]
 
 
+LIBERTY = {"name": "Liberty Bowl", "worn": "by game"}  # the one drawn on it, so always described
 ROUND = {"name": "SEC, round", "color": ["white", "maroon"]}
 SEASONAL = {
     "manufacturer": [{"value": "none", "seasons": "1991 to 1992"}, {"value": "apex", "seasons": "1993 on"}],
     "maker_logo": {"color": "white", "seasons": "1993 on"},
     "patch": [
-        {"name": "CFB 125", "seasons": 1994},
-        {"name": "97 (Rodney Stowers)", "seasons": 1992},
+        {"name": "CFB125", "seasons": 1994},
+        {"name": "Stowers 97", "seasons": 1992},
         ROUND | {"seasons": "1994 to 1996"},
+        LIBERTY,
     ],
-    "with": {"Peach Bowl": {"patch": {"name": "RS (Rodney Stowers)", "seasons": 1992}}},
+    "with": {"Peach Bowl": {"patch": {"name": "Stowers RS", "seasons": 1992}}},
 }
 
 
@@ -289,22 +297,30 @@ def test_what_differs_by_season_says_which(site, capsys):
 
 def test_a_patch_worn_every_season_beside_one_that_was_not(site):
     """It has a patch in every season, so nothing is filled in."""
-    found = read(site({"jersey": {"2023 Maroon": {"patch": [{"name": "CFB150", "seasons": 2019}, ROUND]}}}))
+    found = read(site({"jersey": {"2023 Maroon": {"patch": [{"name": "CFB150", "seasons": 2019}, ROUND, LIBERTY]}}}))
     rows = [r for r in found[("jersey", "2023 Maroon")] if r[0] in ("patch", "patch_name")]
     assert rows == [
         ("patch", "yes", None, 1, 1),
         ("patch_name", "CFB150", None, 1, 1, (2019, 2019)),
         ("patch_name", "SEC, round", None, 2, 1),
+        ("patch", "yes", "Liberty Bowl", 2, 1, "adds"),
+        ("patch_name", "Liberty Bowl", "Liberty Bowl", 2, 1, "adds"),
     ]
 
 
 @pytest.mark.parametrize(
     "labels, said",
     [
-        ({"patch": {"name": "CFB 125", "seasons": "1994-95"}}, "patch: seasons '1994-95' should be written `1994`"),
-        ({"patch": {"name": "CFB 125", "seasons": "1995 to 1994"}}, "patch: seasons '1995 to 1994' should be"),
         (
-            {"patch": [{"name": "CFB 125", "seasons": 1994}, {"name": "CFB150", "versions": ["A"]}]},
+            {"patch": [{"name": "CFB125", "seasons": "1994-95"}, LIBERTY]},
+            "patch: seasons '1994-95' should be written `1994`",
+        ),
+        (
+            {"patch": [{"name": "CFB125", "seasons": "1995 to 1994"}, LIBERTY]},
+            "patch: seasons '1995 to 1994' should be",
+        ),
+        (
+            {"patch": [{"name": "CFB125", "seasons": 1994}, {"name": "CFB150", "versions": ["A"]}, LIBERTY]},
             "patch differs by version or by season, not both.",
         ),
         ({"manufacturer": [{"value": "nike", "seasons": "x"}]}, "manufacturer: seasons 'x' should be"),
@@ -414,15 +430,40 @@ def test_load(site, database, capsys):
     assert rows(database, everything) == [("facemask_color", "white", False, 1)]
 
 
+def test_every_patch_drawn_is_described(site):
+    """A jersey whose patches are labeled leaves out none of those its drawings name; one whose patches aren't says nothing of them."""
+    said = ["Liberty Bowl is drawn on it, but its labels don't describe it."]
+    assert problems(site({"jersey": {"2023 Maroon": {"patch": ROUND}}})) == said
+    replaced = {"patch": ROUND, "with": {"Liberty Bowl": {"patch": {"name": "Liberty Bowl"}}}}
+    for labels in (replaced, {"patch": [ROUND, LIBERTY]}, {"collar_color": "white"}):
+        assert read(site({"jersey": {"2023 Maroon": labels}}))
+
+
+@pytest.mark.parametrize(
+    "labels, said",
+    [
+        ({"patch": [LIBERTY, {"name": "SEC, round", "worn": "by game"}]}, "patch: 'SEC, round' is worn by game, so it must be"),
+        ({"patch": [LIBERTY, {"name": "SEC", "worn": "some games"}]}, "patch: only a piece's own patch is `worn: by game`"),
+        ({"patch": [LIBERTY, {"name": "SEC", "worn": "by game", "seasons": 1994}]}, "patch: only a piece's own patch is"),
+        ({"patch": LIBERTY, "with": {"SEC75": {"patch": LIBERTY}}}, "patch: only a piece's own patch is"),
+        ({"stripe": {"style": "single", "worn": "by game"}}, "stripe: only a piece's own patch is"),
+    ],
+)  # fmt: skip
+def test_what_is_worn_by_game_is_a_patch(site, labels, said):
+    """One the games can record: in the vocabulary, and by itself."""
+    (line,) = problems(site({"jersey": {"2023 Maroon": labels}}))
+    assert line.startswith(said)
+
+
 def test_what_a_game_can_be_filtered_by(site, database):
-    """A game has its pieces' attributes; a variation worn that day replaces its group of them; a patch worn is one; a keeper's are its own."""
+    """A game has its pieces' attributes; a variation worn that day replaces its group of them; a patch worn is as its labels describe it, or its name alone; a keeper's are its own."""
     root = site(
         {
             "helmet": {"2025 Black": HELMET},
             "jersey": {
                 "2023 Maroon": {
                     "name_on_back": "yes",
-                    "patch": "none",
+                    "patch": LIBERTY,
                     "stripe": [{"location": "sleeve", "color": "white"}, {"location": "side", "color": "gold"}],
                     "with": {"NoName": {"name_on_back": "no", "stripe": {"location": "hem"}}},
                 }
@@ -464,7 +505,7 @@ def test_what_a_game_can_be_filtered_by(site, database):
         )
         conn.execute(
             "INSERT INTO appearance_tokens (appearance_id, slot, token_id) "
-            "SELECT %s, 'jersey', id FROM tokens WHERE sport = 'football' AND token IN ('NoName', 'Liberty Bowl')",
+            "SELECT %s, 'jersey', id FROM tokens WHERE sport = 'football' AND token IN ('NoName', 'Liberty Bowl', 'SEC')",
             (days[1],),
         )
 
@@ -491,8 +532,10 @@ def test_what_a_game_can_be_filtered_by(site, database):
         ("name_on_back", "no", 1, 1),
         *((f"name_on_back_{part}", "none", 1, 1) for part in sorted(NAME_PARTS)),
         ("patch", "yes", 0, 1),
-        ("patch_color", "none", 1, 1),
-        ("patch_name", "Liberty Bowl", 0, 1),
+        ("patch", "yes", 2, 1),
+        ("patch_color", "none", 2, 1),
+        ("patch_name", "SEC", 0, 1),
+        ("patch_name", "Liberty Bowl", 2, 1),
         ("stripe", "yes", 1, 1),
         ("stripe_location", "hem", 1, 1),
     ]
@@ -500,7 +543,7 @@ def test_what_a_game_can_be_filtered_by(site, database):
 
 
 def test_what_a_game_wore_that_season(site, database):
-    """A label for some seasons is a game's only in one of them: the usual patch gives way to a bowl's in 1992 and not in 1994."""
+    """A label for some seasons is a game's only in one of them: in 1992 the bowl's patch is the one its labels describe, in place of the usual."""
     root = site({"jersey": {"2023 Maroon": SEASONAL}})
     assert elements.main(["load", "--root", str(root), "--apply"]) == 0
     assert run(root, "--apply") == 0
@@ -545,8 +588,8 @@ def test_what_a_game_wore_that_season(site, database):
     assert worn == [
         ("1991-09-01", ["none", "none"]),
         ("1991-12-31", ["Peach Bowl", "none"]),
-        ("1992-09-01", ["97 (Rodney Stowers)", "none"]),
-        ("1992-12-31", ["Peach Bowl", "RS (Rodney Stowers)", "none"]),
-        ("1994-09-01", ["CFB 125", "SEC, round", "apex"]),
-        ("1994-12-31", ["CFB 125", "Peach Bowl", "SEC, round", "apex"]),
+        ("1992-09-01", ["Stowers 97", "none"]),
+        ("1992-12-31", ["Stowers RS", "none"]),
+        ("1994-09-01", ["CFB125", "SEC, round", "apex"]),
+        ("1994-12-31", ["CFB125", "Peach Bowl", "SEC, round", "apex"]),
     ]

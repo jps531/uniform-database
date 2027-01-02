@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: HTS, location: sides, type: letters, letter_color: green, outline: single, outline_color: white, color: [green, white]}
         number: none
@@ -30,6 +31,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: Block T, location: sides, type: letters, letter_color: green, outline: single, outline_color: white, color: [green, white]}
         number: none
@@ -49,6 +51,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: Oval HTS, location: sides, type: letters, color: [green, white]}
         number: none
@@ -68,6 +71,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: Oval HTS, location: sides, type: letters, color: [green, white]}
         number: none
@@ -87,6 +91,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: Oval T, location: sides, type: letters, color: [green, white]}
         number: none
@@ -106,6 +111,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: HTS, location: sides, type: letters, letter_color: green, outline: single, outline_color: white, color: [green, white]}
         number: none
@@ -125,6 +131,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
         logo: {name: HTS, location: sides, type: letters, letter_color: green, outline: single, outline_color: gold, color: [green, gold]}
         number: none
@@ -144,6 +151,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: HTS, location: sides, type: letters, letter_color: green, outline: single, outline_color: white, color: [green, white]}
         number: none
@@ -163,6 +171,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: Block T, location: sides, type: letters, letter_color: green, outline: single, outline_color: white, color: [green, white]}
         number: none
@@ -182,6 +191,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: Block T, location: sides, type: letters, letter_color: green, outline: single, outline_color: white, color: [green, white]}
         number: none
@@ -201,6 +211,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold, white]
         logo: {name: HTS, location: sides, type: letters, letter_color: green, outline: single, outline_color: gold, color: [green, gold]}
         number: none
@@ -220,6 +231,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: {name: HTS, location: sides, type: letters, letter_color: green, outline: none, color: green}
         number: none
@@ -238,6 +250,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: gold, pattern: none}
@@ -261,6 +274,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: green, pattern: none}
@@ -284,6 +298,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: green, pattern: none}
@@ -307,6 +322,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: gold, pattern: none}
@@ -330,6 +346,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: green, pattern: none}
@@ -353,6 +370,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Thick Block, style: single, outline_color: gold, color: white, pattern: none}
@@ -378,6 +396,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Thick Block, style: single, outline_color: gold, color: green, pattern: none}
@@ -403,6 +422,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Two-tone T, location: chest, type: letters, color: [gold, white]}
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -426,6 +446,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: green
         logo: {name: Two-tone T, location: chest, type: letters, color: [green, gold]}
         number: {location: both, font: Block, style: none, color: green, pattern: none}
@@ -449,6 +470,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: none
         number: {location: both, font: Block, style: none, color: green, pattern: none}
@@ -472,6 +494,7 @@ football:
         maker_logo: {style: with_text, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Block, style: none, color: green, pattern: none}
@@ -495,6 +518,7 @@ football:
         maker_logo: {style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: none
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
@@ -519,6 +543,7 @@ football:
         template: Adidas Primeknit
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: [green, gold]
         logo: none
         number: {location: both, font: Invader, style: single, outline_color: gold, color: green, pattern: none}
@@ -542,6 +567,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, green]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: green, color: gold, pattern: none}
@@ -565,6 +591,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: green, pattern: none}
@@ -588,6 +615,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: HTS, location: front_collar, type: letters, letter_color: gold, outline: single, outline_color: white, color: [gold, white]}
         number: {location: both, font: Block, style: single, outline_color: white, color: gold, pattern: none}
@@ -611,6 +639,7 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
         logo: {name: HTS, location: front_collar, type: letters, letter_color: green, outline: single, outline_color: gold, color: [green, gold]}
         number: {location: both, font: Block, style: single, outline_color: gold, color: green, pattern: none}
@@ -634,6 +663,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: HTS, location: upper_back, type: letters, letter_color: gold, outline: single, outline_color: white, color: [gold, white]}
         number: {location: both, font: Block, style: single, outline_color: white, color: gold, pattern: none}
@@ -657,6 +687,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
         logo: {name: HTS, location: upper_back, type: letters, letter_color: green, outline: single, outline_color: gold, color: [green, gold]}
         number: {location: both, font: Block, style: single, outline_color: gold, color: green, pattern: none}
@@ -681,7 +712,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [green, white, green], pattern: none}
@@ -690,7 +723,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: plain, color: [gold, white, gold], pattern: none}
@@ -699,7 +734,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -708,7 +745,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: miami, width: standard, end: plain, color: [gold, green, white, green, gold], pattern: none}
@@ -717,7 +756,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, green]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: miami, width: standard, end: plain, color: [gold, green, white, green, gold], pattern: none}
@@ -726,7 +767,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -735,7 +778,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: none
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -744,7 +789,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [green, gold, green], pattern: none}
@@ -753,7 +800,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [gold, white, gold], pattern: none}
@@ -762,7 +811,9 @@ football:
         maker_logo: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [green, white, green], pattern: none}
@@ -771,7 +822,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: primeknit
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -780,7 +833,9 @@ football:
         maker_logo: {location: right_hip, style: with_text, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -789,7 +844,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: green}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [green, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: tapered, color: [green, gold, green], pattern: none}

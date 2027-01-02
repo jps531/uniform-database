@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: gold, banner_color: navy, outline: single, outline_color: white, color: [gold, navy, white]}
         number: {location: back, font: Block, color: gold}
@@ -30,6 +31,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
         number: {location: back, font: Block, color: navy}
@@ -49,6 +51,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: gold, banner_color: navy, outline: single, outline_color: white, color: [gold, navy, white]}
         number: {location: back, font: Block, color: gold}
@@ -68,6 +71,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold, white]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
         number: {location: back, font: Block, color: navy}
@@ -87,6 +91,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
         number: {location: back, font: Block, color: navy}
@@ -106,6 +111,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: navy
         logo: none
         number:
@@ -127,6 +133,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: navy
         logo: none
         number:
@@ -148,6 +155,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: navy
         logo: none
         number: {location: back, font: Block, color: navy}
@@ -167,6 +175,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
         number: {location: back, font: Block, color: navy}
@@ -186,6 +195,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, white]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: silver, banner_color: silver, outline: none, color: [silver, navy]}
         number: {location: back, font: Block, color: white}
@@ -205,6 +215,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [silver, navy]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: silver, banner_color: silver, outline: single, outline_color: navy, color: [silver, navy]}
         number: {location: back, font: Block, color: silver}
@@ -224,6 +235,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: gold, banner_color: navy, outline: single, outline_color: white, color: [gold, navy, white]}
         number: {location: back, font: Block, color: white}
@@ -243,6 +255,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: silver, outline: single, outline_color: gold, color: [navy, silver, gold]}
         number: {location: back, font: Block, color: navy}
@@ -262,6 +275,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: right, type: letters, m_color: navy, banner_color: navy, outline: single, outline_color: gold, color: [navy, gold, white]}
         number:
@@ -283,6 +297,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: back, font: Block, color: navy}
@@ -302,6 +317,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: sides, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: back, font: Block, color: navy}
@@ -320,6 +336,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: white, pattern: none}
@@ -343,6 +360,7 @@ football:
         maker_logo: {style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: navy, pattern: none}
@@ -366,6 +384,7 @@ football:
         maker_logo: {style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: white, color: navy, pattern: none}
@@ -390,6 +409,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: none
         number: {location: both, font: Morgantown, style: single, outline_color: gold, color: navy, pattern: none}
@@ -414,6 +434,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gray, gold]
         logo: none
         number: {location: both, font: Boulder, style: double, outline_color: [gray, gold], color: navy, pattern: none}
@@ -438,6 +459,7 @@ football:
         template: Nike Mach Speed
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gray, gold]
         logo: {name: Gulf Coast M, location: chest, type: letters, m_color: gold, banner_color: white, outline: single, outline_color: white, color: [gold, white, navy]}
         number: {location: both, font: Tucson, style: single, outline_color: gray, color: white, pattern: none}
@@ -462,6 +484,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: gold, banner_color: white, outline: none, color: [gold, white, navy]}
         number: {location: both, font: Tucson, style: none, color: navy, pattern: none}
@@ -486,6 +509,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: navy
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: both, font: Vapor Strike, style: none, color: navy, pattern: none}
@@ -510,6 +534,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: both, font: Vapor Strike, style: none, color: navy, pattern: none}
@@ -534,6 +559,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gray, gold]
         logo: {name: Gulf Coast M, location: front_collar, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold]}
         number: {location: both, font: Vapor Strike, style: single, outline_color: gray, color: navy, pattern: none}
@@ -558,6 +584,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         logo: none
         number: {location: both, font: Vapor Strike, style: none, color: gold, pattern: none}
@@ -582,6 +609,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, powder]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: powder, color: gold, pattern: none}
@@ -606,6 +634,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, navy]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: navy, color: white, pattern: none}
@@ -630,6 +659,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, powder]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: powder, color: gold, pattern: none}
@@ -654,7 +684,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: white
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -663,7 +695,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: navy
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -672,7 +706,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: navy
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: piping, width: standard, end: plain, color: navy, pattern: none}
@@ -681,7 +717,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple, width: standard, end: tapered, color: [navy, gold, navy], pattern: none}
@@ -690,7 +728,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: tapered, width: standard, end: plain, color: [navy, gold], pattern: none}
@@ -699,7 +739,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: navy
+        back_color: none
         logo: none
         wording: {text: MGCCC, location: left_leg, font: Boulder, style: none, color: navy, pattern: none}
         stripe: none
@@ -708,7 +750,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: none, color: [navy, white], pattern: none}
         wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
         stripe: none
@@ -717,7 +761,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white, gold]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
         wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
         stripe: none
@@ -726,7 +772,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: navy}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, gold]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
         wording: {text: BULLDOGS, location: left_leg, font: Condensed sans-serif, style: none, color: navy, pattern: none}
         stripe: none
@@ -735,7 +783,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: gold}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: gold, banner_color: white, outline: single, outline_color: white, color: [gold, white, navy], pattern: none}
         wording: none
         stripe: none
@@ -744,7 +794,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [navy, white, gold]
+        back_color: none
         logo: {name: Gulf Coast M, location: right_hip, type: letters, m_color: navy, banner_color: white, outline: single, outline_color: gold, color: [navy, white, gold], pattern: none}
         wording: none
         stripe: none
@@ -753,7 +805,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: powder}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [powder, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [powder, gold, powder], pattern: none}

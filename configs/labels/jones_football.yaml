@@ -11,6 +11,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: {name: Bobcat over JC, location: sides, type: mascot, color: [white, gold, cardinal]}
         number: {location: back, font: Block, color: gold}
@@ -30,6 +31,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
         logo: none
         number:
@@ -51,6 +53,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, cardinal, white]
         logo: {name: Curved JC, location: sides, type: letters, color: [gold, cardinal, white]}
         number: {location: back, font: Block, color: gold}
@@ -70,6 +73,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, cardinal]
         logo: {name: Curved JC, location: left, type: letters, color: [gold, cardinal, white]}
         number: {location: right, font: Block, color: cardinal}
@@ -89,6 +93,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
         logo: {name: Diagonal JC, location: sides, type: letters, color: [cardinal, gold]}
         number: {location: back, font: Block, color: cardinal}
@@ -108,6 +113,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Curved JC, location: sides, type: letters, color: [cardinal, gold, white]}
         number: {location: back, font: Block, color: gold}
@@ -129,6 +135,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, white]
         logo: {name: Curved JC, location: sides, type: letters, color: [gold, cardinal, white]}
         number: {location: back, font: Block, color: cardinal}
@@ -150,6 +157,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Curved JC, location: sides, type: letters, color: [gold, white]}
         number: {location: back, font: Block, color: gold}
@@ -169,6 +177,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Angular JC, location: sides, type: letters, color: [gold, cardinal, white]}
         number: {location: back, font: Block, color: white}
@@ -188,6 +197,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, white]
         logo: {name: Angular JC, location: sides, type: letters, color: [gold, cardinal, white]}
         number: {location: back, font: Block, color: cardinal}
@@ -207,6 +217,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, white]
         logo: {name: Angular JC, location: sides, type: letters, color: [gold, cardinal, white]}
         number: {location: back, font: Block, color: gold}
@@ -226,6 +237,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [vegas_gold, white]
         logo: {name: Angular JC, location: sides, type: letters, color: [vegas_gold, cardinal, white]}
         number: {location: back, font: Block, color: vegas_gold}
@@ -245,6 +257,7 @@ football:
         manufacturer: none
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
         logo: {name: Script "Cats", location: sides, type: script, color: cardinal}
         number: {location: back, font: Block, color: cardinal}
@@ -265,6 +278,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         logo: {name: Diagonal JC, location: front_collar, type: letters, color: gold}
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
@@ -288,6 +302,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
         logo: {name: Diagonal JC, location: front_collar, type: letters, color: cardinal}
         number: {location: both, font: Block, style: none, color: cardinal, pattern: none}
@@ -311,6 +326,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
@@ -334,6 +350,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [white, gold]
         logo: none
         number: {location: both, font: Block, style: none, color: white, pattern: none}
@@ -357,6 +374,7 @@ football:
         maker_logo: {style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
         logo: none
         number: {location: both, font: Block, style: none, color: cardinal, pattern: none}
@@ -380,6 +398,7 @@ football:
         maker_logo: {style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
@@ -405,6 +424,7 @@ football:
         maker_logo: {style: logo_only, color: black}
         event: none
         pattern: camo
+        pattern_color: [gray, light_gray, dark_gray]
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
@@ -429,6 +449,7 @@ football:
         template: Nike Elite 51
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
@@ -452,6 +473,7 @@ football:
         maker_logo: {style: logo_only, color: gold}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         logo: none
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
@@ -475,6 +497,7 @@ football:
         maker_logo: {style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
@@ -499,6 +522,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: gold
         logo: none
         number: {location: both, font: Block, style: none, color: gold, pattern: none}
@@ -523,6 +547,7 @@ football:
         template: Nike Vapor Untouchable
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
         logo: none
         number: {location: both, font: Block, style: single, outline_color: gold, color: cardinal, pattern: none}
@@ -547,6 +572,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [vegas_gold, white]
         logo: {name: Angular JC, location: front_collar, type: letters, color: [vegas_gold, cardinal]}
         number: {location: both, font: Block, style: single, outline_color: white, color: vegas_gold, pattern: none}
@@ -571,6 +597,7 @@ football:
         template: Nike Vapor F.U.S.E.
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, vegas_gold]
         logo: {name: Angular JC, location: front_collar, type: letters, color: [vegas_gold, cardinal]}
         number: {location: both, font: Block, style: single, outline_color: vegas_gold, color: cardinal, pattern: none}
@@ -595,7 +622,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: double, width: standard, end: plain, color: [cardinal, cardinal], pattern: none}
@@ -604,7 +633,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -613,7 +644,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -622,7 +655,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -631,7 +666,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: white}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [gold, cardinal, white]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: tapered, width: thick, end: plain, color: [gold, cardinal], pattern: none}
@@ -640,7 +677,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, white, gold]
+        back_color: none
         logo: {name: Curved JC, location: right_hip, type: letters, color: [gold, cardinal, white], pattern: none}
         wording: none
         stripe: {location: side, style: multiple_touching, width: standard, end: plain, color: [cardinal, white, gold, white, cardinal], pattern: none}
@@ -649,7 +688,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: none
@@ -658,7 +699,9 @@ football:
         maker_logo: {location: right_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [cardinal, gold]
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: triple_touching, width: standard, end: plain, color: [cardinal, gold, cardinal], pattern: none}
@@ -667,7 +710,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: standard, end: plain, color: cardinal, pattern: none}
@@ -676,7 +721,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
+        back_color: none
         logo: none
         wording: none
         stripe: {location: side, style: single, width: standard, end: plain, color: cardinal, pattern: none}
@@ -685,7 +732,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: cardinal}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: cardinal
+        back_color: none
         logo: {name: Angular JC, location: right_hip, type: letters, color: [vegas_gold, cardinal], pattern: none}
         wording: none
         stripe: none
@@ -694,7 +743,9 @@ football:
         maker_logo: {location: left_hip, style: logo_only, color: vegas_gold}
         event: none
         pattern: none
+        pattern_color: none
         trim_color: [vegas_gold, white]
+        back_color: none
         logo: {name: Angular JC, location: right_hip, type: letters, color: [vegas_gold, cardinal, white], pattern: none}
         wording: none
         stripe: none

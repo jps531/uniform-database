@@ -5,7 +5,7 @@
 #
 # `token` vs `label`: TOKEN is the exact string as it appears in filenames;
 # LABEL is the display name. They differ often enough that conflating them
-# breaks nesting — the file says `SBC`, the label reads `Sun Belt Conference`.
+# breaks nesting — the file says `SBC`, the label reads `Sun Belt`.
 # `token` defaults to `label` when omitted.
 #
 # TWO INDEPENDENT AXES
@@ -145,8 +145,12 @@ tokens:
 
   # --- memorial and commemorative patches
   nick_bell: { label: Nick Bell,                 scope: patch, kind: modifier, theme: memorial,      teams: [Mississippi State] }
+  # Rodney Stowers, 1992: in no file's name, as each is part of a number's own drawing.
+  stowers_97: { token: Stowers 97, label: 97 (Rodney Stowers), scope: patch, kind: modifier, theme: memorial, teams: [Mississippi State] }
+  stowers_rs: { token: Stowers RS, label: RS (Rodney Stowers), scope: patch, kind: modifier, theme: memorial, teams: [Mississippi State] }
   keffer:    { label: Keffer,                    scope: patch, kind: modifier, theme: memorial,      teams: [Mississippi State] }
-  cfb150:    { token: CFB150, label: CFB 150,                   scope: patch, kind: modifier, theme: commemorative, teams: [Ole Miss, Southern Miss] }
+  cfb150:    { token: CFB150, label: CFB 150,                   scope: patch, kind: modifier, theme: commemorative, teams: [Mississippi State, Ole Miss, Southern Miss] }
+  cfb125:    { token: CFB125, label: CFB 125,                   scope: patch, kind: modifier, theme: commemorative, teams: [Mississippi State] }
   usm100:
     token: USM100
     label: USM 100
